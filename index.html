@@ -46,7 +46,7 @@ body { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 [hidden] { display: none !important; }
 html, body { height: 100%; }
 body { background: var(--ground); color: var(--ink); font-family: var(--ui); overflow: hidden; user-select: none; -webkit-user-select: none; }
-#app { position: relative; height: 100%; }
+#app { position: fixed; inset: 0; height: auto; }
 #c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
 .hud {
   position: absolute; top: 0; left: 0; right: 0; pointer-events: none;
@@ -150,6 +150,12 @@ body.viewing .livebar .dot { color: #ff3b5c; animation: livedot 1.2s infinite; }
 .subtabs button { border: 0; border-radius: 9px; padding: 7px 14px; font-size: .92rem; color: var(--muted); background: none; min-height: 36px; }
 .subtabs button[aria-pressed="true"] { background: var(--amber); color: #1a0e2b; }
 .subtabs.inline { margin: 0; }
+.tblpick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 14px 0 12px; }
+@media (max-width: 560px) { .tblpick { grid-template-columns: 1fr 1fr; } }
+.tblpick button { min-width: 0; justify-content: flex-start; display: flex; align-items: center; gap: 8px; padding: 8px 12px; min-height: 40px; border-radius: 10px; font-size: .95rem; color: var(--muted); background: rgba(255,255,255,.03); border: 1px solid var(--line); white-space: nowrap; }
+.tblpick button i { width: 10px; height: 10px; border-radius: 50%; background: var(--tc); flex: none; }
+.tblpick button[aria-pressed="true"] { color: var(--ink); border-color: var(--amber); background: color-mix(in srgb, var(--amber) 12%, transparent); }
+.tblpick button small { margin-left: auto; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--amber); }
 .subtabs:not([hidden]) ~ .pane > .pane-title:first-child { display: none; }
 .menu .tabs button[aria-selected="true"] { background: var(--amber); color: #1a0e2b; }
 .pane-lead { margin: -6px 0 14px; color: var(--muted); font-size: .98rem; }
@@ -302,8 +308,9 @@ details.raw summary { cursor: pointer; font-weight: 700; }
 .rules dt { font-weight: 700; color: var(--ink); }
 .rules dd { margin: 0; color: var(--muted); min-width: 0; }
 @media (max-width: 560px) {
-  .menu { padding-block: 0; padding-left: 0; padding-right: 0; }
-  .menu-card { border-radius: 0; height: 100%; border-left: 0; border-right: 0; }
+  .menu { padding-block: 0; padding-left: 0; padding-right: 0; background: var(--card1); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .menu-card { border-radius: 0; height: 100%; border: 0; box-shadow: none; background: linear-gradient(180deg, var(--card1), var(--card2)); }
+  .menu-head { padding-top: calc(10px + env(safe-area-inset-top, 0px)); }
   .menu-head, .menu-body, .menu-foot { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
   .rules dl, .keys-grid { grid-template-columns: 1fr; gap: 2px; } .rules dd { margin-bottom: 6px; } .keys-grid span:nth-child(even) { margin-bottom: 6px; }
 }
@@ -2139,16 +2146,42 @@ function entryOk() {
   cloudSave(); S.entry = null; flushPending(); renderHs(); lastHud = ''; showTab('home');
 }
 function flushPending() { if (CLOUD.pending) { const q = CLOUD.pending; CLOUD.pending = null; cloudHall(q.score, q.lv, true); } }
+const HALL_OF = { nachtfalter: 'halloffame', tiefsee: 'halloffame2', supernova: 'halloffame3', buehnenbrand: 'halloffame4' };
+let hsTbl = TABLE_ID;
+const HS_OTHER = {};   // Bestenlisten anderer Tische: { all, allOk, day, dayOk, dayErr, tAll, tDay, busy, sub }
+function hsOther(t) { return HS_OTHER[t] || (HS_OTHER[t] = { all: [], allOk: false, day: [], dayOk: false, dayErr: false, tAll: 0, tDay: 0 }); }
+function dayUrl(hall) { const d0 = new Date(); d0.setHours(0, 0, 0, 0); return ONLINE.url + '/rest/v1/scores?select=player,n,s,lv,at&tbl=eq.' + hall + '&at=gte.' + encodeURIComponent(d0.toISOString()) + '&order=s.desc&limit=300'; }
+function dayPick(rows, hallRows) { const seen = new Set(), names = new Map(hallRows.map(h => [h.id, h.n])); return cleanHall(rows.filter(v => { const k = String(v.player); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 20)).map(h => Object.assign(h, { n: names.get(h.id) || h.n })); }
+async function loadOther(t, what, force) {
+  const o = hsOther(t), hall = HALL_OF[t], key = what === 'day' ? 'tDay' : 'tAll';
+  if (CLOUD.ready && CLOUD.db && what === 'all') {   // Claude-Artefakt: einmal abonnieren
+    if (o.sub) return; o.sub = true;
+    try { CLOUD.db.collection(hall).orderBy('s', 'desc').limit(20).onSnapshot(q => { o.all = q.docs.map(x => { const v = x.data() || {}; return { id: x.id, n: cleanName(v.n) || '???', s: Math.max(0, Math.floor(+v.s || 0)), lv: Math.max(1, Math.floor(+v.lv || 1)) }; }); o.allOk = true; if (menuOpen() && menuTab === 'hs' && hsTbl === t) renderHs(); }, () => {}); } catch (e) {}
+    return;
+  }
+  if (!CLOUD.web || o['busy' + what] || (!force && Date.now() - o[key] < 15000)) return;
+  o['busy' + what] = true; o[key] = Date.now();
+  try {
+    if (what === 'all') {
+      const r = await fetch(ONLINE.url + '/rest/v1/bestenliste?select=player,n,s,lv&tbl=eq.' + hall + '&order=s.desc&limit=20', { headers: webHeaders() });
+      if (r.ok) { o.all = cleanHall(await r.json()); o.allOk = true; }
+    } else {
+      const r = await fetch(dayUrl(hall), { headers: webHeaders() });
+      if (r.ok) { o.day = dayPick(await r.json(), o.all); o.dayOk = true; o.dayErr = false; } else o.dayErr = true;
+    }
+  } catch (e) { if (what === 'day') o.dayErr = true; }
+  o['busy' + what] = false;
+  if (menuOpen() && menuTab === 'hs' && hsTbl === t) renderHs();
+}
+function otherDevice(t) { try { const st = JSON.parse(localStorage.getItem(t + '-hs') || 'null'); if (Array.isArray(st)) return st.filter(x => x && typeof x.s === 'number' && !DEFAULT_HS.some(([n, v]) => n === x.n && v === x.s)).slice(0, 5); } catch (e) {} return []; }
 let hsView = 'today', dayRows = [], dayBusy = false, dayLast = 0, dayErr = false;
 async function webLoadDay(force) {
   if (!CLOUD.web || dayBusy || (!force && Date.now() - dayLast < 15000)) return;
   dayBusy = true; dayLast = Date.now();
   try {
-    const d0 = new Date(); d0.setHours(0, 0, 0, 0);
-    const r = await fetch(ONLINE.url + '/rest/v1/scores?select=player,n,s,lv,at&tbl=eq.' + HALL + '&at=gte.' + encodeURIComponent(d0.toISOString()) + '&order=s.desc&limit=300', { headers: webHeaders() });
+    const r = await fetch(dayUrl(HALL), { headers: webHeaders() });
     if (r.ok) {
-      const seen = new Set(), names = new Map(CLOUD.hall.map(h => [h.id, h.n]));
-      dayRows = cleanHall((await r.json()).filter(v => { const k = String(v.player); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 20)).map(h => Object.assign(h, { n: names.get(h.id) || h.n }));
+      dayRows = dayPick(await r.json(), CLOUD.hall);
       dayErr = false;
     } else dayErr = true;
   } catch (e) { dayErr = true; }
@@ -2166,20 +2199,27 @@ function renderHs() {
   if (CLOUD.hallOn) views.push(['all', 'Alltime']);
   views.push(['device', 'Dieses Gerät']);
   const want = hsView; let hsCur = views.some(v => v[0] === want) ? want : views[0][0];
-  if (CLOUD.web) { webLoad(); if (hsCur === 'today') webLoadDay(); }
+  const here = hsTbl === TABLE_ID, tName = TBL_NAME[hsTbl] || TNAME, o = here ? null : hsOther(hsTbl);
+  if (here) { if (CLOUD.web) { webLoad(); if (hsCur === 'today') webLoadDay(); } }
+  else { if (CLOUD.web || CLOUD.ready) loadOther(hsTbl, 'all'); if (CLOUD.web && hsCur === 'today') loadOther(hsTbl, 'day'); }
   const titles = { today: 'Bestenliste Heute', all: 'Bestenliste Alltime', device: 'Bestenliste auf diesem Gerät' };
   const notes = {
-    today: 'Die besten Spiele von heute auf dem Tisch ' + TNAME + ', ein Eintrag pro Gerät. Um Mitternacht beginnt eine neue Runde.',
+    today: 'Die besten Spiele von heute auf dem Tisch ' + tName + ', ein Eintrag pro Gerät. Um Mitternacht beginnt eine neue Runde.',
     all: CLOUD.web ? 'Bester Wert pro Gerät seit Beginn, für alle sichtbar.' : 'Bester Wert pro Person, für alle sichtbar, die dieses Spiel öffnen.' + (CLOUD.canWrite ? '' : ' Mit deiner Freigabe kannst du hier nur lesen.'),
     device: CLOUD.ready ? 'Gesichert in deinem Claude-Konto.' : 'Nur in diesem Browser gespeichert.'
   };
   let body = '';
-  if (hsCur === 'today') body = dayErr && !dayRows.length ? '<p class="empty">Die Liste konnte gerade nicht geladen werden.</p>' : rankList(dayRows, CLOUD.uid, dayLast ? 'Heute hat noch niemand gespielt. Dein nächstes Spiel steht ganz oben.' : 'Lädt …');
-  else if (hsCur === 'all') body = rankList(CLOUD.hall, CLOUD.uid, 'Noch keine Einträge. Dein nächstes Spiel kommt hier hinein.');
-  else body = rankList(hiscores.map(h => Object.assign({}, h, { lv: 0 })), null, 'Noch keine Spiele auf diesem Gerät.');
+  const dRows = here ? dayRows : o.day, dErr = here ? dayErr : o.dayErr, dDone = here ? dayLast && !dayBusy : o.dayOk || o.dayErr;
+  const aRows = here ? CLOUD.hall : o.all, aDone = here ? true : o.allOk;
+  const meId = CLOUD.uid;
+  if (hsCur === 'today') body = dErr && !dRows.length ? '<p class="empty">Die Liste konnte gerade nicht geladen werden.</p>' : rankList(dRows, meId, dDone ? 'Heute hat auf ' + esc(tName) + ' noch niemand gespielt.' : 'Lädt …');
+  else if (hsCur === 'all') body = rankList(aRows, meId, aDone ? 'Noch keine Einträge auf ' + esc(tName) + '.' : 'Lädt …');
+  else body = rankList((here ? hiscores : otherDevice(hsTbl)).map(h => Object.assign({}, h, { lv: 0 })), null, 'Noch keine Spiele auf ' + esc(tName) + ' auf diesem Gerät.');
+  const pick = `<div class="tblpick" role="group" aria-label="Tisch wählen">${Object.keys(TBL_NAME).map(t => `<button data-hst="${t}" class="tc-${t}" aria-pressed="${t === hsTbl}"><i></i>${TBL_NAME[t]}${t === TABLE_ID ? '<small>aktiv</small>' : ''}</button>`).join('')}</div>`;
   pane.innerHTML = `<div class="hs-head"><h2 class="pane-title">${titles[hsCur]}</h2>${views.length > 1 ? `<div class="subtabs inline" role="group" aria-label="Bestenliste wählen">${views.map(([k, l]) => `<button data-hsv="${k}" aria-pressed="${k === hsCur}">${l}</button>`).join('')}</div>` : ''}</div>
-    <p class="pane-lead">${esc(TNAME)}${playerTag ? ' · du spielst als <b>' + esc(playerTag) + '</b>' : ' · Namen unter Mehr → Einstellungen festlegen'}</p>${body}<p class="note">${notes[hsCur]}</p>`;
-  pane.querySelectorAll('[data-hsv]').forEach(b => b.onclick = () => { hsView = b.dataset.hsv; if (hsView === 'today') webLoadDay(true); renderHs(); });
+    ${pick}<p class="pane-lead">${esc(tName)}${playerTag ? ' · du spielst als <b>' + esc(playerTag) + '</b>' : ' · Namen unter Mehr → Einstellungen festlegen'}</p>${body}<p class="note">${notes[hsCur]}</p>`;
+  pane.querySelectorAll('[data-hsv]').forEach(b => b.onclick = () => { hsView = b.dataset.hsv; if (hsView === 'today') { if (hsTbl === TABLE_ID) webLoadDay(true); else loadOther(hsTbl, 'day', true); } renderHs(); });
+  pane.querySelectorAll('[data-hst]').forEach(b => b.onclick = () => { hsTbl = b.dataset.hst; renderHs(); });
 }
 renderHs();
 
