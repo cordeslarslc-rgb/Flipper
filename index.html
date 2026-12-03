@@ -416,10 +416,15 @@ details.raw summary { cursor: pointer; font-weight: 700; }
         <dt class="only3">Sternenkarte</dt><dd class="only3">Acht Planeten, jeder hat sein eigenes Ziel: Merkur (25 Spinner-Drehungen), Venus (6 Schild-Treffer), Erde (2 Lift-Fahrten), Mars (3× Gravitron), Jupiter (2 Orbits), Saturn (4 Reaktor-Treffer), Uranus (Fallziele komplett), Neptun (6 Buchstaben). Die Karte bleibt über alle Kugeln erhalten. Alle acht: SUPERNOVA mit 150.000 Punkten, Raketenstart und 4-Kugel-Multiball.</dd>
         <dt class="only5">Minenbahn</dt><dd class="only5">Eingang links, blinkender Pfeil. Die Kugel springt in die Lore und fährt auf Holzschienen quer über den Tisch bis in die rechte Inlane. 1.500 Punkte, im Multiball Jackpot. Zu schwache Schüsse rollen zurück.</dd>
         <dt class="only5">Goldmine</dt><dd class="only5">Rechts durch den Spinner nach oben in den Stollen. 5.000 Punkte, danach saust die Kugel durch die Goldwasch-Rinne zum oberen rechten Flipper. Jede zweite Fahrt holt einen Banditen in die Stadt, jede dritte gibt eine Goldader (Bonus ×). Hier holst du den Hurry-Up ab.</dd>
-        <dt class="only5">Duell</dt><dd class="only5">Der Bandit steigt in der Mitte aus dem Boden. Nach „3, 2, 1, Zieh!“ hast du 8 Sekunden, um ihn zu treffen: 15.000, 30.000, 45.000 … pro gewonnenem Duell. Wer zu früh schießt, verschenkt Punkte.</dd>
+        <dt class="only5">Schnellziehen</dt><dd class="only5">Bei jeder zweiten Fahrt in die Goldmine bleibt die Kugel im Stollen und der Bandit steht dir gegenüber. Warte auf „ZIEH!“ und drück dann so schnell wie möglich einen Flipper-Knopf. Je schneller, desto mehr: bis 50.000 Punkte, die Reaktionszeit steht auf dem Display. Zu früh oder zu langsam: Der Bandit flieht und du musst ihn mit der Kugel treffen.</dd>
+        <dt class="only5">Duell</dt><dd class="only5">Der geflohene Bandit steigt in der Mitte aus dem Boden. Nach „3, 2, 1, Zieh!“ hast du 8 Sekunden, um ihn mit der Kugel zu treffen: 15.000, 30.000, 45.000 … pro gewonnenem Duell.</dd>
+        <dt class="only5">Revolver-Schuss</dt><dd class="only5">Landet die Kugel im Saloon, wird sie in den Revolver geladen. Eine Ziellinie schwenkt über den Tisch – du drückst einen Flipper-Knopf und die Kugel wird genau in diese Richtung abgefeuert. Nach 4 Sekunden geht der Schuss von allein los.</dd>
+        <dt class="only5">Meisterschuss</dt><dd class="only5">Triffst du mit dem Revolver-Schuss direkt die Dampflok, den Banditen, das Dynamit, die Goldmine oder die Minenbahn: 10.000 Punkte, jeder weitere Meisterschuss mehr (bis 40.000).</dd>
+        <dt class="only5">Goldnuggets</dt><dd class="only5">Überall auf dem Spielfeld tauchen leuchtende Nuggets auf und verschwinden nach einer Weile wieder. Einfach drüberrollen: 2.000 Punkte. Acht Nuggets füllen den Goldsack: 25.000 und Bonus ×.</dd>
+        <dt class="only5">Staubsturm</dt><dd class="only5">Ab und zu zieht ein Sandsturm über den Tisch. 15 Sekunden lang drückt Wind die Kugel zur Seite, nach der Hälfte dreht er. Dafür regnet es Nuggets und jedes zählt dreifach. Überstehen bringt 10.000.</dd>
         <dt class="only5">Dampflok</dt><dd class="only5">Fährt mit Goldwagen quer über das Feld und pfeift an jeder Wende. Jeder Treffer 2.500 Punkte, beim sechsten gibt es den Zugüberfall mit 25.000 und Hurry-Up.</dd>
         <dt class="only5">Dynamit</dt><dd class="only5">Die TNT-Kiste oben in der Mitte dreimal treffen oder alle drei Rollover-Lichter holen: Die Lunte brennt, nach drei Sekunden fliegt alles in die Luft. Die Druckwelle schleudert jede Kugel in der Nähe weg. 25.000 Punkte, im Multiball 40.000.</dd>
-        <dt class="only5">Saloon und Revolver</dt><dd class="only5">Das Loch links ist der Saloon. Über ihm dreht sich die Revolvertrommel: Jede gesperrte Kugel ist eine Patrone. Zwei Patronen starten den Showdown-Multiball.</dd>
+        <dt class="only5">Saloon und Revolver</dt><dd class="only5">Das Loch links ist der Saloon. Jede gesperrte Kugel ist eine Patrone in der Revolvertrommel. Zwei Patronen starten den Showdown-Multiball. Sonst feuerst du die Kugel mit dem Revolver-Schuss selbst wieder ab.</dd>
         <dt class="only5">Goldader</dt><dd class="only5">Die Lampen unter der Bahn zeigen, wie viel Gold du geschürft hast. Mine, Zug, Duell und Dynamit bringen am meisten. Bei 100 % startet der Goldrausch: 3 Kugeln, Goldmine 25.000, Zug 10.000 pro Treffer.</dd>
         <dt class="only4">Drahtrampe</dt><dd class="only4">Eingang links, blinkender Pfeil. Die Kugel fährt auf Drahtschienen quer über den ganzen Tisch und landet in der rechten Inlane. 1.500 Punkte, im Multiball Jackpot. Zu schwache Schüsse rollen zurück.</dd>
         <dt class="only4">Die Kiste</dt><dd class="only4">Rechts durch den Spinner nach oben in die Holzkiste. Der Deckel springt auf und Volt, der Verstärker-Roboter, fährt heraus. Danach rollt die Kugel über die zweite Drahtrampe zurück zum oberen rechten Flipper. 5.000 Punkte, jede dritte Kiste Bonus-Multiplikator +1 und ein Solo. Hier sperrst du Kugeln, holst den Hurry-Up ab und im Multiball 15.000er-Jackpots.</dd>
@@ -735,6 +740,7 @@ const S = {
   superLit: false, mode: null, modesDone: [0, 0, 0, 0], combo: { n: 0, t: -9 }, skill: -1, skillUntil: 0,
   endBonus: 0, credits: 0, entry: null, planets: [0, 0, 0, 0, 0, 0, 0, 0], pcount: [], hype: 0, stageMB: false, kisteN: 0,
   trainX: 200, trainT: 0, trainV: 0, trainDir: 1, trainHits: 0, trainCool: 0, duel: null, duels: 0, tnt: 0, fuse: 0, blast: 0,
+  aim: null, qd: null, nug: [], nugN: 0, nugCD: 3, storm: null, wind: 0, stormNext: 60, shotUntil: 0, tricks: 0,
 };
 const LV = () => LEVELS[S.level];
 let balls = [];
@@ -1052,7 +1058,8 @@ function newGame() {
   Object.assign(S, { score: 0, ballNo: 1, mult: 1, over: false, level: 0, round: 1, prog: { ramps: 0, mb: 0, bumps: 0, lanes: 0, falter: 0 },
     lockLit: false, locks: 0, kickback: true, falter: [0, 0, 0, 0, 0, 0], falterDone: 0, extraLit: false, extraBalls: 0,
     superLit: false, mode: null, modesDone: [0, 0, 0, 0], combo: { n: 0, t: -9 }, endBonus: 0, multiball: false, wizard: false, saveUntil: 0, hurry: null, hurryCount: 0, depth: 0, diveStage: 0, krakenMB: false, planets: [0, 0, 0, 0, 0, 0, 0, 0], pcount: [], novaMB: false, hype: 0, stageMB: false, kisteN: 0, dives: 0,
-    trainX: 200, trainT: 0, trainV: 0, trainDir: 1, trainHits: 0, trainCool: 0, duel: null, duels: 0, tnt: 0, fuse: 0, blast: 0 });
+    trainX: 200, trainT: 0, trainV: 0, trainDir: 1, trainHits: 0, trainCool: 0, duel: null, duels: 0, tnt: 0, fuse: 0, blast: 0,
+    aim: null, qd: null, nug: [], nugN: 0, nugCD: 3, storm: null, wind: 0, stormNext: S.time + 55, shotUntil: 0, tricks: 0 });
   VOLT.pop = 0; VOLT.solo = 0; SHARK.hits = 0; SHIELD.hits = 0; KERN.hits = 0; S.saveMag = 0; S.gateUntil = 0;
   rollovers.forEach(r => r.lit = false); resetTargets();
   G = newG(); lastGame = null; $('menu').hidden = true; S.paused = false; hideTip();
@@ -1338,7 +1345,7 @@ function mineIn(b) {
   if (S.hurry) { collectHurry(); return; }
   if (S.multiball) { const j = S.stageMB || S.wizard ? 25000 : 15000; add(j); stat('jackpots'); FX.moth(1); dmdFlash(1.5); say('MINEN-JACKPOT! ' + fmt(j * (S.wizard ? 3 : 1)), 2); voice('Jackpot!'); jingle([784, 988, 1175, 1568], 80); return; }
   if (modeIs('spinner')) { add(15000); modeScore(15000); }
-  if (!S.duel && S.kisteN % 2 === 0) { say('EIN BANDIT IN DER STADT!', 2); voice('Ein Bandit in der Stadt!'); later(1.8, startDuel); return; }
+  if (!S.duel && !S.qd && S.kisteN % 2 === 0) { startQuickDraw(b); return; }
   if (S.kisteN % 3 === 0) { if (S.mult < 5) S.mult++; say('GOLDADER! BONUS ×' + S.mult, 2); voice('Goldader!'); jingle([659, 784, 988, 1319], 70); hype(6); }
   else say('GOLDMINE! +5.000', 1.6, true);
 }
@@ -1358,7 +1365,7 @@ function collideTrain(b) {
     const rvx = b.vx - S.trainV, vn = rvx * nx + b.vy * ny;
     if (vn < 0) {
       b.vx -= 1.6 * vn * nx; b.vy -= 1.6 * vn * ny; b.vx += nx * 150 + S.trainV * .4; b.vy += ny * 150;
-      if (!S.trainCool) trainHit();
+      if (!S.trainCool) { trainHit(); trick('DAMPFLOK'); }
     }
   }
 }
@@ -1403,7 +1410,7 @@ function collideTNT(b) {
   if (d >= m || d === 0) return;
   nx /= d; ny /= d; b.x = TNT.x + nx * m; b.y = TNT.y + ny * m;
   const vn = b.vx * nx + b.vy * ny;
-  if (vn < 0) { b.vx -= 1.5 * vn * nx; b.vy -= 1.5 * vn * ny; if (-vn > 100 && S.time - (TNT.last || -9) > .4) { TNT.last = S.time; tntCharge(true); } }
+  if (vn < 0) { b.vx -= 1.5 * vn * nx; b.vy -= 1.5 * vn * ny; if (-vn > 100 && S.time - (TNT.last || -9) > .4) { TNT.last = S.time; tntCharge(true); trick('DYNAMIT'); } }
 }
 function tntCharge(hit) {
   if (S.over || S.tilted || S.fuse > 0) return;
@@ -1423,6 +1430,86 @@ function explode() {
   for (let i = 0; i < 6; i++) FX.sparks(TNT.x + (Math.random() - .5) * 40, TNT.y + (Math.random() - .5) * 40, i % 2 ? 0xffd23f : 0xff5a2a, 22);
   const p = S.multiball ? 40000 : 25000; add(p); bonus(5000); hype(10);
   say('KABUMM! +' + fmt(p * (S.wizard ? 3 : 1)), 2.4); voice('Kabumm!'); jingle([196, 262, 330, 392, 523], 70);
+}
+
+// ---- Revolver-Schuss: Kugel im Saloon, Lauf schwenkt, Flipper drückt ab
+const aimAngle = () => -1.5 + 1.1 * Math.sin((S.aim ? S.aim.t : 0) * 2.1);
+function startAim(b) {
+  b.aimed = 1; b.hold = S.time + 4.5; S.aim = { t: 0 };
+  say('ZIELEN! Flipper = Feuer', 1.8); voice('Zielen und Feuer!'); SFX.clang();
+}
+function fireAim(b) {
+  const a = aimAngle(); S.aim = null; b.aimed = 0; b.hold = 0; b.noSaucer = S.time + 1.2;
+  b.x = SAUCER.x + Math.cos(a) * 17; b.y = SAUCER.y + Math.sin(a) * 17; b.vx = Math.cos(a) * 1550; b.vy = Math.sin(a) * 1550;
+  S.shotUntil = S.time + 1.6; WW.revSpin = .35; WW.muzzle = 1; SFX.gun(); FX.shake(.35); FX.sparks(b.x, b.y, 0xffd080, 20);
+}
+function trick(what) {
+  if (!T5 || S.time > S.shotUntil) return;
+  S.shotUntil = 0; S.tricks++; const p = 10000 * Math.min(4, S.tricks); add(p); bonus(2000); hype(5); dmdFlash(1); WW.flash = .6;
+  say('MEISTERSCHUSS: ' + what + '! +' + fmt(p * (S.wizard ? 3 : 1)), 2.2); voice('Meisterschuss!'); jingle([784, 1047, 1319, 1568], 60);
+}
+// ---- Schnellziehen: Reaktionsduell gegen den Banditen
+function startQuickDraw(b) {
+  b.hold = S.time + 30; b.qd = 1; S.qd = { ph: 0, t: 2.2 + Math.random() * 2.6 };
+  say('SCHNELLZIEHEN! Warte auf „ZIEH!“', 2.2); voice('Schnellziehen. Nicht zu früh!'); SFX.clang();
+}
+function qdRelease() { const kb = balls.find(b => b.qd); if (kb) { kb.qd = 0; kb.hold = S.time + .9; } }
+function qdStep(h) {
+  const Q = S.qd; Q.t -= h;
+  if (Q.ph === 0 && Q.t <= 0) { Q.ph = 1; Q.t = 1.1; Q.t0 = S.time; say('ZIEH!!!', 1.2); voice('Zieh!'); tone(1568, .18, 'square', .06); tone(2093, .18, 'square', .04); WW.flash = .5; }
+  else if (Q.ph === 1 && Q.t <= 0) qdLose('ZU LANGSAM!');
+  else if (Q.ph === 2 && Q.t <= 0) S.qd = null;
+}
+function qdLose(m) {
+  S.qd = { ph: 2, t: 1.4, win: 0 }; SFX.gun(); FX.shake(.3); say(m + ' Der Bandit flieht – triff ihn!', 2.2); qdRelease(); later(1.2, startDuel);
+}
+function qdWin(r) {
+  const ms = Math.round(r * 1000), p = Math.max(10000, Math.round((50000 - r * 70000) / 500) * 500);
+  S.qd = { ph: 2, t: 1.6, win: 1 }; S.duels++; stat('duels'); add(p); bonus(5000); hype(10);
+  WW.revSpin = 1.5; WW.muzzle = 1; FX.moth(1); FX.shake(.7); dmdFlash(1.4); SFX.gun(); FX.sparks(205, 252, 0xffe08a, 40);
+  say(ms + ' MS! SCHNELLER ALS DER BANDIT! +' + fmt(p * (S.wizard ? 3 : 1)), 2.6); voice(ms < 300 ? 'Blitzschnell!' : 'Getroffen!'); jingle([523, 659, 784, 1047, 1319], 70);
+  qdRelease();
+}
+function wwPress() {
+  if (S.aim) { const b = balls.find(q => q.aimed && q.hold); if (b) { fireAim(b); return true; } S.aim = null; }
+  const Q = S.qd; if (!Q) return false;
+  if (Q.ph === 0) qdLose('ZU FRÜH!');
+  else if (Q.ph === 1) { const r = S.time - Q.t0; if (r < .6) qdWin(r); else qdLose('ZU LANGSAM!'); }
+  return true;
+}
+// ---- Goldnuggets: tauchen auf dem Spielfeld auf, drüberrollen sammelt sie
+const NUG_SPOTS = [[130, 430], [250, 430], [190, 395], [100, 500], [278, 505], [190, 540], [150, 355], [235, 345], [300, 290], [120, 265], [165, 190], [280, 205], [320, 380], [70, 420], [190, 470], [235, 120]];
+function nugStep(h) {
+  const st = S.storm && S.storm.ph === 1;
+  S.nug = S.nug.filter(n => (n.t -= h) > 0);
+  S.nugCD -= h;
+  if (S.nugCD <= 0 && S.launched && S.nug.length < (st ? 4 : 2)) {
+    S.nugCD = st ? 1.4 : 4 + Math.random() * 3;
+    const free = NUG_SPOTS.filter(p => !S.nug.some(n => Math.hypot(n.x - p[0], n.y - p[1]) < 60) && !balls.some(b => Math.hypot(b.x - p[0], b.y - p[1]) < 50));
+    if (free.length) { const p = free[Math.floor(Math.random() * free.length)]; S.nug.push({ x: p[0], y: p[1], t: st ? 9 : 14 }); }
+  }
+}
+function nugCheck(b) {
+  for (let i = 0; i < S.nug.length; i++) {
+    const n = S.nug[i]; if (Math.hypot(b.x - n.x, b.y - n.y) > 15) continue;
+    S.nug.splice(i, 1); S.nugN++; const st = S.storm && S.storm.ph === 1, p = st ? 6000 : 2000;
+    add(p); bonus(500); hype(2); SFX.clink(); tone(1760, .07, 'triangle', .05); FX.sparks(n.x, n.y, 0xffd23f, 22); popup(n.x, n.y - 10, '+' + fmt(p), st, 1.2);
+    if (S.nugN % 8 === 0) { add(25000); if (S.mult < 5) S.mult++; dmdFlash(1); say('GOLDSACK VOLL! +25.000 · BONUS ×' + S.mult, 2.2); voice('Goldsack voll!'); jingle([659, 880, 1047, 1319], 70); }
+    else say('NUGGET ' + (S.nugN % 8) + '/8', .9, true);
+    return;
+  }
+}
+// ---- Staubsturm: Wind drückt die Kugel zur Seite, Nuggets zählen dreifach
+function stormStep(h) {
+  if (!S.storm) {
+    if (S.launched && !S.multiball && !S.qd && !S.aim && S.time > S.stormNext) { S.storm = { ph: 0, t: 2.6, dir: Math.random() < .5 ? -1 : 1 }; say('STAUBSTURM ZIEHT AUF!', 2.4); voice('Achtung, Staubsturm!'); SFX.hiss(); }
+    S.wind = 0; return;
+  }
+  const St = S.storm; St.t -= h;
+  if (St.ph === 0) { S.wind = 0; if (St.t <= 0) { St.ph = 1; St.t = 15; S.nugCD = .3; say('STAUBSTURM! Nuggets ×3', 2); } return; }
+  const half = St.t > 7.5; if (!half && !St.flip) { St.flip = 1; say('DER WIND DREHT!', 1.4, true); SFX.hiss(); }
+  S.wind = St.dir * (half ? 1 : -1) * (190 + 140 * Math.sin(S.time * 1.8) + 60 * Math.sin(S.time * 5.3)) * Math.min(1, (15 - St.t) / 1.2, St.t / 1.2);
+  if (St.t <= 0) { S.storm = null; S.wind = 0; S.stormNext = S.time + 75 + Math.random() * 45; add(10000); say('STURM ÜBERSTANDEN! +10.000', 2); jingle([523, 659, 784], 80); }
 }
 function startHurry() {
   if (S.over || S.multiball || S.hurry) return;
@@ -1467,7 +1554,7 @@ function startWizard() {
 }
 function startMultiball(total = 3) {
   stat('multiballs');
-  if (T5) { S.duel = null; WW.revSpin = 2; }
+  if (T5) { S.duel = null; S.qd = null; qdRelease(); WW.revSpin = 2; if (S.storm) { S.storm = null; S.wind = 0; S.stormNext = S.time + 40; } }
   if (T3) rocketGo();
   S.multiball = true; S.hurry = null; S.saveUntil = S.time + 12; FX.moth(1); S.lockLit = false; S.locks = 0; resetTargets(); progress('mb');
   if (!S.wizard) { say(T5 && !S.stageMB ? 'SHOWDOWN!' : 'MULTIBALL!', 2.5); dmdFlash(2); voice('Multiball!'); jingle([523, 659, 784, 1047], 110); FX.shake(0.6); }
@@ -1516,7 +1603,7 @@ function collideSeg(b, s) {
     if (s.kick && -vn > 80) { b.vx += nx * s.kick; b.vy += ny * s.kick; if (!b.z) b.vz = 2.2; FX.sling(s, cx, cy); add(50); bonus(50); SFX.sling(); }
     else if (-vn > 350 && (s.kind === 'wall' || s.kind === 'post')) SFX.click(-vn);
     if (s.kind === 'target' && -vn > 120) hitTarget(s, cx, cy);
-    if (s.kind === 'bandit' && -vn > 60) banditHit(cx, cy);
+    if (s.kind === 'bandit' && -vn > 60) { const was = S.duel && S.duel.ph === 1; banditHit(cx, cy); if (was) trick('BANDIT'); }
     if (s.kind === 'drum' && -vn > 90 && S.time - (s.last || -9) > .3) { s.last = S.time; drumHit(cx, cy); }
     if (s.kind === 'standup' && -vn > 90 && S.time - (s.last || -9) > .4) { s.last = S.time; s.flash = 1; hitStandup(s, cx, cy); }
   }
@@ -1590,12 +1677,12 @@ function step(h) {
   if (S.mode) { S.mode.t -= h; if (S.mode.t <= 0) endMode(); }
   if (T2) sharkStep(h);
   if (T3) { shieldStep(h); DGATE.up = DGATE2.up = S.time < (S.gateUntil || 0); }
-  if (T5) { trainStep(h); duelStep(h); if (S.fuse > 0) { S.fuse -= h; if (S.fuse <= 0) { S.fuse = 0; explode(); } } S.blast = Math.max(0, S.blast - h * .5); }
+  if (T5) { trainStep(h); duelStep(h); if (S.aim) S.aim.t += h; if (S.qd) qdStep(h); nugStep(h); stormStep(h); if (S.fuse > 0) { S.fuse -= h; if (S.fuse <= 0) { S.fuse = 0; explode(); } } S.blast = Math.max(0, S.blast - h * .5); }
   if (S.hurry) { S.hurry.t -= h; S.hurry.v = 15000 + 60000 * Math.max(0, S.hurry.t) / 20; if (S.hurry.t <= 0) { S.hurry = null; say('Hurry-Up verpasst', 1.5, true); } }
 
   for (const b of balls) {
     if (b.hold) {
-      if (S.time >= b.hold && !b.locked) { if (T3 && releaseT3(b)) continue; if (TK && b.kiste) { b.kiste = 0; b.hold = 0; b.wire = { d: 0, v: 5 }; SFX.eject(); FX.shake(.15); continue; } b.hold = 0; b.noSaucer = S.time + .8; b.x = SAUCER.x - 4; b.y = SAUCER.y + 10; b.vx = -50 + Math.random() * 30; b.vy = 170; SFX.eject(); FX.shake(.15); }
+      if (S.time >= b.hold && !b.locked) { if (T3 && releaseT3(b)) continue; if (T5 && !b.kiste && !b.aimed && !S.multiball && !S.tilted) { startAim(b); continue; } if (T5 && b.aimed) { fireAim(b); continue; } if (TK && b.kiste) { b.kiste = 0; b.hold = 0; b.wire = { d: 0, v: 5 }; SFX.eject(); FX.shake(.15); continue; } b.hold = 0; b.noSaucer = S.time + .8; b.x = SAUCER.x - 4; b.y = SAUCER.y + 10; b.vx = -50 + Math.random() * 30; b.vy = 170; SFX.eject(); FX.shake(.15); }
       continue;
     }
     if (b.fun) {
@@ -1624,6 +1711,7 @@ function step(h) {
     if (b.vz || b.z > 0) { b.vz -= 28 * h; b.z += b.vz * h; if (b.z <= 0) { b.z = 0; b.vz = Math.abs(b.vz) > .9 ? -b.vz * .35 : 0; } }
     b.py = b.y;
     b.vy += 950 * h;
+    if (T5 && S.wind && b.x < 352) b.vx += S.wind * (b.y > 560 ? .35 : 1) * h;
     const sp = Math.hypot(b.vx, b.vy);
     if (sp > 2200) { b.vx *= 2200 / sp; b.vy *= 2200 / sp; }
     b.x += b.vx * h; b.y += b.vy * h;
@@ -1632,10 +1720,10 @@ function step(h) {
     for (const bp of bumpers) collideBumper(b, bp);
     if (T2) collideShark(b);
     if (T3) { collideShield(b); collideKern(b); }
-    if (T5) { collideTrain(b); collideTNT(b); }
+    if (T5) { collideTrain(b); collideTNT(b); if (S.nug.length) nugCheck(b); }
     for (const f of flips) collideFlip(b, f);
 
-    if ((T1 || TK) && b.x > 24 && b.x < 98 && b.y > 245 && b.y < 285 && b.vy < -150) { enterRamp(b); continue; }
+    if ((T1 || TK) && b.x > 24 && b.x < 98 && b.y > 245 && b.y < 285 && b.vy < -150) { enterRamp(b); trick('MINENBAHN'); continue; }
     if (T2) {   // Drehscheibe: zieht die Kugel mit und schleudert sie herum
       const dx = b.x - DISC.x, dy = b.y - DISC.y, d = Math.hypot(dx, dy);
       if (d < DISC.r && d > 1) {
@@ -1650,7 +1738,7 @@ function step(h) {
     if (b.x > SPIN.x1 && b.x < SPIN.x2 && (b.py - SPIN.y) * (b.y - SPIN.y) <= 0 && b.py !== b.y) {
       SPIN.w += -b.vy / 22; SFX.spin();
     }
-    if (b.x > 300 && b.x < 352 && b.y > 192 && b.y < 228 && b.vy < -200) { if (TK) { if (S.time > (b.noKiste || 0)) { if (T5) mineIn(b); else kisteIn(b); continue; } } else if (!T3) { if (T2) enterRamp(b); else enterFunnel(b); continue; } }
+    if (b.x > 300 && b.x < 352 && b.y > 192 && b.y < 228 && b.vy < -200) { if (TK) { if (S.time > (b.noKiste || 0)) { if (T5) { mineIn(b); trick('GOLDMINE'); } else kisteIn(b); continue; } } else if (!T3) { if (T2) enterRamp(b); else enterFunnel(b); continue; } }
     if (b.x < 44 && b.y > 600 && b.y < 665 && S.kickback && !S.tilted) {
       stat('kickbacks'); S.kickback = false; b.vx = 25; b.vy = -1450; b.x = KICK.x; KICK.fire = 1; say('KICKBACK!', 1.4, true); SFX.kick(); FX.shake(.3);
     }
@@ -1707,7 +1795,7 @@ function endBall() {
   const eb = S.tilted ? 0 : S.endBonus * S.mult;
   S.score += eb;
   say(S.tilted ? 'BONUS VERFALLEN' : 'BONUS ' + fmt(S.endBonus) + ' × ' + S.mult, 2.2, true);
-  S.duel = null; S.fuse = 0;
+  S.duel = null; S.fuse = 0; S.aim = null; S.qd = null; S.nug = []; if (S.storm) { S.storm = null; S.stormNext = S.time + 60; } S.wind = 0;
   S.mode = null; S.hurry = null; S.krakenMB = false; S.novaMB = false; S.stageMB = false; S.multiball = false; S.wizard = false; S.superLit = false; S.endBonus = 0; S.mult = 1;
   if (S.extraBalls > 0) { S.extraBalls--; serve(); sayLater('NOCHMAL SCHIESSEN!', 2300, 2, false); return; }
   if (S.ballNo >= S.balls) { gameOver(); return; }
@@ -2215,8 +2303,8 @@ function renderHome() {
   const st = menuState(), avg = LIFE.games ? LIFE.total / LIFE.games : 0;
   let h = '';
   if (st === 'start') {
-    h = T5 ? `<div class="hero"><p class="eyebrow">Tisch Goldrausch · Wilder Westen · Dampflok · Duell · Dynamit</p><h2>Zieh, Cowboy!</h2>
-      <p>Eine Minenbahn mit echter Lore, eine Goldmine mit Wasch-Rinne, eine Dampflok, die quer über den Tisch fährt, ein Bandit, der zum Duell aus dem Boden steigt, und eine Kiste Dynamit, die alles wegsprengt. Schürf genug Gold für den Goldrausch und überleb den High Noon.</p></div>`
+    h = T5 ? `<div class="hero"><p class="eyebrow">Tisch Goldrausch · Revolver-Schuss · Schnellziehen · Staubsturm</p><h2>Zieh, Cowboy!</h2>
+      <p>Hier spielst du anders: Du zielst die Kugel selbst mit dem Revolver, gewinnst Duelle mit deiner Reaktionszeit, jagst Goldnuggets, die überall auftauchen, und kämpfst gegen den Staubsturm, der die Kugel zur Seite drückt. Dazu eine Minenbahn mit echter Lore, eine Goldmine mit Wasch-Rinne, eine Dampflok, die quer über den Tisch fährt, ein Bandit, der zum Duell aus dem Boden steigt, und eine Kiste Dynamit, die alles wegsprengt. Schürf genug Gold für den Goldrausch und überleb den High Noon.</p></div>`
       : T4 ? `<div class="hero"><p class="eyebrow">Tisch Bühnenbrand · Zwei Drahtrampen · Holzkiste · Bühne</p><h2>Bühne frei!</h2>
       <p>Zwei Drahtrampen, eine Holzkiste mit dem Roboter Volt, Stern-Bumper, jede Menge Pfeil-Lampen und eine Bühne mit Schlagzeug und Scheinwerfern. Heiz das Publikum an bis zum Stagediving und spiel die Setliste für das Stadion-Finale.</p></div>`
       : T3 ? `<div class="hero"><p class="eyebrow">Tisch Supernova · 2 Ebenen · 6 Flipper · Magnete</p><h2>Countdown läuft!</h2>
@@ -2785,6 +2873,9 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
     if (S.hurry) return ['HURRY-UP ' + fmt(S.hurry.v) + ' ' + Math.ceil(S.hurry.t), fmt(S.score)];
     if (S.mode) return [MODES[S.mode.i].name.toUpperCase() + ' ' + Math.ceil(S.mode.t), fmt(S.score)];
     if (S.wizard) return [WIZ.toUpperCase() + ' ×3', fmt(S.score)];
+    if (T5 && S.qd && S.qd.ph < 2) return S.qd.ph ? ['ZIEH!!!', 'JETZT!'] : ['SCHNELLZIEHEN', 'WARTE ...'];
+    if (T5 && S.aim) return ['ZIELEN', 'FLIPPER = FEUER'];
+    if (T5 && S.storm) return [S.storm.ph ? 'STAUBSTURM ' + Math.ceil(S.storm.t) : 'STURM ZIEHT AUF', fmt(S.score)];
     if (T5 && S.duel && S.duel.ph === 1) return ['ZIEH! ' + Math.ceil(S.duel.t), fmt(S.score)];
     if (T5 && S.fuse > 0) return ['LUNTE BRENNT ' + Math.ceil(S.fuse), fmt(S.score)];
     return [T5 ? 'KUGEL ' + S.ballNo + '  GOLD ' + Math.floor(S.hype) + '%' : T4 ? 'KUGEL ' + S.ballNo + '  STIMMUNG ' + Math.floor(S.hype) + '%' : T3 ? 'KUGEL ' + S.ballNo + '  PLANETEN ' + S.planets.filter(Boolean).length + '/8' : T2 ? 'KUGEL ' + S.ballNo + '  TIEFE ' + (S.depth || 0) + ' M' : 'KUGEL ' + S.ballNo + '  LEVEL ' + lvNum() + (S.extraBalls ? '  EB' : ''), fmt(S.score)];
@@ -3967,6 +4058,32 @@ function buildWild() {
     for (const [sx, h, l] of [[-1, 1.3, .8], [1, 1.8, .7]]) { const a1 = new THREE.Mesh(new THREE.CapsuleGeometry(.2, .45, 4, 10), cactusM); a1.rotation.z = Math.PI / 2; a1.position.set(sx * .45, h, 0); g.add(a1); const a2 = new THREE.Mesh(new THREE.CapsuleGeometry(.2, l, 4, 10), cactusM); a2.position.set(sx * .72, h + l / 2, 0); g.add(a2); }
     g.traverse(o => { if (o.isMesh) o.castShadow = true; }); };
   saguaro(-12.6, -17, 1.3); saguaro(12.8, -15.5, 1.05); saguaro(-12.3, 4, .8);
+  // ---- Ziellinie für den Revolver-Schuss
+  const aimG = new THREE.Group(); table.add(aimG); aimG.visible = false;
+  const aimDots = []; for (let k = 0; k < 16; k++) { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xff3a14, transparent: true, depthWrite: false })); m.renderOrder = 6; aimG.add(m); aimDots.push(m); }
+  const crossM = new THREE.MeshBasicMaterial({ color: 0xff3a20, transparent: true, opacity: .9, depthWrite: false, side: THREE.DoubleSide });
+  const cross = new THREE.Group(); aimG.add(cross);
+  cross.add(new THREE.Mesh(new THREE.RingGeometry(.42, .52, 28), crossM));
+  for (const r of [0, Math.PI / 2]) { const bar = new THREE.Mesh(new THREE.PlaneGeometry(1.3, .07), crossM); bar.rotation.z = r; cross.add(bar); }
+  cross.children.forEach(m => { m.rotation.x = -Math.PI / 2; if (m.geometry.type === 'PlaneGeometry') { m.rotation.order = 'XYZ'; } });
+  cross.children[2].rotation.set(-Math.PI / 2, 0, Math.PI / 2);
+  rev.rotation.order = 'YXZ'; let revYaw = 0;
+  const muzM = new THREE.SpriteMaterial({ map: glowTex, color: 0xffc060, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }); const muz = new THREE.Sprite(muzM); muz.renderOrder = 7; table.add(muz);
+  // ---- Goldnuggets
+  const nugGeo = new THREE.DodecahedronGeometry(.3, 0); nugGeo.scale(1.15, .7, .9);
+  const nugs = []; for (let k = 0; k < 4; k++) { const g = new THREE.Group(); const m = new THREE.Mesh(nugGeo, gold); m.castShadow = true; g.add(m); const m2 = new THREE.Mesh(nugGeo, gold); m2.scale.setScalar(.55); m2.position.set(.26, -.05, .12); g.add(m2);
+    const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffc83a, transparent: true, opacity: .8, blending: THREE.AdditiveBlending, depthWrite: false })); gl.scale.set(1.8, 1.8, 1); g.add(gl);
+    const ring = new THREE.Mesh(new THREE.RingGeometry(.48, .58, 28), new THREE.MeshBasicMaterial({ color: 0xffd23f, transparent: true, opacity: .7, depthWrite: false })); ring.rotation.x = -Math.PI / 2; ring.position.y = -.28; g.add(ring);
+    g.visible = false; table.add(g); nugs.push({ g, m, gl, ring }); }
+  // ---- Staubsturm: Sandkörner, Dunst und Schlieren
+  const DN = 900, dPos = new Float32Array(DN * 3), dSpd = new Float32Array(DN);
+  for (let i = 0; i < DN; i++) { dPos[i * 3] = (Math.random() - .5) * 26; dPos[i * 3 + 1] = .15 + Math.random() * 3.2; dPos[i * 3 + 2] = (Math.random() - .5) * 40; dSpd[i] = .6 + Math.random() * .8; }
+  const dGeo = new THREE.BufferGeometry(); dGeo.setAttribute('position', new THREE.BufferAttribute(dPos, 3));
+  const dustM = new THREE.PointsMaterial({ color: 0xc98a4c, size: .22, transparent: true, opacity: 0, depthWrite: false });
+  const dust = new THREE.Points(dGeo, dustM); dust.frustumCulled = false; dust.renderOrder = 8; table.add(dust);
+  const hazeM = new THREE.MeshBasicMaterial({ color: 0xc88a4a, transparent: true, opacity: 0, depthWrite: false }); const haze = new THREE.Mesh(new THREE.PlaneGeometry(24, 40), hazeM); haze.rotation.x = -Math.PI / 2; haze.position.y = 3.4; haze.renderOrder = 9; table.add(haze);
+  const streaks = []; for (let k = 0; k < 26; k++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(3 + Math.random() * 4, .09), new THREE.MeshBasicMaterial({ color: 0xf0c890, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide })); m.rotation.x = -Math.PI / 2; m.position.set((Math.random() - .5) * 24, .6 + Math.random() * 2, (Math.random() - .5) * 36); m.userData.v = 1 + Math.random(); table.add(m); streaks.push(m); }
+  let stormA = 0, weedY = 52, weedDir = 1;
   ww5 = {
     recolor() { const L = LV(); lanternMat.emissive.set(L.wall); glowM.color.set(L.wall); },
     update(dt) {
@@ -3992,12 +4109,12 @@ function buildWild() {
       puffT -= dt * (S.over ? .3 : 1) * (1 + sp * .2); if (puffT <= 0 || WW.puff > .8) { puffT = .32; emitPuff(WW.puff > .5); }
       puffs.forEach(p => { if (p.life <= 0) { p.m.material.opacity = 0; return; } p.life -= dt * .55; p.m.position.addScaledVector(p.v, dt); const k = 1 - p.life; p.m.scale.setScalar((.35 + k * 1.3) * p.big); p.m.material.opacity = Math.max(0, p.life * .55); });
       // Bandit
-      const D = S.duel, want = D && D.ph < 2 ? 1 : 0;
+      const D = S.duel, Q = S.qd, want = (D && D.ph < 2) || (Q && Q.ph < 2) ? 1 : 0;
       banditUp += (want - banditUp) * Math.min(1, dt * (want ? 4 : 6));
-      banditFall = D && D.ph === 2 ? Math.min(1, banditFall + dt * 3) : Math.max(0, banditFall - dt * 2);
+      banditFall = (D && D.ph === 2) || (Q && Q.ph === 2 && Q.win) ? Math.min(1, banditFall + dt * 3) : Math.max(0, banditFall - dt * 2);
       bandit.position.y = -1.95 + (Math.max(banditUp, banditFall > 0 ? 1 : 0)) * 1.95 - (D && D.ph === 2 && D.t < .5 ? (.5 - D.t) * 4 : 0);
       bandit.rotation.x = -banditFall * 1.2; bandit.visible = bandit.position.y > -1.9;
-      banditMat.emissiveIntensity = .15 + (D && D.ph === 1 ? (Math.floor(now / 150) % 2 ? .6 : .1) : 0);
+      banditMat.emissiveIntensity = .15 + ((D && D.ph === 1) || (Q && Q.ph === 1) ? (Math.floor(now / 150) % 2 ? .6 : .1) : 0);
       bandit.rotation.z = D && D.ph === 0 ? Math.sin(t * 9) * .03 : 0;
       // Dynamit
       const fuse = S.fuse || 0;
@@ -4016,10 +4133,30 @@ function buildWild() {
       cyl.rotation.z = revA + WW.rev * .6;
       rev.position.y = rv.y + Math.sin(t * 1.3) * .05;
       if (showT > 0 && !S.over) { showT -= dt; allLamps.forEach((m, i) => { m.material.emissiveIntensity = Math.max(m.material.emissiveIntensity, Math.max(0, Math.sin(now / 55 - i * .9)) * 3); }); }
+      // Revolver zielt
+      const aiming = !!S.aim && !S.over;
+      const yawT = aiming ? Math.PI - aimAngle() : 0; revYaw += (yawT - revYaw) * Math.min(1, dt * (aiming ? 18 : 4)); rev.rotation.y = revYaw;
+      aimG.visible = aiming;
+      if (aiming) { const a = aimAngle(), ca = Math.cos(a), sa = Math.sin(a);
+        aimDots.forEach((m, k) => { const d = 26 + k * 13, p = V(SAUCER.x + ca * d, SAUCER.y + sa * d, .45); m.position.copy(p); const pulse = (Math.sin(t * 14 - k * .7) + 1) / 2; m.scale.setScalar(k === 15 ? 0 : .42 + pulse * .2); m.material.opacity = .65 + pulse * .35; });
+        const cp2 = V(SAUCER.x + ca * 221, SAUCER.y + sa * 221, .12); cross.position.copy(cp2); cross.rotation.y = t * 2; cross.scale.setScalar(1 + Math.sin(t * 10) * .08); }
+      WW.muzzle = Math.max(0, (WW.muzzle || 0) - dt * 4); muzM.opacity = WW.muzzle; { const a = -Math.PI + revYaw, q = rv.clone(); q.x += -Math.cos(revYaw) * 1.5; q.z += Math.sin(revYaw) * 1.5; muz.position.copy(q); muz.scale.setScalar(.5 + WW.muzzle * 2.5); }
+      // Nuggets
+      nugs.forEach((N, k) => { const n = S.nug && S.nug[k]; N.g.visible = !!n && !S.over; if (!n) return; const p = V(n.x, n.y, .42 + Math.sin(t * 3 + k) * .1); N.g.position.copy(p); N.m.rotation.y = t * 2 + k; N.m.rotation.x = Math.sin(t * 1.3 + k) * .3;
+        const blink = n.t < 3 ? (Math.floor(now / 120) % 2 ? .25 : 1) : 1; N.gl.material.opacity = (.55 + Math.sin(t * 6 + k) * .25) * blink; N.ring.scale.setScalar(1 + ((t * 1.5 + k * .3) % 1) * .8); N.ring.material.opacity = .7 * (1 - ((t * 1.5 + k * .3) % 1)) * blink; });
+      // Staubsturm
+      const St = S.storm, want3 = St ? (St.ph ? 1 : .35) : 0; stormA += (want3 - stormA) * Math.min(1, dt * 1.5);
+      dustM.opacity = stormA * .85; hazeM.opacity = stormA * .32; dust.visible = stormA > .01;
+      if (dust.visible) { const w = S.wind || (St ? St.dir * 60 : 0), vx = Math.sign(w || 1) * (4 + Math.abs(w) / 18);
+        for (let i = 0; i < DN; i++) { let x = dPos[i * 3] + vx * dSpd[i] * dt; if (x > 13) x -= 26; if (x < -13) x += 26; dPos[i * 3] = x; dPos[i * 3 + 1] += Math.sin(t * 3 + i) * dt * .3; if (dPos[i * 3 + 1] < .1) dPos[i * 3 + 1] = 3; if (dPos[i * 3 + 1] > 3.4) dPos[i * 3 + 1] = .2; }
+        dGeo.attributes.position.needsUpdate = true;
+        streaks.forEach(m => { m.position.x += vx * 1.6 * m.userData.v * dt; if (m.position.x > 14) m.position.x = -14; if (m.position.x < -14) m.position.x = 14; m.material.opacity = stormA * .55; }); }
+      else streaks.forEach(m => m.material.opacity = 0);
       // Steppenläufer
       weedT += dt;
-      if (weedT > 0 && weedT < 9) { weed.visible = true; const u = weedT / 9, x = 30 + u * 310, hop = Math.abs(Math.sin(weedT * 4)) * .5; const w = V(x, 52 + Math.sin(weedT * .9) * 8, .35 + hop); weed.position.copy(w); weed.rotation.z -= dt * 5; weed.rotation.x += dt * 1.3; }
-      else { weed.visible = false; if (weedT > 9) weedT = -(14 + Math.random() * 16); }
+      if (St && St.ph && weedT < 0) { weedT = 0; weedY = 360 + Math.random() * 140; weedDir = Math.sign(S.wind || 1); }
+      if (weedT > 0 && weedT < 9) { weed.visible = true; const u = weedT / 9, x = weedDir > 0 ? 30 + u * 310 : 340 - u * 310, hop = Math.abs(Math.sin(weedT * 4)) * .5; const w = V(x, weedY + Math.sin(weedT * .9) * 8, .35 + hop); weed.position.copy(w); weed.rotation.z -= dt * 5; weed.rotation.x += dt * 1.3; }
+      else { weed.visible = false; if (weedT > 9) { weedT = -(14 + Math.random() * 16); weedY = 52; weedDir = 1; } }
     }
   };
   ww5.recolor();
@@ -4539,7 +4676,7 @@ function hud() {
   const tNow = performance.now(); if (tNow - checkT > 200) { checkT = tNow; checkDaily(); checkAch(); }
   const g = LV().goal, n = goalN(), have = Math.min(n, S.prog[g.key]);
   const ds = dailyState(), dailyTxt = ds.done ? '' : 'Tagesaufgabe <b>' + fmt(Math.min(ds.task.n, dailyValue(ds.task.key))) + '/' + fmt(ds.task.n) + '</b>';
-  const status = [T5 ? 'Gold <b>' + Math.floor(S.hype) + ' %</b>' + (S.stageMB ? ' · <b>Goldrausch</b>' : '') + (S.duel && S.duel.ph < 2 ? ' · <b>Duell!</b>' : '') + (S.fuse > 0 ? ' · <b>Lunte brennt</b>' : S.tnt ? ' · Dynamit <b>' + S.tnt + '/3</b>' : '') : '', T4 ? 'Stimmung <b>' + Math.floor(S.hype) + ' %</b>' + (S.stageMB ? ' · <b>Stagediving</b>' : '') : '', T3 ? 'Planeten <b>' + S.planets.filter(Boolean).length + '/8</b>' + (S.novaMB ? ' · <b>Supernova</b>' : '') : '', T3 ? (S.time < (S.saveMag || 0) ? '<b>Rettungs-Magnet</b>' : '') + (DGATE.up ? ' <b>Deck-Sperre</b>' : '') : '', T2 ? 'Tauchtiefe <b>' + (S.depth || 0) + ' m</b>' + (S.krakenMB ? ' · <b>Kraken-Multiball</b>' : '') : '', T2 ? 'Hai <b>' + SHARK.hits + '/5</b>' : '', dailyTxt, S.kickback ? 'Kickback' : '', S.lockLit ? 'Lock leuchtet' : '', S.locks ? 'Gesperrt <b>' + S.locks + '/2</b>' : '',
+  const status = [T5 ? 'Gold <b>' + Math.floor(S.hype) + ' %</b>' + (S.stageMB ? ' · <b>Goldrausch</b>' : '') + (S.duel && S.duel.ph < 2 ? ' · <b>Duell!</b>' : '') + (S.aim ? ' · <b>Zielen!</b>' : '') + (S.qd && S.qd.ph < 2 ? ' · <b>Schnellziehen</b>' : '') + (S.storm ? ' · <b>Staubsturm</b>' : '') + ' · Nuggets <b>' + (S.nugN % 8) + '/8</b>' + (S.fuse > 0 ? ' · <b>Lunte brennt</b>' : S.tnt ? ' · Dynamit <b>' + S.tnt + '/3</b>' : '') : '', T4 ? 'Stimmung <b>' + Math.floor(S.hype) + ' %</b>' + (S.stageMB ? ' · <b>Stagediving</b>' : '') : '', T3 ? 'Planeten <b>' + S.planets.filter(Boolean).length + '/8</b>' + (S.novaMB ? ' · <b>Supernova</b>' : '') : '', T3 ? (S.time < (S.saveMag || 0) ? '<b>Rettungs-Magnet</b>' : '') + (DGATE.up ? ' <b>Deck-Sperre</b>' : '') : '', T2 ? 'Tauchtiefe <b>' + (S.depth || 0) + ' m</b>' + (S.krakenMB ? ' · <b>Kraken-Multiball</b>' : '') : '', T2 ? 'Hai <b>' + SHARK.hits + '/5</b>' : '', dailyTxt, S.kickback ? 'Kickback' : '', S.lockLit ? 'Lock leuchtet' : '', S.locks ? 'Gesperrt <b>' + S.locks + '/2</b>' : '',
     S.extraLit ? 'Extra-Kugel leuchtet' : '', S.extraBalls ? 'Extra-Kugeln <b>' + S.extraBalls + '</b>' : '',
     S.superLit ? 'Super-Jackpot leuchtet' : '', S.wizard ? '<b>' + WIZ + ' ×3</b>' : '', 'Buchstaben <b>' + S.falter.map((v, i) => v ? LETTERS[i] : '·').join('') + '</b>']
     .filter(Boolean).join(' · ');
@@ -4565,6 +4702,7 @@ function press(side, down) {
   if (S.entry) return;
   if (S.paused) return;
   const fl = flips.filter(f => f.side === side);
+  if (T5 && down && !S.tilted && (S.aim || S.qd) && wwPress()) return;
   if (down && !fl[0].held && !S.tilted) {
     SFX.flip();
     const l = rollovers.map(r => r.lit);
