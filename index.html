@@ -134,6 +134,73 @@ body.viewing .livebar b { display: block; font: 700 .95rem/1.2 var(--ui); }
 body.viewing .livebar small { display: block; opacity: .75; font: .8rem/1.2 var(--ui); }
 body.viewing .livebar .dot { color: #ff3b5c; animation: livedot 1.2s infinite; }
 @keyframes livedot { 50% { opacity: .25; } }
+/* ---------- Menü (neu) ---------- */
+.menu-card { width: min(780px, 100%); max-height: min(92vh, 100%); }
+.menu-head { padding: 16px 20px 0; gap: 14px; }
+.brand { align-items: center; }
+.menu-x { margin-left: auto; width: 40px; height: 40px; padding: 0; border-radius: 50%; font-size: 1.1rem; display: grid; place-items: center; }
+.tabs { gap: 4px; border-bottom: 0; background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 14px; padding: 4px; overflow: visible; }
+.menu .tabs button { flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 8px; border: 0; border-radius: 10px; color: var(--muted); font-size: .95rem; white-space: nowrap; min-height: 42px; }
+.tabs button svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+.tabs button[aria-selected="true"] { background: color-mix(in srgb, var(--amber) 16%, transparent); color: var(--amber); border-bottom: 0; }
+.tabs button[hidden] { display: none; }
+.menu-body { padding: 18px 20px 22px; }
+.subtabs { display: flex; gap: 4px; padding: 4px; margin: 0 0 16px; background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 12px; width: fit-content; max-width: 100%; }
+.subtabs[hidden] { display: none; }
+.subtabs button { border: 0; border-radius: 9px; padding: 7px 14px; font-size: .92rem; color: var(--muted); background: none; min-height: 36px; }
+.subtabs button[aria-pressed="true"] { background: var(--amber); color: #1a0e2b; }
+.subtabs.inline { margin: 0; }
+.subtabs:not([hidden]) ~ .pane > .pane-title:first-child { display: none; }
+.menu .tabs button[aria-selected="true"] { background: var(--amber); color: #1a0e2b; }
+.pane-lead { margin: -6px 0 14px; color: var(--muted); font-size: .98rem; }
+.pane-lead b { color: var(--ink); }
+h3.sec { margin: 22px 0 10px; font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.hs-head { display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap; margin-bottom: 12px; }
+.hs-head .pane-title { margin: 0; }
+.rank { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.rank li { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 12px; background: rgba(255,255,255,.035); border: 1px solid var(--line); }
+.rank .pos { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-size: .95rem; color: var(--muted); background: rgba(255,255,255,.06); }
+.rank .top1 .pos { background: linear-gradient(135deg, #ffe07a, #e0a400); color: #2a1800; }
+.rank .top2 .pos { background: linear-gradient(135deg, #f1f3f8, #a9b0c0); color: #1d2130; }
+.rank .top3 .pos { background: linear-gradient(135deg, #f4b98a, #b86a2c); color: #2b1200; }
+.rank .who { min-width: 0; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.rank .who b { font: 700 1.05rem/1.2 var(--ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.rank .who em { font-style: normal; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: #1a0e2b; background: var(--teal); padding: 2px 7px; border-radius: 999px; }
+.rank .who small { color: var(--muted); font-size: .85rem; }
+.rank .pts { font-family: var(--display); font-size: 1.1rem; color: var(--teal); font-variant-numeric: tabular-nums; }
+.rank li.top1 .pts { color: var(--amber); }
+.rank li.me { border-color: color-mix(in srgb, var(--teal) 70%, var(--line)); background: color-mix(in srgb, var(--teal) 10%, transparent); }
+.empty { padding: 18px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 12px; margin: 0; }
+.tablecard { position: relative; overflow: hidden; padding: 14px 14px 12px 18px; min-height: 92px; justify-content: flex-start; }
+.tablecard i { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--tc); }
+.tablecard em { position: absolute; top: 10px; right: 10px; font-style: normal; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: #1a0e2b; background: var(--amber); padding: 2px 7px; border-radius: 999px; }
+.tc-nachtfalter { --tc: linear-gradient(#c77dff, #36e2d4); } .tc-tiefsee { --tc: linear-gradient(#2fd3c4, #1a6fb0); } .tc-supernova { --tc: linear-gradient(#ffb347, #5b6cff); } .tc-buehnenbrand { --tc: linear-gradient(#ffd23f, #ff3b4a); }
+.tables { margin-top: 0; }
+.tiles { margin-top: 0; }
+.menu-foot { padding: 12px 20px; }
+.menu-foot .actions button { min-height: 46px; }
+@media (max-width: 560px) {
+  .menu-card { max-height: 100%; }
+  .menu-head { padding-top: max(12px, env(safe-area-inset-top, 0px)); gap: 0; }
+  .menu-head .brand { padding-bottom: 10px; }
+  .tabs { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; border-radius: 0; border: 0; border-top: 1px solid var(--line); background: color-mix(in srgb, var(--card2) 94%, black); padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px)); gap: 2px; }
+  .tabs button { flex-direction: column; gap: 3px; font-size: .72rem; padding: 6px 2px; min-height: 52px; letter-spacing: .02em; }
+  .tabs button svg { width: 22px; height: 22px; }
+  .menu .tabs button[aria-selected="true"] { background: none; color: var(--amber); }
+  .settings { grid-template-columns: 1fr; gap: 4px; }
+  .settings > span:not(:empty) { margin-top: 12px; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .settings > span:empty { display: none; }
+  .menu-card { padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
+  .menu-foot { padding-top: 10px; padding-bottom: 10px; }
+  .menu-foot .hint { display: none; }
+  .menu-foot .actions { width: 100%; }
+  .menu-foot .actions button { flex: 1 1 0; }
+  .menu-body { padding-top: 14px; }
+  .tables { grid-template-columns: 1fr 1fr; }
+  .rank li { grid-template-columns: 32px 1fr auto; gap: 10px; padding: 8px 10px; }
+  .hs-head { flex-direction: column; align-items: flex-start; }
+}
+
 .premium { border: 1px solid var(--amber); border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; background: color-mix(in srgb, var(--amber) 8%, transparent); }
 .premium h2 { margin: 2px 0 6px; }
 .premium-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 4px; }
@@ -307,21 +374,20 @@ details.raw summary { cursor: pointer; font-weight: 700; }
   <div class="menu" id="menu" hidden>
     <div class="menu-card" role="dialog" aria-modal="true" aria-labelledby="menuLogo">
       <header class="menu-head">
-        <div class="brand"><span class="logo" id="menuLogo">Nachtfalter</span><span class="tag">3D-Flipper</span></div>
+        <div class="brand"><span class="logo" id="menuLogo">Nachtfalter</span><span class="tag">3D-Flipper</span><button class="menu-x" id="menuX" aria-label="Weiterspielen" hidden>✕</button></div>
         <nav class="tabs" role="tablist" aria-label="Menü">
-          <button role="tab" data-tab="home" aria-selected="true" id="tabHome">Spiel</button>
-          <button role="tab" data-tab="stats" aria-selected="false">Statistik</button>
-          <button role="tab" data-tab="hs" aria-selected="false">Bestenliste</button>
-          <button role="tab" data-tab="rules" aria-selected="false">Regeln</button>
-          <button role="tab" data-tab="live" aria-selected="false">Live</button>
-          <button role="tab" data-tab="ach" aria-selected="false">Erfolge</button>
-          <button role="tab" data-tab="settings" aria-selected="false">Einstellungen</button>
+          <button role="tab" data-tab="home" aria-selected="true" id="tabHome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>Spielen</span></button>
+          <button role="tab" data-tab="hs" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v3a5 5 0 0 1-10 0zM5 5h2v2a2 2 0 0 1-2-2zm14 0h-2v2a2 2 0 0 0 2-2zM10.5 13h3v3h2.5v3h-8v-3h2.5z"/></svg><span>Bestenliste</span></button>
+          <button role="tab" data-tab="live" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4l1.4-1.4a6 6 0 0 1 0-8.6zm11.4 0-1.4 1.4a6 6 0 0 1 0 8.6l1.4 1.4a8 8 0 0 0 0-11.4z"/></svg><span>Live</span></button>
+          <button role="tab" data-tab="profile" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0z"/></svg><span>Profil</span></button>
+          <button role="tab" data-tab="more" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg><span>Mehr</span></button>
         </nav>
       </header>
       <div class="menu-body" id="menuBody">
+        <div class="subtabs" id="subTabs" role="group" hidden></div>
         <section class="pane" data-pane="home" id="paneHome"></section>
         <section class="pane" data-pane="stats" id="paneStats" hidden></section>
-        <section class="pane" data-pane="hs" hidden><div id="hallBox" hidden><h2 class="pane-title">Ruhmeshalle</h2><table class="hs" id="hallTable"></table><p class="note" id="hallNote"></p></div><h2 class="pane-title" id="hsTitle">Bestenliste</h2><table class="hs" id="hsTable"></table><p class="note" id="hsNote">Die Liste wird nur in diesem Browser gespeichert.</p></section>
+        <section class="pane" data-pane="hs" id="paneHs" hidden></section>
         <section class="pane rules" data-pane="rules" hidden><h2 class="pane-title">So funktioniert der Tisch</h2>
       <h3 class="sub">Schüsse</h3>
       <dl>
@@ -374,7 +440,7 @@ details.raw summary { cursor: pointer; font-weight: 700; }
         <dt>Match</dt><dd>Nach dem Spiel: stimmt die Zahl mit der Zehnerstelle deiner Punkte überein, gibt es ein Freispiel.</dd>
       </dl>
         </section>
-        <section class="pane" data-pane="live" hidden><h2 class="pane-title">Laufende Spiele</h2><div id="liveList"></div></section>
+        <section class="pane" data-pane="live" hidden><h2 class="pane-title">Laufende Spiele</h2><p class="pane-lead">Tippe auf ein Spiel, um live zuzuschauen.</p><div id="liveList"></div></section>
         <section class="pane" data-pane="ach" id="paneAch" hidden></section>
         <section class="pane" data-pane="settings" hidden><h2 class="pane-title">Einstellungen</h2>
       <div class="settings">
@@ -400,7 +466,7 @@ details.raw summary { cursor: pointer; font-weight: 700; }
         <span class="liveset">Live-Liste</span>
         <div class="seg liveset" role="group" aria-label="Eigenes Spiel in der Live-Liste zeigen"><button data-lsh="1">Zeigen</button><button data-lsh="0">Nicht zeigen</button></div>
         <span>Name</span>
-        <div class="seg"><input id="tagInput" maxlength="12" autocomplete="nickname" spellcheck="false" aria-label="Dein Name für Bestenlisten" placeholder="Dein Name"><small>für die Ruhmeshalle</small></div>
+        <div class="seg"><input id="tagInput" maxlength="12" autocomplete="nickname" spellcheck="false" aria-label="Dein Name für Bestenlisten" placeholder="Dein Name"><small>für die Bestenlisten</small></div>
         <span>Kamera</span>
         <div class="seg" role="group" aria-label="Kamera">
           <button data-cam="0">Tisch</button><button data-cam="1">Kugel</button><button data-cam="2">Oben</button><button data-cam="3">Draufsicht</button><button data-cam="4">Vogel</button><button data-cam="5">Oben folgen</button><button data-cam="6">Flach</button><button data-cam="7">Tiefflug</button><button data-cam="8">Seite</button><button data-cam="9">Kino</button>
@@ -1755,7 +1821,7 @@ function cloudHall(score, lv, now) {
     if (mine && mine.s >= score) return;
     const send = n => fetch(ONLINE.url + '/rest/v1/scores', { method: 'POST', headers: webHeaders({ Prefer: 'return=minimal' }), body: JSON.stringify({ player: CLOUD.uid, tbl: HALL, n, s: Math.min(99999999, Math.floor(score)), lv: Math.min(99, Math.max(1, lv | 0)) }) });
     const full = cleanName(playerTag) || '???', short = full.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3) || '???';
-    send(full).then(r => r.status === 400 && full !== short ? send(short) : r).then(() => webLoad(true)).catch(() => {});
+    send(full).then(r => r.status === 400 && full !== short ? send(short) : r).then(() => { webLoad(true); webLoadDay(true); }).catch(() => {});
     return;
   }
   if (!CLOUD.ready || !CLOUD.canWrite || score <= 0) return;
@@ -1904,10 +1970,22 @@ function closeMenu() {
   $('menu').hidden = true; resetAsk = false; hideTip();
   if (!S.over) S.paused = false;
 }
+const MENU_GROUPS = { home: ['home'], hs: ['hs'], live: ['live'], profile: ['stats', 'ach'], more: ['settings', 'rules'] };
+const SUB_NAMES = { stats: 'Statistik', ach: 'Erfolge', settings: 'Einstellungen', rules: 'Regeln' };
+const groupLast = { profile: 'stats', more: 'settings' };
+const groupOf = p => Object.keys(MENU_GROUPS).find(g => MENU_GROUPS[g].includes(p)) || 'home';
 function showTab(tab) {
+  if (MENU_GROUPS[tab] && MENU_GROUPS[tab].length > 1) tab = groupLast[tab] || MENU_GROUPS[tab][0];
+  if (!MENU_GROUPS[groupOf(tab)].includes(tab)) tab = 'home';
+  const grp = groupOf(tab); if (groupLast[grp]) groupLast[grp] = tab;
   menuTab = tab;
-  document.querySelectorAll('.tabs [data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+  document.querySelectorAll('.tabs [data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === grp)));
   document.querySelectorAll('.pane').forEach(p => p.hidden = p.dataset.pane !== tab);
+  const sub = $('subTabs'), list = MENU_GROUPS[grp];
+  sub.hidden = list.length < 2;
+  sub.innerHTML = list.length < 2 ? '' : list.map(p => `<button data-sub="${p}" aria-pressed="${p === tab}">${SUB_NAMES[p]}</button>`).join('');
+  sub.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => showTab(b.dataset.sub));
+  $('menuX').hidden = menuState() !== 'pause';
   $('menuBody').scrollTop = 0; hideTip();
   if (tab === 'home') renderHome();
   if (tab === 'stats') renderStats();
@@ -1929,9 +2007,9 @@ function renderHome() {
       <p>Ein Wal schluckt deine Kugeln, eine Drehscheibe wirbelt sie herum und der Korkenzieher schraubt sie zurück. Schaffe alle vier Modi für den Leviathan.</p></div>`
       : `<div class="hero"><p class="eyebrow">Tisch Nachtfalter · 5 Level · 4 Modi · Trichterbahn</p><h2>Bereit für die Nacht?</h2>
       <p>Drei Kugeln, ein Ziel pro Level und ein Trichter, der alles verändert. Schaffe alle vier Modi für die Mondnacht.</p></div>`;
-    h += `<div class="tables" role="group" aria-label="Tisch wählen">${[['nachtfalter', 'Nachtfalter', 'Neon-Nacht, Trichter, Acryl-Rampe, Falter'], ['tiefsee', 'Tiefsee', 'Messing-U-Boot, Drehscheibe, Wal, Korkenzieher'], ['supernova', 'Supernova', 'Zwei Ebenen, 6 Flipper, Magnete, Lift, Schild'], ['buehnenbrand', 'Bühnenbrand', 'Rock-Konzert, Drahtrampen, Holzkiste, Bühne' + (premiumLocked() ? ' · Premium ' + PREMIUM.price : '')]].map(([id, n, d]) =>
-      `<button class="tablecard${id === TABLE_ID ? ' on' : ''}" data-table="${id}" aria-pressed="${id === TABLE_ID}"><b>${n}</b><span>${d}</span></button>`).join('')}</div>`
-      + `<div class="tiles">${tile('Rekord', fmt(Math.max(best(), LIFE.best)))}${tile('Gespielte Spiele', fmt(LIFE.games))}${tile('Durchschnitt', LIFE.games ? fmt(avg) : '–')}${tile('Spielzeit', LIFE.games ? fmtTime(LIFE.time) : '–')}</div>${dailyCard()}${cloudNote()}`;
+    h += `<h3 class="sec">Tisch wählen</h3><div class="tables" role="group" aria-label="Tisch wählen">${[['nachtfalter', 'Nachtfalter', 'Neon-Nacht, Trichter, Acryl-Rampe, Falter'], ['tiefsee', 'Tiefsee', 'Messing-U-Boot, Drehscheibe, Wal, Korkenzieher'], ['supernova', 'Supernova', 'Zwei Ebenen, 6 Flipper, Magnete, Lift, Schild'], ['buehnenbrand', 'Bühnenbrand', 'Rock-Konzert, Drahtrampen, Holzkiste, Bühne' + (premiumLocked() ? ' · Premium ' + PREMIUM.price : '')]].map(([id, n, d]) =>
+      `<button class="tablecard tc-${id}${id === TABLE_ID ? ' on' : ''}" data-table="${id}" aria-pressed="${id === TABLE_ID}"><i></i><b>${n}</b><span>${d}</span></button>`).join('')}</div>`
+      + `<h3 class="sec">Deine Werte auf diesem Tisch</h3><div class="tiles">${tile('Rekord', fmt(Math.max(best(), LIFE.best)))}${tile('Gespielte Spiele', fmt(LIFE.games))}${tile('Durchschnitt', LIFE.games ? fmt(avg) : '–')}${tile('Spielzeit', LIFE.games ? fmtTime(LIFE.time) : '–')}</div>${dailyCard()}${cloudNote()}`;
   } else if (st === 'pause') {
     const mode = S.mode ? MODES[S.mode.i].name + ' · ' + Math.ceil(S.mode.t) + ' s' : S.wizard ? WIZ : S.multiball ? 'Multiball' : 'kein Modus';
     h = `<div class="hero"><p class="eyebrow">Spiel pausiert</p><h2>Pause</h2></div>
@@ -2061,17 +2139,47 @@ function entryOk() {
   cloudSave(); S.entry = null; flushPending(); renderHs(); lastHud = ''; showTab('home');
 }
 function flushPending() { if (CLOUD.pending) { const q = CLOUD.pending; CLOUD.pending = null; cloudHall(q.score, q.lv, true); } }
+let hsView = 'today', dayRows = [], dayBusy = false, dayLast = 0, dayErr = false;
+async function webLoadDay(force) {
+  if (!CLOUD.web || dayBusy || (!force && Date.now() - dayLast < 15000)) return;
+  dayBusy = true; dayLast = Date.now();
+  try {
+    const d0 = new Date(); d0.setHours(0, 0, 0, 0);
+    const r = await fetch(ONLINE.url + '/rest/v1/scores?select=player,n,s,lv,at&tbl=eq.' + HALL + '&at=gte.' + encodeURIComponent(d0.toISOString()) + '&order=s.desc&limit=300', { headers: webHeaders() });
+    if (r.ok) {
+      const seen = new Set(), names = new Map(CLOUD.hall.map(h => [h.id, h.n]));
+      dayRows = cleanHall((await r.json()).filter(v => { const k = String(v.player); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 20)).map(h => Object.assign(h, { n: names.get(h.id) || h.n }));
+      dayErr = false;
+    } else dayErr = true;
+  } catch (e) { dayErr = true; }
+  dayBusy = false;
+  if (menuOpen() && menuTab === 'hs') renderHs();
+}
+function rankList(rows, meId, empty) {
+  if (!rows.length) return `<p class="empty">${empty}</p>`;
+  return '<ol class="rank">' + rows.map((h, i) => `<li class="${i < 3 ? 'top top' + (i + 1) : ''}${meId && h.id === meId ? ' me' : ''}${h.fresh ? ' me' : ''}"><span class="pos">${i + 1}</span><span class="who"><b>${esc(h.n)}</b>${meId && h.id === meId ? '<em>du</em>' : ''}${h.lv ? `<small>Level ${h.lv}</small>` : ''}</span><span class="pts">${fmt(h.s)}</span></li>`).join('') + '</ol>';
+}
 function renderHs() {
-  $('hallBox').hidden = !CLOUD.hallOn;
-  if (CLOUD.web) webLoad();
-  if (CLOUD.hallOn) {
-    $('hallTable').innerHTML = CLOUD.hall.length ? CLOUD.hall.map((h, i) => `<tr${h.id === CLOUD.uid ? ' class="fresh"' : ''}><td>${i + 1}.</td><td>${esc(h.n)}${h.id === CLOUD.uid ? ' (du)' : ''}</td><td>Level ${h.lv}</td><td>${fmt(h.s)}</td></tr>`).join('') : '<tr><td colspan="4" style="text-align:left;font:inherit;color:inherit;opacity:.75">Noch keine Einträge. Dein nächstes fertig gespieltes Spiel kommt hier hinein.</td></tr>';
-    $('hallNote').textContent = 'Bester Wert pro Person, für alle sichtbar, die dieses Spiel öffnen. Deinen Namen stellst du unter Einstellungen ein.' + (CLOUD.canWrite ? '' : ' Mit deiner Freigabe kannst du hier nur lesen.');
-    if (CLOUD.web) { $('hallNote').textContent = 'Online-Bestenliste: bester Wert pro Gerät, auf allen Geräten gleich und für alle sichtbar. Deinen Namen stellst du unter Einstellungen ein.'; $('hsTitle').textContent = 'Auf diesem Gerät'; }
-    else { $('hsTitle').textContent = 'Deine Bestenliste'; $('hsNote').textContent = 'Gesichert in deinem Claude-Konto.'; }
-  }
-  $('hsTable').innerHTML = hiscores.length ? '' : '<tr><td colspan="3" style="text-align:left;font:inherit;color:inherit;opacity:.75">Noch keine Spiele auf diesem Gerät.</td></tr>';
-  $('hsTable').innerHTML += hiscores.map((h, i) => `<tr${h.fresh ? ' class="fresh"' : ''}><td>${i + 1}.</td><td>${esc(h.n)}</td><td>${fmt(h.s)}</td></tr>`).join('');
+  const pane = $('paneHs'); if (!pane) return;
+  const views = [];
+  if (CLOUD.web) views.push(['today', 'Heute']);
+  if (CLOUD.hallOn) views.push(['all', 'Alltime']);
+  views.push(['device', 'Dieses Gerät']);
+  const want = hsView; let hsCur = views.some(v => v[0] === want) ? want : views[0][0];
+  if (CLOUD.web) { webLoad(); if (hsCur === 'today') webLoadDay(); }
+  const titles = { today: 'Bestenliste Heute', all: 'Bestenliste Alltime', device: 'Bestenliste auf diesem Gerät' };
+  const notes = {
+    today: 'Die besten Spiele von heute auf dem Tisch ' + TNAME + ', ein Eintrag pro Gerät. Um Mitternacht beginnt eine neue Runde.',
+    all: CLOUD.web ? 'Bester Wert pro Gerät seit Beginn, für alle sichtbar.' : 'Bester Wert pro Person, für alle sichtbar, die dieses Spiel öffnen.' + (CLOUD.canWrite ? '' : ' Mit deiner Freigabe kannst du hier nur lesen.'),
+    device: CLOUD.ready ? 'Gesichert in deinem Claude-Konto.' : 'Nur in diesem Browser gespeichert.'
+  };
+  let body = '';
+  if (hsCur === 'today') body = dayErr && !dayRows.length ? '<p class="empty">Die Liste konnte gerade nicht geladen werden.</p>' : rankList(dayRows, CLOUD.uid, dayLast ? 'Heute hat noch niemand gespielt. Dein nächstes Spiel steht ganz oben.' : 'Lädt …');
+  else if (hsCur === 'all') body = rankList(CLOUD.hall, CLOUD.uid, 'Noch keine Einträge. Dein nächstes Spiel kommt hier hinein.');
+  else body = rankList(hiscores.map(h => Object.assign({}, h, { lv: 0 })), null, 'Noch keine Spiele auf diesem Gerät.');
+  pane.innerHTML = `<div class="hs-head"><h2 class="pane-title">${titles[hsCur]}</h2>${views.length > 1 ? `<div class="subtabs inline" role="group" aria-label="Bestenliste wählen">${views.map(([k, l]) => `<button data-hsv="${k}" aria-pressed="${k === hsCur}">${l}</button>`).join('')}</div>` : ''}</div>
+    <p class="pane-lead">${esc(TNAME)}${playerTag ? ' · du spielst als <b>' + esc(playerTag) + '</b>' : ' · Namen unter Mehr → Einstellungen festlegen'}</p>${body}<p class="note">${notes[hsCur]}</p>`;
+  pane.querySelectorAll('[data-hsv]').forEach(b => b.onclick = () => { hsView = b.dataset.hsv; if (hsView === 'today') webLoadDay(true); renderHs(); });
 }
 renderHs();
 
@@ -3843,6 +3951,7 @@ canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel
 const btn = (id, fn) => $(id).addEventListener('click', e => { e.currentTarget.blur(); fn(); });
 btn('newGame', newGame);
 $('liveEnd').onclick = liveEndView;
+$('menuX').onclick = () => closeMenu();
 $('lrOk').onclick = () => { $('liveResult').hidden = true; };
 $('lrBack').onclick = liveEndView;
 btn('nudge', nudge);
