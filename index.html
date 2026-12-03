@@ -46,6 +46,7 @@ body { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 html[data-table="nachtfalter"] { --ground: #0a0a1e; --panel: rgba(26,24,66,.86); --solid: #17163a; --card1: #1c1a46; --card2: #0b0a22; --line: #34317a; --muted: #a6a6dc; --ink: #eeedff; --glow: #6f7bff; }
 html[data-table="tiefsee"] { --ground: #03121a; --panel: rgba(10,44,58,.86); --solid: #0a2632; --card1: #0d3242; --card2: #04151d; --line: #1f5566; --muted: #8fc0c9; --ink: #e5fbff; --amber: #e8c36e; --teal: #3fe0cf; --coral: #ff7a59; --glow: #2fd3c4; }
 html[data-table="supernova"] { --ground: #04031a; --panel: rgba(22,20,62,.86); --solid: #120f34; --card1: #17134a; --card2: #06051a; --line: #302c78; --muted: #a2a8e2; --ink: #f1f1ff; --teal: #7cf7ff; --coral: #ff5cf0; --glow: #ff5cf0; }
+html[data-table="goldrausch"] { --ground: #160a05; --panel: rgba(60,32,16,.86); --solid: #2c170b; --card1: #3a1f0f; --card2: #170b05; --line: #64391d; --muted: #d6b48f; --ink: #fff3e2; --amber: #ffc24a; --coral: #ff6a3d; --teal: #6fd8c8; --glow: #ff9a3d; }
 html[data-table="buehnenbrand"] { --ground: #120507; --panel: rgba(52,16,22,.86); --solid: #2a0c12; --card1: #35111a; --card2: #13060a; --line: #5a2430; --muted: #d4a3a8; --ink: #fff0ec; --amber: #ffcc33; --coral: #ff3b4a; --teal: #ffb347; --glow: #ff3b4a; }
 [hidden] { display: none !important; }
 html, body { height: 100%; }
@@ -117,7 +118,7 @@ button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 .settings small { color: var(--muted); font-size: .9rem; align-self: center; }
 #tagInput { width: 11em; font-family: var(--ui); font-size: 1.05rem; background: rgba(255,255,255,.05); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; }
 #tagInput:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; }
-body.t4 .not4, body:not(.t1) .only1, body:not(.t2) .only2, body:not(.t3) .only3, body:not(.t4) .only4 { display: none !important; }
+body.t4 .not4, body:not(.t1) .only1, body:not(.t2) .only2, body:not(.t3) .only3, body:not(.t4) .only4, body:not(.t5) .only5, body.t5 .not5 { display: none !important; }
 .tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 16px; }
 .tablecard { text-align: left; display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border-radius: 12px; text-transform: none; letter-spacing: 0; }
 .tablecard b { font-family: var(--display); font-weight: 400; font-size: 1.05rem; color: var(--ink); }
@@ -184,7 +185,7 @@ h3.sec { margin: 22px 0 10px; font-size: .78rem; letter-spacing: .16em; text-tra
 .tablecard { position: relative; overflow: hidden; padding: 14px 14px 12px 18px; min-height: 92px; justify-content: flex-start; }
 .tablecard i { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--tc); }
 .tablecard em { position: absolute; top: 10px; right: 10px; font-style: normal; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: #1a0e2b; background: var(--amber); padding: 2px 7px; border-radius: 999px; }
-.tc-nachtfalter { --tc: linear-gradient(#c77dff, #36e2d4); } .tc-tiefsee { --tc: linear-gradient(#2fd3c4, #1a6fb0); } .tc-supernova { --tc: linear-gradient(#ffb347, #5b6cff); } .tc-buehnenbrand { --tc: linear-gradient(#ffd23f, #ff3b4a); }
+.tc-goldrausch { --tc: linear-gradient(#ffd23f, #c4562e); } .tc-nachtfalter { --tc: linear-gradient(#c77dff, #36e2d4); } .tc-tiefsee { --tc: linear-gradient(#2fd3c4, #1a6fb0); } .tc-supernova { --tc: linear-gradient(#ffb347, #5b6cff); } .tc-buehnenbrand { --tc: linear-gradient(#ffd23f, #ff3b4a); }
 .tables { margin-top: 0; }
 .tiles { margin-top: 0; }
 .menu-foot { padding: 12px 20px; }
@@ -413,34 +414,41 @@ details.raw summary { cursor: pointer; font-weight: 700; }
         <dt class="only3">Deck-Sperre</dt><dd class="only3">Alle drei Rollover auf dem Deck: Eine Barriere fährt 20 Sekunden lang zwischen den Deck-Flippern hoch.</dd>
         <dt class="only3">Reaktorkern</dt><dd class="only3">Mitten auf dem Deck. Jeder Treffer 2.000, jeder fünfte 25.000.</dd>
         <dt class="only3">Sternenkarte</dt><dd class="only3">Acht Planeten, jeder hat sein eigenes Ziel: Merkur (25 Spinner-Drehungen), Venus (6 Schild-Treffer), Erde (2 Lift-Fahrten), Mars (3× Gravitron), Jupiter (2 Orbits), Saturn (4 Reaktor-Treffer), Uranus (Fallziele komplett), Neptun (6 Buchstaben). Die Karte bleibt über alle Kugeln erhalten. Alle acht: SUPERNOVA mit 150.000 Punkten, Raketenstart und 4-Kugel-Multiball.</dd>
+        <dt class="only5">Minenbahn</dt><dd class="only5">Eingang links, blinkender Pfeil. Die Kugel springt in die Lore und fährt auf Holzschienen quer über den Tisch bis in die rechte Inlane. 1.500 Punkte, im Multiball Jackpot. Zu schwache Schüsse rollen zurück.</dd>
+        <dt class="only5">Goldmine</dt><dd class="only5">Rechts durch den Spinner nach oben in den Stollen. 5.000 Punkte, danach saust die Kugel durch die Goldwasch-Rinne zum oberen rechten Flipper. Jede zweite Fahrt holt einen Banditen in die Stadt, jede dritte gibt eine Goldader (Bonus ×). Hier holst du den Hurry-Up ab.</dd>
+        <dt class="only5">Duell</dt><dd class="only5">Der Bandit steigt in der Mitte aus dem Boden. Nach „3, 2, 1, Zieh!“ hast du 8 Sekunden, um ihn zu treffen: 15.000, 30.000, 45.000 … pro gewonnenem Duell. Wer zu früh schießt, verschenkt Punkte.</dd>
+        <dt class="only5">Dampflok</dt><dd class="only5">Fährt mit Goldwagen quer über das Feld und pfeift an jeder Wende. Jeder Treffer 2.500 Punkte, beim sechsten gibt es den Zugüberfall mit 25.000 und Hurry-Up.</dd>
+        <dt class="only5">Dynamit</dt><dd class="only5">Die TNT-Kiste oben in der Mitte dreimal treffen oder alle drei Rollover-Lichter holen: Die Lunte brennt, nach drei Sekunden fliegt alles in die Luft. Die Druckwelle schleudert jede Kugel in der Nähe weg. 25.000 Punkte, im Multiball 40.000.</dd>
+        <dt class="only5">Saloon und Revolver</dt><dd class="only5">Das Loch links ist der Saloon. Über ihm dreht sich die Revolvertrommel: Jede gesperrte Kugel ist eine Patrone. Zwei Patronen starten den Showdown-Multiball.</dd>
+        <dt class="only5">Goldader</dt><dd class="only5">Die Lampen unter der Bahn zeigen, wie viel Gold du geschürft hast. Mine, Zug, Duell und Dynamit bringen am meisten. Bei 100 % startet der Goldrausch: 3 Kugeln, Goldmine 25.000, Zug 10.000 pro Treffer.</dd>
         <dt class="only4">Drahtrampe</dt><dd class="only4">Eingang links, blinkender Pfeil. Die Kugel fährt auf Drahtschienen quer über den ganzen Tisch und landet in der rechten Inlane. 1.500 Punkte, im Multiball Jackpot. Zu schwache Schüsse rollen zurück.</dd>
         <dt class="only4">Die Kiste</dt><dd class="only4">Rechts durch den Spinner nach oben in die Holzkiste. Der Deckel springt auf und Volt, der Verstärker-Roboter, fährt heraus. Danach rollt die Kugel über die zweite Drahtrampe zurück zum oberen rechten Flipper. 5.000 Punkte, jede dritte Kiste Bonus-Multiplikator +1 und ein Solo. Hier sperrst du Kugeln, holst den Hurry-Up ab und im Multiball 15.000er-Jackpots.</dd>
         <dt class="only4">Bühne und Trommel</dt><dd class="only4">In der Mitte steht die Bühne mit Schlagzeug, Verstärkern und Scheinwerfern. Die große Trommel vorne ist ein Ziel: 2.500 Punkte, beim Stagediving 20.000 pro Treffer.</dd>
         <dt class="only4">Boxen</dt><dd class="only4">Die drei Bumper oben links sind Lautsprecher. Bei jedem Treffer pumpt die Membran.</dd>
         <dt class="only4">Stimmung</dt><dd class="only4">Das VU-Meter unter der Bühne zeigt, wie das Publikum drauf ist. Jeder Treffer heizt ein, Drahtrampe und Kiste am meisten. Bei 100 % startet Stagediving: 3 Kugeln, Pyrotechnik und Trommel-Jackpots.</dd>
         <dt class="only1">Rampe</dt><dd class="only1">Eingang links oben, blinkender Pfeil. Die Kugel fährt hoch und fällt in die mittlere Rollover-Bahn. 1.500 Punkte, im Multiball Jackpot. Zu schwache Schüsse rollen zurück.</dd>
-        <dt>Hurry-Up</dt><dd>Jede dritte Rampe startet einen Countdown ab 75.000 Punkten. Triff <span class="only1">den Trichter</span><span class="only2">das Maul des Wals</span><span class="only3">den Lift</span><span class="only4">die Kiste</span>, bevor der Wert auf 15.000 fällt.</dd>
+        <dt>Hurry-Up</dt><dd>Jede dritte Rampe startet einen Countdown ab 75.000 Punkten. Triff <span class="only1">den Trichter</span><span class="only2">das Maul des Wals</span><span class="only3">den Lift</span><span class="only4">die Kiste</span><span class="only5">die Goldmine</span>, bevor der Wert auf 15.000 fällt.</dd>
         <dt class="only2">Wal</dt><dd class="only2">Links oben, ins Maul des Wals schießen. Er verschluckt die Kugel und spuckt sie wieder aus. Hier starten Modi, Lock, Extra-Kugel, Super-Jackpot, und hier holst du den Hurry-Up ab.</dd>
         <dt class="only2">Hai</dt><dd class="only2">Schwimmt quer über den Tisch. Jeder Treffer 3.000 Punkte, beim fünften Treffer gibt es Hai-Alarm mit Hurry-Up.</dd>
         <dt class="only2">Tauchgang</dt><dd class="only2">Jeder Treffer bringt dich tiefer. 400 m: Kickback. 800 m: Lock. 1.200 m: Bonus-Multiplikator. 1.600 m: Der Krake erwacht und startet den Kraken-Multiball mit 20.000er-Jackpots im Walmaul.</dd>
         <dt class="only2">Linker oberer Flipper</dt><dd class="only2">Der Wal spuckt die Kugel darauf. Von dort erreichst du Drehscheibe, Hai und Korkenzieher.</dd>
         <dt class="only2">Drehscheibe</dt><dd class="only2">Der Strudel in der Mitte reißt die Kugel mit und schleudert sie herum. Punkte, solange sie kreist, und 2.500 beim Rausfliegen.</dd>
         <dt class="only1">Trichterbahn</dt><dd class="only1">Rechts durch den Spinner nach oben. Die Kugel fährt über eine Drahtbahn in den Trichter, kreiselt hinunter und rollt über eine zweite Bahn ins Loch. 7.500 Punkte und Bonus-Multiplikator +1, dazu die Aktion des Lochs. Die Röhre braucht Schwung.</dd>
-        <dt>Loch (Saucer)</dt><dd>Links in der Mitte<span class="only4"> („Backstage“)</span>. Startet Modi, <span class="not4">sperrt Kugeln, </span>gibt Extra-Kugel und Super-Jackpot.</dd>
+        <dt>Loch (Saucer)</dt><dd>Links in der Mitte<span class="only4"> („Backstage“)</span><span class="only5"> („Saloon“)</span>. Startet Modi, <span class="not4">sperrt Kugeln, </span>gibt Extra-Kugel und Super-Jackpot.</dd>
         <dt>Oberer Flipper</dt><dd>Rechts oben, bewegt sich mit dem rechten Flipper. Gut für Rampe und Loch.</dd>
-        <dt>Combos</dt><dd><span class="only1">Rampe, Trichter und Loch</span><span class="only2">Korkenzieher und Wal</span><span class="only3">Orbit und Lift</span><span class="only4">Drahtrampe, Kiste und Loch</span> innerhalb von 4 Sekunden hintereinander treffen.</dd>
+        <dt>Combos</dt><dd><span class="only1">Rampe, Trichter und Loch</span><span class="only2">Korkenzieher und Wal</span><span class="only3">Orbit und Lift</span><span class="only4">Drahtrampe, Kiste und Loch</span><span class="only5">Minenbahn, Goldmine und Saloon</span> innerhalb von 4 Sekunden hintereinander treffen.</dd>
       </dl>
       <h3 class="sub">Ziele</h3>
       <dl>
         <dt>Fallziele</dt><dd>Alle drei umlegen: LOCK leuchtet. Kugel <span class="not4">ins Loch</span><span class="only4">in die Kiste</span> schießen, um sie zu sperren. Zwei gesperrte Kugeln starten den Multiball.</dd>
-        <dt><span class="only1">F-A-L-T-E-R</span><span class="only2">K-R-A-K-E-N</span><span class="only3">P-U-L-S-A-R</span><span class="only4">Z-U-G-A-B-E</span></dt><dd>Sechs Buchstaben an den Seitenwänden. Einmal komplett: Kickback. Zweimal: Extra-Kugel im Loch abholen.</dd>
+        <dt><span class="only1">F-A-L-T-E-R</span><span class="only2">K-R-A-K-E-N</span><span class="only3">P-U-L-S-A-R</span><span class="only4">Z-U-G-A-B-E</span><span class="only5">W-A-N-T-E-D</span></dt><dd>Sechs Buchstaben an den Seitenwänden. Einmal komplett: Kickback. Zweimal: Extra-Kugel im Loch abholen.</dd>
         <dt>Rollover oben</dt><dd>Alle drei Lichter: Bonus-Multiplikator steigt. Die Flipper verschieben die Lichter.</dd>
         <dt>Skill Shot</dt><dd>Beim Abschuss das blinkende Rollover treffen: 25.000 Punkte. Die Flipper verschieben das Ziel.</dd>
       </dl>
       <h3 class="sub">Modi und Multiball</h3>
       <dl>
-        <dt>Modi (30 s)</dt><dd><span class="only1">Bumper-Fieber, Rampen-Jagd, Spinner-Sturm, Buchstaben-Feuer</span><span class="only2">Blasen-Sturm, Korkenzieher-Jagd, Strömung, Kraken-Angriff</span><span class="only3">Schild-Sturm, Orbit-Jagd, Pulsar-Sturm, Sternbild</span><span class="only4">Die Setliste: Boxen-Beben, Drahtseil-Riff, Gitarrensolo, Fan-Chor</span>. Das Loch startet den nächsten Modus.</dd>
-        <dt><span class="only1">Mondnacht</span><span class="only2">Leviathan</span><span class="only3">Urknall</span><span class="only4">Stadion-Finale</span></dt><dd>Wizard-Modus, wenn alle vier Modi gespielt sind: 4 Kugeln, alle Punkte ×3.</dd>
+        <dt>Modi (30 s)</dt><dd><span class="only1">Bumper-Fieber, Rampen-Jagd, Spinner-Sturm, Buchstaben-Feuer</span><span class="only2">Blasen-Sturm, Korkenzieher-Jagd, Strömung, Kraken-Angriff</span><span class="only3">Schild-Sturm, Orbit-Jagd, Pulsar-Sturm, Sternbild</span><span class="only4">Die Setliste: Boxen-Beben, Drahtseil-Riff, Gitarrensolo, Fan-Chor</span><span class="only5">Postkutsche, Minenfahrt, Goldwaschen, Steckbrief</span>. Das Loch startet den nächsten Modus.</dd>
+        <dt><span class="only1">Mondnacht</span><span class="only2">Leviathan</span><span class="only3">Urknall</span><span class="only4">Stadion-Finale</span><span class="only5">High Noon</span></dt><dd>Wizard-Modus, wenn alle vier Modi gespielt sind: 4 Kugeln, alle Punkte ×3.</dd>
         <dt>Multiball</dt><dd>Rampe = Jackpot. Fallziele komplett: Super-Jackpot im Loch.</dd>
       </dl>
       <h3 class="sub">Rund ums Spiel</h3>
@@ -456,7 +464,7 @@ details.raw summary { cursor: pointer; font-weight: 700; }
         <section class="pane" data-pane="settings" hidden><h2 class="pane-title">Einstellungen</h2>
       <div class="settings">
         <span>Tisch</span>
-        <div class="seg" role="group" aria-label="Tisch"><button data-tbl="nachtfalter">Nachtfalter</button><button data-tbl="tiefsee">Tiefsee</button><button data-tbl="supernova">Supernova</button><button data-tbl="buehnenbrand">Bühnenbrand</button></div>
+        <div class="seg" role="group" aria-label="Tisch"><button data-tbl="nachtfalter">Nachtfalter</button><button data-tbl="tiefsee">Tiefsee</button><button data-tbl="supernova">Supernova</button><button data-tbl="buehnenbrand">Bühnenbrand</button><button data-tbl="goldrausch">Goldrausch</button></div>
         <span>Grafik</span>
         <div class="seg" role="group" aria-label="Grafik">
           <button data-gfx="auto" aria-pressed="true">Auto</button><button data-gfx="2">Hoch</button><button data-gfx="1">Mittel</button><button data-gfx="0">Niedrig</button>
@@ -525,14 +533,14 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const $ = id => document.getElementById(id);
 // Zwei Tische: Nachtfalter (Original) und Tiefsee (gespiegelte Bahnen, eigene Welt). Wahl bleibt im Browser gespeichert.
-const TABLE_ID = (() => { try { return ['tiefsee', 'supernova', 'buehnenbrand'].includes(localStorage.getItem('flipper-table')) ? localStorage.getItem('flipper-table') : 'nachtfalter'; } catch (e) { return 'nachtfalter'; } })();
+const TABLE_ID = (() => { try { return ['tiefsee', 'supernova', 'buehnenbrand', 'goldrausch'].includes(localStorage.getItem('flipper-table')) ? localStorage.getItem('flipper-table') : 'nachtfalter'; } catch (e) { return 'nachtfalter'; } })();
 document.documentElement.dataset.table = TABLE_ID;
-const T2 = TABLE_ID === 'tiefsee', T3 = TABLE_ID === 'supernova', T4 = TABLE_ID === 'buehnenbrand', T1 = !T2 && !T3 && !T4;
-const TNAME = T2 ? 'Tiefsee' : T3 ? 'Supernova' : T4 ? 'Bühnenbrand' : 'Nachtfalter';
-const WIZ = T2 ? 'Leviathan' : T3 ? 'Urknall' : T4 ? 'Stadion-Finale' : 'Mondnacht';
-const FUNNEL = T2 ? 'Wal' : T3 ? 'Lift' : T4 ? 'Kiste' : 'Trichter', FUNNEL_ACC = T2 ? 'den Wal' : T3 ? 'den Lift' : T4 ? 'die Kiste' : 'den Trichter';
-const RAMPNAME = T2 ? 'Korkenzieher' : T3 ? 'Orbit' : T4 ? 'Drahtrampe' : 'Rampe';
-const KEY = T2 ? 'tiefsee' : T3 ? 'supernova' : T4 ? 'buehnenbrand' : 'nachtfalter';   // Speicher-Präfix für Bestenliste und Statistik
+const T2 = TABLE_ID === 'tiefsee', T3 = TABLE_ID === 'supernova', T4 = TABLE_ID === 'buehnenbrand', T5 = TABLE_ID === 'goldrausch', TK = T4 || T5, T1 = !T2 && !T3 && !TK;
+const TNAME = T5 ? 'Goldrausch' : T2 ? 'Tiefsee' : T3 ? 'Supernova' : T4 ? 'Bühnenbrand' : 'Nachtfalter';
+const WIZ = T5 ? 'High Noon' : T2 ? 'Leviathan' : T3 ? 'Urknall' : T4 ? 'Stadion-Finale' : 'Mondnacht';
+const FUNNEL = T5 ? 'Goldmine' : T2 ? 'Wal' : T3 ? 'Lift' : T4 ? 'Kiste' : 'Trichter', FUNNEL_ACC = T5 ? 'die Goldmine' : T2 ? 'den Wal' : T3 ? 'den Lift' : T4 ? 'die Kiste' : 'den Trichter';
+const RAMPNAME = T5 ? 'Minenbahn' : T2 ? 'Korkenzieher' : T3 ? 'Orbit' : T4 ? 'Drahtrampe' : 'Rampe';
+const KEY = T5 ? 'goldrausch' : T2 ? 'tiefsee' : T3 ? 'supernova' : T4 ? 'buehnenbrand' : 'nachtfalter';   // Speicher-Präfix für Bestenliste und Statistik
 function switchTable(id) { if (id === TABLE_ID) return; try { localStorage.setItem('flipper-table', id); } catch (e) {} if (typeof liveTableSwitch === 'function') liveTableSwitch(id); setTimeout(() => location.reload(), 150); }
 const W = 400, H = 720, R = 9;
 const DECK_Y = 205, DECK_H = 1.3, CH_X = 318;   // Supernova: Deck-Vorderkante, Deck-Höhe, linke Kante des Kanals
@@ -564,10 +572,10 @@ const slingSegs = slings.map(([A, B, Cc]) => {
 seg(162, 70, 162, 114, { e: 0.3, kind: 'post', lvl: T3 ? 1 : undefined });
 seg(208, 70, 208, 114, { e: 0.3, kind: 'post', lvl: T3 ? 1 : undefined });
 if (T2) seg(20, 332, 47, 359, { e: 0.3, h: 0.7 }); else if (!T3) seg(20, 330, 60, 380, { e: 0.3, h: 0.7 });
-if (!T3) { seg(356, 316, 338, 343, { e: 0.3, h: 0.7 }); if (T4) seg(346, 331, 322, 341, { e: 0.2, h: 0.4 });
+if (!T3) { seg(356, 316, 338, 343, { e: 0.3, h: 0.7 }); if (TK) seg(346, 331, 322, 341, { e: 0.2, h: 0.4 });
 seg(356, 345, 340, 358, { e: 0.3, h: 0.7 }); }   // schließt die Lücke hinter dem oberen Flipper
 const targets = [150, 185, 220].map(x => seg(x - 12, 365, x + 12, 365, { kind: 'target', e: 0.4 }));
-const LETTERS = T2 ? 'KRAKEN' : T3 ? 'PULSAR' : T4 ? 'ZUGABE' : 'FALTER';
+const LETTERS = T5 ? 'WANTED' : T2 ? 'KRAKEN' : T3 ? 'PULSAR' : T4 ? 'ZUGABE' : 'FALTER';
 const STX = T3 ? [60, 290] : [20, 356], STY = T3 ? [88, 106, 124] : [362, 382, 402];   // Supernova: Buchstaben stehen auf dem Deck
 const standups = STY.map((y, i) => seg(STX[0], y, STX[0], y + 16, { kind: 'standup', e: .35, id: i, lvl: T3 ? 1 : undefined }))
   .concat(STY.map((y, i) => seg(STX[1], y, STX[1], y + 16, { kind: 'standup', e: .35, id: i + 3, lvl: T3 ? 1 : undefined })));
@@ -605,6 +613,15 @@ if (T4) {
   seg(CASE.x1, CASE.y2, CASE.x2, CASE.y2, c); seg(CASE.x1, CASE.y1, CASE.x1, CASE.y2, c); seg(CASE.x2, CASE.y1, CASE.x2, CASE.y2, c);
   seg(CASE.x1, CASE.y1, CASE.x, CASE.top, c); seg(CASE.x, CASE.top, CASE.x2, CASE.y1, c);
 }
+// Goldrausch: Goldmine oben rechts (wie die Kiste), Bandit zum Duell, Dampflok quer übers Feld, Dynamit-Kiste
+let BANDIT = null;
+const TNT = { x: 236, y: 160, r: 10 }, TRAIN_Y = 300;
+if (T5) {
+  const c = { kind: 'case', e: .4, h: 1.5 };
+  seg(CASE.x1, CASE.y2, CASE.x2, CASE.y2, c); seg(CASE.x1, CASE.y1, CASE.x1, CASE.y2, c); seg(CASE.x2, CASE.y1, CASE.x2, CASE.y2, c);
+  seg(CASE.x1, CASE.y1, CASE.x, CASE.top, c); seg(CASE.x, CASE.top, CASE.x2, CASE.y1, c);
+  BANDIT = seg(190, 252, 220, 252, { kind: 'bandit', e: .35, h: 1.2 }); BANDIT.up = false;
+}
 const VU_POS = i => [131 + i * 12, 432 + (i - 4.5) ** 2 * 1.0], MODE_POS = i => [i % 2 ? 196 : 112, 566 + (i >> 1) * 22], LOCK_POS = T4 ? [322, 222] : [95, 352];
 const SPIN = { x1: 298, x2: 352, y: 272, a: 0, w: 0, half: 0 };
 const KICK = { x: 32, y: 652, fire: 0 };
@@ -618,9 +635,9 @@ const CORK_PTS = (() => {
   pts.push([302, 206, 1.9], [316, 246, 1.8], [322, 280, 1.7], [321, 300, .9], [318, 318, 0]);
   return pts;
 })();
-const RAMP = T2 ? CORK_PTS.map(p => [p[0], p[1]]) : T4 ? [[60, 262], [46, 185], [56, 120], [92, 72], [150, 46], [220, 42], [285, 56], [330, 92], [350, 150], [350, 240], [344, 330], [334, 400], [320, 450], [314, 472]] : [[60, 262], [46, 185], [60, 120], [96, 78], [136, 54], [168, 50], [184, 66]];
-const RAMP_H = T2 ? CORK_PTS.map(p => p[2]) : T4 ? [0, .9, 1.9, 2.6, 3.0, 3.1, 3.1, 3.0, 2.8, 2.4, 1.8, 1.1, .45, 0] : [0, 0.9, 1.8, 2.2, 1.8, 1.0, 0];
-const RAMP_EXIT = T2 ? [318, 318] : T4 ? [314, 474] : [185, 70], RAMP_BACK = T2 ? [330, 224] : [62, 276], FUN_BACK = T2 ? [62, 276] : [330, 224];
+const RAMP = T2 ? CORK_PTS.map(p => [p[0], p[1]]) : TK ? [[60, 262], [46, 185], [56, 120], [92, 72], [150, 46], [220, 42], [285, 56], [330, 92], [350, 150], [350, 240], [344, 330], [334, 400], [320, 450], [314, 472]] : [[60, 262], [46, 185], [60, 120], [96, 78], [136, 54], [168, 50], [184, 66]];
+const RAMP_H = T2 ? CORK_PTS.map(p => p[2]) : TK ? [0, .9, 1.9, 2.6, 3.0, 3.1, 3.1, 3.0, 2.8, 2.4, 1.8, 1.1, .45, 0] : [0, 0.9, 1.8, 2.2, 1.8, 1.0, 0];
+const RAMP_EXIT = T2 ? [318, 318] : TK ? [314, 474] : [185, 70], RAMP_BACK = T2 ? [330, 224] : [62, 276], FUN_BACK = T2 ? [62, 276] : [330, 224];
 
 const mkFlip = (px, py, side, len, rest, up) => ({ px, py, side, len, rest, up, a: rest, w: 0, held: false });
 const flips = [
@@ -631,7 +648,18 @@ const flips = [
   ...(T2 ? [mkFlip(52, 372, 0, 44, 0.5, -0.32)] : []),
 ];
 
-const LEVELS = T4 ? [
+const LEVELS = T5 ? [
+  { name: 'Staubige Straße', wall: 0xffb347, accent: 0x5fe0d0, bump: 0xff5a36, floor: ['#d98a3d', '#a8552a', '#4a2414'], bg: 0x2a1208,
+    bumpers: [[88, 170, 19], [150, 150, 19], [128, 222, 19]], goal: { key: 'ramps', n: 2, text: 'Minenbahnen' } },
+  { name: 'Canyon', wall: 0xff8a3d, accent: 0xffe08a, bump: 0xd9452b, floor: ['#c4562e', '#8a3220', '#3a140e'], bg: 0x240a08,
+    bumpers: [[88, 170, 19], [150, 150, 19], [128, 222, 19], [262, 214, 13]], goal: { key: 'mb', n: 1, text: 'Showdown' } },
+  { name: 'Goldmine', wall: 0xffd23f, accent: 0x6fd8ff, bump: 0xff7a2a, floor: ['#6a4a2a', '#4a3020', '#1e120a'], bg: 0x140c06,
+    bumpers: [[88, 170, 19, 0, 14, 1.3], [150, 150, 19, 14, 0, 1.1], [128, 222, 19]], goal: { key: 'bumps', n: 25, text: 'Kaktus-Treffer' } },
+  { name: 'Saloon-Nacht', wall: 0xffc46b, accent: 0xff5ab4, bump: 0x5ad1ff, floor: ['#5a2a4a', '#3a1a34', '#160a18'], bg: 0x120616,
+    bumpers: [[88, 170, 17], [150, 150, 17], [128, 222, 17], [262, 210, 12, 14, 0, 1.4]], goal: { key: 'falter', n: 1, text: 'W-A-N-T-E-D' } },
+  { name: 'High Noon', wall: 0xfff06b, accent: 0xff6a3d, bump: 0xffb000, floor: ['#f0b25a', '#d07a34', '#6a2e14'], bg: 0x2e1408,
+    bumpers: [[88, 170, 17], [150, 150, 17], [128, 222, 17], [262, 214, 13], [196, 196, 11]], goal: { key: 'ramps', n: 4, text: 'Minenbahnen' }, aurora: true },
+] : T4 ? [
   { name: 'Soundcheck', wall: 0xffd23f, accent: 0x31e0ff, bump: 0xff3b4a, floor: ['#2f58e0', '#3b2db0', '#1c1466'], bg: 0x0c0830,
     bumpers: [[88, 170, 19], [150, 150, 19], [128, 222, 19]], goal: { key: 'ramps', n: 2, text: 'Drahtrampen' } },
   { name: 'Vorband', wall: 0xff9a1f, accent: 0x3dffb0, bump: 0xff2f8a, floor: ['#7232cc', '#42209a', '#1d0f4d'], bg: 0x100626,
@@ -671,7 +699,12 @@ const LEVELS = T4 ? [
   { name: 'Polarlicht', wall: 0x5cffc8, accent: 0xc77dff, bump: 0xff5d8f, floor: ['#0a2635', '#15123d', '#0a0618'], bg: 0x070512,
     bumpers: [[122, 200, 18, 14, 0, 1.6], [248, 200, 18, 14, 0, 1.4], [185, 150, 16, 30, 0, 1.1], [150, 290, 18], [220, 290, 18]], goal: { key: 'ramps', n: 4, text: 'Rampen' }, aurora: true },
 ];
-const MODES = T4 ? [
+const MODES = T5 ? [
+  { name: 'Postkutsche', key: 'bumper', text: 'Kakteen 1.000, Zug 5.000' },
+  { name: 'Minenfahrt', key: 'ramp', text: 'Minenbahn 10.000' },
+  { name: 'Goldwaschen', key: 'spinner', text: 'Spinner 500, Goldmine 15.000' },
+  { name: 'Steckbrief', key: 'standup', text: 'Buchstabe 5.000' },
+] : T4 ? [
   { name: 'Boxen-Beben', key: 'bumper', text: 'Boxen 1.000' },
   { name: 'Drahtseil-Riff', key: 'ramp', text: 'Drahtrampe 10.000' },
   { name: 'Gitarrensolo', key: 'spinner', text: 'Spinner 500, Kiste 15.000' },
@@ -701,6 +734,7 @@ const S = {
   lockLit: false, locks: 0, kickback: true, falter: [0, 0, 0, 0, 0, 0], falterDone: 0, extraLit: false, extraBalls: 0,
   superLit: false, mode: null, modesDone: [0, 0, 0, 0], combo: { n: 0, t: -9 }, skill: -1, skillUntil: 0,
   endBonus: 0, credits: 0, entry: null, planets: [0, 0, 0, 0, 0, 0, 0, 0], pcount: [], hype: 0, stageMB: false, kisteN: 0,
+  trainX: 200, trainT: 0, trainV: 0, trainDir: 1, trainHits: 0, trainCool: 0, duel: null, duels: 0, tnt: 0, fuse: 0, blast: 0,
 };
 const LV = () => LEVELS[S.level];
 let balls = [];
@@ -770,6 +804,13 @@ const SFX = {
   launch(c) { noise(.16, 900 + c * 1000, .8, .3); thump(210, 60, .12, .35); },
   click(v) { const t = performance.now(); if (t - lastClick < 35) return; lastClick = t; noise(.025, 3500, 2, Math.min(.18, v / 6000)); },
   spin() { noise(.015, 7000, 5, .06); },
+  gun() { buzz([30, 20, 30]); noise(.09, 2400, .5, .7); noise(.35, 600, .6, .3); thump(180, 40, .25, .7); },
+  whistle() { const a = audio(); if (!a) return; for (const f of [587, 740, 880]) { const o = a.createOscillator(), g = a.createGain(), l = a.createOscillator(), lg = a.createGain(); o.type = 'triangle'; o.frequency.value = f; l.frequency.value = 6; lg.gain.value = 6; l.connect(lg).connect(o.frequency);
+    const t = a.currentTime; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.035, t + .08); g.gain.setValueAtTime(.035, t + .5); g.gain.exponentialRampToValueAtTime(.0001, t + .8); o.connect(g).connect(master); o.start(t); l.start(t); o.stop(t + .85); l.stop(t + .85); } noise(.6, 1800, .4, .05); },
+  boom() { buzz([60, 40, 160]); thump(90, 22, 1.2, 1); noise(1.4, 300, .5, .6); noise(.5, 2400, .4, .3); },
+  clang() { tone(1180, .25, 'triangle', .05); tone(1770, .18, 'triangle', .03); thump(220, 90, .1, .4); },
+  clink() { tone(2093 + Math.random() * 400, .08, 'triangle', .035); setTimeout(() => tone(2637, .1, 'triangle', .025), 60); },
+  hiss() { noise(3.4, 5200, .7, .06); },
   whirl(d) {
     const a = audio(); if (!a) return;
     const src = a.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
@@ -783,7 +824,8 @@ const SFX = {
 let musicLevel = 2;   // 0 aus, 1 leise, 2 normal
 try { const v = localStorage.getItem('nachtfalter-music'); if (v !== null && +v >= 0 && +v <= 2) musicLevel = +v; } catch (e) {}
 const MUS = { gain: null, filter: null, next: 0, step: 0, timer: 0 };
-const CHORDS = T4 ? [[40, [52, 59, 64]], [36, [48, 55, 60]], [38, [50, 57, 62]], [45, [57, 64, 69]]]   // E5 C5 D5 A5
+const CHORDS = T5 ? [[45, [57, 60, 64]], [43, [55, 59, 62]], [41, [53, 57, 60]], [40, [52, 56, 59]]]   // Am G F E
+  : T4 ? [[40, [52, 59, 64]], [36, [48, 55, 60]], [38, [50, 57, 62]], [45, [57, 64, 69]]]   // E5 C5 D5 A5
   : T3 ? [[40, [59, 64, 67]], [36, [60, 64, 67]], [43, [59, 62, 67]], [38, [57, 62, 66]]]   // Em C G D
   : T2 ? [[38, [57, 62, 65]], [36, [55, 60, 64]], [34, [53, 58, 62]], [36, [55, 60, 64]]]   // Dm C Bb C
   : [[45, [57, 60, 64]], [41, [57, 60, 65]], [48, [55, 60, 64]], [43, [55, 59, 62]]];   // Am F C G
@@ -795,7 +837,7 @@ function musicStyle() {
   if (S.hurry) return 'hurry';
   return 'play';
 }
-const BPM = T4 ? { calm: 96, play: 138, hurry: 146, multi: 152, wizard: 160 } : T3 ? { calm: 92, play: 120, hurry: 126, multi: 132, wizard: 136 } : T2 ? { calm: 80, play: 104, hurry: 112, multi: 122, wizard: 124 } : { calm: 88, play: 112, hurry: 118, multi: 126, wizard: 128 };
+const BPM = T5 ? { calm: 76, play: 112, hurry: 120, multi: 128, wizard: 136 } : T4 ? { calm: 96, play: 138, hurry: 146, multi: 152, wizard: 160 } : T3 ? { calm: 92, play: 120, hurry: 126, multi: 132, wizard: 136 } : T2 ? { calm: 80, play: 104, hurry: 112, multi: 122, wizard: 124 } : { calm: 88, play: 112, hurry: 118, multi: 126, wizard: 128 };
 function mVoice(type, f, t, dur, vol, cutoff, attack = .005) {
   const o = ac.createOscillator(), g = ac.createGain(), lp = ac.createBiquadFilter();
   o.type = type; o.frequency.setValueAtTime(f, t); lp.type = 'lowpass'; lp.frequency.value = cutoff;
@@ -811,6 +853,7 @@ function mNoise(t, dur, vol, type, freq, q = .8) {
 function mKick(t, v = .9) { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + .13); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + .32); o.connect(g).connect(MUS.gain); o.start(t); o.stop(t + .35); }
 function musicStep(t, step, style) {
   if (T4) { rockStep(t, step, style); return; }
+  if (T5) { westStep(t, step, style); return; }
   const bar = Math.floor(step / 16) % 4, s16 = step % 16, [root, chord] = CHORDS[bar], dur16 = 60 / BPM[style] / 4;
   const drive = style === 'multi' || style === 'wizard';
   // Flächen zu jedem Takt
@@ -871,6 +914,48 @@ function rockStep(t, step, style) {
   // Solo-Gitarre im Multiball und im Finale
   if (drive && s16 % 2 === 0) { const n = LEAD[(step / 2 + bar * 3) % LEAD.length] + (style === 'wizard' ? 12 : 0); mGtr(t, [n], d16 * 2.2, .1); }
   if (style === 'hurry' && s16 % 4 === 2) mGtr(t, [chord[2] + 12], d16 * 1.5, .09);
+}
+// Goldrausch: Western mit Twang-Gitarre, Galopp-Rhythmus, Pfeif-Melodie und Peitsche
+function mPluck(t, n, dur, vol) {
+  const o = ac.createOscillator(), g = ac.createGain(), lp = ac.createBiquadFilter();
+  o.type = 'sawtooth'; o.frequency.setValueAtTime(mtof(n + .4), t); o.frequency.exponentialRampToValueAtTime(mtof(n), t + .05);
+  lp.type = 'lowpass'; lp.frequency.setValueAtTime(3200, t); lp.frequency.exponentialRampToValueAtTime(700, t + dur); lp.Q.value = 4;
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(lp).connect(g).connect(MUS.gain); o.start(t); o.stop(t + dur + .05);
+}
+function mWhistle(t, n, dur, vol) {
+  const o = ac.createOscillator(), g = ac.createGain(), l = ac.createOscillator(), lg = ac.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(mtof(n - .5), t); o.frequency.linearRampToValueAtTime(mtof(n), t + .08); l.frequency.value = 5.5; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(mtof(n) * .012, t + dur * .5); l.connect(lg).connect(o.frequency);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .06); g.gain.setValueAtTime(vol, t + dur * .7); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g).connect(MUS.gain); o.start(t); l.start(t); o.stop(t + dur + .05); l.stop(t + dur + .05);
+}
+function mClop(t, hi, v = 1) { mNoise(t, .05, .22 * v, 'bandpass', hi ? 2600 : 1700, 3); mVoice('triangle', hi ? 880 : 660, t, .04, .05 * v, 3000); }
+const WEST_MEL = [76, 0, 74, 72, 71, 0, 69, 0, 72, 0, 71, 69, 68, 0, 64, 0];
+const WEST_WHISTLE = [[81, 6], [79, 2], [76, 8], [77, 6], [76, 2], [72, 8], [74, 6], [72, 2], [71, 8], [69, 4], [68, 4], [69, 8]];
+const WEST_SLOTS = (() => { const o = []; let k = 0; for (const w of WEST_WHISTLE) { o[k] = w; k += w[1]; } return o; })();
+function westStep(t, step, style) {
+  const bar = Math.floor(step / 16) % 4, s16 = step % 16, [root, chord] = CHORDS[bar], d16 = 60 / BPM[style] / 4;
+  const drive = style === 'multi' || style === 'wizard';
+  if (style === 'calm') {
+    if (s16 % 2 === 0) mPluck(t, chord[(s16 / 2) % 3] + (s16 % 8 === 6 ? 12 : 0), d16 * 4, .06);
+    if (s16 === 0) mVoice('triangle', mtof(root - 12), t, d16 * 14, .12, 400, .05);
+    if (s16 === 0 && bar === 0) mWhistle(t, 76, d16 * 10, .045);
+    return;
+  }
+  // Galopp: da-da-DUM
+  if ([0, 3, 4, 8, 11, 12].includes(s16)) mClop(t, s16 % 4 !== 0, drive ? 1.2 : 1);
+  if (s16 === 0 || s16 === 8 || (drive && s16 % 4 === 0)) mKick(t, .8);
+  if (drive && (s16 === 4 || s16 === 12)) mNoise(t, .14, .3, 'bandpass', 2000, .7);
+  if (s16 === 0 && (drive || bar === 0)) mNoise(t, .07, .5, 'highpass', 3500);   // Peitsche
+  // Boom-Tschick: Bass auf 1 und 3, gedämpfter Akkord dazwischen
+  if (s16 === 0) mVoice('triangle', mtof(root - 12), t, d16 * 3, .3, 600);
+  if (s16 === 8) mVoice('triangle', mtof(root - 5), t, d16 * 3, .26, 600);
+  if (s16 === 4 || s16 === 12) for (const n of chord) mPluck(t, n, d16 * 1.2, .035);
+  // Twang-Melodie
+  const m = WEST_MEL[s16]; if (m && (bar % 2 === 0 || drive)) mPluck(t, m - (bar === 3 ? 1 : 0) + (style === 'wizard' ? 12 : 0), d16 * 3, .09);
+  // Pfeifen im Showdown
+  if (drive && s16 % 2 === 0) { const w = WEST_SLOTS[Math.floor(step / 2) % 64]; if (w) mWhistle(t, w[0], d16 * w[1] * 2 * .95, .05); }
+  if (style === 'hurry' && s16 % 4 === 2) mVoice('triangle', 1568, t, .12, .04, 5000);   // Glocke
 }
 function musicTick() {
   if (!ac || !MUS.gain) return;
@@ -966,7 +1051,8 @@ function newGame() {
   if (S.credits > 0) S.credits--;
   Object.assign(S, { score: 0, ballNo: 1, mult: 1, over: false, level: 0, round: 1, prog: { ramps: 0, mb: 0, bumps: 0, lanes: 0, falter: 0 },
     lockLit: false, locks: 0, kickback: true, falter: [0, 0, 0, 0, 0, 0], falterDone: 0, extraLit: false, extraBalls: 0,
-    superLit: false, mode: null, modesDone: [0, 0, 0, 0], combo: { n: 0, t: -9 }, endBonus: 0, multiball: false, wizard: false, saveUntil: 0, hurry: null, hurryCount: 0, depth: 0, diveStage: 0, krakenMB: false, planets: [0, 0, 0, 0, 0, 0, 0, 0], pcount: [], novaMB: false, hype: 0, stageMB: false, kisteN: 0, dives: 0 });
+    superLit: false, mode: null, modesDone: [0, 0, 0, 0], combo: { n: 0, t: -9 }, endBonus: 0, multiball: false, wizard: false, saveUntil: 0, hurry: null, hurryCount: 0, depth: 0, diveStage: 0, krakenMB: false, planets: [0, 0, 0, 0, 0, 0, 0, 0], pcount: [], novaMB: false, hype: 0, stageMB: false, kisteN: 0, dives: 0,
+    trainX: 200, trainT: 0, trainV: 0, trainDir: 1, trainHits: 0, trainCool: 0, duel: null, duels: 0, tnt: 0, fuse: 0, blast: 0 });
   VOLT.pop = 0; VOLT.solo = 0; SHARK.hits = 0; SHIELD.hits = 0; KERN.hits = 0; S.saveMag = 0; S.gateUntil = 0;
   rollovers.forEach(r => r.lit = false); resetTargets();
   G = newG(); lastGame = null; $('menu').hidden = true; S.paused = false; hideTip();
@@ -986,7 +1072,7 @@ function combo() {
 function hitTarget(s, x, y) {
   s.up = false; add(500); bonus(1000); SFX.target(); popup(x, y, '+500'); FX.sparks(x, y, COL.coral, 25);
   if (!targets.every(t => !t.up)) return;
-  if (T4) hype(.6);
+  if (TK) hype(.6);
   if (T3) { planet('drop'); S.saveMag = S.time + 30; sayLater('RETTUNGS-MAGNET 30 s', 1800, 1.6); }
   if (S.multiball) { S.superLit = true; say('SUPER-JACKPOT LEUCHTET', 2, true); jingle([660, 990]); later(.9, resetTargets); }
   else if (!S.lockLit) { S.lockLit = true; say('LOCK LEUCHTET', 2, true); voice('Lock leuchtet'); jingle([523, 784]); }
@@ -997,7 +1083,7 @@ function hitStandup(s, x, y) {
   FX.sparks(x, y, COL.teal, 14);
   if (!S.falter[i]) {
     if (T3) planet('buchstabe');
-    if (T4) hype(.6);
+    if (TK) hype(.6);
     S.falter[i] = 1; const p = modeIs('standup') ? 5000 : 750; popup(x, y, LETTERS[i], true, 1.2); add(p); bonus(500); modeScore(p); SFX.standup(); tone(700 + i * 90, .08, 'triangle', .03);
     if (S.falter.every(Boolean)) {
       S.falterDone++; S.falter = [0, 0, 0, 0, 0, 0]; progress('falter');
@@ -1020,7 +1106,7 @@ function enterRamp(b) {
 }
 function rampDone(b) {
   if (T3) planet('rampe');
-  if (T4) hype(4);
+  if (TK) hype(4);
   if (T2) { dive(50); bubbleBurst(RAMP_EXIT[0], RAMP_EXIT[1], 10); }
   FX.ramp(); flash(0); progress('ramps'); stat('ramps'); bonus(2500); combo();
   if (!S.multiball && !S.hurry && ++S.hurryCount >= 3) { S.hurryCount = 0; later(1.5, startHurry); }
@@ -1198,10 +1284,11 @@ function enterFunnel(b) {
 const VOLT = { pop: 0, solo: 0 };
 let stageFx = { flash: 0, pyro: 0 };
 function hype(n) {
-  if (!T4 || S.over || S.tilted || S.stageMB) return;
+  if (!TK || S.over || S.tilted || S.stageMB) return;
   const before = S.hype; S.hype = Math.min(100, S.hype + n * .5 / (1 + (S.dives || 0) * .5));
-  if (before < 50 && S.hype >= 50) sayLater('STIMMUNG 50 %', 600, 1.2);
-  if (S.hype >= 100) { S.hype = 0; later(1, stageDive); }
+  if (before < 50 && S.hype >= 50) sayLater(T5 ? 'GOLD 50 %' : 'STIMMUNG 50 %', 600, 1.2);
+  if (T5 && Math.floor(before / 10) !== Math.floor(S.hype / 10)) SFX.clink();
+  if (S.hype >= 100) { S.hype = 0; later(1, T5 ? goldRush : stageDive); }
 }
 function stageDive() {
   if (S.over) return;
@@ -1232,6 +1319,111 @@ function kisteIn(b) {
   if (S.kisteN % 3 === 0) { if (S.mult < 5) S.mult++; VOLT.solo = 3; say('VOLT SPIELT SOLO! BONUS ×' + S.mult, 2); voice('Volt spielt Solo!'); jingle([659, 784, 988, 1319], 70); }
   else say('KISTE! +5.000', 1.6, true);
 }
+// ---------- Goldrausch: Goldmine, Dampflok, Duell, Dynamit ----------
+const WW = { mine: 0, train: 0, puff: 0, rev: 0, revSpin: 0, flash: 0 };
+function goldRush() {
+  if (S.over) return;
+  stat('rushes'); S.dives = (S.dives || 0) + 1; showT = Math.max(showT, 2.5); WW.flash = 1; FX.shake(1); dmdFlash(2);
+  if (!S.multiball) { S.stageMB = true; say('GOLDRAUSCH!', 3); voice('Goldrausch! Alle Mann in die Mine!'); sayLater('Goldmine 25.000 · Zug 10.000', 3000, 2); startMultiball(3); }
+  else { add(50000); say('GOLDRAUSCH! +50.000', 2.5); }
+  jingle([440, 523, 659, 880, 1047, 1319], 80);
+}
+function collectHurry() {
+  const v = Math.round(S.hurry.v / 10) * 10; S.hurry = null; add(v); stat('hurries'); FX.moth(1); FX.shake(.5); say('HURRY-UP! ' + fmt(v * (S.wizard ? 3 : 1)), 2.2); voice('Hurry-Up!'); jingle([784, 988, 1175, 1568, 2093], 70); if (S.mult < 5) S.mult++;
+}
+function mineIn(b) {
+  b.hold = S.time + 1.6; b.kiste = 1; b.vx = b.vy = 0; b.x = CASE.x; b.y = CASE.y;
+  WW.mine = 1; stat('kisten'); SFX.saucer(); SFX.clink(); FX.ramp(); flash(1); combo(); hype(5); S.kisteN++; FX.sparks(CASE.x, CASE.y + 26, 0xffd23f, 30);
+  popup(CASE.x, CASE.y + 30, '+5.000', true, 2.2); add(5000); bonus(3000);
+  if (S.hurry) { collectHurry(); return; }
+  if (S.multiball) { const j = S.stageMB || S.wizard ? 25000 : 15000; add(j); stat('jackpots'); FX.moth(1); dmdFlash(1.5); say('MINEN-JACKPOT! ' + fmt(j * (S.wizard ? 3 : 1)), 2); voice('Jackpot!'); jingle([784, 988, 1175, 1568], 80); return; }
+  if (modeIs('spinner')) { add(15000); modeScore(15000); }
+  if (!S.duel && S.kisteN % 2 === 0) { say('EIN BANDIT IN DER STADT!', 2); voice('Ein Bandit in der Stadt!'); later(1.8, startDuel); return; }
+  if (S.kisteN % 3 === 0) { if (S.mult < 5) S.mult++; say('GOLDADER! BONUS ×' + S.mult, 2); voice('Goldader!'); jingle([659, 784, 988, 1319], 70); hype(6); }
+  else say('GOLDMINE! +5.000', 1.6, true);
+}
+function trainStep(h) {
+  const sp = (S.multiball ? 1.45 : 1) * (S.wizard ? 1.25 : 1) * (1 + (S.trainHits % 6) * .07);
+  S.trainT += h * sp * .55;
+  const nx = 200 + 46 * Math.sin(S.trainT); S.trainV = (nx - S.trainX) / h; S.trainX = nx;
+  const dir = Math.cos(S.trainT) >= 0 ? 1 : -1;
+  if (dir !== S.trainDir) { S.trainDir = dir; SFX.whistle(); WW.puff = 1; }
+  S.trainCool = Math.max(0, S.trainCool - h);
+}
+function collideTrain(b) {
+  for (const off of [20, 0, -22]) {
+    const cx = S.trainX + off * S.trainDir, cy = TRAIN_Y; let nx = b.x - cx, ny = b.y - cy; const d = Math.hypot(nx, ny), m = R + 10;
+    if (d >= m || d === 0) continue;
+    nx /= d; ny /= d; b.x = cx + nx * m; b.y = cy + ny * m;
+    const rvx = b.vx - S.trainV, vn = rvx * nx + b.vy * ny;
+    if (vn < 0) {
+      b.vx -= 1.6 * vn * nx; b.vy -= 1.6 * vn * ny; b.vx += nx * 150 + S.trainV * .4; b.vy += ny * 150;
+      if (!S.trainCool) trainHit();
+    }
+  }
+}
+function trainHit() {
+  S.trainCool = .5; S.trainHits++; WW.train = 1; stat('trains'); hype(3); FX.shake(.3); SFX.clang(); FX.sparks(S.trainX, TRAIN_Y, 0xffb347, 18);
+  if (S.multiball && (S.stageMB || S.wizard)) { const j = 10000; add(j); stat('jackpots'); dmdFlash(1); say('ZUG-JACKPOT! ' + fmt(j * (S.wizard ? 3 : 1)), 1.8); jingle([659, 880, 1175], 70); return; }
+  const p = modeIs('bumper') ? 5000 : 2500; add(p); modeScore(p); bonus(1000);
+  const k = S.trainHits % 6;
+  popup(S.trainX, TRAIN_Y - 18, k ? 'ZUG ' + k + '/6' : 'ÜBERFALL!', true, 1.4);
+  if (!k) {
+    add(25000); WW.puff = 1; SFX.whistle(); dmdFlash(1.2);
+    if (!S.multiball && !S.hurry) { say('ZUGÜBERFALL! +25.000', 2); voice('Zugüberfall!'); later(1.2, startHurry); }
+    else { say('ZUGÜBERFALL! +25.000', 2); }
+  } else say('ZUG ' + k + '/6', 1, true);
+}
+function startDuel() {
+  if (S.over || S.duel || S.multiball) return;
+  S.duel = { ph: 0, t: 2.4 }; say('DUELL! 3', .8); voice('Duell!'); SFX.clang();
+  later(.8, () => { if (S.duel && S.duel.ph === 0) { say('DUELL! 2', .8); SFX.clang(); } });
+  later(1.6, () => { if (S.duel && S.duel.ph === 0) { say('DUELL! 1', .8); SFX.clang(); } });
+}
+function duelStep(h) {
+  if (!S.duel) { if (BANDIT) BANDIT.up = false; return; }
+  const D = S.duel; D.t -= h;
+  if (D.ph === 0 && D.t <= 0) { D.ph = 1; D.t = 8; say('ZIEH! Triff den Banditen!', 2); voice('Zieh!'); SFX.gun(); }
+  else if (D.ph === 1 && D.t <= 0) { S.duel = { ph: 3, t: 1.2 }; SFX.gun(); say('DER BANDIT ENTKOMMT', 1.8, true); }
+  else if (D.ph >= 2 && D.t <= 0) S.duel = null;
+  if (BANDIT) BANDIT.up = !!S.duel && S.duel.ph < 2;
+}
+function banditHit(x, y) {
+  const D = S.duel; if (!D || D.ph >= 2) return;
+  if (D.ph === 0) { add(500); say('ZU FRÜH!', .8, true); SFX.clang(); return; }
+  S.duels++; stat('duels'); const p = Math.min(60000, 15000 * S.duels);
+  S.duel = { ph: 2, t: 1.4 }; if (BANDIT) BANDIT.up = false;
+  add(p); bonus(5000); hype(8); WW.revSpin = 1.5; FX.moth(1); FX.shake(.6); dmdFlash(1.2); SFX.gun(); FX.sparks(x, y, 0xffe08a, 40);
+  popup(x, y - 16, '+' + fmt(p), true, 2); say('BANDIT GESCHNAPPT! ' + fmt(p * (S.wizard ? 3 : 1)), 2.2); voice('Bandit geschnappt!');
+  jingle([523, 659, 784, 1047, 1319], 80);
+}
+function collideTNT(b) {
+  if (S.blast > .6) return;
+  let nx = b.x - TNT.x, ny = b.y - TNT.y; const d = Math.hypot(nx, ny), m = R + TNT.r;
+  if (d >= m || d === 0) return;
+  nx /= d; ny /= d; b.x = TNT.x + nx * m; b.y = TNT.y + ny * m;
+  const vn = b.vx * nx + b.vy * ny;
+  if (vn < 0) { b.vx -= 1.5 * vn * nx; b.vy -= 1.5 * vn * ny; if (-vn > 100 && S.time - (TNT.last || -9) > .4) { TNT.last = S.time; tntCharge(true); } }
+}
+function tntCharge(hit) {
+  if (S.over || S.tilted || S.fuse > 0) return;
+  S.tnt++; WW.tnt = 1; add(hit ? 1500 : 0); bonus(500); if (hit) { SFX.clang(); FX.sparks(TNT.x, TNT.y, 0xff3b2a, 12); }
+  if (S.tnt >= 3) { S.tnt = 0; S.fuse = 3.4; say('LUNTE BRENNT!', 2); voice('Lunte brennt! In Deckung!'); SFX.hiss(); }
+  else say('DYNAMIT ' + S.tnt + '/3', 1, true);
+}
+function explode() {
+  stat('blasts'); S.blast = 1; SFX.boom(); FX.shake(1.3); dmdFlash(1.6); flash(0); flash(1); WW.flash = 1;
+  for (const b of balls) {
+    if (!onField(b) || b.lvl) continue;
+    const dx = b.x - TNT.x, dy = b.y - TNT.y, d = Math.max(1, Math.hypot(dx, dy));
+    if (d > 190) continue;
+    const k = 1 - d / 190, push = 450 + 900 * k; b.vx += dx / d * push; b.vy += dy / d * push; b.vz = 2 + 3 * k;
+  }
+  bumpers.forEach(bp => bp.flash = 1);
+  for (let i = 0; i < 6; i++) FX.sparks(TNT.x + (Math.random() - .5) * 40, TNT.y + (Math.random() - .5) * 40, i % 2 ? 0xffd23f : 0xff5a2a, 22);
+  const p = S.multiball ? 40000 : 25000; add(p); bonus(5000); hype(10);
+  say('KABUMM! +' + fmt(p * (S.wizard ? 3 : 1)), 2.4); voice('Kabumm!'); jingle([196, 262, 330, 392, 523], 70);
+}
 function startHurry() {
   if (S.over || S.multiball || S.hurry) return;
   S.hurry = { t: 20, v: 75000 }; say('HURRY-UP!', 2); sayLater('Schieß in ' + FUNNEL_ACC + '!', 2000, 1.6);
@@ -1248,8 +1440,9 @@ function funnelDone() {
   voice(FUNNEL); jingle([330, 440, 660, 880, 1100], 60);
 }
 function spinTick() {
+  if (T5 && Math.random() < .08) SFX.clink();
   if (T3) planet('spinner');
-  if (T4) hype(.08);
+  if (TK) hype(.08);
   const p = modeIs('spinner') ? 500 : 100; add(p); bonus(100); modeScore(p); SFX.spin(); stat('spins');
 }
 function startMode() {
@@ -1274,9 +1467,10 @@ function startWizard() {
 }
 function startMultiball(total = 3) {
   stat('multiballs');
+  if (T5) { S.duel = null; WW.revSpin = 2; }
   if (T3) rocketGo();
   S.multiball = true; S.hurry = null; S.saveUntil = S.time + 12; FX.moth(1); S.lockLit = false; S.locks = 0; resetTargets(); progress('mb');
-  if (!S.wizard) { say('MULTIBALL!', 2.5); dmdFlash(2); voice('Multiball!'); jingle([523, 659, 784, 1047], 110); FX.shake(0.6); }
+  if (!S.wizard) { say(T5 && !S.stageMB ? 'SHOWDOWN!' : 'MULTIBALL!', 2.5); dmdFlash(2); voice('Multiball!'); jingle([523, 659, 784, 1047], 110); FX.shake(0.6); }
   const need = total - balls.length;
   for (let i = 0; i < need; i++) later(.5 + i * .7, () => { if (!S.over) { balls.push(mkBall(368, 640 - (i % 2) * 30, 0, -1350)); SFX.launch(1); } }, 'spawn');
 }
@@ -1288,19 +1482,20 @@ function saucerCapture(b, viaFunnel = false) {
   if (T2) { stat('funnels'); if (whale) whale.puff = 1; bubbleBurst(SAUCER.x, SAUCER.y, 18); dive(60);
     if (S.multiball && S.krakenMB) { const j = 20000; add(j); stat('jackpots'); FX.moth(1); dmdFlash(1.5); say('KRAKEN-JACKPOT! ' + fmt(j * (S.wizard ? 3 : 1)), 2.2); voice('Kraken-Jackpot!'); jingle([523, 659, 784, 1047, 1319], 80); return; }
     if (S.hurry) { const v = Math.round(S.hurry.v / 10) * 10; S.hurry = null; add(v); stat('hurries'); FX.moth(1); say('HURRY-UP! ' + fmt(v * (S.wizard ? 3 : 1)), 2.2); voice('Hurry-Up!'); jingle([784, 988, 1175, 1568, 2093], 70); if (S.mult < 5) S.mult++; return; } }
-  if (T4) hype(2);
+  if (TK) hype(2);
+  if (T5) { WW.revSpin = Math.max(WW.revSpin, .5); SFX.clink(); }
   add(2000); bonus(2000); if (!viaFunnel) combo(); SFX.saucer(); stat('saucers'); FX.sparks(SAUCER.x, SAUCER.y, COL.amber, 16);
   if (S.extraLit) { S.extraLit = false; S.extraBalls++; stat('extraBalls'); say('EXTRA-KUGEL!', 2.5); voice('Extra-Kugel!'); jingle([523, 659, 784, 1047, 1319], 90); return; }
   if (S.multiball && S.superLit) { S.superLit = false; const p = 50000; add(p); stat('supers'); FX.moth(1); flash(0); flash(1); dmdFlash(2); say('SUPER-JACKPOT! ' + fmt(p * (S.wizard ? 3 : 1)), 2.5); voice('Super-Jackpot!'); jingle([1047, 1319, 1568, 2093], 90); FX.shake(.8); return; }
   if (!S.multiball && S.lockLit && !T4) {
-    S.lockLit = false; S.locks++; resetTargets();
+    S.lockLit = false; S.locks++; resetTargets(); if (T5) WW.rev = 1;
     if (S.locks >= 2) { say('LOCK 2 – MULTIBALL!', 2.5); startMultiball(3); return; }
     b.locked = true; say('KUGEL GESPERRT', 2); voice('Kugel gesperrt'); jingle([294, 392, 523]);
     balls.push(mkBall()); S.launched = false; sayLater('Neue Kugel abschießen', 1800, 1.6);
     return;
   }
   if (!S.mode && !S.multiball) { startMode(); return; }
-  add(3000); say('LOCH +5.000', 1.3, true);
+  add(3000); say(T5 ? 'SALOON +5.000' : 'LOCH +5.000', 1.3, true);
 }
 
 // ---------- Physik ----------
@@ -1321,6 +1516,7 @@ function collideSeg(b, s) {
     if (s.kick && -vn > 80) { b.vx += nx * s.kick; b.vy += ny * s.kick; if (!b.z) b.vz = 2.2; FX.sling(s, cx, cy); add(50); bonus(50); SFX.sling(); }
     else if (-vn > 350 && (s.kind === 'wall' || s.kind === 'post')) SFX.click(-vn);
     if (s.kind === 'target' && -vn > 120) hitTarget(s, cx, cy);
+    if (s.kind === 'bandit' && -vn > 60) banditHit(cx, cy);
     if (s.kind === 'drum' && -vn > 90 && S.time - (s.last || -9) > .3) { s.last = S.time; drumHit(cx, cy); }
     if (s.kind === 'standup' && -vn > 90 && S.time - (s.last || -9) > .4) { s.last = S.time; s.flash = 1; hitStandup(s, cx, cy); }
   }
@@ -1337,7 +1533,7 @@ function collideBumper(b, bp) {
     if (!b.z) b.vz = 2.6 + Math.random();
     if (T2) { dive(1); if (Math.random() < .3) bubbleBurst(bp.x, bp.y, 5); }
     if (T3) planet('bumper');
-    if (T4) hype(.4);
+    if (TK) hype(.4);
     bp.flash = 1; add(p); bonus(100); modeScore(p); SFX.bumper(); progress('bumps'); stat('bumpers');
     FX.sparks(bp.x + nx * bp.r, bp.y + ny * bp.r, Math.random() < .5 ? COL.amber : COL.coral, 30); FX.shake(0.18);
   }
@@ -1394,11 +1590,12 @@ function step(h) {
   if (S.mode) { S.mode.t -= h; if (S.mode.t <= 0) endMode(); }
   if (T2) sharkStep(h);
   if (T3) { shieldStep(h); DGATE.up = DGATE2.up = S.time < (S.gateUntil || 0); }
+  if (T5) { trainStep(h); duelStep(h); if (S.fuse > 0) { S.fuse -= h; if (S.fuse <= 0) { S.fuse = 0; explode(); } } S.blast = Math.max(0, S.blast - h * .5); }
   if (S.hurry) { S.hurry.t -= h; S.hurry.v = 15000 + 60000 * Math.max(0, S.hurry.t) / 20; if (S.hurry.t <= 0) { S.hurry = null; say('Hurry-Up verpasst', 1.5, true); } }
 
   for (const b of balls) {
     if (b.hold) {
-      if (S.time >= b.hold && !b.locked) { if (T3 && releaseT3(b)) continue; if (T4 && b.kiste) { b.kiste = 0; b.hold = 0; b.wire = { d: 0, v: 5 }; SFX.eject(); FX.shake(.15); continue; } b.hold = 0; b.noSaucer = S.time + .8; b.x = SAUCER.x - 4; b.y = SAUCER.y + 10; b.vx = -50 + Math.random() * 30; b.vy = 170; SFX.eject(); FX.shake(.15); }
+      if (S.time >= b.hold && !b.locked) { if (T3 && releaseT3(b)) continue; if (TK && b.kiste) { b.kiste = 0; b.hold = 0; b.wire = { d: 0, v: 5 }; SFX.eject(); FX.shake(.15); continue; } b.hold = 0; b.noSaucer = S.time + .8; b.x = SAUCER.x - 4; b.y = SAUCER.y + 10; b.vx = -50 + Math.random() * 30; b.vy = 170; SFX.eject(); FX.shake(.15); }
       continue;
     }
     if (b.fun) {
@@ -1435,9 +1632,10 @@ function step(h) {
     for (const bp of bumpers) collideBumper(b, bp);
     if (T2) collideShark(b);
     if (T3) { collideShield(b); collideKern(b); }
+    if (T5) { collideTrain(b); collideTNT(b); }
     for (const f of flips) collideFlip(b, f);
 
-    if ((T1 || T4) && b.x > 24 && b.x < 98 && b.y > 245 && b.y < 285 && b.vy < -150) { enterRamp(b); continue; }
+    if ((T1 || TK) && b.x > 24 && b.x < 98 && b.y > 245 && b.y < 285 && b.vy < -150) { enterRamp(b); continue; }
     if (T2) {   // Drehscheibe: zieht die Kugel mit und schleudert sie herum
       const dx = b.x - DISC.x, dy = b.y - DISC.y, d = Math.hypot(dx, dy);
       if (d < DISC.r && d > 1) {
@@ -1452,7 +1650,7 @@ function step(h) {
     if (b.x > SPIN.x1 && b.x < SPIN.x2 && (b.py - SPIN.y) * (b.y - SPIN.y) <= 0 && b.py !== b.y) {
       SPIN.w += -b.vy / 22; SFX.spin();
     }
-    if (b.x > 300 && b.x < 352 && b.y > 192 && b.y < 228 && b.vy < -200) { if (T4) { if (S.time > (b.noKiste || 0)) { kisteIn(b); continue; } } else if (!T3) { if (T2) enterRamp(b); else enterFunnel(b); continue; } }
+    if (b.x > 300 && b.x < 352 && b.y > 192 && b.y < 228 && b.vy < -200) { if (TK) { if (S.time > (b.noKiste || 0)) { if (T5) mineIn(b); else kisteIn(b); continue; } } else if (!T3) { if (T2) enterRamp(b); else enterFunnel(b); continue; } }
     if (b.x < 44 && b.y > 600 && b.y < 665 && S.kickback && !S.tilted) {
       stat('kickbacks'); S.kickback = false; b.vx = 25; b.vy = -1450; b.x = KICK.x; KICK.fire = 1; say('KICKBACK!', 1.4, true); SFX.kick(); FX.shake(.3);
     }
@@ -1468,8 +1666,9 @@ function step(h) {
           rollovers.forEach(q => q.lit = false);
           S.mult = Math.min(5, S.mult + 1); add(1000);
           say('BONUS ×' + S.mult, 1.6); jingle([660, 880, 1100]); progress('lanes');
-          if (T4) hype(2);
+          if (TK) hype(2);
           if (T3) { S.gateUntil = S.time + 20; sayLater('DECK-SPERRE 20 s', 1500, 1.5); }
+          if (T5) later(1, () => tntCharge(false));
         }
       }
     }
@@ -1508,6 +1707,7 @@ function endBall() {
   const eb = S.tilted ? 0 : S.endBonus * S.mult;
   S.score += eb;
   say(S.tilted ? 'BONUS VERFALLEN' : 'BONUS ' + fmt(S.endBonus) + ' × ' + S.mult, 2.2, true);
+  S.duel = null; S.fuse = 0;
   S.mode = null; S.hurry = null; S.krakenMB = false; S.novaMB = false; S.stageMB = false; S.multiball = false; S.wizard = false; S.superLit = false; S.endBonus = 0; S.mult = 1;
   if (S.extraBalls > 0) { S.extraBalls--; serve(); sayLater('NOCHMAL SCHIESSEN!', 2300, 2, false); return; }
   if (S.ballNo >= S.balls) { gameOver(); return; }
@@ -1549,7 +1749,7 @@ function nudge(d = 0) {
 // ---------- Statistik (nur in diesem Browser gespeichert) ----------
 const STAT_KEYS = [['ramps', 'Rampen'], ['funnels', 'Trichter'], ['saucers', 'Loch-Treffer'], ['bumpers', 'Bumper-Treffer'], ['spins', 'Spinner-Drehungen'],
   ['jackpots', 'Jackpots'], ['supers', 'Super-Jackpots'], ['multiballs', 'Multibälle'], ['modes', 'Modi geschafft'], ['wizards', 'Mondnächte'],
-  ['extraBalls', 'Extra-Kugeln'], ['skills', 'Skill Shots'], ['kickbacks', 'Kickbacks'], ['hurries', 'Hurry-Ups'], ['sharks', 'Hai-Treffer'], ['lifts', 'Lift-Fahrten'], ['magnets', 'Gravitron'], ['saves', 'Magnet-Rettungen'], ['shields', 'Schild-Treffer'], ['kerns', 'Reaktor-Treffer'], ['orbits', 'Orbits'], ['planets', 'Planeten'], ['novas', 'Supernovas'], ['kisten', 'Kisten-Treffer'], ['drums', 'Trommel-Treffer'], ['dives', 'Stagedivings'], ['tilts', 'Tilts']];
+  ['extraBalls', 'Extra-Kugeln'], ['skills', 'Skill Shots'], ['kickbacks', 'Kickbacks'], ['hurries', 'Hurry-Ups'], ['sharks', 'Hai-Treffer'], ['lifts', 'Lift-Fahrten'], ['magnets', 'Gravitron'], ['saves', 'Magnet-Rettungen'], ['shields', 'Schild-Treffer'], ['kerns', 'Reaktor-Treffer'], ['orbits', 'Orbits'], ['planets', 'Planeten'], ['novas', 'Supernovas'], ['kisten', 'Kisten-Treffer'], ['drums', 'Trommel-Treffer'], ['dives', 'Stagedivings'], ['trains', 'Zug-Treffer'], ['duels', 'Duelle gewonnen'], ['blasts', 'Explosionen'], ['rushes', 'Goldräusche'], ['tilts', 'Tilts']];
 const newG = () => { const g = { t0: S.time, levelMax: 1, comboMax: 0 }; STAT_KEYS.forEach(([k]) => g[k] = 0); return g; };
 let G = newG(), lastGame = null;
 const emptyLife = () => ({ games: 0, time: 0, total: 0, best: 0, levelMax: 0, comboMax: 0, sums: {}, hist: [], last: null });
@@ -1557,7 +1757,7 @@ let LIFE = emptyLife();
 const cleanName = v => String(v || '').replace(/[^A-Za-zÄÖÜäöüß0-9 ._-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 12);
 let playerTag = ''; try { playerTag = cleanName(localStorage.getItem('nachtfalter-tag')); } catch (e) {}
 // Speicherung im Claude-Konto: eigene Daten privat, Ruhmeshalle für alle lesbar
-const PROFILE_DOC = T2 ? 'profile-tiefsee' : T3 ? 'profile-supernova' : T4 ? 'profile-buehnenbrand' : 'profile', HALL = T2 ? 'halloffame2' : T3 ? 'halloffame3' : T4 ? 'halloffame4' : 'halloffame';
+const PROFILE_DOC = T5 ? 'profile-goldrausch' : T2 ? 'profile-tiefsee' : T3 ? 'profile-supernova' : T4 ? 'profile-buehnenbrand' : 'profile', HALL = T5 ? 'halloffame5' : T2 ? 'halloffame2' : T3 ? 'halloffame3' : T4 ? 'halloffame4' : 'halloffame';
 // Online-Bestenliste für die eigene Webseite (Supabase). Leer lassen = aus.
 const ONLINE = { url: 'https://xbfjsbmfxathxhshukxt.supabase.co', key: 'sb_publishable_bcU-wtswU51cb5QKVKDSsQ__9H5_NZv' };
 const CLOUD = { db: null, uid: null, ready: false, hall: [], canWrite: true, hallOn: false, web: false };
@@ -1677,7 +1877,7 @@ function liveLobbyOpen() {
 }
 function liveLobbyClose() { LIVE.lobby = false; if (LIVE.mode !== 'send') rtLeave(LOBBY); }
 const ST_TXT = { play: 'spielt gerade', pause: 'Pause', over: 'zwischen zwei Spielen', entry: 'trägt sich in die Bestenliste ein' };
-const TBL_NAME = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand' };
+const TBL_NAME = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch' };
 function renderLive() {
   const box = $('liveList'); if (!box) return;
   const now = performance.now();
@@ -1894,6 +2094,10 @@ const ACHS = [
   ['falter', 'F-A-L-T-E-R', 'Alle sechs Buchstaben, zweimal in einem Spiel', () => S.falterDone >= 2],
   ['streak3', 'Dranbleiben', 'Tagesaufgabe 3 Tage in Folge', () => DAILY.streak >= 3 && DAILY.done],
   ['games10', 'Stammgast', '10 Spiele gespielt', () => LIFE.games >= 10],
+  ['duel', 'Schnellster Colt', 'Gewinne ein Duell auf Goldrausch', () => G.duels >= 1],
+  ['train', 'Zugräuber', 'Überfall auf die Dampflok (6 Treffer)', () => G.trains >= 6],
+  ['blast', 'Sprengmeister', 'Zünde das Dynamit auf Goldrausch', () => G.blasts >= 1],
+  ['rush', 'Goldrausch', 'Fülle die Goldader bis 100 %', () => G.rushes >= 1],
 ];
 let ACH = {};
 try { const a = JSON.parse(localStorage.getItem('nachtfalter-ach') || 'null'); if (a && typeof a === 'object') ACH = a; } catch (e) {}
@@ -2011,7 +2215,9 @@ function renderHome() {
   const st = menuState(), avg = LIFE.games ? LIFE.total / LIFE.games : 0;
   let h = '';
   if (st === 'start') {
-    h = T4 ? `<div class="hero"><p class="eyebrow">Tisch Bühnenbrand · Zwei Drahtrampen · Holzkiste · Bühne</p><h2>Bühne frei!</h2>
+    h = T5 ? `<div class="hero"><p class="eyebrow">Tisch Goldrausch · Wilder Westen · Dampflok · Duell · Dynamit</p><h2>Zieh, Cowboy!</h2>
+      <p>Eine Minenbahn mit echter Lore, eine Goldmine mit Wasch-Rinne, eine Dampflok, die quer über den Tisch fährt, ein Bandit, der zum Duell aus dem Boden steigt, und eine Kiste Dynamit, die alles wegsprengt. Schürf genug Gold für den Goldrausch und überleb den High Noon.</p></div>`
+      : T4 ? `<div class="hero"><p class="eyebrow">Tisch Bühnenbrand · Zwei Drahtrampen · Holzkiste · Bühne</p><h2>Bühne frei!</h2>
       <p>Zwei Drahtrampen, eine Holzkiste mit dem Roboter Volt, Stern-Bumper, jede Menge Pfeil-Lampen und eine Bühne mit Schlagzeug und Scheinwerfern. Heiz das Publikum an bis zum Stagediving und spiel die Setliste für das Stadion-Finale.</p></div>`
       : T3 ? `<div class="hero"><p class="eyebrow">Tisch Supernova · 2 Ebenen · 6 Flipper · Magnete</p><h2>Countdown läuft!</h2>
       <p>Ein Deck über dem Spielfeld, drei Flipper-Etagen, ein Gravitron-Magnet, ein Lift aus Glas und ein Schild, der quer übers Feld fährt. Erreiche alle acht Planeten für die Supernova.</p></div>`
@@ -2019,7 +2225,7 @@ function renderHome() {
       <p>Ein Wal schluckt deine Kugeln, eine Drehscheibe wirbelt sie herum und der Korkenzieher schraubt sie zurück. Schaffe alle vier Modi für den Leviathan.</p></div>`
       : `<div class="hero"><p class="eyebrow">Tisch Nachtfalter · 5 Level · 4 Modi · Trichterbahn</p><h2>Bereit für die Nacht?</h2>
       <p>Drei Kugeln, ein Ziel pro Level und ein Trichter, der alles verändert. Schaffe alle vier Modi für die Mondnacht.</p></div>`;
-    h += `<h3 class="sec">Tisch wählen</h3><div class="tables" role="group" aria-label="Tisch wählen">${[['nachtfalter', 'Nachtfalter', 'Neon-Nacht, Trichter, Acryl-Rampe, Falter'], ['tiefsee', 'Tiefsee', 'Messing-U-Boot, Drehscheibe, Wal, Korkenzieher'], ['supernova', 'Supernova', 'Zwei Ebenen, 6 Flipper, Magnete, Lift, Schild'], ['buehnenbrand', 'Bühnenbrand', 'Rock-Konzert, Drahtrampen, Holzkiste, Bühne' + (premiumLocked() ? ' · Premium ' + PREMIUM.price : '')]].map(([id, n, d]) =>
+    h += `<h3 class="sec">Tisch wählen</h3><div class="tables" role="group" aria-label="Tisch wählen">${[['nachtfalter', 'Nachtfalter', 'Neon-Nacht, Trichter, Acryl-Rampe, Falter'], ['tiefsee', 'Tiefsee', 'Messing-U-Boot, Drehscheibe, Wal, Korkenzieher'], ['supernova', 'Supernova', 'Zwei Ebenen, 6 Flipper, Magnete, Lift, Schild'], ['buehnenbrand', 'Bühnenbrand', 'Rock-Konzert, Drahtrampen, Holzkiste, Bühne' + (premiumLocked() ? ' · Premium ' + PREMIUM.price : '')], ['goldrausch', 'Goldrausch', 'Wilder Westen, Dampflok, Duell, Dynamit, Lore · Neu']].map(([id, n, d]) =>
       `<button class="tablecard tc-${id}${id === TABLE_ID ? ' on' : ''}" data-table="${id}" aria-pressed="${id === TABLE_ID}"><i></i><b>${n}</b><span>${d}</span></button>`).join('')}</div>`
       + `<h3 class="sec">Deine Werte auf diesem Tisch</h3><div class="tiles">${tile('Rekord', fmt(Math.max(best(), LIFE.best)))}${tile('Gespielte Spiele', fmt(LIFE.games))}${tile('Durchschnitt', LIFE.games ? fmt(avg) : '–')}${tile('Spielzeit', LIFE.games ? fmtTime(LIFE.time) : '–')}</div>${dailyCard()}${cloudNote()}`;
   } else if (st === 'pause') {
@@ -2151,7 +2357,7 @@ function entryOk() {
   cloudSave(); S.entry = null; flushPending(); renderHs(); lastHud = ''; showTab('home');
 }
 function flushPending() { if (CLOUD.pending) { const q = CLOUD.pending; CLOUD.pending = null; cloudHall(q.score, q.lv, true); } }
-const HALL_OF = { nachtfalter: 'halloffame', tiefsee: 'halloffame2', supernova: 'halloffame3', buehnenbrand: 'halloffame4' };
+const HALL_OF = { nachtfalter: 'halloffame', tiefsee: 'halloffame2', supernova: 'halloffame3', buehnenbrand: 'halloffame4', goldrausch: 'halloffame5' };
 let hsTbl = TABLE_ID;
 const HS_OTHER = {};   // Bestenlisten anderer Tische: { all, allOk, day, dayOk, dayErr, tAll, tDay, busy, sub }
 function hsOther(t) { return HS_OTHER[t] || (HS_OTHER[t] = { all: [], allOk: false, day: [], dayOk: false, dayErr: false, tAll: 0, tDay: 0 }); }
@@ -2255,7 +2461,15 @@ function paintBackdrop(force) {   // Bühnen-/Himmelsbild hinter dem Tisch, pass
   let gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, hexCss(top)); gr.addColorStop(.55, hexCss(mid)); gr.addColorStop(1, hexCss(mixHex(L.bg, 0, .35))); g.fillStyle = gr; g.fillRect(0, 0, w, h);
   const glow = (x, y, r, col, a) => { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, hexCss(col, a)); q.addColorStop(1, hexCss(col, 0)); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); };
   const D = Math.max(w, h);
-  if (T4) {   // Bühnenlicht: Scheinwerferkegel und Dunst
+  if (T5) {   // Wüste in der Abenddämmerung: Sonne, Tafelberge, Kakteen
+    let sg2 = g.createLinearGradient(0, 0, 0, h); sg2.addColorStop(0, hexCss(mixHex(L.bg, 0x3a1040, .6))); sg2.addColorStop(.5, hexCss(mixHex(L.bg, L.bump, .45))); sg2.addColorStop(.72, hexCss(mixHex(L.bg, L.wall, .55))); sg2.addColorStop(1, hexCss(mixHex(L.bg, 0, .3))); g.fillStyle = sg2; g.fillRect(0, 0, w, h);
+    glow(w * .5, h * .62, D * .45, L.wall, .55); glow(w * .5, h * .62, D * .08, 0xfff0c0, .9);
+    for (let i = 0; i < 60; i++) { g.fillStyle = `rgba(255,255,255,${.2 + rn() * .5})`; g.fillRect(rn() * w, rn() * h * .35, 1, 1); }
+    const ridge = (y0, amp, col, seed) => { g.fillStyle = col; g.beginPath(); g.moveTo(0, h); let x = 0, y = y0; g.lineTo(0, y); while (x < w) { const flat = rn() < .5; x += w * (.05 + rn() * .1); y = flat ? y : y0 - rn() * amp; g.lineTo(x, y); if (flat) { x += w * .02; g.lineTo(x, y0 - amp * (.6 + rn() * .4)); } } g.lineTo(w, h); g.fill(); };
+    ridge(h * .7, h * .12, hexCss(mixHex(L.bg, 0x401010, .5), .95)); ridge(h * .8, h * .08, hexCss(mixHex(L.bg, 0, .5)));
+    g.fillStyle = hexCss(mixHex(L.bg, 0, .75));
+    for (let i = 0; i < 9; i++) { const x = rn() * w, y = h * (.82 + rn() * .14), s2 = D * (.03 + rn() * .03); g.beginPath(); g.roundRect(x - s2 * .12, y - s2, s2 * .24, s2, s2 * .12); g.roundRect(x - s2 * .42, y - s2 * .7, s2 * .3, s2 * .1, s2 * .05); g.roundRect(x - s2 * .42, y - s2 * .9, s2 * .1, s2 * .3, s2 * .05); g.roundRect(x + s2 * .12, y - s2 * .55, s2 * .3, s2 * .1, s2 * .05); g.roundRect(x + s2 * .32, y - s2 * .8, s2 * .1, s2 * .3, s2 * .05); g.fill(); }
+  } else if (T4) {   // Bühnenlicht: Scheinwerferkegel und Dunst
     glow(w / 2, h * .08, D * .5, L.wall, .22);
     g.globalCompositeOperation = 'lighter';
     [[.12, L.bump], [.34, L.wall], [.66, L.accent], [.88, L.bump]].forEach(([fx, col], i) => {
@@ -2340,6 +2554,27 @@ function floorTexture() {
     for (const pts of [[[58, 420], [78, 396], [104, 408], [96, 440], [70, 446]], [[282, 410], [300, 386], [322, 398], [312, 426], [290, 440]]]) { g.beginPath(); pts.forEach(([x, y], k) => k ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); pts.forEach(([x, y]) => { g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, 1.7, 0, 7); g.fill(); }); }
     for (const M of MAGS) { g.strokeStyle = acc + '66'; g.lineWidth = 1; for (let rr = M.r + 6; rr < M.r + 30; rr += 7) { g.beginPath(); g.arc(M.x, M.y, rr, 0, 7); g.stroke(); } }
     g.strokeStyle = wall + '88'; g.lineWidth = 1.2; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(185 - 104, SHIELD.y + 10); g.lineTo(185 + 104, SHIELD.y + 10); g.stroke(); g.setLineDash([]);
+  } else if (T5) {
+    // Wüste bei Sonnenuntergang: Sonne mit Strahlen, Tafelberge, Sand, Hufeisen, Sterne, Einschusslöcher
+    g.save(); g.translate(185, 250);
+    for (let k = 0; k < 36; k++) { const a1 = k / 36 * Math.PI * 2; g.fillStyle = k % 2 ? 'rgba(255,220,120,.16)' : 'rgba(255,120,40,.10)'; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 420, a1, a1 + Math.PI / 36); g.closePath(); g.fill(); }
+    const sun = g.createRadialGradient(0, 0, 10, 0, 0, 92); sun.addColorStop(0, 'rgba(255,240,170,.95)'); sun.addColorStop(.55, 'rgba(255,170,60,.75)'); sun.addColorStop(1, 'rgba(255,110,40,0)'); g.fillStyle = sun; g.beginPath(); g.arc(0, 0, 92, 0, 7); g.fill();
+    g.restore();
+    const mesa = (pts, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(20, 720); pts.forEach(([x, y]) => g.lineTo(x, y)); g.lineTo(360, 720); g.closePath(); g.fill(); };
+    mesa([[20, 330], [40, 330], [52, 300], [96, 296], [108, 330], [150, 336], [170, 320], [230, 318], [246, 340], [290, 344], [302, 306], [338, 304], [350, 330], [360, 330]], 'rgba(120,40,30,.45)');
+    mesa([[20, 420], [70, 404], [84, 380], [128, 378], [140, 410], [240, 414], [256, 384], [306, 380], [320, 410], [360, 416]], 'rgba(80,24,20,.5)');
+    const sand = g.createLinearGradient(0, 470, 0, 720); sand.addColorStop(0, 'rgba(240,180,100,0)'); sand.addColorStop(.4, 'rgba(230,160,80,.35)'); sand.addColorStop(1, 'rgba(180,100,50,.6)'); g.fillStyle = sand; g.fillRect(0, 470, W, 250);
+    for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(${rnd() < .5 ? '255,220,160' : '90,40,20'},${.15 + rnd() * .25})`; g.fillRect(20 + rnd() * 340, 470 + rnd() * 250, 1, 1); }
+    // Holzbretter-Rand unten wie ein Saloon-Boden
+    for (let x = 20; x < 360; x += 17) { g.fillStyle = `hsla(26,45%,${22 + (x / 17 % 3) * 4}%,.55)`; g.fillRect(x, 690, 16, 30); }
+    const star = (x, y, r1, col, rot = 0) => { g.save(); g.translate(x, y); g.rotate(rot); g.beginPath(); for (let k = 0; k < 12; k++) { const rr = k % 2 ? r1 * .5 : r1, a2 = k / 12 * Math.PI * 2 - Math.PI / 2; g.lineTo(Math.cos(a2) * rr, Math.sin(a2) * rr); } g.closePath(); g.fillStyle = col; g.fill(); g.lineWidth = .8; g.strokeStyle = 'rgba(60,20,5,.8)'; g.stroke();
+      for (let k = 0; k < 6; k++) { const a2 = k / 6 * Math.PI * 2 - Math.PI / 2; g.beginPath(); g.arc(Math.cos(a2) * r1, Math.sin(a2) * r1, r1 * .14, 0, 7); g.fill(); } g.restore(); };
+    for (let i = 0; i < 18; i++) star(30 + rnd() * 320, 60 + rnd() * 560, 2.5 + rnd() * 3.5, rnd() < .5 ? '#ffd23f' : '#fff1c8', rnd());
+    const shoe = (x, y, rot) => { g.save(); g.translate(x, y); g.rotate(rot); g.strokeStyle = '#c9c4bc'; g.lineWidth = 3.2; g.beginPath(); g.arc(0, 0, 8, Math.PI * .15, Math.PI * .85, true); g.stroke(); g.fillStyle = '#3a2a1a'; for (let k = 0; k < 6; k++) { const a2 = Math.PI * (.2 + k * .12); g.beginPath(); g.arc(Math.cos(a2) * -8, Math.sin(a2) * -8, .7, 0, 7); g.fill(); } g.restore(); };
+    shoe(70, 610, .4); shoe(300, 612, -.3); shoe(252, 440, .2);
+    for (const [x, y] of [[90, 470], [270, 470], [60, 250], [330, 190], [150, 560], [230, 600]]) { g.fillStyle = 'rgba(20,8,2,.85)'; g.beginPath(); g.arc(x, y, 2.4, 0, 7); g.fill(); g.strokeStyle = 'rgba(255,230,180,.5)'; g.lineWidth = .6; for (let k = 0; k < 6; k++) { const a2 = k + rnd(); g.beginPath(); g.moveTo(x + Math.cos(a2) * 3, y + Math.sin(a2) * 3); g.lineTo(x + Math.cos(a2) * 6, y + Math.sin(a2) * 6); g.stroke(); } }
+    // Lasso als Rahmen um die Mitte
+    g.strokeStyle = 'rgba(220,180,110,.55)'; g.lineWidth = 1.6; g.setLineDash([3, 2]); g.beginPath(); g.ellipse(185, 440, 82, 46, 0, 0, 7); g.stroke(); g.setLineDash([]);
   } else if (T4) {
     // Farbwirbel wie auf einem Konzertplakat
     for (const [x, y, rr, cc] of [[90, 120, 150, '#32e0ff'], [300, 260, 160, '#ff4fd8'], [120, 420, 170, '#7a5cff'], [280, 520, 150, '#31e0ff'], [80, 640, 120, '#ff8a3d'], [300, 680, 110, '#ffd23f']]) {
@@ -2397,6 +2632,19 @@ function floorTexture() {
     g.strokeStyle = acc + '88'; g.lineWidth = 1.2; g.beginPath(); for (let i = 0; i <= 40; i++) { const x = 128 + i * 2.85, y = 428 + ((x - 185) / 14) ** 2 * 1.3; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
     PLANETS.forEach((pl, i) => { const [x, y] = PL_POS(i); g.fillStyle = 'rgba(0,0,0,.6)'; g.beginPath(); g.arc(x, y, 7.5, 0, 7); g.fill(); g.strokeStyle = hex(pl[2]); g.lineWidth = 1; g.stroke();
       g.font = '5px Bungee, Impact, sans-serif'; g.textAlign = 'center'; g.fillStyle = hex(pl[2]); g.fillText(pl[0].slice(0, 3).toUpperCase(), x, y + 14); });
+  } else if (T5) {
+    // Goldwaage: Holzbrett mit Nugget-Skala
+    g.save(); g.translate(185, 446); g.fillStyle = 'rgba(70,36,16,.85)'; g.beginPath(); g.ellipse(0, 0, 70, 34, 0, 0, 7); g.fill(); g.strokeStyle = '#ffd23f'; g.lineWidth = 2; g.stroke(); g.restore();
+    g.strokeStyle = acc + 'aa'; g.lineWidth = 1; g.beginPath(); for (let i = 0; i <= 40; i++) { const x = 124 + i * 3.05, y = 432 + ((x - 185) / 12) ** 2 * 1.0 - 9; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
+    for (let i = 0; i < 10; i++) { const [x, y] = VU_POS(i); g.fillStyle = 'rgba(0,0,0,.65)'; g.beginPath(); g.ellipse(x, y, 6, 4.5, 0, 0, 7); g.fill(); g.strokeStyle = 'rgba(255,210,63,.5)'; g.lineWidth = .6; g.stroke(); }
+    g.font = '5px Bungee, Impact, sans-serif'; g.textAlign = 'center'; g.fillStyle = 'rgba(255,240,200,.9)'; g.fillText('0', 131, 467); g.fillText('50', 185, 470); g.fillStyle = '#ffd23f'; g.fillText('100 %', 238, 467);
+    // Gleisbett der Dampflok
+    g.fillStyle = 'rgba(60,30,14,.55)'; g.fillRect(118, TRAIN_Y - 14, 164, 28);
+    for (let x = 120; x <= 280; x += 9) { g.fillStyle = 'rgba(40,18,6,.6)'; g.fillRect(x - 1.5, TRAIN_Y - 12, 3, 24); }
+    // Holzplanke hinter dem Saloon
+    g.fillStyle = 'rgba(90,50,24,.8)'; g.beginPath(); g.roundRect(SAUCER.x - 26, SAUCER.y - 22, 52, 44, 6); g.fill(); g.strokeStyle = '#ffd23f'; g.lineWidth = 1.2; g.stroke();
+    // Lunte vom Rollover zur TNT-Kiste
+    g.strokeStyle = 'rgba(40,20,8,.9)'; g.lineWidth = 1.6; g.setLineDash([2, 2]); g.beginPath(); g.moveTo(230, 104); g.quadraticCurveTo(260, 130, TNT.x + 8, TNT.y - 6); g.stroke(); g.setLineDash([]);
   } else if (T4) {
     // goldener Strahlenkranz hinter dem VU-Meter
     g.save(); g.translate(185, 446);
@@ -2432,16 +2680,17 @@ function floorTexture() {
   label(TNAME.toUpperCase(), 185, 538, 21, 'rgba(243,233,255,.85)');
   for (let i = 1; i <= 5; i++) label('×' + i, 125 + (i - 1) * 30, 511, 10, wall);
   label('MULTIBALL', 185, 395, 11, bump);
-  label(T2 ? 'WAL' : T3 ? '' : T4 ? 'DRAHTRAMPE' : 'RAMPE', T2 ? 92 : 62, T2 ? 300 : 312, T4 ? 6 : 9, acc);
+  label(T2 ? 'WAL' : T3 ? '' : T5 ? 'MINENBAHN' : T4 ? 'DRAHTRAMPE' : 'RAMPE', T2 ? 92 : 62, T2 ? 300 : 312, TK ? 6 : 9, acc);
   if (T4) { label('BACKSTAGE', SAUCER.x, SAUCER.y + 26, 6, wall); label('STIMMUNG', 185, 474, 7, '#ffffff'); }
+  if (T5) { label('SALOON', SAUCER.x, SAUCER.y - 14, 6, wall); label('GOLDADER', 185, 474, 7, '#ffe9a0'); label('DUELL', 205, 288, 5, bump); label('TNT', TNT.x, TNT.y + 32, 6, '#ff5a3a'); label('DAMPFLOK', 300, TRAIN_Y + 4, 5, acc, -Math.PI / 2); }
   if (T3) { label('LIFT', SAUCER.x, SAUCER.y + 26, 8, wall); label('STERNENKARTE', 185, 468, 7, acc); label('SCHILD', 185, SHIELD.y + 22, 6, wall); label('RETTUNGS-MAGNET', 185, 626, 6, acc); }
   label('LOCK', LOCK_POS[0], LOCK_POS[1] + (T4 ? -11 : 16), 6, acc); label('EXTRA', 125, 368, 6, acc);
-  (T4 ? [] : T3 ? ['SCHI', 'ORBI', 'PULS', 'BILD'] : T2 ? ['BLAS', 'KORK', 'STRÖ', 'KRAK'] : ['BUMP', 'RAMP', 'SPIN', 'F-A-L']).forEach((t, i) => label(t, 146 + i * 26, 352, 5, bump));
+  (T4 ? [] : T5 ? ['POST', 'MINE', 'GOLD', 'STECK'] : T3 ? ['SCHI', 'ORBI', 'PULS', 'BILD'] : T2 ? ['BLAS', 'KORK', 'STRÖ', 'KRAK'] : ['BUMP', 'RAMP', 'SPIN', 'F-A-L']).forEach((t, i) => label(t, 146 + i * 26, 352, 5, bump));
   label('SPINNER', 321, 300, 7, acc);
-  label(T2 ? 'KORKENZIEHER' : T3 ? 'ORBIT' : T4 ? 'KISTE' : 'TRICHTER', 322, 244, T2 ? 6 : 7, acc);
+  label(T2 ? 'KORKENZIEHER' : T3 ? 'ORBIT' : T5 ? 'GOLDMINE' : T4 ? 'KISTE' : 'TRICHTER', 322, 244, T2 || T5 ? 6 : 7, acc);
   label('KICKBACK', 32, 560, 7, acc, -Math.PI / 2);
   label('KUGEL-SCHUTZ', 185, 680, 8, acc);
-  label('LEVEL ' + lvNum(), T4 ? 236 : 185, T4 ? 150 : 140, 10, 'rgba(243,233,255,.7)');
+  label('LEVEL ' + lvNum(), T4 ? 236 : T5 ? 196 : 185, T4 ? 150 : T5 ? 128 : 140, 10, 'rgba(243,233,255,.7)');
   for (let y = 300; y < 600; y += 40) { g.fillStyle = acc + '66'; g.beginPath(); g.moveTo(368, y); g.lineTo(375, y + 12); g.lineTo(361, y + 12); g.fill(); }
   g.strokeStyle = wall + '88'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(28, 460); g.lineTo(28, 200); g.arc(200, 200, 172, Math.PI, 0); g.lineTo(372, 690); g.stroke();
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
@@ -2475,10 +2724,24 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
     const L = LV();
     const gr = g.createLinearGradient(0, 0, 0, 420); gr.addColorStop(0, L.floor[0]); gr.addColorStop(1, '#05030a');
     g.fillStyle = gr; g.fillRect(0, 0, 1024, 420); g.textAlign = 'center'; g.lineJoin = 'round';
-    g.font = (T2 ? '150px' : T3 ? '116px' : T4 ? '96px' : '128px') + ' Bungee, Impact, sans-serif'; g.lineWidth = 14; g.strokeStyle = '#05030a'; g.strokeText(TNAME.toUpperCase(), 512, 200);
-    g.fillStyle = hex(L.wall); g.fillText(TNAME.toUpperCase(), 512, 200);
-    g.font = '42px Bungee, sans-serif'; g.fillStyle = hex(L.accent); g.fillText('LEVEL ' + lvNum() + ' · ' + L.name.toUpperCase(), 512, 300);
+    const drawTitle = () => { g.font = (T2 ? '150px' : T3 ? '116px' : T4 ? '96px' : T5 ? '120px' : '128px') + ' Bungee, Impact, sans-serif'; g.lineWidth = 14; g.strokeStyle = '#05030a'; g.strokeText(TNAME.toUpperCase(), 512, 200);
+      g.fillStyle = hex(L.wall); g.fillText(TNAME.toUpperCase(), 512, 200); };
+    drawTitle();
+    const drawSub = () => { const y = T5 ? 280 : 300, tx = 'LEVEL ' + lvNum() + ' · ' + L.name.toUpperCase(); g.font = '42px Bungee, sans-serif'; if (T5) { g.lineWidth = 8; g.strokeStyle = '#05030a'; g.strokeText(tx, 512, y); } g.fillStyle = hex(L.accent); g.fillText(tx, 512, y); };
+    if (!T5) drawSub();
     g.strokeStyle = hex(L.wall); g.lineWidth = 6; g.strokeRect(12, 12, 1000, 396);
+    if (T5) { let sd = 9; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+      const sky = g.createLinearGradient(0, 0, 0, 420); sky.addColorStop(0, '#2a0e2e'); sky.addColorStop(.45, '#c4462a'); sky.addColorStop(.75, '#ffb347'); sky.addColorStop(1, '#5a2010'); g.fillStyle = sky; g.fillRect(12, 12, 1000, 396);
+      const su = g.createRadialGradient(512, 330, 10, 512, 330, 170); su.addColorStop(0, 'rgba(255,245,190,1)'); su.addColorStop(.45, 'rgba(255,190,80,.9)'); su.addColorStop(1, 'rgba(255,120,40,0)'); g.fillStyle = su; g.fillRect(12, 12, 1000, 396);
+      g.fillStyle = '#3a120c'; g.beginPath(); g.moveTo(12, 408); [[12, 330], [90, 330], [110, 290], [230, 286], [250, 330], [380, 340], [420, 360], [620, 360], [660, 300], [790, 296], [810, 340], [1012, 336]].forEach(([x, y]) => g.lineTo(x, y)); g.lineTo(1012, 408); g.closePath(); g.fill();
+      g.fillStyle = '#1a0806'; g.fillRect(12, 380, 1000, 28);
+      const sag = (x, y, s2) => { g.save(); g.translate(x, y); g.scale(s2, s2); g.fillStyle = '#140604'; g.beginPath(); g.roundRect(-9, -120, 18, 120, 9); g.fill(); g.beginPath(); g.roundRect(-34, -80, 30, 13, 6); g.roundRect(-34, -110, 13, 40, 6); g.roundRect(4, -64, 30, 13, 6); g.roundRect(21, -98, 13, 44, 6); g.fill(); g.restore(); };
+      sag(120, 392, 1.1); sag(900, 392, 1.3); sag(960, 396, .7);
+      const rider = (x, y, s2) => { g.save(); g.translate(x, y); g.scale(s2, s2); g.fillStyle = '#140604'; g.beginPath(); g.ellipse(0, -30, 34, 14, 0, 0, 7); g.fill(); g.beginPath(); g.moveTo(26, -38); g.lineTo(44, -60); g.lineTo(52, -54); g.lineTo(36, -30); g.fill();
+        for (const lx of [-24, -12, 14, 26]) g.fillRect(lx, -22, 5, 24); g.beginPath(); g.moveTo(-34, -34); g.quadraticCurveTo(-50, -30, -46, -14); g.lineTo(-40, -28); g.fill();
+        g.fillRect(-6, -70, 12, 30); g.beginPath(); g.arc(0, -76, 8, 0, 7); g.fill(); g.beginPath(); g.ellipse(0, -84, 18, 4, 0, 0, 7); g.fill(); g.fillRect(-8, -94, 16, 10); g.restore(); };
+      rider(300, 382, 1.1); rider(380, 384, .9); rider(720, 382, 1.0);
+    }
     if (T2) { for (const x of [110, 914]) { g.strokeStyle = '#d9a64e'; g.lineWidth = 14; g.beginPath(); g.arc(x, 210, 70, 0, 7); g.stroke(); g.fillStyle = 'rgba(160,240,255,.18)'; g.fill(); for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2; g.fillStyle = '#f0d08a'; g.beginPath(); g.arc(x + Math.cos(a) * 70, 210 + Math.sin(a) * 70, 5, 0, 7); g.fill(); } } }
     if (T4) { let sd = 5; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
       for (let x = 20; x < 1010; x += 22) { const hgt = 40 + rn() * 60, fg = g.createLinearGradient(0, 408 - hgt, 0, 408); fg.addColorStop(0, 'rgba(255,230,90,.0)'); fg.addColorStop(.3, 'rgba(255,170,40,.75)'); fg.addColorStop(1, 'rgba(220,30,10,.9)'); g.fillStyle = fg;
@@ -2494,6 +2757,7 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
       g.strokeStyle = 'rgba(255,230,190,.8)'; g.lineWidth = 6; g.beginPath(); g.ellipse(90, 320, 86, 18, -.25, 0, 7); g.stroke();
       const bg2 = g.createRadialGradient(934, 320, 6, 934, 320, 70); bg2.addColorStop(0, '#000'); bg2.addColorStop(.35, '#000'); bg2.addColorStop(.42, '#fff3d0'); bg2.addColorStop(.6, hex(L.wall)); bg2.addColorStop(1, hex(L.accent) + '00'); g.fillStyle = bg2; g.beginPath(); g.arc(934, 320, 70, 0, 7); g.fill();
       }
+    if (T5) { drawTitle(); drawSub(); g.strokeStyle = hex(L.wall); g.lineWidth = 6; g.strokeRect(12, 12, 1000, 396); }
     tex.needsUpdate = true;
   };
   drawBackglass();
@@ -2506,9 +2770,9 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
   const dtex = new THREE.CanvasTexture(dc); dtex.colorSpace = THREE.SRGBColorSpace;
   let lastDmd = '';
   const dmdBase = document.createElement('canvas'); dmdBase.width = 512; dmdBase.height = 128;
-  { const b = dmdBase.getContext('2d'); b.fillStyle = T3 ? '#02060e' : T4 ? '#0e0303' : '#0c0603'; b.fillRect(0, 0, 512, 128); b.fillStyle = T3 ? 'rgba(80,200,255,.08)' : T4 ? 'rgba(255,60,40,.08)' : 'rgba(255,120,30,.08)'; for (let y = 0; y < 32; y++) for (let x = 0; x < 128; x++) { b.beginPath(); b.arc(x * 4 + 2, y * 4 + 2, 1.55, 0, 7); b.fill(); } }
+  { const b = dmdBase.getContext('2d'); b.fillStyle = T3 ? '#02060e' : T4 ? '#0e0303' : '#0c0603'; b.fillRect(0, 0, 512, 128); b.fillStyle = T3 ? 'rgba(80,200,255,.08)' : T5 ? 'rgba(255,190,60,.08)' : T4 ? 'rgba(255,60,40,.08)' : 'rgba(255,120,30,.08)'; for (let y = 0; y < 32; y++) for (let x = 0; x < 128; x++) { b.beginPath(); b.arc(x * 4 + 2, y * 4 + 2, 1.55, 0, 7); b.fill(); } }
   const dmdDot = document.createElement('canvas'); dmdDot.width = dmdDot.height = 4;
-  { const b = dmdDot.getContext('2d'); b.fillStyle = T3 ? 'rgb(110,225,255)' : T4 ? 'rgb(255,80,50)' : 'rgb(255,140,40)'; b.beginPath(); b.arc(2, 2, 1.6, 0, 7); b.fill(); }
+  { const b = dmdDot.getContext('2d'); b.fillStyle = T3 ? 'rgb(110,225,255)' : T5 ? 'rgb(255,190,60)' : T4 ? 'rgb(255,80,50)' : 'rgb(255,140,40)'; b.beginPath(); b.arc(2, 2, 1.6, 0, 7); b.fill(); }
   const lines = () => {
     if (S.entry) return ['HIGHSCORE! INITIALEN', S.entry.c.map(i => AZ[i]).join('').replace(/ /g, '_')];
     const m = msgEl.textContent;
@@ -2521,7 +2785,9 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
     if (S.hurry) return ['HURRY-UP ' + fmt(S.hurry.v) + ' ' + Math.ceil(S.hurry.t), fmt(S.score)];
     if (S.mode) return [MODES[S.mode.i].name.toUpperCase() + ' ' + Math.ceil(S.mode.t), fmt(S.score)];
     if (S.wizard) return [WIZ.toUpperCase() + ' ×3', fmt(S.score)];
-    return [T4 ? 'KUGEL ' + S.ballNo + '  STIMMUNG ' + Math.floor(S.hype) + '%' : T3 ? 'KUGEL ' + S.ballNo + '  PLANETEN ' + S.planets.filter(Boolean).length + '/8' : T2 ? 'KUGEL ' + S.ballNo + '  TIEFE ' + (S.depth || 0) + ' M' : 'KUGEL ' + S.ballNo + '  LEVEL ' + lvNum() + (S.extraBalls ? '  EB' : ''), fmt(S.score)];
+    if (T5 && S.duel && S.duel.ph === 1) return ['ZIEH! ' + Math.ceil(S.duel.t), fmt(S.score)];
+    if (T5 && S.fuse > 0) return ['LUNTE BRENNT ' + Math.ceil(S.fuse), fmt(S.score)];
+    return [T5 ? 'KUGEL ' + S.ballNo + '  GOLD ' + Math.floor(S.hype) + '%' : T4 ? 'KUGEL ' + S.ballNo + '  STIMMUNG ' + Math.floor(S.hype) + '%' : T3 ? 'KUGEL ' + S.ballNo + '  PLANETEN ' + S.planets.filter(Boolean).length + '/8' : T2 ? 'KUGEL ' + S.ballNo + '  TIEFE ' + (S.depth || 0) + ' M' : 'KUGEL ' + S.ballNo + '  LEVEL ' + lvNum() + (S.extraBalls ? '  EB' : ''), fmt(S.score)];
   };
   drawDMD = () => {
     const [line1, line2] = lines(), keyStr = line1 + '|' + line2;
@@ -2552,7 +2818,7 @@ function tubeAlong(points, r, mat) {
   return new THREE.Mesh(new THREE.TubeGeometry(path, Math.max(8, points.length * 4), r, 10, false), mat);
 }
 for (const s of segs) {
-  if (['target', 'sling', 'slingside', 'standup', 'leg', 'deckfront', 'oneway', 'gate', 'stage', 'drum', 'case'].includes(s.kind)) continue;
+  if (['target', 'sling', 'slingside', 'standup', 'leg', 'deckfront', 'oneway', 'gate', 'stage', 'drum', 'case', 'bandit'].includes(s.kind)) continue;
   const base = s.lvl === 1 ? DECK_H : 0;
   const [x1, z1] = P(s.x1, s.y1), [x2, z2] = P(s.x2, s.y2);
   const L = Math.hypot(x2 - x1, z2 - z1), ang = -Math.atan2(z2 - z1, x2 - x1);
@@ -2599,6 +2865,14 @@ function capTexture() {
   const L = LV(), c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
   const gr = g.createRadialGradient(128, 128, 10, 128, 128, 128); gr.addColorStop(0, hex(L.wall)); gr.addColorStop(.62, hex(L.wall)); gr.addColorStop(1, hex(L.bump));
   g.fillStyle = gr; g.beginPath(); g.arc(128, 128, 128, 0, 7); g.fill();
+  if (T5) {   // Sheriffstern auf Leder mit Nieten
+    const lg = g.createRadialGradient(128, 110, 10, 128, 128, 128); lg.addColorStop(0, '#a8642e'); lg.addColorStop(1, '#5a2e12'); g.fillStyle = lg; g.beginPath(); g.arc(128, 128, 128, 0, 7); g.fill();
+    g.strokeStyle = '#f0d8a0'; g.lineWidth = 3; g.setLineDash([8, 7]); g.beginPath(); g.arc(128, 128, 112, 0, 7); g.stroke(); g.setLineDash([]);
+    g.fillStyle = hex(L.wall); g.beginPath(); for (let k = 0; k < 12; k++) { const rr = k % 2 ? 40 : 86, a = k / 12 * Math.PI * 2 - Math.PI / 2; g.lineTo(128 + Math.cos(a) * rr, 128 + Math.sin(a) * rr); } g.closePath(); g.fill(); g.strokeStyle = '#5a3008'; g.lineWidth = 4; g.stroke();
+    for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2 - Math.PI / 2; g.beginPath(); g.arc(128 + Math.cos(a) * 86, 128 + Math.sin(a) * 86, 11, 0, 7); g.fill(); g.stroke(); }
+    g.fillStyle = '#5a3008'; g.beginPath(); g.arc(128, 128, 24, 0, 7); g.fill(); g.fillStyle = hex(L.wall); g.font = '22px Bungee, Impact, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('100', 128, 130);
+    if (capTex) capTex.dispose(); capTex = new THREE.CanvasTexture(c); capTex.colorSpace = THREE.SRGBColorSpace; capTexLevel = S.level; return capTex;
+  }
   if (T4) {   // rot-weiße Strahlen, blauer Kreis, gelber Stern
     for (let k = 0; k < 16; k++) { const a = k / 16 * Math.PI * 2; g.fillStyle = k % 2 ? '#f6f2ea' : '#e0202a'; g.beginPath(); g.moveTo(128, 128); g.arc(128, 128, 128, a, a + Math.PI / 8); g.closePath(); g.fill(); }
     g.fillStyle = '#1d2a9a'; g.beginPath(); g.arc(128, 128, 64, 0, 7); g.fill(); g.strokeStyle = '#ffe14d'; g.lineWidth = 8; g.stroke();
@@ -2624,6 +2898,9 @@ function buildBumper(b) {
   const capM = new THREE.MeshStandardMaterial({ color: COL.amber, emissive: COL.amber, emissiveIntensity: .6, roughness: .25, transparent: true, opacity: .92 });
   const cap = new THREE.Group(); cap.position.y = 1.08; grp.add(cap);
   const capDisc = new THREE.Mesh(new THREE.CylinderGeometry(r * .98, r * .98, .16, 40), capM); capDisc.castShadow = true; cap.add(capDisc);
+  if (T5) { const cm = new THREE.MeshStandardMaterial({ color: 0x4a9a42, roughness: .6, emissive: 0x0a3a08, emissiveIntensity: .4 });
+    for (const sx of [-1, 1]) { const a1 = new THREE.Mesh(new THREE.CapsuleGeometry(r * .16, r * .5, 4, 8), cm); a1.rotation.z = Math.PI / 2; a1.position.set(sx * r * 1.0, .55 + (sx > 0 ? .1 : 0), 0); grp.add(a1);
+      const a2 = new THREE.Mesh(new THREE.CapsuleGeometry(r * .16, r * .55, 4, 8), cm); a2.position.set(sx * r * 1.3, .8 + (sx > 0 ? .1 : 0), 0); a2.castShadow = true; grp.add(a2); } }
   const top = new THREE.Mesh(new THREE.CircleGeometry(r * .92, 40), new THREE.MeshStandardMaterial({ map: capTexture(), emissive: 0xffffff, emissiveMap: capTexture(), emissiveIntensity: .35, roughness: .35 }));
   top.rotation.x = -Math.PI / 2; top.position.y = .082; cap.add(top);
   table.add(grp);
@@ -2634,7 +2911,7 @@ function buildBumper(b) {
 { const [x1, z1] = P(136, 365), [x2] = P(234, 365); const m = add3(new THREE.Mesh(new THREE.BoxGeometry(x2 - x1, .3, .5), darkMetal), true, true); m.position.set((x1 + x2) / 2, .15, z1 - .2); }
 const targetTex = (() => {
   const c = document.createElement('canvas'); c.width = 128; c.height = 96; const g = c.getContext('2d'); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
-  const draw = () => { g.clearRect(0, 0, 128, 96); g.fillStyle = 'rgba(255,255,255,.95)'; for (const y of [18, 40]) { g.beginPath(); g.moveTo(34, y + 16); g.lineTo(64, y); g.lineTo(94, y + 16); g.lineTo(94, y + 26); g.lineTo(64, y + 10); g.lineTo(34, y + 26); g.closePath(); g.fill(); }
+  const draw = () => { g.clearRect(0, 0, 128, 96); if (T5) { for (const [rr, cc] of [[40, '#f6efe0'], [31, '#c0302a'], [22, '#f6efe0'], [13, '#c0302a'], [5, '#f6efe0']]) { g.fillStyle = cc; g.beginPath(); g.arc(64, 46, rr, 0, 7); g.fill(); } t.needsUpdate = true; return; } g.fillStyle = 'rgba(255,255,255,.95)'; for (const y of [18, 40]) { g.beginPath(); g.moveTo(34, y + 16); g.lineTo(64, y); g.lineTo(94, y + 16); g.lineTo(94, y + 26); g.lineTo(64, y + 10); g.lineTo(34, y + 26); g.closePath(); g.fill(); }
     g.font = '26px Bungee, Impact, sans-serif'; g.textAlign = 'center'; g.fillStyle = '#1a0e2b'; g.fillText('500', 64, 92); t.needsUpdate = true; };
   draw(); if (document.fonts) document.fonts.ready.then(draw); return t;
 })();
@@ -2649,7 +2926,7 @@ const targetMeshes = targets.map(t => {
 const standupFx = standups.map((s, i) => {
   const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
-  const draw = () => { g.fillStyle = '#fff'; g.fillRect(0, 0, 128, 128); g.fillStyle = '#111'; g.font = 'bold 96px Bungee, Impact, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(LETTERS[i], 64, 70); tex.needsUpdate = true; };
+  const draw = () => { g.fillStyle = T5 ? '#ecd9b0' : '#fff'; g.fillRect(0, 0, 128, 128); g.fillStyle = T5 ? '#3a1a08' : '#111'; g.font = 'bold 96px Bungee, Impact, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(LETTERS[i], 64, 70); tex.needsUpdate = true; };
   draw(); if (document.fonts) document.fonts.ready.then(draw);
   const left = i < 3, v = V(s.x1, (s.y1 + s.y2) / 2), len = 16 / 20;
   const mat = new THREE.MeshStandardMaterial({ color: COL.teal, emissive: COL.teal, emissiveIntensity: .15, roughness: .4 });
@@ -2716,11 +2993,12 @@ const rampLamp = T3 ? insert(tri(.45, .4), lampMat(COL.teal), 337, 236) : T2 ? i
 const saveLamp = insert(new THREE.CircleGeometry(.5, 32), lampMat(COL.teal), 185, 655);
 const modeLamps = [0, 1, 2, 3].map(i => insert(new THREE.CircleGeometry(.3, 24), lampMat(COL.coral), ...(T4 ? MODE_POS(i) : [146 + i * 26, 336])));
 const lockLamp = insert(new THREE.CircleGeometry(.26, 24), lampMat(COL.teal), ...LOCK_POS);
-const ARROWS4 = T4 ? [['ramp', 74, 330, .45], ['ramp', 84, 352, .45], ['ramp', 94, 374, .45], ['kiste', 300, 330, -.35], ['kiste', 292, 352, -.35], ['kiste', 284, 374, -.35],
+const ARROWS4 = T5 ? [['ramp', 74, 330, .45], ['ramp', 84, 352, .45], ['ramp', 94, 374, .45], ['kiste', 300, 330, -.35], ['kiste', 292, 352, -.35], ['kiste', 284, 374, -.35],
+  ['duel', 186, 280, .2], ['duel', 205, 274, 0], ['duel', 224, 280, -.2], ['lane', 56, 498, 0], ['lane', 56, 522, 0], ['lane', 314, 498, 0], ['lane', 314, 522, 0]] : T4 ? [['ramp', 74, 330, .45], ['ramp', 84, 352, .45], ['ramp', 94, 374, .45], ['kiste', 300, 330, -.35], ['kiste', 292, 352, -.35], ['kiste', 284, 374, -.35],
   ['drum', 166, 336, .15], ['drum', 185, 330, 0], ['drum', 204, 336, -.15], ['lane', 56, 498, 0], ['lane', 56, 522, 0], ['lane', 314, 498, 0], ['lane', 314, 522, 0]] : [];
-const ARROW_COL = { ramp: 0xffd23f, kiste: 0xff8a1f, drum: 0xff3b4a, lane: 0xffffff };
+const ARROW_COL = { ramp: 0xffd23f, kiste: 0xff8a1f, drum: 0xff3b4a, duel: 0xff3b2a, lane: 0xffffff };
 const arrowLamps = ARROWS4.map(([grp, x, y, rot]) => Object.assign(insert(tri(.42, .5), lampMat(ARROW_COL[grp]), x, y, rot), { grp }));
-const vuLamps = T4 ? Array.from({ length: 10 }, (_, i) => insert(new THREE.PlaneGeometry(.44, .3), lampMat(i < 6 ? 0x3dff6a : i < 8 ? 0xffd23f : 0xff2b2b), ...VU_POS(i), -(i - 4.5) * .07)) : [];
+const vuLamps = TK ? Array.from({ length: 10 }, (_, i) => insert(new THREE.PlaneGeometry(.44, .3), lampMat(T5 ? (i < 5 ? 0xffb347 : i < 8 ? 0xffd23f : 0xfff3a0) : i < 6 ? 0x3dff6a : i < 8 ? 0xffd23f : 0xff2b2b), ...VU_POS(i), -(i - 4.5) * .07)) : [];
 const extraLamp = insert(new THREE.CircleGeometry(.26, 24), lampMat(COL.teal), 125, 352);
 const kickLamp = insert(tri(.4, .45), lampMat(COL.teal), 32, 598);
 const spinLamp = insert(tri(.4, .4), lampMat(COL.teal), 321, 312);
@@ -2743,7 +3021,7 @@ const plungerM = add3(new THREE.Mesh(new THREE.CylinderGeometry(.3, .3, 1.2, 20)
 const plungerTip = add3(new THREE.Mesh(new THREE.CylinderGeometry(.34, .34, .18, 20), rubber)); plungerTip.rotation.x = Math.PI / 2; plungerTip.userData.dyn = true;
 
 // ---------- Rampe ----------
-if (T2 || T3 || T4) { const pts = RAMP.map((p, i) => { const [x, z] = P(...p); return new THREE.Vector3(x, RAMP_H[i] + BR, z); }); rampCurve = new THREE.CatmullRomCurve3(pts, false, 'centripetal'); rampLen = rampCurve.getLength(); globalThis.__rampRail = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: COL.teal }); globalThis.__rampFloor = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial()); }
+if (T2 || T3 || TK) { const pts = RAMP.map((p, i) => { const [x, z] = P(...p); return new THREE.Vector3(x, RAMP_H[i] + BR, z); }); rampCurve = new THREE.CatmullRomCurve3(pts, false, 'centripetal'); rampLen = rampCurve.getLength(); globalThis.__rampRail = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: COL.teal }); globalThis.__rampFloor = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial()); }
 else {
   const pts = RAMP.map((p, i) => { const [x, z] = P(...p); return new THREE.Vector3(x, RAMP_H[i] + BR, z); });
   rampCurve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
@@ -3475,7 +3753,310 @@ function buildVolt() {
   draw();
   return K;
 }
+// ---------- Goldrausch: Minenbahn mit Lore, Goldmine, Wasch-Rinne, Dampflok, Bandit, Dynamit, Revolver, Steppenläufer ----------
+let ww5 = null;
+function woodTex(w, h, hue = 28, light = 30, rows = 4) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+  const rh = h / rows;
+  for (let k = 0; k < rows; k++) {
+    g.fillStyle = `hsl(${hue},${42 + (k % 3) * 6}%,${light + (k % 2) * 5}%)`; g.fillRect(0, k * rh, w, rh - 1);
+    g.fillStyle = 'rgba(30,12,4,.8)'; g.fillRect(0, k * rh + rh - 1, w, 1);
+    g.strokeStyle = 'rgba(50,22,8,.35)'; g.lineWidth = 1;
+    for (let j = 0; j < 4; j++) { g.beginPath(); const yy = k * rh + 3 + j * rh / 4.5; g.moveTo(0, yy); for (let x = 0; x <= w; x += 12) g.lineTo(x, yy + Math.sin(x / 17 + k * 3 + j) * 1.4); g.stroke(); }
+    g.fillStyle = 'rgba(25,10,3,.7)'; for (const x of [6, w - 8]) { g.beginPath(); g.arc(x, k * rh + rh / 2, 1.6, 0, 7); g.fill(); }
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+}
+function buildWild() {
+  const up = new THREE.Vector3(0, 1, 0);
+  const wood = new THREE.MeshStandardMaterial({ map: woodTex(128, 64), roughness: .78 });
+  const darkWood = new THREE.MeshStandardMaterial({ color: 0x4a2a14, roughness: .85 });
+  const iron = new THREE.MeshStandardMaterial({ color: 0x3a3634, metalness: .8, roughness: .45, envMap: envTex, envMapIntensity: .5 });
+  const brass = new THREE.MeshStandardMaterial({ color: 0xd9a64e, metalness: 1, roughness: .28, envMap: envTex, envMapIntensity: 1 });
+  const gold = new THREE.MeshStandardMaterial({ color: 0xffc83a, metalness: 1, roughness: .2, envMap: envTex, envMapIntensity: 1.3, emissive: 0x6a4400, emissiveIntensity: .4 });
+  const box = (w, h, d, mat, x, y, z, grp) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; (grp || table).add(m); return m; };
+  // ---- Minenbahn: zwei Eisenschienen auf Holzschwellen, Seitenbretter, Holzstützen zur Außenwand
+  const mineTrack = (curve, len, sideBoards) => {
+    const N = Math.ceil(len * 10), railsL = [], railsR = [], grp = new THREE.Group();
+    for (let i = 0; i <= N; i++) {
+      const t = i / N, p = curve.getPointAt(t), tg = curve.getTangentAt(t), side = new THREE.Vector3().crossVectors(tg, up).normalize();
+      const base = p.clone().addScaledVector(up, -BR + .04);
+      railsL.push(base.clone().addScaledVector(side, -.24)); railsR.push(base.clone().addScaledVector(side, .24));
+    }
+    for (const r of [railsL, railsR]) { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(r), N * 2, .045, 6), iron); m.castShadow = true; table.add(m); }
+    const n = Math.floor(len / .42);
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, p = curve.getPointAt(t), tg = curve.getTangentAt(t);
+      const tie = new THREE.Mesh(new THREE.BoxGeometry(1.0, .07, .16), darkWood); tie.position.copy(p).addScaledVector(up, -BR - .02);
+      tie.lookAt(tie.position.clone().add(tg)); grp.add(tie);
+      if (sideBoards) for (const sx of [-1, 1]) { const side = new THREE.Vector3().crossVectors(tg, up).normalize(); const b = new THREE.Mesh(new THREE.BoxGeometry(.06, .3, .44), wood); b.position.copy(p).addScaledVector(up, -BR + .14).addScaledVector(side, sx * .52); b.lookAt(b.position.clone().add(tg)); grp.add(b); }
+    }
+    mergeChildren(grp); grp.children.forEach(m => { m.castShadow = true; }); table.add(grp);
+  };
+  mineTrack(rampCurve, rampLen, true);
+  for (const [cv, t] of [[rampCurve, .12], [rampCurve, .24], [rampCurve, .36], [rampCurve, .5], [rampCurve, .63], [rampCurve, .76], [rampCurve, .88]]) {
+    const p = cv.getPointAt(t), px = p.x * 20 + 200, py = p.z * 20 + 360, hy = p.y - BR - .1;
+    let wx, wy;
+    if (py < 200) { const a = Math.atan2(py - 200, px - 200); wx = 200 + 184 * Math.cos(a); wy = 200 + 184 * Math.sin(a); } else { wx = px < 200 ? 16 : 384; wy = py; }
+    const w = V(wx, wy), q = new THREE.Vector3(p.x, hy, p.z);
+    box(.2, hy + .1, .2, darkWood, w.x, (hy + .1) / 2, w.z);
+    const beam = box(.14, .14, w.distanceTo(new THREE.Vector3(q.x, 0, q.z)), wood, (w.x + q.x) / 2, hy, (w.z + q.z) / 2); beam.lookAt(q.x, hy, q.z);
+  }
+  // ---- Lore: fährt mit der Kugel über die Minenbahn und rollt danach zurück
+  const cart = new THREE.Group(); table.add(cart);
+  const rust = new THREE.MeshStandardMaterial({ color: 0x8a3e1e, metalness: .55, roughness: .6, envMap: envTex, envMapIntensity: .4 });
+  const cb = new THREE.Group(); cb.position.y = .1; cart.add(cb);
+  box(.62, .06, .82, rust, 0, 0, 0, cb);
+  for (const [w, d, x, z] of [[.08, .82, -.34, 0], [.08, .82, .34, 0], [.7, .08, 0, -.43], [.7, .08, 0, .43]]) { const m = box(w, .42, d, rust, x, .2, z, cb); }
+  for (const z of [-.3, .3]) for (const x of [-.37, .37]) { const band = box(.02, .44, .06, iron, x * 1.02, .2, z, cb); }
+  const cartWheels = [];
+  for (const z of [-.26, .26]) for (const x of [-.25, .25]) { const wh = new THREE.Mesh(new THREE.CylinderGeometry(.12, .12, .07, 14), iron); wh.rotation.z = Math.PI / 2; wh.position.set(x, .02, z); cart.add(wh); cartWheels.push(wh); }
+  const nug = new THREE.Group(); cb.add(nug);
+  for (let k = 0; k < 5; k++) { const m = new THREE.Mesh(new THREE.DodecahedronGeometry(.08 + Math.random() * .05), gold); m.position.set(-.16 + Math.random() * .32, .42, -.3 + k * .06); m.rotation.set(Math.random() * 3, Math.random() * 3, 0); nug.add(m); }
+  let cartD = .9, cartV = 0;
+  // ---- Goldmine: Felshügel, Stollen mit Holzrahmen, Schild, Laterne
+  const rock = new THREE.MeshStandardMaterial({ color: 0x8a4a28, roughness: .95, flatShading: true });
+  const rock2 = new THREE.MeshStandardMaterial({ color: 0xa85c30, roughness: .95, flatShading: true });
+  const mine = new THREE.Group(); table.add(mine);
+  let sd = 3; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  for (const [x, y, h, r] of [[CASE.x1 - 4, CASE.y1 + 6, 1.7, .8], [CASE.x2 + 4, CASE.y1 + 8, 1.9, .85], [CASE.x, CASE.y1 - 6, 2.4, 1.0], [CASE.x1 + 10, CASE.y1 - 12, 1.6, .7], [CASE.x2 - 4, CASE.y1 - 14, 2.0, .8], [CASE.x1 - 2, CASE.y2 - 8, 1.0, .6], [CASE.x2 + 2, CASE.y2 - 8, 1.1, .6]]) {
+    const v = V(x, y), m = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 0), rn() < .5 ? rock : rock2); m.scale.set(1.15, h / r / 1.6, 1); m.position.set(v.x, h * .42, v.z); m.rotation.y = rn() * 3; m.castShadow = true; m.receiveShadow = true; mine.add(m);
+  }
+  const fz = V(CASE.x, CASE.y2).z, fx = V(CASE.x, CASE.y2).x;
+  const hole = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.25), new THREE.MeshBasicMaterial({ color: 0x050302 })); hole.position.set(fx, .62, fz - .02); mine.add(hole);
+  for (const sx of [-.8, .8]) box(.2, 1.5, .2, darkWood, fx + sx, .75, fz, mine);
+  box(2.0, .22, .26, darkWood, fx, 1.55, fz, mine);
+  const sc = document.createElement('canvas'); sc.width = 256; sc.height = 64; const sg = sc.getContext('2d');
+  const drawSign = () => { sg.fillStyle = '#c99a5a'; sg.fillRect(0, 0, 256, 64); sg.strokeStyle = '#5a3216'; sg.lineWidth = 6; sg.strokeRect(3, 3, 250, 58); sg.font = '34px Bungee, Impact, sans-serif'; sg.textAlign = 'center'; sg.fillStyle = '#3a1a08'; sg.fillText('GOLDMINE', 128, 46); signTex.needsUpdate = true; };
+  const signTex = new THREE.CanvasTexture(sc); signTex.colorSpace = THREE.SRGBColorSpace; drawSign(); if (document.fonts) document.fonts.ready.then(drawSign);
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.7, .42), new THREE.MeshStandardMaterial({ map: signTex, roughness: .8 })); sign.position.set(fx, 1.92, fz + .05); sign.rotation.x = -.2; mine.add(sign);
+  const lanternMat = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffa640, emissiveIntensity: 2 });
+  const lantern = new THREE.Mesh(new THREE.SphereGeometry(.13, 12, 8), lanternMat); lantern.position.set(fx + .95, 1.25, fz + .15); mine.add(lantern);
+  const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const rg = g.createRadialGradient(32, 32, 0, 32, 32, 32); rg.addColorStop(0, 'rgba(255,255,255,1)'); rg.addColorStop(.4, 'rgba(255,255,255,.35)'); rg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = rg; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+  const glowM = new THREE.SpriteMaterial({ map: glowTex, color: 0xffb060, transparent: true, opacity: .8, blending: THREE.AdditiveBlending, depthWrite: false });
+  const glow = new THREE.Sprite(glowM); glow.scale.set(1.1, 1.1, 1); glow.position.copy(lantern.position); mine.add(glow);
+  const mineGlowM = new THREE.SpriteMaterial({ map: glowTex, color: 0xffd23f, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+  const mineGlow = new THREE.Sprite(mineGlowM); mineGlow.scale.set(2.4, 2.4, 1); mineGlow.position.set(fx, .7, fz + .1); mine.add(mineGlow);
+  // ---- Wasch-Rinne: Holzrinne mit fließendem Wasser von der Mine zum oberen Flipper
+  wire2 = trackCurve(WIRE2);
+  {
+    const N = Math.ceil(wire2.len * 10), M = 8, pos = [], uv = [], idx = [], wpos = [], wuv = [], widx = [];
+    for (let i = 0; i <= N; i++) {
+      const t = i / N, p = wire2.curve.getPointAt(t), tg = wire2.curve.getTangentAt(t), side = new THREE.Vector3().crossVectors(tg, up).normalize(), u = new THREE.Vector3().crossVectors(side, tg).normalize();
+      for (let j = 0; j <= M; j++) { const a = Math.PI * (j / M), q = p.clone().addScaledVector(side, Math.cos(a) * .55).addScaledVector(u, -Math.sin(a) * .55 + .08); pos.push(q.x, q.y, q.z); uv.push(j / M, t * wire2.len / 1.2); }
+      for (const sx of [-1, 1]) { const q = p.clone().addScaledVector(side, sx * .4).addScaledVector(u, -.32); wpos.push(q.x, q.y, q.z); wuv.push(sx < 0 ? 0 : 1, t * wire2.len / 1.5); }
+    }
+    for (let i = 0; i < N; i++) { for (let j = 0; j < M; j++) { const a = i * (M + 1) + j, b = a + M + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); } const a = i * 2; widx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+    const fm = new THREE.MeshStandardMaterial({ map: woodTex(128, 128, 26, 34, 6), roughness: .8, side: THREE.DoubleSide });
+    const flume = new THREE.Mesh(g, fm); flume.castShadow = true; flume.receiveShadow = true; table.add(flume);
+    const wc = document.createElement('canvas'); wc.width = 64; wc.height = 128; const wg = wc.getContext('2d'); wg.fillStyle = 'rgba(70,170,220,.55)'; wg.fillRect(0, 0, 64, 128);
+    for (let k = 0; k < 30; k++) { wg.strokeStyle = `rgba(230,250,255,${.25 + Math.random() * .4})`; wg.lineWidth = 1 + Math.random() * 2; wg.beginPath(); const x = Math.random() * 64, y = Math.random() * 128; wg.moveTo(x, y); wg.quadraticCurveTo(x + 4, y + 8, x, y + 16 + Math.random() * 14); wg.stroke(); }
+    const wtex = new THREE.CanvasTexture(wc); wtex.wrapS = wtex.wrapT = THREE.RepeatWrapping;
+    const wgm = new THREE.BufferGeometry(); wgm.setAttribute('position', new THREE.Float32BufferAttribute(wpos, 3)); wgm.setAttribute('uv', new THREE.Float32BufferAttribute(wuv, 2)); wgm.setIndex(widx); wgm.computeVertexNormals();
+    const water = new THREE.Mesh(wgm, new THREE.MeshStandardMaterial({ map: wtex, transparent: true, opacity: .85, roughness: .05, metalness: .2, envMap: envTex, emissive: 0x2a6a90, emissiveIntensity: .35, depthWrite: false, side: THREE.DoubleSide }));
+    water.userData.dyn = true; water.renderOrder = 3; table.add(water); globalThis.__wwWater = wtex;
+    for (const t of [.3, .55, .8]) { const p = wire2.curve.getPointAt(t), py = p.z * 20 + 360, hy = p.y - .62, w = V(386, py); box(.18, hy + .1, .18, darkWood, w.x, (hy + .1) / 2, w.z); const beam = box(.12, .12, Math.abs(w.x - p.x), wood, (w.x + p.x) / 2, hy, p.z); beam.lookAt(p.x, hy, p.z); }
+  }
+  // ---- Schienen und Dampflok
+  for (const dz of [-.36, .36]) { const a = V(118, TRAIN_Y), b = V(282, TRAIN_Y); const m = box(b.x - a.x, .05, .06, iron, (a.x + b.x) / 2, .05, a.z + dz); m.castShadow = false; }
+  { const grp = new THREE.Group(); for (let x = 120; x <= 280; x += 9) { const v = V(x, TRAIN_Y); const m = new THREE.Mesh(new THREE.BoxGeometry(.14, .04, 1.0), darkWood); m.position.set(v.x, .02, v.z); grp.add(m); } mergeChildren(grp); table.add(grp); }
+  for (const x of [116, 284]) { const v = V(x, TRAIN_Y); box(.18, .36, .9, new THREE.MeshStandardMaterial({ color: 0xc0302a, roughness: .6 }), v.x, .18, v.z); }
+  const train = new THREE.Group(); table.add(train);
+  const loco = new THREE.Group(); train.add(loco);
+  const black = new THREE.MeshStandardMaterial({ color: 0x1c1a1e, metalness: .7, roughness: .35, envMap: envTex, envMapIntensity: .6 });
+  const red = new THREE.MeshStandardMaterial({ color: 0xb02a22, metalness: .3, roughness: .45, envMap: envTex, envMapIntensity: .4 });
+  const boiler = new THREE.Mesh(new THREE.CylinderGeometry(.3, .3, 1.05, 22), black); boiler.rotation.z = Math.PI / 2; boiler.position.set(.25, .62, 0); boiler.castShadow = true; loco.add(boiler);
+  for (const x of [-.1, .25, .6]) { const b = new THREE.Mesh(new THREE.TorusGeometry(.305, .025, 6, 22), brass); b.rotation.y = Math.PI / 2; b.position.set(x, .62, 0); loco.add(b); }
+  const front = new THREE.Mesh(new THREE.CylinderGeometry(.31, .31, .06, 22), iron); front.rotation.z = Math.PI / 2; front.position.set(.79, .62, 0); loco.add(front);
+  const stack = new THREE.Mesh(new THREE.CylinderGeometry(.2, .1, .5, 16), black); stack.position.set(.62, 1.1, 0); stack.castShadow = true; loco.add(stack);
+  const stackRim = new THREE.Mesh(new THREE.TorusGeometry(.2, .03, 6, 16), brass); stackRim.rotation.x = Math.PI / 2; stackRim.position.set(.62, 1.35, 0); loco.add(stackRim);
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(.14, 14, 10), brass); dome.position.set(.15, .92, 0); loco.add(dome);
+  const bell = new THREE.Mesh(new THREE.ConeGeometry(.08, .14, 12), brass); bell.position.set(.38, .97, 0); loco.add(bell);
+  box(.62, .66, .66, red, -.5, .78, 0, loco);
+  box(.74, .07, .78, black, -.5, 1.14, 0, loco);
+  for (const sz of [-.335, .335]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(.26, .22), new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffb050, emissiveIntensity: .6 })); w.position.set(-.48, .92, sz); w.rotation.y = sz > 0 ? 0 : Math.PI; loco.add(w); }
+  box(1.7, .12, .62, black, 0, .3, 0, loco);
+  const catcher = new THREE.Mesh(new THREE.ConeGeometry(.33, .34, 4, 1), red); catcher.rotation.z = -Math.PI / 2; catcher.rotation.x = Math.PI / 4; catcher.scale.set(1, 1, .6); catcher.position.set(.98, .28, 0); loco.add(catcher);
+  const lampM = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xfff0b0, emissiveIntensity: 2.5 });
+  box(.16, .16, .16, brass, .78, 1.0, 0, loco); const lampFace = new THREE.Mesh(new THREE.CircleGeometry(.06, 12), lampM); lampFace.position.set(.865, 1.0, 0); lampFace.rotation.y = Math.PI / 2; loco.add(lampFace);
+  const wheels = [];
+  for (const sz of [-.34, .34]) for (const [x, r] of [[-.45, .24], [.0, .24], [.55, .14]]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(r, r, .06, 18), red); w.rotation.x = Math.PI / 2; w.position.set(x, r + .02, sz); loco.add(w); wheels.push(w); const hub = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, .08, 8), brass); hub.rotation.x = Math.PI / 2; hub.position.copy(w.position); loco.add(hub); }
+  const rods = [-.36, .36].map(sz => { const m = new THREE.Mesh(new THREE.BoxGeometry(.5, .04, .03), brass); m.position.set(-.22, .26, sz); loco.add(m); return m; });
+  const wagon = new THREE.Group(); wagon.position.x = -1.28; train.add(wagon);
+  box(.82, .1, .62, black, 0, .28, 0, wagon); box(.82, .3, .06, wood, 0, .48, .3, wagon); box(.82, .3, .06, wood, 0, .48, -.3, wagon); box(.06, .3, .62, wood, .41, .48, 0, wagon); box(.06, .3, .62, wood, -.41, .48, 0, wagon);
+  for (const sz of [-.33, .33]) for (const x of [-.25, .25]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(.13, .13, .06, 14), red); w.rotation.x = Math.PI / 2; w.position.set(x, .14, sz); wagon.add(w); wheels.push(w); }
+  for (let k = 0; k < 6; k++) { const b = new THREE.Mesh(new THREE.BoxGeometry(.22, .09, .11), gold); b.position.set(-.24 + (k % 3) * .24, .62 + Math.floor(k / 3) * .09, -.07 + (k % 2) * .14); b.rotation.y = k * .3; wagon.add(b); }
+  box(.3, .05, .05, iron, .55, .3, 0, wagon);
+  train.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  // Dampfwolken aus dem Schornstein
+  const smokeTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); for (let k = 0; k < 6; k++) { const x = 20 + Math.random() * 24, y = 20 + Math.random() * 24, r = 10 + Math.random() * 10; const rg = g.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, 'rgba(255,255,255,.7)'); rg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = rg; g.fillRect(0, 0, 64, 64); } return new THREE.CanvasTexture(c); })();
+  const puffs = Array.from({ length: 16 }, () => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex, color: 0xe8e0d8, transparent: true, opacity: 0, depthWrite: false })); m.scale.set(.01, .01, 1); m.renderOrder = 4; table.add(m); return { m, life: 0, v: new THREE.Vector3() }; });
+  let puffNext = 0, puffT = 0;
+  const emitPuff = (big) => { const p = puffs[puffNext = (puffNext + 1) % puffs.length]; const sp = new THREE.Vector3(.62, 1.4, 0).applyMatrix4(loco.matrixWorld); table.worldToLocal(sp); p.m.position.copy(sp); p.life = 1; p.big = big ? 1.8 : 1; p.v.set((Math.random() - .5) * .3 - S.trainDir * .5, 1.2 + Math.random() * .5, (Math.random() - .5) * .3); };
+  // ---- Bandit: Pappfigur steigt zum Duell aus dem Boden
+  const bc = document.createElement('canvas'); bc.width = 256; bc.height = 320; const bg = bc.getContext('2d');
+  const drawBandit = () => {
+    bg.clearRect(0, 0, 256, 320); bg.lineJoin = 'round';
+    const body = new Path2D(); body.moveTo(70, 320); body.lineTo(60, 200); body.quadraticCurveTo(70, 150, 128, 140); body.quadraticCurveTo(186, 150, 196, 200); body.lineTo(186, 320); body.closePath();
+    bg.fillStyle = '#5a3a24'; bg.fill(body); bg.lineWidth = 8; bg.strokeStyle = '#1a0c04'; bg.stroke(body);
+    bg.fillStyle = '#c04a2a'; bg.beginPath(); bg.moveTo(60, 200); bg.lineTo(196, 200); bg.lineTo(170, 250); bg.lineTo(128, 236); bg.lineTo(86, 250); bg.closePath(); bg.fill(); bg.stroke();
+    bg.fillStyle = '#e0b48a'; bg.beginPath(); bg.ellipse(128, 108, 40, 46, 0, 0, 7); bg.fill(); bg.stroke();
+    bg.fillStyle = '#b02020'; bg.beginPath(); bg.moveTo(88, 110); bg.lineTo(168, 110); bg.lineTo(160, 150); bg.lineTo(128, 160); bg.lineTo(96, 150); bg.closePath(); bg.fill(); bg.stroke();
+    bg.fillStyle = '#fff'; for (const [x, y] of [[104, 124], [140, 132], [118, 146], [150, 118]]) { bg.beginPath(); bg.arc(x, y, 3, 0, 7); bg.fill(); }
+    bg.fillStyle = '#1a0c04'; bg.beginPath(); bg.ellipse(112, 96, 6, 4, 0, 0, 7); bg.ellipse(144, 96, 6, 4, 0, 0, 7); bg.fill();
+    bg.strokeStyle = '#1a0c04'; bg.lineWidth = 6; bg.beginPath(); bg.moveTo(100, 84); bg.lineTo(122, 90); bg.moveTo(156, 84); bg.lineTo(134, 90); bg.stroke();
+    bg.fillStyle = '#2a1a10'; bg.beginPath(); bg.ellipse(128, 72, 92, 18, 0, 0, 7); bg.fill(); bg.lineWidth = 8; bg.stroke();
+    bg.beginPath(); bg.moveTo(86, 70); bg.quadraticCurveTo(90, 14, 128, 18); bg.quadraticCurveTo(166, 14, 170, 70); bg.closePath(); bg.fill(); bg.stroke();
+    bg.fillStyle = '#c99a5a'; bg.fillRect(88, 56, 80, 8);
+    bg.save(); bg.translate(200, 230); bg.rotate(-.5); bg.fillStyle = '#3a3634'; bg.fillRect(0, -8, 60, 14); bg.fillStyle = '#6a3a1a'; bg.fillRect(-8, -6, 20, 34); bg.strokeStyle = '#1a0c04'; bg.lineWidth = 4; bg.strokeRect(0, -8, 60, 14); bg.restore();
+    for (const [rr, c] of [[34, '#fff'], [26, '#d41f2a'], [18, '#fff'], [10, '#d41f2a']]) { bg.fillStyle = c; bg.beginPath(); bg.arc(128, 270, rr, 0, 7); bg.fill(); }
+    bg.font = '26px Bungee, Impact, sans-serif'; bg.textAlign = 'center'; bg.lineWidth = 6; bg.strokeStyle = '#1a0c04'; bg.strokeText('WANTED', 128, 316); bg.fillStyle = '#ffd23f'; bg.fillText('WANTED', 128, 316);
+    btex.needsUpdate = true;
+  };
+  const btex = new THREE.CanvasTexture(bc); btex.colorSpace = THREE.SRGBColorSpace; drawBandit(); if (document.fonts) document.fonts.ready.then(drawBandit);
+  const bandit = new THREE.Group(), bv = V(205, BANDIT.y1 + 1); bandit.position.set(bv.x, 0, bv.z); table.add(bandit);
+  const banditMat = new THREE.MeshStandardMaterial({ map: btex, transparent: true, alphaTest: .4, side: THREE.DoubleSide, roughness: .7, emissive: 0xffffff, emissiveMap: btex, emissiveIntensity: .15 });
+  const fig = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.88), banditMat); fig.position.y = .94; fig.castShadow = true; bandit.add(fig);
+  const slot = new THREE.Mesh(new THREE.PlaneGeometry(1.7, .2), new THREE.MeshBasicMaterial({ color: 0x050302 })); slot.rotation.x = -Math.PI / 2; slot.position.set(bv.x, .013, bv.z); table.add(slot);
+  let banditUp = 0, banditFall = 0;
+  // ---- Dynamit-Kiste mit Lunte
+  const tnt = new THREE.Group(), tv = V(TNT.x, TNT.y); tnt.position.set(tv.x, 0, tv.z); table.add(tnt);
+  const tc = document.createElement('canvas'); tc.width = 128; tc.height = 96; const tg2 = tc.getContext('2d');
+  const drawTnt = () => { tg2.drawImage(woodTex(128, 96, 30, 42, 3).image, 0, 0); tg2.font = '40px Bungee, Impact, sans-serif'; tg2.textAlign = 'center'; tg2.fillStyle = '#b01a12'; tg2.fillText('TNT', 64, 62); tg2.strokeStyle = '#3a1a08'; tg2.lineWidth = 6; tg2.strokeRect(3, 3, 122, 90); ttex.needsUpdate = true; };
+  const ttex = new THREE.CanvasTexture(tc); ttex.colorSpace = THREE.SRGBColorSpace; drawTnt(); if (document.fonts) document.fonts.ready.then(drawTnt);
+  const tntFace = new THREE.MeshStandardMaterial({ map: ttex, roughness: .8 });
+  const crate = new THREE.Mesh(new THREE.BoxGeometry(.9, .62, .7), [wood, wood, wood, wood, tntFace, wood]); crate.position.y = .31; crate.castShadow = true; tnt.add(crate);
+  const stickM = new THREE.MeshStandardMaterial({ color: 0xd01e16, roughness: .5, emissive: 0x400000 });
+  for (const [x, z] of [[-.13, 0], [.13, 0], [0, -.1]]) { const s2 = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, .7, 12), stickM); s2.position.set(x, .97, z); s2.castShadow = true; tnt.add(s2); }
+  const tie = new THREE.Mesh(new THREE.TorusGeometry(.2, .02, 6, 18), darkWood); tie.rotation.x = Math.PI / 2; tie.position.y = .97; tnt.add(tie);
+  const fuseCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 1.32, -.05), new THREE.Vector3(.12, 1.5, .05), new THREE.Vector3(.3, 1.42, .12), new THREE.Vector3(.36, 1.6, .2)]);
+  tnt.add(new THREE.Mesh(new THREE.TubeGeometry(fuseCurve, 20, .02, 6), new THREE.MeshStandardMaterial({ color: 0x2a1a10, roughness: .9 })));
+  const sparkM = new THREE.SpriteMaterial({ map: glowTex, color: 0xffd080, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+  const spark = new THREE.Sprite(sparkM); spark.scale.set(.5, .5, 1); tnt.add(spark);
+  const boomM = new THREE.SpriteMaterial({ map: glowTex, color: 0xffa040, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
+  const boom = new THREE.Sprite(boomM); boom.position.set(tv.x, 1, tv.z); boom.renderOrder = 7; table.add(boom);
+  const tntLamps = [-1, 0, 1].map(k => insert(new THREE.CircleGeometry(.2, 20), lampMat(0xff3b2a), TNT.x + k * 11, TNT.y + 22));
+  // ---- Revolver über dem Saloon: die Trommel zeigt gesperrte Kugeln als Patronen
+  const rev = new THREE.Group(), rv = V(SAUCER.x + 2, SAUCER.y - 8, 2.7); rev.position.copy(rv); rev.rotation.x = -.45; table.add(rev);
+  const gun = new THREE.Shape(); [[-1.3, .22], [.35, .22], [.42, .36], [.6, .36], [.62, .1], [.55, -.18], [.75, -.5], [.95, -1.0], [.62, -1.05], [.38, -.52], [.2, -.3], [-.1, -.3], [-.12, -.12], [-1.3, -.1]].forEach(([x, y], k) => k ? gun.lineTo(x, y) : gun.moveTo(x, y)); gun.closePath();
+  const gunM = new THREE.MeshStandardMaterial({ color: 0x5a5c66, metalness: .95, roughness: .3, envMap: envTex, envMapIntensity: 1.1 });
+  const gunMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(gun, { depth: .16, bevelEnabled: true, bevelSize: .03, bevelThickness: .03, bevelSegments: 2 }), gunM); gunMesh.position.z = -.08; gunMesh.castShadow = true; rev.add(gunMesh);
+  const grip = new THREE.Shape(); [[.5, -.2], [.75, -.5], [.95, -1.0], [.62, -1.05], [.4, -.5], [.28, -.3]].forEach(([x, y], k) => k ? grip.lineTo(x, y) : grip.moveTo(x, y)); grip.closePath();
+  const gripMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(grip, { depth: .22, bevelEnabled: false }), new THREE.MeshStandardMaterial({ color: 0x6a3a1a, roughness: .55 })); gripMesh.position.z = -.11; rev.add(gripMesh);
+  const cyc = document.createElement('canvas'); cyc.width = cyc.height = 128; const cyg = cyc.getContext('2d'); const cytex = new THREE.CanvasTexture(cyc); cyTexDraw(0);
+  function cyTexDraw(n) { cyg.fillStyle = '#7a7c86'; cyg.beginPath(); cyg.arc(64, 64, 64, 0, 7); cyg.fill(); cyg.fillStyle = '#5a5c66'; cyg.beginPath(); cyg.arc(64, 64, 14, 0, 7); cyg.fill();
+    for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2 - Math.PI / 2, x = 64 + Math.cos(a) * 38, y = 64 + Math.sin(a) * 38; cyg.fillStyle = '#0a0a0c'; cyg.beginPath(); cyg.arc(x, y, 15, 0, 7); cyg.fill();
+      if (k < n) { cyg.fillStyle = '#e8b23a'; cyg.beginPath(); cyg.arc(x, y, 12, 0, 7); cyg.fill(); cyg.fillStyle = '#ffe9a0'; cyg.beginPath(); cyg.arc(x - 3, y - 3, 4, 0, 7); cyg.fill(); } }
+    cytex.needsUpdate = true; }
+  const cyl = new THREE.Group(); cyl.position.set(-.05, .02, 0); rev.add(cyl);
+  const cylBody = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, .5, 24), gunM); cylBody.rotation.x = Math.PI / 2; cyl.add(cylBody);
+  const cylFace = new THREE.Mesh(new THREE.CircleGeometry(.41, 24), new THREE.MeshStandardMaterial({ map: cytex, metalness: .6, roughness: .35, envMap: envTex, emissive: 0xffffff, emissiveMap: cytex, emissiveIntensity: .12 })); cylFace.position.z = .252; cyl.add(cylFace);
+  for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2; const fl = new THREE.Mesh(new THREE.BoxGeometry(.05, .04, .5), new THREE.MeshStandardMaterial({ color: 0x303238, metalness: .9, roughness: .4 })); fl.position.set(Math.cos(a) * .42, Math.sin(a) * .42, 0); fl.rotation.z = a; cyl.add(fl); }
+  { const arm = tubeAlong([V(20, SAUCER.y - 8, 2.4), new THREE.Vector3(rv.x - .9, 2.4, rv.z)], .05, iron); arm.castShadow = true; table.add(arm); const pv = V(17, SAUCER.y - 8); box(.18, 2.5, .18, darkWood, pv.x, 1.25, pv.z); }
+  let revA = 0, revShown = -1;
+  // ---- Steppenläufer: rollt ab und zu oben quer über den Tisch
+  const weed = new THREE.Group(); table.add(weed);
+  { const pts = []; for (let k = 0; k < 140; k++) { const a = new THREE.Vector3().randomDirection().multiplyScalar(.28 + Math.random() * .12); const b2 = a.clone().add(new THREE.Vector3().randomDirection().multiplyScalar(.18)).setLength(.3 + Math.random() * .1); pts.push(a, b2); }
+    weed.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xb08a4a }))); }
+  weed.visible = false; let weedT = -8;
+  // ---- Saguaro-Kakteen neben dem Kopfteil
+  const cactusM = new THREE.MeshStandardMaterial({ color: 0x3f8a3a, roughness: .7 });
+  const saguaro = (x, z, s2) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s2); table.add(g);
+    const trunk = new THREE.Mesh(new THREE.CapsuleGeometry(.32, 2.6, 6, 12), cactusM); trunk.position.y = 1.6; g.add(trunk);
+    for (const [sx, h, l] of [[-1, 1.3, .8], [1, 1.8, .7]]) { const a1 = new THREE.Mesh(new THREE.CapsuleGeometry(.2, .45, 4, 10), cactusM); a1.rotation.z = Math.PI / 2; a1.position.set(sx * .45, h, 0); g.add(a1); const a2 = new THREE.Mesh(new THREE.CapsuleGeometry(.2, l, 4, 10), cactusM); a2.position.set(sx * .72, h + l / 2, 0); g.add(a2); }
+    g.traverse(o => { if (o.isMesh) o.castShadow = true; }); };
+  saguaro(-12.6, -17, 1.3); saguaro(12.8, -15.5, 1.05); saguaro(-12.3, 4, .8);
+  ww5 = {
+    recolor() { const L = LV(); lanternMat.emissive.set(L.wall); glowM.color.set(L.wall); },
+    update(dt) {
+      const now = performance.now(), t = now / 1000, L = LV();
+      WW.mine = Math.max(0, WW.mine - dt * .9); WW.train = Math.max(0, WW.train - dt * 3); WW.puff = Math.max(0, WW.puff - dt * 1.5); WW.revSpin = Math.max(0, WW.revSpin - dt); WW.flash = Math.max(0, WW.flash - dt * .8); WW.rev = Math.max(0, WW.rev - dt * 2);
+      // Lore
+      const rb = balls.find(b => b.ramp >= 0);
+      if (rb) { cartD = rb.ramp; cartV = rb.rv || 0; } else { cartV += (-6 - cartV) * Math.min(1, dt * 2); cartD = Math.max(.9, cartD + cartV * dt * (cartD > .9 ? 1 : 0)); if (cartD <= .9) cartV = 0; }
+      const cd = Math.min(rampLen - .01, Math.max(.01, cartD)), cp = rampCurve.getPointAt(cd / rampLen), ctg = rampCurve.getTangentAt(cd / rampLen);
+      cart.position.copy(cp).addScaledVector(up, -BR - .02); cart.lookAt(cart.position.clone().add(ctg));
+      cartWheels.forEach(w => w.rotation.x += cartV * dt * 4);
+      nug.visible = !rb;
+      // Mine
+      lanternMat.emissiveIntensity = 1.6 + Math.sin(t * 7) * .2 + WW.mine * 4; glowM.opacity = .55 + WW.mine * .45;
+      mineGlowM.opacity = Math.max(WW.mine, balls.some(b => b.kiste) ? .6 + Math.sin(t * 20) * .3 : 0);
+      if (__wwWater) __wwWater.offset.y -= dt * (balls.some(b => b.wire) ? 2.2 : 1.1);
+      // Zug
+      const v = V(S.trainX, TRAIN_Y); train.position.set(v.x, 0, v.z); train.rotation.y = S.trainDir > 0 ? 0 : Math.PI;
+      const sp = Math.abs(S.trainV) / 20;
+      wheels.forEach(w => w.rotation.y -= sp * dt * 4); rods.forEach((r, i) => { r.position.y = .26 + Math.sin(-S.trainT * 9) * .05; r.position.x = -.22 + Math.cos(-S.trainT * 9) * .05; });
+      lampM.emissiveIntensity = 2 + WW.train * 4; loco.position.y = WW.train * .06 * Math.sin(t * 60);
+      train.updateMatrixWorld(true);
+      puffT -= dt * (S.over ? .3 : 1) * (1 + sp * .2); if (puffT <= 0 || WW.puff > .8) { puffT = .32; emitPuff(WW.puff > .5); }
+      puffs.forEach(p => { if (p.life <= 0) { p.m.material.opacity = 0; return; } p.life -= dt * .55; p.m.position.addScaledVector(p.v, dt); const k = 1 - p.life; p.m.scale.setScalar((.35 + k * 1.3) * p.big); p.m.material.opacity = Math.max(0, p.life * .55); });
+      // Bandit
+      const D = S.duel, want = D && D.ph < 2 ? 1 : 0;
+      banditUp += (want - banditUp) * Math.min(1, dt * (want ? 4 : 6));
+      banditFall = D && D.ph === 2 ? Math.min(1, banditFall + dt * 3) : Math.max(0, banditFall - dt * 2);
+      bandit.position.y = -1.95 + (Math.max(banditUp, banditFall > 0 ? 1 : 0)) * 1.95 - (D && D.ph === 2 && D.t < .5 ? (.5 - D.t) * 4 : 0);
+      bandit.rotation.x = -banditFall * 1.2; bandit.visible = bandit.position.y > -1.9;
+      banditMat.emissiveIntensity = .15 + (D && D.ph === 1 ? (Math.floor(now / 150) % 2 ? .6 : .1) : 0);
+      bandit.rotation.z = D && D.ph === 0 ? Math.sin(t * 9) * .03 : 0;
+      // Dynamit
+      const fuse = S.fuse || 0;
+      if (fuse > 0) { const u = 1 - Math.min(1, fuse / 3.4); spark.position.copy(fuseCurve.getPointAt(1 - u)); sparkM.opacity = .7 + Math.random() * .3; spark.scale.setScalar(.35 + Math.random() * .3); tnt.position.x = tv.x + (Math.random() - .5) * .04 * u; if (Math.random() < dt * 20) FX.sparks(TNT.x + 6, TNT.y - 14, 0xffd080, 2); }
+      else { sparkM.opacity = 0; tnt.position.x = tv.x; }
+      const bl = S.blast || 0;
+      boomM.opacity = bl > .55 ? (bl - .55) / .45 : 0; boom.scale.setScalar(2 + (1 - bl) * 14);
+      tnt.scale.setScalar(bl > .5 ? .001 : 1 - bl * 1.6); tnt.visible = bl <= .5 || bl > .99;
+      tntLamps.forEach((m, i) => lit(m, fuse > 0 ? Math.floor(now / 90) % 2 : i < (S.tnt || 0), 2.6));
+      // Revolver
+      const want2 = S.multiball ? 6 : S.locks;
+      if (want2 !== revShown) { revShown = want2; cyTexDraw(want2); }
+      revA += dt * (WW.revSpin > 0 ? 14 * Math.min(1, WW.revSpin) : 0);
+      const target = Math.round(revA / (Math.PI / 3)) * (Math.PI / 3);
+      if (WW.revSpin <= 0) revA += (target - revA) * Math.min(1, dt * 8);
+      cyl.rotation.z = revA + WW.rev * .6;
+      rev.position.y = rv.y + Math.sin(t * 1.3) * .05;
+      if (showT > 0 && !S.over) { showT -= dt; allLamps.forEach((m, i) => { m.material.emissiveIntensity = Math.max(m.material.emissiveIntensity, Math.max(0, Math.sin(now / 55 - i * .9)) * 3); }); }
+      // Steppenläufer
+      weedT += dt;
+      if (weedT > 0 && weedT < 9) { weed.visible = true; const u = weedT / 9, x = 30 + u * 310, hop = Math.abs(Math.sin(weedT * 4)) * .5; const w = V(x, 52 + Math.sin(weedT * .9) * 8, .35 + hop); weed.position.copy(w); weed.rotation.z -= dt * 5; weed.rotation.x += dt * 1.3; }
+      else { weed.visible = false; if (weedT > 9) weedT = -(14 + Math.random() * 16); }
+    }
+  };
+  ww5.recolor();
+}
+// ---------- Goldrausch: Sheriffstern über dem Tisch ----------
+function buildStar() {
+  const grp = new THREE.Group(), home = V(185, 48, 3.3); grp.position.copy(home); table.add(grp);
+  const sh = new THREE.Shape();
+  for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2 + Math.PI / 2, r = k % 2 ? .45 : 1.0; const x = Math.cos(a) * r, y = Math.sin(a) * r; k ? sh.lineTo(x, y) : sh.moveTo(x, y); }
+  sh.closePath();
+  const bodyMat = new THREE.MeshStandardMaterial({ color: 0xffc83a, metalness: 1, roughness: .22, envMap: envTex, envMapIntensity: 1.4, emissive: COL.amber, emissiveIntensity: .15 });
+  const star = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: .14, bevelEnabled: true, bevelSize: .05, bevelThickness: .05, bevelSegments: 3 }), bodyMat); star.position.z = -.07; star.castShadow = true;
+  const spin = new THREE.Group(); grp.add(spin); spin.add(star);
+  for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2 + Math.PI / 2; const b = new THREE.Mesh(new THREE.SphereGeometry(.11, 14, 10), bodyMat); b.position.set(Math.cos(a) * 1.0, Math.sin(a) * 1.0, 0); spin.add(b); }
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const draw = () => { g.fillStyle = '#ffd86a'; g.beginPath(); g.arc(128, 128, 128, 0, 7); g.fill(); g.strokeStyle = '#8a5a10'; g.lineWidth = 10; g.beginPath(); g.arc(128, 128, 112, 0, 7); g.stroke();
+    g.font = '44px Bungee, Impact, sans-serif'; g.textAlign = 'center'; g.fillStyle = '#6a3a08'; g.fillText('SHERIFF', 128, 146); tex.needsUpdate = true; };
+  draw(); if (document.fonts) document.fonts.ready.then(draw);
+  const eyeMat = new THREE.MeshStandardMaterial({ map: tex, metalness: .6, roughness: .35, envMap: envTex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: .2 });
+  for (const z of [.13, -.13]) { const d = new THREE.Mesh(new THREE.CircleGeometry(.4, 32), eyeMat); d.position.z = z; if (z < 0) d.rotation.y = Math.PI; spin.add(d); }
+  const rope = new THREE.Mesh(new THREE.CylinderGeometry(.02, .02, 3, 6), new THREE.MeshStandardMaterial({ color: 0x8a6a3a, roughness: .9 })); rope.position.y = 2.5; grp.add(rope);
+  const K = { grp, home, bodyMat, eyeMat, kick: 0, phase: 0, rise: 0, draw: () => {} };
+  K.update = dt => {
+    K.kick = Math.max(0, K.kick - dt * .5);
+    const excite = Math.max(K.kick, S.multiball ? .6 : 0, S.wizard ? 1 : 0);
+    K.phase += dt * (.6 + excite * 9);
+    spin.rotation.y = K.phase;
+    K.rise += ((S.wizard ? 1 : 0) - K.rise) * Math.min(1, dt * 1.5);
+    grp.position.set(home.x, home.y + Math.sin(performance.now() / 900) * .08 + K.rise * 1.6, home.z + K.rise * 3);
+    grp.scale.setScalar(1 + K.rise * .4);
+    bodyMat.emissiveIntensity = .15 + excite * 1.2 + (excite > .5 && Math.floor(performance.now() / 120) % 2 ? .6 : 0);
+    eyeMat.emissiveIntensity = .2 + excite * .6;
+  };
+  return K;
+}
 if (T4) buildBuehne();
+if (T5) buildWild();
 function funnelPos(b) {
   const F = b.fun;
   if (F.ph === 0) return funA.curve.getPointAt(Math.min(1, F.d / funA.len));
@@ -3495,10 +4076,11 @@ function addLeds(curve, len, track, offsets) {
     for (const [a, b2] of offsets) { ledPos.push(p.clone().addScaledVector(side, a).addScaledVector(u, b2)); ledInfo.push({ track, d: t * len }); }
   }
 }
-if (!T3) addLeds(rampCurve, rampLen, 'ramp', T2 ? [[-.5, .02], [.5, .02]] : T4 ? [[-.5, .02], [.5, .02]] : [[-.68, .12], [.68, .12]]);
+if (!T3) addLeds(rampCurve, rampLen, 'ramp', T2 ? [[-.5, .02], [.5, .02]] : TK ? [[-.5, .02], [.5, .02]] : [[-.68, .12], [.68, .12]]);
 if (T3) { const pts = [V(22, 470, 1.42), V(22, 230, 1.42)]; for (let i = 0; i <= 48; i++) { const a = Math.PI + Math.PI * i / 48; pts.push(V(200 + 178 * Math.cos(a), 200 + 178 * Math.sin(a), DECK_H + 1.15)); } pts.push(V(378, 230, 1.42), V(378, 650, 1.42)); const cv = new THREE.CatmullRomCurve3(pts); addLeds(cv, cv.getLength(), 'arch', [[0, 0]]);
   const fr = new THREE.CatmullRomCurve3([V(22, DECK_Y + 2, DECK_H + .05), V(CH_X, DECK_Y + 2, DECK_H + .05)]); addLeds(fr, fr.getLength(), 'arch', [[0, 0]]); }
 if (T4) addLeds(wire2.curve, wire2.len, 'wire', [[-.5, .02], [.5, .02]]);
+if (T5) addLeds(wire2.curve, wire2.len, 'wire', [[-.56, .1], [.56, .1]]);
 if (T1) { addLeds(funA.curve, funA.len, 'up', [[0, .62]]); addLeds(funB.curve, funB.len, 'down', [[-.62, .16], [.62, .16]]); }
 const ledMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(.05, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }), ledPos.length);
 { const m4 = new THREE.Matrix4(); ledPos.forEach((p, i) => { m4.makeTranslation(p.x, p.y, p.z); ledMesh.setMatrixAt(i, m4); ledMesh.setColorAt(i, new THREE.Color(0)); }); }
@@ -3611,7 +4193,7 @@ function buildKraken() {
   return K;
 }
 // ---------- Nachtfalter-Figur über dem Tisch ----------
-const moth = T2 ? buildKraken() : T3 ? buildSaturn() : T4 ? buildVolt() : (() => {
+const moth = T5 ? buildStar() : T2 ? buildKraken() : T3 ? buildSaturn() : T4 ? buildVolt() : (() => {
   const grp = new THREE.Group(), home = V(185, 60, 2.9); grp.position.copy(home); grp.scale.setScalar(1.6); grp.rotation.x = .7; table.add(grp);
   const rod = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, 1.5, 10), satin); rod.rotation.x = Math.PI / 2; rod.position.set(0, -.12, -.85); grp.add(rod);
   const bodyMat = new THREE.MeshStandardMaterial({ color: 0x2a1a3e, roughness: .75, emissive: COL.teal, emissiveIntensity: .1 });
@@ -3865,11 +4447,12 @@ function sync(dt) {
     lit(extraLamp, S.extraLit && blink);
     lit(kickLamp, S.kickback);
     lit(spinLamp, modeIs('spinner') ? blink : Math.abs(SPIN.w) > 3);
-    if (T4) { const ch = (k, fast) => Math.floor(now / (fast ? 70 : 260)) % 3 === k % 3;
+    if (TK) { const ch = (k, fast) => Math.floor(now / (fast ? 70 : 260)) % 3 === k % 3;
       arrowLamps.forEach((m, i) => { const k = ARROWS4[i] && i % 3;
         if (m.grp === 'ramp') lit(m, S.multiball || modeIs('ramp') ? ch(2 - k, true) : ch(2 - k, false), 2.6);
         else if (m.grp === 'kiste') lit(m, S.lockLit || S.hurry || S.multiball ? ch(2 - k, true) : ch(2 - k, false), 2.6);
         else if (m.grp === 'drum') lit(m, S.stageMB ? blink : stageFx.flash > .2 || ch(k, false), 2.6);
+        else if (m.grp === 'duel') lit(m, S.duel && S.duel.ph < 2 ? ch(2 - k, true) : false, 2.8);
         else lit(m, (i % 2 ? slow : !slow), 1.6); }); }
     vuLamps.forEach((m, i) => lit(m, S.stageMB ? Math.floor(now / 90 + i) % 2 : S.hype >= (i + 1) * 10 || (S.hype > i * 10 && blink), 2.6));
     const saucerHot = S.extraLit || S.lockLit || S.superLit || (!S.mode && !S.multiball);
@@ -3881,7 +4464,7 @@ function sync(dt) {
   if (LV().aurora) { capMat.emissive.setHSL((t * .06) % 1, .9, .55); __rampRail.emissive.setHSL((t * .06 + .5) % 1, .9, .6); }
   if (S.wizard) capMat.emissive.setHSL((now / 1500) % 1, .9, .6);
   if (funFlash) funFlash.emissiveIntensity = balls.some(b => b.fun && b.fun.ph === 1) ? (blink ? 4 : .6) : .2;
-  syncTiefsee(dt); syncTiefseeExtras(dt); syncSupernova(dt); syncBuehne(dt);
+  syncTiefsee(dt); syncTiefseeExtras(dt); syncSupernova(dt); syncBuehne(dt); if (ww5) ww5.update(dt);
   __rampRail.emissiveIntensity = 2 + rampFlash * 5; rampFlash = Math.max(0, rampFlash - dt * 2);
   syncLampMesh();
   dmdFlashT = Math.max(0, dmdFlashT - dt);
@@ -3936,6 +4519,7 @@ function applyLevel() {
   flipMat.emissive.set(L.accent);
   funMat.color.set(L.accent); funMat.emissive.set(L.accent); funNeon.emissive.set(L.accent);
   if (discMesh) discMesh.userData.draw();
+  if (ww5) ww5.recolor();
   if (stage4) { stage4.drawDrum(); stage4.neonMat.emissive.set(L.accent); stage4.shellMat.color.set(L.bump); stage4.shellMat.emissive.set(L.bump); }
   if (deck3) { deck3.draw(); deck3.edgeMat.emissive.set(L.accent); rocket3.stripeMat.color.set(L.bump); rocket3.stripeMat.emissive.set(L.bump); shield3.mat.emissive.set(L.accent); lift3.mat.emissive.set(L.accent); mag3.forEach(q => { q.glowMat.color.set(L.accent); q.ringMat.color.set(L.accent); }); kern3.coreMat.emissive.set(L.wall); }
   if (fishFx) { fishFx.mat.color.set(L.wall); fishFx.mat.emissive.set(L.wall); } jellies.forEach(j => { j.mat.color.set(L.accent); j.mat.emissive.set(L.accent); });
@@ -3955,7 +4539,7 @@ function hud() {
   const tNow = performance.now(); if (tNow - checkT > 200) { checkT = tNow; checkDaily(); checkAch(); }
   const g = LV().goal, n = goalN(), have = Math.min(n, S.prog[g.key]);
   const ds = dailyState(), dailyTxt = ds.done ? '' : 'Tagesaufgabe <b>' + fmt(Math.min(ds.task.n, dailyValue(ds.task.key))) + '/' + fmt(ds.task.n) + '</b>';
-  const status = [T4 ? 'Stimmung <b>' + Math.floor(S.hype) + ' %</b>' + (S.stageMB ? ' · <b>Stagediving</b>' : '') : '', T3 ? 'Planeten <b>' + S.planets.filter(Boolean).length + '/8</b>' + (S.novaMB ? ' · <b>Supernova</b>' : '') : '', T3 ? (S.time < (S.saveMag || 0) ? '<b>Rettungs-Magnet</b>' : '') + (DGATE.up ? ' <b>Deck-Sperre</b>' : '') : '', T2 ? 'Tauchtiefe <b>' + (S.depth || 0) + ' m</b>' + (S.krakenMB ? ' · <b>Kraken-Multiball</b>' : '') : '', T2 ? 'Hai <b>' + SHARK.hits + '/5</b>' : '', dailyTxt, S.kickback ? 'Kickback' : '', S.lockLit ? 'Lock leuchtet' : '', S.locks ? 'Gesperrt <b>' + S.locks + '/2</b>' : '',
+  const status = [T5 ? 'Gold <b>' + Math.floor(S.hype) + ' %</b>' + (S.stageMB ? ' · <b>Goldrausch</b>' : '') + (S.duel && S.duel.ph < 2 ? ' · <b>Duell!</b>' : '') + (S.fuse > 0 ? ' · <b>Lunte brennt</b>' : S.tnt ? ' · Dynamit <b>' + S.tnt + '/3</b>' : '') : '', T4 ? 'Stimmung <b>' + Math.floor(S.hype) + ' %</b>' + (S.stageMB ? ' · <b>Stagediving</b>' : '') : '', T3 ? 'Planeten <b>' + S.planets.filter(Boolean).length + '/8</b>' + (S.novaMB ? ' · <b>Supernova</b>' : '') : '', T3 ? (S.time < (S.saveMag || 0) ? '<b>Rettungs-Magnet</b>' : '') + (DGATE.up ? ' <b>Deck-Sperre</b>' : '') : '', T2 ? 'Tauchtiefe <b>' + (S.depth || 0) + ' m</b>' + (S.krakenMB ? ' · <b>Kraken-Multiball</b>' : '') : '', T2 ? 'Hai <b>' + SHARK.hits + '/5</b>' : '', dailyTxt, S.kickback ? 'Kickback' : '', S.lockLit ? 'Lock leuchtet' : '', S.locks ? 'Gesperrt <b>' + S.locks + '/2</b>' : '',
     S.extraLit ? 'Extra-Kugel leuchtet' : '', S.extraBalls ? 'Extra-Kugeln <b>' + S.extraBalls + '</b>' : '',
     S.superLit ? 'Super-Jackpot leuchtet' : '', S.wizard ? '<b>' + WIZ + ' ×3</b>' : '', 'Buchstaben <b>' + S.falter.map((v, i) => v ? LETTERS[i] : '·').join('') + '</b>']
     .filter(Boolean).join(' · ');
@@ -4175,6 +4759,13 @@ if (T2) {
   flipMat.color.set(0xf1e2c2);
   scene.fog.near = 200; scene.fog.far = 400;
 }
+if (T5) {
+  chrome.color.set(0xe8c890); chrome.roughness = .22; satin.color.set(0xc9a46a);
+  darkMetal.color.set(0x3a2414); darkMetal.metalness = .35; darkMetal.roughness = .6;
+  cabMat.color.set(0x5a3018); cabMat.metalness = .1; cabMat.roughness = .6; cabMat.map = woodTex(256, 128, 24, 26, 6); cabMat.map.repeat.set(1, 6); cabMat.needsUpdate = true;
+  flipMat.color.set(0xfff3dc);
+  scene.fog.near = 200; scene.fog.far = 420;
+}
 if (T3) {
   chrome.color.set(0xf0f2ff); chrome.roughness = .12;
   darkMetal.color.set(0x1a1640); darkMetal.metalness = .85; darkMetal.roughness = .25;
@@ -4187,8 +4778,9 @@ buildLampMesh();
 mergeStatic();
 for (const m of table.children) if (m.isMesh && !m.userData.dyn && !allLamps.includes(m)) { m.updateMatrix(); m.matrixAutoUpdate = false; }
 $('brandTitle').textContent = TNAME; $('menuLogo').textContent = TNAME;
-document.body.classList.add(T2 ? 't2' : T3 ? 't3' : T4 ? 't4' : 't1');
+document.body.classList.add(T5 ? 't5' : T2 ? 't2' : T3 ? 't3' : T4 ? 't4' : 't1');
 if (T4) $('hurryPill').children[2].textContent = 'Kiste!';
+if (T5) $('hurryPill').children[2].textContent = 'Goldmine!';
 if (T2) $('hurryPill').children[2].textContent = 'Wal!';
 if (T3) $('hurryPill').children[2].textContent = 'Lift!';
 applyLevel(); serve(false); resize(); applyQuality(qLevel);
