@@ -1770,7 +1770,7 @@ function renderHs() {
   $('hallBox').hidden = !CLOUD.hallOn;
   if (CLOUD.web) webLoad();
   if (CLOUD.hallOn) {
-    $('hallTable').innerHTML = CLOUD.hall.length ? CLOUD.hall.map((h, i) => `<tr${h.id === CLOUD.uid ? ' class="fresh"' : ''}><td>${i + 1}.</td><td>${esc(h.n)}${h.id === CLOUD.uid ? ' (du)' : ''}</td><td>Level ${h.lv}</td><td>${fmt(h.s)}</td></tr>`).join('') : '<tr><td>Noch keine Einträge. Dein nächstes Spiel kommt hier hinein.</td></tr>';
+    $('hallTable').innerHTML = CLOUD.hall.length ? CLOUD.hall.map((h, i) => `<tr${h.id === CLOUD.uid ? ' class="fresh"' : ''}><td>${i + 1}.</td><td>${esc(h.n)}${h.id === CLOUD.uid ? ' (du)' : ''}</td><td>Level ${h.lv}</td><td>${fmt(h.s)}</td></tr>`).join('') : '<tr><td colspan="4" style="text-align:left;font:inherit;color:inherit;opacity:.75">Noch keine Einträge. Dein nächstes fertig gespieltes Spiel kommt hier hinein.</td></tr>';
     $('hallNote').textContent = 'Bester Wert pro Person, für alle sichtbar, die dieses Spiel öffnen. Dein Kürzel stellst du unter Einstellungen ein.' + (CLOUD.canWrite ? '' : ' Mit deiner Freigabe kannst du hier nur lesen.');
     if (CLOUD.web) $('hallNote').textContent = 'Online-Bestenliste: bester Wert pro Gerät, für alle sichtbar. Dein Kürzel stellst du unter Einstellungen ein.';
     else { $('hsTitle').textContent = 'Deine Bestenliste'; $('hsNote').textContent = 'Gesichert in deinem Claude-Konto.'; }
