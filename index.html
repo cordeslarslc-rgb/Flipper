@@ -111,7 +111,7 @@ button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 #loading { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); color: var(--amber); font-size: 1.2rem; text-align: center; padding: 16px; }
 .settings { display: grid; grid-template-columns: max-content 1fr; gap: 8px 14px; align-items: center; font-size: 1.02rem; }
 .settings small { color: var(--muted); font-size: .9rem; align-self: center; }
-#tagInput { width: 4.5em; font-family: var(--display); font-size: 1.05rem; text-transform: uppercase; letter-spacing: .12em; background: rgba(255,255,255,.05); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; }
+#tagInput { width: 11em; font-family: var(--ui); font-size: 1.05rem; background: rgba(255,255,255,.05); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; }
 #tagInput:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; }
 body.t4 .not4, body:not(.t1) .only1, body:not(.t2) .only2, body:not(.t3) .only3, body:not(.t4) .only4 { display: none !important; }
 .tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 16px; }
@@ -223,6 +223,9 @@ details.raw summary { cursor: pointer; font-weight: 700; }
 .letters span { font-family: var(--display); font-size: 2.6rem; width: 1.3em; text-align: center; border-bottom: 4px solid var(--line); color: var(--ink); }
 .letters span.on { border-color: var(--amber); color: var(--amber); }
 .entry-btns { display: flex; justify-content: center; gap: 8px; }
+.entry-form { display: flex; gap: 8px; margin: 16px 0 6px; flex-wrap: wrap; }
+.entry-form input { font-family: var(--ui); flex: 1 1 12em; min-width: 0; font-size: 1.4rem; padding: 10px 14px; background: rgba(255,255,255,.06); color: var(--ink); border: 2px solid var(--amber); border-radius: 10px; }
+.entry-form input:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 .hint { text-align: center; color: var(--muted); margin: 8px 0 0; }
 @media (max-width: 560px) { .keys, .hint-touch, .bar .wide { display: none; } h1 { display: none; } .bar { gap: 6px; } .bar button { padding: 7px 10px; } }
 @media (hover: hover) { .touch { display: none; } }
@@ -356,8 +359,8 @@ details.raw summary { cursor: pointer; font-weight: 700; }
         </div>
         <span id="vibLabel">Vibration</span>
         <div class="seg" role="group" aria-label="Vibration" id="vibSeg"><button data-vib="1">An</button><button data-vib="0">Aus</button></div>
-        <span>Kürzel</span>
-        <div class="seg"><input id="tagInput" maxlength="3" autocomplete="off" spellcheck="false" aria-label="Dein Kürzel für Bestenlisten" placeholder="ABC"><small>für die Ruhmeshalle</small></div>
+        <span>Name</span>
+        <div class="seg"><input id="tagInput" maxlength="12" autocomplete="nickname" spellcheck="false" aria-label="Dein Name für Bestenlisten" placeholder="Dein Name"><small>für die Ruhmeshalle</small></div>
         <span>Kamera</span>
         <div class="seg" role="group" aria-label="Kamera">
           <button data-cam="0">Tisch</button><button data-cam="1">Kugel</button><button data-cam="2">Oben</button><button data-cam="3">Draufsicht</button><button data-cam="4">Vogel</button><button data-cam="5">Oben folgen</button><button data-cam="6">Flach</button><button data-cam="7">Tiefflug</button><button data-cam="8">Seite</button><button data-cam="9">Kino</button>
@@ -1431,14 +1434,15 @@ const newG = () => { const g = { t0: S.time, levelMax: 1, comboMax: 0 }; STAT_KE
 let G = newG(), lastGame = null;
 const emptyLife = () => ({ games: 0, time: 0, total: 0, best: 0, levelMax: 0, comboMax: 0, sums: {}, hist: [], last: null });
 let LIFE = emptyLife();
-let playerTag = ''; try { playerTag = (localStorage.getItem('nachtfalter-tag') || '').replace(/[^A-Z0-9]/g, '').slice(0, 3); } catch (e) {}
+const cleanName = v => String(v || '').replace(/[^A-Za-zÄÖÜäöüß0-9 ._-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 12);
+let playerTag = ''; try { playerTag = cleanName(localStorage.getItem('nachtfalter-tag')); } catch (e) {}
 // Speicherung im Claude-Konto: eigene Daten privat, Ruhmeshalle für alle lesbar
 const PROFILE_DOC = T2 ? 'profile-tiefsee' : T3 ? 'profile-supernova' : T4 ? 'profile-buehnenbrand' : 'profile', HALL = T2 ? 'halloffame2' : T3 ? 'halloffame3' : T4 ? 'halloffame4' : 'halloffame';
 // Online-Bestenliste für die eigene Webseite (Supabase). Leer lassen = aus.
 const ONLINE = { url: 'https://xbfjsbmfxathxhshukxt.supabase.co', key: 'sb_publishable_bcU-wtswU51cb5QKVKDSsQ__9H5_NZv' };
 const CLOUD = { db: null, uid: null, ready: false, hall: [], canWrite: true, hallOn: false, web: false };
 function webHeaders(extra) { return Object.assign({ apikey: ONLINE.key, 'Content-Type': 'application/json' }, ONLINE.key.startsWith('sb_') ? {} : { Authorization: 'Bearer ' + ONLINE.key }, extra || {}); }
-function cleanHall(rows) { return rows.map(v => ({ id: String(v.player || v.id || ''), n: String(v.n || '???').replace(/[^A-Z0-9?]/g, '').slice(0, 3) || '???', s: Math.max(0, Math.floor(+v.s || 0)), lv: Math.max(1, Math.floor(+v.lv || 1)) })); }
+function cleanHall(rows) { return rows.map(v => ({ id: String(v.player || v.id || ''), n: cleanName(v.n) || '???', s: Math.max(0, Math.floor(+v.s || 0)), lv: Math.max(1, Math.floor(+v.lv || 1)) })); }
 let webBusy = false, webLast = 0;
 async function webLoad(force) {
   if (!CLOUD.web || webBusy || (!force && Date.now() - webLast < 15000)) return;
@@ -1469,14 +1473,15 @@ function cloudHall(score, lv) {
     if (!playerTag && S.score > (hiscores[4]?.s || 0)) { CLOUD.pending = { score, lv }; return; }   // erst Namen eingeben lassen
     const mine = CLOUD.hall.find(h => h.id === CLOUD.uid);
     if (mine && mine.s >= score) return;
-    fetch(ONLINE.url + '/rest/v1/scores', { method: 'POST', headers: webHeaders({ Prefer: 'return=minimal' }), body: JSON.stringify({ player: CLOUD.uid, tbl: HALL, n: (playerTag || '???').replace(/[^A-Z0-9?]/g, '').slice(0, 3) || '???', s: Math.min(99999999, Math.floor(score)), lv: Math.min(99, Math.max(1, lv | 0)) }) })
-      .then(() => webLoad(true)).catch(() => {});
+    const send = n => fetch(ONLINE.url + '/rest/v1/scores', { method: 'POST', headers: webHeaders({ Prefer: 'return=minimal' }), body: JSON.stringify({ player: CLOUD.uid, tbl: HALL, n, s: Math.min(99999999, Math.floor(score)), lv: Math.min(99, Math.max(1, lv | 0)) }) });
+    const full = cleanName(playerTag) || '???', short = full.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3) || '???';
+    send(full).then(r => r.status === 400 && full !== short ? send(short) : r).then(() => webLoad(true)).catch(() => {});
     return;
   }
   if (!CLOUD.ready || !CLOUD.canWrite || score <= 0) return;
   const mine = CLOUD.hall.find(h => h.id === CLOUD.uid);
   if (mine && mine.s >= score) return;
-  CLOUD.db.collection(HALL).doc(CLOUD.uid).set({ n: playerTag || '???', s: score, lv, at: Date.now() }).catch(() => { CLOUD.canWrite = false; });
+  CLOUD.db.collection(HALL).doc(CLOUD.uid).set({ n: cleanName(playerTag) || '???', s: score, lv, at: Date.now() }).catch(() => { CLOUD.canWrite = false; });
 }
 async function cloudInit() {
   try {
@@ -1496,11 +1501,11 @@ async function cloudInit() {
       }
       if (d.daily && typeof d.daily.streak === 'number' && (d.daily.lastDone || '') > (DAILY.lastDone || '')) DAILY = Object.assign(DAILY, d.daily);
       if (d.ach && typeof d.ach === 'object') { for (const [k, v] of Object.entries(d.ach)) if (ACHS.some(a => a[0] === k) && typeof v === 'number' && !ACH[k]) ACH[k] = v; try { localStorage.setItem('nachtfalter-ach', JSON.stringify(ACH)); } catch (e) {} }
-      if (!playerTag && typeof d.tag === 'string') { playerTag = d.tag.replace(/[^A-Z0-9]/g, '').slice(0, 3); $('tagInput').value = playerTag; }
+      if (!playerTag && typeof d.tag === 'string') { playerTag = cleanName(d.tag); $('tagInput').value = playerTag; }
     }
     CLOUD.ready = true; CLOUD.hallOn = true; CLOUD.web = false; cloudSave();
     db.collection(HALL).orderBy('s', 'desc').limit(20).onSnapshot(q => {
-      CLOUD.hall = q.docs.map(x => { const v = x.data() || {}; return { id: x.id, n: String(v.n || '???').replace(/[^A-Z0-9?]/g, '').slice(0, 3) || '???', s: Math.max(0, Math.floor(+v.s || 0)), lv: Math.max(1, Math.floor(+v.lv || 1)) }; });
+      CLOUD.hall = q.docs.map(x => { const v = x.data() || {}; return { id: x.id, n: cleanName(v.n) || '???', s: Math.max(0, Math.floor(+v.s || 0)), lv: Math.max(1, Math.floor(+v.lv || 1)) }; });
       if (menuOpen() && menuTab === 'hs') renderHs();
     }, () => {});
     lastHud = ''; if (menuOpen()) showTab(menuTab);
@@ -1653,9 +1658,8 @@ function renderHome() {
     const rank = hiscores.filter(x => x.s >= S.score).length + 1;
     h = `<div class="hero"><p class="eyebrow">Platz ${rank} in der Bestenliste</p><h2>Neuer Highscore!</h2></div>
       <div class="bigscore">${fmt(S.score)}</div>
-      <p class="hint" style="text-align:left">Gib deine Initialen ein: Buchstaben tippen oder mit den Flipper-Tasten wählen, Leertaste bestätigt.</p>
-      <div class="letters" id="letters"><span>A</span><span>A</span><span>A</span></div>
-      <div class="entry-btns"><button id="entPrev" aria-label="Vorheriger Buchstabe">◀</button><button id="entNext" aria-label="Nächster Buchstabe">▶</button><button id="entOk" class="btn-primary">OK</button></div>`;
+      <p class="hint" style="text-align:left">Gib deinen Namen ein (bis 12 Zeichen) und tippe auf Eintragen.</p>
+      <form class="entry-form" id="entForm"><input id="entName" maxlength="12" autocomplete="nickname" spellcheck="false" enterkeyhint="done" aria-label="Dein Name" placeholder="Dein Name"><button id="entOk" class="btn-primary" type="submit">Eintragen</button></form>`;
   } else {
     const g = lastGame, rank = hiscores.findIndex(x => x.s === g.score && x.fresh) + 1;
     const diff = LIFE.games > 1 ? (g.score - (LIFE.total - g.score) / (LIFE.games - 1)) / Math.max(1, (LIFE.total - g.score) / (LIFE.games - 1)) : 0;
@@ -1668,8 +1672,11 @@ function renderHome() {
   $('paneHome').innerHTML = h;
   $('paneHome').querySelectorAll('[data-table]').forEach(b => b.addEventListener('click', () => switchTable(b.dataset.table)));
   if (st === 'entry') {
-    renderEntry();
-    $('entPrev').onclick = () => entryMove(-1); $('entNext').onclick = () => entryMove(1); $('entOk').onclick = () => entryOk();
+    const inp = $('entName'); inp.value = playerTag;
+    inp.addEventListener('keydown', e => e.stopPropagation()); inp.addEventListener('keyup', e => e.stopPropagation());
+    inp.addEventListener('input', () => { const v = inp.value.replace(/[^A-Za-zÄÖÜäöüß0-9 ._-]/g, ''); if (v !== inp.value) inp.value = v; });
+    $('entForm').onsubmit = e => { e.preventDefault(); entryOk(); };
+    setTimeout(() => { try { inp.focus(); inp.select(); } catch (e) {} }, 60);
   }
 }
 function renderFoot() {
@@ -1677,7 +1684,7 @@ function renderFoot() {
   if (st === 'start') { html = '<button class="btn-primary" data-act="start">Spiel starten</button>'; hint = 'Leertaste startet'; }
   else if (st === 'pause') { html = '<button data-act="new">Neues Spiel</button><button class="btn-primary" data-act="resume">Weiterspielen</button>'; hint = 'Esc oder Leertaste spielt weiter'; }
   else if (st === 'over') { html = (menuTab !== 'stats' ? '<button data-act="stats">Statistik ansehen</button>' : '') + '<button class="btn-primary" data-act="start">Nochmal spielen</button>'; hint = 'Leertaste startet ein neues Spiel'; }
-  else hint = 'Initialen eingeben';
+  else hint = 'Namen eingeben';
   a.innerHTML = html; $('menuHint').textContent = hint;
   a.querySelectorAll('[data-act]').forEach(b => b.onclick = e => { e.currentTarget.blur(); menuAct(b.dataset.act); });
 }
@@ -1761,12 +1768,12 @@ function entrySet(ch) { const e = S.entry; const i = AZ.indexOf(ch); if (!e || i
 function entryOk() {
   const e = S.entry; if (!e) return;
   tone(900, .06);
-  if (e.pos < 2) { e.pos++; renderEntry(); return; }
-  const name = e.c.map(i => AZ[i]).join('').trim() || '???';
+  const name = cleanName($('entName') ? $('entName').value : playerTag) || '???';
+  if ($('entName')) $('entName').blur();
   hiscores.forEach(x => delete x.fresh);
   hiscores.push({ n: name, s: S.score, fresh: true }); hiscores.sort((a, b) => b.s - a.s); hiscores = hiscores.slice(0, 5);
   try { localStorage.setItem(KEY + '-hs', JSON.stringify(hiscores.map(({ n, s }) => ({ n, s })))); } catch (er) {}
-  if (!playerTag && name !== '???') { playerTag = name.replace(/[^A-Z0-9]/g, ''); try { localStorage.setItem('nachtfalter-tag', playerTag); } catch (er) {} $('tagInput').value = playerTag; }
+  if (name !== '???') { playerTag = name; try { localStorage.setItem('nachtfalter-tag', playerTag); } catch (er) {} $('tagInput').value = playerTag; }
   cloudSave(); S.entry = null; flushPending(); renderHs(); lastHud = ''; showTab('home');
 }
 function flushPending() { if (CLOUD.pending) { const q = CLOUD.pending; CLOUD.pending = null; cloudHall(q.score, q.lv); } }
@@ -1775,8 +1782,8 @@ function renderHs() {
   if (CLOUD.web) webLoad();
   if (CLOUD.hallOn) {
     $('hallTable').innerHTML = CLOUD.hall.length ? CLOUD.hall.map((h, i) => `<tr${h.id === CLOUD.uid ? ' class="fresh"' : ''}><td>${i + 1}.</td><td>${esc(h.n)}${h.id === CLOUD.uid ? ' (du)' : ''}</td><td>Level ${h.lv}</td><td>${fmt(h.s)}</td></tr>`).join('') : '<tr><td colspan="4" style="text-align:left;font:inherit;color:inherit;opacity:.75">Noch keine Einträge. Dein nächstes fertig gespieltes Spiel kommt hier hinein.</td></tr>';
-    $('hallNote').textContent = 'Bester Wert pro Person, für alle sichtbar, die dieses Spiel öffnen. Dein Kürzel stellst du unter Einstellungen ein.' + (CLOUD.canWrite ? '' : ' Mit deiner Freigabe kannst du hier nur lesen.');
-    if (CLOUD.web) { $('hallNote').textContent = 'Online-Bestenliste: bester Wert pro Gerät, auf allen Geräten gleich und für alle sichtbar. Dein Kürzel stellst du unter Einstellungen ein.'; $('hsTitle').textContent = 'Auf diesem Gerät'; }
+    $('hallNote').textContent = 'Bester Wert pro Person, für alle sichtbar, die dieses Spiel öffnen. Deinen Namen stellst du unter Einstellungen ein.' + (CLOUD.canWrite ? '' : ' Mit deiner Freigabe kannst du hier nur lesen.');
+    if (CLOUD.web) { $('hallNote').textContent = 'Online-Bestenliste: bester Wert pro Gerät, auf allen Geräten gleich und für alle sichtbar. Deinen Namen stellst du unter Einstellungen ein.'; $('hsTitle').textContent = 'Auf diesem Gerät'; }
     else { $('hsTitle').textContent = 'Deine Bestenliste'; $('hsNote').textContent = 'Gesichert in deinem Claude-Konto.'; }
   }
   $('hsTable').innerHTML = hiscores.length ? '' : '<tr><td colspan="3" style="text-align:left;font:inherit;color:inherit;opacity:.75">Noch keine Spiele auf diesem Gerät.</td></tr>';
@@ -3484,7 +3491,7 @@ function hud() {
 
 // ---------- Eingabe ----------
 function press(side, down) {
-  if (S.entry) { if (down) entryMove(side ? 1 : -1); return; }
+  if (S.entry) return;
   if (S.paused) return;
   const fl = flips.filter(f => f.side === side);
   if (down && !fl[0].held && !S.tilted) {
@@ -3521,9 +3528,9 @@ addEventListener('keydown', e => {
     if (e.code === 'KeyC' && !e.repeat) cycleCam();
     return;
   }
-  if (S.entry && /^(Key[A-Z]|Digit[0-9])$/.test(e.code)) { e.preventDefault(); entrySet(e.code.slice(-1)); return; }
+  if (S.entry && /^(Key[A-Z]|Digit[0-9])$/.test(e.code)) { const i = $('entName'); if (i) i.focus(); return; }
   if (S.entry && e.code === 'Backspace') { S.entry.pos = Math.max(0, S.entry.pos - 1); renderEntry(); return; }
-  if (S.entry && (e.code === 'ArrowLeft' || e.code === 'ArrowRight')) { e.preventDefault(); entryMove(e.code === 'ArrowLeft' ? -1 : 1); return; }
+
   if (e.code in keyMap) { e.preventDefault(); if (!e.repeat) press(keyMap[e.code], true); }
   else if (plungeKeys.includes(e.code)) { e.preventDefault(); if (!e.repeat) plunger(true); }
   else if ((e.code === 'ArrowUp' || e.code === 'KeyW') && !e.repeat) { e.preventDefault(); nudge(); }
@@ -3599,7 +3606,7 @@ if (!navigator.vibrate) { $('vibLabel').hidden = true; $('vibSeg').hidden = true
 const setVib = v => { vibOn = v; try { localStorage.setItem('nachtfalter-vib', v ? '1' : '0'); } catch (e) {} document.querySelectorAll('[data-vib]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.vib === (v ? 1 : 0)))); if (v) buzz(20); };
 document.querySelectorAll('[data-vib]').forEach(b => b.addEventListener('click', () => setVib(b.dataset.vib === '1')));
 document.querySelectorAll('[data-vib]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.vib === (vibOn ? 1 : 0))));
-$('tagInput').addEventListener('input', e => { const v = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3); e.target.value = v; playerTag = v; try { localStorage.setItem('nachtfalter-tag', v); } catch (er) {} });
+$('tagInput').addEventListener('input', e => { const raw = e.target.value.replace(/[^A-Za-zÄÖÜäöüß0-9 ._-]/g, '').slice(0, 12); if (raw !== e.target.value) e.target.value = raw; const v = cleanName(raw); playerTag = v; try { localStorage.setItem('nachtfalter-tag', v); } catch (er) {} });
 $('tagInput').addEventListener('keydown', e => e.stopPropagation());
 document.querySelectorAll('[data-cam]').forEach(b => b.addEventListener('click', () => setCam(+b.dataset.cam)));
 setCam(camMode);
@@ -3615,7 +3622,7 @@ function pollPad() {
   const st = { L: b(4) || b(6), R: b(5) || b(7), A: b(0), N: b(3) || b(1), S: b(9), DL: b(14), DR: b(15) };
   const edge = k => st[k] && !padPrev[k], rel = k => !st[k] && padPrev[k];
   if (menuOpen() && !S.entry) { if (edge('A') || edge('S')) primaryAction(); }
-  else if (S.entry) { if (edge('L') || edge('DL')) entryMove(-1); if (edge('R') || edge('DR')) entryMove(1); if (edge('A')) entryOk(); }
+  else if (S.entry) { if (edge('A')) entryOk(); }
   else {
     if (edge('L')) press(0, true); if (rel('L')) press(0, false);
     if (edge('R')) press(1, true); if (rel('R')) press(1, false);

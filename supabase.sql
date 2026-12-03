@@ -5,7 +5,7 @@ create table if not exists public.scores (
   id     bigint generated always as identity primary key,
   player uuid not null,
   tbl    text not null check (tbl in ('halloffame', 'halloffame2', 'halloffame3', 'halloffame4')),
-  n      text not null check (n ~ '^[A-Z0-9?]{1,3}$'),
+  n      text not null,
   s      integer not null check (s > 0 and s < 100000000),
   lv     integer not null default 1 check (lv between 1 and 99),
   at     timestamptz not null default now()
@@ -27,3 +27,7 @@ create or replace view public.bestenliste with (security_invoker = on) as
 
 grant select on public.bestenliste to anon;
 grant select, insert on public.scores to anon;
+
+-- Namen bis 12 Zeichen (Buchstaben inkl. Umlaute, Ziffern, Leerzeichen, . _ -)
+alter table public.scores drop constraint if exists scores_n_check;
+alter table public.scores add constraint scores_n_check check (n ~ '^[A-Za-zÄÖÜäöüß0-9 ._?-]{1,12}$');
