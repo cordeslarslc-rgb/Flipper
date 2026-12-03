@@ -585,9 +585,10 @@ const LV = () => LEVELS[S.level];
 let balls = [];
 const mkBall = (x = 368, y = 680, vx = 0, vy = 0) => ({ x, y, vx, vy, ramp: -1, hold: 0, py: y, fun: null, z: 0, vz: 0 });
 const DEFAULT_HS = [['NFL', 400000], ['MOT', 250000], ['TER', 150000], ['LUX', 80000], ['ZZZ', 40000]];
-let hiscores = DEFAULT_HS.map(([n, s]) => ({ n, s }));
-try { const st = JSON.parse(localStorage.getItem(KEY + '-hs') || 'null'); if (Array.isArray(st) && st.length) hiscores = st.slice(0, 5); } catch (e) {}
-const best = () => Math.max(hiscores[0]?.s || 0, S.score, typeof LIFE === 'object' ? LIFE.best : 0);
+let hiscores = [];   // Platzhalter-Einträge (DEFAULT_HS) gibt es nicht mehr, alte werden herausgefiltert
+try { const st = JSON.parse(localStorage.getItem(KEY + '-hs') || 'null'); if (Array.isArray(st)) hiscores = st.filter(x => x && typeof x.s === 'number' && !DEFAULT_HS.some(([n, v]) => n === x.n && v === x.s)).slice(0, 5); } catch (e) {}
+let onlineBest = 0;
+const best = () => Math.max(hiscores[0]?.s || 0, S.score, typeof LIFE === 'object' ? LIFE.best : 0, onlineBest);
 
 // ---------- Ton: synthetische Mechanik-Geräusche, Rollgeräusch, optionale Stimme ----------
 let vibOn = true; try { vibOn = localStorage.getItem('nachtfalter-vib') !== '0'; } catch (e) {}
@@ -837,6 +838,7 @@ function levelUp() {
 }
 function newGame() {
   if (S.entry) return;
+  flushPending();
   TIMERS = [];
   keepAwake(true);
   if (S.credits > 0) S.credits--;
@@ -1443,7 +1445,7 @@ async function webLoad(force) {
   webBusy = true; webLast = Date.now();
   try {
     const r = await fetch(ONLINE.url + '/rest/v1/bestenliste?select=player,n,s,lv&tbl=eq.' + HALL + '&order=s.desc&limit=20', { headers: webHeaders() });
-    if (r.ok) { CLOUD.hall = cleanHall(await r.json()); CLOUD.hallOn = true; if (menuOpen() && menuTab === 'hs') renderHs(); }
+    if (r.ok) { CLOUD.hall = cleanHall(await r.json()); CLOUD.hallOn = true; onlineBest = CLOUD.hall[0]?.s || 0; lastHud = ''; if (menuOpen() && menuTab === 'hs') renderHs(); }
   } catch (e) {}
   webBusy = false;
 }
@@ -1464,6 +1466,7 @@ function cloudSave() {
 }
 function cloudHall(score, lv) {
   if (CLOUD.web && score > 0) {
+    if (!playerTag && S.score > (hiscores[4]?.s || 0)) { CLOUD.pending = { score, lv }; return; }   // erst Namen eingeben lassen
     const mine = CLOUD.hall.find(h => h.id === CLOUD.uid);
     if (mine && mine.s >= score) return;
     fetch(ONLINE.url + '/rest/v1/scores', { method: 'POST', headers: webHeaders({ Prefer: 'return=minimal' }), body: JSON.stringify({ player: CLOUD.uid, tbl: HALL, n: (playerTag || '???').replace(/[^A-Z0-9?]/g, '').slice(0, 3) || '???', s: Math.min(99999999, Math.floor(score)), lv: Math.min(99, Math.max(1, lv | 0)) }) })
@@ -1764,18 +1767,20 @@ function entryOk() {
   hiscores.push({ n: name, s: S.score, fresh: true }); hiscores.sort((a, b) => b.s - a.s); hiscores = hiscores.slice(0, 5);
   try { localStorage.setItem(KEY + '-hs', JSON.stringify(hiscores.map(({ n, s }) => ({ n, s })))); } catch (er) {}
   if (!playerTag && name !== '???') { playerTag = name.replace(/[^A-Z0-9]/g, ''); try { localStorage.setItem('nachtfalter-tag', playerTag); } catch (er) {} $('tagInput').value = playerTag; }
-  cloudSave(); S.entry = null; renderHs(); lastHud = ''; showTab('home');
+  cloudSave(); S.entry = null; flushPending(); renderHs(); lastHud = ''; showTab('home');
 }
+function flushPending() { if (CLOUD.pending) { const q = CLOUD.pending; CLOUD.pending = null; cloudHall(q.score, q.lv); } }
 function renderHs() {
   $('hallBox').hidden = !CLOUD.hallOn;
   if (CLOUD.web) webLoad();
   if (CLOUD.hallOn) {
     $('hallTable').innerHTML = CLOUD.hall.length ? CLOUD.hall.map((h, i) => `<tr${h.id === CLOUD.uid ? ' class="fresh"' : ''}><td>${i + 1}.</td><td>${esc(h.n)}${h.id === CLOUD.uid ? ' (du)' : ''}</td><td>Level ${h.lv}</td><td>${fmt(h.s)}</td></tr>`).join('') : '<tr><td colspan="4" style="text-align:left;font:inherit;color:inherit;opacity:.75">Noch keine Einträge. Dein nächstes fertig gespieltes Spiel kommt hier hinein.</td></tr>';
     $('hallNote').textContent = 'Bester Wert pro Person, für alle sichtbar, die dieses Spiel öffnen. Dein Kürzel stellst du unter Einstellungen ein.' + (CLOUD.canWrite ? '' : ' Mit deiner Freigabe kannst du hier nur lesen.');
-    if (CLOUD.web) $('hallNote').textContent = 'Online-Bestenliste: bester Wert pro Gerät, für alle sichtbar. Dein Kürzel stellst du unter Einstellungen ein.';
+    if (CLOUD.web) { $('hallNote').textContent = 'Online-Bestenliste: bester Wert pro Gerät, auf allen Geräten gleich und für alle sichtbar. Dein Kürzel stellst du unter Einstellungen ein.'; $('hsTitle').textContent = 'Auf diesem Gerät'; }
     else { $('hsTitle').textContent = 'Deine Bestenliste'; $('hsNote').textContent = 'Gesichert in deinem Claude-Konto.'; }
   }
-  $('hsTable').innerHTML = hiscores.map((h, i) => `<tr${h.fresh ? ' class="fresh"' : ''}><td>${i + 1}.</td><td>${esc(h.n)}</td><td>${fmt(h.s)}</td></tr>`).join('');
+  $('hsTable').innerHTML = hiscores.length ? '' : '<tr><td colspan="3" style="text-align:left;font:inherit;color:inherit;opacity:.75">Noch keine Spiele auf diesem Gerät.</td></tr>';
+  $('hsTable').innerHTML += hiscores.map((h, i) => `<tr${h.fresh ? ' class="fresh"' : ''}><td>${i + 1}.</td><td>${esc(h.n)}</td><td>${fmt(h.s)}</td></tr>`).join('');
 }
 renderHs();
 
