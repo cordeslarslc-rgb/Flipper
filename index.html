@@ -134,6 +134,20 @@ body.viewing .livebar b { display: block; font: 700 .95rem/1.2 var(--ui); }
 body.viewing .livebar small { display: block; opacity: .75; font: .8rem/1.2 var(--ui); }
 body.viewing .livebar .dot { color: #ff3b5c; animation: livedot 1.2s infinite; }
 @keyframes livedot { 50% { opacity: .25; } }
+.livelist { display: grid; gap: 8px; margin: 8px 0 12px; }
+.livegame { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: rgba(255,255,255,.03); }
+.livegame b { font: 700 1.05rem/1.2 var(--ui); }
+.livegame small { opacity: .75; }
+.livegame .tag { font-size: .8rem; color: var(--teal); margin-left: 4px; }
+.livegame .livescore { font-family: var(--display); color: var(--amber); font-size: 1.1rem; }
+@media (max-width: 520px) { .livegame { grid-template-columns: 1fr auto; } .livegame button { grid-column: 1 / -1; } }
+.livekick { border: 1px solid #ff3b5c; color: #ffd0d8; background: rgba(255,59,92,.12); border-radius: 10px; padding: 8px 12px; }
+.liveresult { position: fixed; inset: 0; margin: auto; width: min(360px, calc(100vw - 32px)); height: fit-content; z-index: 21; background: rgba(20,10,40,.94); border: 1px solid var(--amber); border-radius: 16px; padding: 18px; text-align: center; display: grid; gap: 6px; color: var(--ink); }
+.liveresult[hidden] { display: none; }
+.liveresult small { opacity: .75; font: .85rem/1.2 var(--ui); }
+.liveresult b { font: 700 1.2rem/1.2 var(--ui); }
+.liveresult .lrscore { font-family: var(--display); font-size: 2.4rem; color: var(--amber); }
+.lrbtns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 6px; }
 body.viewing .bar .keys, body.viewing .hint-touch, body.viewing #nudge, body.viewing #rules, body.viewing #newGame { display: none !important; }
 .daily .done { color: var(--teal); font-weight: 700; }
 .daily .meter { flex: 1 1 120px; }
@@ -269,6 +283,7 @@ details.raw summary { cursor: pointer; font-weight: 700; }
   </div>
   <div id="msg"></div>
   <div class="livepill" id="livePill" hidden></div>
+  <div class="liveresult" id="liveResult" hidden><small>Endergebnis</small><b id="lrWho"></b><div class="lrscore" id="lrScore"></div><small id="lrInfo"></small><div class="lrbtns"><button id="lrOk" class="btn-primary">Weiter zuschauen</button><button id="lrBack">Zur Liste</button></div></div>
   <div class="livebar" id="liveBar"><span class="dot">●</span><div><b id="liveWho">Live</b><small id="liveState">Verbinde …</small></div><button id="liveEnd">Beenden</button></div>
   <div id="pops" aria-hidden="true"></div>
   <div id="fps" hidden></div>
@@ -292,6 +307,7 @@ details.raw summary { cursor: pointer; font-weight: 700; }
           <button role="tab" data-tab="stats" aria-selected="false">Statistik</button>
           <button role="tab" data-tab="hs" aria-selected="false">Bestenliste</button>
           <button role="tab" data-tab="rules" aria-selected="false">Regeln</button>
+          <button role="tab" data-tab="live" aria-selected="false">Live</button>
           <button role="tab" data-tab="ach" aria-selected="false">Erfolge</button>
           <button role="tab" data-tab="settings" aria-selected="false">Einstellungen</button>
         </nav>
@@ -352,6 +368,7 @@ details.raw summary { cursor: pointer; font-weight: 700; }
         <dt>Match</dt><dd>Nach dem Spiel: stimmt die Zahl mit der Zehnerstelle deiner Punkte überein, gibt es ein Freispiel.</dd>
       </dl>
         </section>
+        <section class="pane" data-pane="live" hidden><h2 class="pane-title">Laufende Spiele</h2><div id="liveList"></div></section>
         <section class="pane" data-pane="ach" id="paneAch" hidden></section>
         <section class="pane" data-pane="settings" hidden><h2 class="pane-title">Einstellungen</h2>
       <div class="settings">
@@ -374,6 +391,8 @@ details.raw summary { cursor: pointer; font-weight: 700; }
         </div>
         <span id="vibLabel">Vibration</span>
         <div class="seg" role="group" aria-label="Vibration" id="vibSeg"><button data-vib="1">An</button><button data-vib="0">Aus</button></div>
+        <span class="liveset">Live-Liste</span>
+        <div class="seg liveset" role="group" aria-label="Eigenes Spiel in der Live-Liste zeigen"><button data-lsh="1">Zeigen</button><button data-lsh="0">Nicht zeigen</button></div>
         <span>Name</span>
         <div class="seg"><input id="tagInput" maxlength="12" autocomplete="nickname" spellcheck="false" aria-label="Dein Name für Bestenlisten" placeholder="Dein Name"><small>für die Ruhmeshalle</small></div>
         <span>Kamera</span>
@@ -430,7 +449,7 @@ const WIZ = T2 ? 'Leviathan' : T3 ? 'Urknall' : T4 ? 'Stadion-Finale' : 'Mondnac
 const FUNNEL = T2 ? 'Wal' : T3 ? 'Lift' : T4 ? 'Kiste' : 'Trichter', FUNNEL_ACC = T2 ? 'den Wal' : T3 ? 'den Lift' : T4 ? 'die Kiste' : 'den Trichter';
 const RAMPNAME = T2 ? 'Korkenzieher' : T3 ? 'Orbit' : T4 ? 'Drahtrampe' : 'Rampe';
 const KEY = T2 ? 'tiefsee' : T3 ? 'supernova' : T4 ? 'buehnenbrand' : 'nachtfalter';   // Speicher-Präfix für Bestenliste und Statistik
-function switchTable(id) { if (id === TABLE_ID) return; try { localStorage.setItem('flipper-table', id); } catch (e) {} location.reload(); }
+function switchTable(id) { if (id === TABLE_ID) return; try { localStorage.setItem('flipper-table', id); } catch (e) {} if (typeof liveTableSwitch === 'function') liveTableSwitch(id); setTimeout(() => location.reload(), 150); }
 const W = 400, H = 720, R = 9;
 const DECK_Y = 205, DECK_H = 1.3, CH_X = 318;   // Supernova: Deck-Vorderkante, Deck-Höhe, linke Kante des Kanals
 const COL = { amber: 0xffb347, coral: 0xff5d73, teal: 0x4fd6e0, ink: 0xf3e9ff, plum: 0x2b1747 };
@@ -1476,42 +1495,69 @@ function webInit() {
   CLOUD.uid = id; CLOUD.web = true; webLoad(true);
 }
 function cloudNote() { return CLOUD.ready ? '<p class="cloud">☁ Statistik und Bestenliste sind in deinem Claude-Konto gesichert und auf allen deinen Geräten gleich.</p>' : ''; }
-// ---------- Live: andere schauen beim Spielen zu (Supabase Realtime, Broadcast) ----------
+// ---------- Live: laufende Spiele in einer Liste, andere schauen zu (Supabase Realtime, Broadcast) ----------
 const LIVE_OK = !!(ONLINE.url && ONLINE.key) && !(window.claude && window.claude.use);
-const LIVE_Q = (() => { try { return (new URLSearchParams(location.search).get('live') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8); } catch (e) { return ''; } })();
-const VIEW = LIVE_OK && !!LIVE_Q;
-const LIVE = { mode: null, code: '', ws: null, ref: 0, joinRef: '', joined: false, viewers: new Map(), lastSend: 0, snaps: [], lastRx: 0, hb: 0, retry: 0, hiT: 0, ended: false, player: '', id: Math.random().toString(36).slice(2, 10), applied: null };
-const liveTopic = () => 'realtime:flipper-live-' + LIVE.code;
-function liveWs(o) { try { if (LIVE.ws && LIVE.ws.readyState === 1) LIVE.ws.send(JSON.stringify(o)); } catch (e) {} }
-function liveSendEv(ev, payload) { if (LIVE.joined) liveWs({ topic: liveTopic(), event: 'broadcast', payload: { type: 'broadcast', event: ev, payload }, ref: String(++LIVE.ref) }); }
-function liveConnect() {
-  if (!LIVE.mode) return;
+const ss = { get(k) { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }, del(k) { try { sessionStorage.removeItem(k); } catch (e) {} } };
+const WATCH = LIVE_OK ? ss.get('flipper-watch').replace(/[^A-Z0-9]/g, '').slice(0, 8) : '';
+const VIEW = !!WATCH;
+let liveShare = true; try { liveShare = localStorage.getItem('nachtfalter-liveshare') !== '0'; } catch (e) {}
+const LIVE = { mode: null, code: '', viewers: new Map(), lastSend: 0, lastAnn: 0, snaps: [], lastRx: 0, player: '', id: Math.random().toString(36).slice(2, 10), games: new Map(), lobby: false, ending: false, result: null, startT: 0 };
+const LOBBY = 'realtime:flipper-lobby', chanOf = c => 'realtime:flipper-live-' + c;
+// --- eine Websocket-Verbindung, mehrere Kanäle (Phoenix-Protokoll) ---
+const RT = { ws: null, ref: 0, topics: new Map(), retry: 0, hb: 0 };
+function rtRaw(o) { try { if (RT.ws && RT.ws.readyState === 1) { RT.ws.send(JSON.stringify(o)); return true; } } catch (e) {} return false; }
+function rtJoinTopic(topic) {
+  const t = RT.topics.get(topic); if (!t) return;
+  t.joinRef = String(++RT.ref); t.joined = false;
+  rtRaw({ topic, event: 'phx_join', payload: { config: { broadcast: { self: false, ack: false }, presence: { key: '' }, private: false } }, ref: t.joinRef, join_ref: t.joinRef });
+}
+function rtOpen() {
+  if (RT.ws || !RT.topics.size) return;
   let ws; try { ws = new WebSocket(ONLINE.url.replace(/^http/, 'ws') + '/realtime/v1/websocket?apikey=' + encodeURIComponent(ONLINE.key) + '&vsn=1.0.0'); } catch (e) { return; }
-  LIVE.ws = ws; LIVE.joined = false;
-  ws.onopen = () => { LIVE.joinRef = String(++LIVE.ref); liveWs({ topic: liveTopic(), event: 'phx_join', payload: { config: { broadcast: { self: false, ack: false }, presence: { key: '' }, private: false } }, ref: LIVE.joinRef, join_ref: LIVE.joinRef }); };
+  RT.ws = ws;
+  ws.onopen = () => { RT.retry = 0; for (const k of RT.topics.keys()) rtJoinTopic(k); };
   ws.onmessage = e => {
     let m; try { m = JSON.parse(e.data); } catch (er) { return; }
-    if (m.event === 'phx_reply' && m.ref === LIVE.joinRef) { if (m.payload && m.payload.status === 'ok') { LIVE.joined = true; LIVE.retry = 0; if (LIVE.mode === 'view') liveSendEv('hi', { id: LIVE.id }); else LIVE.lastSend = 0; } liveUi(); }
-    else if (m.event === 'broadcast' && m.payload) liveOnMsg(m.payload.event, m.payload.payload);
+    const t = RT.topics.get(m.topic); if (!t) return;
+    if (m.event === 'phx_reply' && m.ref === t.joinRef) { if (m.payload && m.payload.status === 'ok') { t.joined = true; t.onJoin && t.onJoin(); } liveUi(); }
+    else if (m.event === 'broadcast' && m.payload) t.onMsg(m.payload.event, m.payload.payload || {});
+    else if (m.event === 'phx_close' || m.event === 'phx_error') { t.joined = false; setTimeout(() => RT.topics.has(m.topic) && rtJoinTopic(m.topic), 2000); }
   };
-  ws.onclose = () => { LIVE.joined = false; LIVE.ws = null; liveUi(); if (LIVE.mode) setTimeout(liveConnect, Math.min(15000, 1000 * 2 ** LIVE.retry++)); };
+  ws.onclose = () => { RT.ws = null; for (const t of RT.topics.values()) t.joined = false; liveUi(); if (RT.topics.size) setTimeout(rtOpen, Math.min(15000, 1000 * 2 ** RT.retry++)); };
   ws.onerror = () => {};
-  clearInterval(LIVE.hb); LIVE.hb = setInterval(() => liveWs({ topic: 'phoenix', event: 'heartbeat', payload: {}, ref: String(++LIVE.ref) }), 25000);
+  clearInterval(RT.hb); RT.hb = setInterval(() => rtRaw({ topic: 'phoenix', event: 'heartbeat', payload: {}, ref: String(++RT.ref) }), 25000);
 }
-function liveCodeNew() { const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let c = ''; for (let i = 0; i < 5; i++) c += A[Math.floor(Math.random() * A.length)]; return c; }
-function liveLink() { return location.origin + location.pathname + '?live=' + LIVE.code; }
-function liveStart() {
-  if (!LIVE_OK || LIVE.mode) return;
-  let c = ''; try { c = localStorage.getItem('nachtfalter-live') || ''; } catch (e) {}
-  if (!/^[A-Z0-9]{5}$/.test(c)) { c = liveCodeNew(); try { localStorage.setItem('nachtfalter-live', c); } catch (e) {} }
-  LIVE.code = c; LIVE.mode = 'send'; LIVE.viewers.clear(); liveConnect(); liveUi(); if (menuOpen() && menuTab === 'home') renderHome();
+function rtJoin(topic, onMsg, onJoin) { if (RT.topics.has(topic)) { Object.assign(RT.topics.get(topic), { onMsg, onJoin }); return; } RT.topics.set(topic, { onMsg, onJoin, joined: false, joinRef: '' }); if (RT.ws && RT.ws.readyState === 1) rtJoinTopic(topic); else rtOpen(); }
+function rtLeave(topic) { const t = RT.topics.get(topic); if (!t) return; rtRaw({ topic, event: 'phx_leave', payload: {}, ref: String(++RT.ref), join_ref: t.joinRef }); RT.topics.delete(topic); }
+function rtSend(topic, ev, payload) { const t = RT.topics.get(topic); if (t && t.joined) rtRaw({ topic, event: 'broadcast', payload: { type: 'broadcast', event: ev, payload }, ref: String(++RT.ref) }); }
+const rtOn = topic => { const t = RT.topics.get(topic); return !!(t && t.joined); };
+
+// --- Spieler: meldet sein Spiel in der Liste an und sendet den Tisch an Zuschauer ---
+function liveCode() { let c = ''; try { c = localStorage.getItem('nachtfalter-live') || ''; } catch (e) {} if (!/^[A-Z0-9]{5}$/.test(c)) { const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; c = ''; for (let i = 0; i < 5; i++) c += A[Math.floor(Math.random() * A.length)]; try { localStorage.setItem('nachtfalter-live', c); } catch (e) {} } return c; }
+function liveState() { return S.entry ? 'entry' : S.over ? 'over' : S.paused ? 'pause' : 'play'; }
+function liveAnn() { return { c: LIVE.code, n: playerTag || 'Spieler', t: TABLE_ID, s: S.score, b: S.ballNo, bs: S.balls, lv: lvNum(), st: liveState(), v: LIVE.viewers.size }; }
+function liveSendStart() {
+  if (!LIVE_OK || VIEW || !liveShare || LIVE.mode) return;
+  LIVE.code = liveCode(); LIVE.mode = 'send';
+  rtJoin(LOBBY, liveLobbyMsg, () => { rtSend(LOBBY, 'ann', liveAnn()); if (LIVE.lobby) rtSend(LOBBY, 'who', {}); });
+  rtJoin(chanOf(LIVE.code), (ev, p) => {
+    const now = performance.now();
+    if (ev === 'hi' && typeof p.id === 'string') { const isNew = !LIVE.viewers.has(p.id); LIVE.viewers.set(p.id, now); if (isNew) { LIVE.lastSend = 0; LIVE.lastAnn = 0; liveUi(); } }
+    else if (ev === 'bye-v' && typeof p.id === 'string') { LIVE.viewers.delete(p.id); LIVE.lastAnn = 0; liveUi(); }
+  }, () => { rtSend(chanOf(LIVE.code), 'who-v', {}); });
+  liveUi();
 }
-function liveStop() {
+function liveSendStop(reason) {
   if (LIVE.mode !== 'send') return;
-  liveSendEv('bye', {}); LIVE.mode = null; clearInterval(LIVE.hb);
-  setTimeout(() => { try { LIVE.ws && LIVE.ws.close(); } catch (e) {} }, 150);
-  LIVE.viewers.clear(); liveUi(); if (menuOpen() && menuTab === 'home') renderHome();
+  rtSend(chanOf(LIVE.code), 'bye', { why: reason || 'stop' }); rtSend(LOBBY, 'gone', { c: LIVE.code });
+  rtLeave(chanOf(LIVE.code)); if (!LIVE.lobby) rtLeave(LOBBY);
+  LIVE.mode = null; LIVE.viewers.clear(); liveUi();
 }
+// Spieler wechselt den Tisch: Zuschauer kommen mit
+function liveTableSwitch(id) { if (LIVE.mode === 'send') { LIVE.ending = true; rtSend(chanOf(LIVE.code), 'switch', { t: id }); rtSend(LOBBY, 'gone', { c: LIVE.code }); } }
+// Spiel zu Ende: Zuschauer bekommen das Endergebnis
+function liveGameEnd(g) { if (LIVE.mode === 'send') { rtSend(chanOf(LIVE.code), 'end', { n: playerTag || 'Spieler', t: TABLE_ID, s: g.score, lv: g.levelMax, d: Math.round(g.dur) }); LIVE.lastAnn = 0; } }
+addEventListener('pagehide', () => { if (LIVE.mode === 'send' && !LIVE.ending) liveSendStop('leave'); if (LIVE.mode === 'view') rtSend(chanOf(WATCH), 'bye-v', { id: LIVE.id }); });
 const r1 = v => Math.round((v || 0) * 10) / 10, r3 = v => Math.round((v || 0) * 1000) / 1000;
 function liveSnap() {
   return {
@@ -1526,35 +1572,84 @@ function liveSnap() {
   };
 }
 function liveTick(now) {
-  if (LIVE.mode !== 'send' || !LIVE.joined) return;
-  for (const [id, t] of LIVE.viewers) if (now - t > 25000) { LIVE.viewers.delete(id); liveUi(); }
-  const gap = LIVE.viewers.size ? 80 : 3000;
-  if (now - LIVE.lastSend >= gap) { LIVE.lastSend = now; liveSendEv('s', liveSnap()); }
+  if (LIVE.mode !== 'send') return;
+  for (const [id, t] of LIVE.viewers) if (now - t > 25000) { LIVE.viewers.delete(id); LIVE.lastAnn = 0; liveUi(); }
+  if (rtOn(LOBBY) && now - LIVE.lastAnn >= 5000) { LIVE.lastAnn = now; rtSend(LOBBY, 'ann', liveAnn()); }
+  if (rtOn(chanOf(LIVE.code)) && now - LIVE.lastSend >= (LIVE.viewers.size ? 80 : 4000)) { LIVE.lastSend = now; rtSend(chanOf(LIVE.code), 's', liveSnap()); }
 }
-function liveOnMsg(ev, p) {
+// --- Liste der laufenden Spiele ---
+function liveLobbyMsg(ev, p) {
+  if (ev === 'who' && LIVE.mode === 'send') { LIVE.lastAnn = performance.now(); rtSend(LOBBY, 'ann', liveAnn()); return; }
+  if (ev === 'ann' && typeof p.c === 'string' && p.c !== LIVE.code) { LIVE.games.set(p.c, Object.assign({}, p, { seen: performance.now() })); }
+  else if (ev === 'gone' && typeof p.c === 'string') LIVE.games.delete(p.c);
+  if (menuOpen() && menuTab === 'live') renderLive();
+}
+function liveLobbyOpen() {
+  if (!LIVE_OK) return;
+  LIVE.lobby = true;
+  rtJoin(LOBBY, liveLobbyMsg, () => { rtSend(LOBBY, 'who', {}); if (LIVE.mode === 'send') rtSend(LOBBY, 'ann', liveAnn()); });
+  if (rtOn(LOBBY)) rtSend(LOBBY, 'who', {});
+}
+function liveLobbyClose() { LIVE.lobby = false; if (LIVE.mode !== 'send') rtLeave(LOBBY); }
+const ST_TXT = { play: 'spielt gerade', pause: 'Pause', over: 'zwischen zwei Spielen', entry: 'trägt sich in die Bestenliste ein' };
+const TBL_NAME = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand' };
+function renderLive() {
+  const box = $('liveList'); if (!box) return;
   const now = performance.now();
-  if (LIVE.mode === 'send') {
-    if (ev === 'hi' && p && typeof p.id === 'string') { const isNew = !LIVE.viewers.has(p.id); LIVE.viewers.set(p.id, now); if (isNew) { LIVE.lastSend = 0; liveUi(); } }
-    else if (ev === 'bye-v' && p && typeof p.id === 'string') { LIVE.viewers.delete(p.id); liveUi(); }
-    return;
-  }
-  if (LIVE.mode !== 'view' || !p) return;
-  if (ev === 'bye') { LIVE.ended = true; liveUi(); return; }
+  for (const [c, g] of LIVE.games) if (now - g.seen > 13000) LIVE.games.delete(c);
+  const list = [...LIVE.games.values()].filter(g => g.st !== 'over').sort((a, b) => (a.st === 'play' ? 0 : 1) - (b.st === 'play' ? 0 : 1) || b.s - a.s);
+  const kick = ss.get('flipper-kick');
+  let h = kick ? `<p class="livekick">${esc(kick)}</p>` : '';
+  if (!LIVE_OK) h += '<p class="note">Live-Zuschauen gibt es nur auf der Webseite des Spiels.</p>';
+  else if (!rtOn(LOBBY)) h += '<p class="note">Verbinde …</p>';
+  else if (!list.length) h += '<p class="note">Gerade spielt niemand. Sobald jemand ein Spiel startet, erscheint es hier.</p>';
+  else h += '<div class="livelist">' + list.map(g => `<div class="livegame"><div><b>${esc(cleanName(g.n) || 'Spieler')}</b> <span class="tag">${esc(TBL_NAME[g.t] || g.t)}</span><br><small>${esc(ST_TXT[g.st] || '')} · Kugel ${+g.b || 1}/${+g.bs || 3} · Level ${+g.lv || 1}${g.v ? ' · ' + (+g.v) + ' schauen zu' : ''}</small></div><div class="livescore">${fmt(+g.s || 0)}</div><button class="btn-primary" data-watch="${esc(g.c)}" data-wt="${esc(g.t)}">Zuschauen</button></div>`).join('') + '</div>';
+  h += `<p class="note">${LIVE.mode === 'send' ? 'Dein eigenes Spiel ist für andere sichtbar' + (LIVE.viewers.size ? ', gerade schauen ' + LIVE.viewers.size + ' zu' : '') + '. Abschalten kannst du das unter Einstellungen.' : liveShare ? '' : 'Dein eigenes Spiel ist nicht in der Liste (Einstellungen → Live-Liste).'}</p>`;
+  box.innerHTML = h;
+  box.querySelectorAll('[data-watch]').forEach(b => b.onclick = () => liveWatch(b.dataset.watch, b.dataset.wt));
+}
+function liveWatch(code, table) {
+  ss.set('flipper-watch', code); ss.del('flipper-kick');
+  if (LIVE.mode === 'send') { LIVE.ending = true; liveSendStop('leave'); }
+  try { if (TBL_NAME[table]) localStorage.setItem('flipper-table', table); } catch (e) {}
+  setTimeout(() => location.reload(), 120);
+}
+// --- Zuschauer ---
+function liveViewStart() {
+  LIVE.mode = 'view'; LIVE.code = WATCH; LIVE.startT = performance.now(); document.body.classList.add('viewing');
+  $('menu').hidden = true; S.over = true;
+  rtJoin(chanOf(WATCH), liveViewMsg, () => rtSend(chanOf(WATCH), 'hi', { id: LIVE.id }));
+  setInterval(() => rtSend(chanOf(WATCH), 'hi', { id: LIVE.id }), 10000);
+  setInterval(() => { liveUi(); const now = performance.now(), last = Math.max(LIVE.lastRx, LIVE.startT); if (now - last > (LIVE.lastRx ? 25000 : 30000)) liveKick('Die Verbindung zum Spiel ist abgebrochen.'); }, 1000);
+  liveUi();
+}
+function liveKick(msg) { if (LIVE.mode !== 'view' || LIVE.ending) return; LIVE.ending = true; ss.del('flipper-watch'); ss.set('flipper-kick', msg); ss.set('flipper-open-live', '1'); rtSend(chanOf(WATCH), 'bye-v', { id: LIVE.id }); setTimeout(() => location.reload(), 150); }
+function liveEndView() { ss.del('flipper-watch'); ss.del('flipper-kick'); ss.set('flipper-open-live', '1'); LIVE.ending = true; rtSend(chanOf(WATCH), 'bye-v', { id: LIVE.id }); setTimeout(() => location.reload(), 150); }
+function liveViewMsg(ev, p) {
+  const now = performance.now();
+  if (ev === 'who-v') { rtSend(chanOf(WATCH), 'hi', { id: LIVE.id }); return; }
+  if (ev === 'bye') { liveKick((LIVE.player || 'Der Spieler') + ' hat den Tisch verlassen.'); return; }
+  if (ev === 'switch' && TBL_NAME[p.t]) { if (p.t !== TABLE_ID) { LIVE.ending = true; try { localStorage.setItem('flipper-table', p.t); } catch (e) {} setTimeout(() => location.reload(), 100); } return; }
+  if (ev === 'end') { LIVE.result = { n: cleanName(p.n) || 'Spieler', t: TBL_NAME[p.t] || '', s: +p.s || 0, lv: +p.lv || 1, d: +p.d || 0 }; liveShowResult(); return; }
   if (ev !== 's' || !p.S || !Array.isArray(p.b)) return;
-  if (p.t !== TABLE_ID && ['nachtfalter', 'tiefsee', 'supernova', 'buehnenbrand'].includes(p.t)) {
-    let n = 0; try { n = +sessionStorage.getItem('live-switch') || 0; sessionStorage.setItem('live-switch', String(n + 1)); } catch (e) {}
-    if (n < 5) { try { localStorage.setItem('flipper-table', p.t); } catch (e) {} location.reload(); }
-    return;
-  }
-  try { sessionStorage.removeItem('live-switch'); } catch (e) {}
+  if (p.t !== TABLE_ID && TBL_NAME[p.t]) { const n = +ss.get('live-switch') || 0; ss.set('live-switch', String(n + 1)); if (n < 4) { LIVE.ending = true; try { localStorage.setItem('flipper-table', p.t); } catch (e) {} location.reload(); } return; }
+  ss.del('live-switch');
   p.rx = now; LIVE.snaps.push(p); if (LIVE.snaps.length > 3) LIVE.snaps.shift();
-  if (LIVE.ended || !LIVE.lastRx) { LIVE.ended = false; } LIVE.lastRx = now; LIVE.player = cleanName(p.p);
-  liveApplyOnce(p); liveUi();
+  LIVE.lastRx = now; LIVE.player = cleanName(p.p) || 'Spieler';
+  const wasOver = S.over;
+  liveApplyOnce(p);
+  if (wasOver && !S.over && LIVE.result) { LIVE.result = null; liveShowResult(); }
+}
+function liveShowResult() {
+  const el = $('liveResult'); if (!el) return;
+  const r = LIVE.result; el.hidden = !r; if (!r) return;
+  $('lrWho').textContent = r.n + ' · ' + r.t; $('lrScore').textContent = fmt(r.s);
+  $('lrInfo').textContent = 'Level ' + r.lv + (r.d ? ' · ' + fmtTime(r.d) : '');
 }
 function liveApplyOnce(p) {
   const oldLevel = S.level;
   const ns = Object.assign({}, p.S); delete ns.entry;
-  Object.assign(S, ns);
+  Object.assign(S, ns); S.entry = p.S.entry ? S.entry || { c: [0, 0, 0], pos: 0 } : null;
   if (S.level !== oldLevel && LEVELS[S.level]) applyLevel();
   p.tg && targets.forEach((x, i) => { x.up = !!p.tg[i]; });
   p.ro && rollovers.forEach((x, i) => { x.lit = !!p.ro[i]; });
@@ -1586,48 +1681,22 @@ function liveView(now) {
   SPIN.a = L(prev.sp || 0, cur.sp || 0);
   S.charge = cur.cm || 0;
 }
-function liveViewStart() {
-  LIVE.mode = 'view'; LIVE.code = LIVE_Q; document.body.classList.add('viewing');
-  $('menu').hidden = true; S.over = true;
-  liveConnect(); liveUi();
-  LIVE.hiT = setInterval(() => liveSendEv('hi', { id: LIVE.id }), 10000);
-  addEventListener('pagehide', () => liveSendEv('bye-v', { id: LIVE.id }));
-  setInterval(liveUi, 1000);
-}
-function liveEndView() { try { liveSendEv('bye-v', { id: LIVE.id }); } catch (e) {} location.href = location.origin + location.pathname; }
 function liveUi() {
-  const pill = $('livePill'), bar = $('liveBar');
-  if (pill) { const on = LIVE.mode === 'send'; pill.hidden = !on; if (on) pill.textContent = '● LIVE · ' + (LIVE.joined ? (LIVE.viewers.size === 1 ? '1 Zuschauer' : LIVE.viewers.size + ' Zuschauer') : 'verbinde …'); }
-  if (bar && LIVE.mode === 'view') {
+  const pill = $('livePill');
+  if (pill) { const on = LIVE.mode === 'send' && LIVE.viewers.size > 0; pill.hidden = !on; if (on) pill.textContent = '● LIVE · ' + (LIVE.viewers.size === 1 ? '1 Zuschauer' : LIVE.viewers.size + ' Zuschauer'); }
+  if (LIVE.mode === 'view' && $('liveWho')) {
     const now = performance.now(), fresh = LIVE.lastRx && now - LIVE.lastRx < 7000;
-    const st = !LIVE.joined ? 'Verbinde …' : LIVE.ended ? 'Übertragung beendet' : !fresh ? 'Warte auf den Spieler …' : S.paused ? 'Pause' : S.entry ? 'Trägt sich in die Bestenliste ein' : S.over ? 'Zwischen zwei Spielen' : 'Spielt gerade';
-    $('liveWho').textContent = (LIVE.player ? LIVE.player : 'Live') + ' · ' + TNAME;
+    const st = !rtOn(chanOf(WATCH)) ? 'Verbinde …' : !fresh ? 'Warte auf den Spieler …' : S.paused ? 'Pause' : S.entry ? 'Trägt sich in die Bestenliste ein' : S.over ? 'Zwischen zwei Spielen' : 'Spielt gerade';
+    $('liveWho').textContent = (LIVE.player || 'Live') + ' · ' + TNAME;
     $('liveState').textContent = st;
   }
-  if (menuOpen() && menuTab === 'home' && $('liveCount')) $('liveCount').textContent = LIVE.viewers.size;
+  if (menuOpen() && menuTab === 'live') renderLive();
 }
-function liveCard() {
-  if (!LIVE_OK) return '';
-  if (LIVE.mode === 'send') return `<div class="livecard"><div><b>● Du bist live</b> · Code <b>${esc(LIVE.code)}</b> · <span id="liveCount">${LIVE.viewers.size}</span> Zuschauer<br><small>Wer den Link öffnet, sieht deinen Tisch in Echtzeit.</small></div>
-    <div class="livebtns"><button id="liveShare" class="btn-primary">Link teilen</button><button id="liveOff">Beenden</button></div></div>`;
-  return `<div class="livecard"><div><b>Live-Zuschauen</b><br><small>Andere schauen dir über einen Link beim Spielen zu, oder du schaust jemandem zu.</small></div>
-    <div class="livebtns"><button id="liveOn" class="btn-primary">Live übertragen</button><form id="liveJoin" class="livejoin"><input id="liveCodeIn" maxlength="5" placeholder="Code" aria-label="Code zum Zuschauen" autocomplete="off" spellcheck="false"><button type="submit">Zuschauen</button></form></div></div>`;
-}
-function liveWire() {
-  const on = $('liveOn'), off = $('liveOff'), sh = $('liveShare'), j = $('liveJoin');
-  if (on) on.onclick = liveStart;
-  if (off) off.onclick = liveStop;
-  if (sh) sh.onclick = async () => {
-    const url = liveLink();
-    try { if (navigator.share) { await navigator.share({ title: 'Schau mir beim Flippern zu', url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
-    try { await navigator.clipboard.writeText(url); sh.textContent = 'Link kopiert'; } catch (e) { prompt('Link zum Zuschauen:', url); }
-  };
-  if (j) {
-    const inp = $('liveCodeIn');
-    inp.addEventListener('keydown', e => e.stopPropagation()); inp.addEventListener('keyup', e => e.stopPropagation());
-    inp.addEventListener('input', () => { inp.value = inp.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); });
-    j.onsubmit = e => { e.preventDefault(); const c = inp.value.trim(); if (c.length >= 4) location.href = location.origin + location.pathname + '?live=' + c; };
-  }
+function liveInit() {
+  if (!LIVE_OK) { document.querySelectorAll('[data-tab="live"]').forEach(b => b.hidden = true); return; }
+  if (VIEW) { liveViewStart(); return; }
+  liveSendStart();
+  setInterval(() => { if (menuOpen() && menuTab === 'live') renderLive(); }, 2000);
 }
 
 let cloudTimer = 0;
@@ -1773,7 +1842,7 @@ function finishGame() {
   LIFE.levelMax = Math.max(LIFE.levelMax, g.levelMax); LIFE.comboMax = Math.max(LIFE.comboMax, g.comboMax);
   STAT_KEYS.forEach(([k]) => LIFE.sums[k] = (LIFE.sums[k] || 0) + g[k]);
   LIFE.hist.push({ s: g.score, d: g.date, lv: g.levelMax, t: Math.round(g.dur) }); if (LIFE.hist.length > 30) LIFE.hist = LIFE.hist.slice(-30);
-  LIFE.last = g; saveLife(); cloudHall(g.score, g.levelMax);
+  LIFE.last = g; saveLife(); cloudHall(g.score, g.levelMax); liveGameEnd(g);
 }
 const fmtTime = sec => { sec = Math.round(sec); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s2 = sec % 60; return h ? h + ' h ' + m + ' min' : m + ':' + String(s2).padStart(2, '0') + ' min'; };
 const fmtShort = n => n >= 1e6 ? (n / 1e6).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' Mio.' : n >= 1e3 ? Math.round(n / 1e3).toLocaleString('de-DE') + ' Tsd.' : String(Math.round(n));
@@ -1791,6 +1860,7 @@ function openMenu(tab = 'home') {
 }
 function closeMenu() {
   if (S.entry) return;
+  if (LIVE.lobby) liveLobbyClose();
   $('menu').hidden = true; resetAsk = false; hideTip();
   if (!S.over) S.paused = false;
 }
@@ -1802,6 +1872,7 @@ function showTab(tab) {
   if (tab === 'home') renderHome();
   if (tab === 'stats') renderStats();
   if (tab === 'hs') renderHs();
+  if (tab === 'live') { liveLobbyOpen(); renderLive(); } else if (LIVE.lobby) liveLobbyClose();
   if (tab === 'ach') renderAch();
   renderFoot();
 }
@@ -1841,8 +1912,7 @@ function renderHome() {
       <div class="tiles">${tile('Spieldauer', fmtTime(g.dur))}${tile('Höchstes Level', g.levelMax)}${tile('Beste Combo', g.comboMax > 1 ? '×' + g.comboMax : '–')}${tile('Multibälle', g.multiballs)}${tile('Erfolge', ACHS.filter(([k]) => ACH[k]).length + ' / ' + ACHS.length)}</div>
       <div class="chips">${STAT_KEYS.map(([k, l]) => `<span class="chip">${l} <b>${fmt(g[k])}</b></span>`).join('')}</div>`;
   }
-  if (st !== 'entry') h += liveCard();
-  $('paneHome').innerHTML = h; liveWire();
+  $('paneHome').innerHTML = h;
   $('paneHome').querySelectorAll('[data-table]').forEach(b => b.addEventListener('click', () => switchTable(b.dataset.table)));
   if (st === 'entry') {
     const inp = $('entName'); inp.value = playerTag;
@@ -3732,6 +3802,8 @@ canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel
 const btn = (id, fn) => $(id).addEventListener('click', e => { e.currentTarget.blur(); fn(); });
 btn('newGame', newGame);
 $('liveEnd').onclick = liveEndView;
+$('lrOk').onclick = () => { $('liveResult').hidden = true; };
+$('lrBack').onclick = liveEndView;
 btn('nudge', nudge);
 btn('cam', cycleCam);
 btn('rules', () => openMenu('home'));
@@ -3781,6 +3853,9 @@ $('tagInput').value = playerTag;
 if (!navigator.vibrate) { $('vibLabel').hidden = true; $('vibSeg').hidden = true; }
 const setVib = v => { vibOn = v; try { localStorage.setItem('nachtfalter-vib', v ? '1' : '0'); } catch (e) {} document.querySelectorAll('[data-vib]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.vib === (v ? 1 : 0)))); if (v) buzz(20); };
 document.querySelectorAll('[data-vib]').forEach(b => b.addEventListener('click', () => setVib(b.dataset.vib === '1')));
+const setLsh = v => { liveShare = v; try { localStorage.setItem('nachtfalter-liveshare', v ? '1' : '0'); } catch (e) {} document.querySelectorAll('[data-lsh]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.lsh === (v ? 1 : 0)))); if (v) liveSendStart(); else liveSendStop('stop'); };
+document.querySelectorAll('[data-lsh]').forEach(b => { b.addEventListener('click', () => setLsh(b.dataset.lsh === '1')); b.setAttribute('aria-pressed', String(+b.dataset.lsh === (liveShare ? 1 : 0))); });
+if (!LIVE_OK) document.querySelectorAll('.liveset').forEach(e => e.hidden = true);
 document.querySelectorAll('[data-vib]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.vib === (vibOn ? 1 : 0))));
 $('tagInput').addEventListener('input', e => { const raw = e.target.value.replace(/[^A-Za-zÄÖÜäöüß0-9 ._-]/g, '').slice(0, 12); if (raw !== e.target.value) e.target.value = raw; const v = cleanName(raw); playerTag = v; try { localStorage.setItem('nachtfalter-tag', v); } catch (er) {} });
 $('tagInput').addEventListener('keydown', e => e.stopPropagation());
@@ -3810,7 +3885,7 @@ function pollPad() {
 function frame(now) {
   const raw = (now - last) / 1000, dt = Math.min(0.066, raw); last = now; acc += dt;
   if (VIEW) { acc = 0; liveView(now); } else { while (acc >= H_STEP) { step(H_STEP); acc -= H_STEP; } pollPad(); }
-  if (LIVE.mode === 'send') liveTick(now);
+  liveTick(now);
   sync(dt); updateCamera(dt); hud(); watchPerf(raw); musicTick();
   let sp = 0; for (const b of balls) if (onField(b) && !S.over) sp += Math.hypot(b.vx, b.vy);
   rolling(sp);
@@ -3874,7 +3949,8 @@ if (T2) $('hurryPill').children[2].textContent = 'Wal!';
 if (T3) $('hurryPill').children[2].textContent = 'Lift!';
 applyLevel(); serve(false); resize(); applyQuality(qLevel);
 cloudInit();
-if (VIEW) liveViewStart(); else openMenu('home');
+liveInit();
+if (!VIEW) { if (ss.get('flipper-open-live')) { ss.del('flipper-open-live'); openMenu('live'); } else openMenu('home'); }
 $('loading').remove(); window.__flipperReady = true;
 requestAnimationFrame(frame);
 </script>
