@@ -43,6 +43,10 @@ body { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
   --ui: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
   color-scheme: dark;
 }
+html[data-table="nachtfalter"] { --ground: #0a0a1e; --panel: rgba(26,24,66,.86); --solid: #17163a; --card1: #1c1a46; --card2: #0b0a22; --line: #34317a; --muted: #a6a6dc; --ink: #eeedff; --glow: #6f7bff; }
+html[data-table="tiefsee"] { --ground: #03121a; --panel: rgba(10,44,58,.86); --solid: #0a2632; --card1: #0d3242; --card2: #04151d; --line: #1f5566; --muted: #8fc0c9; --ink: #e5fbff; --amber: #e8c36e; --teal: #3fe0cf; --coral: #ff7a59; --glow: #2fd3c4; }
+html[data-table="supernova"] { --ground: #04031a; --panel: rgba(22,20,62,.86); --solid: #120f34; --card1: #17134a; --card2: #06051a; --line: #302c78; --muted: #a2a8e2; --ink: #f1f1ff; --teal: #7cf7ff; --coral: #ff5cf0; --glow: #ff5cf0; }
+html[data-table="buehnenbrand"] { --ground: #120507; --panel: rgba(52,16,22,.86); --solid: #2a0c12; --card1: #35111a; --card2: #13060a; --line: #5a2430; --muted: #d4a3a8; --ink: #fff0ec; --amber: #ffcc33; --coral: #ff3b4a; --teal: #ffb347; --glow: #ff3b4a; }
 [hidden] { display: none !important; }
 html, body { height: 100%; }
 body { background: var(--ground); color: var(--ink); font-family: var(--ui); overflow: hidden; user-select: none; -webkit-user-select: none; }
@@ -51,8 +55,8 @@ body { background: var(--ground); color: var(--ink); font-family: var(--ui); ove
 .hud {
   position: absolute; top: 0; left: 0; right: 0; pointer-events: none;
   display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
-  padding-block: 12px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
-  background: linear-gradient(var(--ground), transparent);
+  padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 12px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: linear-gradient(color-mix(in srgb, var(--ground) 85%, transparent), transparent);
 }
 h1 { font-family: var(--display); font-weight: 400; font-size: 1.3rem; margin: 0; color: var(--amber); text-shadow: 0 0 14px rgba(255,179,71,.6); }
 .stats { display: flex; gap: 16px; }
@@ -82,7 +86,7 @@ h1 { font-family: var(--display); font-weight: 400; font-size: 1.3rem; margin: 0
   font-family: var(--display); font-size: clamp(1.4rem, 6vw, 2.8rem); color: var(--amber); white-space: normal; width: max-content; text-wrap: balance; line-height: 1.15;
   text-shadow: 0 0 18px rgba(255,179,71,.9), 0 0 40px rgba(255,93,115,.6); max-width: calc(100% - 32px);
 }
-#fps { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); top: calc(env(safe-area-inset-top, 0px) + 66px); z-index: 3; font: 700 .85rem var(--ui); color: var(--ink); background: rgba(0,0,0,.55); border-radius: 6px; padding: 3px 8px; pointer-events: none; font-variant-numeric: tabular-nums; }
+#fps { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); top: calc(env(safe-area-inset-top, 0px) + 74px); z-index: 3; font: 700 .85rem var(--ui); color: var(--ink); background: rgba(0,0,0,.55); border-radius: 6px; padding: 3px 8px; pointer-events: none; font-variant-numeric: tabular-nums; }
 #pops { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .sp { position: absolute; left: 0; top: 0; font-family: var(--display); font-size: 1rem; color: var(--ink); white-space: nowrap; text-shadow: 0 0 10px rgba(0,0,0,.8), 0 0 14px var(--teal); animation: rise .95s ease-out forwards; will-change: transform, opacity; }
 .sp.big { font-size: 1.6rem; color: var(--amber); text-shadow: 0 0 12px rgba(0,0,0,.8), 0 0 20px var(--amber); }
@@ -98,8 +102,8 @@ h1 { font-family: var(--display); font-weight: 400; font-size: 1.3rem; margin: 0
 .bar {
   position: absolute; bottom: 0; left: 0; right: 0;
   display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
-  padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
-  color: var(--muted); font-size: .95rem; background: linear-gradient(transparent, var(--ground));
+  padding-top: 10px; padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  color: var(--muted); font-size: .95rem; background: linear-gradient(transparent, color-mix(in srgb, var(--ground) 80%, transparent));
 }
 kbd { font-family: var(--ui); font-weight: 700; background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; color: var(--ink); }
 button {
@@ -242,8 +246,8 @@ body.viewing .bar .keys, body.viewing .hint-touch, body.viewing #nudge, body.vie
 }
 .menu-card {
   position: relative; width: min(860px, 100%); max-height: 100%; display: flex; flex-direction: column; box-sizing: border-box;
-  background: linear-gradient(180deg, var(--card1), var(--card2)); border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
-  box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 70px -24px var(--teal);
+  background: radial-gradient(130% 45% at 50% 0%, color-mix(in srgb, var(--glow, var(--teal)) 22%, transparent), transparent 70%), radial-gradient(90% 40% at 100% 100%, color-mix(in srgb, var(--coral) 10%, transparent), transparent 70%), linear-gradient(180deg, var(--card1), var(--card2)); border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 70px -24px var(--glow, var(--teal));
 }
 .menu-head { padding: 18px 22px 0; display: flex; flex-direction: column; gap: 12px; }
 .brand { display: flex; align-items: baseline; gap: 12px; }
@@ -309,7 +313,7 @@ details.raw summary { cursor: pointer; font-weight: 700; }
 .rules dd { margin: 0; color: var(--muted); min-width: 0; }
 @media (max-width: 560px) {
   .menu { padding-block: 0; padding-left: 0; padding-right: 0; background: var(--card1); -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .menu-card { border-radius: 0; height: 100%; border: 0; box-shadow: none; background: linear-gradient(180deg, var(--card1), var(--card2)); }
+  .menu-card { border-radius: 0; height: 100%; border: 0; box-shadow: none; }
   .menu-head { padding-top: calc(10px + env(safe-area-inset-top, 0px)); }
   .menu-head, .menu-body, .menu-foot { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
   .rules dl, .keys-grid { grid-template-columns: 1fr; gap: 2px; } .rules dd { margin-bottom: 6px; } .keys-grid span:nth-child(even) { margin-bottom: 6px; }
@@ -522,6 +526,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 const $ = id => document.getElementById(id);
 // Zwei Tische: Nachtfalter (Original) und Tiefsee (gespiegelte Bahnen, eigene Welt). Wahl bleibt im Browser gespeichert.
 const TABLE_ID = (() => { try { return ['tiefsee', 'supernova', 'buehnenbrand'].includes(localStorage.getItem('flipper-table')) ? localStorage.getItem('flipper-table') : 'nachtfalter'; } catch (e) { return 'nachtfalter'; } })();
+document.documentElement.dataset.table = TABLE_ID;
 const T2 = TABLE_ID === 'tiefsee', T3 = TABLE_ID === 'supernova', T4 = TABLE_ID === 'buehnenbrand', T1 = !T2 && !T3 && !T4;
 const TNAME = T2 ? 'Tiefsee' : T3 ? 'Supernova' : T4 ? 'Bühnenbrand' : 'Nachtfalter';
 const WIZ = T2 ? 'Leviathan' : T3 ? 'Urknall' : T4 ? 'Stadion-Finale' : 'Mondnacht';
@@ -2235,7 +2240,55 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate = false;
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x0f0819);
+const bgCanvas = document.createElement('canvas'), bgTex = new THREE.CanvasTexture(bgCanvas); bgTex.colorSpace = THREE.SRGBColorSpace;
+let bgLv = null, bgSize = '';
+function hexCss(h, a = 1) { return `rgba(${h >> 16 & 255},${h >> 8 & 255},${h & 255},${a})`; }
+function mixHex(a, b, t) { const c = k => Math.round((a >> k & 255) * (1 - t) + (b >> k & 255) * t); return (c(16) << 16) | (c(8) << 8) | c(0); }
+function paintBackdrop(force) {   // Bühnen-/Himmelsbild hinter dem Tisch, passend zum Tisch und Level
+  if (!bgLv) return;
+  const cw = Math.max(1, canvas.clientWidth), ch = Math.max(1, canvas.clientHeight), k = 640 / Math.max(cw, ch);
+  const w = Math.max(64, Math.round(cw * k)), h = Math.max(64, Math.round(ch * k)), key = w + 'x' + h;
+  if (!force && key === bgSize) return; bgSize = key;
+  bgCanvas.width = w; bgCanvas.height = h; const g = bgCanvas.getContext('2d'), L = bgLv;
+  let rnd = 7; const rn = () => (rnd = (rnd * 16807) % 2147483647) / 2147483647;
+  const top = mixHex(L.bg, L.accent, .16), mid = mixHex(L.bg, L.bump, .07);
+  let gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, hexCss(top)); gr.addColorStop(.55, hexCss(mid)); gr.addColorStop(1, hexCss(mixHex(L.bg, 0, .35))); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  const glow = (x, y, r, col, a) => { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, hexCss(col, a)); q.addColorStop(1, hexCss(col, 0)); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); };
+  const D = Math.max(w, h);
+  if (T4) {   // Bühnenlicht: Scheinwerferkegel und Dunst
+    glow(w / 2, h * .08, D * .5, L.wall, .22);
+    g.globalCompositeOperation = 'lighter';
+    [[.12, L.bump], [.34, L.wall], [.66, L.accent], [.88, L.bump]].forEach(([fx, col], i) => {
+      const x0 = w * fx, ang = (fx - .5) * .9, len = h * 1.1, spread = .16;
+      const q = g.createLinearGradient(x0, 0, x0, len); q.addColorStop(0, hexCss(col, .28)); q.addColorStop(1, hexCss(col, 0)); g.fillStyle = q;
+      g.beginPath(); g.moveTo(x0, -5); g.lineTo(x0 + Math.sin(ang - spread) * len, Math.cos(ang - spread) * len); g.lineTo(x0 + Math.sin(ang + spread) * len, Math.cos(ang + spread) * len); g.closePath(); g.fill();
+    });
+    g.globalCompositeOperation = 'source-over';
+    for (let i = 0; i < 26; i++) glow(rn() * w, h * (.75 + rn() * .3), D * (.02 + rn() * .04), [L.wall, L.bump, L.accent][i % 3], .16);
+    g.fillStyle = hexCss(mixHex(L.bg, 0, .6), .9); g.beginPath(); g.moveTo(0, h);   // Publikum als Silhouette
+    for (let x = 0; x <= w; x += w / 40) g.lineTo(x, h * .93 - (rn() * .025 + (Math.sin(x * .3) > .6 ? .03 : 0)) * h);
+    g.lineTo(w, h); g.fill();
+  } else if (T2) {   // Tiefsee: Lichtstrahlen von oben und Blasen
+    glow(w * .5, -h * .05, D * .6, L.accent, .3);
+    g.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 7; i++) { const x0 = w * (.1 + i * .13 + rn() * .05), sk = (rn() - .5) * w * .3, bw = w * (.03 + rn() * .05); const q = g.createLinearGradient(0, 0, 0, h * .9); q.addColorStop(0, hexCss(L.accent, .16)); q.addColorStop(1, hexCss(L.accent, 0)); g.fillStyle = q; g.beginPath(); g.moveTo(x0, 0); g.lineTo(x0 + bw, 0); g.lineTo(x0 + bw * 3 + sk, h * .9); g.lineTo(x0 + sk, h * .9); g.fill(); }
+    g.globalCompositeOperation = 'source-over';
+    g.strokeStyle = hexCss(L.accent, .35); g.lineWidth = 1;
+    for (let i = 0; i < 60; i++) { const r = 1 + rn() * D * .008; g.beginPath(); g.arc(rn() * w, rn() * h, r, 0, 7); g.stroke(); }
+  } else if (T3) {   // Weltall: Nebel und Sterne
+    for (let i = 0; i < 6; i++) glow(rn() * w, rn() * h, D * (.18 + rn() * .25), [L.accent, L.bump, L.wall][i % 3], .14);
+    for (let i = 0; i < 380; i++) { g.fillStyle = `rgba(255,255,255,${.25 + rn() * .65})`; const z = rn() < .06 ? 2 : 1; g.fillRect(rn() * w, rn() * h, z, z); }
+    for (let i = 0; i < 6; i++) glow(rn() * w, rn() * h, 6 + rn() * 6, 0xffffff, .55);
+  } else {   // Nachtfalter: Nachthimmel mit Mond, Sternen und Lichtpunkten
+    glow(w * .8, h * .1, D * .35, L.accent, .22); glow(w * .8, h * .1, D * .05, 0xfff4d6, .7);
+    glow(w * .15, h * .9, D * .45, L.bump, .14);
+    for (let i = 0; i < 160; i++) { g.fillStyle = `rgba(255,255,255,${.15 + rn() * .55})`; g.fillRect(rn() * w, rn() * h * .8, 1, 1); }
+    for (let i = 0; i < 22; i++) glow(rn() * w, h * (.55 + rn() * .45), D * (.01 + rn() * .03), [L.wall, L.accent, L.bump][i % 3], .22);
+  }
+  const vg = g.createRadialGradient(w / 2, h / 2, D * .25, w / 2, h / 2, D * .75); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.45)'); g.fillStyle = vg; g.fillRect(0, 0, w, h);
+  bgTex.needsUpdate = true;
+}
+scene.background = bgTex;
 scene.fog = new THREE.Fog(0x0f0819, 120, 220);
 const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 300);
 
@@ -3666,6 +3719,7 @@ function resize() {
   renderer.setPixelRatio(pr); composer.setPixelRatio(pr);
   renderer.setSize(w, h, false); composer.setSize(w, h); bloom.setSize(w * pr, h * pr);
   camera.aspect = w / h; camera.updateProjectionMatrix();
+  paintBackdrop();
 }
 addEventListener('resize', () => resize());
 
@@ -3868,7 +3922,7 @@ function applyLevel() {
   COL.amber = L.wall; COL.teal = L.accent; COL.coral = L.bump;
   for (const fx of bumperFx) { table.remove(fx.grp); fx.grp.traverse(o => { o.geometry?.dispose(); if (o.material && o.material.map !== capTex) o.material.dispose(); }); }
   bumperFx = bumpers.map(buildBumper);
-  scene.background.set(L.bg); scene.fog.color.set(L.bg);
+  bgLv = L; paintBackdrop(true); scene.fog.color.set(L.bg);
   capMat.emissive.set(L.wall);
   slingBodyMat.emissive.set(L.accent); slingKick.forEach(s => s.mat.emissive.set(L.accent));
   targetMeshes.forEach(m => { m.material.emissive.set(L.bump); m.material.color.set(L.bump); });
