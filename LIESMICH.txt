@@ -18,5 +18,7 @@ Wichtig
   Zum lokalen Testen im Ordner ausführen:  python3 -m http.server 8000
   und dann http://localhost:8000 öffnen.
 
-Gespeichert wird nur im Browser der Spieler (Bestenliste, Statistik,
-Einstellungen). Es werden keine Daten an Server geschickt.
+Statistik, Einstellungen und die eigene Bestenliste werden im Browser
+gespeichert. Die gemeinsame Online-Bestenliste liegt bei Supabase: Dorthin
+gehen nur Kürzel (3 Zeichen), Punktzahl, Level, Tisch und eine zufällige
+Geräte-Kennung. Einrichtung der Tabelle: siehe supabase.sql.

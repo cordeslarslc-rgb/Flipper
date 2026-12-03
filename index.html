@@ -1432,7 +1432,27 @@ let LIFE = emptyLife();
 let playerTag = ''; try { playerTag = (localStorage.getItem('nachtfalter-tag') || '').replace(/[^A-Z0-9]/g, '').slice(0, 3); } catch (e) {}
 // Speicherung im Claude-Konto: eigene Daten privat, Ruhmeshalle für alle lesbar
 const PROFILE_DOC = T2 ? 'profile-tiefsee' : T3 ? 'profile-supernova' : T4 ? 'profile-buehnenbrand' : 'profile', HALL = T2 ? 'halloffame2' : T3 ? 'halloffame3' : T4 ? 'halloffame4' : 'halloffame';
-const CLOUD = { db: null, uid: null, ready: false, hall: [], canWrite: true };
+// Online-Bestenliste für die eigene Webseite (Supabase). Leer lassen = aus.
+const ONLINE = { url: 'https://xbfjsbmfxathxhshukxt.supabase.co', key: 'sb_publishable_bcU-wtswU51cb5QKVKDSsQ__9H5_NZv' };
+const CLOUD = { db: null, uid: null, ready: false, hall: [], canWrite: true, hallOn: false, web: false };
+function webHeaders(extra) { return Object.assign({ apikey: ONLINE.key, 'Content-Type': 'application/json' }, ONLINE.key.startsWith('sb_') ? {} : { Authorization: 'Bearer ' + ONLINE.key }, extra || {}); }
+function cleanHall(rows) { return rows.map(v => ({ id: String(v.player || v.id || ''), n: String(v.n || '???').replace(/[^A-Z0-9?]/g, '').slice(0, 3) || '???', s: Math.max(0, Math.floor(+v.s || 0)), lv: Math.max(1, Math.floor(+v.lv || 1)) })); }
+let webBusy = false, webLast = 0;
+async function webLoad(force) {
+  if (!CLOUD.web || webBusy || (!force && Date.now() - webLast < 15000)) return;
+  webBusy = true; webLast = Date.now();
+  try {
+    const r = await fetch(ONLINE.url + '/rest/v1/bestenliste?select=player,n,s,lv&tbl=eq.' + HALL + '&order=s.desc&limit=20', { headers: webHeaders() });
+    if (r.ok) { CLOUD.hall = cleanHall(await r.json()); CLOUD.hallOn = true; if (menuOpen() && menuTab === 'hs') renderHs(); }
+  } catch (e) {}
+  webBusy = false;
+}
+function webInit() {
+  if (!ONLINE.url || !ONLINE.key || CLOUD.ready) return;
+  let id = ''; try { id = localStorage.getItem('nachtfalter-uid') || ''; } catch (e) {}
+  if (!/^[0-9a-f-]{36}$/.test(id)) { id = crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, () => (Math.random() * 16 | 0).toString(16)); try { localStorage.setItem('nachtfalter-uid', id); } catch (e) {} }
+  CLOUD.uid = id; CLOUD.web = true; webLoad(true);
+}
 function cloudNote() { return CLOUD.ready ? '<p class="cloud">☁ Statistik und Bestenliste sind in deinem Claude-Konto gesichert und auf allen deinen Geräten gleich.</p>' : ''; }
 let cloudTimer = 0;
 function cloudSave() {
@@ -1443,6 +1463,13 @@ function cloudSave() {
   }, 400);
 }
 function cloudHall(score, lv) {
+  if (CLOUD.web && score > 0) {
+    const mine = CLOUD.hall.find(h => h.id === CLOUD.uid);
+    if (mine && mine.s >= score) return;
+    fetch(ONLINE.url + '/rest/v1/scores', { method: 'POST', headers: webHeaders({ Prefer: 'return=minimal' }), body: JSON.stringify({ player: CLOUD.uid, tbl: HALL, n: (playerTag || '???').replace(/[^A-Z0-9?]/g, '').slice(0, 3) || '???', s: Math.min(99999999, Math.floor(score)), lv: Math.min(99, Math.max(1, lv | 0)) }) })
+      .then(() => webLoad(true)).catch(() => {});
+    return;
+  }
   if (!CLOUD.ready || !CLOUD.canWrite || score <= 0) return;
   const mine = CLOUD.hall.find(h => h.id === CLOUD.uid);
   if (mine && mine.s >= score) return;
@@ -1450,10 +1477,10 @@ function cloudHall(score, lv) {
 }
 async function cloudInit() {
   try {
-    if (!window.claude || !window.claude.use) return;
+    if (!window.claude || !window.claude.use) { webInit(); return; }
     const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
     const uid = user ? await user.id() : null;
-    if (!db || !uid) return;
+    if (!db || !uid) { webInit(); return; }
     Object.assign(CLOUD, { db, uid });
     const snap = await db.doc('data/users/' + uid + '/' + PROFILE_DOC).get();
     const d = snap.exists ? snap.data() : null;
@@ -1468,13 +1495,13 @@ async function cloudInit() {
       if (d.ach && typeof d.ach === 'object') { for (const [k, v] of Object.entries(d.ach)) if (ACHS.some(a => a[0] === k) && typeof v === 'number' && !ACH[k]) ACH[k] = v; try { localStorage.setItem('nachtfalter-ach', JSON.stringify(ACH)); } catch (e) {} }
       if (!playerTag && typeof d.tag === 'string') { playerTag = d.tag.replace(/[^A-Z0-9]/g, '').slice(0, 3); $('tagInput').value = playerTag; }
     }
-    CLOUD.ready = true; cloudSave();
+    CLOUD.ready = true; CLOUD.hallOn = true; CLOUD.web = false; cloudSave();
     db.collection(HALL).orderBy('s', 'desc').limit(20).onSnapshot(q => {
       CLOUD.hall = q.docs.map(x => { const v = x.data() || {}; return { id: x.id, n: String(v.n || '???').replace(/[^A-Z0-9?]/g, '').slice(0, 3) || '???', s: Math.max(0, Math.floor(+v.s || 0)), lv: Math.max(1, Math.floor(+v.lv || 1)) }; });
       if (menuOpen() && menuTab === 'hs') renderHs();
     }, () => {});
     lastHud = ''; if (menuOpen()) showTab(menuTab);
-  } catch (e) {}
+  } catch (e) { webInit(); }
 }
 try { const st = JSON.parse(localStorage.getItem(KEY + '-stats') || 'null'); if (st && typeof st.games === 'number') LIFE = Object.assign(emptyLife(), st); } catch (e) {}
 function stat(k, n = 1) { if (!S.over) G[k] += n; }
@@ -1740,11 +1767,13 @@ function entryOk() {
   cloudSave(); S.entry = null; renderHs(); lastHud = ''; showTab('home');
 }
 function renderHs() {
-  $('hallBox').hidden = !CLOUD.ready;
-  if (CLOUD.ready) {
+  $('hallBox').hidden = !CLOUD.hallOn;
+  if (CLOUD.web) webLoad();
+  if (CLOUD.hallOn) {
     $('hallTable').innerHTML = CLOUD.hall.length ? CLOUD.hall.map((h, i) => `<tr${h.id === CLOUD.uid ? ' class="fresh"' : ''}><td>${i + 1}.</td><td>${esc(h.n)}${h.id === CLOUD.uid ? ' (du)' : ''}</td><td>Level ${h.lv}</td><td>${fmt(h.s)}</td></tr>`).join('') : '<tr><td>Noch keine Einträge. Dein nächstes Spiel kommt hier hinein.</td></tr>';
     $('hallNote').textContent = 'Bester Wert pro Person, für alle sichtbar, die dieses Spiel öffnen. Dein Kürzel stellst du unter Einstellungen ein.' + (CLOUD.canWrite ? '' : ' Mit deiner Freigabe kannst du hier nur lesen.');
-    $('hsTitle').textContent = 'Deine Bestenliste'; $('hsNote').textContent = 'Gesichert in deinem Claude-Konto.';
+    if (CLOUD.web) $('hallNote').textContent = 'Online-Bestenliste: bester Wert pro Gerät, für alle sichtbar. Dein Kürzel stellst du unter Einstellungen ein.';
+    else { $('hsTitle').textContent = 'Deine Bestenliste'; $('hsNote').textContent = 'Gesichert in deinem Claude-Konto.'; }
   }
   $('hsTable').innerHTML = hiscores.map((h, i) => `<tr${h.fresh ? ' class="fresh"' : ''}><td>${i + 1}.</td><td>${esc(h.n)}</td><td>${fmt(h.s)}</td></tr>`).join('');
 }
