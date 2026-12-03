@@ -1468,9 +1468,10 @@ function cloudSave() {
     CLOUD.db.doc('data/users/' + CLOUD.uid + '/' + PROFILE_DOC).set({ life: LIFE, hs: hiscores.map(({ n, s }) => ({ n, s })), daily: DAILY, ach: ACH, tag: playerTag, v: 1, at: Date.now() }).catch(() => {});
   }, 400);
 }
-function cloudHall(score, lv) {
+function cloudHall(score, lv, now) {
+  // Kommt gleich die Namenseingabe, erst danach eintragen (mit dem neuen Namen)
+  if (!now && score > 0 && S.score > (hiscores[4]?.s || 0)) { CLOUD.pending = { score, lv }; return; }
   if (CLOUD.web && score > 0) {
-    if (!playerTag && S.score > (hiscores[4]?.s || 0)) { CLOUD.pending = { score, lv }; return; }   // erst Namen eingeben lassen
     const mine = CLOUD.hall.find(h => h.id === CLOUD.uid);
     if (mine && mine.s >= score) return;
     const send = n => fetch(ONLINE.url + '/rest/v1/scores', { method: 'POST', headers: webHeaders({ Prefer: 'return=minimal' }), body: JSON.stringify({ player: CLOUD.uid, tbl: HALL, n, s: Math.min(99999999, Math.floor(score)), lv: Math.min(99, Math.max(1, lv | 0)) }) });
@@ -1776,7 +1777,7 @@ function entryOk() {
   if (name !== '???') { playerTag = name; try { localStorage.setItem('nachtfalter-tag', playerTag); } catch (er) {} $('tagInput').value = playerTag; }
   cloudSave(); S.entry = null; flushPending(); renderHs(); lastHud = ''; showTab('home');
 }
-function flushPending() { if (CLOUD.pending) { const q = CLOUD.pending; CLOUD.pending = null; cloudHall(q.score, q.lv); } }
+function flushPending() { if (CLOUD.pending) { const q = CLOUD.pending; CLOUD.pending = null; cloudHall(q.score, q.lv, true); } }
 function renderHs() {
   $('hallBox').hidden = !CLOUD.hallOn;
   if (CLOUD.web) webLoad();

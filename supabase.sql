@@ -31,3 +31,11 @@ grant select, insert on public.scores to anon;
 -- Namen bis 12 Zeichen (Buchstaben inkl. Umlaute, Ziffern, Leerzeichen, . _ -)
 alter table public.scores drop constraint if exists scores_n_check;
 alter table public.scores add constraint scores_n_check check (n ~ '^[A-Za-zÄÖÜäöüß0-9 ._?-]{1,12}$');
+
+-- Anzeige: bester Wert pro Gerät und Tisch, aber immer mit dem zuletzt benutzten Namen des Geräts
+create or replace view public.bestenliste with (security_invoker = on) as
+  select b.player, b.tbl, coalesce(l.n, b.n) as n, b.s, b.lv
+  from (select distinct on (tbl, player) player, tbl, n, s, lv
+        from public.scores order by tbl, player, s desc) b
+  left join lateral (select x.n from public.scores x
+                     where x.player = b.player order by x.at desc limit 1) l on true;
