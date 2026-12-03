@@ -134,6 +134,12 @@ body.viewing .livebar b { display: block; font: 700 .95rem/1.2 var(--ui); }
 body.viewing .livebar small { display: block; opacity: .75; font: .8rem/1.2 var(--ui); }
 body.viewing .livebar .dot { color: #ff3b5c; animation: livedot 1.2s infinite; }
 @keyframes livedot { 50% { opacity: .25; } }
+.premium { border: 1px solid var(--amber); border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; background: color-mix(in srgb, var(--amber) 8%, transparent); }
+.premium h2 { margin: 2px 0 6px; }
+.premium-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 4px; }
+.premium-row input { flex: 1 1 10em; min-width: 0; font-family: var(--ui); font-size: 1.1rem; letter-spacing: .08em; text-transform: uppercase; padding: 9px 12px; background: rgba(255,255,255,.06); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; }
+.premium-pay { display: inline-block; text-decoration: none; padding: 11px 18px; border-radius: 10px; font: 700 1.05rem/1.2 var(--ui); letter-spacing: .06em; text-transform: uppercase; }
+.premium-msg { color: #ffb3c0; min-height: 1em; margin: 4px 0; }
 .livelist { display: grid; gap: 8px; margin: 8px 0 12px; }
 .livegame { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: rgba(255,255,255,.03); }
 .livegame b { font: 700 1.05rem/1.2 var(--ui); }
@@ -875,6 +881,7 @@ function levelUp() {
 }
 function newGame() {
   if (VIEW || S.entry) return;
+  if (!premiumOk) { openMenu('home'); const i = $('premCode'); if (i) { i.focus(); i.scrollIntoView({ block: 'center' }); } return; }
   flushPending();
   TIMERS = [];
   keepAwake(true);
@@ -1699,6 +1706,39 @@ function liveInit() {
   setInterval(() => { if (menuOpen() && menuTab === 'live') renderLive(); }, 2000);
 }
 
+// ---------- Premium: Tisch Bühnenbrand kostet 5 € (PayPal.me + Freischalt-Code) ----------
+const PREMIUM = { price: '5 €', paypal: 'https://paypal.me/LarsCordes2109/5EUR', hashes: new Set(["c1246e524f8f97a8935ef35d", "56c85dd9537e643c402cc790", "a390cdedbacfb3c21aab81f7", "b7ac0686664d72fa8fe9577b", "9c2881a6fdf114ab5e75a34d", "fb6860862bca0c17fd71ea9f", "65964acd91538e38e9073029", "58b277631df72a335ccf208d", "db47b5133007a95126c539e8", "8799023a72ee9239fbb571c0", "6720d9237c600d2478be2c2b", "963eb225b507bf35207a7d08", "afaecdcd8bf29da4e3f90ed8", "50fa29108cae30a1b3a7a399", "df69ae8338e05cc06f0e76a6", "5a7359bae9afd3259a67c795", "d5a5d181f367ca0579daa99f", "c65b9e8b22033ca405c1d065", "aef5d5ac033f9242aec68a6b", "050b06f0dcb1e44037c8f8d5", "8b58250762a99fdfd35ea4bb", "07f6857937ef2c9cbf8681b0", "3079e1272f72586e54c91a47", "9c1a761f236eef8850a40f86", "4ef453bffc2746fc1604bc2c", "0e0ef672c953a439dddf2e89", "94ce1e753bb6dc03a183fac0", "d7c30a41a114514d8668634e", "3803c93cea5dc2f05402cdd2", "af1dd8731943d8a1ea1b3670", "7814299dd8b8763aeaa7a622", "c06127b2ca5da9baf932e6b3", "b4904130b76aafd4dea4e9f8", "7847751b33f4a135190b2ca4", "36be56c988ef890de7d58453", "2ce49e7ba5b3e12349a643db", "4040bd7c99e3a0899989942c", "926338a446ea119737926870", "654ea28ad828ea983716df57", "b62841ac61e63a740ad223ab", "83b47a2985ecbc4a66016f90", "e89b2958935365d1682df9df", "34506696643dc6fc29929dec", "4ca32129a5fe4e5e109f2f82", "58a039d34aed4340bd822be4", "41bf8734513f1bf8b4bd9041", "90d21b49ca183e0a6ecde49c", "75acd0b95c01c278acd89a82", "c20f261d9d478585cb45ec72", "aefca8480d3d45f3ff8f95b1"]) };
+const PREMIUM_ON = !(window.claude && window.claude.use);
+let premiumCode = ''; try { premiumCode = localStorage.getItem('flipper-premium') || ''; } catch (e) {}
+let premiumOk = !PREMIUM_ON || !T4, premiumMsg = '';
+const premiumNorm = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+async function premiumCheck(code) {
+  const c = premiumNorm(code); if (c.length !== 10 || !window.crypto || !crypto.subtle) return false;
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('flipper-bb:' + c));
+  const hex = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 24);
+  return PREMIUM.hashes.has(hex);
+}
+if (PREMIUM_ON && T4 && premiumCode) premiumCheck(premiumCode).then(ok => { premiumOk = ok; if (menuOpen() && menuTab === 'home') showTab('home'); }).catch(() => {});
+const premiumLocked = () => PREMIUM_ON && !premiumCode;
+function premiumCard() {
+  return `<div class="premium"><p class="eyebrow">Premium-Tisch</p><h2>Bühnenbrand freischalten · ${PREMIUM.price}</h2>
+    <p>Einmal zahlen, dann gehört der Tisch auf diesem Gerät dir. Bezahlt wird per PayPal an Lars Cordes. Schreib bei der Zahlung deinen Spielernamen oder deine E-Mail in die Nachricht. Du bekommst dann einen Freischalt-Code, den du hier eingibst.</p>
+    <div class="premium-row"><a class="btn-primary premium-pay" href="${PREMIUM.paypal}" target="_blank" rel="noopener">Mit PayPal bezahlen · ${PREMIUM.price}</a></div>
+    <form class="premium-row" id="premForm"><input id="premCode" maxlength="14" placeholder="BB-XXXX-XXXX" autocomplete="off" spellcheck="false" aria-label="Freischalt-Code"><button type="submit">Freischalten</button></form>
+    <p class="premium-msg" id="premMsg">${esc(premiumMsg)}</p>
+    <p class="note">Mit dem Kauf stimmst du zu, dass der Tisch sofort nach Eingabe des Codes freigeschaltet wird. Damit erlischt das Widerrufsrecht. Die anderen drei Tische bleiben kostenlos.</p></div>`;
+}
+function premiumWire() {
+  const f = $('premForm'); if (!f) return;
+  const inp = $('premCode');
+  inp.addEventListener('keydown', e => e.stopPropagation()); inp.addEventListener('keyup', e => e.stopPropagation());
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const ok = await premiumCheck(inp.value).catch(() => false);
+    if (ok) { premiumCode = premiumNorm(inp.value); try { localStorage.setItem('flipper-premium', premiumCode); } catch (er) {} premiumOk = true; premiumMsg = ''; jingle([523, 659, 784, 1047]); say('BÜHNENBRAND FREIGESCHALTET!', 2.5); showTab('home'); }
+    else { premiumMsg = 'Dieser Code stimmt nicht. Bitte prüfe ihn noch einmal.'; $('premMsg').textContent = premiumMsg; buzz && buzz(40); }
+  };
+}
 let cloudTimer = 0;
 function cloudSave() {
   if (!CLOUD.ready) return;
@@ -1889,7 +1929,7 @@ function renderHome() {
       <p>Ein Wal schluckt deine Kugeln, eine Drehscheibe wirbelt sie herum und der Korkenzieher schraubt sie zurück. Schaffe alle vier Modi für den Leviathan.</p></div>`
       : `<div class="hero"><p class="eyebrow">Tisch Nachtfalter · 5 Level · 4 Modi · Trichterbahn</p><h2>Bereit für die Nacht?</h2>
       <p>Drei Kugeln, ein Ziel pro Level und ein Trichter, der alles verändert. Schaffe alle vier Modi für die Mondnacht.</p></div>`;
-    h += `<div class="tables" role="group" aria-label="Tisch wählen">${[['nachtfalter', 'Nachtfalter', 'Neon-Nacht, Trichter, Acryl-Rampe, Falter'], ['tiefsee', 'Tiefsee', 'Messing-U-Boot, Drehscheibe, Wal, Korkenzieher'], ['supernova', 'Supernova', 'Zwei Ebenen, 6 Flipper, Magnete, Lift, Schild'], ['buehnenbrand', 'Bühnenbrand', 'Rock-Konzert, Drahtrampen, Holzkiste, Bühne']].map(([id, n, d]) =>
+    h += `<div class="tables" role="group" aria-label="Tisch wählen">${[['nachtfalter', 'Nachtfalter', 'Neon-Nacht, Trichter, Acryl-Rampe, Falter'], ['tiefsee', 'Tiefsee', 'Messing-U-Boot, Drehscheibe, Wal, Korkenzieher'], ['supernova', 'Supernova', 'Zwei Ebenen, 6 Flipper, Magnete, Lift, Schild'], ['buehnenbrand', 'Bühnenbrand', 'Rock-Konzert, Drahtrampen, Holzkiste, Bühne' + (premiumLocked() ? ' · Premium ' + PREMIUM.price : '')]].map(([id, n, d]) =>
       `<button class="tablecard${id === TABLE_ID ? ' on' : ''}" data-table="${id}" aria-pressed="${id === TABLE_ID}"><b>${n}</b><span>${d}</span></button>`).join('')}</div>`
       + `<div class="tiles">${tile('Rekord', fmt(Math.max(best(), LIFE.best)))}${tile('Gespielte Spiele', fmt(LIFE.games))}${tile('Durchschnitt', LIFE.games ? fmt(avg) : '–')}${tile('Spielzeit', LIFE.games ? fmtTime(LIFE.time) : '–')}</div>${dailyCard()}${cloudNote()}`;
   } else if (st === 'pause') {
@@ -1912,7 +1952,8 @@ function renderHome() {
       <div class="tiles">${tile('Spieldauer', fmtTime(g.dur))}${tile('Höchstes Level', g.levelMax)}${tile('Beste Combo', g.comboMax > 1 ? '×' + g.comboMax : '–')}${tile('Multibälle', g.multiballs)}${tile('Erfolge', ACHS.filter(([k]) => ACH[k]).length + ' / ' + ACHS.length)}</div>
       <div class="chips">${STAT_KEYS.map(([k, l]) => `<span class="chip">${l} <b>${fmt(g[k])}</b></span>`).join('')}</div>`;
   }
-  $('paneHome').innerHTML = h;
+  if (T4 && !premiumOk && st !== 'entry') h = premiumCard() + h;
+  $('paneHome').innerHTML = h; premiumWire();
   $('paneHome').querySelectorAll('[data-table]').forEach(b => b.addEventListener('click', () => switchTable(b.dataset.table)));
   if (st === 'entry') {
     const inp = $('entName'); inp.value = playerTag;
@@ -1924,7 +1965,7 @@ function renderHome() {
 }
 function renderFoot() {
   const st = menuState(), a = $('menuActions'); let hint = '', html = '';
-  if (st === 'start') { html = '<button class="btn-primary" data-act="start">Spiel starten</button>'; hint = 'Leertaste startet'; }
+  if (st === 'start') { html = '<button class="btn-primary" data-act="start">Spiel starten</button>'; hint = 'Leertaste startet'; if (!premiumOk) { html = ''; hint = 'Premium-Tisch: erst freischalten'; } }
   else if (st === 'pause') { html = '<button data-act="new">Neues Spiel</button><button class="btn-primary" data-act="resume">Weiterspielen</button>'; hint = 'Esc oder Leertaste spielt weiter'; }
   else if (st === 'over') { html = (menuTab !== 'stats' ? '<button data-act="stats">Statistik ansehen</button>' : '') + '<button class="btn-primary" data-act="start">Nochmal spielen</button>'; hint = 'Leertaste startet ein neues Spiel'; }
   else hint = 'Namen eingeben';
