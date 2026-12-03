@@ -1,0 +1,22 @@
+Nachtfalter Flipper – Webseiten-Paket
+=====================================
+
+Inhalt
+  index.html            das Spiel
+  vendor/three/         3D-Engine three.js (lokal, keine externen Server)
+  fonts/                Schriften Bungee und Barlow Condensed (lokal)
+  icon*, manifest       App-Symbol für "Zum Home-Bildschirm"
+  lizenzen/             Lizenzen von three.js (MIT) und den Schriften (SIL OFL)
+
+Hochladen
+  Den kompletten Ordner (nicht nur index.html) auf einen Webspace oder
+  Hoster laden, z. B. Netlify, GitHub Pages oder Cloudflare Pages.
+
+Wichtig
+  Per Doppelklick auf index.html startet die 3D-Engine nicht, weil Browser
+  Module aus lokalen Dateien blockieren. Das Spiel braucht einen Webserver.
+  Zum lokalen Testen im Ordner ausführen:  python3 -m http.server 8000
+  und dann http://localhost:8000 öffnen.
+
+Gespeichert wird nur im Browser der Spieler (Bestenliste, Statistik,
+Einstellungen). Es werden keine Daten an Server geschickt.
