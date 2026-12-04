@@ -3594,7 +3594,9 @@ function renderHs() {
 }
 
 // ---------- Spielerprofile (Supabase-Tabelle "profiles", nur Web-Version) ----------
-const PROF = { ok: null, last: 0, timer: 0, key: '' };
+const PROF = { ok: null, last: 0, timer: 0, key: '', act: Date.now(), out: null, skew: 0, skewOk: false };
+// nur wer wirklich etwas tut, zählt als online (ein offener, unbenutzter Tab nicht)
+for (const ev of ['pointerdown', 'keydown', 'touchstart', 'wheel']) addEventListener(ev, () => { PROF.act = Date.now(); }, { capture: true, passive: true });
 try { PROF.key = localStorage.getItem('flipper-pkey') || ''; if (!/^[0-9a-f]{32}$/.test(PROF.key)) { PROF.key = [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join(''); localStorage.setItem('flipper-pkey', PROF.key); } } catch (e) {}
 function profileData() {
   const t = {};
@@ -3619,14 +3621,26 @@ function profileSave(soon) {
     PROF.last = Date.now();
     const a = { p_player: CLOUD.dev || CLOUD.uid, p_key: PROF.key, p_n: cleanName(playerTag) || ACC.name || '', p_d: profileData() };
     const old = () => rpc('profile_save', a).then(() => { PROF.ok = true; PROF.v1 = true; });
-    (ACC.token && !PROF.v1 ? rpc('profile_save', Object.assign({ p_token: ACC.token }, a)).then(() => { PROF.ok = true; }, e => { if (e.code === 'NO_SQL') return old(); throw e; }) : old())
-      .catch(e => { if (e.code === 'NO_SQL') PROF.ok = false; });
+    // abgemeldet: Gerät vom früheren Konto lösen, sonst erscheint dessen Besitzer als online, wenn hier jemand anderes spielt
+    const out = () => rpc('profile_save', Object.assign({ p_out: true }, a)).then(() => { PROF.ok = true; PROF.out = true; }, e => { if (e.code === 'NO_SQL') { PROF.out = false; return old(); } throw e; });
+    const t0 = Date.now();
+    (ACC.token && !PROF.v1 ? rpc('profile_save', Object.assign({ p_token: ACC.token }, a)).then(() => { PROF.ok = true; }, e => { if (e.code === 'NO_SQL') return old(); throw e; }) : !ACC.token && PROF.out !== false ? out() : old())
+      .then(() => profileSkew(t0)).catch(e => { if (e.code === 'NO_SQL') PROF.ok = false; });
   }, soon ? 300 : 2500);
 }
-setInterval(() => { if (document.visibilityState === 'visible' && Date.now() - PROF.last > 170000) profileSave(true); }, 30000);
+setInterval(() => { if (document.visibilityState === 'visible' && Date.now() - PROF.act < 180000 && Date.now() - PROF.last > 170000) profileSave(true); }, 30000);
+// Uhr dieses Geräts mit der Serveruhr abgleichen: geht sie nach, wirkt jeder „gerade eben“ online
+async function profileSkew(t0) {
+  if (PROF.skewOk) return; PROF.skewOk = true;
+  try { const p = await rpc('profile_get', { p_player: CLOUD.dev || CLOUD.uid }), t1 = Date.now();
+    const list = p && Array.isArray(p.all) ? p.all : [], mine = list.map(x => new Date(x.seen).getTime()).filter(x => x > 0);
+    const srv = mine.length ? Math.max(...mine) : new Date(p && p.seen).getTime();
+    if (srv > 0) { const sk = srv - (t0 + t1) / 2; PROF.skew = Math.abs(sk) > 30000 && Math.abs(sk) < 864e5 * 3 ? sk : 0; }
+  } catch (e) { PROF.skewOk = false; }
+}
 function fmtWhen(iso) {
   const d = new Date(iso); if (isNaN(d)) return '–';
-  const ago = (Date.now() - d) / 1000;
+  const ago = (Date.now() + PROF.skew - d) / 1000;
   if (ago < 240) return null; // gerade online
   const day = new Date(d); day.setHours(0, 0, 0, 0); const today = new Date(); today.setHours(0, 0, 0, 0);
   const diff = Math.round((today - day) / 864e5), hm = d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
