@@ -2021,6 +2021,7 @@ function step(h) {
     }
     if (b.ramp >= 0) {
       [b.ramp, b.rv] = trackStep(rampCurve, rampLen, b.ramp, b.rv, h);
+      if (T3 && b.ramp > rampLen * .62 && b.rv > 10) b.rv = b.ramp > rampLen * .8 ? 10 : Math.max(10, b.rv - 180 * h);   // Jaguar: Bremse am Brückenende, die Kugel rollt sanft auf den Flipper
       if (T5 && EXP && S.weiche && b.rv > 0 && b.ramp >= EXP.dB && b.ramp - b.rv * h < EXP.dB) { b.br = { d: 0, v: b.rv }; b.ramp = -1; continue; }
       if (b.ramp >= rampLen) { b.ramp = -1; b.x = RAMP_EXIT[0]; b.y = RAMP_EXIT[1]; b.vx = 0; b.vy = Math.min(700, Math.max(140, b.rv * 20)); rampDone(b); }
       else if (b.ramp <= 0) { b.ramp = -1; b.x = RAMP_BACK[0]; b.y = RAMP_BACK[1]; b.vx = (Math.random() - .5) * 60; b.vy = Math.max(150, -b.rv * 20); say('Zu schwach!', 1, true); }
