@@ -265,6 +265,7 @@ body.viewing .bar .keys, body.viewing .hint-touch, body.viewing #nudge, body.vie
 .daily .meter { flex: 1 1 120px; }
 .cloud { color: var(--teal); font-size: .9rem; margin-top: 10px; }
 .seg { display: flex; flex-wrap: wrap; gap: 4px; }
+.accseg { align-items: center; gap: 12px; }
 .seg button { padding: 5px 10px; font-size: .85rem; }
 .seg button[aria-pressed="true"] { border-color: var(--amber); color: var(--amber); }
 .menu {
@@ -519,8 +520,16 @@ window.__fixH = function () {
   // also alles im sichtbaren Bereich lassen und den unteren Sicherheitsabstand (Home-Balken) weglassen, er liegt dann im Streifen.
   app.style.bottom = ''; app.style.height = '';
   if (gap > 8 && gap < 140) document.documentElement.style.setProperty('--sab', '0px'); else document.documentElement.style.removeProperty('--sab');
+  // iOS startet die Web-App manchmal mit verschobener Ansicht (unten schwarzer Streifen, Taps oben treffen daneben).
+  // Ein einmaliges Neuladen pro Sitzung behebt das, genau wie ein Tischwechsel.
+  if (gap > 8 && gap < 140 && !window.__fixOnce && document.readyState === 'loading') { window.__fixOnce = true; try { if (!sessionStorage.getItem('kb-vfix')) { sessionStorage.setItem('kb-vfix', '1'); location.reload(); } } catch (e) {} }
 };
-addEventListener('resize', function () { window.__fixH(); }); addEventListener('orientationchange', function () { setTimeout(window.__fixH, 300); });
+addEventListener('resize', function () { window.__fixH(); });
+(function () {   // die Seite selbst scrollt nie; verrutscht sie auf dem iPad/iPhone (Tastatur, Fokus), sitzen Taps sonst daneben
+  var fix = function () { if (window.scrollX || window.scrollY) window.scrollTo(0, 0); };
+  addEventListener('scroll', fix, { passive: true }); addEventListener('focusout', function () { setTimeout(fix, 60); });
+  if (window.visualViewport) visualViewport.addEventListener('resize', function () { setTimeout(fix, 60); });
+})(); addEventListener('orientationchange', function () { setTimeout(window.__fixH, 300); });
 </script>
 
 <div id="app">
@@ -687,8 +696,10 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
         <div class="seg" role="group" aria-label="Vibration" id="vibSeg"><button data-vib="1">An</button><button data-vib="0">Aus</button></div>
         <span class="liveset">Live-Liste</span>
         <div class="seg liveset" role="group" aria-label="Eigenes Spiel in der Live-Liste zeigen"><button data-lsh="1">Zeigen</button><button data-lsh="0">Nicht zeigen</button></div>
-        <span>Name</span>
-        <div class="seg"><input id="tagInput" maxlength="12" autocomplete="nickname" spellcheck="false" aria-label="Dein Name für Bestenlisten" placeholder="Dein Name"><small>für die Bestenlisten</small></div>
+        <span id="accLbl" style="display:none">Konto</span>
+        <div class="seg accseg" id="accSeg" style="display:none"><small>Angemeldet als <b id="accNm"></b></small><button id="setLogout">Abmelden</button></div>
+        <span id="nameLbl">Name</span>
+        <div class="seg" id="nameSeg"><input id="tagInput" maxlength="12" autocomplete="nickname" spellcheck="false" aria-label="Dein Name für Bestenlisten" placeholder="Dein Name"><small>für die Bestenlisten</small></div>
         <span>Kamera</span>
         <div class="seg" role="group" aria-label="Kamera">
           <button data-cam="0">Tisch</button><button data-cam="1">Kugel</button><button data-cam="2">Oben</button><button data-cam="3">Draufsicht</button><button data-cam="4">Vogel</button><button data-cam="5">Oben folgen</button><button data-cam="6">Flach</button><button data-cam="7">Tiefflug</button><button data-cam="8">Seite</button><button data-cam="9">Kino</button>
@@ -2426,7 +2437,7 @@ function liveInit() {
 
 // ---------- Premium: Tisch Bühnenbrand kostet 5 € (PayPal.me + Freischalt-Code) ----------
 const PREMIUM = { price: '5 €', paypal: 'https://paypal.me/LarsCordes2109/5EUR', hashes: new Set(["c1246e524f8f97a8935ef35d", "56c85dd9537e643c402cc790", "a390cdedbacfb3c21aab81f7", "b7ac0686664d72fa8fe9577b", "9c2881a6fdf114ab5e75a34d", "fb6860862bca0c17fd71ea9f", "65964acd91538e38e9073029", "58b277631df72a335ccf208d", "db47b5133007a95126c539e8", "8799023a72ee9239fbb571c0", "6720d9237c600d2478be2c2b", "963eb225b507bf35207a7d08", "afaecdcd8bf29da4e3f90ed8", "50fa29108cae30a1b3a7a399", "df69ae8338e05cc06f0e76a6", "5a7359bae9afd3259a67c795", "d5a5d181f367ca0579daa99f", "c65b9e8b22033ca405c1d065", "aef5d5ac033f9242aec68a6b", "050b06f0dcb1e44037c8f8d5", "8b58250762a99fdfd35ea4bb", "07f6857937ef2c9cbf8681b0", "3079e1272f72586e54c91a47", "9c1a761f236eef8850a40f86", "4ef453bffc2746fc1604bc2c", "0e0ef672c953a439dddf2e89", "94ce1e753bb6dc03a183fac0", "d7c30a41a114514d8668634e", "3803c93cea5dc2f05402cdd2", "af1dd8731943d8a1ea1b3670", "7814299dd8b8763aeaa7a622", "c06127b2ca5da9baf932e6b3", "b4904130b76aafd4dea4e9f8", "7847751b33f4a135190b2ca4", "36be56c988ef890de7d58453", "2ce49e7ba5b3e12349a643db", "4040bd7c99e3a0899989942c", "926338a446ea119737926870", "654ea28ad828ea983716df57", "b62841ac61e63a740ad223ab", "83b47a2985ecbc4a66016f90", "e89b2958935365d1682df9df", "34506696643dc6fc29929dec", "4ca32129a5fe4e5e109f2f82", "58a039d34aed4340bd822be4", "41bf8734513f1bf8b4bd9041", "90d21b49ca183e0a6ecde49c", "75acd0b95c01c278acd89a82", "c20f261d9d478585cb45ec72", "aefca8480d3d45f3ff8f95b1"]) };
-const PREMIUM_ON = !(window.claude && window.claude.use);
+const PREMIUM_ON = false;   // Bühnenbrand ist frei (früher Premium)
 let premiumCode = ''; try { premiumCode = localStorage.getItem('flipper-premium') || ''; } catch (e) {}
 let premiumOk = !PREMIUM_ON || !T4, premiumMsg = '';
 const premiumNorm = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -2650,6 +2661,7 @@ function showTab(tab) {
   if (tab === 'hs') renderHs();
   if (tab === 'live') { liveLobbyOpen(); renderLive(); } else if (LIVE.lobby) liveLobbyClose();
   if (tab === 'ach') renderAch();
+  if (tab === 'settings') accSettings();
   renderFoot();
 }
 function tile(label, value, sub = '') { return `<div class="tile"><span>${label}</span><b>${value}</b>${sub ? `<small>${sub}</small>` : ''}</div>`; }
@@ -2761,7 +2773,7 @@ function accReady(d) {
   playerTag = cleanName(d.name); try { localStorage.setItem('nachtfalter-tag', playerTag); } catch (e) {} if ($('tagInput')) $('tagInput').value = playerTag;
   if (/^[0-9a-f-]{36}$/.test(d.id)) CLOUD.uid = d.id;
   battleBoot();
-  if (menuOpen()) showTab(menuTab || 'home');
+  if (menuOpen()) showTab(menuTab || 'home'); accSettings();
 }
 async function accSubmit(e) {
   e.preventDefault();
@@ -2782,6 +2794,7 @@ async function accBoot() {
   $('acctForm').addEventListener('submit', accSubmit);
   $('accSwitch').onclick = () => { accMode = accMode === 'reg' ? 'login' : 'reg'; accShow(); };
   $('accOffline').onclick = () => { $('acct').hidden = true; };
+  $('setLogout').onclick = () => accLogout();
   for (const id of ['accName', 'accPw', 'accPw2']) { const i = $(id); i.addEventListener('keydown', e => e.stopPropagation()); i.addEventListener('keyup', e => e.stopPropagation()); }
   $('accName').addEventListener('input', e => { const v = e.target.value.replace(/[^A-Za-zÄÖÜäöüß0-9 ._-]/g, ''); if (v !== e.target.value) e.target.value = v; });
   const tok = accStore.get();
@@ -2790,6 +2803,12 @@ async function accBoot() {
   { const pend = bget('flipper-battle'); if (pend && pend.id && pend.tbl === TABLE_ID && !bget('flipper-battle-run')) { BATTLE = { id: pend.id, tbl: pend.tbl, oname: String(pend.oname || 'Gegner'), me: [], opp: pend.opp || [], running: false }; battlePill(); if (menuOpen()) showTab('home'); } }
   try { const d = await rpc('acc_me', { p_token: tok }); if (d && d.name) { accReady(d); return; } accStore.del(); ACC.token = ''; accShow('Bitte melde dich erneut an.'); }
   catch (err) { if (err.code === 'NO_SQL') { accShow(ACC_ERR.NO_SQL); $('accOffline').hidden = false; } else { accShow('Keine Verbindung zum Server.'); $('accOffline').hidden = false; } }
+}
+function accSettings() {
+  const on = !!(ACC_OK && ACC.token && ACC.name);
+  $('accLbl').style.display = $('accSeg').style.display = on ? '' : 'none';
+  $('nameLbl').style.display = $('nameSeg').style.display = on ? 'none' : '';   // mit Konto ist der Name der Kontoname
+  if (on) $('accNm').textContent = ACC.name;
 }
 async function accLogout() {
   if (BQ.on) battleQueueStop();
@@ -2957,7 +2976,7 @@ function renderBattle(fromLoad) {
   const el = $('battleBox'); if (!el) return;
   if (!ACC_OK) { el.innerHTML = ''; return; }
   if (!ACC.token) { el.innerHTML = ''; return; }
-  let h = `<h3 class="sec" style="margin-top:0">⚔ Battle · 1 gegen 1</h3><div class="bwho"><span>Angemeldet als <b>${esc(ACC.name)}</b></span><button id="bLogout">Abmelden</button></div>`;
+  let h = `<h3 class="sec" style="margin-top:0">⚔ Battle · 1 gegen 1</h3><div class="bwho"><span>Angemeldet als <b>${esc(ACC.name)}</b></span></div>`;
   if (BATTLE && !BATTLE.running) h += `<div class="bcard hot"><h3>Gleich geht's los: ${esc(TBL_NAME[BATTLE.tbl])}</h3><p>Dein Battle gegen <b>${esc(BATTLE.oname)}</b> startet sofort. Drei Kugeln, es zählt die Gesamtpunktzahl.</p><button class="btn-primary" id="bStartNow">Battle starten</button></div>`;
   else if (BQ.found) {
     const f = BQ.found;
@@ -2980,7 +2999,7 @@ function renderBattle(fromLoad) {
   if (el._h === h && el.firstChild) { renderBattleSearch(); if (!fromLoad) { loadInbox(!B); loadBstats(); } return; }
   el._h = h; el.innerHTML = h;
   const on = (id, fn) => { const b = $(id); if (b) b.onclick = fn; };
-  on('bLogout', accLogout); on('bQueue', battleQueueStart); on('bCancel', battleQueueStop);
+  on('bQueue', battleQueueStart); on('bCancel', battleQueueStop);
   on('bStartNow', () => battleIntro());
   on('bGo', () => { if (BQ.found) battleGo(BQ.found); });
   if (BQ.found) battleDrawTick();
@@ -3173,17 +3192,21 @@ function hideTip() { const t = $('chartTip'); if (t) t.hidden = true; document.q
 
 // ---------- Bestenliste ----------
 const AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 ';
-function openEntry() { S.entry = { c: [0, 0, 0], pos: 0 }; openMenu('home'); jingle([523, 659, 784, 1047]); }
+function openEntry() {
+  S.entry = { c: [0, 0, 0], pos: 0 }; jingle([523, 659, 784, 1047]);
+  if (ACC_OK && ACC.token && ACC.name) { entryOk(ACC.name); openMenu('home'); return; }   // mit Konto: sofort unter dem Kontonamen eintragen
+  openMenu('home');
+}
 function renderEntry() {
   const e = S.entry; if (!e || !$('letters')) return;
   [...$('letters').children].forEach((sp, i) => { sp.textContent = AZ[e.c[i]] === ' ' ? '_' : AZ[e.c[i]]; sp.classList.toggle('on', i === e.pos); });
 }
 function entryMove(d) { const e = S.entry; if (!e) return; e.c[e.pos] = (e.c[e.pos] + d + AZ.length) % AZ.length; tone(600 + e.c[e.pos] * 10, .04); renderEntry(); }
 function entrySet(ch) { const e = S.entry; const i = AZ.indexOf(ch); if (!e || i < 0) return; e.c[e.pos] = i; entryOk(); }
-function entryOk() {
+function entryOk(fixed) {
   const e = S.entry; if (!e) return;
   tone(900, .06);
-  const name = cleanName($('entName') ? $('entName').value : playerTag) || '???';
+  const name = cleanName(fixed || ($('entName') ? $('entName').value : playerTag)) || '???';
   if ($('entName')) $('entName').blur();
   hiscores.forEach(x => delete x.fresh);
   hiscores.push({ n: name, s: S.score, fresh: true }); hiscores.sort((a, b) => b.s - a.s); hiscores = hiscores.slice(0, 5);
@@ -5608,7 +5631,15 @@ document.addEventListener('visibilitychange', () => {
     if (!S.over) keepAwake(true);
   }
 });
-document.querySelectorAll('.tabs [data-tab]').forEach(b => b.addEventListener('click', e => { e.currentTarget.blur(); showTab(b.dataset.tab); }));
+document.querySelectorAll('.tabs [data-tab]').forEach(b => {
+  let down = null, done = 0;
+  b.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, id: e.pointerId }; });
+  b.addEventListener('pointerup', e => {
+    if (!down || down.id !== e.pointerId || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 12) { down = null; return; }
+    down = null; done = performance.now(); showTab(b.dataset.tab);
+  });
+  b.addEventListener('click', e => { e.currentTarget.blur(); if (performance.now() - done < 600) return; showTab(b.dataset.tab); });
+});
 $('menu').addEventListener('click', e => { if (e.target === $('menu') && menuState() === 'pause') closeMenu(); });
 const SND = ['aus', 'an', 'an + Sprecher'];
 function setSound(m, quiet) {
