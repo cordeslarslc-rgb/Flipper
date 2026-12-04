@@ -312,6 +312,14 @@ details.raw summary { cursor: pointer; font-weight: 700; }
 .rules dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; font-size: 1.02rem; line-height: 1.3; }
 .rules dt { font-weight: 700; color: var(--ink); }
 .rules dd { margin: 0; color: var(--muted); min-width: 0; }
+@media (hover: none), (max-width: 1100px) {
+  .menu { padding: 0; background: var(--card1); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .menu-card { width: 100%; max-width: none; height: 100%; max-height: 100%; border-radius: 0; border: 0; box-shadow: none; }
+  .menu-head { padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
+  .menu-head, .menu-body, .menu-foot { padding-left: max(22px, env(safe-area-inset-left, 0px)); padding-right: max(22px, env(safe-area-inset-right, 0px)); }
+  .menu-foot { padding-bottom: max(14px, env(safe-area-inset-bottom, 0px)); }
+  .menu-body .pane, .menu-body .subtabs { max-width: 980px; margin-left: auto; margin-right: auto; }
+}
 @media (max-width: 560px) {
   .menu { padding-block: 0; padding-left: 0; padding-right: 0; background: var(--card1); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .menu-card { border-radius: 0; height: 100%; border: 0; box-shadow: none; }
@@ -342,7 +350,7 @@ details.raw summary { cursor: pointer; font-weight: 700; }
 @media (max-width: 560px) { .keys, .hint-touch, .bar .wide { display: none; } h1 { display: none; } .bar { gap: 6px; } .bar button { padding: 7px 10px; } }
 @media (hover: hover) { .touch { display: none; } }
 @media (hover: none) { .keys { display: none; } }
-@media (hover: none) { .menu { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(8,4,16,.84); } }
+@media (hover: none) { .menu { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--card1); } }
 @media (prefers-reduced-motion: reduce) { #msg.pop, .toast { animation: none; } .sp { animation: fade .9s forwards; } @keyframes fade { from { opacity: 1; } to { opacity: 0; } } }
 
 /* ---------- Konto & Battle ---------- */
@@ -394,6 +402,9 @@ details.raw summary { cursor: pointer; font-weight: 700; }
 .blist .win { color: var(--teal); } .blist .lose { color: var(--coral); } .blist .wait { color: var(--muted); } .blist .turn { color: var(--amber); }
 .blist li button { grid-column: 1 / -1; justify-self: start; }
 .bstats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.bqrow { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.bcount { color: var(--muted); font-size: .98rem; }
+.bcount b { color: var(--amber); font-variant-numeric: tabular-nums; }
 @media (max-width: 480px) { .bstats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .bpop.show, .bsearch .ring { animation: none; } }
 </style>
@@ -2452,7 +2463,11 @@ function renderHome() {
   }
   if (T4 && !premiumOk && st !== 'entry') h = premiumCard() + h;
   if (BATTLE && !BATTLE.running && st !== 'entry' && st !== 'pause') h = `<div class="bcard hot" style="margin:0 0 16px"><h3>⚔ Battle gegen ${esc(BATTLE.oname)}</h3><p>Ausgeloster Tisch: <b>${esc(TBL_NAME[BATTLE.tbl])}</b>. Drei Kugeln, nach jeder siehst du den Zwischenstand. Tippe auf „Battle starten“.</p></div>` + h;
-  if (ACC_OK && !VIEW && (st === 'start' || st === 'over')) { const bx = '<div id="battleBox"></div>'; h = st === 'start' && h.includes('<h3 class="sec">Tisch wählen</h3>') ? h.replace('<h3 class="sec">Tisch wählen</h3>', bx + '<h3 class="sec">Tisch wählen</h3>') : h + bx; }
+  if (st === 'start') {
+    const k1 = h.indexOf('<div class="hero">'), k2 = h.indexOf('<h3 class="sec">Tisch wählen</h3>'), k3 = h.indexOf('<h3 class="sec">Deine Werte auf diesem Tisch</h3>');
+    if (k1 >= 0 && k2 > k1 && k3 > k2) h = h.slice(0, k1) + (ACC_OK && !VIEW ? '<div id="battleBox"></div>' : '') + h.slice(k2, k3) + '<div style="margin-top:22px">' + h.slice(k1, k2) + '</div>' + h.slice(k3);
+    else if (ACC_OK && !VIEW) h = '<div id="battleBox"></div>' + h;
+  } else if (ACC_OK && !VIEW && st === 'over') h += '<div id="battleBox"></div>';
   $('paneHome').innerHTML = h; premiumWire(); renderBattle();
   $('paneHome').querySelectorAll('[data-table]').forEach(b => b.addEventListener('click', () => switchTable(b.dataset.table)));
   if (st === 'entry') {
@@ -2626,7 +2641,8 @@ async function battleQueuePoll() {
   if (!BQ.on || BQ.busy) return; BQ.busy = true;
   try {
     const d = await rpc('battle_join', { p_token: ACC.token });
-    if (d && d.id) { BQ.on = false; clearInterval(BQ.timer); BQ.found = d; BQ.drawn = false; BINBOX = null; voice('Gegner gefunden!'); jingle([392, 523, 659, 784], 90);
+    if (d && d.id && Date.now() - BQ.t0 < 3000) { clearInterval(BQ.timer); const f = d; setTimeout(() => { if (!BQ.on) return; BQ.on = false; BQ.found = f; BQ.drawn = false; BINBOX = null; voice('Gegner gefunden!'); jingle([392, 523, 659, 784], 90); if (menuOpen()) showTab('home'); else if (!S.entry) openMenu('home'); }, 3000 - (Date.now() - BQ.t0)); }
+    else if (d && d.id) { BQ.on = false; clearInterval(BQ.timer); BQ.found = d; BQ.drawn = false; BINBOX = null; voice('Gegner gefunden!'); jingle([392, 523, 659, 784], 90);
       if (menuOpen()) showTab('home'); else if (!S.entry) openMenu('home'); }
     else if (d) BQ.waiting = d.waiting || 0;
   } catch (e) { if (e.code === 'NO_SQL') { BQ.on = false; clearInterval(BQ.timer); } }
@@ -2664,6 +2680,18 @@ function renderBattleSearch() {
   const el = $('bSearch'); if (!el) return;
   if (BQ.on) { const t = Math.floor((Date.now() - BQ.t0) / 1000); el.querySelector('.bq-t').textContent = 'Suche läuft · ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0') + (BQ.waiting > 1 ? ' · ' + (BQ.waiting - 1) + ' weitere suchen' : ''); }
 }
+let BSTATS = null, bstatsT = 0;
+function bstatsText() {
+  if (!BSTATS) return '';
+  const p = BSTATS.playing | 0, q = BSTATS.searching | 0;
+  return '<b>' + p + '</b> ' + (p === 1 ? 'Spieler' : 'Spieler') + ' gerade im Battle' + (q ? ' · <b>' + q + '</b> ' + (q === 1 ? 'sucht' : 'suchen') + ' einen Gegner' : '');
+}
+async function loadBstats() {
+  if (!ACC.token || Date.now() - bstatsT < 4000) return; bstatsT = Date.now();
+  try { BSTATS = await rpc('battle_stats', {}); } catch (e) { BSTATS = null; }
+  const el = $('bCount'); if (el) el.innerHTML = bstatsText();
+}
+setInterval(() => { if (menuOpen() && menuTab === 'home' && S.over && !document.hidden) loadBstats(); }, 8000);
 function battleRow(it) {
   const m = it.me || [], o = it.opp || [], done = m.length === 3 && o.length === 3, me = lastOf(m), op = lastOf(o);
   let st, cls, btn = '';
@@ -2687,13 +2715,13 @@ function renderBattle(fromLoad) {
   const el = $('battleBox'); if (!el) return;
   if (!ACC_OK) { el.innerHTML = ''; return; }
   if (!ACC.token) { el.innerHTML = ''; return; }
-  let h = `<h3 class="sec">⚔ Battle · 1 gegen 1</h3><div class="bwho"><span>Angemeldet als <b>${esc(ACC.name)}</b></span><button id="bLogout">Abmelden</button></div>`;
+  let h = `<h3 class="sec" style="margin-top:0">⚔ Battle · 1 gegen 1</h3><div class="bwho"><span>Angemeldet als <b>${esc(ACC.name)}</b></span><button id="bLogout">Abmelden</button></div>`;
   if (BATTLE && !BATTLE.running) h += `<div class="bcard hot"><h3>Gleich geht's los: ${esc(TBL_NAME[BATTLE.tbl])}</h3><p>Dein Battle gegen <b>${esc(BATTLE.oname)}</b> startet sofort. Drei Kugeln, es zählt die Gesamtpunktzahl.</p><button class="btn-primary" id="bStartNow">Battle starten</button></div>`;
   else if (BQ.found) {
     const f = BQ.found;
-    h += `<div class="bcard hot"><h3>Gegner gefunden: ${esc(f.oname)}</h3><p>Der Tisch wird ausgelost …</p><div class="bdraw spin" id="bDraw">…</div><button class="btn-primary" id="bGo" hidden>Los geht's</button></div>`;
+    h += `<div class="bcard hot"><h3>Gegner gefunden: ${esc(f.oname)}</h3><p>Der Tisch wird ausgelost … danach startet das Battle automatisch.</p><div class="bdraw spin" id="bDraw">…</div><button class="btn-primary" id="bGo" hidden>Los geht's</button></div>`;
   } else if (BQ.on) h += `<div class="bcard hot" id="bSearch"><div class="bsearch"><span class="ring" aria-hidden="true"></span><div><h3>Suche Gegner …</h3><p class="bq-t" style="margin:0">Suche läuft</p></div></div><p style="margin:12px 0 0">Lass das Menü offen. Sobald jemand anderes ebenfalls sucht, geht es los.</p><button id="bCancel" style="margin-top:12px">Abbrechen</button></div>`;
-  else h += `<div class="bcard"><h3>Neues Battle</h3><p>Ihr spielt denselben ausgelosten Tisch mit je 3 Kugeln, nach jeder Kugel siehst du den Zwischenstand. Wer die App während des Battles verlässt, verliert.</p><button class="btn-primary" id="bQueue">Gegner suchen</button></div>`;
+  else h += `<div class="bcard"><h3>Neues Battle</h3><p>Ihr spielt denselben ausgelosten Tisch mit je 3 Kugeln, nach jeder Kugel siehst du den Zwischenstand. Wer die App während des Battles verlässt, verliert.</p><div class="bqrow"><button class="btn-primary" id="bQueue">Gegner suchen</button><span class="bcount" id="bCount">${bstatsText()}</span></div></div>`;
   const B = BINBOX;
   h += '<h3 class="sub">Spiele-Postfach</h3>';
   if (!B) h += '<p class="hint" style="text-align:left">Lade …</p>';
@@ -2709,11 +2737,11 @@ function renderBattle(fromLoad) {
   on('bStartNow', () => newGame());
   if (BQ.found) battleDrawAnim();
   renderBattleSearch();
-  if (!fromLoad) loadInbox(!B);
+  if (!fromLoad) { loadInbox(!B); loadBstats(); }
 }
 let bcdT = 0;
 function battleCountdown(f) {
-  if (f.cd == null) f.cd = 3;
+  if (f.cd == null) f.cd = 10;
   const g = $('bGo'); if (g) g.textContent = "Los geht's (" + f.cd + ')';
   clearTimeout(bcdT);
   bcdT = setTimeout(() => { if (BQ.found !== f) return; f.cd--; if (f.cd <= 0) battleGo(f); else battleCountdown(f); }, 1000);

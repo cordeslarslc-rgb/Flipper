@@ -215,6 +215,17 @@ begin
   return json_build_object('stats', st, 'items', it);
 end $$;
 
+-- Zähler für den Battle-Button: wie viele gerade spielen / einen Gegner suchen
+create or replace function public.battle_stats() returns json
+language sql stable security definer set search_path = public as $$
+  select json_build_object(
+    'playing', (select count(*) from battles b, lateral (values (b.run1, b.s1, b.left1), (b.run2, b.s2, b.left2)) p(run, s, lft)
+                 where not p.lft and cardinality(p.s) < 3
+                   and ((p.run and b.updated > now() - interval '15 minutes') or (not p.run and b.created > now() - interval '2 minutes'))),
+    'searching', (select count(*) from battle_queue where since > now() - interval '45 seconds'))
+$$;
+grant execute on function public.battle_stats() to anon, authenticated;
+
 -- Rechte: nur die öffentlichen Funktionen sind von der Webseite aus aufrufbar
 revoke execute on function public._acc(text), public._bview(uuid, uuid) from public, anon, authenticated;
 grant execute on function public.acc_register(text, text), public.acc_login(text, text), public.acc_me(text), public.acc_logout(text),
