@@ -388,8 +388,60 @@ details.raw summary { cursor: pointer; font-weight: 700; }
 .bcard.hot { border-color: var(--amber); box-shadow: 0 0 40px -14px var(--amber); }
 .bcard h3 { margin: 0 0 6px; font-family: var(--display); font-weight: 400; font-size: 1.15rem; color: var(--ink); }
 .bcard p { margin: 0 0 12px; color: var(--muted); }
-.bdraw { font-family: var(--display); font-size: clamp(1.6rem, 7vw, 2.4rem); text-align: center; padding: 14px 0; color: var(--amber); text-shadow: 0 0 24px color-mix(in srgb, var(--amber) 60%, transparent); }
-.bdraw.spin { color: var(--muted); text-shadow: none; }
+.bvsrow { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin: 6px 0 16px; }
+.bvsrow .pl { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.bvsrow .av { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-size: 1.6rem; color: #1a0e2b; background: linear-gradient(135deg, var(--teal), color-mix(in srgb, var(--teal) 50%, #fff)); box-shadow: 0 0 26px -6px var(--teal); }
+.bvsrow .pl.o .av { background: linear-gradient(135deg, var(--coral), color-mix(in srgb, var(--coral) 55%, #fff)); box-shadow: 0 0 26px -6px var(--coral); }
+.bvsrow .pl b { font-weight: 700; color: var(--ink); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bvsrow .vs { font-family: var(--display); font-size: 1.7rem; color: var(--amber); text-shadow: 0 0 18px var(--amber); animation: vsPulse 1.2s ease-in-out infinite; }
+@keyframes vsPulse { 50% { transform: scale(1.15); } }
+.broul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.broul > div { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; padding: 14px 6px 12px; text-align: center; font-family: var(--display); font-size: clamp(.78rem, 2.4vw, 1.02rem); color: var(--muted); background: rgba(255,255,255,.03); transition: transform .12s, border-color .12s, color .12s, opacity .3s; }
+.broul > div::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--tc); }
+.broul > div.hi { color: var(--ink); border-color: var(--amber); transform: translateY(-3px) scale(1.05); background: color-mix(in srgb, var(--amber) 14%, transparent); }
+.broul.done > div:not(.hi) { opacity: .28; }
+.broul.done > div.hi { animation: bWin .7s cubic-bezier(.2,1.6,.4,1); box-shadow: 0 0 34px -6px var(--amber); color: var(--amber); }
+@keyframes bWin { 0% { transform: scale(1); } 45% { transform: translateY(-6px) scale(1.16); } 100% { transform: translateY(-3px) scale(1.05); } }
+.bdraw { font-family: var(--display); font-size: clamp(1.5rem, 6vw, 2.3rem); text-align: center; padding: 14px 0 4px; color: var(--amber); text-shadow: 0 0 24px color-mix(in srgb, var(--amber) 60%, transparent); min-height: 1.4em; }
+.bdraw.spin { color: var(--muted); text-shadow: none; font-size: 1rem; font-family: var(--ui); letter-spacing: .14em; text-transform: uppercase; }
+.bgo { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+.bgo .bgbar { flex: 1; height: 8px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
+.bgo .bgbar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--amber), var(--coral)); transform-origin: left; }
+.bvs, .bres { position: fixed; inset: 0; z-index: 25; display: grid; place-items: center; padding: 16px; background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--card1) 92%, transparent), rgba(5,2,12,.94)); }
+.bvs[hidden], .bres[hidden] { display: none; }
+.bvs-in { text-align: center; width: min(560px, 100%); }
+.bvs-in .bvsrow .av { width: 84px; height: 84px; font-size: 2.3rem; }
+.bvs-in .bvsrow .pl b { font-size: 1.3rem; }
+.bvs-in .bvsrow .vs { font-size: 2.6rem; }
+.bvs-in .tbl { font-family: var(--display); font-size: clamp(1.8rem, 7vw, 2.8rem); color: var(--amber); text-shadow: 0 0 30px var(--amber); margin: 4px 0; }
+.bvs-in small { display: block; color: var(--muted); letter-spacing: .16em; text-transform: uppercase; font-weight: 700; font-size: .8rem; }
+.bvs-in .cd { font-family: var(--display); font-size: clamp(4rem, 18vw, 7rem); color: var(--ink); line-height: 1; margin-top: 18px; text-shadow: 0 0 40px var(--glow, var(--amber)); }
+.bvs-in .cd.pop { animation: cdPop .9s ease-out; }
+@keyframes cdPop { 0% { transform: scale(1.8); opacity: 0; } 25% { transform: scale(1); opacity: 1; } 100% { transform: scale(.85); opacity: .6; } }
+.bres-card { width: min(520px, 100%); max-height: 100%; overflow: auto; border: 1px solid var(--amber); border-radius: 22px; padding: 22px 20px 18px; text-align: center; background: var(--card1); box-shadow: 0 0 80px -20px var(--amber); animation: bpopIn .5s cubic-bezier(.2,1.6,.4,1); }
+.bres-card.win { border-color: var(--teal); box-shadow: 0 0 90px -14px var(--teal); }
+.bres-card.lose { border-color: var(--coral); box-shadow: 0 0 80px -20px var(--coral); }
+.bres-card > small { display: block; color: var(--muted); letter-spacing: .16em; text-transform: uppercase; font-weight: 700; font-size: .8rem; }
+.bres-card h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2.2rem, 9vw, 3.4rem); margin: 6px 0 4px; color: var(--amber); }
+.bres-card.win h2 { color: var(--teal); text-shadow: 0 0 30px var(--teal); }
+.bres-card.lose h2 { color: var(--coral); }
+.bres-card .sub2 { color: var(--muted); margin: 0 0 14px; }
+.bres-tbl { width: 100%; border-collapse: collapse; margin: 4px 0 16px; font-variant-numeric: tabular-nums; }
+.bres-tbl th, .bres-tbl td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: right; }
+.bres-tbl th { color: var(--muted); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
+.bres-tbl td:first-child, .bres-tbl th:first-child { text-align: left; font-weight: 700; color: var(--ink); }
+.bres-tbl td.tot { font-family: var(--display); font-size: 1.15rem; }
+.bres-tbl tr.me td.tot { color: var(--teal); } .bres-tbl tr.op td.tot { color: var(--coral); }
+.bres-tbl tr.lead td:first-child::after { content: ' 👑'; }
+.bres-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.bres-wait { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); margin: 0 0 12px; }
+.bres-wait .ring { width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--amber); animation: bspin .9s linear infinite; }
+.bconf { position: fixed; top: -12px; width: 9px; height: 14px; z-index: 26; pointer-events: none; animation: bconf linear forwards; }
+@keyframes bconf { to { transform: translateY(110vh) rotate(720deg); } }
+.tabs button.livehot { color: #ff3b4a !important; }
+.tabs button.livehot svg { animation: liveBlink 1.1s ease-in-out infinite; }
+.tabs button.livehot .lvn { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: #ff3b4a; color: #fff; font-size: .7rem; font-weight: 800; margin-left: 2px; }
+@keyframes liveBlink { 50% { opacity: .35; } }
 .bsearch { display: flex; align-items: center; gap: 12px; }
 .bsearch .ring { width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--amber); animation: bspin .9s linear infinite; flex: none; }
 @keyframes bspin { to { transform: rotate(360deg); } }
@@ -431,6 +483,8 @@ details.raw summary { cursor: pointer; font-weight: 700; }
     <div class="pill battle" id="battlePill" hidden></div>
   </div>
   <div class="bpop" id="bpop" hidden></div>
+  <div class="bvs" id="bvs" hidden></div>
+  <div class="bres" id="bres" hidden></div>
   <div id="msg"></div>
   <div class="livepill" id="livePill" hidden></div>
   <div class="liveresult" id="liveResult" hidden><small>Endergebnis</small><b id="lrWho"></b><div class="lrscore" id="lrScore"></div><small id="lrInfo"></small><div class="lrbtns"><button id="lrOk" class="btn-primary">Weiter zuschauen</button><button id="lrBack">Zur Liste</button></div></div>
@@ -1934,11 +1988,13 @@ function gameOver() {
   sayLater('MATCH ' + String(m).padStart(2, '0'), 2400, 2, false);
   const hit = m === mine;
   if (hit) { S.credits++; setTimeout(() => voice('Freispiel!'), 4400); sayLater('MATCH! FREISPIEL', 4400, 2.2, false); setTimeout(() => jingle([1047, 1319, 1568]), 4400); }
-  setTimeout(() => {
+  const fin = () => {
     msgEl.textContent = '';
     if (S.score > (hiscores[4]?.s || 0)) openEntry();
-    else { voice('Spiel vorbei'); openMenu('home'); BATTLE_END = null; }
-  }, hit ? 6800 : 4600);
+    else { if (!BATTLE_END) voice('Spiel vorbei'); openMenu('home'); BATTLE_END = null; if (BRES.again) { BRES.again = false; battleQueueStart(); } }
+  };
+  if (BATTLE_END) { const B = BATTLE_END; setTimeout(() => { BRES.after = fin; bresShow(B); }, 1800); }
+  else setTimeout(fin, hit ? 6800 : 4600);
 }
 
 function launch() {
@@ -2080,6 +2136,7 @@ function liveLobbyMsg(ev, p) {
   if (ev === 'who' && LIVE.mode === 'send') { LIVE.lastAnn = performance.now(); rtSend(LOBBY, 'ann', liveAnn()); return; }
   if (ev === 'ann' && typeof p.c === 'string' && p.c !== LIVE.code) { LIVE.games.set(p.c, Object.assign({}, p, { seen: performance.now() })); }
   else if (ev === 'gone' && typeof p.c === 'string') LIVE.games.delete(p.c);
+  liveBadge();
   if (menuOpen() && menuTab === 'live') renderLive();
 }
 function liveLobbyOpen() {
@@ -2088,7 +2145,17 @@ function liveLobbyOpen() {
   rtJoin(LOBBY, liveLobbyMsg, () => { rtSend(LOBBY, 'who', {}); if (LIVE.mode === 'send') rtSend(LOBBY, 'ann', liveAnn()); });
   if (rtOn(LOBBY)) rtSend(LOBBY, 'who', {});
 }
-function liveLobbyClose() { LIVE.lobby = false; if (LIVE.mode !== 'send') rtLeave(LOBBY); }
+function liveLobbyClose() { LIVE.lobby = false; }
+function liveBadge() {
+  const now = performance.now();
+  for (const [c, g] of LIVE.games) if (now - g.seen > 13000) LIVE.games.delete(c);
+  const n = [...LIVE.games.values()].filter(g => g.st !== 'over').length;
+  document.querySelectorAll('.tabs [data-tab="live"]').forEach(b => {
+    b.classList.toggle('livehot', n > 0);
+    let c = b.querySelector('.lvn'); if (n > 0) { if (!c) { c = document.createElement('span'); c.className = 'lvn'; b.appendChild(c); } c.textContent = n; } else if (c) c.remove();
+    b.title = n ? (n === 1 ? '1 Spieler ist gerade live' : n + ' Spieler sind gerade live') : '';
+  });
+}
 const ST_TXT = { play: 'spielt gerade', pause: 'Pause', over: 'zwischen zwei Spielen', entry: 'trägt sich in die Bestenliste ein' };
 const TBL_NAME = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch' };
 function renderLive() {
@@ -2194,7 +2261,9 @@ function liveInit() {
   if (!LIVE_OK) { document.querySelectorAll('[data-tab="live"]').forEach(b => b.hidden = true); return; }
   if (VIEW) { liveViewStart(); return; }
   liveSendStart();
-  setInterval(() => { if (menuOpen() && menuTab === 'live') renderLive(); }, 2000);
+  // Lobby immer mithören, damit der Live-Reiter rot wird, sobald jemand spielt
+  rtJoin(LOBBY, liveLobbyMsg, () => { rtSend(LOBBY, 'who', {}); if (LIVE.mode === 'send') rtSend(LOBBY, 'ann', liveAnn()); });
+  setInterval(() => { liveBadge(); if (menuOpen() && menuTab === 'live') renderLive(); }, 2000);
 }
 
 // ---------- Premium: Tisch Bühnenbrand kostet 5 € (PayPal.me + Freischalt-Code) ----------
@@ -2424,6 +2493,10 @@ function showTab(tab) {
   renderFoot();
 }
 function tile(label, value, sub = '') { return `<div class="tile"><span>${label}</span><b>${value}</b>${sub ? `<small>${sub}</small>` : ''}</div>`; }
+function tablesHTML() {
+  return `<h3 class="sec">Tisch wählen</h3><div class="tables" role="group" aria-label="Tisch wählen">${[['nachtfalter', 'Nachtfalter', 'Neon-Nacht, Trichter, Acryl-Rampe, Falter'], ['tiefsee', 'Tiefsee', 'Messing-U-Boot, Drehscheibe, Wal, Korkenzieher'], ['supernova', 'Supernova', 'Zwei Ebenen, 6 Flipper, Magnete, Lift, Schild'], ['buehnenbrand', 'Bühnenbrand', 'Rock-Konzert, Drahtrampen, Holzkiste, Bühne' + (premiumLocked() ? ' · Premium ' + PREMIUM.price : '')], ['goldrausch', 'Goldrausch', 'Wilder Westen, Dampflok, Duell, Dynamit, Lore · Neu']].map(([id, n, d]) =>
+      `<button class="tablecard tc-${id}${id === TABLE_ID ? ' on' : ''}" data-table="${id}" aria-pressed="${id === TABLE_ID}"><i></i><b>${n}</b><span>${d}</span></button>`).join('')}</div>`;
+}
 function renderHome() {
   const st = menuState(), avg = LIFE.games ? LIFE.total / LIFE.games : 0;
   let h = '';
@@ -2438,8 +2511,7 @@ function renderHome() {
       <p>Ein Wal schluckt deine Kugeln, eine Drehscheibe wirbelt sie herum und der Korkenzieher schraubt sie zurück. Schaffe alle vier Modi für den Leviathan.</p></div>`
       : `<div class="hero"><p class="eyebrow">Tisch Nachtfalter · 5 Level · 4 Modi · Trichterbahn</p><h2>Bereit für die Nacht?</h2>
       <p>Drei Kugeln, ein Ziel pro Level und ein Trichter, der alles verändert. Schaffe alle vier Modi für die Mondnacht.</p></div>`;
-    h += `<h3 class="sec">Tisch wählen</h3><div class="tables" role="group" aria-label="Tisch wählen">${[['nachtfalter', 'Nachtfalter', 'Neon-Nacht, Trichter, Acryl-Rampe, Falter'], ['tiefsee', 'Tiefsee', 'Messing-U-Boot, Drehscheibe, Wal, Korkenzieher'], ['supernova', 'Supernova', 'Zwei Ebenen, 6 Flipper, Magnete, Lift, Schild'], ['buehnenbrand', 'Bühnenbrand', 'Rock-Konzert, Drahtrampen, Holzkiste, Bühne' + (premiumLocked() ? ' · Premium ' + PREMIUM.price : '')], ['goldrausch', 'Goldrausch', 'Wilder Westen, Dampflok, Duell, Dynamit, Lore · Neu']].map(([id, n, d]) =>
-      `<button class="tablecard tc-${id}${id === TABLE_ID ? ' on' : ''}" data-table="${id}" aria-pressed="${id === TABLE_ID}"><i></i><b>${n}</b><span>${d}</span></button>`).join('')}</div>`
+    h += tablesHTML()
       + `<h3 class="sec">Deine Werte auf diesem Tisch</h3><div class="tiles">${tile('Rekord', fmt(Math.max(best(), LIFE.best)))}${tile('Gespielte Spiele', fmt(LIFE.games))}${tile('Durchschnitt', LIFE.games ? fmt(avg) : '–')}${tile('Spielzeit', LIFE.games ? fmtTime(LIFE.time) : '–')}</div>${dailyCard()}${cloudNote()}`;
   } else if (st === 'pause') {
     const mode = S.mode ? MODES[S.mode.i].name + ' · ' + Math.ceil(S.mode.t) + ' s' : S.wizard ? WIZ : S.multiball ? 'Multiball' : 'kein Modus';
@@ -2458,16 +2530,18 @@ function renderHome() {
     const cmp = LIFE.games > 1 ? `<span class="delta ${diff >= 0 ? 'up' : 'down'}">${diff >= 0 ? '▲' : '▼'} ${Math.abs(Math.round(diff * 100))} %</span> gegenüber deinem bisherigen Schnitt` : 'Dein erstes gewertetes Spiel';
     h = `<div class="hero"><p class="eyebrow">${g.score >= LIFE.best && LIFE.games > 1 ? 'Neuer persönlicher Rekord' : rank ? 'Platz ' + rank + ' in der Bestenliste' : 'Spielende'}</p><h2>Game Over</h2></div>
       <div class="bigscore">${fmt(g.score)}</div><p class="hint" style="text-align:left">${cmp}</p>
+      <div id="battleBox" style="margin-top:28px"></div>${tablesHTML()}<h3 class="sec">Dein Spiel</h3>
       <div class="tiles">${tile('Spieldauer', fmtTime(g.dur))}${tile('Höchstes Level', g.levelMax)}${tile('Beste Combo', g.comboMax > 1 ? '×' + g.comboMax : '–')}${tile('Multibälle', g.multiballs)}${tile('Erfolge', ACHS.filter(([k]) => ACH[k]).length + ' / ' + ACHS.length)}</div>
       <div class="chips">${STAT_KEYS.map(([k, l]) => `<span class="chip">${l} <b>${fmt(g[k])}</b></span>`).join('')}</div>`;
   }
   if (T4 && !premiumOk && st !== 'entry') h = premiumCard() + h;
   if (BATTLE && !BATTLE.running && st !== 'entry' && st !== 'pause') h = `<div class="bcard hot" style="margin:0 0 16px"><h3>⚔ Battle gegen ${esc(BATTLE.oname)}</h3><p>Ausgeloster Tisch: <b>${esc(TBL_NAME[BATTLE.tbl])}</b>. Drei Kugeln, nach jeder siehst du den Zwischenstand. Tippe auf „Battle starten“.</p></div>` + h;
+  if (st === 'over' && (!ACC_OK || VIEW)) h = h.replace('<div id="battleBox" style="margin-top:28px"></div>', '');
   if (st === 'start') {
     const k1 = h.indexOf('<div class="hero">'), k2 = h.indexOf('<h3 class="sec">Tisch wählen</h3>'), k3 = h.indexOf('<h3 class="sec">Deine Werte auf diesem Tisch</h3>');
     if (k1 >= 0 && k2 > k1 && k3 > k2) h = h.slice(0, k1) + (ACC_OK && !VIEW ? '<div id="battleBox"></div>' : '') + h.slice(k2, k3) + '<div style="margin-top:22px">' + h.slice(k1, k2) + '</div>' + h.slice(k3);
     else if (ACC_OK && !VIEW) h = '<div id="battleBox"></div>' + h;
-  } else if (ACC_OK && !VIEW && st === 'over') h += '<div id="battleBox"></div>';
+  }
   $('paneHome').innerHTML = h; premiumWire(); renderBattle();
   $('paneHome').querySelectorAll('[data-table]').forEach(b => b.addEventListener('click', () => switchTable(b.dataset.table)));
   if (st === 'entry') {
@@ -2580,7 +2654,7 @@ async function battleBoot() {
     try {
       const d = await rpc('battle_get', { p_token: ACC.token, p_id: pend.id });
       if (BATTLE && BATTLE.running) return;
-      if (d && !d.run && d.me.length === 0 && d.tbl === TABLE_ID) { BATTLE = { id: d.id, tbl: d.tbl, oname: d.oname, me: [], opp: d.opp || [], oleft: !!d.oleft, running: false }; battlePill(); setTimeout(() => { if (BATTLE && !BATTLE.running && S.over && !S.entry) newGame(); }, 1500); }
+      if (d && !d.run && d.me.length === 0 && d.tbl === TABLE_ID) { BATTLE = { id: d.id, tbl: d.tbl, oname: d.oname, me: [], opp: d.opp || [], oleft: !!d.oleft, running: false }; battlePill(); setTimeout(() => { if (BATTLE && !BATTLE.running && S.over && !S.entry) battleIntro(); }, 300); }
       else if (d && d.tbl !== TABLE_ID && !d.run) { BSWITCH = true; ss.set('flipper-bswitch', d.id); switchTable(d.tbl); return; }
       else { bset('flipper-battle', null); BATTLE = null; battlePill(); }
       if (menuOpen() && S.over) showTab(menuTab || 'home');
@@ -2611,17 +2685,12 @@ async function battleBallDone(n, score) {
   const o = B.opp, oTxt = o.length >= n ? fmt(o[n - 1]) : o.length ? fmt(lastOf(o)) : '–', oNote = o.length >= n ? 'nach Kugel ' + n : o.length ? 'nach Kugel ' + o.length : 'noch nicht gespielt';
   const lead = o.length >= n ? (score > o[n - 1] ? 'Du führst!' : score < o[n - 1] ? esc(B.oname) + ' führt' : 'Gleichstand') : '';
   if (n < 3) bpop(`<small>Zwischenstand · Kugel ${n} von 3</small><div class="bp-row"><span>Du</span><b>${fmt(score)}</b></div><div class="bp-row opp"><span>${esc(B.oname)} <em>${oNote}</em></span><b>${oTxt}</b></div>${lead ? `<div class="bp-head">${lead}</div>` : ''}`);
-  if (n >= 3) { B.running = false; bset('flipper-battle-run', null); BATTLE_END = B; BATTLE = null; BINBOX = null; }
+  if (n >= 3) { B.running = false; bset('flipper-battle-run', null); BATTLE_END = B; BATTLE = null; BINBOX = null; B.score3 = Math.floor(score); }
   let d = null;
   try { d = await rpc('battle_ball', { p_token: ACC.token, p_id: B.id, p_ball: n, p_score: Math.min(999999999, Math.floor(score)) }); } catch (e) {}
   if (d) { B.opp = d.opp || B.opp; battlePill(); }
   if (n >= 3) {
-    const op = B.opp, done = op.length === 3, fin = Math.floor(score);
-    const oleft = !!(d ? d.oleft : B.oleft), done2 = done || oleft;
-    const head = oleft ? 'GEWONNEN!' : done ? (fin > op[2] ? 'GEWONNEN!' : fin < op[2] ? 'Verloren' : 'Unentschieden') : 'Warte auf ' + esc(B.oname);
-    bpop(`<small>Battle beendet</small><div class="bp-head">${head}</div><div class="bp-row"><span>Du</span><b>${fmt(fin)}</b></div><div class="bp-row opp"><span>${esc(B.oname)}${oleft ? ' <em>rausgegangen</em>' : done ? '' : ' <em>spielt noch</em>'}</span><b>${op.length ? fmt(lastOf(op)) : '–'}</b></div>${done2 ? '' : '<small style="margin-top:8px">Das Ergebnis kommt ins Spiele-Postfach</small>'}`, 5.5);
-    if (oleft) { voice('Gewonnen!'); jingle([523, 659, 784, 1047, 1319], 90); }
-    else if (done) { if (fin > op[2]) { voice('Gewonnen!'); jingle([523, 659, 784, 1047, 1319], 90); } else voice(fin < op[2] ? 'Verloren' : 'Unentschieden'); }
+    if (d) { B.oleft = !!d.oleft; }
     $('battlePill').hidden = true;
   }
 }
@@ -2674,7 +2743,7 @@ function battleGo(m) {
   clearTimeout(bcdT);
   if (m.tbl !== TABLE_ID) { BSWITCH = true; ss.set('flipper-bswitch', m.id); switchTable(m.tbl); return; }
   BATTLE = { id: m.id, tbl: m.tbl, oname: m.oname, me: [], opp: m.opp || [], running: false }; battlePill();
-  newGame();
+  battleIntro();
 }
 function renderBattleSearch() {
   const el = $('bSearch'); if (!el) return;
@@ -2719,7 +2788,11 @@ function renderBattle(fromLoad) {
   if (BATTLE && !BATTLE.running) h += `<div class="bcard hot"><h3>Gleich geht's los: ${esc(TBL_NAME[BATTLE.tbl])}</h3><p>Dein Battle gegen <b>${esc(BATTLE.oname)}</b> startet sofort. Drei Kugeln, es zählt die Gesamtpunktzahl.</p><button class="btn-primary" id="bStartNow">Battle starten</button></div>`;
   else if (BQ.found) {
     const f = BQ.found;
-    h += `<div class="bcard hot"><h3>Gegner gefunden: ${esc(f.oname)}</h3><p>Der Tisch wird ausgelost … danach startet das Battle automatisch.</p><div class="bdraw spin" id="bDraw">…</div><button class="btn-primary" id="bGo" hidden>Los geht's</button></div>`;
+    const dr = drawState(f);
+    h += `<div class="bcard hot"><h3 style="text-align:center">Gegner gefunden!</h3>${vsRow(ACC.name, f.oname)}
+      <div class="broul${dr.done ? ' done' : ''}" id="bRoul">${BTABLES.map((t, i) => `<div class="tc-${t}${i === dr.i ? ' hi' : ''}">${esc(TBL_NAME[t])}</div>`).join('')}</div>
+      <div class="bdraw${dr.done ? '' : ' spin'}" id="bDraw">${dr.done ? esc(TBL_NAME[f.tbl]) : 'Tisch wird ausgelost …'}</div>
+      <div class="bgo" id="bGoRow"${dr.done ? '' : ' hidden'}><div class="bgbar"><i id="bBar"></i></div><button class="btn-primary" id="bGo">Los geht's</button></div></div>`;
   } else if (BQ.on) h += `<div class="bcard hot" id="bSearch"><div class="bsearch"><span class="ring" aria-hidden="true"></span><div><h3>Suche Gegner …</h3><p class="bq-t" style="margin:0">Suche läuft</p></div></div><p style="margin:12px 0 0">Lass das Menü offen. Sobald jemand anderes ebenfalls sucht, geht es los.</p><button id="bCancel" style="margin-top:12px">Abbrechen</button></div>`;
   else h += `<div class="bcard"><h3>Neues Battle</h3><p>Ihr spielt denselben ausgelosten Tisch mit je 3 Kugeln, nach jeder Kugel siehst du den Zwischenstand. Wer die App während des Battles verlässt, verliert.</p><div class="bqrow"><button class="btn-primary" id="bQueue">Gegner suchen</button><span class="bcount" id="bCount">${bstatsText()}</span></div></div>`;
   const B = BINBOX;
@@ -2734,28 +2807,134 @@ function renderBattle(fromLoad) {
   el.innerHTML = h;
   const on = (id, fn) => { const b = $(id); if (b) b.onclick = fn; };
   on('bLogout', accLogout); on('bQueue', battleQueueStart); on('bCancel', battleQueueStop);
-  on('bStartNow', () => newGame());
-  if (BQ.found) battleDrawAnim();
+  on('bStartNow', () => battleIntro());
+  on('bGo', () => { if (BQ.found) battleGo(BQ.found); });
+  if (BQ.found) battleDrawTick();
   renderBattleSearch();
   if (!fromLoad) { loadInbox(!B); loadBstats(); }
 }
 let bcdT = 0;
-function battleCountdown(f) {
-  if (f.cd == null) f.cd = 10;
-  const g = $('bGo'); if (g) g.textContent = "Los geht's (" + f.cd + ')';
-  clearTimeout(bcdT);
-  bcdT = setTimeout(() => { if (BQ.found !== f) return; f.cd--; if (f.cd <= 0) battleGo(f); else battleCountdown(f); }, 1000);
+const initial = n => esc(((n || '?').trim()[0] || '?').toUpperCase());
+function vsRow(a, b) { return `<div class="bvsrow"><div class="pl"><span class="av">${initial(a)}</span><b>${esc(a || 'Du')}</b></div><span class="vs">VS</span><div class="pl o"><span class="av">${initial(b)}</span><b>${esc(b || 'Gegner')}</b></div></div>`; }
+// Auslosung: feste Abfolge ab dem Fund, damit Neuzeichnen des Menüs nichts kaputt macht
+const DRAW_CD = 10;
+function drawPlan(f) {
+  if (f.plan) return f.plan;
+  const target = Math.max(0, BTABLES.indexOf(f.tbl)), steps = [];
+  let t = 0, d = 70, k = Math.floor(Math.random() * 4);
+  const total = 4 * 5 + ((target - k + 4 * 5) % 4);   // ein paar Runden, landet genau auf dem Tisch
+  for (let n = 0; n <= total; n++) { steps.push({ t, i: (k + n) % 4 }); t += d; d = Math.min(520, d * 1.105); }
+  f.plan = { t0: Date.now(), steps, end: t };
+  return f.plan;
 }
-function battleDrawAnim() {
-  const f = BQ.found, el = $('bDraw'); if (!el) return;
-  const fin = () => { el.textContent = TBL_NAME[f.tbl] || f.tbl; el.classList.remove('spin'); const g = $('bGo'); g.hidden = false; g.onclick = () => battleGo(f); battleCountdown(f); };
-  if (BQ.drawn) { fin(); return; }
-  BQ.drawn = true; let k = 0, delay = 60;
-  const stepA = () => { if (!$('bDraw')) return; el.textContent = TBL_NAME[BTABLES[k++ % BTABLES.length]]; tone(500 + (k % 4) * 120, .04, 'square', .025); delay *= 1.13; if (delay < 420) setTimeout(stepA, delay); else { fin(); jingle([523, 784, 1047], 90); } };
-  stepA();
+function drawState(f) {
+  const p = drawPlan(f), el = Date.now() - p.t0;
+  let n = 0; while (n + 1 < p.steps.length && p.steps[n + 1].t <= el) n++;
+  const done = n === p.steps.length - 1 && el >= p.steps[n].t + 350;
+  return { i: p.steps[n].i, n, done, el, goAt: p.t0 + p.steps[p.steps.length - 1].t + 350 + DRAW_CD * 1000 };
+}
+let drawLastN = -1;
+function battleDrawTick() {
+  clearTimeout(bcdT);
+  const f = BQ.found; if (!f) return;
+  const d = drawState(f), roul = $('bRoul');
+  if (roul) {
+    [...roul.children].forEach((c, i) => c.classList.toggle('hi', i === d.i));
+    if (d.n !== drawLastN) { drawLastN = d.n; if (!d.done) tone(500 + (d.i % 4) * 120, .04, 'square', .025); }
+    if (d.done && !roul.classList.contains('done')) {
+      roul.classList.add('done'); const dr = $('bDraw'); dr.classList.remove('spin'); dr.textContent = TBL_NAME[f.tbl] || f.tbl;
+      $('bGoRow').hidden = false; if (!f.chimed) { f.chimed = true; jingle([523, 784, 1047], 90); }
+    }
+    const left = Math.max(0, d.goAt - Date.now()), g = $('bGo'), bar = $('bBar');
+    if (d.done && g) g.textContent = "Los geht's (" + Math.ceil(left / 1000) + ')';
+    if (d.done && bar) bar.style.transform = 'scaleX(' + (left / (DRAW_CD * 1000)).toFixed(3) + ')';
+  }
+  if (d.done && Date.now() >= d.goAt) { battleGo(f); return; }
+  bcdT = setTimeout(battleDrawTick, d.done ? 100 : 30);
+}
+// Großer Start-Bildschirm vor dem Battle: Namen, Tisch, 3-2-1
+let bvsT = 0;
+function battleIntro() {
+  const B = BATTLE; if (!B || B.running) return;
+  clearTimeout(bvsT);
+  if (!$('menu').hidden) $('menu').hidden = true;
+  const el = $('bvs');
+  el.innerHTML = `<div class="bvs-in"><small>⚔ Battle · 3 Kugeln</small>${vsRow(ACC.name, B.oname)}<small>Tisch</small><div class="tbl">${esc(TBL_NAME[B.tbl] || B.tbl)}</div><div class="cd" id="bvsCd"></div></div>`;
+  el.hidden = false;
+  let n = 3;
+  const step = () => {
+    const c = $('bvsCd'); if (!c || el.hidden) return;
+    c.textContent = n > 0 ? n : 'LOS!'; c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
+    if (n > 0) { tone(n === 1 ? 660 : 520, .12, 'square', .05); n--; bvsT = setTimeout(step, 1000); }
+    else { jingle([523, 784, 1047], 70); bvsT = setTimeout(() => { el.hidden = true; if (BATTLE && !BATTLE.running && !S.entry) { S.over = true; newGame(); } }, 650); }
+  };
+  voice('Battle gegen ' + B.oname + '!');
+  bvsT = setTimeout(step, 1600);
+}
+// Ergebnis-Bildschirm nach dem Battle
+const BRES = { b: null, after: null, poll: 0, said: '' };
+function bresResult(b) {
+  const m = b.me || [], o = b.opp || [], fin = lastOf(m);
+  if (b.left && b.oleft) return 'draw';
+  if (b.left) return 'lose';
+  if (b.oleft) return 'win';
+  if (m.length < 3 || o.length < 3) return 'wait';
+  return fin > o[2] ? 'win' : fin < o[2] ? 'lose' : 'draw';
+}
+function bresRender() {
+  const b = BRES.b; if (!b) return;
+  const r = bresResult(b), m = b.me || [], o = b.opp || [];
+  const head = { win: 'Gewonnen!', lose: 'Verloren', draw: 'Unentschieden', wait: 'Warte auf ' + esc(b.oname) }[r];
+  const sub = r === 'win' ? (b.oleft ? esc(b.oname) + ' ist rausgegangen. Der Sieg gehört dir.' : 'Stark gespielt, du hast ' + esc(b.oname) + ' geschlagen.')
+    : r === 'lose' ? (b.left ? 'Du bist rausgegangen.' : esc(b.oname) + ' war diesmal besser. Revanche?')
+    : r === 'draw' ? 'Punktgleich, das gibt es selten.' : '';
+  const cell = (a, i) => a.length > i ? fmt(a[i]) : '–';
+  const mt = lastOf(m), ot = lastOf(o);
+  const row = (cls, name, a, lead) => `<tr class="${cls}${lead ? ' lead' : ''}"><td>${esc(name)}</td><td>${cell(a, 0)}</td><td>${cell(a, 1)}</td><td class="tot">${a.length ? fmt(lastOf(a)) : '–'}</td></tr>`;
+  $('bres').innerHTML = `<div class="bres-card ${r}"><small>⚔ Battle · ${esc(TBL_NAME[b.tbl] || b.tbl)}</small><h2>${head}</h2>
+    ${sub ? `<p class="sub2">${sub}</p>` : `<p class="bres-wait"><span class="ring"></span>${esc(b.oname)} spielt noch${o.length ? ' · Kugel ' + Math.min(3, o.length + 1) + ' von 3' : ''}</p>`}
+    <table class="bres-tbl"><thead><tr><th></th><th>Kugel 1</th><th>Kugel 2</th><th>Gesamt</th></tr></thead><tbody>
+    ${row('me', ACC.name || 'Du', m, r !== 'wait' && mt > ot)}${row('op', b.oname + (b.oleft ? ' (raus)' : ''), o, r !== 'wait' && ot > mt)}</tbody></table>
+    ${r === 'wait' ? '<p class="sub2" style="font-size:.9rem">Du kannst schon weiter, das Ergebnis landet im Spiele-Postfach.</p>' : ''}
+    <div class="bres-btns"><button class="btn-primary" id="bresAgain">Neues Battle</button><button id="bresOk">Weiter</button></div></div>`;
+  $('bresOk').onclick = () => bresClose(false);
+  $('bresAgain').onclick = () => bresClose(true);
+  if (r !== 'wait' && BRES.said !== r) {
+    BRES.said = r;
+    if (r === 'win') { voice('Gewonnen!'); jingle([523, 659, 784, 1047, 1319], 90); confetti(); }
+    else voice(r === 'lose' ? 'Verloren' : 'Unentschieden');
+  }
+}
+function confetti() {
+  const cols = ['#ffb347', '#4fd6e0', '#ff5d73', '#c77dff', '#ffd23f'];
+  for (let i = 0; i < 70; i++) {
+    const c = document.createElement('i'); c.className = 'bconf';
+    c.style.left = (Math.random() * 100) + 'vw'; c.style.background = cols[i % cols.length];
+    c.style.animationDuration = (2.2 + Math.random() * 2) + 's'; c.style.animationDelay = (Math.random() * .8) + 's';
+    document.body.appendChild(c); setTimeout(() => c.remove(), 5200);
+  }
+}
+function bresShow(B) {
+  BRES.b = { id: B.id, tbl: B.tbl, oname: B.oname, me: B.me.slice(), opp: (B.opp || []).slice(), oleft: !!B.oleft, left: false };
+  BRES.said = ''; $('menu').hidden = true; $('bres').hidden = false; bresRender();
+  clearInterval(BRES.poll);
+  const once = async () => {
+    if ($('bres').hidden || !BRES.b) { clearInterval(BRES.poll); return; }
+    if (bresResult(BRES.b) !== 'wait' || document.hidden) return;
+    try { const d = await rpc('battle_get', { p_token: ACC.token, p_id: BRES.b.id }); if (d && BRES.b) { const ch = (d.opp || []).length !== BRES.b.opp.length || !!d.oleft !== BRES.b.oleft; Object.assign(BRES.b, { opp: d.opp || [], oleft: !!d.oleft, left: !!d.left, me: d.me && d.me.length ? d.me : BRES.b.me }); if (ch) bresRender(); } } catch (e) {}
+  };
+  once(); BRES.poll = setInterval(once, 4000);
+}
+function bresClose(again) {
+  clearInterval(BRES.poll); $('bres').hidden = true; BRES.b = null; BINBOX = null;
+  const after = BRES.after; BRES.after = null;
+  if (after && !again) { after(); return; }
+  if (after && again && S.score > (hiscores[4]?.s || 0)) { BRES.again = true; after(); return; }
+  BATTLE_END = null; openMenu('home');
+  if (again) battleQueueStart();
 }
 
-function primaryAction() { const st = menuState(); if (st === 'entry') entryOk(); else if (st === 'pause') closeMenu(); else newGame(); }
+function primaryAction() { const st = menuState(); if (st === 'entry') entryOk(); else if (st === 'pause') closeMenu(); else if (BATTLE && !BATTLE.running) battleIntro(); else newGame(); }
 
 // Balkendiagramm der letzten Spiele: eine Reihe, eine Farbe, Rekord hervorgehoben
 function niceMax(v) { if (v <= 0) return 1; const e = Math.pow(10, Math.floor(Math.log10(v))), f = v / e; return (f <= 1 ? 1 : f <= 1.5 ? 1.5 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * e; }
@@ -5162,6 +5341,8 @@ const keyMap = { ArrowLeft: 0, KeyA: 0, ShiftLeft: 0, ArrowRight: 1, KeyD: 1, Sh
 const plungeKeys = ['Space', 'ArrowDown', 'Enter'];
 addEventListener('keydown', e => {
   if (!$('acct').hidden) return;
+  if (!$('bvs').hidden) { e.preventDefault(); return; }
+  if (!$('bres').hidden) { if ((e.code === 'Enter' || e.code === 'Space') && !e.repeat && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); bresClose(false); } return; }
   if (menuOpen() && !S.entry) {
     if ((e.code === 'Escape' || e.code === 'KeyP') && !e.repeat && menuState() === 'pause') { e.preventDefault(); closeMenu(); return; }
     if ((e.code === 'Space' || e.code === 'Enter') && !e.repeat) {
