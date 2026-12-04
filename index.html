@@ -4415,6 +4415,7 @@ function syncJaguar(dt) {
     if (showT > 0) { showT -= dt; allLamps.forEach((m, i) => { m.material.emissiveIntensity = Math.max(m.material.emissiveIntensity, Math.max(0, Math.sin(now / 55 - i * .9)) * 3); }); }
   }
 }
+if (T2) { buildTiefsee(); buildTiefseeExtras(); }
 if (T3) buildJaguar();
 // ---------- Bühnenbrand: Drahtrampe, Bühne mit Schlagzeug, Licht-Traverse, Scheinwerfer, Pyro ----------
 let stage4 = null;
