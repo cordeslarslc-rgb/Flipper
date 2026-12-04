@@ -3490,6 +3490,13 @@ async function profileOpen(pid, name) {
       o.g += a.g | 0; o.time += a.time || 0; o.total += a.total || 0; o.hs = Math.max(o.hs, a.hs || 0); o.lv = Math.max(o.lv, a.lv | 0); if (a.bg && (!o.bg || a.bg.s > o.bg.s)) o.bg = a.bg;
       for (const k in (a.sums || {})) o.sums[k] = (o.sums[k] || 0) + (+a.sums[k] || 0); }
   }
+  // Bestenliste ist maßgeblich: Rekorde aus älteren Versionen oder von anderen Geräten stehen dort, auch wenn das Profil sie nicht kennt
+  try { const HN = Object.fromEntries(Object.entries(HALL_OF).map(([k, v]) => [v, k]));
+    const r = await fetch(ONLINE.url + '/rest/v1/bestenliste?select=tbl,s,lv' + (HALL_AT ? ',at' : '') + '&player=eq.' + encodeURIComponent(pid), { headers: webHeaders() });
+    if (r.ok) for (const row of await r.json()) { const tb = HN[row.tbl]; if (!tb || !(row.s > 0)) continue; const o = T[tb] || (T[tb] = { g: 0, time: 0, total: 0, hs: 0, lv: 0, sums: {} });
+      if (row.s > o.hs) { o.hs = row.s; o.lv = Math.max(o.lv, row.lv | 0); if (!o.bg || o.bg.s < row.s) o.bg = { s: row.s, d: row.at || '', lv: row.lv | 0 }; } }
+  } catch (e) {}
+  if (v.hidden) return;
   const devs = list.length, w = fmtWhen(seenMax ? new Date(seenMax).toISOString() : p.seen);
   const seen = w === null ? '<p class="pv-seen on">Gerade online</p>' : `<p class="pv-seen">${esc(w)}</p>`;
   const nm = cleanName(p.n) || name;
