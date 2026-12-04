@@ -2859,6 +2859,14 @@ async function battleBallDone(n, score) {
     $('battlePill').hidden = true;
   }
 }
+// Herzschlag: solange ein Battle offen ist, alle 8 s ein Lebenszeichen. Schließt jemand die App, ohne dass sie sich
+// abmelden kann (iPhone wischt sie weg), sieht der Server nach 45 s kein Lebenszeichen mehr und wertet das als rausgegangen.
+function battlePing() {
+  if (document.hidden || !ACC.token) return;
+  const id = (BATTLE && BATTLE.id) || (BQ.found && BQ.found.id) || (BQ.pend && BQ.pend.id);
+  if (id) rpc('battle_ping', { p_token: ACC.token, p_id: id }).catch(() => {});
+}
+setInterval(battlePing, 8000);
 // Während des Spiels: Gegner-Stand nachladen
 setInterval(async () => {
   if (!BATTLE || !BATTLE.running || document.hidden || !ACC.token) return;
@@ -2876,7 +2884,7 @@ async function battleQueuePoll() {
   try {
     const d = await rpc('battle_join', { p_token: ACC.token });
     if (d && d.id && Date.now() - BQ.t0 < 3000) { clearInterval(BQ.timer); const f = d; BQ.pend = f; setTimeout(() => { if (BQ.pend !== f) return; BQ.pend = null; if (!BQ.on) return; BQ.on = false; BQ.found = f; BQ.drawn = false; BINBOX = null; voice('Gegner gefunden!'); jingle([392, 523, 659, 784], 90); if (menuOpen() && menuTab === 'home') renderBattle(); else if (menuOpen()) showTab('home'); else if (!S.entry) openMenu('home'); }, 3000 - (Date.now() - BQ.t0)); }
-    else if (d && d.id) { BQ.on = false; clearInterval(BQ.timer); BQ.found = d; BQ.drawn = false; BINBOX = null; voice('Gegner gefunden!'); jingle([392, 523, 659, 784], 90);
+    else if (d && d.id) { BQ.on = false; clearInterval(BQ.timer); BQ.found = d; BQ.drawn = false; BINBOX = null; setTimeout(battlePing, 300); voice('Gegner gefunden!'); jingle([392, 523, 659, 784], 90);
       if (menuOpen() && menuTab === 'home') renderBattle(); else if (menuOpen()) showTab('home'); else if (!S.entry) openMenu('home'); }
     else if (d) BQ.waiting = d.waiting || 0;
   } catch (e) { if (e.code === 'NO_SQL') { BQ.on = false; clearInterval(BQ.timer); } }
