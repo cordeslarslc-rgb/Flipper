@@ -334,6 +334,8 @@ details.raw summary { cursor: pointer; font-weight: 700; }
 @media (max-width: 560px) {
   .menu-card { width: 100%; height: 100%; max-height: 100%; border-radius: 0; border: 0; box-shadow: none; }
   html, body { background: color-mix(in srgb, var(--card2) 94%, black); }
+  .menu-card { background: radial-gradient(120% 22% at 50% 0%, color-mix(in srgb, var(--glow, var(--teal)) 12%, transparent), transparent 80%), linear-gradient(180deg, var(--card1), var(--card2)); }
+  .menu-head { background: transparent; }
   .menu-head { padding-left: 18px; padding-right: 18px; }
   .menu-head .brand { padding-bottom: 6px; }
   .menu-body { padding-left: 16px; padding-right: 16px; }
@@ -497,9 +499,17 @@ details.raw summary { cursor: pointer; font-weight: 700; }
 <script>
 // Tisch-Farben sofort setzen, bevor irgendetwas gezeichnet wird (kein Aufblitzen des alten Tischs beim Wechsel)
 (function () { var t = 'nachtfalter'; try { var v = localStorage.getItem('flipper-table'); if (['tiefsee', 'supernova', 'buehnenbrand', 'goldrausch'].indexOf(v) >= 0) t = v; } catch (e) {} document.documentElement.dataset.table = t; })();
+// iPhone/iPad als App vom Home-Bildschirm: iOS rechnet die Höhe um die Statusleiste zu kurz, unten bleibt ein Streifen frei
+window.__fixH = function () {
+  var app = document.getElementById('app'); if (!app || !navigator.standalone) return;
+  var portrait = innerHeight >= innerWidth, full = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height), gap = full - innerHeight;
+  if (gap > 8 && gap < 140) { app.style.bottom = 'auto'; app.style.height = full + 'px'; } else { app.style.bottom = ''; app.style.height = ''; }
+};
+addEventListener('resize', function () { window.__fixH(); }); addEventListener('orientationchange', function () { setTimeout(window.__fixH, 300); });
 </script>
 
 <div id="app">
+<script>window.__fixH();</script>
   <canvas id="c" aria-label="3D-Flipper-Spielfeld"></canvas>
   <div class="hud">
     <h1 id="brandTitle">Nachtfalter</h1>
@@ -2593,7 +2603,7 @@ function openMenu(tab = 'home') {
   if (!$('bvs').hidden && !(BATTLE && !BATTLE.running)) $('bvs').hidden = true;
   if (!S.over && !S.entry) { S.paused = true; flips.forEach(f => f.held = false); S.charging = false; S.charge = 0; }
   $('menu').hidden = false; showTab(tab);
-  setTimeout(() => { const b = document.querySelector('#menuActions .btn-primary'); if (b && !$('menu').hidden) b.focus({ preventScroll: true }); }, 30);
+  if (matchMedia('(hover: hover)').matches) setTimeout(() => { const b = document.querySelector('#menuActions .btn-primary'); if (b && !$('menu').hidden) b.focus({ preventScroll: true }); }, 30);
 }
 function closeMenu() {
   if (S.entry) return;
