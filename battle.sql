@@ -33,6 +33,8 @@ create table if not exists public.battles (
   created timestamptz not null default now(),
   updated timestamptz not null default now()
 );
+alter table public.battles add column if not exists left1 boolean not null default false;
+alter table public.battles add column if not exists left2 boolean not null default false;
 create index if not exists battles_p1 on public.battles (p1, created desc);
 create index if not exists battles_p2 on public.battles (p2, created desc);
 
@@ -56,6 +58,11 @@ language sql stable security definer set search_path = public as $$
     'me',  case when b.p1 = me then b.s1 else b.s2 end,
     'opp', case when b.p1 = me then b.s2 else b.s1 end,
     'run', case when b.p1 = me then b.run1 else b.run2 end,
+    -- rausgegangen: App verlassen, oder nach 10 Minuten noch nicht angefangen
+    'left', case when b.p1 = me then b.left1 or (not b.run1 and b.created < now() - interval '10 minutes')
+                                else b.left2 or (not b.run2 and b.created < now() - interval '10 minutes') end,
+    'oleft', case when b.p1 = me then b.left2 or (not b.run2 and b.created < now() - interval '10 minutes')
+                                 else b.left1 or (not b.run1 and b.created < now() - interval '10 minutes') end,
     'oname', (select name from accounts where id = case when b.p1 = me then b.p2 else b.p1 end))
   from battles b where b.id = p_id and me in (b.p1, b.p2)
 $$;
@@ -168,7 +175,7 @@ begin
   return _bview(p_id, me);
 end $$;
 
--- Abgebrochenes Spiel: fehlende Kugeln zählen mit dem letzten Stand
+-- App verlassen / Spiel abgebrochen: gilt als rausgegangen (= verloren), fehlende Kugeln zählen mit dem letzten Stand
 create or replace function public.battle_forfeit(p_token text, p_id uuid) returns json
 language plpgsql security definer set search_path = public as $$
 declare me uuid := _acc(p_token); b battles; s int[];
@@ -177,9 +184,11 @@ begin
   select * into b from battles where id = p_id and me in (p1, p2) for update;
   if not found then raise exception 'NOT_FOUND'; end if;
   s := case when b.p1 = me then b.s1 else b.s2 end;
+  if cardinality(s) >= 3 then return _bview(p_id, me); end if;
   while cardinality(s) < 3 loop s := s || coalesce(s[cardinality(s)], 0); end loop;
   update battles set s1 = case when p1 = me then s else s1 end, s2 = case when p2 = me then s else s2 end,
-                     run1 = case when p1 = me then true else run1 end, run2 = case when p2 = me then true else run2 end, updated = now()
+                     run1 = case when p1 = me then true else run1 end, run2 = case when p2 = me then true else run2 end,
+                     left1 = case when p1 = me then true else left1 end, left2 = case when p2 = me then true else left2 end, updated = now()
    where id = p_id;
   return _bview(p_id, me);
 end $$;
@@ -190,12 +199,17 @@ language plpgsql stable security definer set search_path = public as $$
 declare me uuid := _acc(p_token); st json; it json;
 begin
   if me is null then raise exception 'NO_SESSION'; end if;
-  with b as (select case when p1 = me then s1 else s2 end m, case when p1 = me then s2 else s1 end o from battles where me in (p1, p2))
+  with v as (select _bview(id, me) j from battles where me in (p1, p2)),
+       b as (select array(select json_array_elements_text(j->'me'))::int[] m, array(select json_array_elements_text(j->'opp'))::int[] o,
+                    (j->>'left')::boolean lm, (j->>'oleft')::boolean lo from v),
+       r as (select case when lm and lo then 'draw' when lm then 'lost' when lo then 'won'
+                         when cardinality(m) = 3 and cardinality(o) = 3 then case when m[3] > o[3] then 'won' when m[3] < o[3] then 'lost' else 'draw' end
+                         else 'open' end res from b)
   select json_build_object(
-    'won',  count(*) filter (where cardinality(m) = 3 and cardinality(o) = 3 and m[3] > o[3]),
-    'lost', count(*) filter (where cardinality(m) = 3 and cardinality(o) = 3 and m[3] < o[3]),
-    'draw', count(*) filter (where cardinality(m) = 3 and cardinality(o) = 3 and m[3] = o[3]),
-    'open', count(*) filter (where cardinality(m) < 3 or cardinality(o) < 3)) into st from b;
+    'won',  count(*) filter (where res = 'won'),
+    'lost', count(*) filter (where res = 'lost'),
+    'draw', count(*) filter (where res = 'draw'),
+    'open', count(*) filter (where res = 'open')) into st from r;
   select coalesce(json_agg(_bview(x.id, me) order by x.created desc), '[]'::json) into it
     from (select id, created from battles where me in (p1, p2) order by created desc limit 5) x;
   return json_build_object('stats', st, 'items', it);
