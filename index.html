@@ -514,17 +514,21 @@ details.raw summary { cursor: pointer; font-weight: 700; }
 (function () { var t = 'nachtfalter'; try { var v = localStorage.getItem('flipper-table'); if (['tiefsee', 'supernova', 'buehnenbrand', 'goldrausch'].indexOf(v) >= 0) t = v; } catch (e) {} document.documentElement.dataset.table = t; })();
 // iPhone/iPad als App vom Home-Bildschirm: iOS rechnet die Höhe um die Statusleiste zu kurz, unten bleibt ein Streifen frei
 window.__fixH = function () {
-  var app = document.getElementById('app'); if (!app || !navigator.standalone) return;
-  var portrait = innerHeight >= innerWidth, full = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height), gap = full - innerHeight;
+  var app = document.getElementById('app'); if (!app) return;
+  var sa = !!navigator.standalone; try { sa = sa || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches; } catch (e) {}
+  if (!sa || !/iPhone|iPad|Macintosh/.test(navigator.userAgent) || !('ontouchend' in document)) return;
+  var portrait = innerHeight >= innerWidth, full = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+  var h = Math.min(innerHeight, document.documentElement.clientHeight || innerHeight, window.visualViewport ? Math.round(visualViewport.height) : innerHeight), gap = full - h;
+  window.__vinfo = innerWidth + '×' + h + ' von ' + screen.width + '×' + screen.height + ' · Web-App';
   // iOS-Fehler: die Web-App ist kürzer als der Bildschirm (unten schwarzer Streifen). Dort kann nichts gezeichnet werden,
   // also alles im sichtbaren Bereich lassen und den unteren Sicherheitsabstand (Home-Balken) weglassen, er liegt dann im Streifen.
   app.style.bottom = ''; app.style.height = '';
   if (gap > 8 && gap < 140) document.documentElement.style.setProperty('--sab', '0px'); else document.documentElement.style.removeProperty('--sab');
   // iOS startet die Web-App manchmal mit verschobener Ansicht (unten schwarzer Streifen, Taps oben treffen daneben).
   // Ein einmaliges Neuladen pro Sitzung behebt das, genau wie ein Tischwechsel.
-  if (gap > 8 && gap < 140 && !window.__fixOnce && document.readyState === 'loading') { window.__fixOnce = true; try { if (!sessionStorage.getItem('kb-vfix')) { sessionStorage.setItem('kb-vfix', '1'); location.reload(); } } catch (e) {} }
+  if (gap > 8 && gap < 140 && !window.__fixOnce && performance.now() < 5000) { window.__fixOnce = true; try { if (!sessionStorage.getItem('kb-vfix')) { sessionStorage.setItem('kb-vfix', '1'); location.reload(); } } catch (e) {} }
 };
-addEventListener('resize', function () { window.__fixH(); });
+addEventListener('resize', function () { window.__fixH(); }); addEventListener('load', function () { window.__fixH(); setTimeout(window.__fixH, 800); });
 (function () {   // die Seite selbst scrollt nie; verrutscht sie auf dem iPad/iPhone (Tastatur, Fokus), sitzen Taps sonst daneben
   var fix = function () { if (window.scrollX || window.scrollY) window.scrollTo(0, 0); };
   addEventListener('scroll', fix, { passive: true }); addEventListener('focusout', function () { setTimeout(fix, 60); });
@@ -705,6 +709,7 @@ addEventListener('resize', function () { window.__fixH(); });
           <button data-cam="0">Tisch</button><button data-cam="1">Kugel</button><button data-cam="2">Oben</button><button data-cam="3">Draufsicht</button><button data-cam="4">Vogel</button><button data-cam="5">Oben folgen</button><button data-cam="6">Flach</button><button data-cam="7">Tiefflug</button><button data-cam="8">Seite</button><button data-cam="9">Kino</button>
         </div>
       </div>
+          <p class="note" id="vinfo" style="opacity:.6"></p>
           <p class="note">Ruckelt es: Grafik auf Auto oder Niedrig stellen. Auf iPhone und iPad begrenzt der Stromsparmodus Spiele auf 30 Bilder pro Sekunde.</p>
           <h3 class="sub">Steuerung</h3>
           <div class="keys-grid">
@@ -2661,7 +2666,7 @@ function showTab(tab) {
   if (tab === 'hs') renderHs();
   if (tab === 'live') { liveLobbyOpen(); renderLive(); } else if (LIVE.lobby) liveLobbyClose();
   if (tab === 'ach') renderAch();
-  if (tab === 'settings') accSettings();
+  if (tab === 'settings') { accSettings(); $('vinfo').textContent = window.__vinfo ? 'Bildschirm: ' + window.__vinfo + (document.documentElement.style.getPropertyValue('--sab') ? ' · Ausgleich aktiv' : '') : ''; }
   renderFoot();
 }
 function tile(label, value, sub = '') { return `<div class="tile"><span>${label}</span><b>${value}</b>${sub ? `<small>${sub}</small>` : ''}</div>`; }
