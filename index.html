@@ -756,22 +756,40 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
   try { if (N[localStorage.getItem('flipper-table')]) t = localStorage.getItem('flipper-table'); } catch (e) {}
   document.documentElement.dataset.table = t; document.getElementById('ldName').textContent = N[t];
 })();
-setTimeout(() => { if (!window.__flipperReady) document.getElementById('ldMsg').textContent = 'Die 3D-Engine lädt nicht. Lade die Seite neu oder öffne sie über einen Webserver (nicht per Doppelklick).'; }, 12000);
-</script>
-<script type="importmap">
-{ "imports": {
-  "three": "./vendor/three/three.module.js",
-  "three/addons/": "./vendor/three/addons/"
-} }
+(function () {
+  var C = window.CanvasRenderingContext2D && CanvasRenderingContext2D.prototype;
+  function rr(x, y, w, h, r) {
+    r = Array.isArray(r) ? r[0] : r; r = Math.max(0, Math.min(+r || 0, Math.abs(w) / 2, Math.abs(h) / 2));
+    this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r);
+    this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath();
+  }
+  if (C && !C.roundRect) C.roundRect = rr;
+  if (window.Path2D && !Path2D.prototype.roundRect) Path2D.prototype.roundRect = rr;
+  var err = '';
+  function show(m) { var e = document.getElementById('ldMsg'); if (e && !window.__flipperReady) e.textContent = m; }
+  function why() {
+    if (!('noModule' in document.createElement('script'))) return 'Dein Browser ist zu alt für das Spiel. Bitte aktualisiere ihn (Chrome, Firefox, Safari oder Edge).';
+    try { var c = document.createElement('canvas'); if (!(c.getContext('webgl2') || c.getContext('webgl'))) return 'WebGL ist aus oder wird nicht unterstützt. Schalte in den Browser-Einstellungen die Hardwarebeschleunigung ein und lade neu.'; } catch (e) {}
+    return '';
+  }
+  function fail(m) { if (window.__flipperReady || err) return; err = m; show(why() || ('Ladefehler: ' + m + ' – bitte Browser aktualisieren und neu laden.')); }
+  window.addEventListener('error', function (e) {
+    var t = e && e.target;
+    if (t && t !== window && (t.src || t.href)) return fail('Datei nicht geladen (' + String(t.src || t.href).split('/').pop() + ')');
+    fail((e && e.message || 'Skriptfehler') + (e && e.filename ? ' [' + e.filename.split('/').pop() + ':' + e.lineno + ']' : ''));
+  }, true);
+  window.addEventListener('unhandledrejection', function (e) { var r = e && e.reason; fail(String(r && r.message || r || 'Fehler')); });
+  setTimeout(function () { if (!window.__flipperReady) show(why() || (err ? 'Ladefehler: ' + err + ' – bitte Browser aktualisieren und neu laden.' : 'Die 3D-Engine lädt nicht. Lade die Seite neu oder öffne sie über einen Webserver (nicht per Doppelklick).')); }, 12000);
+})();
 </script>
 <script type="module">
-import * as THREE from 'three';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import * as THREE from './vendor/three/three.module.js';
+import { EffectComposer } from './vendor/three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from './vendor/three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from './vendor/three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from './vendor/three/addons/postprocessing/OutputPass.js';
+import { RoomEnvironment } from './vendor/three/addons/environments/RoomEnvironment.js';
+import { mergeGeometries } from './vendor/three/addons/utils/BufferGeometryUtils.js';
 
 const $ = id => document.getElementById(id);
 // Zwei Tische: Nachtfalter (Original) und Tiefsee (gespiegelte Bahnen, eigene Welt). Wahl bleibt im Browser gespeichert.
