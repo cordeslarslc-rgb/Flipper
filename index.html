@@ -148,7 +148,7 @@ html[data-table="buehnenbrand"] .ld-logo:empty::before { content: 'Bühnenbrand'
 .settings small { color: var(--muted); font-size: .9rem; align-self: center; }
 #tagInput { width: 11em; font-family: var(--ui); font-size: 1.05rem; background: rgba(255,255,255,.05); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; }
 #tagInput:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; }
-body.t4 .not4, body:not(.t1) .only1, body:not(.t2) .only2, body:not(.t3) .only3, body:not(.t4) .only4, body:not(.t5) .only5, body.t5 .not5 { display: none !important; }
+body.t3 .not3, body.t4 .not4, body:not(.t1) .only1, body:not(.t2) .only2, body:not(.t3) .only3, body:not(.t4) .only4, body:not(.t5) .only5, body.t5 .not5 { display: none !important; }
 .tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 16px; }
 .tablecard { text-align: left; display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border-radius: 12px; text-transform: none; letter-spacing: 0; }
 .tablecard b { font-family: var(--display); font-weight: 400; font-size: 1.05rem; color: var(--ink); }
@@ -615,12 +615,13 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
       <h3 class="sub">Schüsse</h3>
       <dl>
         <dt class="only2">Korkenzieher</dt><dd class="only2">Rechts durch den Spinner nach oben. Die Kugel schraubt sich auf einer Drahtbahn um den Mast nach unten und landet auf dem oberen Flipper. 1.500 Punkte, im Multiball Jackpot. Zu schwache Schüsse rollen zurück.</dd>
-        <dt class="only3">Lianenbrücke</dt><dd class="only3">Links hoch: Die Kugel saust über die Hängebrücke einmal um den Tempel und landet in der rechten Inlane. Jede dritte Brücke oder jeder dritte Wasserfall startet ein Hurry-Up.</dd>
+        <dt class="only3">Hängebrücke</dt><dd class="only3">Links hoch: Die Kugel saust über die Hängebrücke quer über den Tempel und landet auf dem rechten oberen Flipper. Jede dritte Brücke oder jeder dritte Wasserfall startet ein Hurry-Up.</dd>
         <dt class="only3">Wasserfall</dt><dd class="only3">Rechts durch den Spinner hoch: Die Kugel verschwindet hinter dem Wasserfall und schießt kurz darauf zurück ins Feld. 5.000 Punkte, im Multiball Jackpot.</dd>
         <dt class="only3">Jaguar-Maul</dt><dd class="only3">Das Loch links. Hier gibt es Lock, Modi, Extra-Kugel, Hurry-Up und nach dem Tempelschatz 30.000 pro Treffer.</dd>
         <dt class="only3">Schlange</dt><dd class="only3">Sie kriecht quer über das Feld. Jeder Treffer zählt, alle 8 Treffer 15.000 extra.</dd>
-        <dt class="only3">Goldenes Idol</dt><dd class="only3">Oben in der Mitte. Jeder Treffer 2.000, jeder fünfte 25.000. Alle drei Rollover: 20 Sekunden doppelte Idol-Punkte.</dd>
-        <dt class="only3">Relikte</dt><dd class="only3">Acht Relikte, jedes hat sein eigenes Ziel: Smaragd (25 Spinner-Drehungen), Schlangenauge (6 Schlangen-Treffer), Wasserkrug (2 Wasserfälle), Jaguarzahn (2× Jaguar-Maul), Lianenknoten (2 Lianenbrücken), Goldmaske (4 Idol-Treffer), Opferschale (Fallziele komplett), Glyphe (6 Buchstaben). Sie bleiben über alle Kugeln erhalten. Alle acht: TEMPELSCHATZ mit 150.000 Punkten und 4-Kugel-Multiball.</dd>
+        <dt class="only3">Tempel</dt><dd class="only3">Die Stufenpyramide mitten im Feld. An ihren Seitenwänden hängen die Buchstaben J-A-G-U-A-R. Triffst du das goldene Tor vorne, erwacht das Idol oben: 2.000, jeder fünfte Treffer 25.000. Alle drei Rollover: 20 Sekunden doppelte Idol-Punkte.</dd>
+        <dt class="only3">Vier Flipper</dt><dd class="only3">Neben den zwei unteren gibt es oben links und oben rechts je einen Flipper. Die Fallziele stehen als Pfeil.</dd>
+        <dt class="only3">Relikte</dt><dd class="only3">Acht Relikte, jedes hat sein eigenes Ziel: Smaragd (25 Spinner-Drehungen), Schlangenauge (6 Schlangen-Treffer), Wasserkrug (2 Wasserfälle), Jaguarzahn (2× Jaguar-Maul), Lianenknoten (2 Hängebrücken), Goldmaske (4 Idol-Treffer), Opferschale (Fallziele komplett), Glyphe (6 Buchstaben). Sie bleiben über alle Kugeln erhalten. Alle acht: TEMPELSCHATZ mit 150.000 Punkten und 4-Kugel-Multiball.</dd>
         <dt class="only5">Weiche und Stadt-Express</dt><dd class="only5">Ganz oben auf der Minenbahn sitzt eine Weiche mit Formsignal. Steht sie auf Grün, biegt die Lore ab und saust über eine Fachwerkbrücke mitten durch die Stadt nach unten, direkt vor Bandit und Dampflok: 5.000 Punkte (im Multiball 15.000) und danach 2 Sekunden Zeit für einen Meisterschuss. Die Weiche stellst du selbst: Flipper-Taste drücken, während die Lore bergauf fährt. Jeder dritte Treffer auf die Dampflok stellt sie ebenfalls auf Express.</dd>
         <dt class="only5">Kaktusfeld</dt><dd class="only5">Vier stachelige Kakteen stehen mitten im Feld und lenken die Kugel unberechenbar ab. Jeder Treffer 250 Punkte und zählt als Kaktus-Treffer.</dd>
         <dt class="only5">Hilfssheriff-Flipper</dt><dd class="only5">Ein dritter Flipper links an der Seite (linke Taste). Von hier aus erreichst du Dampflok, Bandit, Goldmine und die Minenbahn aus nächster Nähe.</dd>
@@ -651,12 +652,12 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
         <dt class="only1">Trichterbahn</dt><dd class="only1">Rechts durch den Spinner nach oben. Die Kugel fährt über eine Drahtbahn in den Trichter, kreiselt hinunter und rollt über eine zweite Bahn ins Loch. 7.500 Punkte und Bonus-Multiplikator +1, dazu die Aktion des Lochs. Die Röhre braucht Schwung.</dd>
         <dt>Loch (Saucer)</dt><dd>Links in der Mitte<span class="only4"> („Backstage“)</span><span class="only5"> („Saloon“)</span>. Startet Modi, <span class="not4">sperrt Kugeln, </span>gibt Extra-Kugel und Super-Jackpot.</dd>
         <dt>Oberer Flipper</dt><dd>Rechts oben, bewegt sich mit dem rechten Flipper. Gut für Rampe und Loch.</dd>
-        <dt>Combos</dt><dd><span class="only1">Rampe, Trichter und Loch</span><span class="only2">Korkenzieher und Wal</span><span class="only3">Lianenbrücke, Wasserfall und Jaguar-Maul</span><span class="only4">Drahtrampe, Kiste und Loch</span><span class="only5">Minenbahn, Goldmine und Saloon</span> innerhalb von 4 Sekunden hintereinander treffen.</dd>
+        <dt>Combos</dt><dd><span class="only1">Rampe, Trichter und Loch</span><span class="only2">Korkenzieher und Wal</span><span class="only3">Hängebrücke, Wasserfall und Jaguar-Maul</span><span class="only4">Drahtrampe, Kiste und Loch</span><span class="only5">Minenbahn, Goldmine und Saloon</span> innerhalb von 4 Sekunden hintereinander treffen.</dd>
       </dl>
       <h3 class="sub">Ziele</h3>
       <dl>
         <dt>Fallziele</dt><dd>Alle drei umlegen: LOCK leuchtet. Kugel <span class="not4">ins Loch</span><span class="only4">in die Kiste</span> schießen, um sie zu sperren. Zwei gesperrte Kugeln starten den Multiball.</dd>
-        <dt><span class="only1">F-A-L-T-E-R</span><span class="only2">K-R-A-K-E-N</span><span class="only3">J-A-G-U-A-R</span><span class="only4">Z-U-G-A-B-E</span><span class="only5">W-A-N-T-E-D</span></dt><dd>Sechs Buchstaben an den Seitenwänden. Einmal komplett: Kickback. Zweimal: Extra-Kugel im Loch abholen.</dd>
+        <dt><span class="only1">F-A-L-T-E-R</span><span class="only2">K-R-A-K-E-N</span><span class="only3">J-A-G-U-A-R</span><span class="only4">Z-U-G-A-B-E</span><span class="only5">W-A-N-T-E-D</span></dt><dd>Sechs Buchstaben <span class="not3">an den Seitenwänden</span><span class="only3">an den Tempelwänden</span>. Einmal komplett: Kickback. Zweimal: Extra-Kugel im Loch abholen.</dd>
         <dt>Rollover oben</dt><dd>Alle drei Lichter: Bonus-Multiplikator steigt. Die Flipper verschieben die Lichter.</dd>
         <dt>Skill Shot</dt><dd>Beim Abschuss das blinkende Rollover treffen: 25.000 Punkte. Die Flipper verschieben das Ziel.</dd>
       </dl>
@@ -776,7 +777,7 @@ const T2 = TABLE_ID === 'tiefsee', T3 = TABLE_ID === 'jaguar', T4 = TABLE_ID ===
 const TNAME = T5 ? 'Goldrausch' : T2 ? 'Tiefsee' : T3 ? 'Jaguar' : T4 ? 'Bühnenbrand' : 'Nachtfalter';
 const WIZ = T5 ? 'High Noon' : T2 ? 'Leviathan' : T3 ? 'Goldener Tempel' : T4 ? 'Stadion-Finale' : 'Mondnacht';
 const FUNNEL = T5 ? 'Goldmine' : T2 ? 'Wal' : T3 ? 'Jaguar-Maul' : T4 ? 'Kiste' : 'Trichter', FUNNEL_ACC = T5 ? 'die Goldmine' : T2 ? 'den Wal' : T3 ? 'das Jaguar-Maul' : T4 ? 'die Kiste' : 'den Trichter';
-const RAMPNAME = T5 ? 'Minenbahn' : T2 ? 'Korkenzieher' : T3 ? 'Lianenbrücke' : T4 ? 'Drahtrampe' : 'Rampe';
+const RAMPNAME = T5 ? 'Minenbahn' : T2 ? 'Korkenzieher' : T3 ? 'Hängebrücke' : T4 ? 'Drahtrampe' : 'Rampe';
 const KEY = T5 ? 'goldrausch' : T2 ? 'tiefsee' : T3 ? 'jaguar' : T4 ? 'buehnenbrand' : 'nachtfalter';   // Speicher-Präfix für Bestenliste und Statistik
 function switchTable(id) {
   if (id === TABLE_ID) return;
@@ -819,12 +820,12 @@ const slingSegs = slings.map(([A, B, Cc]) => {
 });
 seg(162, 70, 162, 114, { e: 0.3, kind: 'post' });
 seg(208, 70, 208, 114, { e: 0.3, kind: 'post' });
-if (T2 || T5) seg(20, 332, 47, 359, { e: 0.3, h: 0.7 }); else seg(20, 330, 60, 380, { e: 0.3, h: 0.7 });
+if (T2 || T3 || T5) seg(20, 332, 47, 359, { e: 0.3, h: 0.7 }); else seg(20, 330, 60, 380, { e: 0.3, h: 0.7 });
 { seg(356, 316, 338, 343, { e: 0.3, h: 0.7 }); seg(346, 331, 322, 341, { e: 0.2, h: 0.4 });   // Kugel rollt vom Flipper-Gelenk ab, statt darauf liegen zu bleiben
 seg(356, 345, 340, 358, { e: 0.3, h: 0.7 }); }   // schließt die Lücke hinter dem oberen Flipper
-const targets = [150, 185, 220].map(x => seg(x - 12, 365, x + 12, 365, { kind: 'target', e: 0.4 }));
+const targets = [150, 185, 220].map((x, i) => { const y = T3 && i === 1 ? 351 : 365; return seg(x - 12, y, x + 12, y, { kind: 'target', e: 0.4 }); });   // Jaguar: Pfeilform
 const LETTERS = T5 ? 'WANTED' : T2 ? 'KRAKEN' : T3 ? 'JAGUAR' : T4 ? 'ZUGABE' : 'FALTER';
-const STX = [20, 356], STY = [362, 382, 402];
+const STX = T3 ? [150, 220] : [20, 356], STY = T3 ? [155, 172, 189] : [362, 382, 402];   // Jaguar: Buchstaben an den Tempelwänden
 const standups = STY.map((y, i) => seg(STX[0], y, STX[0], y + 16, { kind: 'standup', e: .35, id: i }))
   .concat(STY.map((y, i) => seg(STX[1], y, STX[1], y + 16, { kind: 'standup', e: .35, id: i + 3 })));
 for (const st of standups) { segs.splice(segs.indexOf(st), 1); segs.unshift(st); }   // Ziele vor der Wand prüfen
@@ -835,10 +836,13 @@ const SAUCER = T2 ? { x: 66, y: 256 } : { x: 110, y: 325 };
 const DISC = { x: 185, y: 268, r: 44, w: 6.5 }, CORK = { x: 303, y: 150, r: 26 };
 // Jaguar: Schlange quer übers Feld, goldenes Idol oben, Felsen hinter dem Wasserfall rechts oben
 const SHIELD = { y: 282, cx: 185, half: 24, vx: 0, t: 0, hits: 0, flash: 0, cool: 0 };
-const KERN = { x: 185, y: 150, r: 12, flash: 0, hits: 0, cool: 0 };
+const KERN = { x: 185, y: 178, r: 12, flash: 0, hits: 0, cool: 0 };
 const ROCK = { x1: 298, x2: 338, y1: 132, y2: 160 }, FALL = { x: 318, y: 170 };
 let DGATE = { up: false }, DGATE2 = { up: false };
-if (T3) { const c = { kind: 'case', e: .4, h: 1.5 }; seg(ROCK.x1, ROCK.y2, ROCK.x2, ROCK.y2, c); seg(ROCK.x1, ROCK.y1, ROCK.x1, ROCK.y2, c); seg(ROCK.x2, ROCK.y1, ROCK.x2, ROCK.y2, c); seg(ROCK.x1, ROCK.y1, ROCK.x2, ROCK.y1, c); }
+if (T3) { const c = { kind: 'case', e: .4, h: 1.5 }; seg(ROCK.x1, ROCK.y2, ROCK.x2, ROCK.y2, c); seg(ROCK.x1, ROCK.y1, ROCK.x1, ROCK.y2, c); seg(ROCK.x2, ROCK.y1, ROCK.x2, ROCK.y2, c); seg(ROCK.x1, ROCK.y1, ROCK.x2, ROCK.y1, c);
+  // Tempel (Stufenpyramide) in der Mitte: Dach hinten schräg, Buchstaben an den Seiten, Tor vorne
+  const p = { kind: 'pyr', e: .4, h: 1 }; seg(150, 154, 185, 134, p); seg(185, 134, 220, 154, p); seg(150, 154, 150, 155, p); seg(220, 154, 220, 155, p); seg(150, 205, 150, 207, p); seg(220, 205, 220, 207, p);
+  seg(150, 207, 220, 207, { kind: 'temple', e: .45, h: 1 }); }
 // Bühnenbrand: Bühne mit Bass-Trommel vorn, Flightcase (Kiste) rechts oben
 const STAGE = { x1: 140, x2: 230, top: 246, side: 262, front: 300 }, CASE = { x1: 285, x2: 335, y1: 128, y2: 172, x: 310, y: 150, top: 118 };
 let DRUM = null, wire2 = null;
@@ -877,16 +881,16 @@ const CORK_PTS = (() => {
   pts.push([302, 206, 1.9], [316, 246, 1.8], [322, 280, 1.7], [321, 300, .9], [318, 318, 0]);
   return pts;
 })();
-const RAMP = T2 ? CORK_PTS.map(p => [p[0], p[1]]) : TK || T3 ? [[60, 262], [46, 185], [56, 120], [92, 72], [150, 46], [220, 42], [285, 56], [330, 92], [350, 150], [350, 240], [344, 330], [334, 400], [320, 450], [314, 472]] : [[60, 262], [46, 185], [60, 120], [96, 78], [136, 54], [168, 50], [184, 66]];
-const RAMP_H = T2 ? CORK_PTS.map(p => p[2]) : TK || T3 ? [0, .9, 1.9, 2.6, 3.0, 3.1, 3.1, 3.0, 2.8, 2.4, 1.8, 1.1, .45, 0] : [0, 0.9, 1.8, 2.2, 1.8, 1.0, 0];
-const RAMP_EXIT = T2 ? [318, 318] : TK || T3 ? [314, 474] : [185, 70], RAMP_BACK = T2 ? [330, 224] : [62, 276], FUN_BACK = T2 ? [62, 276] : [330, 224];
+const RAMP = T2 ? CORK_PTS.map(p => [p[0], p[1]]) : T3 ? [[60, 262], [48, 212], [56, 165], [78, 130], [110, 116], [134, 138], [128, 185], [150, 228], [190, 242], [235, 240], [266, 248], [285, 272], [305, 300], [318, 318]] : TK ? [[60, 262], [46, 185], [56, 120], [92, 72], [150, 46], [220, 42], [285, 56], [330, 92], [350, 150], [350, 240], [344, 330], [334, 400], [320, 450], [314, 472]] : [[60, 262], [46, 185], [60, 120], [96, 78], [136, 54], [168, 50], [184, 66]];
+const RAMP_H = T2 ? CORK_PTS.map(p => p[2]) : T3 ? [0, .9, 1.8, 2.5, 2.9, 3.0, 2.9, 2.75, 2.6, 2.4, 2.0, 1.3, .6, 0] : TK ? [0, .9, 1.9, 2.6, 3.0, 3.1, 3.1, 3.0, 2.8, 2.4, 1.8, 1.1, .45, 0] : [0, 0.9, 1.8, 2.2, 1.8, 1.0, 0];
+const RAMP_EXIT = T2 || T3 ? [318, 318] : TK ? [314, 474] : [185, 70], RAMP_BACK = T2 ? [330, 224] : [62, 276], FUN_BACK = T2 ? [62, 276] : [330, 224];
 
 const mkFlip = (px, py, side, len, rest, up) => ({ px, py, side, len, rest, up, a: rest, w: 0, held: false });
 const flips = [
   mkFlip(115, 620, 0, 60, 0.52, -0.45),
   mkFlip(255, 620, 1, 60, Math.PI - 0.52, Math.PI + 0.45),
   mkFlip(330, 350, 1, 46, Math.PI - 0.5, Math.PI + 0.32),
-  ...(T2 || T5 ? [mkFlip(52, 372, 0, 44, 0.5, -0.32)] : []),
+  ...(T2 || T3 || T5 ? [mkFlip(52, 372, 0, 44, 0.5, -0.32)] : []),
 ];
 
 const LEVELS = T5 ? [
@@ -913,15 +917,15 @@ const LEVELS = T5 ? [
     bumpers: [[88, 170, 17], [150, 150, 17], [128, 222, 17], [240, 215, 13], [190, 195, 12]], goal: { key: 'ramps', n: 4, text: 'Drahtrampen' }, aurora: true },
 ] : T3 ? [
   { name: 'Lichtung', wall: 0xffd23f, accent: 0x3dff8a, bump: 0xff7a2a, floor: ['#2a7a44', '#17532e', '#082412'], bg: 0x041a0c,
-    bumpers: [[112, 190, 20], [258, 190, 20], [185, 224, 17]], goal: { key: 'ramps', n: 3, text: 'Lianen und Wasserfälle' } },
+    bumpers: [[96, 190, 18], [266, 188, 18], [68, 138, 12]], goal: { key: 'ramps', n: 3, text: 'Lianen und Wasserfälle' } },
   { name: 'Flussufer', wall: 0x7af0ff, accent: 0xffe08a, bump: 0x2fb8ff, floor: ['#1f6a68', '#124446', '#061e20'], bg: 0x04161a,
-    bumpers: [[112, 190, 20], [258, 190, 20], [185, 224, 17, 30, 0, 1.2]], goal: { key: 'mb', n: 1, text: 'Multiball' } },
+    bumpers: [[96, 190, 18], [266, 188, 18], [68, 138, 12]], goal: { key: 'mb', n: 1, text: 'Multiball' } },
   { name: 'Ruinen', wall: 0xe8c07a, accent: 0x9dff6a, bump: 0xd9643f, floor: ['#5a5a3a', '#3a3c26', '#181a0e'], bg: 0x121408,
-    bumpers: [[112, 190, 20, 0, 12, 1.3], [258, 190, 20, 0, 12, 1.1], [185, 224, 17]], goal: { key: 'bumps', n: 25, text: 'Bumper und Schlange' } },
+    bumpers: [[96, 190, 19], [266, 188, 19]], goal: { key: 'bumps', n: 25, text: 'Bumper und Schlange' } },
   { name: 'Regenzeit', wall: 0x8affd0, accent: 0x5cc8ff, bump: 0xb6ff3b, floor: ['#1a5a4a', '#0f3a32', '#051a16'], bg: 0x041410,
-    bumpers: [[112, 190, 18], [258, 190, 18], [185, 224, 16], [150, 238, 11]], goal: { key: 'falter', n: 1, text: 'J-A-G-U-A-R' } },
+    bumpers: [[96, 190, 17], [266, 188, 17], [68, 138, 12]], goal: { key: 'falter', n: 1, text: 'J-A-G-U-A-R' } },
   { name: 'Goldener Tempel', wall: 0xfff06b, accent: 0xff9a2a, bump: 0xffd23f, floor: ['#7a5a1a', '#4a3410', '#1e1406'], bg: 0x1a1004,
-    bumpers: [[112, 190, 18, 14, 0, 1.6], [258, 190, 18, 14, 0, 1.4], [185, 224, 16, 28, 0, 1.1]], goal: { key: 'ramps', n: 6, text: 'Lianen und Wasserfälle' }, aurora: true },
+    bumpers: [[96, 190, 17], [266, 188, 17], [68, 138, 13]], goal: { key: 'ramps', n: 6, text: 'Lianen und Wasserfälle' }, aurora: true },
 ] : T2 ? [
   { name: 'Korallenriff', wall: 0xffa66b, accent: 0x5ff2dc, bump: 0xff6fa5, floor: ['#2a8fa3', '#1b6f83', '#0f4a5a'], bg: 0x06323d,
     bumpers: [[115, 170, 20], [255, 165, 20], [185, 182, 18]], goal: { key: 'ramps', n: 2, text: 'Korkenzieher' } },
@@ -957,7 +961,7 @@ const MODES = T5 ? [
   { name: 'Fan-Chor', key: 'standup', text: 'Buchstabe 5.000' },
 ] : T3 ? [
   { name: 'Schlangengrube', key: 'bumper', text: 'Schlange und Bumper 1.000' },
-  { name: 'Lianenschwung', key: 'ramp', text: 'Lianenbrücke 10.000' },
+  { name: 'Lianenschwung', key: 'ramp', text: 'Hängebrücke 10.000' },
   { name: 'Wasserfall', key: 'spinner', text: 'Spinner 500, Wasserfall 15.000' },
   { name: 'Jaguarjagd', key: 'standup', text: 'Buchstabe 5.000' },
 ] : T2 ? [
@@ -1534,8 +1538,8 @@ function collideIdol(b) {
 }
 function idolHit() {
   const dbl = S.time < (S.idolLit || 0) ? 2 : 1;
-  KERN.cool = S.time + .35; KERN.flash = 1; KERN.hits++; add(2000 * dbl); bonus(1000); stat('kerns'); relic('idol'); FX.sparks(KERN.x, KERN.y, COL.amber, 18); tone(880 + KERN.hits % 5 * 110, .1, 'triangle', .04);
-  popup(KERN.x, KERN.y - 14, '+' + fmt(2000 * dbl * (S.wizard ? 3 : 1)), false, 1.3);
+  KERN.cool = S.time + .35; KERN.flash = 1; KERN.hits++; add(2000 * dbl); bonus(1000); stat('kerns'); relic('idol'); FX.sparks(185, 210, COL.amber, 22); tone(880 + KERN.hits % 5 * 110, .1, 'triangle', .04);
+  popup(185, 222, '+' + fmt(2000 * dbl * (S.wizard ? 3 : 1)), false, 1.3);
   if (KERN.hits % 5 === 0) { add(25000 * dbl); showT = Math.max(showT, 1.5); say('IDOL-JACKPOT ' + fmt(25000 * dbl), 1.8); voice('Idol!'); jingle([523, 784, 1047, 1568], 70); }
 }
 // Wasserfall: rechts durch den Spinner hoch, die Kugel verschwindet hinter dem Wasser und kommt zurück
@@ -1913,6 +1917,7 @@ function collideSeg(b, s) {
     if (s.kind === 'bandit' && -vn > 60) { const was = S.duel && S.duel.ph === 1; banditHit(cx, cy); if (was) trick('BANDIT'); }
     if (s.kind === 'drum' && -vn > 90 && S.time - (s.last || -9) > .3) { s.last = S.time; drumHit(cx, cy); }
     if (s.kind === 'standup' && -vn > 90 && S.time - (s.last || -9) > .4) { s.last = S.time; s.flash = 1; hitStandup(s, cx, cy); }
+    if (s.kind === 'temple' && -vn > 110 && S.time > KERN.cool) idolHit();
   }
 }
 function collideBumper(b, bp) {
@@ -2031,7 +2036,7 @@ function step(h) {
     for (const s of segs) collideSeg(b, s);
     for (const bp of bumpers) collideBumper(b, bp);
     if (T2) collideShark(b);
-    if (T3) { collideSnake(b); collideIdol(b); }
+    if (T3) collideSnake(b);
     if (T5) { collideTrain(b); collideTNT(b); collideCactus(b); if (S.nug.length) nugCheck(b); }
     for (const f of flips) collideFlip(b, f);
 
@@ -2631,7 +2636,7 @@ function showTab(tab) {
 }
 function tile(label, value, sub = '') { return `<div class="tile"><span>${label}</span><b>${value}</b>${sub ? `<small>${sub}</small>` : ''}</div>`; }
 function tablesHTML() {
-  return `<h3 class="sec">Tisch wählen</h3><div class="tables" role="group" aria-label="Tisch wählen">${[['nachtfalter', 'Nachtfalter', 'Neon-Nacht, Trichter, Acryl-Rampe, Falter'], ['tiefsee', 'Tiefsee', 'Messing-U-Boot, Drehscheibe, Wal, Korkenzieher'], ['jaguar', 'Jaguar', 'Dschungeltempel, Lianenbrücke, Wasserfall, Schlange · Neu'], ['buehnenbrand', 'Bühnenbrand', 'Rock-Konzert, Drahtrampen, Holzkiste, Bühne' + (premiumLocked() ? ' · Premium ' + PREMIUM.price : '')], ['goldrausch', 'Goldrausch', 'Wilder Westen, Dampflok, Duell, Dynamit, Lore']].map(([id, n, d]) =>
+  return `<h3 class="sec">Tisch wählen</h3><div class="tables" role="group" aria-label="Tisch wählen">${[['nachtfalter', 'Nachtfalter', 'Neon-Nacht, Trichter, Acryl-Rampe, Falter'], ['tiefsee', 'Tiefsee', 'Messing-U-Boot, Drehscheibe, Wal, Korkenzieher'], ['jaguar', 'Jaguar', 'Tempel in der Mitte, Hängebrücke, Wasserfall, 4 Flipper · Neu'], ['buehnenbrand', 'Bühnenbrand', 'Rock-Konzert, Drahtrampen, Holzkiste, Bühne' + (premiumLocked() ? ' · Premium ' + PREMIUM.price : '')], ['goldrausch', 'Goldrausch', 'Wilder Westen, Dampflok, Duell, Dynamit, Lore']].map(([id, n, d]) =>
       `<button class="tablecard tc-${id}${id === TABLE_ID ? ' on' : ''}" data-table="${id}" aria-pressed="${id === TABLE_ID}"><i></i><b>${n}</b><span>${d}</span></button>`).join('')}</div>`;
 }
 function renderHome() {
@@ -2642,8 +2647,8 @@ function renderHome() {
       <p>Hier spielst du anders: Du zielst die Kugel selbst mit dem Revolver, gewinnst Duelle mit deiner Reaktionszeit, jagst Goldnuggets, die überall auftauchen, und kämpfst gegen den Staubsturm, der die Kugel zur Seite drückt. Eine Weiche schickt die Lore entweder außen herum oder über eine Fachwerkbrücke mitten durch die Stadt, dazu ein Kaktusfeld und ein dritter Flipper. Außerdem eine Minenbahn mit echter Lore, eine Goldmine mit Wasch-Rinne, eine Dampflok, die quer über den Tisch fährt, ein Bandit, der zum Duell aus dem Boden steigt, und eine Kiste Dynamit, die alles wegsprengt. Schürf genug Gold für den Goldrausch und überleb den High Noon.</p></div>`
       : T4 ? `<div class="hero"><p class="eyebrow">Tisch Bühnenbrand · Zwei Drahtrampen · Holzkiste · Bühne</p><h2>Bühne frei!</h2>
       <p>Zwei Drahtrampen, eine Holzkiste mit dem Roboter Volt, Stern-Bumper, jede Menge Pfeil-Lampen und eine Bühne mit Schlagzeug und Scheinwerfern. Heiz das Publikum an bis zum Stagediving und spiel die Setliste für das Stadion-Finale.</p></div>`
-      : T3 ? `<div class="hero"><p class="eyebrow">Tisch Jaguar · Dschungeltempel · Lianenbrücke · Wasserfall</p><h2>Der Tempel ruft!</h2>
-      <p>Schwing dich über die Lianenbrücke, verschwinde hinter dem Wasserfall, weich der Schlange aus und triff das goldene Idol. Finde alle acht Relikte für den Tempelschatz.</p></div>`
+      : T3 ? `<div class="hero"><p class="eyebrow">Tisch Jaguar · Tempel in der Mitte · Hängebrücke · 4 Flipper</p><h2>Der Tempel ruft!</h2>
+      <p>Schieß über die Hängebrücke quer über den Tempel, verschwinde hinter dem Wasserfall, weich der Schlange aus und triff das Tempeltor, um das goldene Idol zu wecken. Finde alle acht Relikte für den Tempelschatz.</p></div>`
       : T2 ? `<div class="hero"><p class="eyebrow">Tisch Tiefsee · 5 Level · Drehscheibe · Korkenzieher</p><h2>Ab in die Tiefe!</h2>
       <p>Ein Wal schluckt deine Kugeln, eine Drehscheibe wirbelt sie herum und der Korkenzieher schraubt sie zurück. Schaffe alle vier Modi für den Leviathan.</p></div>`
       : `<div class="hero"><p class="eyebrow">Tisch Nachtfalter · 5 Level · 4 Modi · Trichterbahn</p><h2>Bereit für die Nacht?</h2>
@@ -3408,7 +3413,7 @@ function floorTexture() {
     g.fillStyle = 'rgba(30,26,16,.55)'; g.beginPath(); g.arc(0, 0, 50, 0, 7); g.fill();
     g.restore();
     // Treppen-Muster (Stufenpyramide) oben in der Mitte hinter dem Idol
-    for (let k = 0; k < 5; k++) { g.fillStyle = `rgba(${90 + k * 10},${86 + k * 8},${60 + k * 5},.55)`; g.fillRect(185 - 46 + k * 9, 120 + k * 9, 92 - k * 18, 64 - k * 9); }
+    g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.moveTo(144, 156); g.lineTo(185, 130); g.lineTo(226, 156); g.lineTo(226, 214); g.lineTo(144, 214); g.closePath(); g.fill();
     const ig = g.createRadialGradient(KERN.x, KERN.y, 0, KERN.x, KERN.y, 40); ig.addColorStop(0, 'rgba(255,210,63,.55)'); ig.addColorStop(1, 'rgba(255,210,63,0)'); g.fillStyle = ig; g.fillRect(KERN.x - 40, KERN.y - 40, 80, 80);
     // Pfotenabdrücke vom Abfluss bis zum Jaguar-Maul
     const paw = (x, y, rot) => { g.save(); g.translate(x, y); g.rotate(rot); g.fillStyle = 'rgba(20,16,8,.5)'; g.beginPath(); g.ellipse(0, 2, 3.4, 2.8, 0, 0, 7); g.fill(); for (const [px, py] of [[-3.6, -2.4], [-1.3, -4.2], [1.3, -4.2], [3.6, -2.4]]) { g.beginPath(); g.arc(px, py, 1.15, 0, 7); g.fill(); } g.restore(); };
@@ -3549,7 +3554,7 @@ function floorTexture() {
   label(T2 ? 'WAL' : T3 ? 'LIANE' : T5 ? 'MINENBAHN' : T4 ? 'DRAHTRAMPE' : 'RAMPE', T2 ? 92 : 62, T2 ? 300 : 312, TK ? 6 : 9, acc);
   if (T4) { label('BACKSTAGE', SAUCER.x, SAUCER.y + 26, 6, wall); label('STIMMUNG', 185, 474, 7, '#ffffff'); }
   if (T5) { label('SALOON', SAUCER.x, SAUCER.y - 14, 6, wall); label('GOLDADER', 185, 474, 7, '#ffe9a0'); label('DUELL', 205, 288, 5, bump); label('TNT', TNT.x, TNT.y + 32, 6, '#ff5a3a'); label('DAMPFLOK', 300, TRAIN_Y + 4, 5, acc, -Math.PI / 2); label('EXPRESS', 198, 226, 5, '#ffe9a0'); }
-  if (T3) { label('JAGUAR-MAUL', SAUCER.x, SAUCER.y + 26, 6, wall); label('RELIKTE', 185, 474, 7, acc); label('SCHLANGE', 185, SHIELD.y + 28, 6, '#c8ff8a'); label('IDOL', KERN.x, KERN.y + 28, 6, wall); }
+  if (T3) { label('JAGUAR-MAUL', SAUCER.x, SAUCER.y + 26, 6, wall); label('RELIKTE', 185, 474, 7, acc); label('SCHLANGE', 185, SHIELD.y + 28, 6, '#c8ff8a'); label('TEMPELTOR', 185, 226, 6, wall); }
   label('LOCK', LOCK_POS[0], LOCK_POS[1] + (T4 ? -11 : 16), 6, acc); label('EXTRA', 125, 368, 6, acc);
   (T4 ? [] : T5 ? ['POST', 'MINE', 'GOLD', 'STECK'] : T3 ? ['SCHL', 'LIAN', 'WASS', 'JAGD'] : T2 ? ['BLAS', 'KORK', 'STRÖ', 'KRAK'] : ['BUMP', 'RAMP', 'SPIN', 'F-A-L']).forEach((t, i) => label(t, 146 + i * 26, 352, 5, bump));
   label('SPINNER', 321, 300, 7, acc);
@@ -3707,7 +3712,7 @@ function tubeAlong(points, r, mat) {
   return new THREE.Mesh(new THREE.TubeGeometry(path, Math.max(8, points.length * 4), r, 10, false), mat);
 }
 for (const s of segs) {
-  if (['target', 'sling', 'slingside', 'standup', 'leg', 'deckfront', 'oneway', 'gate', 'stage', 'drum', 'case', 'bandit'].includes(s.kind)) continue;
+  if (['target', 'sling', 'slingside', 'standup', 'leg', 'deckfront', 'oneway', 'gate', 'stage', 'drum', 'case', 'bandit', 'pyr', 'temple'].includes(s.kind)) continue;
   const base = s.lvl === 1 ? DECK_H : 0;
   const [x1, z1] = P(s.x1, s.y1), [x2, z2] = P(s.x2, s.y2);
   const L = Math.hypot(x2 - x1, z2 - z1), ang = -Math.atan2(z2 - z1, x2 - x1);
@@ -3717,7 +3722,7 @@ for (const s of segs) {
   if (s.kind !== 'post') add3(tubeAlong([V(s.x1, s.y1, base + s.h + .07), V(s.x2, s.y2, base + s.h + .07)], .085, capMat), false);
 }
 const POSTS = [[68, 450], [68, 530], [108, 556], [302, 450], [302, 530], [262, 556], [162, 70], [162, 114], [208, 70], [208, 114],
-  T2 ? [47, 359] : [60, 380], [338, 343], [356, 250], [41, 452], [T2 ? 337 : 334, T2 ? 441 : 445], [44, 560], [326, 560], [SPIN.x1, SPIN.y]];
+  T2 || T3 ? [47, 359] : [60, 380], [338, 343], [356, 250], [41, 452], [T2 ? 337 : 334, T2 ? 441 : 445], [44, 560], [326, 560], [SPIN.x1, SPIN.y]];
 const postGeo = new THREE.CylinderGeometry(.17, .17, 1.2, 16), capGeo = new THREE.SphereGeometry(.2, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), ringGeo = new THREE.TorusGeometry(.22, .07, 10, 24);
 for (const [x, y, lv] of POSTS) {
   const v = V(x, y), b0 = lv ? DECK_H : 0;
@@ -3817,7 +3822,7 @@ const standupFx = standups.map((s, i) => {
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
   const draw = () => { g.fillStyle = T5 ? '#ecd9b0' : '#fff'; g.fillRect(0, 0, 128, 128); g.fillStyle = T5 ? '#3a1a08' : '#111'; g.font = 'bold 96px Bungee, Impact, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(LETTERS[i], 64, 70); tex.needsUpdate = true; };
   draw(); if (document.fonts) document.fonts.ready.then(draw);
-  const left = i < 3, v = V(s.x1, (s.y1 + s.y2) / 2), len = 16 / 20;
+  const left = T3 ? i >= 3 : i < 3, v = V(s.x1, (s.y1 + s.y2) / 2), len = 16 / 20;
   const mat = new THREE.MeshStandardMaterial({ color: COL.teal, emissive: COL.teal, emissiveIntensity: .15, roughness: .4 });
   const face = new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: .1, roughness: .4 });
   const box = add3(new THREE.Mesh(new THREE.BoxGeometry(.16, .75, len), mat)); box.position.set(v.x + (left ? .21 : -.21), .4 + (s.lvl ? DECK_H : 0), v.z);
@@ -4246,20 +4251,22 @@ function buildJaguar() {
   for (let i = 0; i <= NP; i++) {
     const t = i / NP, p = rampCurve.getPointAt(t), tg = rampCurve.getTangentAt(t);
     const side = new THREE.Vector3().crossVectors(tg, up).normalize(), yy = new THREE.Vector3().crossVectors(tg, side).normalize().negate();
-    mx.makeBasis(side, yy, tg); mx.setPosition(p.clone().addScaledVector(up, -BR - .045)); planks.setMatrixAt(i, mx);
+    mx.makeBasis(side.clone().negate(), yy, tg); mx.setPosition(p.clone().addScaledVector(up, -BR - .045)); planks.setMatrixAt(i, mx);
     planks.setColorAt(i, cc.setHSL(.08 + rn() * .03, .6, .55 + rn() * .12));
   }
   planks.castShadow = true; planks.receiveShadow = true; planks.userData.dyn = true; table.add(planks);
-  // Haltelianen und Holzpfähle an der Außenwand
-  for (const t of [.1, .2, .3, .42, .54, .63, .72, .8, .88]) {
-    const p = rampCurve.getPointAt(t), px = p.x * 20 + 200, py = p.z * 20 + 360, hy = p.y - BR - .1;
-    let wx, wy;
-    if (py < 200) { const a = Math.atan2(py - 200, px - 200); wx = 200 + 186 * Math.cos(a); wy = 200 + 186 * Math.sin(a); }
-    else { wx = px < 200 ? 15 : 385; wy = py; }
-    const v = V(wx, wy), hh = hy + .6;
-    const post = add3(new THREE.Mesh(new THREE.CylinderGeometry(.08, .12, hh, 8), woodDark)); post.position.set(v.x, hh / 2, v.z);
-    add3(tubeAlong([V(wx, wy, hy), new THREE.Vector3(p.x, hy, p.z)], .05, woodDark));
-    add3(tubeAlong([V(wx, wy, hh - .05), new THREE.Vector3(p.x, hy + .55, p.z)], .035, vine));
+  // Hängebrücke: zwei Urwaldbäume am Rand, von ihren Kronen hängen Lianen-Seile zur Brücke
+  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x5a3a1e, roughness: .95 }), crownMat = new THREE.MeshStandardMaterial({ color: 0x1f6a2a, roughness: .8, side: THREE.DoubleSide });
+  const trees = [[-14, 205], [414, 215]].map(([x, y]) => { const v = V(x, y), th = 5.6;
+    const tr = add3(new THREE.Mesh(new THREE.CylinderGeometry(.22, .36, th, 10), trunkMat)); tr.position.set(v.x, th / 2, v.z);
+    const cg = new THREE.Group(); cg.position.set(v.x, th, v.z); table.add(cg);
+    for (let k = 0; k < 12; k++) { const m = new THREE.Mesh(leafGeo, crownMat); m.rotation.set(-1.9 + rn() * .7, k / 12 * Math.PI * 2, 0); m.scale.setScalar(2.4 + rn() * 1.2); cg.add(m); }
+    mergeChildren(cg); return V(x, y, th - .3); });
+  for (let t = .08; t < .95; t += .055) {
+    const p = rampCurve.getPointAt(t), px = p.x * 20 + 200, hy = p.y - BR;
+    if (hy < .5) continue;
+    const tg = rampCurve.getTangentAt(t), side = new THREE.Vector3().crossVectors(tg, up).normalize(), top = trees[px < 190 ? 0 : 1];
+    for (const sd2 of [-1, 1]) { const q = p.clone().addScaledVector(up, -BR + .42).addScaledVector(side, sd2 * .56); const mid = top.clone().lerp(q, .5).addScaledVector(up, -.35); add3(tubeAlong([top, mid, q], .018, vine), false); }
   }
   // Blätter an den Seilen
   const lg = new THREE.Group();
@@ -4291,11 +4298,20 @@ function buildJaguar() {
   const foamMat = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: .75, roughness: .3, emissive: 0xaee8ff, emissiveIntensity: .5, depthWrite: false });
   const foamG = new THREE.Group(); foamG.userData.dyn = true; table.add(foamG);
   const foam = [-.55, -.2, .15, .5].map(dx => { const m = new THREE.Mesh(new THREE.SphereGeometry(.16, 12, 8), foamMat); m.position.set(wv.x + dx, .06, wv.z + .12); foamG.add(m); return m; });
-  // Goldenes Idol auf einer Stufenpyramide
-  const idol = new THREE.Group(), iv = V(KERN.x, KERN.y); idol.position.set(iv.x, 0, iv.z); table.add(idol);
-  [[1.25, .16], [1.0, .16], [.76, .16]].forEach(([w2, h2], k) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w2, h2, w2), stone); m.position.y = h2 / 2 + k * h2; m.castShadow = true; m.receiveShadow = true; idol.add(m); });
-  const fig = new THREE.Group(); fig.position.y = .48; idol.add(fig);
-  const body = new THREE.Mesh(new THREE.CylinderGeometry(.2, .3, .55, 16), jagGold); body.position.y = .28; body.castShadow = true; fig.add(body);
+  // Tempel: Stufenpyramide mit Tor vorne, oben das goldene Idol
+  const ptS = (x, y) => { const [a, b] = P(x, y); return new THREE.Vector2(a, -b); };
+  const pent = (ins) => new THREE.Shape([ptS(150 + ins, 154 + ins * .6), ptS(185, 134 + ins), ptS(220 - ins, 154 + ins * .6), ptS(220 - ins, 207 - ins), ptS(150 + ins, 207 - ins)]);
+  const tStone = new THREE.MeshStandardMaterial({ color: 0x8a8466, roughness: .9 }), tStone2 = new THREE.MeshStandardMaterial({ color: 0x9c9474, roughness: .9 });
+  [[0, .95, tStone], [7, .45, tStone2], [14, .4, tStone], [20, .35, tStone2]].reduce((y0, [ins, hgt, mat]) => { const m = extrude(pent(ins), hgt, mat, .03); m.position.y = y0; m.castShadow = true; m.receiveShadow = true; table.add(m); return y0 + hgt; }, 0);
+  const vineG = new THREE.Group();
+  for (let k = 0; k < 14; k++) { const m = new THREE.Mesh(leafGeo, leafMat); const sx2 = rn() < .5 ? 150 : 220; m.position.copy(V(sx2 + (sx2 < 200 ? 3 : -3), 140 + rn() * 50, .9 + rn() * .9)); m.rotation.set(rn() * 6, rn() * 6, rn() * 6); m.scale.setScalar(.8 + rn() * .6); vineG.add(m); }
+  mergeChildren(vineG); table.add(vineG);
+  const doorMat = new THREE.MeshStandardMaterial({ color: 0x1a0e04, emissive: 0xffb000, emissiveIntensity: .6, roughness: .5 });
+  const door = new THREE.Mesh(new THREE.PlaneGeometry(1.1, .8), doorMat); const dv = V(185, 207.6); door.position.set(dv.x, .42, dv.z); door.userData.dyn = true; table.add(door);
+  const lintel = add3(new THREE.Mesh(new THREE.BoxGeometry(1.5, .16, .2), jagGold)); lintel.position.set(dv.x, .88, dv.z);
+  for (const sx2 of [-1, 1]) { const col = add3(new THREE.Mesh(new THREE.BoxGeometry(.16, .8, .2), jagGold)); col.position.set(dv.x + sx2 * .66, .42, dv.z); }
+  const idol = new THREE.Group(), iv = V(KERN.x, KERN.y); idol.position.set(iv.x, 2.15, iv.z); table.add(idol);
+  const fig = new THREE.Group(); fig.position.y = 0; idol.add(fig);  const body = new THREE.Mesh(new THREE.CylinderGeometry(.2, .3, .55, 16), jagGold); body.position.y = .28; body.castShadow = true; fig.add(body);
   const head = new THREE.Mesh(new THREE.SphereGeometry(.25, 20, 14), jagGold); head.scale.set(1, 1.1, .9); head.position.y = .76; head.castShadow = true; fig.add(head);
   const crown = new THREE.Mesh(new THREE.CylinderGeometry(.34, .22, .16, 6), jagGold); crown.position.y = 1.02; fig.add(crown);
   for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2, f = new THREE.Mesh(new THREE.ConeGeometry(.06, .22, 6), jagGold); f.position.set(Math.cos(a) * .27, 1.18, Math.sin(a) * .27); fig.add(f); }
@@ -4336,7 +4352,7 @@ function buildJaguar() {
     const o = new THREE.Mesh(new THREE.ConeGeometry(.15, .5, 10), flameMat); o.position.y = .25; fl.add(o);
     const c2 = new THREE.Mesh(new THREE.ConeGeometry(.08, .28, 8), coreMat); c2.position.y = .14; fl.add(c2); flames.push(fl);
   }
-  jag3 = { snake, snHead, snMat, snDir: 1, idol, fig, idolEye, waterTex, waterMat, foam, poolMat, stoneHead, headEye, jaw: 0, flies, fpos, fbase, fmat, flames };
+  jag3 = { snake, snHead, snMat, snDir: 1, idol, fig, doorMat, idolEye, waterTex, waterMat, foam, poolMat, stoneHead, headEye, jaw: 0, flies, fpos, fbase, fmat, flames };
   jag3.recolor = () => { const L = LV(); idolEye.emissive.set(L.accent); fmat.color.set(L.accent).lerp(new THREE.Color(0xd8ff6a), .6); };
 }
 // Große Figur oben: goldener Jaguar-Kopf, im Finale fliegt er über den Tisch
@@ -4377,7 +4393,7 @@ function syncJaguar(dt) {
   KERN.flash = Math.max(0, KERN.flash - dt * 3);
   const dbl = S.time < (S.idolLit || 0);
   jag3.idolEye.emissiveIntensity = 1.6 + KERN.flash * 5 + (dbl ? blink * 2.5 : 0) + (S.novaMB ? 1 : 0);
-  jag3.fig.rotation.y = Math.sin(t * 1.2) * .18 + KERN.flash * Math.sin(t * 45) * .25; jag3.fig.position.y = .48 + KERN.flash * .08;
+  jag3.fig.rotation.y = Math.sin(t * 1.2) * .18 + KERN.flash * Math.sin(t * 45) * .25; jag3.fig.position.y = KERN.flash * .12; jag3.doorMat.emissiveIntensity = .6 + KERN.flash * 4 + (dbl ? blink * 1.5 : 0);
   jagGold.emissiveIntensity = .4 + KERN.flash * 1.6 + (S.novaMB ? .5 + .4 * Math.sin(t * 8) : 0);
   // Wasserfall
   jag3.waterTex.offset.y = (jag3.waterTex.offset.y + dt * (1.4 + JAG.fall * 2)) % 1;
