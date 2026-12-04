@@ -67,7 +67,7 @@ h1 { font-family: var(--display); font-weight: 400; font-size: 1.3rem; margin: 0
 .stat span { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .stat b { font-family: var(--display); font-weight: 400; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
 #score { color: var(--teal); font-size: 1.5rem; text-shadow: 0 0 14px rgba(79,214,224,.7); }
-.pills { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 58px);
+.pills { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(var(--sab, env(safe-area-inset-bottom, 0px)) + 58px);
   display: flex; flex-direction: column-reverse; align-items: center; gap: 6px; pointer-events: none; max-width: calc(100% - 32px); }
 .pill {
   display: flex; align-items: center; gap: 10px; white-space: nowrap;
@@ -117,7 +117,7 @@ body.bbview #msg { visibility: hidden; }
 .bar {
   position: absolute; bottom: 0; left: 0; right: 0;
   display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
-  padding-top: 10px; padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-top: 10px; padding-bottom: max(10px, var(--sab, env(safe-area-inset-bottom, 0px))); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   color: var(--muted); font-size: .95rem; background: linear-gradient(transparent, color-mix(in srgb, var(--ground) 80%, transparent));
 }
 kbd { font-family: var(--ui); font-weight: 700; background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; color: var(--ink); }
@@ -222,14 +222,14 @@ h3.sec { margin: 22px 0 10px; font-size: .78rem; letter-spacing: .16em; text-tra
   .menu-card { max-height: 100%; }
   .menu-head { padding-top: max(12px, env(safe-area-inset-top, 0px)); gap: 0; }
   .menu-head .brand { padding-bottom: 10px; }
-  .tabs { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; border-radius: 0; border: 0; border-top: 1px solid var(--line); background: color-mix(in srgb, var(--card2) 94%, black); padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px)); gap: 2px; }
+  .tabs { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; border-radius: 0; border: 0; border-top: 1px solid var(--line); background: color-mix(in srgb, var(--card2) 94%, black); padding: 6px 6px calc(6px + var(--sab, env(safe-area-inset-bottom, 0px))); gap: 2px; }
   .tabs button { flex-direction: column; gap: 3px; font-size: .72rem; padding: 6px 2px; min-height: 52px; letter-spacing: .02em; }
   .tabs button svg { width: 22px; height: 22px; }
   .menu .tabs button[aria-selected="true"] { background: none; color: var(--amber); }
   .settings { grid-template-columns: 1fr; gap: 4px; }
   .settings > span:not(:empty) { margin-top: 12px; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
   .settings > span:empty { display: none; }
-  .menu-card { padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
+  .menu-card { padding-bottom: calc(66px + var(--sab, env(safe-area-inset-bottom, 0px))); }
   .menu-foot { padding-top: 10px; padding-bottom: 10px; }
   .menu-foot .hint { display: none; }
   .menu-foot .actions { width: 100%; }
@@ -363,7 +363,7 @@ details.raw summary { cursor: pointer; font-weight: 700; }
   .menu-card { width: 100%; max-width: none; height: 100%; max-height: 100%; border-radius: 0; border: 0; box-shadow: none; }
   .menu-head { padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
   .menu-head, .menu-body, .menu-foot { padding-left: max(22px, env(safe-area-inset-left, 0px)); padding-right: max(22px, env(safe-area-inset-right, 0px)); }
-  .menu-foot { padding-bottom: max(14px, env(safe-area-inset-bottom, 0px)); }
+  .menu-foot { padding-bottom: max(14px, var(--sab, env(safe-area-inset-bottom, 0px))); }
   .menu-body .pane, .menu-body .subtabs { max-width: 980px; margin-left: auto; margin-right: auto; }
 }
 @media (max-width: 560px) {
@@ -400,7 +400,7 @@ details.raw summary { cursor: pointer; font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { #msg.pop, .toast { animation: none; } .sp { animation: fade .9s forwards; } @keyframes fade { from { opacity: 1; } to { opacity: 0; } } }
 
 /* ---------- Konto & Battle ---------- */
-.acct { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+.acct { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top)) 16px max(16px, var(--sab, env(safe-area-inset-bottom)));
   background: radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--glow, var(--teal)) 26%, transparent), transparent 62%), var(--ground, #0b0614); overflow: auto; }
 .acct-card { width: min(400px, 100%); box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 26px 22px 22px; border-radius: 20px; border: 1px solid var(--line);
   background: linear-gradient(180deg, var(--card1, #23143a), var(--card2, #120a1f)); box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 70px -24px var(--glow, var(--teal)); }
@@ -515,7 +515,10 @@ details.raw summary { cursor: pointer; font-weight: 700; }
 window.__fixH = function () {
   var app = document.getElementById('app'); if (!app || !navigator.standalone) return;
   var portrait = innerHeight >= innerWidth, full = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height), gap = full - innerHeight;
-  if (gap > 8 && gap < 140) { app.style.bottom = 'auto'; app.style.height = full + 'px'; } else { app.style.bottom = ''; app.style.height = ''; }
+  // iOS-Fehler: die Web-App ist kürzer als der Bildschirm (unten schwarzer Streifen). Dort kann nichts gezeichnet werden,
+  // also alles im sichtbaren Bereich lassen und den unteren Sicherheitsabstand (Home-Balken) weglassen, er liegt dann im Streifen.
+  app.style.bottom = ''; app.style.height = '';
+  if (gap > 8 && gap < 140) document.documentElement.style.setProperty('--sab', '0px'); else document.documentElement.style.removeProperty('--sab');
 };
 addEventListener('resize', function () { window.__fixH(); }); addEventListener('orientationchange', function () { setTimeout(window.__fixH, 300); });
 </script>
