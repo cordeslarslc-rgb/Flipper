@@ -100,6 +100,18 @@ h1 { font-family: var(--display); font-weight: 400; font-size: 1.3rem; margin: 0
 .toast small { display: block; color: var(--muted); }
 @keyframes toastIn { from { opacity: 0; transform: translate(-50%, -12px); } to { opacity: 1; transform: translate(-50%, 0); } }
 #msg.pop { animation: pop .45s cubic-bezier(.2,1.6,.4,1); }
+body.bbview #msg { visibility: hidden; }
+.menu.m-over .tabs, .menu.m-over .subtabs { display: none !important; }
+.menu.m-over .menu-head { padding-bottom: 6px; }
+.goscreen { max-width: 640px; margin: 0 auto; text-align: center; }
+.goscreen .hero { text-align: center; padding-top: 18px; }
+.goscreen .hero h2 { font-size: clamp(2.4rem, 9vw, 4rem); letter-spacing: .04em; }
+.goscreen .bigscore { text-align: center; }
+.goscreen > .hint { text-align: center !important; }
+.goscreen .sec { text-align: left; }
+.goscreen .chips { justify-content: center; }
+.goscreen .hero > * { margin-left: auto; margin-right: auto; }
+.goscreen .tiles { grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); }
 #msg.small { font-size: clamp(1rem, 4vw, 1.6rem); }
 @keyframes pop { from { transform: translate(-50%, -50%) scale(.3); opacity: 0; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
 .bar {
@@ -2134,7 +2146,7 @@ function gameOver() {
   const fin = () => {
     msgEl.textContent = '';
     if (S.score > (hiscores[4]?.s || 0)) openEntry();
-    else { if (!BATTLE_END) voice('Spiel vorbei'); openMenu('home'); BATTLE_END = null; if (BRES.again) { BRES.again = false; battleQueueStart(); } }
+    else { if (BRES.again) overView = false; if (!BATTLE_END) voice('Spiel vorbei'); openMenu('home'); BATTLE_END = null; if (BRES.again) { BRES.again = false; battleQueueStart(); } }
   };
   if (BATTLE_END) { const B = BATTLE_END; setTimeout(() => { BRES.after = fin; bresShow(B); }, 1800); }
   else setTimeout(fin, hit ? 6800 : 4600);
@@ -2163,7 +2175,7 @@ const STAT_KEYS = [['ramps', 'Rampen'], ['funnels', 'Trichter'], ['saucers', 'Lo
   ['jackpots', 'Jackpots'], ['supers', 'Super-Jackpots'], ['multiballs', 'Multibälle'], ['modes', 'Modi geschafft'], ['wizards', 'Mondnächte'],
   ['extraBalls', 'Extra-Kugeln'], ['skills', 'Skill Shots'], ['kickbacks', 'Kickbacks'], ['hurries', 'Hurry-Ups'], ['sharks', 'Hai-Treffer'], ['lifts', 'Lift-Fahrten'], ['magnets', 'Gravitron'], ['saves', 'Magnet-Rettungen'], ['shields', 'Schild-Treffer'], ['kerns', 'Reaktor-Treffer'], ['orbits', 'Orbits'], ['planets', 'Planeten'], ['novas', 'Supernovas'], ['kisten', 'Kisten-Treffer'], ['drums', 'Trommel-Treffer'], ['dives', 'Stagedivings'], ['trains', 'Zug-Treffer'], ['duels', 'Duelle gewonnen'], ['blasts', 'Explosionen'], ['rushes', 'Goldräusche'], ['tilts', 'Tilts']];
 const newG = () => { const g = { t0: S.time, levelMax: 1, comboMax: 0 }; STAT_KEYS.forEach(([k]) => g[k] = 0); return g; };
-let G = newG(), lastGame = null;
+let G = newG(), lastGame = null, overView = false;
 const emptyLife = () => ({ games: 0, time: 0, total: 0, best: 0, levelMax: 0, comboMax: 0, sums: {}, hist: [], last: null });
 let LIFE = emptyLife();
 const cleanName = v => String(v || '').replace(/[^A-Za-zÄÖÜäöüß0-9 ._-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 12);
@@ -2584,7 +2596,7 @@ function dailyCard() {
 function saveLife() { try { localStorage.setItem(KEY + '-stats', JSON.stringify(LIFE)); } catch (e) {} cloudSave(); }
 function finishGame() {
   const g = Object.assign({}, G, { score: S.score, dur: Math.max(1, S.time - G.t0), date: Date.now() });
-  lastGame = g;
+  lastGame = g; overView = true;
   LIFE.games++; LIFE.time += g.dur; LIFE.total += g.score; LIFE.best = Math.max(LIFE.best, g.score);
   LIFE.levelMax = Math.max(LIFE.levelMax, g.levelMax); LIFE.comboMax = Math.max(LIFE.comboMax, g.comboMax);
   STAT_KEYS.forEach(([k]) => LIFE.sums[k] = (LIFE.sums[k] || 0) + g[k]);
@@ -2598,7 +2610,7 @@ const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 // ---------- Menü ----------
 let menuTab = 'home', resetAsk = false;
 const menuOpen = () => !$('menu').hidden;
-function menuState() { return S.entry ? 'entry' : S.over ? (lastGame ? 'over' : 'start') : 'pause'; }
+function menuState() { return S.entry ? 'entry' : S.over ? (lastGame && overView && !(BATTLE && !BATTLE.running) ? 'over' : 'start') : 'pause'; }
 function openMenu(tab = 'home') {
   if (VIEW) return;
   if (!$('bvs').hidden && !(BATTLE && !BATTLE.running)) $('bvs').hidden = true;
@@ -2673,15 +2685,14 @@ function renderHome() {
     const g = lastGame, rank = hiscores.findIndex(x => x.s === g.score && x.fresh) + 1;
     const diff = LIFE.games > 1 ? (g.score - (LIFE.total - g.score) / (LIFE.games - 1)) / Math.max(1, (LIFE.total - g.score) / (LIFE.games - 1)) : 0;
     const cmp = LIFE.games > 1 ? `<span class="delta ${diff >= 0 ? 'up' : 'down'}">${diff >= 0 ? '▲' : '▼'} ${Math.abs(Math.round(diff * 100))} %</span> gegenüber deinem bisherigen Schnitt` : 'Dein erstes gewertetes Spiel';
-    h = tablesHTML().replace('<h3 class="sec">', '<h3 class="sec" style="margin-top:0">') + '<div id="battleBox" style="margin-top:28px"></div>' + `<div class="hero" style="margin-top:26px"><p class="eyebrow">${g.score >= LIFE.best && LIFE.games > 1 ? 'Neuer persönlicher Rekord' : rank ? 'Platz ' + rank + ' in der Bestenliste' : 'Spielende'}</p><h2>Game Over</h2></div>
+    h = `<div class="goscreen"><div class="hero"><p class="eyebrow">${esc(TBL_NAME[TABLE_ID] || '')} · ${g.score >= LIFE.best && LIFE.games > 1 ? 'Neuer persönlicher Rekord' : rank ? 'Platz ' + rank + ' in der Bestenliste' : 'Spielende'}</p><h2>Game Over</h2></div>
       <div class="bigscore">${fmt(g.score)}</div><p class="hint" style="text-align:left">${cmp}</p>
       <h3 class="sec">Dein Spiel</h3>
       <div class="tiles">${tile('Spieldauer', fmtTime(g.dur))}${tile('Höchstes Level', g.levelMax)}${tile('Beste Combo', g.comboMax > 1 ? '×' + g.comboMax : '–')}${tile('Multibälle', g.multiballs)}${tile('Erfolge', ACHS.filter(([k]) => ACH[k]).length + ' / ' + ACHS.length)}</div>
-      <div class="chips">${STAT_KEYS.map(([k, l]) => `<span class="chip">${l} <b>${fmt(g[k])}</b></span>`).join('')}</div>`;
+      <div class="chips">${STAT_KEYS.filter(([k]) => g[k]).map(([k, l]) => `<span class="chip">${l} <b>${fmt(g[k])}</b></span>`).join('') || '<span class="chip">Keine besonderen Treffer in diesem Spiel</span>'}</div></div>`;
   }
   if (T4 && !premiumOk && st !== 'entry') h = premiumCard() + h;
   if (BATTLE && !BATTLE.running && st !== 'entry' && st !== 'pause') h = `<div class="bcard hot" style="margin:0 0 16px"><h3>⚔ Battle gegen ${esc(BATTLE.oname)}</h3><p>Ausgeloster Tisch: <b>${esc(TBL_NAME[BATTLE.tbl])}</b>. Drei Kugeln, nach jeder siehst du den Zwischenstand. Tippe auf „Battle starten“.</p></div>` + h;
-  if (st === 'over' && (!ACC_OK || VIEW)) h = h.replace('<div id="battleBox" style="margin-top:28px"></div>', '');
   if (st === 'start') {
     const k1 = h.indexOf('<div class="hero">'), k2 = h.indexOf('<h3 class="sec">Tisch wählen</h3>'), k3 = h.indexOf('<h3 class="sec">Deine Werte auf diesem Tisch</h3>');
     if (k1 >= 0 && k2 > k1 && k3 > k2) h = h.slice(0, k1) + h.slice(k2, k3).replace('<h3 class="sec">Tisch wählen</h3>', '<h3 class="sec" style="margin-top:0">Tisch wählen</h3>') + (ACC_OK && !VIEW ? '<div id="battleBox" style="margin-top:28px"></div>' : '') + '<div style="margin-top:22px">' + h.slice(k1, k2) + '</div>' + h.slice(k3);
@@ -2698,9 +2709,10 @@ function renderHome() {
 }
 function renderFoot() {
   const st = menuState(), a = $('menuActions'); let hint = '', html = '';
+  $('menu').classList.toggle('m-over', st === 'over');
   if (st === 'start' || (st === 'over' && BATTLE && !BATTLE.running)) { html = '<button class="btn-primary" data-act="start">' + (BATTLE && !BATTLE.running ? 'Battle starten' : 'Spiel starten') + '</button>'; hint = 'Leertaste startet'; if (!premiumOk) { html = ''; hint = 'Premium-Tisch: erst freischalten'; } }
   else if (st === 'pause') { html = '<button data-act="new">Neues Spiel</button><button class="btn-primary" data-act="resume">Weiterspielen</button>'; hint = 'Esc oder Leertaste spielt weiter'; }
-  else if (st === 'over') { html = (menuTab !== 'stats' ? '<button data-act="stats">Statistik ansehen</button>' : '') + '<button class="btn-primary" data-act="start">Nochmal spielen</button>'; hint = 'Leertaste startet ein neues Spiel'; }
+  else if (st === 'over') { html = '<button data-act="home">Hauptmenü</button><button class="btn-primary" data-act="start">Nochmal spielen</button>'; hint = 'Leertaste startet ein neues Spiel'; }
   else hint = 'Namen eingeben';
   $('menuHint').textContent = hint; if (a._h === html) return; a._h = html; a.innerHTML = html;
   a.querySelectorAll('[data-act]').forEach(b => b.onclick = e => { e.currentTarget.blur(); menuAct(b.dataset.act); });
@@ -2710,6 +2722,7 @@ function menuAct(act) {
   else if (act === 'start' || act === 'new') newGame();
   else if (act === 'resume') closeMenu();
   else if (act === 'stats') showTab('stats');
+  else if (act === 'home') { overView = false; showTab('home'); $('menuBody').scrollTop = 0; }
 }
 
 // =====================================================================
@@ -3080,7 +3093,7 @@ function bresClose(again) {
   const after = BRES.after; BRES.after = null;
   if (after && !again) { after(); return; }
   if (after && again && S.score > (hiscores[4]?.s || 0)) { BRES.again = true; after(); return; }
-  BATTLE_END = null; openMenu('home');
+  BATTLE_END = null; if (again) overView = false; openMenu('home');
   if (again) battleQueueStart();
 }
 
@@ -3166,7 +3179,7 @@ function entryOk() {
   try { localStorage.setItem(KEY + '-hs', JSON.stringify(hiscores.map(({ n, s }) => ({ n, s })))); } catch (er) {}
   if (name !== '???') { playerTag = name; try { localStorage.setItem('nachtfalter-tag', playerTag); } catch (er) {} $('tagInput').value = playerTag; }
   cloudSave(); S.entry = null; flushPending(); renderHs(); lastHud = ''; showTab('home');
-  if (BRES.again) { BRES.again = false; BATTLE_END = null; battleQueueStart(); }
+  if (BRES.again) { BRES.again = false; BATTLE_END = null; overView = false; showTab('home'); battleQueueStart(); }
 }
 function flushPending() { if (CLOUD.pending) { const q = CLOUD.pending; CLOUD.pending = null; cloudHall(q.score, q.lv, true); } }
 const HALL_OF = { nachtfalter: 'halloffame', tiefsee: 'halloffame2', supernova: 'halloffame3', buehnenbrand: 'halloffame4', goldrausch: 'halloffame5' };
@@ -3529,7 +3542,6 @@ let drawBackglass, drawDMD, dmdFlashT = 0;
 function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
 {
   const box = add3(new THREE.Mesh(new THREE.BoxGeometry(22.4, 13, 1.6), cabMat)); box.position.set(0, 5.5, -19.9);
-  const frame = add3(new THREE.Mesh(new THREE.BoxGeometry(21, .12, .2), chrome), false); frame.position.set(0, 4.2, -19.05);
   const c = document.createElement('canvas'); c.width = 1024; c.height = 420; const g = c.getContext('2d');
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   drawBackglass = () => {
@@ -3574,56 +3586,77 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
   };
   drawBackglass();
   if (document.fonts) document.fonts.ready.then(drawBackglass);
-  const glass = new THREE.Mesh(new THREE.PlaneGeometry(20.6, 8.45), new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: .7, roughness: .2 }));
-  glass.position.set(0, 7.9, -19.08); table.add(glass);
-
-  const dc = document.createElement('canvas'); dc.width = 512; dc.height = 128; const dg = dc.getContext('2d');
-  const sc = document.createElement('canvas'); sc.width = 128; sc.height = 32; const sg = sc.getContext('2d', { willReadFrequently: true });
-  const dtex = new THREE.CanvasTexture(dc); dtex.colorSpace = THREE.SRGBColorSpace;
+  // Der ganze Aufsatz ist ein digitaler LED-Bildschirm (192 × 108 Punkte), jede Maschine in ihren Farben
+  const DW = 192, DH = 108, PXL = 5;
+  const lo = document.createElement('canvas'); lo.width = DW; lo.height = DH; const lg = lo.getContext('2d');
+  const big = document.createElement('canvas'); big.width = DW * PXL; big.height = DH * PXL; const bg = big.getContext('2d');
+  const mask = document.createElement('canvas'); mask.width = big.width; mask.height = big.height;
+  { const m = mask.getContext('2d'); m.fillStyle = '#030106'; m.fillRect(0, 0, mask.width, mask.height); m.globalCompositeOperation = 'destination-out';
+    for (let y = 0; y < DH; y++) for (let x = 0; x < DW; x++) { m.beginPath(); m.arc(x * PXL + PXL / 2, y * PXL + PXL / 2, PXL * .42, 0, 7); m.fill(); } }
+  const PAL = T5 ? ['#ffc24a', '#ff7a2f', '#2a1606'] : T4 ? ['#ff5a3c', '#ffcc33', '#2a0a08'] : T3 ? ['#7cf7ff', '#ff5cf0', '#08102a'] : T2 ? ['#3fe0cf', '#e8c36e', '#06201f'] : ['#d77dff', '#4fd6e0', '#1a0b2a'];
+  const dtex = new THREE.CanvasTexture(big); dtex.colorSpace = THREE.SRGBColorSpace; dtex.anisotropy = 4;
   let lastDmd = '';
-  const dmdBase = document.createElement('canvas'); dmdBase.width = 512; dmdBase.height = 128;
-  { const b = dmdBase.getContext('2d'); b.fillStyle = T3 ? '#02060e' : T4 ? '#0e0303' : '#0c0603'; b.fillRect(0, 0, 512, 128); b.fillStyle = T3 ? 'rgba(80,200,255,.08)' : T5 ? 'rgba(255,190,60,.08)' : T4 ? 'rgba(255,60,40,.08)' : 'rgba(255,120,30,.08)'; for (let y = 0; y < 32; y++) for (let x = 0; x < 128; x++) { b.beginPath(); b.arc(x * 4 + 2, y * 4 + 2, 1.55, 0, 7); b.fill(); } }
-  const dmdDot = document.createElement('canvas'); dmdDot.width = dmdDot.height = 4;
-  { const b = dmdDot.getContext('2d'); b.fillStyle = T3 ? 'rgb(110,225,255)' : T5 ? 'rgb(255,190,60)' : T4 ? 'rgb(255,80,50)' : 'rgb(255,140,40)'; b.beginPath(); b.arc(2, 2, 1.6, 0, 7); b.fill(); }
-  const lines = () => {
-    if (S.entry) return ['HIGHSCORE! INITIALEN', S.entry.c.map(i => AZ[i]).join('').replace(/ /g, '_')];
-    const m = msgEl.textContent;
-    if (m && m !== 'GAME OVER') return [m.toUpperCase(), fmt(S.score)];
-    if (S.over) {
-      const pages = [[TNAME.toUpperCase(), 'START: LEERTASTE'], ['LETZTES SPIEL', fmt(S.score)], ...hiscores.map((h, i) => [(i + 1) + '. ' + h.n, fmt(h.s)])];
-      if (S.credits) pages.push(['FREISPIELE', String(S.credits)]);
-      return pages[Math.floor(performance.now() / 2200) % pages.length];
-    }
-    if (S.hurry) return ['HURRY-UP ' + fmt(S.hurry.v) + ' ' + Math.ceil(S.hurry.t), fmt(S.score)];
-    if (S.mode) return [MODES[S.mode.i].name.toUpperCase() + ' ' + Math.ceil(S.mode.t), fmt(S.score)];
-    if (S.wizard) return [WIZ.toUpperCase() + ' ×3', fmt(S.score)];
-    if (T5 && S.qd && S.qd.ph < 2) return S.qd.ph ? ['ZIEH!!!', 'JETZT!'] : ['SCHNELLZIEHEN', 'WARTE ...'];
-    if (T5 && S.aim) return ['ZIELEN', 'FLIPPER = FEUER'];
-    if (T5 && S.storm) return [S.storm.ph ? 'STAUBSTURM ' + Math.ceil(S.storm.t) : 'STURM ZIEHT AUF', fmt(S.score)];
-    if (T5 && S.duel && S.duel.ph === 1) return ['ZIEH! ' + Math.ceil(S.duel.t), fmt(S.score)];
-    if (T5 && S.fuse > 0) return ['LUNTE BRENNT ' + Math.ceil(S.fuse), fmt(S.score)];
-    return [T5 ? 'KUGEL ' + S.ballNo + '  GOLD ' + Math.floor(S.hype) + '%' : T4 ? 'KUGEL ' + S.ballNo + '  STIMMUNG ' + Math.floor(S.hype) + '%' : T3 ? 'KUGEL ' + S.ballNo + '  PLANETEN ' + S.planets.filter(Boolean).length + '/8' : T2 ? 'KUGEL ' + S.ballNo + '  TIEFE ' + (S.depth || 0) + ' M' : 'KUGEL ' + S.ballNo + '  LEVEL ' + lvNum() + (S.extraBalls ? '  EB' : ''), fmt(S.score)];
+  const fit = (txt, font, maxW) => { lg.font = font; const w = lg.measureText(txt).width; return w > maxW ? maxW / w : 1; };
+  const put = (txt, x, y, font, col, maxW = DW - 12, align = 'center') => { const k = fit(txt, font, maxW); lg.save(); lg.translate(x, y); lg.scale(k, 1); lg.textAlign = align; lg.fillStyle = col; lg.font = font; lg.fillText(txt, 0, 0); lg.restore(); };
+  const BIG = '400 30px Bungee, Impact, sans-serif', MID = '400 17px Bungee, Impact, sans-serif', SMALL = '700 11px "Barlow Condensed", Arial Narrow, sans-serif';
+  const wrap = (txt, font, maxW) => { lg.font = font; const words = txt.split(' '); const out = ['']; for (const w of words) { const t = out[out.length - 1] ? out[out.length - 1] + ' ' + w : w; if (lg.measureText(t).width > maxW && out[out.length - 1]) out.push(w); else out[out.length - 1] = t; } return out.slice(0, 3); };
+  const statusLine = () => {
+    if (S.hurry) return 'HURRY-UP ' + fmt(S.hurry.v) + ' · ' + Math.ceil(S.hurry.t) + ' S';
+    if (S.mode) return MODES[S.mode.i].name.toUpperCase() + ' · ' + Math.ceil(S.mode.t) + ' S';
+    if (S.wizard) return WIZ.toUpperCase() + ' · PUNKTE ×3';
+    if (T5 && S.qd && S.qd.ph < 2) return S.qd.ph ? 'ZIEH!!! JETZT!' : 'SCHNELLZIEHEN · WARTE …';
+    if (T5 && S.aim) return 'ZIELEN · FLIPPER = FEUER';
+    if (T5 && S.storm) return S.storm.ph ? 'STAUBSTURM · ' + Math.ceil(S.storm.t) + ' S' : 'STURM ZIEHT AUF';
+    if (T5 && S.duel && S.duel.ph === 1) return 'DUELL · ZIEH! ' + Math.ceil(S.duel.t);
+    if (T5 && S.fuse > 0) return 'LUNTE BRENNT · ' + Math.ceil(S.fuse);
+    if (BATTLE && BATTLE.running && Math.floor(performance.now() / 3500) % 2) return '⚔ ' + BATTLE.oname.toUpperCase() + ' ' + (BATTLE.opp.length ? fmt(lastOf(BATTLE.opp)) : '–');
+    const L = LV(); const extra = T5 ? 'GOLD ' + Math.floor(S.hype) + '%' : T4 ? 'STIMMUNG ' + Math.floor(S.hype) + '%' : T3 ? 'PLANETEN ' + S.planets.filter(Boolean).length + '/8' : T2 ? 'TIEFE ' + (S.depth || 0) + ' M' : (S.extraBalls ? 'EXTRA-KUGEL' : 'BONUS ×' + S.mult);
+    return 'LEVEL ' + lvNum() + ' · ' + L.name.toUpperCase() + ' · ' + extra;
+  };
+  const chase = (t, col) => {   // Lauflicht am Rand
+    lg.fillStyle = col; const per = 2 * (DW + DH) - 4, off = Math.floor(t * 18) % 6;
+    for (let k = off; k < per; k += 6) { let x, y; if (k < DW) { x = k; y = 0; } else if (k < DW + DH - 1) { x = DW - 1; y = k - DW + 1; } else if (k < 2 * DW + DH - 2) { x = DW - 1 - (k - DW - DH + 2); y = DH - 1; } else { x = 0; y = DH - 1 - (k - 2 * DW - DH + 3); } lg.fillRect(x, y, 1, 1); }
   };
   drawDMD = () => {
-    const [line1, line2] = lines(), keyStr = line1 + '|' + line2;
-    const inv = dmdFlashT > 0 && Math.floor(performance.now() / 110) % 2 === 0;
-    if (keyStr + inv === lastDmd) return; lastDmd = keyStr + inv;
-    sg.fillStyle = inv ? '#fff' : '#000'; sg.fillRect(0, 0, 128, 32); sg.fillStyle = inv ? '#000' : '#fff'; sg.textAlign = 'center'; sg.textBaseline = 'middle';
-    sg.font = 'bold 9px monospace'; let w = sg.measureText(line1).width; sg.save(); sg.translate(64, 7); if (w > 124) sg.scale(124 / w, 1); sg.fillText(line1, 0, 0); sg.restore();
-    sg.font = 'bold 17px monospace'; w = sg.measureText(line2).width; sg.save(); sg.translate(64, 22); if (w > 124) sg.scale(124 / w, 1); sg.fillText(line2, 0, 0); sg.restore();
-    const px = sg.getImageData(0, 0, 128, 32).data;
-    dg.drawImage(dmdBase, 0, 0);
-    for (let y = 0; y < 32; y++) for (let x = 0; x < 128; x++) {
-      const v = px[(y * 128 + x) * 4];
-      if (v > 90) { dg.globalAlpha = .45 + v / 255 * .55; dg.drawImage(dmdDot, x * 4, y * 4); }
+    const now = performance.now(), t = now / 1000, inv = dmdFlashT > 0 && Math.floor(now / 110) % 2 === 0;
+    const m = msgEl.textContent, page = Math.floor(now / 2600);
+    const key = [m, S.score, S.ballNo, S.over, !!S.entry, statusLine(), inv, Math.floor(t * 5), S.over ? page : 0, S.entry ? S.entry.c.join() : ''].join('|');
+    if (key === lastDmd) return; lastDmd = key;
+    const [C1, C2, C0] = PAL;
+    lg.fillStyle = inv ? C1 : '#000'; lg.fillRect(0, 0, DW, DH); lg.textBaseline = 'middle';
+    const A = inv ? '#000' : C1, B = inv ? '#000' : C2;
+    chase(t, B);
+    if (S.entry) {
+      put('NEUER HIGHSCORE!', DW / 2, 22, MID, A); put(fmt(S.score), DW / 2, 54, BIG, B);
+      put('TRAG DICH EIN', DW / 2, 88, SMALL, A);
+    } else if (m && m !== 'GAME OVER') {
+      const ls = wrap(m.toUpperCase(), MID, DW - 16), y0 = 48 - (ls.length - 1) * 11;
+      ls.forEach((l, i) => put(l, DW / 2, y0 + i * 22, MID, A, DW - 16));
+      put(S.over ? TNAME.toUpperCase() : fmt(S.score), DW / 2, 94, SMALL, B);
+    } else if (S.over) {
+      const pages = [[TNAME.toUpperCase(), 'START: LEERTASTE'], ['LETZTES SPIEL', fmt(S.score)], ['BESTENLISTE', '']];
+      if (S.credits) pages.push(['FREISPIELE', String(S.credits)]);
+      const p = pages[page % pages.length];
+      if (p[0] === 'BESTENLISTE') { put('BESTENLISTE', DW / 2, 14, SMALL, B); hiscores.slice(0, 4).forEach((h, i) => { put((i + 1) + '. ' + (h.n || '???'), 10, 34 + i * 18, MID, A, 100, 'left'); put(fmt(h.s), DW - 10, 34 + i * 18, MID, B, 74, 'right'); }); }
+      else { put(p[0], DW / 2, 42, p[0] === TNAME.toUpperCase() ? BIG : MID, A); if (p[1] && !(p[1] === 'START: LEERTASTE' && Math.floor(t * 2) % 2)) put(p[1], DW / 2, 80, p[1] === 'START: LEERTASTE' ? MID : BIG, B); }
+    } else {
+      put(TNAME.toUpperCase(), 8, 13, SMALL, B, 90, 'left'); put('KUGEL ' + S.ballNo + '/' + S.balls, DW - 8, 13, SMALL, B, 80, 'right');
+      put(fmt(S.score), DW / 2, 50, BIG, A, DW - 14);
+      put(statusLine(), DW / 2, 88, SMALL, B, DW - 14);
     }
-    dg.globalAlpha = 1;
+    bg.imageSmoothingEnabled = false; bg.fillStyle = C0; bg.fillRect(0, 0, big.width, big.height);
+    bg.globalCompositeOperation = 'lighter'; bg.drawImage(lo, 0, 0, big.width, big.height);
+    bg.globalCompositeOperation = 'source-over'; bg.drawImage(mask, 0, 0);
+    bg.imageSmoothingEnabled = true; bg.globalAlpha = .35; bg.globalCompositeOperation = 'lighter'; bg.drawImage(lo, 0, 0, big.width, big.height);
+    bg.globalAlpha = 1; bg.globalCompositeOperation = 'source-over';
     dtex.needsUpdate = true;
   };
+  drawBackglass = () => { lastDmd = ''; };
   drawDMD();
-  const dmd = new THREE.Mesh(new THREE.PlaneGeometry(12, 3), new THREE.MeshBasicMaterial({ map: dtex, toneMapped: false }));
-  dmd.position.set(0, 2.15, -19.08); table.add(dmd);
-  const bezel = add3(new THREE.Mesh(new THREE.BoxGeometry(12.6, 3.6, .2), darkMetal), false); bezel.position.set(0, 2.15, -19.2);
+  if (document.fonts) document.fonts.ready.then(() => { lastDmd = ''; drawDMD(); });
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(20.6, 11.6), new THREE.MeshBasicMaterial({ map: dtex, toneMapped: false, color: 0xf4f4f4 }));
+  screen.position.set(0, 6.25, -19.08); table.add(screen);
+  const bezel = add3(new THREE.Mesh(new THREE.BoxGeometry(21.3, 12.3, .2), darkMetal), false); bezel.position.set(0, 6.25, -19.2);
 }
 
 // ---------- Wände, Neonröhren, Pfosten ----------
@@ -5484,6 +5517,7 @@ function plunger(down) {
 function setCam(m) {
   camMode = m; try { localStorage.setItem('nachtfalter-cam', m); } catch (e) {}
   $('cam').textContent = 'Kamera: ' + CAMS[m];
+  document.body.classList.toggle('bbview', [0, 2, 3, 4, 6, 7].includes(m));
   document.querySelectorAll('[data-cam]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.cam === m)));
   resize();
 }
