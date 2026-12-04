@@ -297,6 +297,10 @@ body.viewing .bar .keys, body.viewing .hint-touch, body.viewing #nudge, body.vie
 .btn-primary:hover { filter: brightness(1.08); border-color: var(--amber); }
 .pane-title { font-family: var(--display); font-weight: 400; font-size: 1.35rem; margin: 0 0 14px; color: var(--ink); text-wrap: balance; }
 .sub { font-family: var(--display); font-weight: 400; color: var(--teal); margin: 20px 0 8px; font-size: .9rem; letter-spacing: .04em; }
+.onl { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 5px 13px 5px 11px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); font-size: .86rem; color: var(--muted); }
+.onl i { width: 8px; height: 8px; border-radius: 50%; background: #3dff7a; box-shadow: 0 0 8px #3dff7a; animation: onlp 2s ease-in-out infinite; }
+.onl b { color: var(--ink); font-variant-numeric: tabular-nums; }
+@keyframes onlp { 50% { opacity: .35; } }
 .eyebrow { margin: 0 0 6px; color: var(--teal); font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
 .hero h2 { font-family: var(--display); font-weight: 400; font-size: clamp(1.6rem, 5vw, 2.4rem); margin: 0 0 8px; line-height: 1.1; text-wrap: balance; }
 .hero p { margin: 0; color: var(--muted); font-size: 1.05rem; max-width: 60ch; }
@@ -2213,7 +2217,7 @@ function rtOpen() {
   ws.onmessage = e => {
     let m; try { m = JSON.parse(e.data); } catch (er) { return; }
     const t = RT.topics.get(m.topic); if (!t) return;
-    if (m.event === 'phx_reply' && m.ref === t.joinRef) { if (m.payload && m.payload.status === 'ok') { t.joined = true; t.onJoin && t.onJoin(); } liveUi(); }
+    if (m.event === 'phx_reply' && m.ref === t.joinRef) { if (m.payload && m.payload.status === 'ok') { t.joined = true; t.onJoin && t.onJoin(); if (m.topic === LOBBY) hereJoined(); } liveUi(); }
     else if (m.event === 'broadcast' && m.payload) t.onMsg(m.payload.event, m.payload.payload || {});
     else if (m.event === 'phx_close' || m.event === 'phx_error') { t.joined = false; setTimeout(() => RT.topics.has(m.topic) && rtJoinTopic(m.topic), 2000); }
   };
@@ -2272,7 +2276,16 @@ function liveTick(now) {
   if (rtOn(chanOf(LIVE.code)) && now - LIVE.lastSend >= (LIVE.viewers.size ? 80 : 4000)) { LIVE.lastSend = now; rtSend(chanOf(LIVE.code), 's', liveSnap()); }
 }
 // --- Liste der laufenden Spiele ---
+// ---------- Spieler online: jede offene Seite meldet sich alle 20 s in der Lobby ----------
+const HERE = { id: Math.random().toString(36).slice(2, 10), seen: new Map(), last: 0, t0: 0 };
+function hereSend(ask) { HERE.last = performance.now(); rtSend(LOBBY, 'here', { i: HERE.id, a: ask ? 1 : 0 }); }
+function hereJoined() { if (!HERE.t0) HERE.t0 = performance.now(); hereSend(true); setTimeout(onlineUi, 2600); }
+function onlineCount() { const now = performance.now(); for (const [k, t] of HERE.seen) if (now - t > 50000) HERE.seen.delete(k); return HERE.seen.size + 1; }
+function onlineUi() { const ready = HERE.t0 && performance.now() - HERE.t0 > 2500, n = onlineCount();
+  document.querySelectorAll('.onl-n').forEach(e => { e.textContent = ready ? n : '…'; }); }
 function liveLobbyMsg(ev, p) {
+  if (ev === 'here' && typeof p.i === 'string' && p.i !== HERE.id && p.i.length < 20) { HERE.seen.set(p.i, performance.now()); if (p.a) setTimeout(() => { if (performance.now() - HERE.last > 1500) hereSend(false); }, 200 + Math.random() * 1300); onlineUi(); return; }
+  if (ev === 'bye' && typeof p.i === 'string') { HERE.seen.delete(p.i); onlineUi(); return; }
   if (ev === 'who' && LIVE.mode === 'send') { LIVE.lastAnn = performance.now(); rtSend(LOBBY, 'ann', liveAnn()); return; }
   if (ev === 'ann' && typeof p.c === 'string' && p.c !== LIVE.code) { LIVE.games.set(p.c, Object.assign({}, p, { seen: performance.now() })); }
   else if (ev === 'gone' && typeof p.c === 'string') LIVE.games.delete(p.c);
@@ -2403,7 +2416,9 @@ function liveInit() {
   liveSendStart();
   // Lobby immer mithören, damit der Live-Reiter rot wird, sobald jemand spielt
   rtJoin(LOBBY, liveLobbyMsg, () => { rtSend(LOBBY, 'who', {}); if (LIVE.mode === 'send') rtSend(LOBBY, 'ann', liveAnn()); });
-  setInterval(() => { liveBadge(); if (menuOpen() && menuTab === 'live') renderLive(); }, 2000);
+  setInterval(() => { liveBadge(); onlineUi(); if (menuOpen() && menuTab === 'live') renderLive(); }, 2000);
+  setInterval(() => hereSend(false), 20000);
+  addEventListener('pagehide', () => rtSend(LOBBY, 'bye', { i: HERE.id }));
 }
 
 // ---------- Premium: Tisch Bühnenbrand kostet 5 € (PayPal.me + Freischalt-Code) ----------
@@ -2684,7 +2699,8 @@ function renderHome() {
     if (k1 >= 0 && k2 > k1 && k3 > k2) h = h.slice(0, k1) + h.slice(k2, k3).replace('<h3 class="sec">Tisch wählen</h3>', '<h3 class="sec" style="margin-top:0">Tisch wählen</h3>') + (ACC_OK && !VIEW ? '<div id="battleBox" style="margin-top:28px"></div>' : '') + '<div style="margin-top:22px">' + h.slice(k1, k2) + '</div>' + h.slice(k3);
     else if (ACC_OK && !VIEW) h = '<div id="battleBox"></div>' + h;
   }
-  const ph = $('paneHome'); if (ph._h !== h) { ph._h = h; ph.innerHTML = h; premiumWire(); ph.querySelectorAll('[data-table]').forEach(b => b.addEventListener('click', () => switchTable(b.dataset.table))); } renderBattle();
+  if (LIVE_OK && !VIEW) h = '<div class="onl" aria-live="polite"><i></i><span><b class="onl-n">…</b> Spieler online</span></div>' + h;
+  const ph = $('paneHome'); if (ph._h !== h) { ph._h = h; ph.innerHTML = h; premiumWire(); ph.querySelectorAll('[data-table]').forEach(b => b.addEventListener('click', () => switchTable(b.dataset.table))); if (LIVE_OK) onlineUi(); } renderBattle();
   if (st === 'entry') {
     const inp = $('entName'); inp.value = playerTag;
     inp.addEventListener('keydown', e => e.stopPropagation()); inp.addEventListener('keyup', e => e.stopPropagation());
