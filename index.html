@@ -2528,9 +2528,9 @@ function renderHome() {
     const g = lastGame, rank = hiscores.findIndex(x => x.s === g.score && x.fresh) + 1;
     const diff = LIFE.games > 1 ? (g.score - (LIFE.total - g.score) / (LIFE.games - 1)) / Math.max(1, (LIFE.total - g.score) / (LIFE.games - 1)) : 0;
     const cmp = LIFE.games > 1 ? `<span class="delta ${diff >= 0 ? 'up' : 'down'}">${diff >= 0 ? '▲' : '▼'} ${Math.abs(Math.round(diff * 100))} %</span> gegenüber deinem bisherigen Schnitt` : 'Dein erstes gewertetes Spiel';
-    h = `<div class="hero"><p class="eyebrow">${g.score >= LIFE.best && LIFE.games > 1 ? 'Neuer persönlicher Rekord' : rank ? 'Platz ' + rank + ' in der Bestenliste' : 'Spielende'}</p><h2>Game Over</h2></div>
+    h = tablesHTML().replace('<h3 class="sec">', '<h3 class="sec" style="margin-top:0">') + '<div id="battleBox" style="margin-top:28px"></div>' + `<div class="hero" style="margin-top:26px"><p class="eyebrow">${g.score >= LIFE.best && LIFE.games > 1 ? 'Neuer persönlicher Rekord' : rank ? 'Platz ' + rank + ' in der Bestenliste' : 'Spielende'}</p><h2>Game Over</h2></div>
       <div class="bigscore">${fmt(g.score)}</div><p class="hint" style="text-align:left">${cmp}</p>
-      <div id="battleBox" style="margin-top:28px"></div>${tablesHTML()}<h3 class="sec">Dein Spiel</h3>
+      <h3 class="sec">Dein Spiel</h3>
       <div class="tiles">${tile('Spieldauer', fmtTime(g.dur))}${tile('Höchstes Level', g.levelMax)}${tile('Beste Combo', g.comboMax > 1 ? '×' + g.comboMax : '–')}${tile('Multibälle', g.multiballs)}${tile('Erfolge', ACHS.filter(([k]) => ACH[k]).length + ' / ' + ACHS.length)}</div>
       <div class="chips">${STAT_KEYS.map(([k, l]) => `<span class="chip">${l} <b>${fmt(g[k])}</b></span>`).join('')}</div>`;
   }
@@ -2539,7 +2539,7 @@ function renderHome() {
   if (st === 'over' && (!ACC_OK || VIEW)) h = h.replace('<div id="battleBox" style="margin-top:28px"></div>', '');
   if (st === 'start') {
     const k1 = h.indexOf('<div class="hero">'), k2 = h.indexOf('<h3 class="sec">Tisch wählen</h3>'), k3 = h.indexOf('<h3 class="sec">Deine Werte auf diesem Tisch</h3>');
-    if (k1 >= 0 && k2 > k1 && k3 > k2) h = h.slice(0, k1) + (ACC_OK && !VIEW ? '<div id="battleBox"></div>' : '') + h.slice(k2, k3) + '<div style="margin-top:22px">' + h.slice(k1, k2) + '</div>' + h.slice(k3);
+    if (k1 >= 0 && k2 > k1 && k3 > k2) h = h.slice(0, k1) + h.slice(k2, k3).replace('<h3 class="sec">Tisch wählen</h3>', '<h3 class="sec" style="margin-top:0">Tisch wählen</h3>') + (ACC_OK && !VIEW ? '<div id="battleBox" style="margin-top:28px"></div>' : '') + '<div style="margin-top:22px">' + h.slice(k1, k2) + '</div>' + h.slice(k3);
     else if (ACC_OK && !VIEW) h = '<div id="battleBox"></div>' + h;
   }
   $('paneHome').innerHTML = h; premiumWire(); renderBattle();
@@ -2802,7 +2802,7 @@ function renderBattle(fromLoad) {
   else {
     const st = B.stats || {};
     h += `<div class="tiles bstats">${tile('Gewonnen', fmt(st.won || 0))}${tile('Verloren', fmt(st.lost || 0))}${tile('Unentschieden', fmt(st.draw || 0))}${tile('Offen', fmt(st.open || 0))}</div>`;
-    h += (B.items || []).length ? `<h3 class="sub">Die letzten ${B.items.length}</h3><ul class="blist">${B.items.map(battleRow).join('')}</ul>` : '<p class="hint" style="text-align:left">Noch keine Battles. Such dir oben einen Gegner.</p>';
+    h += (B.items || []).length ? `<h3 class="sub">Die letzten ${B.items.length}</h3><ul class="blist">${B.items.map(battleRow).join('')}</ul>` : '<p class="hint" style="text-align:left">Noch keine Battles. Tippe auf „Gegner suchen“.</p>';
   }
   el.innerHTML = h;
   const on = (id, fn) => { const b = $(id); if (b) b.onclick = fn; };
