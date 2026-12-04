@@ -1,6 +1,6 @@
-# 3D-Flipper
+# ⚡ Kugelblitz – 3D-Flipper
 
-Ein 3D-Flipper im Browser mit vier Tischen: **Nachtfalter**, **Tiefsee**, **Supernova** und **Bühnenbrand**.
+Ein 3D-Flipper im Browser mit fünf Tischen: **Nachtfalter**, **Tiefsee**, **Supernova**, **Bühnenbrand** und **Goldrausch**. Dazu Konten, ein Battle-Modus 1 gegen 1 und für jeden Tisch eigene Musik.
 
 ![Vorschau](vorschau.png)
 

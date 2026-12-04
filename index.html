@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nachtfalter Flipper</title>
-<meta name="description" content="Nachtfalter: ein 3D-Flipper im Browser mit Rampe, Trichterbahn, Multiball, Modi und Bestenliste.">
+<title>Kugelblitz – 3D-Flipper</title>
+<meta name="description" content="Kugelblitz: 3D-Flipper im Browser mit fünf Tischen, Battle-Modus 1 gegen 1, Multiball und Bestenliste.">
 <meta name="theme-color" content="#0f0819">
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Nachtfalter">
-<meta property="og:title" content="Nachtfalter Flipper">
-<meta property="og:description" content="3D-Flipper im Browser: Rampe, Trichterbahn, Multiball, Modi und Bestenliste.">
+<meta name="apple-mobile-web-app-title" content="Kugelblitz">
+<meta property="og:title" content="Kugelblitz – 3D-Flipper">
+<meta property="og:description" content="3D-Flipper im Browser: fünf Tische, Battle 1 gegen 1, Multiball und Bestenliste.">
 <meta property="og:image" content="icon-512.png">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="icon-192.png?v=2" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png?v=2">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="modulepreload" href="vendor/three/three.module.js">
 <style>
@@ -504,7 +504,7 @@ details.raw summary { cursor: pointer; font-weight: 700; }
 
   <div class="acct" id="acct" hidden>
     <form class="acct-card" id="acctForm" autocomplete="on">
-      <span class="logo">Flipper</span>
+      <span class="logo">⚡ Kugelblitz</span>
       <h2 id="acctTitle">Anmelden</h2>
       <p id="acctSub">Melde dich mit deinem Namen und Passwort an.</p>
       <label>Name<input type="text" id="accName" autocomplete="username" maxlength="12" spellcheck="false" autocapitalize="off" required></label>
@@ -520,7 +520,7 @@ details.raw summary { cursor: pointer; font-weight: 700; }
   <div class="menu" id="menu" hidden>
     <div class="menu-card" role="dialog" aria-modal="true" aria-labelledby="menuLogo">
       <header class="menu-head">
-        <div class="brand"><span class="logo" id="menuLogo">Nachtfalter</span><span class="tag">3D-Flipper</span><button class="menu-x" id="menuX" aria-label="Weiterspielen" hidden>✕</button></div>
+        <div class="brand"><span class="logo" id="menuLogo">Nachtfalter</span><span class="tag">Kugelblitz</span><button class="menu-x" id="menuX" aria-label="Weiterspielen" hidden>✕</button></div>
         <nav class="tabs" role="tablist" aria-label="Menü">
           <button role="tab" data-tab="home" aria-selected="true" id="tabHome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>Spielen</span></button>
           <button role="tab" data-tab="hs" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v3a5 5 0 0 1-10 0zM5 5h2v2a2 2 0 0 1-2-2zm14 0h-2v2a2 2 0 0 0 2-2zM10.5 13h3v3h2.5v3h-8v-3h2.5z"/></svg><span>Bestenliste</span></button>
@@ -982,7 +982,7 @@ function musicStyle() {
   if (S.hurry) return 'hurry';
   return 'play';
 }
-const BPM = T5 ? { calm: 76, play: 112, hurry: 120, multi: 128, wizard: 136 } : T4 ? { calm: 96, play: 138, hurry: 146, multi: 152, wizard: 160 } : T3 ? { calm: 92, play: 120, hurry: 126, multi: 132, wizard: 136 } : T2 ? { calm: 80, play: 104, hurry: 112, multi: 122, wizard: 124 } : { calm: 88, play: 112, hurry: 118, multi: 126, wizard: 128 };
+const BPM = T5 ? { calm: 76, play: 112, hurry: 120, multi: 128, wizard: 136 } : T4 ? { calm: 96, play: 138, hurry: 146, multi: 152, wizard: 160 } : T3 ? { calm: 100, play: 136, hurry: 140, multi: 142, wizard: 146 } : T2 ? { calm: 70, play: 88, hurry: 96, multi: 100, wizard: 104 } : { calm: 88, play: 112, hurry: 118, multi: 126, wizard: 128 };
 function mVoice(type, f, t, dur, vol, cutoff, attack = .005) {
   const o = ac.createOscillator(), g = ac.createGain(), lp = ac.createBiquadFilter();
   o.type = type; o.frequency.setValueAtTime(f, t); lp.type = 'lowpass'; lp.frequency.value = cutoff;
@@ -999,6 +999,8 @@ function mKick(t, v = .9) { const o = ac.createOscillator(), g = ac.createGain()
 function musicStep(t, step, style) {
   if (T4) { rockStep(t, step, style); return; }
   if (T5) { westStep(t, step, style); return; }
+  if (T2) { deepStep(t, step, style); return; }
+  if (T3) { spaceStep(t, step, style); return; }
   const bar = Math.floor(step / 16) % 4, s16 = step % 16, [root, chord] = CHORDS[bar], dur16 = 60 / BPM[style] / 4;
   const drive = style === 'multi' || style === 'wizard';
   // Flächen zu jedem Takt
@@ -1102,6 +1104,67 @@ function westStep(t, step, style) {
   if (drive && s16 % 2 === 0) { const w = WEST_SLOTS[Math.floor(step / 2) % 64]; if (w) mWhistle(t, w[0], d16 * w[1] * 2 * .95, .05); }
   if (style === 'hurry' && s16 % 4 === 2) mVoice('triangle', 1568, t, .12, .04, 5000);   // Glocke
 }
+// Ton mit Anteil ins Echo (Tiefsee/Supernova)
+function mEcho(type, f, t, dur, vol, cutoff, attack = .005, send = .5, slideTo = 0) {
+  const o = ac.createOscillator(), g = ac.createGain(), lp = ac.createBiquadFilter();
+  o.type = type; o.frequency.setValueAtTime(f, t); if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur * .8);
+  lp.type = 'lowpass'; lp.frequency.value = cutoff;
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + attack); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(lp).connect(g).connect(MUS.gain);
+  if (MUS.echo && send > 0) { const sg = ac.createGain(); sg.gain.value = send; g.connect(sg).connect(MUS.echo); }
+  o.start(t); o.stop(t + dur + .05); return o;
+}
+// Tiefsee: Unterwasser-Dub. Tiefer Sinus-Bass, Sonar-Pings mit Echo, Blubberblasen, gedämpfte Rim-Schläge
+const DEEP_CH = [[38, [62, 65, 69, 72]], [34, [62, 65, 70, 74]], [36, [60, 64, 67, 72]], [33, [61, 64, 69, 73]]];   // Dm7 Bbmaj7 C A
+const DEEP_MEL = [74, 0, 0, 72, 0, 0, 69, 0, 0, 0, 67, 0, 69, 0, 0, 0];
+function deepStep(t, step, style) {
+  const bar = Math.floor(step / 16) % 4, s16 = step % 16, [root, chord] = DEEP_CH[bar], d16 = 60 / BPM[style] / 4;
+  const drive = style === 'multi' || style === 'wizard';
+  // Fläche wie Wasser: langsam einschwingend, gefiltert
+  if (s16 === 0) for (const n of chord) for (const det of [-8, 8]) { const o = mEcho('triangle', mtof(n), t, d16 * 16, style === 'calm' ? .03 : .022, 900, 1.2, .25); o.detune.value = det; }
+  // Sonar-Ping
+  if (s16 === 0 && bar % 2 === 0) mEcho('sine', mtof(chord[3] + 12), t, 1.4, .08, 6000, .003, .9);
+  if (style === 'calm') { if (s16 === 0 || s16 === 10) mEcho('sine', mtof(root - 12), t, d16 * 6, .2, 300, .05, 0); if (s16 % 4 === 2 && Math.random() < .5) bubble(t); return; }
+  // Dub-Schlagzeug: Kick auf 1, Rim auf 3, Schaker
+  if (s16 === 0 || (s16 === 10 && bar % 2) || (drive && s16 === 8)) mKick(t, .85);
+  if (s16 === 8 || (drive && (s16 === 4 || s16 === 12))) { mNoise(t, .06, .2, 'bandpass', 2600, 4); mEcho('triangle', 820, t, .05, .06, 3000, .002, .7); }
+  if (s16 % 2 === 1) mNoise(t, .03, .035, 'highpass', 9000);
+  // Sub-Bass, der gleitet
+  if (s16 === 0) mEcho('sine', mtof(root - 12), t, d16 * 5, .34, 500, .01, 0);
+  if (s16 === 6) mEcho('sine', mtof(root - 12 + 7), t, d16 * 3, .26, 500, .01, 0);
+  if (s16 === 11) mEcho('sine', mtof(root - 12 + 12), t, d16 * 4, .22, 500, .01, 0, mtof(root - 12));
+  // Off-Beat-Akkord (Dub-Skank) mit Echo
+  if (s16 === 4 || s16 === 12) for (const n of chord.slice(0, 3)) mEcho('square', mtof(n), t, d16 * .9, .022, 1600, .003, .6);
+  // Melodie wie ein Wal-Gesang
+  const m = DEEP_MEL[s16]; if (m && (bar % 2 === 1 || drive)) mEcho('sine', mtof(m + (style === 'wizard' ? 12 : 0) - (bar === 3 ? 1 : 0)), t, d16 * 5, .06, 4000, .08, .7, 0);
+  if (s16 % 4 === 3 && Math.random() < (drive ? .7 : .35)) bubble(t);
+  if (style === 'hurry' && s16 % 4 === 0) mEcho('sine', 1760, t, .3, .03, 8000, .002, .8);
+}
+function bubble(t) { const f = 300 + Math.random() * 500; mEcho('sine', f, t, .12, .05, 5000, .004, .4, f * 2.6); }
+// Supernova: Space-Trance. Durchgehender Kick, Rolling-Bass im Offbeat, schnelle Arpeggios mit Echo, Laser-Effekte
+const SPACE_CH = [[45, [69, 72, 76, 79]], [41, [69, 72, 77, 81]], [43, [67, 71, 74, 79]], [40, [68, 71, 76, 80]]];   // Am F G E
+function spaceStep(t, step, style) {
+  const bar = Math.floor(step / 16) % 4, s16 = step % 16, [root, chord] = SPACE_CH[bar], d16 = 60 / BPM[style] / 4;
+  const drive = style === 'multi' || style === 'wizard';
+  if (s16 === 0) for (const n of chord) for (const det of [-12, 0, 12]) { const o = mEcho('sawtooth', mtof(n), t, d16 * 16, style === 'calm' ? .014 : .011, style === 'calm' ? 1400 : 2600, .6, .3); o.detune.value = det; }
+  if (style === 'calm') {
+    if (s16 % 3 === 0) mEcho('sine', mtof(chord[(step / 3 | 0) % 4] + 12), t, d16 * 2, .04, 6000, .004, .8);
+    if (s16 === 0) mEcho('sine', mtof(root - 12), t, d16 * 16, .14, 300, .3, 0);
+    return;
+  }
+  mKick(t, s16 % 4 === 0 ? 1 : 0.0001);   // vier auf den Boden
+  if (s16 % 4 === 2) { mNoise(t, .09, .1, 'highpass', 9000); mEcho('sawtooth', mtof(root), t, d16 * 1.6, .18, 900, .004, 0); }
+  if (s16 % 4 === 3 || s16 % 4 === 1) mEcho('sawtooth', mtof(root), t, d16 * .8, .12, 700, .004, 0);
+  if (s16 === 4 || s16 === 12) mNoise(t, .2, drive ? .3 : .2, 'bandpass', 1500, .5);
+  // Arpeggio in Sechzehnteln, steigt in der Hurry-Phase
+  const up = style === 'hurry' ? (bar % 2) * 12 : style === 'wizard' ? 12 : 0;
+  const ar = chord[[0, 1, 2, 3, 2, 1, 3, 2][s16 % 8]] + (s16 >= 8 ? 12 : 0) + up;
+  mEcho('square', mtof(ar), t, d16 * .8, drive ? .04 : .03, drive ? 5200 : 3400, .003, .45);
+  // Laser-Zap am Taktende
+  if (s16 === 14 && (bar === 3 || drive)) mEcho('sawtooth', 2400, t, .25, .05, 6000, .003, .5, 180);
+  // Lead im Multiball/Finale
+  if (drive && s16 % 4 === 0) mEcho('sawtooth', mtof(chord[(bar + s16 / 4) % 4] + 12), t, d16 * 3.6, .035, 4200, .01, .5);
+}
 function musicTick() {
   if (!ac || !MUS.gain) return;
   const target = soundMode === 0 || musicLevel === 0 ? 0 : (musicLevel === 1 ? .18 : .38) * (S.paused ? .5 : 1);
@@ -1116,6 +1179,11 @@ function musicInit() {
   MUS.gain = ac.createGain(); MUS.gain.gain.value = 0;
   const comp = ac.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 4;
   MUS.gain.connect(comp).connect(master);
+  if (T2 || T3) {   // Echo für Tiefsee (lang, dumpf) und Supernova (punktierte Achtel)
+    const dl = ac.createDelay(2), fb = ac.createGain(), lp = ac.createBiquadFilter(), out = ac.createGain();
+    dl.delayTime.value = T2 ? 60 / BPM.play * .75 : 60 / BPM.play * .75; fb.gain.value = T2 ? .55 : .42; lp.type = 'lowpass'; lp.frequency.value = T2 ? 1400 : 3200; out.gain.value = T2 ? .7 : .5;
+    dl.connect(lp).connect(fb).connect(dl); lp.connect(out).connect(MUS.gain); MUS.echo = dl;
+  }
   if (T4) {   // Verzerrer und Boxen-Klang für die Rock-Gitarre
     const pre = ac.createGain(); pre.gain.value = 1; const sh = ac.createWaveShaper(); const k = 60, n = 1024, cv = new Float32Array(n);
     for (let i = 0; i < n; i++) { const x = i / (n - 1) * 2 - 1; cv[i] = (1 + k) * x / (1 + k * Math.abs(x)); } sh.curve = cv; sh.oversample = '2x';
@@ -2170,7 +2238,7 @@ function renderLive() {
   else if (!list.length) h += '<p class="note">Gerade spielt niemand. Sobald jemand ein Spiel startet, erscheint es hier.</p>';
   else h += '<div class="livelist">' + list.map(g => `<div class="livegame"><div><b>${esc(cleanName(g.n) || 'Spieler')}</b> <span class="tag">${esc(TBL_NAME[g.t] || g.t)}</span><br><small>${esc(ST_TXT[g.st] || '')} · Kugel ${+g.b || 1}/${+g.bs || 3} · Level ${+g.lv || 1}${g.v ? ' · ' + (+g.v) + ' schauen zu' : ''}</small></div><div class="livescore">${fmt(+g.s || 0)}</div><button class="btn-primary" data-watch="${esc(g.c)}" data-wt="${esc(g.t)}">Zuschauen</button></div>`).join('') + '</div>';
   h += `<p class="note">${LIVE.mode === 'send' ? 'Dein eigenes Spiel ist für andere sichtbar' + (LIVE.viewers.size ? ', gerade schauen ' + LIVE.viewers.size + ' zu' : '') + '. Abschalten kannst du das unter Einstellungen.' : liveShare ? '' : 'Dein eigenes Spiel ist nicht in der Liste (Einstellungen → Live-Liste).'}</p>`;
-  box.innerHTML = h;
+  if (box._h === h) return; box._h = h; box.innerHTML = h;
   box.querySelectorAll('[data-watch]').forEach(b => b.onclick = () => liveWatch(b.dataset.watch, b.dataset.wt));
 }
 function liveWatch(code, table) {
@@ -2458,6 +2526,7 @@ const menuOpen = () => !$('menu').hidden;
 function menuState() { return S.entry ? 'entry' : S.over ? (lastGame ? 'over' : 'start') : 'pause'; }
 function openMenu(tab = 'home') {
   if (VIEW) return;
+  if (!$('bvs').hidden && !(BATTLE && !BATTLE.running)) $('bvs').hidden = true;
   if (!S.over && !S.entry) { S.paused = true; flips.forEach(f => f.held = false); S.charging = false; S.charge = 0; }
   $('menu').hidden = false; showTab(tab);
   setTimeout(() => { const b = document.querySelector('#menuActions .btn-primary'); if (b && !$('menu').hidden) b.focus({ preventScroll: true }); }, 30);
@@ -2542,8 +2611,7 @@ function renderHome() {
     if (k1 >= 0 && k2 > k1 && k3 > k2) h = h.slice(0, k1) + h.slice(k2, k3).replace('<h3 class="sec">Tisch wählen</h3>', '<h3 class="sec" style="margin-top:0">Tisch wählen</h3>') + (ACC_OK && !VIEW ? '<div id="battleBox" style="margin-top:28px"></div>' : '') + '<div style="margin-top:22px">' + h.slice(k1, k2) + '</div>' + h.slice(k3);
     else if (ACC_OK && !VIEW) h = '<div id="battleBox"></div>' + h;
   }
-  $('paneHome').innerHTML = h; premiumWire(); renderBattle();
-  $('paneHome').querySelectorAll('[data-table]').forEach(b => b.addEventListener('click', () => switchTable(b.dataset.table)));
+  const ph = $('paneHome'); if (ph._h !== h) { ph._h = h; ph.innerHTML = h; premiumWire(); ph.querySelectorAll('[data-table]').forEach(b => b.addEventListener('click', () => switchTable(b.dataset.table))); } renderBattle();
   if (st === 'entry') {
     const inp = $('entName'); inp.value = playerTag;
     inp.addEventListener('keydown', e => e.stopPropagation()); inp.addEventListener('keyup', e => e.stopPropagation());
@@ -2558,11 +2626,12 @@ function renderFoot() {
   else if (st === 'pause') { html = '<button data-act="new">Neues Spiel</button><button class="btn-primary" data-act="resume">Weiterspielen</button>'; hint = 'Esc oder Leertaste spielt weiter'; }
   else if (st === 'over') { html = (menuTab !== 'stats' ? '<button data-act="stats">Statistik ansehen</button>' : '') + '<button class="btn-primary" data-act="start">Nochmal spielen</button>'; hint = 'Leertaste startet ein neues Spiel'; }
   else hint = 'Namen eingeben';
-  a.innerHTML = html; $('menuHint').textContent = hint;
+  $('menuHint').textContent = hint; if (a._h === html) return; a._h = html; a.innerHTML = html;
   a.querySelectorAll('[data-act]').forEach(b => b.onclick = e => { e.currentTarget.blur(); menuAct(b.dataset.act); });
 }
 function menuAct(act) {
-  if (act === 'start' || act === 'new') newGame();
+  if (act === 'start' && BATTLE && !BATTLE.running) battleIntro();
+  else if (act === 'start' || act === 'new') newGame();
   else if (act === 'resume') closeMenu();
   else if (act === 'stats') showTab('stats');
 }
@@ -2700,7 +2769,7 @@ setInterval(async () => {
   try {
     const d = await rpc('battle_get', { p_token: ACC.token, p_id: BATTLE.id });
     if (d && BATTLE && d.oleft && !BATTLE.oleft) { BATTLE.oleft = true; if (!S.over) bpop(`<small>Battle</small><div class="bp-head">${esc(BATTLE.oname)} ist rausgegangen</div><p style="margin:6px 0 0;color:var(--muted)">Der Sieg gehört dir. Spiel ruhig zu Ende.</p>`, 4.5); }
-    if (d && BATTLE && d.opp && d.opp.length > BATTLE.opp.length) { const k = d.opp.length; BATTLE.opp = d.opp; if (!S.over && !S.paused) bpop(`<small>${esc(BATTLE.oname)} · Kugel ${k} von 3</small><div class="bp-row opp"><span>${esc(BATTLE.oname)}</span><b>${fmt(lastOf(d.opp))}</b></div><div class="bp-row"><span>Du</span><b>${fmt(S.score)}</b></div>`, 3.2); }
+    if (d && BATTLE && d.opp && d.opp.length > BATTLE.opp.length) BATTLE.opp = d.opp;   // nur die Anzeige oben aktualisieren, kein Popup
     battlePill();
   } catch (e) {}
 }, 6000);
@@ -2804,12 +2873,13 @@ function renderBattle(fromLoad) {
     h += `<div class="tiles bstats">${tile('Gewonnen', fmt(st.won || 0))}${tile('Verloren', fmt(st.lost || 0))}${tile('Unentschieden', fmt(st.draw || 0))}${tile('Offen', fmt(st.open || 0))}</div>`;
     h += (B.items || []).length ? `<h3 class="sub">Die letzten ${B.items.length}</h3><ul class="blist">${B.items.map(battleRow).join('')}</ul>` : '<p class="hint" style="text-align:left">Noch keine Battles. Tippe auf „Gegner suchen“.</p>';
   }
-  el.innerHTML = h;
+  if (el._h === h && el.firstChild) { renderBattleSearch(); if (!fromLoad) { loadInbox(!B); loadBstats(); } return; }
+  el._h = h; el.innerHTML = h;
   const on = (id, fn) => { const b = $(id); if (b) b.onclick = fn; };
   on('bLogout', accLogout); on('bQueue', battleQueueStart); on('bCancel', battleQueueStop);
   on('bStartNow', () => battleIntro());
   on('bGo', () => { if (BQ.found) battleGo(BQ.found); });
-  if (BQ.found) battleDrawTick();
+  if (BQ.found) { battleDrawTick(); if (!BQ.found.shown) { BQ.found.shown = true; setTimeout(() => { const c = el.querySelector('.bcard.hot'); if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60); } }
   renderBattleSearch();
   if (!fromLoad) { loadInbox(!B); loadBstats(); }
 }
@@ -2859,9 +2929,9 @@ function battleIntro() {
   clearTimeout(bvsT);
   if (!$('menu').hidden) $('menu').hidden = true;
   const el = $('bvs');
-  el.innerHTML = `<div class="bvs-in"><small>⚔ Battle · 3 Kugeln</small>${vsRow(ACC.name, B.oname)}<small>Tisch</small><div class="tbl">${esc(TBL_NAME[B.tbl] || B.tbl)}</div><div class="cd" id="bvsCd"></div></div>`;
+  el.innerHTML = `<div class="bvs-in"><small>⚔ Battle · 3 Kugeln · Gleich geht's los</small>${vsRow(ACC.name, B.oname)}<small>Tisch</small><div class="tbl">${esc(TBL_NAME[B.tbl] || B.tbl)}</div><div class="cd" id="bvsCd"></div></div>`;
   el.hidden = false;
-  let n = 3;
+  let n = 5;
   const step = () => {
     const c = $('bvsCd'); if (!c || el.hidden) return;
     c.textContent = n > 0 ? n : 'LOS!'; c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
@@ -2869,7 +2939,7 @@ function battleIntro() {
     else { jingle([523, 784, 1047], 70); bvsT = setTimeout(() => { el.hidden = true; if (BATTLE && !BATTLE.running && !S.entry) { S.over = true; newGame(); } }, 650); }
   };
   voice('Battle gegen ' + B.oname + '!');
-  bvsT = setTimeout(step, 1600);
+  bvsT = setTimeout(step, 2500);
 }
 // Ergebnis-Bildschirm nach dem Battle
 const BRES = { b: null, after: null, poll: 0, said: '' };

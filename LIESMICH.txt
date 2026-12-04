@@ -1,5 +1,5 @@
-Nachtfalter Flipper – Webseiten-Paket
-=====================================
+Kugelblitz – 3D-Flipper · Webseiten-Paket
+=========================================
 
 Inhalt
   index.html            das Spiel
