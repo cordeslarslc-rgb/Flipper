@@ -2336,7 +2336,7 @@ function presTrack(refresh) {
   rtRaw({ topic: LOBBY, event: 'presence', payload: on ? { type: 'presence', event: 'track', payload: { i: HERE.id, t: Date.now() } } : { type: 'presence', event: 'untrack' }, ref: String(++RT.ref), join_ref: t.joinRef });
 }
 function hereJoined() { if (!HERE.t0) HERE.t0 = performance.now(); PRES.tracked = false; presTrack(); hereSend(true); setTimeout(onlineUi, 2600); }
-function onlineCount() { if (PRES.ok && PRES.map.size) { const now = performance.now(); let n = 0; for (const [k, t] of PRES.map) { if (now - t < 50000) n++; else if (now - t > 300000) PRES.map.delete(k); } return Math.max(1, n); } const now = performance.now(); for (const [k, t] of HERE.seen) if (now - t > 50000) HERE.seen.delete(k); return HERE.seen.size + 1; }
+function onlineCount() { if (PRES.ok && PRES.map.size) { const now = performance.now(); let n = 0; for (const [k, t] of PRES.map) { if (now - t < 70000) n++; else if (now - t > 300000) PRES.map.delete(k); } return Math.max(1, n); } const now = performance.now(); for (const [k, t] of HERE.seen) if (now - t > 70000) HERE.seen.delete(k); return HERE.seen.size + 1; }
 function onlineUi() { const ready = PRES.ok || (HERE.t0 && performance.now() - HERE.t0 > 2500), n = onlineCount();
   document.querySelectorAll('.onl-n').forEach(e => { e.textContent = ready ? n : '…'; }); }
 function liveLobbyMsg(ev, p) {
@@ -2473,7 +2473,7 @@ function liveInit() {
   // Lobby immer mithören, damit der Live-Reiter rot wird, sobald jemand spielt
   rtJoin(LOBBY, liveLobbyMsg, () => { rtSend(LOBBY, 'who', {}); if (LIVE.mode === 'send') rtSend(LOBBY, 'ann', liveAnn()); });
   setInterval(() => { liveBadge(); onlineUi(); if (menuOpen() && menuTab === 'live') renderLive(); }, 2000);
-  setInterval(() => { if (!PRES.ok) hereSend(false); else presTrack(true); }, 20000);
+  setInterval(() => { if (!PRES.ok) hereSend(false); else presTrack(true); }, 30000);
   addEventListener('pagehide', () => { rtSend(LOBBY, 'bye', { i: HERE.id }); const t = RT.topics.get(LOBBY); if (PRES.tracked && t) { PRES.tracked = false; rtRaw({ topic: LOBBY, event: 'presence', payload: { type: 'presence', event: 'untrack' }, ref: String(++RT.ref), join_ref: t.joinRef }); } });
   // Tab im Hintergrund / Handy gesperrt -> nicht mehr als online zaehlen; beim Zurueckkommen Verbindung pruefen
   document.addEventListener('visibilitychange', () => { presTrack(); if (document.visibilityState === 'visible') { if (!RT.ws) rtOpen(); else if (!rtStale() && performance.now() - (RT.rx || 0) > 30000) rtRaw({ topic: 'phoenix', event: 'heartbeat', payload: {}, ref: String(++RT.ref) }); else if (!PRES.ok) hereSend(true); onlineUi(); } });
