@@ -708,11 +708,11 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
         <dt class="only5">Weiche und Stadt-Express</dt><dd class="only5">Ganz oben auf der Minenbahn sitzt eine Weiche mit Formsignal. Steht sie auf Grün, biegt die Lore ab und saust über eine Fachwerkbrücke mitten durch die Stadt nach unten, direkt vor Bandit und Dampflok: 5.000 Punkte (im Multiball 15.000) und danach 2 Sekunden Zeit für einen Meisterschuss. Die Weiche stellst du selbst: Flipper-Taste drücken, während die Lore bergauf fährt. Jeder dritte Treffer auf die Dampflok stellt sie ebenfalls auf Express.</dd>
         <dt class="only5">Kaktusfeld</dt><dd class="only5">Vier stachelige Kakteen stehen mitten im Feld und lenken die Kugel unberechenbar ab. Jeder Treffer 250 Punkte und zählt als Kaktus-Treffer.</dd>
         <dt class="only5">Hilfssheriff-Flipper</dt><dd class="only5">Ein dritter Flipper links an der Seite (linke Taste). Von hier aus erreichst du Dampflok, Bandit, Goldmine und die Minenbahn aus nächster Nähe.</dd>
-        <dt class="only7">Wilde Wesen</dt><dd class="only7">In den Wackelbüschen raschelt es: Nach einigen Treffern, oder wenn die Weichenbahn dich in einen leeren Lebensraum bringt, erscheint ein wildes Wesen auf dem Felsen. Du hast 30 Sekunden, um es zu fangen.</dd>
-        <dt class="only7">Fangen</dt><dd class="only7">Jede Runde durch die Fangspirale, ein Sprung in den Beerenkorb, ein Magnet-Wurf oder ein Lockruf aus dem passenden Lebensraum zählt eine Fang-Stufe. Bei 3 von 3 ist das Wesen gefangen. Fängst du ein Wesen erneut, entwickelt es sich weiter, bis Stufe 3.</dd>
-        <dt class="only7">Weichenbahn</dt><dd class="only7">Eingang links. Oben teilt sich die Bahn in Wald, See und Vulkan, die Weiche wechselt alle paar Sekunden – die leuchtende Lampe am Eingang zeigt, wohin es gerade geht. Der Vulkan schluckt die Kugel, bricht aus und schaltet den Magnet an.</dd>
-        <dt class="only7">Magnet und Schanze</dt><dd class="only7">Leuchtet der Magnet in der Mitte, packt er die Kugel und wirft sie quer über den Tisch. Ein kräftiger Schuss über die Sprungschanze links unten fliegt über den Bach in den Beerenkorb.</dd>
-        <dt class="only7">Entwickeln und Arena</dt><dd class="only7">Alle drei Fallziele entwickeln das zuletzt gefangene Wesen. Jedes dritte gefangene Wesen startet das Arena-Duell mit 3 Kugeln, dort zählt die Fangspirale als Jackpot. Das Fangfieber füllt sich mit allem, was du triffst: Bei 100 % zählt 25 Sekunden lang alles doppelt.</dd>
+        <dt class="only7">Wilde Wesen</dt><dd class="only7">Nach einigen Treffern in den Wackelbüschen oder wenn eine Rampe oder ein Orbit dich in einen Lebensraum bringt, erscheint ein wildes Wesen über der Fangkapsel. Du hast 30 Sekunden, um es zu fangen.</dd>
+        <dt class="only7">Fangen</dt><dd class="only7">Waldbahn, Seebahn, Vulkan-Orbit und Magnet zählen je eine Fang-Stufe, der passende Lebensraum des Wesens zählt doppelt. Bei 3 von 3 ist es gefangen. Fängst du ein Wesen erneut, entwickelt es sich weiter, bis Stufe 3.</dd>
+        <dt class="only7">Rampen</dt><dd class="only7">Waldbahn: Eingang links neben der Kapsel, kommt links auf halber Höhe heraus. Seebahn: Eingang rechts, kommt rechts heraus. Beide kannst du auch rückwärts befahren: von unten in das Rampenende schießen.</dd>
+        <dt class="only7">Fangkapsel und Multiball</dt><dd class="only7">Triff die Kapsel dreimal von vorne. Dann geht der Deckel auf und die Schanze davor fährt hoch. Schießt du die Kugel die Schanze hinauf, ist sie gefangen und du bekommst eine neue. Bei der dritten gefangenen Kugel hebt sich der Boden der Kapsel und alle drei Kugeln springen heraus: Multiball. Im Multiball ist jeder Kapsel-Treffer ein Jackpot.</dd>
+        <dt class="only7">Magnet und Fangfieber</dt><dd class="only7">Ein Vulkan-Orbit schaltet den Magnet an: Er packt die Kugel und wirft sie quer über den Tisch. Alle drei Fallziele entwickeln das zuletzt gefangene Wesen. Das Fangfieber füllt sich mit allem, was du triffst: Bei 100 % zählt 25 Sekunden lang alles doppelt.</dd>
         <dt class="only5">Minenbahn</dt><dd class="only5">Eingang links, blinkender Pfeil. Die Kugel springt in die Lore und fährt auf Holzschienen quer über den Tisch bis in die rechte Inlane. 1.500 Punkte, im Multiball Jackpot. Zu schwache Schüsse rollen zurück.</dd>
         <dt class="only5">Goldmine</dt><dd class="only5">Rechts durch den Spinner nach oben in den Stollen. 5.000 Punkte, danach saust die Kugel durch die Goldwasch-Rinne zum oberen rechten Flipper. Jede zweite Fahrt holt einen Banditen in die Stadt, jede dritte gibt eine Goldader (Bonus ×). Hier holst du den Hurry-Up ab.</dd>
         <dt class="only5">Schnellziehen</dt><dd class="only5">Bei jeder zweiten Fahrt in die Goldmine bleibt die Kugel im Stollen und der Bandit steht dir gegenüber. Warte auf „ZIEH!“ und drück dann so schnell wie möglich einen Flipper-Knopf. Je schneller, desto mehr: bis 50.000 Punkte, die Reaktionszeit steht auf dem Display. Zu früh oder zu langsam: Der Bandit flieht und du musst ihn mit der Kugel treffen.</dd>
@@ -882,8 +882,8 @@ document.documentElement.dataset.table = TABLE_ID;
 const T2 = TABLE_ID === 'tiefsee', T3 = TABLE_ID === 'jaguar', T4 = TABLE_ID === 'buehnenbrand', T5 = TABLE_ID === 'goldrausch', T6 = TABLE_ID === 'behemoth', T7 = TABLE_ID === 'wildfang', TN = T6 || T7, TK = T4 || T5, T1 = !T2 && !T3 && !TK;
 const TNAME = T7 ? 'Wildfang' : T6 ? 'Monsterstadt' : T5 ? 'Goldrausch' : T2 ? 'Tiefsee' : T3 ? 'Jaguar' : T4 ? 'Bühnenbrand' : 'Nachtfalter';
 const WIZ = T7 ? 'Meister-Arena' : T6 ? 'Endkampf' : T5 ? 'High Noon' : T2 ? 'Leviathan' : T3 ? 'Goldener Tempel' : T4 ? 'Stadion-Finale' : 'Mondnacht';
-const FUNNEL = T7 ? 'Fangring' : T6 ? 'Wolkenkratzer' : T5 ? 'Goldmine' : T2 ? 'Wal' : T3 ? 'Jaguar-Maul' : T4 ? 'Kiste' : 'Trichter', FUNNEL_ACC = T7 ? 'den Fangring' : T6 ? 'den Wolkenkratzer' : T5 ? 'die Goldmine' : T2 ? 'den Wal' : T3 ? 'das Jaguar-Maul' : T4 ? 'die Kiste' : 'den Trichter';
-const RAMPNAME = T7 ? 'Weichenbahn' : T6 ? 'Hochbahn' : T5 ? 'Minenbahn' : T2 ? 'Korkenzieher' : T3 ? 'Hängebrücke' : T4 ? 'Drahtrampe' : 'Rampe';
+const FUNNEL = T7 ? 'Fangkapsel' : T6 ? 'Wolkenkratzer' : T5 ? 'Goldmine' : T2 ? 'Wal' : T3 ? 'Jaguar-Maul' : T4 ? 'Kiste' : 'Trichter', FUNNEL_ACC = T7 ? 'die Fangkapsel' : T6 ? 'den Wolkenkratzer' : T5 ? 'die Goldmine' : T2 ? 'den Wal' : T3 ? 'das Jaguar-Maul' : T4 ? 'die Kiste' : 'den Trichter';
+const RAMPNAME = T7 ? 'Waldbahn' : T6 ? 'Hochbahn' : T5 ? 'Minenbahn' : T2 ? 'Korkenzieher' : T3 ? 'Hängebrücke' : T4 ? 'Drahtrampe' : 'Rampe';
 const KEY = T7 ? 'wildfang' : T6 ? 'behemoth' : T5 ? 'goldrausch' : T2 ? 'tiefsee' : T3 ? 'jaguar' : T4 ? 'buehnenbrand' : 'nachtfalter';   // Speicher-Präfix für Bestenliste und Statistik
 function switchTable(id) {
   if (id === TABLE_ID) return;
@@ -939,7 +939,7 @@ const standups = TN ? [0, 1].flatMap(k => ST_T.map(([a, c], i) => { const [x1, y
 for (const st of standups) { segs.splice(segs.indexOf(st), 1); segs.unshift(st); }   // Ziele vor der Wand prüfen
 const rollovers = [{ x: 140, lit: false, cool: 0 }, { x: 185, lit: false, cool: 0 }, { x: 230, lit: false, cool: 0 }];
 const ROLL_Y = 95;
-const SAUCER = T7 ? { x: 252, y: 324 } : T2 ? { x: 66, y: 256 } : { x: 110, y: 325 };
+const SAUCER = T7 ? { x: 152, y: 352 } : T2 ? { x: 66, y: 256 } : { x: 110, y: 325 };
 // Tiefsee: Drehscheibe in der Mitte und Mittelpunkt der Korkenzieher-Spirale
 const DISC = { x: 185, y: 268, r: 44, w: 6.5 }, CORK = { x: 303, y: 150, r: 26 };
 // Jaguar: Schlange quer übers Feld, goldenes Idol oben, Felsen hinter dem Wasserfall rechts oben
@@ -978,12 +978,12 @@ if (T6) { const g = { kind: 'post', e: .35, h: .8 }, roof = { e: .3, h: .8, onew
   seg(110, 258, 164, 234, roof); seg(164, 234, 226, 262, roof); }   // Dach über beiden Einfahrten: Kugeln von oben rollen seitlich ab
 // Behemoth: Wolkenkratzer-Loch oben in der Häuserschlucht, Monsterklaue links, zweite Rampe (Brücke)
 const SCOOP = { x: 252, y: 142 }, CLAW = { x: 90, y: 282 };
-// Wildfang: Felsen in der Fangspirale, Vulkan oben, Sprungschanze links unten mit Beerenkorb, Magnet in der Mitte
-const WILD = { rock: { x: 190, y: 238, r: 15 }, cone: { x: 190, y: 164, r: 15 }, ramp: { x: 98, y: 358 }, korb: { x: 88, y: 212 }, mag: { x: 254, y: 406 }, spir: { cx: 190, cy: 238, r: 40 } };
-if (T7) { const ring = (c, n, o) => { for (let i = 0; i < n; i++) { const a1 = i / n * Math.PI * 2, a2 = (i + 1) / n * Math.PI * 2; seg(c.x + Math.cos(a1) * c.r, c.y + Math.sin(a1) * c.r, c.x + Math.cos(a2) * c.r, c.y + Math.sin(a2) * c.r, o); } };
-  ring(WILD.rock, 10, { kind: 'case', e: .5, h: 1 }); ring(WILD.cone, 10, { kind: 'case', e: .45, h: 1.4 });
-  seg(88, 212, 88, 212.5, { kind: 'leg', e: .5 }); }   // Pfosten des Beerenkorbs
-let WB = null, SPIR = null;   // Wildfang: drei Äste der Weichenbahn, Fangspirale
+// Wildfang: Fangkapsel in der Mitte (3 Treffer öffnen sie, dann fährt davor eine Schanze hoch), zwei Rampen mit Führungen, Magnet
+const WILD = { orb: { x: 185, y: 220, r: 24 }, lock: { x1: 166, x2: 204, y1: 250, y2: 290 }, mag: { x: 254, y: 406 } };
+if (T7) { const g = { kind: 'post', e: .35, h: .8 }, roof = { e: .3, h: .8, oneway: true };
+  seg(90, 322, 95, 288, g); seg(146, 322, 141, 288, g); seg(224, 322, 229, 288, g); seg(280, 322, 275, 288, g);   // Führungen der beiden Rampen-Einfahrten
+  seg(92, 286, 144, 286, roof); seg(226, 286, 278, 286, roof); }   // Dächer: Kugeln von oben rollen seitlich ab
+let RR7 = null;   // Wildfang: rechte Rampe (Seebahn)
 let R2 = null;
 let EXP = null;   // Goldrausch: Abzweig der Minenbahn (Stadt-Express)
 if (T5) {
@@ -992,7 +992,7 @@ if (T5) {
   seg(CASE.x1, CASE.y1, CASE.x, CASE.top, c); seg(CASE.x, CASE.top, CASE.x2, CASE.y1, c);
   BANDIT = seg(190, 252, 220, 252, { kind: 'bandit', e: .35, h: 1.2 }); BANDIT.up = false;
 }
-const VU_POS = i => [131 + i * 12, 432 + (i - 4.5) ** 2 * 1.0], MODE_POS = i => [i % 2 ? 196 : 112, 566 + (i >> 1) * 22], LOCK_POS = T7 ? [276, 340] : T4 ? [322, 222] : [95, 352];
+const VU_POS = i => [131 + i * 12, 432 + (i - 4.5) ** 2 * 1.0], MODE_POS = i => [i % 2 ? 196 : 112, 566 + (i >> 1) * 22], LOCK_POS = T7 ? [185, 312] : T4 ? [322, 222] : [95, 352];
 const SPIN = { x1: 298, x2: 352, y: 272, a: 0, w: 0, half: 0 };
 const KICK = { x: 32, y: 652, fire: 0 };
 // Nachtfalter: Rampe links hoch zur Mitte. Tiefsee: Wal-Rampe rechts durch den Spinner hoch in die rechte Rollover-Bahn.
@@ -1005,9 +1005,9 @@ const CORK_PTS = (() => {
   pts.push([302, 206, 1.9], [316, 246, 1.8], [322, 280, 1.7], [321, 300, .9], [318, 318, 0]);
   return pts;
 })();
-const RAMP = T7 ? [[66, 304], [58, 256], [52, 196], [60, 136], [90, 90], [138, 64], [185, 56]] : T6 ? [[196, 290], [192, 240], [186, 190], [182, 140], [176, 100], [150, 70], [110, 58], [72, 72], [48, 110], [40, 160], [40, 220], [44, 280], [56, 330], [72, 364]] : T2 ? CORK_PTS.map(p => [p[0], p[1]]) : T3 ? [[60, 262], [48, 212], [56, 165], [78, 130], [110, 116], [134, 138], [128, 185], [150, 228], [190, 242], [235, 240], [266, 248], [285, 272], [305, 300], [318, 318]] : TK ? [[60, 262], [46, 185], [56, 120], [92, 72], [150, 46], [220, 42], [285, 56], [330, 92], [350, 150], [350, 240], [344, 330], [334, 400], [320, 450], [314, 472]] : [[60, 262], [46, 185], [60, 120], [96, 78], [136, 54], [168, 50], [184, 66]];
-const RAMP_H = T7 ? [0, .9, 1.8, 2.5, 3.0, 3.2, 3.25] : T6 ? [0, .9, 1.8, 2.5, 2.9, 3.1, 3.1, 3.0, 2.7, 2.2, 1.6, .95, .4, 0] : T2 ? CORK_PTS.map(p => p[2]) : T3 ? [0, .9, 1.8, 2.5, 2.9, 3.0, 2.9, 2.75, 2.6, 2.4, 2.0, 1.3, .6, 0] : TK ? [0, .9, 1.9, 2.6, 3.0, 3.1, 3.1, 3.0, 2.8, 2.4, 1.8, 1.1, .45, 0] : [0, 0.9, 1.8, 2.2, 1.8, 1.0, 0];
-const RAMP_EXIT = T7 ? [114, 330] : T6 ? [76, 372] : T2 || T3 ? [318, 318] : TK ? [314, 474] : [185, 70], RAMP_BACK = T7 ? [70, 318] : T6 ? [196, 306] : T2 ? [330, 224] : [62, 276], FUN_BACK = T2 ? [62, 276] : [330, 224];
+const RAMP = T7 ? [[118, 302], [114, 258], [108, 212], [104, 168], [98, 132], [84, 112], [64, 116], [50, 134], [42, 166], [38, 208], [40, 252], [46, 296], [58, 334], [72, 364]] : T6 ? [[196, 290], [192, 240], [186, 190], [182, 140], [176, 100], [150, 70], [110, 58], [72, 72], [48, 110], [40, 160], [40, 220], [44, 280], [56, 330], [72, 364]] : T2 ? CORK_PTS.map(p => [p[0], p[1]]) : T3 ? [[60, 262], [48, 212], [56, 165], [78, 130], [110, 116], [134, 138], [128, 185], [150, 228], [190, 242], [235, 240], [266, 248], [285, 272], [305, 300], [318, 318]] : TK ? [[60, 262], [46, 185], [56, 120], [92, 72], [150, 46], [220, 42], [285, 56], [330, 92], [350, 150], [350, 240], [344, 330], [334, 400], [320, 450], [314, 472]] : [[60, 262], [46, 185], [60, 120], [96, 78], [136, 54], [168, 50], [184, 66]];
+const RAMP_H = T7 ? [0, .9, 1.7, 2.4, 2.85, 3.0, 3.0, 2.85, 2.55, 2.1, 1.5, .9, .4, 0] : T6 ? [0, .9, 1.8, 2.5, 2.9, 3.1, 3.1, 3.0, 2.7, 2.2, 1.6, .95, .4, 0] : T2 ? CORK_PTS.map(p => p[2]) : T3 ? [0, .9, 1.8, 2.5, 2.9, 3.0, 2.9, 2.75, 2.6, 2.4, 2.0, 1.3, .6, 0] : TK ? [0, .9, 1.9, 2.6, 3.0, 3.1, 3.1, 3.0, 2.8, 2.4, 1.8, 1.1, .45, 0] : [0, 0.9, 1.8, 2.2, 1.8, 1.0, 0];
+const RAMP_EXIT = T7 ? [76, 372] : T6 ? [76, 372] : T2 || T3 ? [318, 318] : TK ? [314, 474] : [185, 70], RAMP_BACK = T7 ? [118, 320] : T6 ? [196, 306] : T2 ? [330, 224] : [62, 276], FUN_BACK = T2 ? [62, 276] : [330, 224];
 
 const mkFlip = (px, py, side, len, rest, up) => ({ px, py, side, len, rest, up, a: rest, w: 0, held: false });
 const flips = [
@@ -1021,13 +1021,13 @@ const LEVELS = T7 ? [
   { name: 'Blumenwiese', wall: 0xffe14a, accent: 0x7dff6a, bump: 0xff7ab0, floor: ['#4aa83a', '#2f7a2a', '#17421a'], bg: 0x2a6a9a,
     bumpers: [[262, 140, 15], [304, 124, 13], [284, 188, 14]], goal: { key: 'catch', n: 1, text: 'Wesen fangen' } },
   { name: 'Tiefer Wald', wall: 0xa8ff6a, accent: 0xffd23f, bump: 0x5ad15a, floor: ['#2f6a2a', '#1f4a1c', '#0e2410'], bg: 0x173a26,
-    bumpers: [[262, 140, 15], [304, 124, 13], [284, 188, 14, 0, 10, 1.2]], goal: { key: 'ramps', n: 4, text: 'Weichenbahn' } },
+    bumpers: [[262, 140, 15], [304, 124, 13], [284, 188, 14, 0, 10, 1.2]], goal: { key: 'ramps', n: 4, text: 'Rampen' } },
   { name: 'Kristallsee', wall: 0x8ae8ff, accent: 0xffffff, bump: 0x3ab4ff, floor: ['#2a8aa8', '#1a5a7a', '#0a2a40'], bg: 0x1a4a7a,
     bumpers: [[262, 140, 15], [304, 124, 13], [284, 188, 14]], goal: { key: 'mb', n: 1, text: 'Arena-Multiball' } },
   { name: 'Vulkanhang', wall: 0xffb03a, accent: 0xff5a2a, bump: 0xffd23f, floor: ['#6a3a22', '#4a2414', '#200c06'], bg: 0x3a1408,
     bumpers: [[262, 140, 15], [304, 124, 13], [284, 188, 14]], goal: { key: 'catch', n: 3, text: 'Wesen fangen' } },
   { name: 'Meister-Arena', wall: 0xff6ae0, accent: 0x7dff6a, bump: 0xffe14a, floor: ['#5a2a6a', '#3a1a4a', '#180a22'], bg: 0x2a0a3a,
-    bumpers: [[262, 140, 15], [304, 124, 13], [284, 188, 14]], goal: { key: 'ramps', n: 6, text: 'Weichenbahn' }, aurora: true },
+    bumpers: [[262, 140, 15], [304, 124, 13], [284, 188, 14]], goal: { key: 'ramps', n: 6, text: 'Rampen' }, aurora: true },
 ] : T6 ? [
   { name: 'Hafen', wall: 0x6dff9e, accent: 0x3ad7ff, bump: 0xff6a3d, floor: ['#1f4a52', '#15333c', '#0a1a20'], bg: 0x061418,
     bumpers: [[108, 150, 16], [150, 122, 15], [130, 198, 15]], goal: { key: 'ramps', n: 2, text: 'Rampen' } },
@@ -1097,8 +1097,8 @@ const LEVELS = T7 ? [
 ];
 const MODES = T7 ? [
   { name: 'Wurzelwerk', key: 'bumper', text: 'Wackelbüsche 1.000' },
-  { name: 'Flutwelle', key: 'ramp', text: 'Weichenbahn 10.000' },
-  { name: 'Glutsturm', key: 'spinner', text: 'Spinner 500, Vulkan 15.000' },
+  { name: 'Flutwelle', key: 'ramp', text: 'Rampen 10.000' },
+  { name: 'Glutsturm', key: 'spinner', text: 'Spinner 500, Orbit 15.000' },
   { name: 'Blitzjagd', key: 'standup', text: 'Buchstabe 5.000' },
 ] : T6 ? [
   { name: 'Panzerkrebs', key: 'bumper', text: 'Bumper und Hochhäuser 1.000' },
@@ -1142,7 +1142,7 @@ const S = {
   endBonus: 0, credits: 0, entry: null, planets: [0, 0, 0, 0, 0, 0, 0, 0], pcount: [], hype: 0, stageMB: false, kisteN: 0,
   trainX: 200, trainT: 0, trainV: 0, trainDir: 1, trainHits: 0, trainCool: 0, duel: null, duels: 0, tnt: 0, fuse: 0, blast: 0,
   aim: null, qd: null, nug: [], nugN: 0, nugCD: 3, storm: null, wind: 0, stormNext: 60, shotUntil: 0, tricks: 0, weiche: 0, expN: 0,
-  route: 0, routeT: 0, wild: null, got: {}, magnet: 0, feverUntil: 0, bush: 0, catches: 0, lastCaught: -1, breath: 0, beamUntil: 0, tw: [4, 4, 4, 4, 4], ruins: 0, ruinMB: false, tankX: 190, tankDir: 1, tankDown: 0, tankHits: 0, tankCool: 0, beams: 0,
+  orbHits: 0, orbOpen: false, orbLocks: 0, orbEject: 0, orbBump: 0, wild: null, got: {}, magnet: 0, feverUntil: 0, bush: 0, catches: 0, lastCaught: -1, breath: 0, beamUntil: 0, tw: [4, 4, 4, 4, 4], ruins: 0, ruinMB: false, tankX: 190, tankDir: 1, tankDown: 0, tankHits: 0, tankCool: 0, beams: 0,
 };
 const LV = () => LEVELS[S.level];
 let balls = [];
@@ -1534,7 +1534,7 @@ function newGame() {
     superLit: false, mode: null, modesDone: [0, 0, 0, 0], combo: { n: 0, t: -9 }, endBonus: 0, multiball: false, wizard: false, saveUntil: 0, hurry: null, hurryCount: 0, depth: 0, diveStage: 0, krakenMB: false, planets: [0, 0, 0, 0, 0, 0, 0, 0], pcount: [], novaMB: false, hype: 0, stageMB: false, kisteN: 0, dives: 0,
     trainX: 200, trainT: 0, trainV: 0, trainDir: 1, trainHits: 0, trainCool: 0, duel: null, duels: 0, tnt: 0, fuse: 0, blast: 0,
     aim: null, qd: null, nug: [], nugN: 0, nugCD: 3, storm: null, wind: 0, stormNext: S.time + 55, shotUntil: 0, tricks: 0, weiche: 0, expN: 0,
-    route: 0, routeT: 0, wild: null, got: {}, magnet: 0, feverUntil: 0, bush: 0, catches: 0, lastCaught: -1, breath: 0, beamUntil: 0, tw: [4, 4, 4, 4, 4], ruins: 0, ruinMB: false, tankX: 190, tankDir: 1, tankDown: 0, tankHits: 0, tankCool: 0, beams: 0, orbits: 0, floors: 6, clawLit: false, clawCharge: 0, lastRampK: '', lastRampT: 0 });
+    orbHits: 0, orbOpen: false, orbLocks: 0, orbEject: 0, orbBump: 0, wild: null, got: {}, magnet: 0, feverUntil: 0, bush: 0, catches: 0, lastCaught: -1, breath: 0, beamUntil: 0, tw: [4, 4, 4, 4, 4], ruins: 0, ruinMB: false, tankX: 190, tankDir: 1, tankDown: 0, tankHits: 0, tankCool: 0, beams: 0, orbits: 0, floors: 6, clawLit: false, clawCharge: 0, lastRampK: '', lastRampT: 0 });
   VOLT.pop = 0; VOLT.solo = 0; SHARK.hits = 0; SHIELD.hits = 0; KERN.hits = 0; S.saveMag = 0; S.gateUntil = 0; S.idolLit = 0;
   rollovers.forEach(r => r.lit = false); resetTargets();
   G = newG(); lastGame = null; $('menu').hidden = true; document.documentElement.classList.add('booted'); S.paused = false; hideTip();
@@ -1558,7 +1558,7 @@ function hitTarget(s, x, y) {
   if (!targets.every(t => !t.up)) return;
   if (TK || TN) hype(.6);
   if (T3) relic('drop');
-  if (T7) wildEvolve();
+  if (T7) { wildEvolve(); if (!S.multiball) { later(.9, resetTargets); return; } }
   if (S.multiball) { S.superLit = true; say('SUPER-JACKPOT LEUCHTET', 2, true); jingle([660, 990]); later(.9, resetTargets); }
   else if (!S.lockLit) { S.lockLit = true; say('LOCK LEUCHTET', 2, true); voice('Lock leuchtet'); jingle([523, 784]); }
   else later(.9, resetTargets);
@@ -1590,13 +1590,14 @@ function enterRamp(b) {
   b.rv = Math.max(6, Math.hypot(b.vx, b.vy) / 20 * .9); b.ramp = 0; b.vx = 0; b.vy = 0; tone(300, .08, 'triangle', .03);
 }
 function rampDone(b) {
+  if (T7 && !b.see7) habShot(0, RAMP_EXIT[0], RAMP_EXIT[1]);
   if (T6) crossCombo('hb');
   if (T3) relic('liane');
   if (TK || TN) hype(4);
   if (T2) { dive(50); bubbleBurst(RAMP_EXIT[0], RAMP_EXIT[1], 10); }
   FX.ramp(); flash(0); progress('ramps'); stat('ramps'); bonus(2500); combo();
   if (!S.multiball && !S.hurry && ++S.hurryCount >= 3) { S.hurryCount = 0; later(1.5, startHurry); }
-  popup(RAMP_EXIT[0], RAMP_EXIT[1], S.multiball ? 'JACKPOT' : '+' + fmt(modeIs('ramp') ? 10000 : 1500), true, 2);
+  popup(T7 ? b.x : RAMP_EXIT[0], T7 ? b.y : RAMP_EXIT[1], S.multiball ? 'JACKPOT' : '+' + fmt(modeIs('ramp') ? 10000 : 1500), true, 2);
   if (S.multiball) { const j = S.wizard ? 25000 : 10000; add(j); stat('jackpots'); FX.moth(1); flash(1); dmdFlash(1.5); say('JACKPOT! ' + fmt(j * (S.wizard ? 3 : 1)), 2); voice('Jackpot!'); jingle([784, 988, 1175, 1568], 80); FX.shake(0.5); }
   else if (modeIs('ramp')) { add(10000); modeScore(10000); say(RAMPNAME.toUpperCase() + ' 10.000', 1.5); jingle([523, 784, 1047]); }
   else { add(1500); say(RAMPNAME.toUpperCase() + '! 1.500', 1.4, true); jingle([392, 523, 659]); }
@@ -2073,12 +2074,12 @@ function wildSpawn(hab) {
   const pool = WESEN.map((w, i) => i).filter(i => hab == null || WESEN[i][3] === hab), fresh = pool.filter(i => !(S.got[i] >= 1)), low = pool.filter(i => !(S.got[i] >= 3));
   const from = fresh.length ? fresh : low.length ? low : pool, i = from[Math.floor(Math.random() * from.length)], st = Math.min(3, (S.got[i] || 0) + 1);
   S.wild = { i, st, t: S.time + 30, laps: 0 }; S.magnet = Math.max(S.magnet, 1);
-  say('WILD: ' + wesenName(i, st).toUpperCase() + '!', 2.2); voice('Ein wildes Wesen!'); jingle([392, 523, 659]); fx7('spawn', WILD.rock.x, WILD.rock.y, WESEN[i][4]);
+  say('WILD: ' + wesenName(i, st).toUpperCase() + '!', 2.2); voice('Ein wildes Wesen!'); jingle([392, 523, 659]); fx7('spawn', WILD.orb.x, WILD.orb.y, WESEN[i][4]);
 }
 function wildLap(n, what) {
   if (!S.wild) { add(1500); return; }
   const k = n * (S.time < S.feverUntil ? 2 : 1); S.wild.laps = Math.min(3, S.wild.laps + k); S.wild.t = Math.max(S.wild.t, S.time + 8);
-  popup(WILD.rock.x, WILD.rock.y - 26, 'FANG ' + S.wild.laps + '/3', true, 1.4); tone(500 + S.wild.laps * 160, .12, 'triangle', .05); fx7('lap', WILD.rock.x, WILD.rock.y, WESEN[S.wild.i][4]);
+  popup(WILD.orb.x, WILD.orb.y - 40, 'FANG ' + S.wild.laps + '/3', true, 1.4); tone(500 + S.wild.laps * 160, .12, 'triangle', .05); fx7('lap', WILD.orb.x, WILD.orb.y, WESEN[S.wild.i][4]);
   if (what) say(what + ' · FANG ' + S.wild.laps + '/3', 1.2, true);
   if (S.wild.laps >= 3) later(.3, wildCatch);
 }
@@ -2088,62 +2089,92 @@ function wildCatch() {
   if (!(DEX[i] >= st)) { DEX[i] = st; dexSave(); }
   const p = 10000 * st; add(p); bonus(5000); progress('catch'); stat('catches'); if (evo) stat('evos'); S.catches++;
   say((evo ? 'ENTWICKELT: ' : 'GEFANGEN: ') + wesenName(i, st).toUpperCase() + ' +' + fmt(p * (S.wizard ? 3 : 1)), 2.4); voice(evo ? 'Entwicklung!' : 'Gefangen!');
-  jingle(evo ? [523, 659, 784, 1047, 1319] : [659, 784, 1047]); dmdFlash(1.6); FX.shake(.3); fx7(evo ? 'evo' : 'catch', WILD.rock.x, WILD.rock.y, WESEN[i][4]);
+  jingle(evo ? [523, 659, 784, 1047, 1319] : [659, 784, 1047]); dmdFlash(1.6); FX.shake(.3); fx7(evo ? 'evo' : 'catch', WILD.orb.x, WILD.orb.y, WESEN[i][4]);
   fever(10);
   if (!S.multiball && S.catches % 3 === 0) later(2, () => { if (!S.over && !S.multiball) { say('ARENA-DUELL! MULTIBALL', 2); startMultiball(3); } });
 }
 function wildEvolve() {   // Drei Fallziele: das zuletzt gefangene Wesen entwickelt sich
   const i = S.lastCaught; if (i < 0 || (S.got[i] || 0) >= 3) { add(10000); say('ZIELE KOMPLETT +10.000', 1.6); return; }
   const st = S.got[i] + 1; S.got[i] = st; if (!(DEX[i] >= st)) { DEX[i] = st; dexSave(); }
-  add(15000 * st); stat('evos'); say('ENTWICKELT: ' + wesenName(i, st).toUpperCase() + '!', 2.2); voice('Entwicklung!'); jingle([523, 659, 784, 1047, 1319]); fx7('evo', WILD.rock.x, WILD.rock.y, WESEN[i][4]);
+  add(15000 * st); stat('evos'); say('ENTWICKELT: ' + wesenName(i, st).toUpperCase() + '!', 2.2); voice('Entwicklung!'); jingle([523, 659, 784, 1047, 1319]); fx7('evo', WILD.orb.x, WILD.orb.y, WESEN[i][4]);
 }
 function wildStep(h) {
-  if (S.time > S.routeT) { S.route = (S.route + 1) % 3; S.routeT = S.time + 2.4; }
-  if (S.wild && S.time > S.wild.t) { say(wesenName(S.wild.i, S.wild.st).toUpperCase() + ' IST ENTKOMMEN', 1.8, true); fx7('flee', WILD.rock.x, WILD.rock.y); S.wild = null; }
+  if (S.wild && S.time > S.wild.t) { say(wesenName(S.wild.i, S.wild.st).toUpperCase() + ' IST ENTKOMMEN', 1.8, true); fx7('flee', WILD.orb.x, WILD.orb.y); S.wild = null; }
+  if (S.orbEject > 0) S.orbEject -= h;
 }
 function bushHit() { S.bush++; if (!S.wild && S.bush % 7 === 0) wildSpawn(Math.floor(Math.random() * 3)); }
-function spiralDone(b) {
-  b.sp = null; b.z = 0; b.x = 216; b.y = 330; b.vx = 10; b.vy = 300; stat('spirals'); add(3000); combo(); fever(4); SFX.ramp && SFX.ramp();
-  if (S.multiball) { const j = S.wizard ? 25000 : 10000; add(j); stat('jackpots'); say('SPIRALEN-JACKPOT! ' + fmt(j * (S.wizard ? 3 : 1)), 2); voice('Jackpot!'); jingle([784, 988, 1175, 1568], 80); }
-  wildLap(1, 'FANGSPIRALE'); fx7('spiral', 216, 320);
+// Lebensraum-Schuss: Waldbahn (0), Seebahn (1), Orbit/Vulkan (2)
+function habShot(k, x, y) {
+  fx7('route', x, y, HAB_COL[k]);
+  if (S.wild) wildLap(WESEN[S.wild.i][3] === k ? 2 : 1, (WESEN[S.wild.i][3] === k ? 'LOCKRUF ' : '') + ['WALDBAHN', 'SEEBAHN', 'VULKAN-ORBIT'][k]);
+  else if (!S.multiball) wildSpawn(k);
 }
-function branchDone(b, k) {
-  rampDone(b); fx7('route', b.x, b.y, HAB_COL[k]);
-  if (S.wild && WESEN[S.wild.i][3] === k) wildLap(1, 'LOCKRUF ' + HAB[k].toUpperCase()); else if (!S.wild) wildSpawn(k);
+function seeDone(b, rev) {
+  b.see7 = 1; rampDone(b); b.see7 = 0; habShot(1, b.x, b.y); if (rev) say('SEEBAHN RÜCKWÄRTS!', 1.4);
 }
-function craterIn(b) {
-  b.wb = null; b.wild = 'crater'; b.hold = S.time + 1.1; b.x = WILD.cone.x; b.y = WILD.cone.y; b.z = .9; b.vx = b.vy = 0; FX.shake(.3); thump(70, 30, .6, .7); fx7('crater', WILD.cone.x, WILD.cone.y);
-  say('DER VULKAN GRUMMELT …', 1.1, true);
+function orbit7(b) {
+  if (b.x < 56 && b.y > 150 && b.y < 330 && b.vy < -300) { b.orb = S.time; b.orbS = 0; }
+  if (b.x > 304 && b.x < 356 && b.y > 150 && b.y < 330 && b.vy < -300) { b.orb = S.time; b.orbS = 1; }
+  if (b.orb && (b.orbS ? b.x < 130 : b.x > 240) && b.y < 90) {
+    b.orb = 0; if (S.time - (b.orbT || -9) < .5) return;
+    b.orbT = S.time; stat('orbits7'); const p = modeIs('spinner') ? 15000 : 4000; add(p); bonus(1000); modeScore(p); combo(); fever(5); progress('lanes');
+    popup(b.orbS ? 80 : 290, 70, '+' + fmt(p * (S.wizard ? 3 : 1)), true, 1.4); say('VULKAN-ORBIT! MAGNET AN', 1.4, true); jingle([392, 523, 659], 60);
+    S.magnet = Math.max(S.magnet, 1); habShot(2, b.orbS ? 80 : 290, 70);
+  }
+  if (b.orb && S.time - b.orb > 2.5) b.orb = 0;
+}
+// Fangkapsel: Treffer von vorne zählen, bei 3 geht sie auf und die Schanze fährt hoch
+function orbCollide(b) {
+  const c = WILD.orb; let nx = b.x - c.x, ny = b.y - c.y; const d = Math.hypot(nx, ny), m = R + c.r;
+  if (d >= m || d === 0) return;
+  nx /= d; ny /= d; b.x = c.x + nx * m; b.y = c.y + ny * m;
+  const vn = b.vx * nx + b.vy * ny;
+  if (vn < 0) { b.vx -= 1.6 * vn * nx; b.vy -= 1.6 * vn * ny; if (-vn > 140 && S.time > (S.orbCool || 0) && ny > .2) orbHit(); }
+}
+function orbHit() {
+  S.orbCool = S.time + .25; S.orbBump = 1; FX.shake(.15); thump(220, 90, .12, .4); fx7('orbhit', WILD.orb.x, WILD.orb.y + 20);
+  if (S.multiball) { const j = S.wizard ? 20000 : 6000; add(j); stat('jackpots'); popup(WILD.orb.x, WILD.orb.y - 30, 'JACKPOT', true, 1.4); say('KAPSEL-JACKPOT! ' + fmt(j * (S.wizard ? 3 : 1)), 1.6, true); jingle([784, 988, 1175], 70); return; }
+  if (S.orbOpen) { add(500); return; }
+  S.orbHits++; add(1000); popup(WILD.orb.x, WILD.orb.y - 30, S.orbHits + '/3', true, 1.2); tone(400 + S.orbHits * 160, .1, 'triangle', .05);
+  if (S.orbHits >= 3) { S.orbHits = 0; S.orbOpen = true; say('FANGKAPSEL OFFEN! SCHANZE HOCH', 2); voice('Kapsel offen!'); jingle([523, 659, 784]); fx7('open', WILD.orb.x, WILD.orb.y); }
+  else say('FANGKAPSEL ' + S.orbHits + '/3', 1, true);
+}
+function orbLockIn(b) {   // Kugel fährt die Schanze hoch in die Kapsel
+  b.lk = { u: 0, x0: b.x, y0: b.y }; b.vx = b.vy = 0; SFX.launch(1);
+}
+function orbLocked(b) {
+  b.lk = null; S.orbOpen = false; S.orbLocks++; stat('locks7'); add(5000); fever(6); fx7('lock', WILD.orb.x, WILD.orb.y); FX.shake(.3);
+  b.locked = true;
+  if (S.orbLocks >= 3) { S.orbLocks = 0; say('3 KUGELN GEFANGEN – DER BODEN HEBT SICH!', 2.4); voice('Multiball!'); S.orbEject = 3.2; fx7('lift', WILD.orb.x, WILD.orb.y);
+    later(1.3, () => { if (S.over) return; startMultiball(0); for (let i = 0; i < 3; i++) later(i * .55, () => { if (S.over) return; const a = (i - 1) * .55; balls.push(mkBall(WILD.orb.x + (i - 1) * 6, WILD.orb.y + 34, Math.sin(a) * 300, 420)); fx7('eject', WILD.orb.x, WILD.orb.y + 30); SFX.launch(1); }, 'spawn'); }, 'spawn');
+    return; }
+  say('KUGEL GEFANGEN ' + S.orbLocks + '/3', 2); voice('Kugel gesperrt'); jingle([294, 392, 523]);
+  balls.push(mkBall()); S.launched = false; sayLater('Neue Kugel abschießen', 1800, 1.6);
 }
 function magGrab(b) { S.magnet--; b.wild = 'mag'; b.hold = S.time + .9; b.x = WILD.mag.x; b.y = WILD.mag.y; b.vx = b.vy = 0; b.z = 0; add(2500); stat('magnets'); tone(180, .5, 'sawtooth', .03); fx7('mag', WILD.mag.x, WILD.mag.y); say('MAGNET!', 1, true); }
-function korbIn(b) { b.fly = null; b.wild = 'korb'; b.hold = S.time + .9; b.x = WILD.korb.x; b.y = WILD.korb.y; b.z = 1.05; b.vx = b.vy = 0; add(5000); stat('jumps'); fever(6); jingle([784, 1047]); fx7('korb', WILD.korb.x, WILD.korb.y); wildLap(1, 'BEERENKORB'); }
 function wildRelease(b) {
   const w = b.wild; b.wild = 0; b.hold = 0;
-  if (w === 'crater') { stat('eruptions'); S.magnet++; add(modeIs('spinner') ? 15000 : 5000); fever(8); b.x = WILD.cone.x + (Math.random() - .5) * 10; b.y = WILD.cone.y + 26; b.z = 1; b.vz = 7; b.vx = (Math.random() - .5) * 240; b.vy = 380; FX.shake(.6); thump(55, 25, .9, .9); fx7('erupt', WILD.cone.x, WILD.cone.y); say('AUSBRUCH! MAGNET AN', 1.6); branchDone(b, 2); return; }
-  if (w === 'mag') { const a = -Math.PI / 2 + (Math.random() - .5) * 2.2; b.vx = Math.cos(a) * 820; b.vy = Math.sin(a) * 820; b.noMag = S.time + 1.5; SFX.launch(1); fx7('throw', b.x, b.y); if (S.wild) wildLap(1, 'MAGNET'); return; }
-  if (w === 'korb') { b.x = WILD.korb.x + 8; b.y = WILD.korb.y + 20; b.z = 1; b.vz = 0; b.vx = 60 + Math.random() * 40; b.vy = 220; b.noJump = S.time + 1; return; }
+  if (w === 'mag') { const a = -Math.PI / 2 + (Math.random() - .5) * 2.2; b.vx = Math.cos(a) * 820; b.vy = Math.sin(a) * 820; b.noMag = S.time + 1.5; SFX.launch(1); fx7('throw', b.x, b.y); if (S.wild) wildLap(1, 'MAGNET'); }
 }
 // eigene Bahnen im Ball-Schritt; true = Kugel ist versorgt
 function wildBall(b, h) {
-  if (b.fly) { const F = b.fly; F.u += h / F.T; const u = Math.min(1, F.u); b.x = F.x0 + (F.x1 - F.x0) * u; b.y = F.y0 + (F.y1 - F.y0) * u; b.z = F.H * 4 * u * (1 - u) + 1.05 * u * u; if (F.u >= 1) korbIn(b); return true; }
-  if (b.sp) { const E = b.sp; [E.d, E.v] = trackStep(SPIR.curve, SPIR.len, E.d, E.v, h);
-    if (E.d >= SPIR.len) { spiralDone(b); return true; }
-    if (E.d <= 0) { b.sp = null; b.z = 0; b.x = 178; b.y = 332; b.vx = (Math.random() - .5) * 40; b.vy = Math.max(150, -E.v * 20); say('Zu schwach!', 1, true); return true; }
-    const q = SPIR.curve.getPointAt(Math.min(1, E.d / SPIR.len)); b.x = q.x * 20 + 200; b.y = q.z * 20 + 360; b.z = Math.max(0, q.y - BR); return true; }
-  if (b.wb) { const E = b.wb, T = WB[E.k]; [E.d, E.v] = trackStep(T.curve, T.len, E.d, E.v, h);
-    if (E.d >= T.len) { if (E.k === 2) { craterIn(b); return true; } const ex = T.exit; b.wb = null; b.z = 0; b.x = ex[0]; b.y = ex[1]; b.vx = ex[2]; b.vy = Math.min(700, Math.max(150, E.v * 20)); branchDone(b, E.k); return true; }
-    if (E.d <= 0) { b.wb = null; b.ramp = rampLen - .02; b.rv = Math.min(-.5, E.v); return true; }
-    const q = T.curve.getPointAt(Math.min(1, E.d / T.len)); b.x = q.x * 20 + 200; b.y = q.z * 20 + 360; b.z = Math.max(0, q.y - BR); return true; }
+  if (b.lk) { const L = b.lk; L.u += h / .4; const u = Math.min(1, L.u); b.x = L.x0 + (WILD.orb.x - L.x0) * u; b.y = L.y0 + (WILD.orb.y - L.y0) * u; b.z = 1.4 * Math.sin(u * Math.PI / 2); if (L.u >= 1) orbLocked(b); return true; }
+  if (b.rr) { const E = b.rr; [E.d, E.v] = trackStep(RR7.curve, RR7.len, E.d, E.v, h);
+    if (E.d >= RR7.len) { b.rr = null; b.z = 0; b.x = 298; b.y = 372; b.vx = -50; b.vy = Math.min(700, Math.max(140, E.v * 20)); if (E.rev) { b.noRev = S.time + 1; say('Zu schwach!', 1, true); } else seeDone(b); return true; }
+    if (E.d <= 0) { b.rr = null; b.z = 0; b.x = 252; b.y = 320; b.vx = (Math.random() - .5) * 60; b.vy = Math.max(150, -E.v * 20); if (E.rev) seeDone(b, true); else say('Zu schwach!', 1, true); return true; }
+    const q = RR7.curve.getPointAt(Math.min(1, E.d / RR7.len)); b.x = q.x * 20 + 200; b.y = q.z * 20 + 360; b.z = Math.max(0, q.y - BR); return true; }
   return false;
 }
 function wildTriggers(b, h) {
-  if (b.x > 164 && b.x < 194 && b.y > 300 && b.y < 334 && b.vy < -150 && SPIR) { b.sp = { d: 0, v: Math.max(6, Math.hypot(b.vx, b.vy) / 20 * .9) }; b.vx = b.vy = 0; tone(340, .08, 'triangle', .03); return true; }
-  if (b.x > 42 && b.x < 90 && b.y > 284 && b.y < 318 && b.vy < -150) { enterRamp(b); return true; }
-  if (!(b.noJump > S.time) && Math.abs(b.x - WILD.ramp.x) < 15 && b.y > 344 && b.y < 372 && b.vy < -260) {
-    const sp = Math.hypot(b.vx, b.vy);
-    if (sp > 470) { b.fly = { u: 0, T: .62, x0: b.x, y0: b.y, x1: WILD.korb.x, y1: WILD.korb.y, H: 3.4 }; b.vx = b.vy = 0; SFX.launch(1); say('SPRUNG!', .8, true); return true; }
-    b.vz = 3.5; b.noJump = S.time + .6;
+  const sp = Math.hypot(b.vx, b.vy) / 20 * .9;
+  if (b.x > 94 && b.x < 142 && b.y > 286 && b.y < 320 && b.vy < -150) { enterRamp(b); return true; }
+  if (RR7 && b.x > 228 && b.x < 276 && b.y > 286 && b.y < 320 && b.vy < -150) { b.rr = { d: 0, v: Math.max(6, sp) }; b.vx = b.vy = 0; tone(300, .08, 'triangle', .03); return true; }
+  if (!(b.noRev > S.time) && b.vy < -150 && b.y > 348 && b.y < 386) {
+    if (b.x > 56 && b.x < 92 && b.vx < -10) { b.rv = -Math.max(6, sp); b.ramp = rampLen - .01; b.rrev = 1; b.vx = b.vy = 0; tone(300, .08, 'triangle', .03); return true; }
+    if (RR7 && b.x > 278 && b.x < 314 && b.vx > 10) { b.rr = { d: RR7.len - .01, v: -Math.max(6, sp), rev: 1 }; b.vx = b.vy = 0; tone(300, .08, 'triangle', .03); return true; }
   }
+  if (S.orbOpen && !S.multiball && b.x > WILD.lock.x1 && b.x < WILD.lock.x2 && b.y > WILD.lock.y1 && b.y < WILD.lock.y2 && b.vy < -120) { orbLockIn(b); return true; }
+  orbCollide(b); orbit7(b);
   if (S.magnet > 0 && !(b.noMag > S.time)) { const dx = WILD.mag.x - b.x, dy = WILD.mag.y - b.y, d = Math.hypot(dx, dy);
     if (d < 16 && Math.hypot(b.vx, b.vy) < 1000) { magGrab(b); return true; }
     if (d < 60 && d > 1) { b.vx += dx / d * 1400 * h; b.vy += dy / d * 1400 * h; } }
@@ -2262,7 +2293,7 @@ function saucerCapture(b, viaFunnel = false) {
   add(2000); bonus(2000); if (!viaFunnel) combo(); SFX.saucer(); stat('saucers'); FX.sparks(SAUCER.x, SAUCER.y, COL.amber, 16);
   if (S.extraLit) { S.extraLit = false; S.extraBalls++; stat('extraBalls'); say('EXTRA-KUGEL!', 2.5); voice('Extra-Kugel!'); jingle([523, 659, 784, 1047, 1319], 90); return; }
   if (S.multiball && S.superLit) { S.superLit = false; const p = 50000; add(p); stat('supers'); FX.moth(1); flash(0); flash(1); dmdFlash(2); say('SUPER-JACKPOT! ' + fmt(p * (S.wizard ? 3 : 1)), 2.5); voice('Super-Jackpot!'); jingle([1047, 1319, 1568, 2093], 90); FX.shake(.8); return; }
-  if (!S.multiball && S.lockLit && !T4) {
+  if (!S.multiball && S.lockLit && !T4 && !T7) {
     S.lockLit = false; S.locks++; resetTargets(); if (T5) WW.rev = 1;
     if (S.locks >= 2) { say('LOCK 2 – MULTIBALL!', 2.5); startMultiball(3); return; }
     b.locked = true; say('KUGEL GESPERRT', 2); voice('Kugel gesperrt'); jingle([294, 392, 523]);
@@ -2410,9 +2441,8 @@ function step(h) {
       [b.ramp, b.rv] = trackStep(rampCurve, rampLen, b.ramp, b.rv, h);
       if (T3 && b.ramp > rampLen * .62 && b.rv > 10) b.rv = b.ramp > rampLen * .8 ? 10 : Math.max(10, b.rv - 180 * h);   // Jaguar: Bremse am Brückenende, die Kugel rollt sanft auf den Flipper
       if (T5 && EXP && S.weiche && b.rv > 0 && b.ramp >= EXP.dB && b.ramp - b.rv * h < EXP.dB) { b.br = { d: 0, v: b.rv }; b.ramp = -1; continue; }
-      if (T7 && b.ramp >= rampLen) { b.ramp = -1; b.wb = { k: S.route, d: 0, v: Math.max(4, b.rv) }; tone(700, .06, 'square', .02); continue; }
-      if (b.ramp >= rampLen) { b.ramp = -1; b.x = RAMP_EXIT[0]; b.y = RAMP_EXIT[1]; b.vx = T6 ? 50 : 0; b.vy = Math.min(700, Math.max(140, b.rv * 20)); if (b.rrev) { b.rrev = 0; b.noRev = S.time + 1; say('Zu schwach!', 1, true); } else rampDone(b); }
-      else if (b.ramp <= 0) { b.ramp = -1; b.x = RAMP_BACK[0]; b.y = RAMP_BACK[1]; b.vx = (Math.random() - .5) * 60; b.vy = Math.max(150, -b.rv * 20); if (b.rrev) { b.rrev = 0; rampDone(b); say('HOCHBAHN RÜCKWÄRTS!', 1.4); } else say('Zu schwach!', 1, true); }
+      if (b.ramp >= rampLen) { b.ramp = -1; b.x = RAMP_EXIT[0]; b.y = RAMP_EXIT[1]; b.vx = TN ? 50 : 0; b.vy = Math.min(700, Math.max(140, b.rv * 20)); if (b.rrev) { b.rrev = 0; b.noRev = S.time + 1; say('Zu schwach!', 1, true); } else rampDone(b); }
+      else if (b.ramp <= 0) { b.ramp = -1; b.x = RAMP_BACK[0]; b.y = RAMP_BACK[1]; b.vx = (Math.random() - .5) * 60; b.vy = Math.max(150, -b.rv * 20); if (b.rrev) { b.rrev = 0; rampDone(b); say(T7 ? 'WALDBAHN RÜCKWÄRTS!' : 'HOCHBAHN RÜCKWÄRTS!', 1.4); } else say('Zu schwach!', 1, true); }
       continue;
     }
     if (b.vz || b.z > 0) { b.vz -= 28 * h; b.z += b.vz * h; if (b.z <= 0) { b.z = 0; b.vz = Math.abs(b.vz) > .9 ? -b.vz * .35 : 0; } }
@@ -2555,7 +2585,7 @@ function nudge(d = 0) {
 }
 
 // ---------- Statistik (nur in diesem Browser gespeichert) ----------
-const STAT_KEYS = [['catches', 'Wesen gefangen'], ['evos', 'Entwicklungen'], ['spirals', 'Fangspiralen'], ['jumps', 'Sprünge in den Korb'], ['magnets', 'Magnet-Würfe'], ['eruptions', 'Vulkanausbrüche'], ['ramps', 'Rampen'], ['funnels', 'Trichter'], ['saucers', 'Loch-Treffer'], ['bumpers', 'Bumper-Treffer'], ['spins', 'Spinner-Drehungen'],
+const STAT_KEYS = [['catches', 'Wesen gefangen'], ['evos', 'Entwicklungen'], ['locks7', 'Kugeln in der Fangkapsel'], ['orbits7', 'Vulkan-Orbits'], ['magnets', 'Magnet-Würfe'], ['ramps', 'Rampen'], ['funnels', 'Trichter'], ['saucers', 'Loch-Treffer'], ['bumpers', 'Bumper-Treffer'], ['spins', 'Spinner-Drehungen'],
   ['jackpots', 'Jackpots'], ['supers', 'Super-Jackpots'], ['multiballs', 'Multibälle'], ['modes', 'Modi geschafft'], ['wizards', 'Mondnächte'],
   ['extraBalls', 'Extra-Kugeln'], ['skills', 'Skill Shots'], ['kickbacks', 'Kickbacks'], ['hurries', 'Hurry-Ups'], ['sharks', 'Hai-Treffer'], ['lifts', 'Wasserfälle'], ['shields', 'Schlangen-Treffer'], ['kerns', 'Idol-Treffer'], ['planets', 'Relikte'], ['novas', 'Tempelschätze'], ['kisten', 'Kisten-Treffer'], ['drums', 'Trommel-Treffer'], ['dives', 'Stagedivings'], ['trains', 'Zug-Treffer'], ['duels', 'Duelle gewonnen'], ['blasts', 'Explosionen'], ['rushes', 'Goldräusche'], ['towerHits', 'Hochhaus-Treffer'], ['towers', 'Hochhäuser zerstört'], ['ruins', 'Trümmerstädte'], ['tanks', 'Panzer-Treffer'], ['beams', 'Atemstrahlen'], ['orbits', 'Monster-Orbits'], ['floors', 'Stockwerke'], ['skyfalls', 'Wolkenkratzer gefällt'], ['claws', 'Monsterklauen'], ['crosses', 'Kreuz-Combos'], ['tilts', 'Tilts']];
 const newG = () => { const g = { t0: S.time, levelMax: 1, comboMax: 0 }; STAT_KEYS.forEach(([k]) => g[k] = 0); return g; };
@@ -2969,7 +2999,7 @@ const ACHS = [
   ['fang1', 'Erster Fang', 'Fang auf Wildfang dein erstes Wesen', () => G.catches >= 1],
   ['evo3', 'Volle Kraft', 'Entwickle ein Wesen bis zur dritten Stufe', () => T7 && Object.values(DEX).some(v => v >= 3)],
   ['dex12', 'Sammelbuch komplett', 'Fang alle zwölf Wesen auf Wildfang', () => T7 && WESEN.every((w, i) => DEX[i] >= 1)],
-  ['korb', 'Volltreffer', 'Spring mit der Kugel in den Beerenkorb', () => G.jumps >= 1],
+  ['kapsel', 'Volle Kapsel', 'Fang drei Kugeln in der Fangkapsel und starte den Multiball', () => T7 && G.locks7 >= 3],
   ['endk', 'König der Monster', 'Besiege alle vier Gegner und erreiche den Endkampf', () => T6 && G.wizards >= 1],
 ];
 let ACH = {};
@@ -3089,7 +3119,7 @@ function showTab(tab) {
 }
 function tile(label, value, sub = '') { return `<div class="tile"><span>${label}</span><b>${value}</b>${sub ? `<small>${sub}</small>` : ''}</div>`; }
 function tablesHTML() {
-  return `<h3 class="sec">Tisch wählen</h3><div class="tables" role="group" aria-label="Tisch wählen">${[['nachtfalter', 'Nachtfalter', 'Neon-Nacht, Trichter, Acryl-Rampe, Falter'], ['tiefsee', 'Tiefsee', 'Messing-U-Boot, Drehscheibe, Wal, Korkenzieher'], ['jaguar', 'Jaguar', 'Tempel in der Mitte, Hängebrücke, Wasserfall, 4 Flipper'], ['buehnenbrand', 'Bühnenbrand', 'Rock-Konzert, Drahtrampen, Holzkiste, Bühne' + (premiumLocked() ? ' · Premium ' + PREMIUM.price : '')], ['goldrausch', 'Goldrausch', 'Wilder Westen, Dampflok, Duell, Dynamit, Lore'], ['behemoth', 'Monsterstadt', 'Zwei Rampen, Wolkenkratzer, Monsterklaue, Orbits'], ['wildfang', 'Wildfang', 'Wesen fangen, Fangspirale, Weichenbahn, Magnet, Sprungschanze · Neu']].map(([id, n, d]) =>
+  return `<h3 class="sec">Tisch wählen</h3><div class="tables" role="group" aria-label="Tisch wählen">${[['nachtfalter', 'Nachtfalter', 'Neon-Nacht, Trichter, Acryl-Rampe, Falter'], ['tiefsee', 'Tiefsee', 'Messing-U-Boot, Drehscheibe, Wal, Korkenzieher'], ['jaguar', 'Jaguar', 'Tempel in der Mitte, Hängebrücke, Wasserfall, 4 Flipper'], ['buehnenbrand', 'Bühnenbrand', 'Rock-Konzert, Drahtrampen, Holzkiste, Bühne' + (premiumLocked() ? ' · Premium ' + PREMIUM.price : '')], ['goldrausch', 'Goldrausch', 'Wilder Westen, Dampflok, Duell, Dynamit, Lore'], ['behemoth', 'Monsterstadt', 'Zwei Rampen, Wolkenkratzer, Monsterklaue, Orbits'], ['wildfang', 'Wildfang', 'Wesen fangen, Fangkapsel-Multiball, Wald- und Seebahn, Magnet · Neu']].map(([id, n, d]) =>
       `<button class="tablecard tc-${id}${id === TABLE_ID ? ' on' : ''}" data-table="${id}" aria-pressed="${id === TABLE_ID}"><i></i><b>${n}</b><span>${d}</span></button>`).join('')}</div>`;
 }
 function dexHtml() {   // Sammelbuch: alle zwölf Wesen, unbekannte als ???
@@ -3101,8 +3131,8 @@ function renderHome() {
   const st = menuState(), avg = LIFE.games ? LIFE.total / LIFE.games : 0;
   let h = '';
   if (st === 'start') {
-    h = T7 ? `<div class="hero"><p class="eyebrow">Tisch Wildfang · Fangspirale · Weichenbahn · Magnet · Sprungschanze · Sammelbuch</p><h2>Fang sie dir!</h2>
-      <p>Raus in die Wildnis: In den Wackelbüschen raschelt es, und plötzlich steht ein wildes Wesen auf dem Felsen in der Mitte. Schieß die Kugel durch die Fangspirale, die sich um den Felsen windet – drei Runden, und es gehört dir. Die Weichenbahn teilt sich oben in drei Wege: Wald, See und Vulkan, und jeder Weg lockt andere Wesen an. Ein Magnet schnappt sich die Kugel und schleudert sie quer über den Tisch, die Sprungschanze schießt sie durch die Luft über den Bach in den Beerenkorb. Zwölf Wesen warten auf dich, jedes kann sich zweimal entwickeln – alles landet in deinem Sammelbuch. Fang genug, und die Meister-Arena öffnet sich.</p></div>`
+    h = T7 ? `<div class="hero"><p class="eyebrow">Tisch Wildfang · Fangkapsel · Waldbahn · Seebahn · Vulkan-Orbits · Magnet · Sammelbuch</p><h2>Fang sie dir!</h2>
+      <p>Raus in die Wildnis: In den Wackelbüschen raschelt es, und über der Fangkapsel in der Mitte erscheint ein wildes Wesen. Fang es mit drei Schüssen über die Waldbahn links, die Seebahn rechts, die Vulkan-Orbits oder den Magnet – der passende Lebensraum zählt doppelt. Beide Rampen kannst du von vorne und von hinten befahren. Triff dreimal die Fangkapsel, dann springt der Deckel auf und davor fährt eine Schanze hoch: Schieß die Kugel hinein, um sie zu fangen. Drei Kugeln in der Kapsel, und der Boden hebt sich – alle drei Kugeln springen heraus zum Multiball. Zwölf Wesen, jedes kann sich zweimal entwickeln, alles landet in deinem Sammelbuch.</p></div>`
       : T6 ? `<div class="hero"><p class="eyebrow">Tisch Monsterstadt · Hochhäuser · Panzer · Atemstrahl · Monsterkämpfe</p><h2>Die Stadt bebt!</h2>
       <p>Du bist das Riesenmonster. Zertrümmere die fünf Hochhäuser in der Mitte für den Trümmer-Multiball, schieß den Panzer ab, der quer über den Tisch rollt, und lade deinen Atemstrahl auf: Bei 100 % zählen alle Punkte 20 Sekunden doppelt. Zwei Rampen kreuzen sich über der Stadt, Orbits laufen auf beiden Seiten um den Tisch, der Wolkenkratzer in der Häuserschlucht stürzt Stockwerk für Stockwerk ein und die Monsterklaue packt die Kugel und wirft sie auf die Brücke. Im Bunker startest du Kämpfe gegen vier Gegner-Monster, danach wartet der Endkampf.</p></div>`
       : T5 ? `<div class="hero"><p class="eyebrow">Tisch Goldrausch · Weiche · Revolver-Schuss · Schnellziehen · Staubsturm</p><h2>Zieh, Cowboy!</h2>
@@ -4018,22 +4048,26 @@ function floorTexture() {
   rg.addColorStop(0, bump + '40'); rg.addColorStop(1, bump + '00'); g.fillStyle = rg; g.fillRect(0, 0, W, H);
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   if (T7) {
-    // Wiese: Grashalme, Blumen, Bach links, Sandkreis um den Felsen, Lavarisse am Vulkan, Pfad
+    // Wiese: Grashalme, Blumen, Bach, Teich, Sand um die Fangkapsel, Pfad
     for (let i = 0; i < 1400; i++) { const x = 22 + rnd() * 334, y = 30 + rnd() * 660; g.strokeStyle = `rgba(${160 + rnd() * 60 | 0},${220 + rnd() * 35 | 0},${90 + rnd() * 60 | 0},${.12 + rnd() * .2})`; g.lineWidth = .6; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (rnd() - .5) * 3, y - 3 - rnd() * 3); g.stroke(); }
     const fl = ['#ffe14a', '#ff7ab0', '#ffffff', '#b48aff', '#ff9a3a']; for (let i = 0; i < 160; i++) { const x = 24 + rnd() * 330, y = 40 + rnd() * 640; g.fillStyle = fl[i % 5]; for (let k = 0; k < 5; k++) { const a = k / 5 * 6.28; g.beginPath(); g.arc(x + Math.cos(a) * 1.3, y + Math.sin(a) * 1.3, .9, 0, 7); g.fill(); } g.fillStyle = '#ffcf3a'; g.beginPath(); g.arc(x, y, .7, 0, 7); g.fill(); }
-    // Pfad von unten zur Spirale
-    g.fillStyle = 'rgba(214,180,120,.35)'; g.beginPath(); g.moveTo(170, 600); g.bezierCurveTo(150, 480, 200, 420, 186, 330); g.lineTo(204, 330); g.bezierCurveTo(222, 430, 176, 480, 200, 600); g.fill();
-    // Bach
-    g.lineCap = 'round'; g.strokeStyle = 'rgba(40,120,200,.85)'; g.lineWidth = 18; g.beginPath(); g.moveTo(14, 270); g.bezierCurveTo(60, 300, 100, 250, 150, 290); g.bezierCurveTo(170, 305, 150, 330, 138, 350); g.stroke();
-    g.strokeStyle = 'rgba(140,220,255,.6)'; g.lineWidth = 2; g.setLineDash([5, 7]); g.beginPath(); g.moveTo(14, 268); g.bezierCurveTo(60, 298, 100, 248, 150, 288); g.stroke(); g.setLineDash([]);
-    // Sand um Felsen und Spirale
-    const sg = g.createRadialGradient(190, 238, 10, 190, 238, 56); sg.addColorStop(0, 'rgba(230,200,140,.8)'); sg.addColorStop(1, 'rgba(230,200,140,0)'); g.fillStyle = sg; g.beginPath(); g.arc(190, 238, 56, 0, 7); g.fill();
-    // Asche und Lavarisse um den Vulkan
-    const vg = g.createRadialGradient(190, 164, 8, 190, 164, 46); vg.addColorStop(0, 'rgba(40,20,14,.9)'); vg.addColorStop(1, 'rgba(40,20,14,0)'); g.fillStyle = vg; g.beginPath(); g.arc(190, 164, 46, 0, 7); g.fill();
-    g.strokeStyle = 'rgba(255,110,30,.85)'; g.lineWidth = 1.2; for (let k = 0; k < 9; k++) { const a = k / 9 * 6.28 + rnd(); g.beginPath(); g.moveTo(190 + Math.cos(a) * 16, 164 + Math.sin(a) * 16); g.lineTo(190 + Math.cos(a + .2) * 28, 164 + Math.sin(a + .2) * 28); g.lineTo(190 + Math.cos(a - .1) * 40, 164 + Math.sin(a - .1) * 40); g.stroke(); }
+    // Pfad von unten zur Fangkapsel
+    g.fillStyle = 'rgba(214,180,120,.35)'; g.beginPath(); g.moveTo(168, 600); g.bezierCurveTo(150, 480, 196, 420, 172, 300); g.lineTo(198, 300); g.bezierCurveTo(224, 430, 178, 480, 202, 600); g.fill();
+    // Bach links unter der Waldbahn
+    g.lineCap = 'round'; g.strokeStyle = 'rgba(40,120,200,.85)'; g.lineWidth = 16; g.beginPath(); g.moveTo(14, 240); g.bezierCurveTo(50, 260, 70, 220, 92, 250); g.stroke();
+    g.strokeStyle = 'rgba(140,220,255,.6)'; g.lineWidth = 2; g.setLineDash([5, 7]); g.beginPath(); g.moveTo(14, 238); g.bezierCurveTo(50, 258, 70, 218, 92, 248); g.stroke(); g.setLineDash([]);
+    // Teich rechts unter der Seebahn
+    g.fillStyle = 'rgba(40,130,210,.75)'; g.beginPath(); g.ellipse(318, 230, 22, 40, 0, 0, 7); g.fill(); g.strokeStyle = 'rgba(160,230,255,.7)'; g.lineWidth = 1.5; g.stroke();
+    // Sand um die Fangkapsel, Lichtkranz
+    const sg = g.createRadialGradient(185, 222, 10, 185, 222, 50); sg.addColorStop(0, 'rgba(230,200,140,.85)'); sg.addColorStop(1, 'rgba(230,200,140,0)'); g.fillStyle = sg; g.beginPath(); g.arc(185, 222, 50, 0, 7); g.fill();
+    g.strokeStyle = 'rgba(255,225,74,.7)'; g.lineWidth = 1.2; for (let k = 0; k < 16; k++) { const a = k / 16 * 6.28; g.beginPath(); g.moveTo(185 + Math.cos(a) * 30, 222 + Math.sin(a) * 30); g.lineTo(185 + Math.cos(a) * 40, 222 + Math.sin(a) * 40); g.stroke(); }
+    // Schanzen-Spur vor der Kapsel
+    g.fillStyle = 'rgba(60,40,10,.6)'; g.beginPath(); g.roundRect(168, 250, 34, 40, 4); g.fill();
+    // Vulkanasche oben in den Orbit-Ecken
+    for (const [vx, vy] of [[50, 150], [330, 150]]) { const vg = g.createRadialGradient(vx, vy, 4, vx, vy, 30); vg.addColorStop(0, 'rgba(255,90,30,.5)'); vg.addColorStop(1, 'rgba(255,90,30,0)'); g.fillStyle = vg; g.beginPath(); g.arc(vx, vy, 30, 0, 7); g.fill(); }
     // Magnetfeld und Nest
     g.strokeStyle = 'rgba(255,80,80,.6)'; g.lineWidth = 1; for (let r = 12; r < 34; r += 7) { g.beginPath(); g.arc(WILD.mag.x, WILD.mag.y, r, 0, 7); g.stroke(); }
-    g.fillStyle = 'rgba(120,80,40,.7)'; g.beginPath(); g.ellipse(252, 324, 19, 14, 0, 0, 7); g.fill();
+    g.fillStyle = 'rgba(120,80,40,.7)'; g.beginPath(); g.ellipse(SAUCER.x, SAUCER.y, 19, 14, 0, 0, 7); g.fill();
   } else if (T6) {
     // Stadtplan: Häuserblocks, leuchtende Straßen, Fußspuren des Monsters
     g.fillStyle = 'rgba(0,0,0,.28)';
@@ -4224,7 +4258,7 @@ function floorTexture() {
   label(TN ? '' : T2 ? 'WAL' : T3 ? 'LIANE' : T5 ? 'MINENBAHN' : T4 ? 'DRAHTRAMPE' : 'RAMPE', T2 ? 92 : 62, T2 ? 300 : 312, TK ? 6 : 9, acc);
   if (T4) { label('BACKSTAGE', SAUCER.x, SAUCER.y + 26, 6, wall); label('STIMMUNG', 185, 474, 7, '#ffffff'); }
   if (T5) { label('SALOON', SAUCER.x, SAUCER.y - 14, 6, wall); label('GOLDADER', 185, 474, 7, '#ffe9a0'); label('DUELL', 205, 288, 5, bump); label('TNT', TNT.x, TNT.y + 32, 6, '#ff5a3a'); label('DAMPFLOK', 300, TRAIN_Y + 4, 5, acc, -Math.PI / 2); label('EXPRESS', 198, 226, 5, '#ffe9a0'); }
-  if (T7) { label('NEST', SAUCER.x, SAUCER.y + 24, 6, wall); label('FANGFIEBER', 185, 474, 7, acc); label('FANGSPIRALE', 196, 350, 5, wall); label('VULKAN', 190, 134, 5, '#ff8a3a'); label('MAGNET', WILD.mag.x, WILD.mag.y + 26, 5, '#ff6a6a'); label('SCHANZE', 92, 386, 5, acc); label('BEERENKORB', 88, 244, 4, '#ffd23f'); label('WEICHENBAHN', 40, 300, 5, acc, -Math.PI / 2); label('WALD', 52, 340, 4, '#7dff6a'); label('SEE', 68, 346, 4, '#8ae8ff'); label('VULK.', 84, 352, 4, '#ffa040'); }
+  if (T7) { label('NEST', SAUCER.x, SAUCER.y + 22, 6, wall); label('FANGFIEBER', 185, 474, 7, acc); label('FANGKAPSEL', 185, 342, 5, '#ffe14a'); label('MAGNET', WILD.mag.x, WILD.mag.y + 26, 5, '#ff6a6a'); label('WALDBAHN', 118, 334, 5, '#7dff6a'); label('SEEBAHN', 252, 334, 5, '#8ae8ff'); label('WALDBAHN', 80, 394, 4, '#7dff6a'); label('SEEBAHN', 296, 394, 4, '#8ae8ff'); label('VULKAN-ORBIT', 30, 260, 5, '#ffa040', -Math.PI / 2); label('VULKAN-ORBIT', 342, 250, 5, '#ffa040', Math.PI / 2); }
   if (T6) { label('BUNKER', SAUCER.x, SAUCER.y + 26, 6, wall); label('ATEMSTRAHL', 185, 474, 7, acc); label('PANZER', 128, TANK_Y + 3, 5, bump); label('WOLKENKRATZER', 252, 170, 5, wall); label('HOCHBAHN', 198, 250, 5, acc); label('BRÜCKE', 134, 246, 5, acc); label('HOCHBAHN', 80, 394, 5, acc); label('BRÜCKE', 306, 394, 5, acc); label('KLAUE', CLAW.x, CLAW.y + 22, 5, bump); label('ORBIT', 34, 250, 6, acc, -Math.PI / 2); label('ORBIT', 330, 200, 6, acc, Math.PI / 2); }
   if (T3) { label('JAGUAR-MAUL', SAUCER.x, SAUCER.y + 26, 6, wall); label('RELIKTE', 185, 474, 7, acc); label('SCHLANGE', 185, SHIELD.y + 28, 6, '#c8ff8a'); label('TEMPELTOR', 185, 226, 6, wall); }
   label('LOCK', LOCK_POS[0], LOCK_POS[1] + (T4 ? -11 : 16), 6, acc); label('EXTRA', 125, 368, 6, acc);
@@ -5734,7 +5768,7 @@ if (T5) buildWild();
 
 // ---------- Behemoth: Stadt, Panzer, Hubschrauber, Monster ----------
 let city6 = null;
-// ---------- Wildfang: Bahnen, Felsen mit Wesen, Vulkan, Korb, Schanze, Magnet, Glühwürmchen, Effekte ----------
+// ---------- Wildfang: Seebahn, Fangkapsel mit Schanze, Wesen, Magnet, Glühwürmchen, Effekte ----------
 let wild7 = null;
 function mkWesen(i, st) {
   const [, , , hab, col, form] = WESEN[i], g = new THREE.Group(), sc = .62 + st * .16;
@@ -5767,80 +5801,92 @@ function wTrack(track, col, sups, w = .58) {
   return rm;
 }
 function buildWildfang() {
-  const C = WILD.spir, sp = [[178, 330, 0], [177, 302, .15]];
-  for (let i = 0; i <= 18; i++) { const a = (108 + 312 * i / 18) * Math.PI / 180; sp.push([C.cx + Math.cos(a) * C.r, C.cy + Math.sin(a) * C.r, i <= 9 ? .35 + i / 9 * 1.15 : 1.5 - (i - 9) / 9 * .55]); }
-  sp.push([214, 298, .5], [216, 328, 0]);
-  SPIR = trackCurve(sp.map(([x, y, hh]) => [x, y, hh + BR]));
-  const BR3 = [
-    [[185, 56, 3.25], [168, 78, 3.0], [148, 108, 2.6], [128, 148, 2.1], [116, 198, 1.5], [112, 248, .9], [112, 292, .35], [114, 324, 0]],
-    [[185, 56, 3.25], [214, 58, 3.2], [262, 64, 3.0], [308, 86, 2.7], [332, 130, 2.2], [340, 190, 1.6], [336, 250, 1.0], [326, 300, .45], [316, 338, 0]],
-    [[185, 56, 3.25], [188, 84, 2.95], [190, 112, 2.5], [190, 136, 2.15], [190, 154, 1.95]]];
-  const EXITS = [[114, 332, 0], [316, 344, -40], null];
-  WB = BR3.map((pts, k) => Object.assign(trackCurve(pts.map(([x, y, hh]) => [x, y, hh + BR])), { exit: EXITS[k] }));
-  const spRail = wTrack(SPIR, 0xffe14a, [.3, .55, .8]);
-  const rails = [wTrack(WB[0], 0x5ad15a, [.45, .75]), wTrack(WB[1], 0x3ab4ff, [.35, .62, .85]), wTrack(WB[2], 0xff6a2a, [])];
-  // Weiche: Klappe oben, zeigt auf den gewählten Weg
-  const wv = V(185, 56, 3.25 + BR); const flap = new THREE.Mesh(new THREE.BoxGeometry(.08, .45, .9), new THREE.MeshStandardMaterial({ color: 0xffe14a, emissive: 0xffe14a, emissiveIntensity: .8 })); flap.position.set(wv.x, wv.y - .05, wv.z); table.add(flap); flap.userData.dyn = true;
-  // Felsen
-  const rv = V(WILD.rock.x, WILD.rock.y), rock = new THREE.Mesh(new THREE.DodecahedronGeometry(.8, 1), new THREE.MeshStandardMaterial({ color: 0x8a8a80, roughness: .9, flatShading: true })); rock.scale.set(1, .7, 1); rock.position.set(rv.x, .45, rv.z); rock.castShadow = true; table.add(rock);
-  const moss = new THREE.Mesh(new THREE.SphereGeometry(.62, 16, 8, 0, 6.29, 0, 1.1), new THREE.MeshStandardMaterial({ color: 0x4ab84a, roughness: .9 })); moss.position.set(rv.x, .62, rv.z); moss.scale.set(1, .5, 1); table.add(moss);
-  const stage = new THREE.Group(); stage.position.set(rv.x, .95, rv.z); table.add(stage); stage.userData.dyn = true;
-  const halo = new THREE.Mesh(new THREE.TorusGeometry(.7, .05, 8, 40), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 })); halo.rotation.x = Math.PI / 2; halo.position.set(rv.x, 1.0, rv.z); table.add(halo); halo.userData.dyn = true;
-  // Vulkan
-  const cv = V(WILD.cone.x, WILD.cone.y), coneM = new THREE.MeshStandardMaterial({ color: 0x5a3a2a, roughness: .95, flatShading: true });
-  const cone = new THREE.Mesh(new THREE.CylinderGeometry(.32, .95, 1.5, 12, 3), coneM); cone.position.set(cv.x, .75, cv.z); cone.castShadow = true; table.add(cone);
-  const lavaM = new THREE.MeshBasicMaterial({ color: 0xff5a1a }); const lava = new THREE.Mesh(new THREE.CircleGeometry(.28, 16), lavaM); lava.rotation.x = -Math.PI / 2; lava.position.set(cv.x, 1.51, cv.z); table.add(lava);
-  const lavaL = new THREE.PointLight(0xff6a2a, 4, 4, 2); lavaL.position.set(cv.x, 1.9, cv.z); table.add(lavaL);
-  // Beerenkorb auf Pfahl
-  const kv = V(WILD.korb.x, WILD.korb.y), wood = new THREE.MeshStandardMaterial({ color: 0x9a6a3a, roughness: .8 });
-  const pole = new THREE.Mesh(new THREE.CylinderGeometry(.06, .07, .9, 8), wood); pole.position.set(kv.x, .45, kv.z); table.add(pole);
-  const basket = new THREE.Mesh(new THREE.CylinderGeometry(.62, .42, .4, 18, 1, true), new THREE.MeshStandardMaterial({ color: 0xc08a4a, roughness: .9, side: THREE.DoubleSide })); basket.position.set(kv.x, 1.05, kv.z); basket.castShadow = true; table.add(basket);
-  const bot = new THREE.Mesh(new THREE.CircleGeometry(.42, 18), wood); bot.rotation.x = -Math.PI / 2; bot.position.set(kv.x, .86, kv.z); table.add(bot);
-  for (let k = 0; k < 7; k++) { const a = k / 7 * 6.28, be = new THREE.Mesh(new THREE.SphereGeometry(.1, 8, 6), new THREE.MeshStandardMaterial({ color: k % 2 ? 0xd02a4a : 0x4a3ad0, roughness: .3 })); be.position.set(kv.x + Math.cos(a) * .4, 1.2, kv.z + Math.sin(a) * .4); table.add(be); }
-  // Sprungschanze
-  const jv = V(WILD.ramp.x, WILD.ramp.y + 6), jump = new THREE.Mesh(new THREE.BoxGeometry(1.2, .08, 1.2), new THREE.MeshStandardMaterial({ color: 0xffcf3a, roughness: .5, emissive: 0x6a4a00, emissiveIntensity: .3 })); jump.position.set(jv.x, .25, jv.z); jump.rotation.x = .38; jump.castShadow = true; table.add(jump);
+  RR7 = trackCurve([[252, 302, 0], [256, 258, .9], [262, 212, 1.7], [266, 168, 2.4], [272, 132, 2.85], [286, 112, 3.0], [306, 116, 3.0], [320, 134, 2.85], [328, 166, 2.55], [332, 208, 2.1], [330, 252, 1.5], [324, 296, .9], [312, 334, .4], [298, 364, 0]].map(([x, y, hh]) => [x, y, hh + BR]));
+  const seeRail = wTrack(RR7, 0x3ab4ff, [.2, .42, .62, .8]);
+  if (globalThis.__rampRail) globalThis.__rampRail.emissive.set(0x7dff6a);
+  if (globalThis.__rampFloor && globalThis.__rampFloor.material) { globalThis.__rampFloor.material.color.set(0x5ad15a); globalThis.__rampFloor.material.emissive.set(0x3a9a3a); globalThis.__rampFloor.material.opacity = .4; }
+  // Fangkapsel: Erd-Schale unten, grüner Deckel mit Goldband und Bernstein, hebt sich hinten an
+  const ov = V(WILD.orb.x, WILD.orb.y), OR = 1.12, orb = new THREE.Group(); orb.position.set(ov.x, 0, ov.z); table.add(orb);
+  const gold = new THREE.MeshStandardMaterial({ color: 0xffc83a, metalness: .85, roughness: .25, emissive: 0x6a4a00, emissiveIntensity: .35 });
+  const bowlM = new THREE.MeshStandardMaterial({ color: 0x8a5a2a, roughness: .55, metalness: .1, side: THREE.DoubleSide });
+  const lidM = new THREE.MeshStandardMaterial({ color: 0x2fae4a, roughness: .3, metalness: .15, emissive: 0x0a4a14, emissiveIntensity: .35, side: THREE.DoubleSide });
+  const bowl = new THREE.Mesh(new THREE.SphereGeometry(OR, 36, 18, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), bowlM); bowl.position.y = OR; bowl.castShadow = true; orb.add(bowl);
+  const inner = new THREE.Mesh(new THREE.CircleGeometry(OR * .97, 32), new THREE.MeshStandardMaterial({ color: 0x1a0e06, roughness: 1 })); inner.rotation.x = -Math.PI / 2; inner.position.y = OR - .01; orb.add(inner);
+  const lift = new THREE.Mesh(new THREE.CylinderGeometry(OR * .8, OR * .8, .1, 28), gold); lift.position.y = OR - .3; orb.add(lift);
+  const band = new THREE.Mesh(new THREE.TorusGeometry(OR * 1.01, .09, 10, 48), gold); band.rotation.x = Math.PI / 2; band.position.y = OR; orb.add(band);
+  const hinge = new THREE.Group(); hinge.position.set(0, OR, -OR); orb.add(hinge);
+  const lid = new THREE.Group(); lid.position.set(0, 0, OR); hinge.add(lid);
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(OR, 36, 18, 0, Math.PI * 2, 0, Math.PI / 2), lidM); dome.castShadow = true; lid.add(dome);
+  const gem = new THREE.Mesh(new THREE.OctahedronGeometry(.26, 0), new THREE.MeshStandardMaterial({ color: 0xffa020, emissive: 0xff8a00, emissiveIntensity: .6, roughness: .1, metalness: .3 })); gem.position.set(0, .1, OR * .98); gem.scale.set(1, 1.3, .6); lid.add(gem);
+  const gemRing = new THREE.Mesh(new THREE.TorusGeometry(.32, .05, 8, 24), gold); gemRing.position.set(0, .1, OR * .96); lid.add(gemRing);
+  const leafM = new THREE.MeshStandardMaterial({ color: 0x7dff6a, roughness: .4, emissive: 0x2a8a2a, emissiveIntensity: .4 });
+  for (let k = 0; k < 5; k++) { const a = -1.2 + k * .6, leaf = new THREE.Mesh(new THREE.SphereGeometry(.28, 12, 8), leafM); leaf.scale.set(.45, .12, 1); const r2 = OR * .86; leaf.position.set(Math.sin(a) * r2 * .55, OR * .62, Math.cos(a) * r2 * .55 - .1); leaf.rotation.set(-.6, a, 0); lid.add(leaf); }
+  const crown = new THREE.Mesh(new THREE.ConeGeometry(.16, .4, 8), gold); crown.position.y = OR + .1; lid.add(crown);
+  const ring0 = new THREE.Mesh(new THREE.TorusGeometry(OR * 1.12, .06, 8, 48), gold); ring0.rotation.x = Math.PI / 2; ring0.position.y = .05; orb.add(ring0);
+  const glowM = new THREE.MeshBasicMaterial({ color: 0xffe14a, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+  const glowS = new THREE.Mesh(new THREE.SphereGeometry(OR * 1.25, 24, 16), glowM); glowS.position.y = OR; orb.add(glowS);
+  // Schanze vor der Kapsel: liegt flach, fährt hoch, wenn die Kapsel offen ist
+  const lv = V(185, 286), ramp = new THREE.Group(); ramp.position.set(lv.x, .02, lv.z); table.add(ramp);
+  const rampM = new THREE.MeshStandardMaterial({ color: 0xffcf3a, emissive: 0xffa000, emissiveIntensity: .2, roughness: .4, metalness: .3 });
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(1.7, .07, 1.9), rampM); plate.position.set(0, 0, -.95); plate.castShadow = true; ramp.add(plate);
+  for (let k = 0; k < 4; k++) { const ch = new THREE.Mesh(new THREE.BoxGeometry(1.2 - k * .2, .02, .08), new THREE.MeshBasicMaterial({ color: 0x2a1a00 })); ch.position.set(0, .05, -.3 - k * .45); ramp.add(ch); }
+  // Lampen: 3 Treffer bis offen, 3 gefangene Kugeln
+  const hitL = [-1, 0, 1].map(k => insert(new THREE.CircleGeometry(.2, 20), lampMat(0xffe14a), 185 + k * 14, 300));
+  const lockL = [-1, 0, 1].map(k => insert(new THREE.CircleGeometry(.24, 20), lampMat(0x7dff6a), 185 + k * 16, 326));
+  // Wesen schwebt über der Kapsel in einer Leuchtblase
+  const stage = new THREE.Group(); stage.position.set(ov.x, OR * 2 + .55, ov.z); table.add(stage);
+  const halo = new THREE.Mesh(new THREE.TorusGeometry(.75, .05, 8, 40), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 })); halo.rotation.x = Math.PI / 2; halo.position.set(ov.x, OR * 2 + .5, ov.z); table.add(halo); halo.userData.dyn = true;
+  const bubble = new THREE.Mesh(new THREE.SphereGeometry(.8, 24, 16), new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0, roughness: .05, emissive: 0xffffff, emissiveIntensity: .1, depthWrite: false })); bubble.position.set(ov.x, OR * 2 + .95, ov.z); table.add(bubble); bubble.userData.dyn = true;
   // Magnet
   const mv = V(WILD.mag.x, WILD.mag.y), magM = new THREE.MeshStandardMaterial({ color: 0x2a0a0a, emissive: 0xff3a3a, emissiveIntensity: .2, metalness: .6, roughness: .3 });
   const mag = new THREE.Mesh(new THREE.CylinderGeometry(.7, .75, .05, 32), magM); mag.position.set(mv.x, .03, mv.z); table.add(mag);
   const magRing = new THREE.Mesh(new THREE.TorusGeometry(.85, .04, 6, 40), new THREE.MeshBasicMaterial({ color: 0xff6a6a, transparent: true, opacity: .3 })); magRing.rotation.x = Math.PI / 2; magRing.position.set(mv.x, .08, mv.z); table.add(magRing); magRing.userData.dyn = true;
-  // Weg-Lampen an der Einfahrt
-  const routeL = [[52, 330], [68, 336], [84, 342]].map(([x, y], k) => insert(new THREE.CircleGeometry(.26, 3), lampMat(HAB_COL[k]), x, y, Math.PI / 2));
-  // Glühwürmchen / Pollen
+  // Glühwürmchen
   const NF = 70, fp = new Float32Array(NF * 3), fs = []; for (let i = 0; i < NF; i++) fs.push({ x: (Math.random() - .5) * 16, z: (Math.random() - .5) * 30, y: .5 + Math.random() * 2.5, p: Math.random() * 6.28 });
   const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.BufferAttribute(fp, 3));
-  const flies = new THREE.Points(fg, new THREE.PointsMaterial({ color: 0xfff6a0, size: .16, transparent: true, opacity: .85, blending: THREE.AdditiveBlending, depthWrite: false })); table.add(flies); flies.userData.dyn = true; flies.frustumCulled = false;
-  // Partikel für Fang, Ausbruch, Sprung
+  const flies = new THREE.Points(fg, new THREE.PointsMaterial({ color: 0xfff6a0, size: .16, transparent: true, opacity: .85, blending: THREE.AdditiveBlending, depthWrite: false })); table.add(flies); flies.frustumCulled = false;
+  // Partikel
   const NP = 500, pp = new Float32Array(NP * 3), pc = new Float32Array(NP * 3), P7 = []; for (let i = 0; i < NP; i++) { P7.push({ l: 0 }); pp[i * 3 + 1] = -50; }
   const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pp, 3)); pg.setAttribute('color', new THREE.BufferAttribute(pc, 3));
-  const parts = new THREE.Points(pg, new THREE.PointsMaterial({ size: .22, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); table.add(parts); parts.userData.dyn = true; parts.frustumCulled = false;
+  const parts = new THREE.Points(pg, new THREE.PointsMaterial({ size: .22, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); table.add(parts); parts.frustumCulled = false;
   let pi = 0; const col3 = new THREE.Color();
   const burst = (x, y, h, n, col, sp, up, life = 1) => { const v = V(x, y); col3.set(col); for (let k = 0; k < n; k++) { const q = P7[pi], a = Math.random() * 6.28, s = sp * (.3 + Math.random() * .7); Object.assign(q, { x: v.x, y: h, z: v.z, vx: Math.cos(a) * s, vz: Math.sin(a) * s, vy: up * (.4 + Math.random() * .8), l: life * (.6 + Math.random() * .6), r: col3.r, g: col3.g, b: col3.b }); pi = (pi + 1) % NP; } };
-  let shown = -2, figure = null, catchT = 0, flash = 0;
+  let shown = -2, figure = null, flash = 0, open = 0, rampA = 0, liftY = 0, bump = 0;
   wild7 = { update(dt) {
     const t = performance.now() / 1000;
-    flap.rotation.y = [-.7, .7, 0][S.route] * 1; routeL.forEach((m, k) => lit(m, S.route === k, 2.6));
-    rails.forEach((r, k) => r.emissiveIntensity = S.route === k ? 2.4 + Math.sin(t * 8) * .6 : .9); spRail.emissiveIntensity = S.wild ? 2 + Math.sin(t * 6) : 1.2;
+    // Kapsel öffnen/schließen, Boden heben, Schanze
+    const wantOpen = S.orbOpen || S.orbEject > 0 || balls.some(b => b.lk) ? 1 : 0; open += (wantOpen - open) * Math.min(1, dt * 5); hinge.rotation.x = -open * 1.55;
+    liftY += ((S.orbEject > 0 ? .55 : 0) - liftY) * Math.min(1, dt * 4); lift.position.y = OR - .3 + liftY;
+    rampA += ((S.orbOpen ? .42 : 0) - rampA) * Math.min(1, dt * 6); ramp.rotation.x = rampA;
+    rampM.emissiveIntensity = S.orbOpen ? 1 + Math.sin(t * 10) * .6 : .15;
+    bump = Math.max(bump, S.orbBump || 0); S.orbBump = 0; orb.scale.setScalar(1 + bump * .06); bump = Math.max(0, bump - dt * 6);
+    lidM.emissiveIntensity = .35 + bump * 1.5 + (S.multiball ? .4 + Math.sin(t * 8) * .3 : 0); gem.rotation.y = t * 1.5;
+    glowM.opacity = S.orbOpen ? .12 + Math.sin(t * 6) * .06 : S.orbEject > 0 ? .3 : bump * .25;
+    hitL.forEach((m, k) => lit(m, S.orbOpen ? Math.floor(t * 6) % 2 : S.orbHits > k, 2.6)); lockL.forEach((m, k) => lit(m, S.orbLocks > k || (S.orbOpen && S.orbLocks === k && Math.floor(t * 4) % 2), 2.8));
+    seeRail.emissiveIntensity = 1.4 + (S.wild && WESEN[S.wild.i][3] === 1 ? Math.sin(t * 8) * .8 + .8 : 0);
+    if (globalThis.__rampRail) globalThis.__rampRail.emissiveIntensity = 1.4 + (S.wild && WESEN[S.wild.i][3] === 0 ? Math.sin(t * 8) * .8 + .8 : 0);
+    // Wesen
     const want = S.wild ? S.wild.i * 10 + S.wild.st : -1;
-    if (want !== shown) { if (figure) { stage.remove(figure); figure.traverse(o => { o.geometry && o.geometry.dispose(); }); figure = null; } shown = want; if (S.wild) { figure = mkWesen(S.wild.i, S.wild.st); stage.add(figure); burst(WILD.rock.x, WILD.rock.y, 1.2, 40, WESEN[S.wild.i][4], 2.5, 3); } }
+    if (want !== shown) { if (figure) { stage.remove(figure); figure.traverse(o => { o.geometry && o.geometry.dispose(); }); figure = null; } shown = want; if (S.wild) { figure = mkWesen(S.wild.i, S.wild.st); stage.add(figure); burst(WILD.orb.x, WILD.orb.y, 3, 40, WESEN[S.wild.i][4], 2.5, 3); } }
     if (figure) { figure.rotation.y = Math.sin(t * 1.3) * .6; figure.position.y = Math.abs(Math.sin(t * 3)) * .12 * (1 + (S.wild ? S.wild.laps : 0) * .5); figure.traverse(o => { if (o.userData.flame) o.scale.y = 1 + Math.sin(t * 20) * .3; }); }
     halo.material.opacity = S.wild ? .25 + S.wild.laps * .2 + Math.sin(t * 6) * .1 : flash; halo.material.color.set(S.wild ? WESEN[S.wild.i][4] : 0xffffff); halo.scale.setScalar(1 + (S.wild ? S.wild.laps * .15 : flash * 1.5)); flash = Math.max(0, flash - dt * 1.5);
-    lavaM.color.setHSL(.04 + Math.sin(t * 3) * .02, 1, .5 + Math.sin(t * 5) * .1); lavaL.intensity = 3 + Math.sin(t * 7) * 1.2 + (balls.some(b => b.wild === 'crater') ? 10 : 0);
-    if (Math.random() < dt * 6) burst(WILD.cone.x, WILD.cone.y, 1.6, 1, 0x664444, .2, 1.2, 2);
+    bubble.material.opacity = S.wild ? .12 + S.wild.laps * .06 : 0; bubble.material.color.set(S.wild ? WESEN[S.wild.i][4] : 0xffffff);
     const on = S.magnet > 0; magM.emissiveIntensity = on ? 1 + Math.sin(t * 10) * .6 : .15; magRing.material.opacity = on ? .7 : .15; magRing.rotation.z = t * (on ? 4 : .5); magRing.scale.setScalar(on ? 1 + Math.sin(t * 6) * .1 : 1);
     if (S.time < S.feverUntil && Math.random() < dt * 20) burst(20 + Math.random() * 330, 60 + Math.random() * 560, .2, 1, [0xffe14a, 0xff7ab0, 0x7dff6a][Math.floor(Math.random() * 3)], .3, 2.5, 1.2);
     for (let i = 0; i < NF; i++) { const f = fs[i]; fp[i * 3] = f.x + Math.sin(t * .7 + f.p) * .6; fp[i * 3 + 1] = f.y + Math.sin(t * 1.3 + f.p * 2) * .3; fp[i * 3 + 2] = f.z + Math.cos(t * .5 + f.p) * .6; } fg.attributes.position.needsUpdate = true;
     while (FX7.length) { const e = FX7.shift();
-      if (e.t === 'spawn') { burst(e.x, e.y, 1.2, 60, e.c, 3, 4); flash = 1; }
-      else if (e.t === 'lap') { burst(e.x, e.y, 1.4, 30, e.c, 2, 3); flash = .6; }
-      else if (e.t === 'catch' || e.t === 'evo') { burst(e.x, e.y, 1.2, e.t === 'evo' ? 160 : 100, e.c, 5, 6, 1.4); burst(e.x, e.y, 1.2, 60, 0xffffff, 3, 8, 1); flash = 1.5; if (figure) figure.scale.multiplyScalar(e.t === 'evo' ? 1.4 : .2); }
-      else if (e.t === 'erupt') { burst(e.x, e.y, 1.6, 140, 0xff6a1a, 2.5, 9, 1.6); burst(e.x, e.y, 1.6, 60, 0xffd23f, 1.5, 11, 1.2); }
-      else if (e.t === 'crater') burst(e.x, e.y, 1.6, 30, 0xff3a1a, 1, 4);
-      else if (e.t === 'korb') burst(e.x, e.y, 1.2, 50, 0xd02a4a, 2, 4);
+      if (e.t === 'spawn') { burst(e.x, e.y, 3, 60, e.c, 3, 4); flash = 1; }
+      else if (e.t === 'lap') { burst(e.x, e.y, 3, 30, e.c, 2, 3); flash = .6; }
+      else if (e.t === 'catch' || e.t === 'evo') { burst(e.x, e.y, 3, e.t === 'evo' ? 160 : 100, e.c, 5, 6, 1.4); burst(e.x, e.y, 3, 60, 0xffffff, 3, 8, 1); flash = 1.5; if (figure) figure.scale.multiplyScalar(e.t === 'evo' ? 1.4 : .2); }
+      else if (e.t === 'orbhit') burst(e.x, e.y, 1, 18, 0x7dff6a, 2, 2, .6);
+      else if (e.t === 'open') { burst(e.x, e.y, 2.2, 80, 0xffe14a, 3, 5); flash = 1; }
+      else if (e.t === 'lock') { burst(e.x, e.y, 2.2, 70, 0x7dff6a, 2.5, 5); }
+      else if (e.t === 'lift') { burst(e.x, e.y, 2.2, 200, 0xffe14a, 5, 8, 1.5); burst(e.x, e.y, 2.2, 100, 0x7dff6a, 4, 9, 1.3); FX.shake(.6); }
+      else if (e.t === 'eject') burst(e.x, e.y, 1.2, 40, 0xffffff, 3, 3, .8);
       else if (e.t === 'mag' || e.t === 'throw') burst(e.x, e.y, .3, 40, 0xff4a4a, 3, 2);
-      else if (e.t === 'spiral') burst(e.x, e.y, .4, 30, 0xffe14a, 2, 3);
       else if (e.t === 'route') burst(e.x, e.y, .3, 40, e.c, 2.5, 3);
       else if (e.t === 'fever') burst(185, 300, .5, 200, 0x7dff6a, 6, 5, 1.5);
-      else if (e.t === 'flee') burst(e.x, e.y, 1.2, 30, 0x888888, 1.5, 2); }
+      else if (e.t === 'flee') burst(e.x, e.y, 3, 30, 0x888888, 1.5, 2); }
     for (let i = 0; i < NP; i++) { const q = P7[i]; if (q.l <= 0) { pp[i * 3 + 1] = -50; continue; } q.l -= dt; q.vy -= 9 * dt; q.x += q.vx * dt; q.y = Math.max(.05, q.y + q.vy * dt); q.z += q.vz * dt; pp[i * 3] = q.x; pp[i * 3 + 1] = q.y; pp[i * 3 + 2] = q.z; const k = Math.min(1, q.l * 1.5); pc[i * 3] = q.r * k; pc[i * 3 + 1] = q.g * k; pc[i * 3 + 2] = q.b * k; }
     pg.attributes.position.needsUpdate = true; pg.attributes.color.needsUpdate = true;
   } };
