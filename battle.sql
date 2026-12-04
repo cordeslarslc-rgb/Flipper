@@ -1,0 +1,208 @@
+-- Flipper: Konten (Name + Passwort) und Battle-Modus (1 gegen 1)
+-- Einmal komplett im Supabase SQL Editor ausführen. Kann gefahrlos mehrfach ausgeführt werden.
+
+create extension if not exists pgcrypto with schema extensions;
+
+create table if not exists public.accounts (
+  id      uuid primary key default gen_random_uuid(),
+  name    text not null,
+  name_lc text not null unique,
+  pw      text not null,
+  created timestamptz not null default now()
+);
+create table if not exists public.sessions (
+  token   text primary key,
+  account uuid not null references public.accounts(id) on delete cascade,
+  created timestamptz not null default now()
+);
+create table if not exists public.battle_queue (
+  account uuid primary key references public.accounts(id) on delete cascade,
+  since   timestamptz not null default now()
+);
+create table if not exists public.battles (
+  id      uuid primary key default gen_random_uuid(),
+  p1      uuid not null references public.accounts(id) on delete cascade,
+  p2      uuid not null references public.accounts(id) on delete cascade,
+  tbl     text not null,
+  s1      int[] not null default '{}',
+  s2      int[] not null default '{}',
+  run1    boolean not null default false,
+  run2    boolean not null default false,
+  seen1   boolean not null default false,
+  seen2   boolean not null default false,
+  created timestamptz not null default now(),
+  updated timestamptz not null default now()
+);
+create index if not exists battles_p1 on public.battles (p1, created desc);
+create index if not exists battles_p2 on public.battles (p2, created desc);
+
+-- Kein direkter Zugriff von außen: alles läuft über die Funktionen unten.
+alter table public.accounts     enable row level security;
+alter table public.sessions     enable row level security;
+alter table public.battle_queue enable row level security;
+alter table public.battles      enable row level security;
+revoke all on public.accounts, public.sessions, public.battle_queue, public.battles from anon, authenticated;
+
+-- ---------- interne Helfer ----------
+create or replace function public._acc(p_token text) returns uuid
+language sql stable security definer set search_path = public as $$
+  select account from sessions where token = p_token
+$$;
+
+create or replace function public._bview(p_id uuid, me uuid) returns json
+language sql stable security definer set search_path = public as $$
+  select json_build_object(
+    'id', b.id, 'tbl', b.tbl, 'created', b.created,
+    'me',  case when b.p1 = me then b.s1 else b.s2 end,
+    'opp', case when b.p1 = me then b.s2 else b.s1 end,
+    'run', case when b.p1 = me then b.run1 else b.run2 end,
+    'oname', (select name from accounts where id = case when b.p1 = me then b.p2 else b.p1 end))
+  from battles b where b.id = p_id and me in (b.p1, b.p2)
+$$;
+
+-- ---------- Konten ----------
+create or replace function public.acc_register(p_name text, p_pw text) returns json
+language plpgsql security definer set search_path = public, extensions as $$
+declare v_name text := btrim(regexp_replace(coalesce(p_name, ''), '\s+', ' ', 'g')); v_id uuid; v_tok text;
+begin
+  if v_name !~ '^[A-Za-zÄÖÜäöüß0-9 ._-]{3,12}$' then raise exception 'BAD_NAME'; end if;
+  if length(coalesce(p_pw, '')) < 4 or length(p_pw) > 72 then raise exception 'BAD_PW'; end if;
+  if exists (select 1 from accounts where name_lc = lower(v_name)) then raise exception 'NAME_TAKEN'; end if;
+  insert into accounts (name, name_lc, pw) values (v_name, lower(v_name), crypt(p_pw, gen_salt('bf', 8))) returning id into v_id;
+  v_tok := encode(gen_random_bytes(24), 'hex');
+  insert into sessions (token, account) values (v_tok, v_id);
+  return json_build_object('token', v_tok, 'name', v_name, 'id', v_id);
+end $$;
+
+create or replace function public.acc_login(p_name text, p_pw text) returns json
+language plpgsql security definer set search_path = public, extensions as $$
+declare a accounts; v_tok text;
+begin
+  select * into a from accounts where name_lc = lower(btrim(regexp_replace(coalesce(p_name, ''), '\s+', ' ', 'g')));
+  if not found or a.pw <> crypt(coalesce(p_pw, ''), a.pw) then
+    perform pg_sleep(0.4);
+    raise exception 'BAD_LOGIN';
+  end if;
+  delete from sessions where account = a.id and created < now() - interval '180 days';
+  v_tok := encode(gen_random_bytes(24), 'hex');
+  insert into sessions (token, account) values (v_tok, a.id);
+  return json_build_object('token', v_tok, 'name', a.name, 'id', a.id);
+end $$;
+
+create or replace function public.acc_me(p_token text) returns json
+language sql stable security definer set search_path = public as $$
+  select json_build_object('name', a.name, 'id', a.id) from sessions s join accounts a on a.id = s.account where s.token = p_token
+$$;
+
+create or replace function public.acc_logout(p_token text) returns void
+language sql security definer set search_path = public as $$
+  delete from sessions where token = p_token
+$$;
+
+-- ---------- Battle ----------
+-- Warteschlange: wer sucht, ruft das alle paar Sekunden auf. Wartet schon jemand, wird ein Battle mit ausgelostem Tisch angelegt.
+create or replace function public.battle_join(p_token text) returns json
+language plpgsql security definer set search_path = public as $$
+declare me uuid := _acc(p_token); opp uuid; b battles;
+        tbls text[] := array['nachtfalter', 'tiefsee', 'supernova', 'goldrausch'];
+begin
+  if me is null then raise exception 'NO_SESSION'; end if;
+  select * into b from battles where p1 = me and not seen1 order by created desc limit 1;
+  if found then
+    update battles set seen1 = true where id = b.id;
+    delete from battle_queue where account = me;
+    return _bview(b.id, me);
+  end if;
+  select account into opp from battle_queue
+    where account <> me and since > now() - interval '45 seconds'
+    order by since limit 1 for update skip locked;
+  if opp is not null then
+    delete from battle_queue where account in (opp, me);
+    insert into battles (p1, p2, tbl, seen2) values (opp, me, tbls[1 + floor(random() * array_length(tbls, 1))::int], true) returning * into b;
+    return _bview(b.id, me);
+  end if;
+  insert into battle_queue (account, since) values (me, now()) on conflict (account) do update set since = now();
+  return json_build_object('queued', true, 'waiting', (select count(*) from battle_queue where since > now() - interval '45 seconds'));
+end $$;
+
+create or replace function public.battle_leave(p_token text) returns void
+language sql security definer set search_path = public as $$
+  delete from battle_queue where account = _acc(p_token)
+$$;
+
+create or replace function public.battle_get(p_token text, p_id uuid) returns json
+language plpgsql stable security definer set search_path = public as $$
+declare me uuid := _acc(p_token);
+begin
+  if me is null then raise exception 'NO_SESSION'; end if;
+  return _bview(p_id, me);
+end $$;
+
+-- Spiel beginnt: jeder darf sein Battle nur einmal starten
+create or replace function public.battle_start(p_token text, p_id uuid) returns json
+language plpgsql security definer set search_path = public as $$
+declare me uuid := _acc(p_token); n int;
+begin
+  if me is null then raise exception 'NO_SESSION'; end if;
+  update battles set run1 = case when p1 = me then true else run1 end,
+                     run2 = case when p2 = me then true else run2 end, updated = now()
+   where id = p_id and ((p1 = me and not run1) or (p2 = me and not run2));
+  get diagnostics n = row_count;
+  if n = 0 then raise exception 'ALREADY'; end if;
+  return _bview(p_id, me);
+end $$;
+
+-- Punktestand nach Kugel 1, 2 und 3 (jeweils Gesamtpunkte bis dahin)
+create or replace function public.battle_ball(p_token text, p_id uuid, p_ball int, p_score int) returns json
+language plpgsql security definer set search_path = public as $$
+declare me uuid := _acc(p_token); n int;
+begin
+  if me is null then raise exception 'NO_SESSION'; end if;
+  if p_ball not between 1 and 3 or p_score not between 0 and 999999999 then raise exception 'BAD_VALUE'; end if;
+  update battles set
+     s1 = case when p1 = me then s1 || p_score else s1 end,
+     s2 = case when p2 = me then s2 || p_score else s2 end, updated = now()
+   where id = p_id and ((p1 = me and run1 and cardinality(s1) = p_ball - 1) or (p2 = me and run2 and cardinality(s2) = p_ball - 1));
+  get diagnostics n = row_count;
+  if n = 0 then raise exception 'BAD_STATE'; end if;
+  return _bview(p_id, me);
+end $$;
+
+-- Abgebrochenes Spiel: fehlende Kugeln zählen mit dem letzten Stand
+create or replace function public.battle_forfeit(p_token text, p_id uuid) returns json
+language plpgsql security definer set search_path = public as $$
+declare me uuid := _acc(p_token); b battles; s int[];
+begin
+  if me is null then raise exception 'NO_SESSION'; end if;
+  select * into b from battles where id = p_id and me in (p1, p2) for update;
+  if not found then raise exception 'NOT_FOUND'; end if;
+  s := case when b.p1 = me then b.s1 else b.s2 end;
+  while cardinality(s) < 3 loop s := s || coalesce(s[cardinality(s)], 0); end loop;
+  update battles set s1 = case when p1 = me then s else s1 end, s2 = case when p2 = me then s else s2 end,
+                     run1 = case when p1 = me then true else run1 end, run2 = case when p2 = me then true else run2 end, updated = now()
+   where id = p_id;
+  return _bview(p_id, me);
+end $$;
+
+-- Spiele-Postfach: Gesamtbilanz und die letzten 5 Battles
+create or replace function public.battle_list(p_token text) returns json
+language plpgsql stable security definer set search_path = public as $$
+declare me uuid := _acc(p_token); st json; it json;
+begin
+  if me is null then raise exception 'NO_SESSION'; end if;
+  with b as (select case when p1 = me then s1 else s2 end m, case when p1 = me then s2 else s1 end o from battles where me in (p1, p2))
+  select json_build_object(
+    'won',  count(*) filter (where cardinality(m) = 3 and cardinality(o) = 3 and m[3] > o[3]),
+    'lost', count(*) filter (where cardinality(m) = 3 and cardinality(o) = 3 and m[3] < o[3]),
+    'draw', count(*) filter (where cardinality(m) = 3 and cardinality(o) = 3 and m[3] = o[3]),
+    'open', count(*) filter (where cardinality(m) < 3 or cardinality(o) < 3)) into st from b;
+  select coalesce(json_agg(_bview(x.id, me) order by x.created desc), '[]'::json) into it
+    from (select id, created from battles where me in (p1, p2) order by created desc limit 5) x;
+  return json_build_object('stats', st, 'items', it);
+end $$;
+
+-- Rechte: nur die öffentlichen Funktionen sind von der Webseite aus aufrufbar
+revoke execute on function public._acc(text), public._bview(uuid, uuid) from public, anon, authenticated;
+grant execute on function public.acc_register(text, text), public.acc_login(text, text), public.acc_me(text), public.acc_logout(text),
+  public.battle_join(text), public.battle_leave(text), public.battle_get(text, uuid), public.battle_start(text, uuid),
+  public.battle_ball(text, uuid, int, int), public.battle_forfeit(text, uuid), public.battle_list(text) to anon, authenticated;
