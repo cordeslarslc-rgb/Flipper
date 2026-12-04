@@ -231,7 +231,7 @@ h3.sec { margin: 22px 0 10px; font-size: .78rem; letter-spacing: .16em; text-tra
   .settings { grid-template-columns: 1fr; gap: 4px; }
   .settings > span:not(:empty) { margin-top: 12px; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
   .settings > span:empty { display: none; }
-  .menu-card { padding-bottom: calc(66px + var(--sab, env(safe-area-inset-bottom, 0px))); }
+  .menu-card { padding-bottom: var(--tabh, calc(70px + var(--sab, env(safe-area-inset-bottom, 0px)))); }
   .menu-foot { padding-top: 10px; padding-bottom: 10px; }
   .menu-foot .hint { display: none; }
   .menu-foot .actions { width: 100%; }
@@ -444,7 +444,7 @@ details.raw summary { cursor: pointer; font-weight: 700; }
 .bvsrow .pl b { font-weight: 700; color: var(--ink); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bvsrow .vs { font-family: var(--display); font-size: 1.7rem; color: var(--amber); text-shadow: 0 0 18px var(--amber); animation: vsPulse 1.2s ease-in-out infinite; }
 @keyframes vsPulse { 50% { transform: scale(1.15); } }
-.broul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.broul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .broul > div { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; padding: 14px 6px 12px; text-align: center; font-family: var(--display); font-size: clamp(.78rem, 2.4vw, 1.02rem); color: var(--muted); background: rgba(255,255,255,.03); transition: transform .12s, border-color .12s, color .12s, opacity .3s; }
 .broul > div::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--tc); }
 .broul > div.hi { color: var(--ink); border-color: var(--amber); transform: translateY(-3px) scale(1.05); background: color-mix(in srgb, var(--amber) 14%, transparent); }
@@ -506,7 +506,7 @@ details.raw summary { cursor: pointer; font-weight: 700; }
 .bqrow { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .bcount { color: var(--muted); font-size: .98rem; }
 .bcount b { color: var(--amber); font-variant-numeric: tabular-nums; }
-@media (max-width: 480px) { .bstats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .broul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .broul > div { padding: 12px 6px 10px; font-size: .95rem; } .bvsrow .av { width: 50px; height: 50px; font-size: 1.4rem; } }
+@media (max-width: 480px) { .bstats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .broul { grid-template-columns: repeat(6, minmax(0, 1fr)); } .broul > div { grid-column: span 2; } .broul > div:nth-child(n+4) { grid-column: span 3; } .broul > div { padding: 12px 6px 10px; font-size: .95rem; } .bvsrow .av { width: 50px; height: 50px; font-size: 1.4rem; } }
 @media (prefers-reduced-motion: reduce) { .bpop.show, .bsearch .ring { animation: none; } }
 </style>
 </head>
@@ -2836,7 +2836,7 @@ async function accLogout() {
 }
 
 // ---------- Battle ----------
-const BTABLES = ['nachtfalter', 'tiefsee', 'supernova', 'goldrausch'];
+const BTABLES = ['nachtfalter', 'tiefsee', 'supernova', 'buehnenbrand', 'goldrausch'];
 let BATTLE = null, BATTLE_END = null;   // laufendes bzw. gerade beendetes Battle
 const BQ = { on: false, t0: 0, timer: 0, tick: 0, found: null, drawn: false, waiting: 0, busy: false };
 let BINBOX = null, binboxT = 0;
@@ -3009,7 +3009,7 @@ function renderBattle(fromLoad) {
   else {
     const st = B.stats || {};
     h += `<div class="tiles bstats">${tile('Gewonnen', fmt(st.won || 0))}${tile('Verloren', fmt(st.lost || 0))}${tile('Unentschieden', fmt(st.draw || 0))}${tile('Offen', fmt(st.open || 0))}</div>`;
-    h += (B.items || []).length ? `<h3 class="sub">Die letzten ${B.items.length}</h3><ul class="blist">${B.items.map(battleRow).join('')}</ul>` : '<p class="hint" style="text-align:left">Noch keine Battles. Tippe auf „Gegner suchen“.</p>';
+    h += (B.items || []).length ? `<h3 class="sub">${B.items.length === 1 ? 'Das letzte Battle' : 'Die letzten ' + B.items.length}</h3><ul class="blist">${B.items.map(battleRow).join('')}</ul>` : '<p class="hint" style="text-align:left">Noch keine Battles. Tippe auf „Gegner suchen“.</p>';
   }
   if (el._h === h && el.firstChild) { renderBattleSearch(); if (!fromLoad) { loadInbox(!B); loadBstats(); } return; }
   el._h = h; el.innerHTML = h;
@@ -5646,6 +5646,9 @@ document.addEventListener('visibilitychange', () => {
     if (!S.over) keepAwake(true);
   }
 });
+// Handy: die Tab-Leiste liegt unten über der Karte – genau so viel Platz freihalten, wie sie wirklich hoch ist
+if (window.ResizeObserver) new ResizeObserver(() => { const t = document.querySelector('.tabs'), card = document.querySelector('.menu-card');
+  if (getComputedStyle(t).position === 'absolute' && t.offsetHeight) card.style.setProperty('--tabh', t.offsetHeight + 'px'); else card.style.removeProperty('--tabh'); }).observe(document.querySelector('.tabs'));
 document.querySelectorAll('.tabs [data-tab]').forEach(b => {
   let down = null, done = 0;
   b.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, id: e.pointerId }; });
