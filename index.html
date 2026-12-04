@@ -919,7 +919,9 @@ seg(356, 345, 340, 358, { e: 0.3, h: 0.7 }); }   // schließt die Lücke hinter 
 const targets = (T6 ? [232, 256, 280] : [150, 185, 220]).map((x, i) => { const y = T3 && i === 1 ? 351 : 365; return seg(x - 12, y, x + 12, y, { kind: 'target', e: 0.4 }); });   // Jaguar: Pfeilform
 const LETTERS = T6 ? 'BESTIE' : T5 ? 'WANTED' : T2 ? 'KRAKEN' : T3 ? 'JAGUAR' : T4 ? 'ZUGABE' : 'FALTER';
 const STX = T3 ? [150, 220] : [20, 356], STY = T3 ? [155, 172, 189] : [362, 382, 402];   // Jaguar: Buchstaben an den Tempelwänden
-const standups = STY.map((y, i) => seg(STX[0], y, STX[0], y + 16, { kind: 'standup', e: .35, id: i }))
+const SDIAG = [[60, 380, 20, 330], [356, 330, 316, 380]], ST_T = [[.06, .3], [.38, .62], [.7, .94]];
+const standups = T6 ? [0, 1].flatMap(k => ST_T.map(([a, c], i) => { const [x1, y1, x2, y2] = SDIAG[k]; return seg(x1 + (x2 - x1) * a, y1 + (y2 - y1) * a, x1 + (x2 - x1) * c, y1 + (y2 - y1) * c, { kind: 'standup', e: .35, id: k * 3 + i }); }))
+  : STY.map((y, i) => seg(STX[0], y, STX[0], y + 16, { kind: 'standup', e: .35, id: i }))
   .concat(STY.map((y, i) => seg(STX[1], y, STX[1], y + 16, { kind: 'standup', e: .35, id: i + 3 })));
 for (const st of standups) { segs.splice(segs.indexOf(st), 1); segs.unshift(st); }   // Ziele vor der Wand prüfen
 const rollovers = [{ x: 140, lit: false, cool: 0 }, { x: 185, lit: false, cool: 0 }, { x: 230, lit: false, cool: 0 }];
@@ -1496,7 +1498,7 @@ function newGame() {
     superLit: false, mode: null, modesDone: [0, 0, 0, 0], combo: { n: 0, t: -9 }, endBonus: 0, multiball: false, wizard: false, saveUntil: 0, hurry: null, hurryCount: 0, depth: 0, diveStage: 0, krakenMB: false, planets: [0, 0, 0, 0, 0, 0, 0, 0], pcount: [], novaMB: false, hype: 0, stageMB: false, kisteN: 0, dives: 0,
     trainX: 200, trainT: 0, trainV: 0, trainDir: 1, trainHits: 0, trainCool: 0, duel: null, duels: 0, tnt: 0, fuse: 0, blast: 0,
     aim: null, qd: null, nug: [], nugN: 0, nugCD: 3, storm: null, wind: 0, stormNext: S.time + 55, shotUntil: 0, tricks: 0, weiche: 0, expN: 0,
-    breath: 0, beamUntil: 0, tw: [4, 4, 4, 4, 4], ruins: 0, ruinMB: false, tankX: 190, tankDir: 1, tankDown: 0, tankHits: 0, tankCool: 0, beams: 0, orbits: 0, floors: 6, clawLit: false, lastRampK: '', lastRampT: 0 });
+    breath: 0, beamUntil: 0, tw: [4, 4, 4, 4, 4], ruins: 0, ruinMB: false, tankX: 190, tankDir: 1, tankDown: 0, tankHits: 0, tankCool: 0, beams: 0, orbits: 0, floors: 6, clawLit: false, clawCharge: 0, lastRampK: '', lastRampT: 0 });
   VOLT.pop = 0; VOLT.solo = 0; SHARK.hits = 0; SHIELD.hits = 0; KERN.hits = 0; S.saveMag = 0; S.gateUntil = 0; S.idolLit = 0;
   rollovers.forEach(r => r.lit = false); resetTargets();
   G = newG(); lastGame = null; $('menu').hidden = true; document.documentElement.classList.add('booted'); S.paused = false; hideTip();
@@ -2003,6 +2005,12 @@ function clawGrab(b) {
   S.clawLit = false; b.claw = 1; fxq('claw', CLAW.x, CLAW.y); b.hold = S.time + 1.1; b.vx = b.vy = 0; b.x = CLAW.x; b.y = CLAW.y; b.z = 0; MON.claw = 1; MON.roar = 1;
   add(5000); stat('claws'); say('MONSTERKLAUE! PACKT ZU', 1.6); voice('Gepackt!'); thump(120, 40, .3, .6); FX.shake(.4);
 }
+function clawTap(b) {
+  b.claw = 2; b.hold = S.time + .5; b.vx = b.vy = 0; b.x = CLAW.x; b.y = CLAW.y; b.z = 0; MON.claw = 1; fxq('claw', CLAW.x, CLAW.y);
+  S.clawCharge = (S.clawCharge || 0) + 1; add(2500); thump(160, 60, .2, .4); FX.shake(.15);
+  if (S.clawCharge >= 2) { S.clawCharge = 0; S.clawLit = true; say('MONSTERKLAUE BEREIT', 1.4); } else say('KLAUE ' + S.clawCharge + '/2', 1);
+}
+function clawEject(b) { b.claw = 0; b.hold = 0; MON.claw = 0; b.noClaw = S.time + 1.2; b.x = CLAW.x + 6; b.y = CLAW.y + 14; b.vx = 70 + Math.random() * 40; b.vy = 320; SFX.eject(); }
 function clawThrow(b) {
   b.claw = 0; b.hold = 0; MON.claw = 0; b.r2 = { d: 0, v: 10 }; fxq('throw', CLAW.x, CLAW.y); SFX.launch(1); say('…UND WIRFT!', 1.2, true);
 }
@@ -2228,7 +2236,7 @@ function step(h) {
 
   for (const b of balls) {
     if (b.hold) {
-      if (S.time >= b.hold && !b.locked) { if (T6 && b.scoop) { scoopOut(b); continue; } if (T6 && b.claw) { clawThrow(b); continue; } if (T3 && releaseT3(b)) continue; if (T5 && !b.kiste && !b.aimed && !S.multiball && !S.tilted) { startAim(b); continue; } if (T5 && b.aimed) { fireAim(b); continue; } if (TK && b.kiste) { b.kiste = 0; b.hold = 0; b.wire = { d: 0, v: 5 }; SFX.eject(); FX.shake(.15); continue; } b.hold = 0; b.noSaucer = S.time + .8; b.x = SAUCER.x - 4; b.y = SAUCER.y + 10; b.vx = -50 + Math.random() * 30; b.vy = 170; SFX.eject(); FX.shake(.15); }
+      if (S.time >= b.hold && !b.locked) { if (T6 && b.scoop) { scoopOut(b); continue; } if (T6 && b.claw) { if (b.claw === 2) clawEject(b); else clawThrow(b); continue; } if (T3 && releaseT3(b)) continue; if (T5 && !b.kiste && !b.aimed && !S.multiball && !S.tilted) { startAim(b); continue; } if (T5 && b.aimed) { fireAim(b); continue; } if (TK && b.kiste) { b.kiste = 0; b.hold = 0; b.wire = { d: 0, v: 5 }; SFX.eject(); FX.shake(.15); continue; } b.hold = 0; b.noSaucer = S.time + .8; b.x = SAUCER.x - 4; b.y = SAUCER.y + 10; b.vx = -50 + Math.random() * 30; b.vy = 170; SFX.eject(); FX.shake(.15); }
       continue;
     }
     if (b.fun) {
@@ -2286,7 +2294,7 @@ function step(h) {
     if (T6 && b.x > 168 && b.x < 224 && b.y > 262 && b.y < 300 && b.vy < -120) { enterRamp(b); continue; }
     if (T6 && R2 && b.x > 110 && b.x < 160 && b.y > 256 && b.y < 294 && b.vy < -120) { b.r2 = { d: 0, v: Math.max(6, Math.hypot(b.vx, b.vy) / 20 * .9) }; b.vx = b.vy = 0; tone(300, .08, 'triangle', .03); continue; }
     if (T6 && S.time > (b.noScoop || 0) && Math.hypot(b.x - SCOOP.x, b.y - SCOOP.y) < 17) { scoopIn(b); continue; }
-    if (T6 && S.clawLit && Math.hypot(b.x - CLAW.x, b.y - CLAW.y) < 20) { clawGrab(b); continue; }
+    if (T6 && !(b.noClaw > S.time) && Math.hypot(b.vx, b.vy) < 1100 && Math.hypot(b.x - CLAW.x, b.y - CLAW.y) < (S.clawLit ? 20 : 15)) { if (S.clawLit) clawGrab(b); else clawTap(b); continue; }
     if (T6) orbitCheck(b);
     if (((T1 && !T6) || TK || T3) && b.x > 24 && b.x < 98 && b.y > 245 && b.y < 285 && b.vy < -150) { enterRamp(b); trick('MINENBAHN'); continue; }
     if (T2) {   // Drehscheibe: zieht die Kugel mit und schleudert sie herum
@@ -4301,6 +4309,13 @@ const standupFx = standups.map((s, i) => {
   const left = T3 ? i >= 3 : i < 3, v = V(s.x1, (s.y1 + s.y2) / 2), len = 16 / 20;
   const mat = new THREE.MeshStandardMaterial({ color: COL.teal, emissive: COL.teal, emissiveIntensity: .15, roughness: .4 });
   const face = new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: .1, roughness: .4 });
+  if (T6) { // schräg auf der Seitenwand, Gesicht zum Spielfeld
+    const dx = s.x2 - s.x1, dy = s.y2 - s.y1, L = Math.hypot(dx, dy); let nx = dy / L, ny = -dx / L; if (nx * (185 - s.x1) + ny * (330 - s.y1) < 0) { nx = -nx; ny = -ny; }
+    const m = V((s.x1 + s.x2) / 2, (s.y1 + s.y2) / 2), ry = Math.atan2(nx, ny), ln = L / 20;
+    const box = add3(new THREE.Mesh(new THREE.BoxGeometry(ln, .75, .16), mat)); box.rotation.y = ry; box.position.set(m.x + nx * .21, .4, m.z + ny * .21);
+    const pl = new THREE.Mesh(new THREE.PlaneGeometry(ln * .9, .7), face); pl.rotation.y = ry; pl.position.set(m.x + nx * .3, .4, m.z + ny * .3); table.add(pl);
+    return { mat, face };
+  }
   const box = add3(new THREE.Mesh(new THREE.BoxGeometry(.16, .75, len), mat)); box.position.set(v.x + (left ? .21 : -.21), .4 + (s.lvl ? DECK_H : 0), v.z);
   const pl = new THREE.Mesh(new THREE.PlaneGeometry(len * .9, .7), face); pl.rotation.y = left ? Math.PI / 2 : -Math.PI / 2; pl.position.set(v.x + (left ? .3 : -.3), .4 + (s.lvl ? DECK_H : 0), v.z); table.add(pl);
   return { mat, face };
@@ -5588,6 +5603,7 @@ function buildCity() {
   const claw = new THREE.Group(), cv = V(CLAW.x, CLAW.y); claw.position.set(cv.x, 0, cv.z); table.add(claw);
   const ringM = new THREE.MeshStandardMaterial({ color: 0, emissive: 0xff4a3d, emissiveIntensity: .3 });
   const ring = new THREE.Mesh(new THREE.TorusGeometry(.95, .07, 8, 40), ringM); ring.rotation.x = Math.PI / 2; ring.position.y = .05; claw.add(ring);
+  const cHole = new THREE.Mesh(new THREE.CircleGeometry(.55, 24), new THREE.MeshBasicMaterial({ color: 0x020404 })); cHole.rotation.x = -Math.PI / 2; cHole.position.y = .012; claw.add(cHole);
   const talonM = new THREE.MeshStandardMaterial({ color: 0xd8cbb0, roughness: .4, emissive: 0x401008, emissiveIntensity: .4 });
   const talons = [0, 1, 2].map(k => { const p = new THREE.Group(); p.rotation.y = k * Math.PI * 2 / 3; claw.add(p); const tn = new THREE.Mesh(new THREE.ConeGeometry(.13, .9, 6), talonM); tn.position.set(.95, .45, 0); p.add(tn); return tn; });
   let rotA = 0;
