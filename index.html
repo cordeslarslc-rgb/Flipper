@@ -113,7 +113,18 @@ button {
 }
 button:hover { border-color: var(--amber); }
 button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
-#loading { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); color: var(--amber); font-size: 1.2rem; text-align: center; padding: 16px; }
+#loading { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; text-align: center; padding: 16px; transition: opacity .35s ease;
+  background: radial-gradient(130% 45% at 50% 0%, color-mix(in srgb, var(--glow, var(--teal)) 22%, transparent), transparent 70%), linear-gradient(180deg, var(--card1), var(--card2)); }
+#loading.out { opacity: 0; pointer-events: none; }
+#loading.in { animation: ldIn .25s ease; }
+@keyframes ldIn { from { opacity: 0; } }
+.ld-in { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.ld-logo { font-family: var(--display); font-size: clamp(2rem, 9vw, 3.2rem); background: linear-gradient(90deg, var(--amber), var(--coral)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ld-tag { font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.ld-bar { width: 160px; height: 4px; border-radius: 99px; background: rgba(255,255,255,.1); overflow: hidden; margin-top: 8px; }
+.ld-bar i { display: block; width: 40%; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--amber), var(--coral)); animation: ldMove 1s ease-in-out infinite alternate; }
+@keyframes ldMove { from { transform: translateX(-20%); } to { transform: translateX(170%); } }
+.ld-msg { color: var(--muted); font-size: .95rem; max-width: 30em; }
 .settings { display: grid; grid-template-columns: max-content 1fr; gap: 8px 14px; align-items: center; font-size: 1.02rem; }
 .settings small { color: var(--muted); font-size: .9rem; align-self: center; }
 #tagInput { width: 11em; font-family: var(--ui); font-size: 1.05rem; background: rgba(255,255,255,.05); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; }
@@ -314,6 +325,22 @@ details.raw summary { cursor: pointer; font-weight: 700; }
 .rules dd { margin: 0; color: var(--muted); min-width: 0; }
 @media (hover: none), (max-width: 1100px) {
   .menu { padding: 0; background: var(--card1); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (max-width: 560px) {
+  .menu-card { width: 100%; height: 100%; max-height: 100%; border-radius: 0; border: 0; box-shadow: none; }
+  html, body { background: color-mix(in srgb, var(--card2) 94%, black); }
+  .menu-head { padding-left: 18px; padding-right: 18px; }
+  .menu-head .brand { padding-bottom: 6px; }
+  .menu-body { padding-left: 16px; padding-right: 16px; }
+  .menu-foot { padding: 8px 16px; }
+  .menu-foot .actions button { min-height: 44px; }
+  .tables { gap: 8px; }
+  .tablecard { min-height: 0; padding: 10px 10px 10px 16px; gap: 2px; }
+  .tablecard b { font-size: .98rem; }
+  .tablecard span { font-size: .84rem; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+}
+@media (min-width: 561px) and (hover: none), (min-width: 561px) and (max-width: 1100px) {
+  .menu { padding: 0; background: var(--card1); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .menu-card { width: 100%; max-width: none; height: 100%; max-height: 100%; border-radius: 0; border: 0; box-shadow: none; }
   .menu-head { padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
   .menu-head, .menu-body, .menu-foot { padding-left: max(22px, env(safe-area-inset-left, 0px)); padding-right: max(22px, env(safe-area-inset-right, 0px)); }
@@ -457,7 +484,7 @@ details.raw summary { cursor: pointer; font-weight: 700; }
 .bqrow { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .bcount { color: var(--muted); font-size: .98rem; }
 .bcount b { color: var(--amber); font-variant-numeric: tabular-nums; }
-@media (max-width: 480px) { .bstats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .bstats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .broul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .broul > div { padding: 12px 6px 10px; font-size: .95rem; } .bvsrow .av { width: 50px; height: 50px; font-size: 1.4rem; } }
 @media (prefers-reduced-motion: reduce) { .bpop.show, .bsearch .ring { animation: none; } }
 </style>
 </head>
@@ -652,11 +679,16 @@ details.raw summary { cursor: pointer; font-weight: 700; }
       <div class="tip" id="chartTip" hidden></div>
     </div>
   </div>
-  <div id="loading">Lade 3D-Tisch …</div>
+  <div id="loading"><div class="ld-in"><span class="ld-logo" id="ldName"></span><span class="ld-tag">⚡ Kugelblitz</span><span class="ld-bar"><i></i></span><span class="ld-msg" id="ldMsg"></span></div></div>
 </div>
 
 <script>
-setTimeout(() => { if (!window.__flipperReady) document.getElementById('loading').textContent = 'Die 3D-Engine lädt nicht. Lade die Seite neu oder öffne sie über einen Webserver (nicht per Doppelklick).'; }, 12000);
+(function () {
+  var N = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch' }, t = 'nachtfalter';
+  try { if (N[localStorage.getItem('flipper-table')]) t = localStorage.getItem('flipper-table'); } catch (e) {}
+  document.documentElement.dataset.table = t; document.getElementById('ldName').textContent = N[t];
+})();
+setTimeout(() => { if (!window.__flipperReady) document.getElementById('ldMsg').textContent = 'Die 3D-Engine lädt nicht. Lade die Seite neu oder öffne sie über einen Webserver (nicht per Doppelklick).'; }, 12000);
 </script>
 <script type="importmap">
 { "imports": {
@@ -683,7 +715,18 @@ const WIZ = T5 ? 'High Noon' : T2 ? 'Leviathan' : T3 ? 'Urknall' : T4 ? 'Stadion
 const FUNNEL = T5 ? 'Goldmine' : T2 ? 'Wal' : T3 ? 'Lift' : T4 ? 'Kiste' : 'Trichter', FUNNEL_ACC = T5 ? 'die Goldmine' : T2 ? 'den Wal' : T3 ? 'den Lift' : T4 ? 'die Kiste' : 'den Trichter';
 const RAMPNAME = T5 ? 'Minenbahn' : T2 ? 'Korkenzieher' : T3 ? 'Orbit' : T4 ? 'Drahtrampe' : 'Rampe';
 const KEY = T5 ? 'goldrausch' : T2 ? 'tiefsee' : T3 ? 'supernova' : T4 ? 'buehnenbrand' : 'nachtfalter';   // Speicher-Präfix für Bestenliste und Statistik
-function switchTable(id) { if (id === TABLE_ID) return; try { localStorage.setItem('flipper-table', id); } catch (e) {} if (typeof liveTableSwitch === 'function') liveTableSwitch(id); setTimeout(() => location.reload(), 150); }
+function switchTable(id) {
+  if (id === TABLE_ID) return;
+  try { localStorage.setItem('flipper-table', id); } catch (e) {}
+  try { if (!$('menu').hidden) sessionStorage.setItem('flipper-swmenu', JSON.stringify({ tab: menuTab, y: $('menuBody').scrollTop })); } catch (e) {}
+  if (typeof liveTableSwitch === 'function') liveTableSwitch(id);
+  // gleiche Optik wie nach dem Neuladen: Name des neuen Tischs auf dem Hintergrund des neuen Tischs
+  const N = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch' };
+  const l = document.createElement('div'); l.id = 'loading'; l.className = 'in';
+  l.innerHTML = '<div class="ld-in"><span class="ld-logo">' + (N[id] || '') + '</span><span class="ld-tag">⚡ Kugelblitz</span><span class="ld-bar"><i></i></span></div>';
+  document.documentElement.dataset.table = id; $('app').appendChild(l);
+  setTimeout(() => location.reload(), 260);
+}
 const W = 400, H = 720, R = 9;
 const DECK_Y = 205, DECK_H = 1.3, CH_X = 318;   // Supernova: Deck-Vorderkante, Deck-Höhe, linke Kante des Kanals
 const COL = { amber: 0xffb347, coral: 0xff5d73, teal: 0x4fd6e0, ink: 0xf3e9ff, plum: 0x2b1747 };
@@ -2545,6 +2588,7 @@ function showTab(tab) {
   if (MENU_GROUPS[tab] && MENU_GROUPS[tab].length > 1) tab = groupLast[tab] || MENU_GROUPS[tab][0];
   if (!MENU_GROUPS[groupOf(tab)].includes(tab)) tab = 'home';
   const grp = groupOf(tab); if (groupLast[grp]) groupLast[grp] = tab;
+  const tabChanged = menuTab !== tab || $('menu').hidden;
   menuTab = tab;
   document.querySelectorAll('.tabs [data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === grp)));
   document.querySelectorAll('.pane').forEach(p => p.hidden = p.dataset.pane !== tab);
@@ -2553,7 +2597,7 @@ function showTab(tab) {
   sub.innerHTML = list.length < 2 ? '' : list.map(p => `<button data-sub="${p}" aria-pressed="${p === tab}">${SUB_NAMES[p]}</button>`).join('');
   sub.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => showTab(b.dataset.sub));
   $('menuX').hidden = menuState() !== 'pause';
-  $('menuBody').scrollTop = 0; hideTip();
+  if (tabChanged) $('menuBody').scrollTop = 0; hideTip();
   if (tab === 'home') renderHome();
   if (tab === 'stats') renderStats();
   if (tab === 'hs') renderHs();
@@ -2665,7 +2709,7 @@ function accShow(err) {
   setTimeout(() => { try { ($('accName').value ? $('accPw') : $('accName')).focus(); } catch (e) {} }, 50);
 }
 function accReady(d) {
-  ACC.name = d.name; ACC.id = d.id; $('acct').hidden = true;
+  ACC.name = d.name; ACC.id = d.id; $('acct').hidden = true; try { localStorage.setItem('flipper-acc-name', d.name); } catch (e) {}
   playerTag = cleanName(d.name); try { localStorage.setItem('nachtfalter-tag', playerTag); } catch (e) {} if ($('tagInput')) $('tagInput').value = playerTag;
   if (/^[0-9a-f-]{36}$/.test(d.id)) CLOUD.uid = d.id;
   battleBoot();
@@ -2694,7 +2738,7 @@ async function accBoot() {
   $('accName').addEventListener('input', e => { const v = e.target.value.replace(/[^A-Za-zÄÖÜäöüß0-9 ._-]/g, ''); if (v !== e.target.value) e.target.value = v; });
   const tok = accStore.get();
   if (!tok) { $('accName').value = playerTag || ''; accShow(); return; }
-  ACC.token = tok;
+  ACC.token = tok; try { ACC.name = localStorage.getItem('flipper-acc-name') || sessionStorage.getItem('flipper-acc-name') || ''; } catch (e) {}
   { const pend = bget('flipper-battle'); if (pend && pend.id && pend.tbl === TABLE_ID && !bget('flipper-battle-run')) { BATTLE = { id: pend.id, tbl: pend.tbl, oname: String(pend.oname || 'Gegner'), me: [], opp: pend.opp || [], running: false }; battlePill(); if (menuOpen()) showTab('home'); } }
   try { const d = await rpc('acc_me', { p_token: tok }); if (d && d.name) { accReady(d); return; } accStore.del(); ACC.token = ''; accShow('Bitte melde dich erneut an.'); }
   catch (err) { if (err.code === 'NO_SQL') { accShow(ACC_ERR.NO_SQL); $('accOffline').hidden = false; } else { accShow('Keine Verbindung zum Server.'); $('accOffline').hidden = false; } }
@@ -2779,9 +2823,9 @@ async function battleQueuePoll() {
   if (!BQ.on || BQ.busy) return; BQ.busy = true;
   try {
     const d = await rpc('battle_join', { p_token: ACC.token });
-    if (d && d.id && Date.now() - BQ.t0 < 3000) { clearInterval(BQ.timer); const f = d; setTimeout(() => { if (!BQ.on) return; BQ.on = false; BQ.found = f; BQ.drawn = false; BINBOX = null; voice('Gegner gefunden!'); jingle([392, 523, 659, 784], 90); if (menuOpen()) showTab('home'); else if (!S.entry) openMenu('home'); }, 3000 - (Date.now() - BQ.t0)); }
+    if (d && d.id && Date.now() - BQ.t0 < 3000) { clearInterval(BQ.timer); const f = d; setTimeout(() => { if (!BQ.on) return; BQ.on = false; BQ.found = f; BQ.drawn = false; BINBOX = null; voice('Gegner gefunden!'); jingle([392, 523, 659, 784], 90); if (menuOpen() && menuTab === 'home') renderBattle(); else if (menuOpen()) showTab('home'); else if (!S.entry) openMenu('home'); }, 3000 - (Date.now() - BQ.t0)); }
     else if (d && d.id) { BQ.on = false; clearInterval(BQ.timer); BQ.found = d; BQ.drawn = false; BINBOX = null; voice('Gegner gefunden!'); jingle([392, 523, 659, 784], 90);
-      if (menuOpen()) showTab('home'); else if (!S.entry) openMenu('home'); }
+      if (menuOpen() && menuTab === 'home') renderBattle(); else if (menuOpen()) showTab('home'); else if (!S.entry) openMenu('home'); }
     else if (d) BQ.waiting = d.waiting || 0;
   } catch (e) { if (e.code === 'NO_SQL') { BQ.on = false; clearInterval(BQ.timer); } }
   BQ.busy = false;
@@ -2879,7 +2923,7 @@ function renderBattle(fromLoad) {
   on('bLogout', accLogout); on('bQueue', battleQueueStart); on('bCancel', battleQueueStop);
   on('bStartNow', () => battleIntro());
   on('bGo', () => { if (BQ.found) battleGo(BQ.found); });
-  if (BQ.found) { battleDrawTick(); if (!BQ.found.shown) { BQ.found.shown = true; setTimeout(() => { const c = el.querySelector('.bcard.hot'); if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60); } }
+  if (BQ.found) battleDrawTick();
   renderBattleSearch();
   if (!fromLoad) { loadInbox(!B); loadBstats(); }
 }
@@ -5609,9 +5653,12 @@ if (T3) $('hurryPill').children[2].textContent = 'Lift!';
 applyLevel(); serve(false); resize(); applyQuality(qLevel);
 cloudInit();
 liveInit();
-if (!VIEW) { if (ss.get('flipper-open-live')) { ss.del('flipper-open-live'); openMenu('live'); } else openMenu('home'); }
+let swMenu = null; try { swMenu = JSON.parse(sessionStorage.getItem('flipper-swmenu') || 'null'); sessionStorage.removeItem('flipper-swmenu'); } catch (e) {}
+if (!VIEW) { if (ss.get('flipper-open-live')) { ss.del('flipper-open-live'); openMenu('live'); } else openMenu(swMenu && MENU_GROUPS[groupOf(swMenu.tab)] ? swMenu.tab : 'home'); }
+if (swMenu && swMenu.y > 0) { const mb = $('menuBody'); let touched = false; const stop = () => { touched = true; }; mb.addEventListener('pointerdown', stop, { once: true }); mb.addEventListener('wheel', stop, { once: true });
+  for (const d of [0, 120, 500, 1200]) setTimeout(() => { if (!touched) mb.scrollTop = swMenu.y; }, d); }
 accBoot();
-$('loading').remove(); window.__flipperReady = true;
+{ const l = $('loading'); l.classList.add('out'); setTimeout(() => l.remove(), 400); } window.__flipperReady = true;
 requestAnimationFrame(frame);
 </script>
 </body>
