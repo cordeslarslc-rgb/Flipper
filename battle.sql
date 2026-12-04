@@ -58,11 +58,11 @@ language sql stable security definer set search_path = public as $$
     'me',  case when b.p1 = me then b.s1 else b.s2 end,
     'opp', case when b.p1 = me then b.s2 else b.s1 end,
     'run', case when b.p1 = me then b.run1 else b.run2 end,
-    -- rausgegangen: App verlassen, oder nach 10 Minuten noch nicht angefangen
-    'left', case when b.p1 = me then b.left1 or (not b.run1 and b.created < now() - interval '10 minutes')
-                                else b.left2 or (not b.run2 and b.created < now() - interval '10 minutes') end,
-    'oleft', case when b.p1 = me then b.left2 or (not b.run2 and b.created < now() - interval '10 minutes')
-                                 else b.left1 or (not b.run1 and b.created < now() - interval '10 minutes') end,
+    -- rausgegangen: App verlassen, nach 10 Minuten noch nicht angefangen, oder seit 30 Minuten mitten im Spiel nichts mehr gemeldet
+    'left', case when b.p1 = me then b.left1 or (not b.run1 and b.created < now() - interval '10 minutes') or (b.run1 and cardinality(b.s1) < 3 and b.updated < now() - interval '30 minutes')
+                                else b.left2 or (not b.run2 and b.created < now() - interval '10 minutes') or (b.run2 and cardinality(b.s2) < 3 and b.updated < now() - interval '30 minutes') end,
+    'oleft', case when b.p1 = me then b.left2 or (not b.run2 and b.created < now() - interval '10 minutes') or (b.run2 and cardinality(b.s2) < 3 and b.updated < now() - interval '30 minutes')
+                                 else b.left1 or (not b.run1 and b.created < now() - interval '10 minutes') or (b.run1 and cardinality(b.s1) < 3 and b.updated < now() - interval '30 minutes') end,
     'oname', (select name from accounts where id = case when b.p1 = me then b.p2 else b.p1 end))
   from battles b where b.id = p_id and me in (b.p1, b.p2)
 $$;

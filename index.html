@@ -788,7 +788,7 @@ const slingSegs = slings.map(([A, B, Cc]) => {
 seg(162, 70, 162, 114, { e: 0.3, kind: 'post', lvl: T3 ? 1 : undefined });
 seg(208, 70, 208, 114, { e: 0.3, kind: 'post', lvl: T3 ? 1 : undefined });
 if (T2 || T5) seg(20, 332, 47, 359, { e: 0.3, h: 0.7 }); else if (!T3) seg(20, 330, 60, 380, { e: 0.3, h: 0.7 });
-if (!T3) { seg(356, 316, 338, 343, { e: 0.3, h: 0.7 }); if (TK) seg(346, 331, 322, 341, { e: 0.2, h: 0.4 });
+if (!T3) { seg(356, 316, 338, 343, { e: 0.3, h: 0.7 }); seg(346, 331, 322, 341, { e: 0.2, h: 0.4 });   // Kugel rollt vom Flipper-Gelenk ab, statt darauf liegen zu bleiben
 seg(356, 345, 340, 358, { e: 0.3, h: 0.7 }); }   // schließt die Lücke hinter dem oberen Flipper
 const targets = [150, 185, 220].map(x => seg(x - 12, 365, x + 12, 365, { kind: 'target', e: 0.4 }));
 const LETTERS = T5 ? 'WANTED' : T2 ? 'KRAKEN' : T3 ? 'PULSAR' : T4 ? 'ZUGABE' : 'FALTER';
@@ -2081,8 +2081,9 @@ function step(h) {
       }
     }
     // Ballsuche: liegt die Kugel 5 s still, ohne dass ein Flipper gehalten wird, bekommt sie einen Stoß
-    if (!b.still || Math.hypot(b.x - b.still.x, b.y - b.still.y) > 4 || flips.some(f => f.held) || inLane(b)) b.still = { x: b.x, y: b.y, t: S.time };
-    else if (S.time - b.still.t > 5) { b.vy = -520; b.vx = (b.x < 185 ? 1 : -1) * 160; b.still = null; say('Ballsuche', 1.2, true); FX.shake(.3); thump(120, 50, .2, .4); }
+    // auch wenn ständig geflippert wird: nach 10 s ohne Bewegung hilft die Ballsuche
+    if (!b.still || Math.hypot(b.x - b.still.x, b.y - b.still.y) > 4 || inLane(b) || b.hold || b.ramp >= 0) b.still = { x: b.x, y: b.y, t: S.time };
+    else if (S.time - b.still.t > (flips.some(f => f.held) ? 10 : 5)) { b.vy = -520; b.vx = (b.x < 185 ? 1 : -1) * 160; b.still = null; say('Ballsuche', 1.2, true); FX.shake(.3); thump(120, 50, .2, .4); }
     if (!S.launched && b.y < 300 && b.x > 300) { S.launched = true; if (!S.saveGiven) { S.saveGiven = true; S.saveUntil = Math.max(S.saveUntil, S.time + 7); } S.skillUntil = S.time + 4; }
   }
   balls = balls.filter(b => !b.locked);
@@ -2776,6 +2777,10 @@ async function accBoot() {
 }
 async function accLogout() {
   if (BQ.on) battleQueueStop();
+  const bid = (BATTLE && BATTLE.id) || (BQ.found && BQ.found.id) || (BQ.pend && BQ.pend.id);
+  if (bid) { try { await rpc('battle_forfeit', { p_token: ACC.token, p_id: bid }); } catch (e) {} }
+  bset('flipper-battle', null); bset('flipper-battle-run', null); try { localStorage.removeItem('flipper-acc-name'); } catch (e) {}
+  BQ.found = null; BQ.pend = null; clearTimeout(bcdT); BINBOX = null; BSTATS = null; BATTLE_END = null;
   try { await rpc('acc_logout', { p_token: ACC.token }); } catch (e) {}
   accStore.del(); ACC.token = ''; ACC.name = ''; BATTLE = null; accMode = 'login'; $('battlePill').hidden = true; closeMenu(); accShow('Du bist abgemeldet.');
 }
@@ -2854,7 +2859,7 @@ async function battleQueuePoll() {
   if (!BQ.on || BQ.busy) return; BQ.busy = true;
   try {
     const d = await rpc('battle_join', { p_token: ACC.token });
-    if (d && d.id && Date.now() - BQ.t0 < 3000) { clearInterval(BQ.timer); const f = d; setTimeout(() => { if (!BQ.on) return; BQ.on = false; BQ.found = f; BQ.drawn = false; BINBOX = null; voice('Gegner gefunden!'); jingle([392, 523, 659, 784], 90); if (menuOpen() && menuTab === 'home') renderBattle(); else if (menuOpen()) showTab('home'); else if (!S.entry) openMenu('home'); }, 3000 - (Date.now() - BQ.t0)); }
+    if (d && d.id && Date.now() - BQ.t0 < 3000) { clearInterval(BQ.timer); const f = d; BQ.pend = f; setTimeout(() => { if (BQ.pend !== f) return; BQ.pend = null; if (!BQ.on) return; BQ.on = false; BQ.found = f; BQ.drawn = false; BINBOX = null; voice('Gegner gefunden!'); jingle([392, 523, 659, 784], 90); if (menuOpen() && menuTab === 'home') renderBattle(); else if (menuOpen()) showTab('home'); else if (!S.entry) openMenu('home'); }, 3000 - (Date.now() - BQ.t0)); }
     else if (d && d.id) { BQ.on = false; clearInterval(BQ.timer); BQ.found = d; BQ.drawn = false; BINBOX = null; voice('Gegner gefunden!'); jingle([392, 523, 659, 784], 90);
       if (menuOpen() && menuTab === 'home') renderBattle(); else if (menuOpen()) showTab('home'); else if (!S.entry) openMenu('home'); }
     else if (d) BQ.waiting = d.waiting || 0;
@@ -2863,16 +2868,16 @@ async function battleQueuePoll() {
   if (menuOpen() && menuTab === 'home') renderBattleSearch();
 }
 function battleQueueStart() { if (BQ.on || !ACC.token) return; BQ.on = true; BQ.found = null; BQ.t0 = Date.now(); BQ.waiting = 0; clearInterval(BQ.timer); BQ.timer = setInterval(battleQueuePoll, 2500); battleQueuePoll(); renderBattle(); }
-function battleQueueStop() { if (!BQ.on) return; BQ.on = false; clearInterval(BQ.timer); rpc('battle_leave', { p_token: ACC.token }).catch(() => {}); renderBattle(); }
+function battleQueueStop() { if (!BQ.on) return; BQ.on = false; clearInterval(BQ.timer); rpc('battle_leave', { p_token: ACC.token }).catch(() => {}); if (BQ.pend) { rpc('battle_forfeit', { p_token: ACC.token, p_id: BQ.pend.id }).catch(() => {}); BQ.pend = null; BINBOX = null; } renderBattle(); }
 addEventListener('pagehide', () => { if (BQ.on && ACC.token) rpc('battle_leave', { p_token: ACC.token }, true).catch(() => {}); });
 let BSWITCH = false;
 function battleLeave() {
   if (!ACC.token || BSWITCH) return;
   if (BQ.on) { BQ.on = false; clearInterval(BQ.timer); rpc('battle_leave', { p_token: ACC.token }, true).catch(() => {}); }
-  const id = (BATTLE && BATTLE.id) || (BQ.found && BQ.found.id); if (!id) return;
+  const id = (BATTLE && BATTLE.id) || (BQ.found && BQ.found.id) || (BQ.pend && BQ.pend.id); if (!id) return;
   rpc('battle_forfeit', { p_token: ACC.token, p_id: id }, true).catch(() => {});
   bset('flipper-battle-run', null); bset('flipper-battle', null);
-  const was = BATTLE || BQ.found; BATTLE = null; BQ.found = null; clearTimeout(bcdT); $('battlePill').hidden = true; BINBOX = null;
+  const was = BATTLE || BQ.found || BQ.pend; BATTLE = null; BQ.found = null; BQ.pend = null; clearTimeout(bcdT); $('battlePill').hidden = true; BINBOX = null;
   battleLeftMsg = 'Du hast die App während des Battles gegen ' + (was.oname || 'deinen Gegner') + ' verlassen. Das Battle ist verloren.';
 }
 let battleLeftMsg = '';
@@ -3161,6 +3166,7 @@ function entryOk() {
   try { localStorage.setItem(KEY + '-hs', JSON.stringify(hiscores.map(({ n, s }) => ({ n, s })))); } catch (er) {}
   if (name !== '???') { playerTag = name; try { localStorage.setItem('nachtfalter-tag', playerTag); } catch (er) {} $('tagInput').value = playerTag; }
   cloudSave(); S.entry = null; flushPending(); renderHs(); lastHud = ''; showTab('home');
+  if (BRES.again) { BRES.again = false; BATTLE_END = null; battleQueueStart(); }
 }
 function flushPending() { if (CLOUD.pending) { const q = CLOUD.pending; CLOUD.pending = null; cloudHall(q.score, q.lv, true); } }
 const HALL_OF = { nachtfalter: 'halloffame', tiefsee: 'halloffame2', supernova: 'halloffame3', buehnenbrand: 'halloffame4', goldrausch: 'halloffame5' };
@@ -5525,7 +5531,13 @@ canvas.addEventListener('pointerdown', e => {
 const up = e => { const v = ptr.get(e.pointerId); ptr.delete(e.pointerId); if (v === 'plunger') plunger(false); else if (v !== undefined) press(v, false); };
 canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
 const btn = (id, fn) => $(id).addEventListener('click', e => { e.currentTarget.blur(); fn(); });
-btn('newGame', newGame);
+let newAskT = 0;
+btn('newGame', () => {
+  if (BATTLE && BATTLE.running && !S.over) {
+    if (performance.now() - newAskT > 3000) { newAskT = performance.now(); say('NOCHMAL TIPPEN = BATTLE AUFGEBEN', 2.6, true); return; }
+  }
+  newAskT = 0; newGame();
+});
 $('liveEnd').onclick = liveEndView;
 $('menuX').onclick = () => closeMenu();
 $('lrOk').onclick = () => { $('liveResult').hidden = true; };
