@@ -212,6 +212,38 @@ h3.sec { margin: 22px 0 10px; font-size: .78rem; letter-spacing: .16em; text-tra
 .rank li.top1 .pts { color: var(--amber); }
 .rank li.me { border-color: color-mix(in srgb, var(--teal) 70%, var(--line)); background: color-mix(in srgb, var(--teal) 10%, transparent); }
 .empty { padding: 18px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 12px; margin: 0; }
+.rank li.click { cursor: pointer; transition: border-color .15s, background .15s; }
+.rank li.click:hover, .rank li.click:focus-visible { border-color: var(--amber); background: color-mix(in srgb, var(--amber) 8%, transparent); outline: none; }
+.rank li.click .pts::after { content: '›'; margin-left: 10px; color: var(--muted); font-family: var(--ui); }
+/* ---------- Spielerprofil ---------- */
+.pview { position: fixed; inset: 0; z-index: 24; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top)) 16px max(16px, var(--sab, env(safe-area-inset-bottom))); background: rgba(5,2,12,.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.pview[hidden] { display: none; }
+.pv-card { position: relative; width: min(640px, 100%); max-height: 100%; overflow: auto; box-sizing: border-box; border: 1px solid var(--line); border-radius: 20px; padding: 22px 20px 20px; background: radial-gradient(120% 40% at 50% 0%, color-mix(in srgb, var(--glow, var(--teal)) 20%, transparent), transparent 70%), linear-gradient(180deg, var(--card1), var(--card2)); box-shadow: 0 30px 80px rgba(0,0,0,.6); animation: toastIn .25s ease-out; }
+.pv-x { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; padding: 0; border-radius: 50%; font-size: 1.1rem; display: grid; place-items: center; }
+.pv-head { display: flex; align-items: center; gap: 14px; padding-right: 44px; }
+.pv-av { flex: none; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-size: 1.7rem; color: #1a0e2b; background: linear-gradient(135deg, var(--amber), var(--coral)); box-shadow: 0 0 26px -6px var(--amber); }
+.pv-head h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 1.5rem; overflow-wrap: anywhere; }
+.pv-seen { margin: 3px 0 0; color: var(--muted); font-size: .98rem; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.pv-seen.on { color: #7dffa8; }
+.pv-seen.on::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #3dff7a; box-shadow: 0 0 8px #3dff7a; animation: onlp 2s ease-in-out infinite; }
+.pv-acc { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: #1a0e2b; background: var(--teal); padding: 2px 7px; border-radius: 999px; }
+.pv-card .tiles { margin-top: 16px; }
+.pv-tbl { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .98rem; }
+.pv-tbl th { text-align: right; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; padding: 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.pv-tbl td { text-align: right; padding: 8px 6px; border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); white-space: nowrap; }
+.pv-tbl th:first-child, .pv-tbl td:first-child { text-align: left; }
+.pv-tbl td:first-child { font-weight: 700; }
+.pv-tbl td:first-child i { display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; background: var(--tc); vertical-align: 1px; }
+.pv-tbl td.hs { font-family: var(--display); color: var(--amber); }
+.pv-tbl tr.none td { color: var(--muted); font-weight: 500; }
+.pv-hits { display: flex; flex-wrap: wrap; gap: 6px; }
+.pv-ach { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.pv-ach div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: rgba(255,255,255,.03); }
+.pv-ach div.on { border-color: color-mix(in srgb, var(--amber) 60%, var(--line)); background: color-mix(in srgb, var(--amber) 8%, transparent); }
+.pv-ach b { display: block; font-size: .95rem; color: var(--muted); }
+.pv-ach div.on b { color: var(--amber); }
+.pv-ach small { color: var(--muted); font-size: .8rem; }
+@media (max-width: 560px) { .pv-tbl .opt { display: none; } .pv-card { padding: 18px 14px 16px; } .pv-tbl { font-size: .9rem; } .pv-tbl th, .pv-tbl td { padding-left: 4px; padding-right: 4px; } .pv-tbl th { letter-spacing: .02em; font-size: .62rem; } .pv-tbl td.hs { font-family: var(--ui); font-weight: 700; font-size: 1rem; } .pv-tbl td:first-child i { margin-right: 5px; } }
 .tablecard { position: relative; overflow: hidden; padding: 14px 14px 12px 18px; min-height: 92px; justify-content: flex-start; }
 .tablecard i { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--tc); }
 .tablecard em { position: absolute; top: 10px; right: 10px; font-style: normal; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: #1a0e2b; background: var(--amber); padding: 2px 7px; border-radius: 999px; }
@@ -582,6 +614,7 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
   <div class="bpop" id="bpop" hidden></div>
   <div class="bvs" id="bvs" hidden></div>
   <div class="bres" id="bres" hidden></div>
+  <div class="pview" id="pview" hidden></div>
   <div id="msg"></div>
   <div class="livepill" id="livePill" hidden></div>
   <div class="liveresult" id="liveResult" hidden><small>Endergebnis</small><b id="lrWho"></b><div class="lrscore" id="lrScore"></div><small id="lrInfo"></small><div class="lrbtns"><button id="lrOk" class="btn-primary">Weiter zuschauen</button><button id="lrBack">Zur Liste</button></div></div>
@@ -2209,14 +2242,20 @@ const PROFILE_DOC = T5 ? 'profile-goldrausch' : T2 ? 'profile-tiefsee' : T3 ? 'p
 const ONLINE = { url: 'https://xbfjsbmfxathxhshukxt.supabase.co', key: 'sb_publishable_bcU-wtswU51cb5QKVKDSsQ__9H5_NZv' };
 const CLOUD = { db: null, uid: null, ready: false, hall: [], canWrite: true, hallOn: false, web: false };
 function webHeaders(extra) { return Object.assign({ apikey: ONLINE.key, 'Content-Type': 'application/json' }, ONLINE.key.startsWith('sb_') ? {} : { Authorization: 'Bearer ' + ONLINE.key }, extra || {}); }
-function cleanHall(rows) { return rows.map(v => ({ id: String(v.player || v.id || ''), n: cleanName(v.n) || '???', s: Math.max(0, Math.floor(+v.s || 0)), lv: Math.max(1, Math.floor(+v.lv || 1)) })); }
+function cleanHall(rows) { return rows.map(v => ({ id: String(v.player || v.id || ''), n: cleanName(v.n) || '???', s: Math.max(0, Math.floor(+v.s || 0)), lv: Math.max(1, Math.floor(+v.lv || 1)), at: v.at || 0 })); }
+let HALL_AT = true; // Alltime-Ansicht mit Zeitpunkt (braucht das neue SQL); sonst ohne
+async function hallFetch(hall) {
+  const u = sel => ONLINE.url + '/rest/v1/bestenliste?select=' + sel + '&tbl=eq.' + hall + '&order=s.desc&limit=20';
+  if (HALL_AT) { const r = await fetch(u('player,n,s,lv,at'), { headers: webHeaders() }); if (r.ok) return cleanHall(await r.json()); if (r.status !== 400) return null; HALL_AT = false; }
+  const r = await fetch(u('player,n,s,lv'), { headers: webHeaders() }); return r.ok ? cleanHall(await r.json()) : null;
+}
 let webBusy = false, webLast = 0;
 async function webLoad(force) {
   if (!CLOUD.web || webBusy || (!force && Date.now() - webLast < 15000)) return;
   webBusy = true; webLast = Date.now();
   try {
-    const r = await fetch(ONLINE.url + '/rest/v1/bestenliste?select=player,n,s,lv&tbl=eq.' + HALL + '&order=s.desc&limit=20', { headers: webHeaders() });
-    if (r.ok) { CLOUD.hall = cleanHall(await r.json()); CLOUD.hallOn = true; onlineBest = CLOUD.hall[0]?.s || 0; lastHud = ''; if (menuOpen() && menuTab === 'hs') renderHs(); }
+    const rows = await hallFetch(HALL);
+    if (rows) { CLOUD.hall = rows; CLOUD.hallOn = true; onlineBest = CLOUD.hall[0]?.s || 0; lastHud = ''; if (menuOpen() && menuTab === 'hs') renderHs(); }
   } catch (e) {}
   webBusy = false;
 }
@@ -2224,7 +2263,7 @@ function webInit() {
   if (!ONLINE.url || !ONLINE.key || CLOUD.ready) return;
   let id = ''; try { id = localStorage.getItem('nachtfalter-uid') || ''; } catch (e) {}
   if (!/^[0-9a-f-]{36}$/.test(id)) { id = crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, () => (Math.random() * 16 | 0).toString(16)); try { localStorage.setItem('nachtfalter-uid', id); } catch (e) {} }
-  CLOUD.uid = id; CLOUD.web = true; webLoad(true);
+  CLOUD.uid = id; CLOUD.web = true; webLoad(true); setTimeout(() => profileSave(true), 3000);
 }
 function cloudNote() { return CLOUD.ready ? '<p class="cloud">☁ Statistik und Bestenliste sind in deinem Claude-Konto gesichert und auf allen deinen Geräten gleich.</p>' : ''; }
 // ---------- Live: laufende Spiele in einer Liste, andere schauen zu (Supabase Realtime, Broadcast) ----------
@@ -2524,11 +2563,11 @@ function cloudHall(score, lv, now) {
   // Kommt gleich die Namenseingabe, erst danach eintragen (mit dem neuen Namen)
   if (!now && score > 0 && S.score > (hiscores[4]?.s || 0)) { CLOUD.pending = { score, lv }; return; }
   if (CLOUD.web && score > 0) {
-    const mine = CLOUD.hall.find(h => h.id === CLOUD.uid);
-    if (mine && mine.s >= score) return;
+    const mine = CLOUD.hall.find(h => h.id === CLOUD.uid), myDay = dayLast && !dayErr ? (dayRows.find(h => h.id === CLOUD.uid) || { s: 0 }) : null;
+    if (mine && mine.s >= score && myDay && myDay.s >= score) return;
     const send = n => fetch(ONLINE.url + '/rest/v1/scores', { method: 'POST', headers: webHeaders({ Prefer: 'return=minimal' }), body: JSON.stringify({ player: CLOUD.uid, tbl: HALL, n, s: Math.min(99999999, Math.floor(score)), lv: Math.min(99, Math.max(1, lv | 0)) }) });
     const full = cleanName(playerTag) || '???', short = full.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3) || '???';
-    send(full).then(r => r.status === 400 && full !== short ? send(short) : r).then(() => { webLoad(true); webLoadDay(true); }).catch(() => {});
+    send(full).then(r => r.status === 400 && full !== short ? send(short) : r).then(() => { webLoad(true); webLoadDay(true); webLoadWeek(true); }).catch(() => {});
     return;
   }
   if (!CLOUD.ready || !CLOUD.canWrite || score <= 0) return;
@@ -2651,7 +2690,7 @@ function dailyCard() {
   const st = dailyState(), v = Math.min(st.task.n, menuState() === 'start' ? 0 : dailyValue(st.task.key));
   return `<div class="daily"><span>Tagesaufgabe: <b>${esc(st.task.text)}</b></span>${st.done ? '<span class="done">✓ geschafft</span>' : `<span class="meter"><i style="width:${100 * v / st.task.n}%"></i></span>`}<span>Serie: <b>${st.streak}</b> ${st.streak === 1 ? 'Tag' : 'Tage'}</span></div>`;
 }
-function saveLife() { try { localStorage.setItem(KEY + '-stats', JSON.stringify(LIFE)); } catch (e) {} cloudSave(); }
+function saveLife() { try { localStorage.setItem(KEY + '-stats', JSON.stringify(LIFE)); } catch (e) {} cloudSave(); if (typeof profileSave === 'function') profileSave(); }
 function finishGame() {
   const g = Object.assign({}, G, { score: S.score, dur: Math.max(1, S.time - G.t0), date: Date.now() });
   lastGame = g; overView = true;
@@ -3267,8 +3306,8 @@ function entryOk(fixed) {
   const name = cleanName(fixed || ($('entName') ? $('entName').value : playerTag)) || '???';
   if ($('entName')) $('entName').blur();
   hiscores.forEach(x => delete x.fresh);
-  hiscores.push({ n: name, s: S.score, fresh: true }); hiscores.sort((a, b) => b.s - a.s); hiscores = hiscores.slice(0, 5);
-  try { localStorage.setItem(KEY + '-hs', JSON.stringify(hiscores.map(({ n, s }) => ({ n, s })))); } catch (er) {}
+  hiscores.push({ n: name, s: S.score, d: Date.now(), fresh: true }); hiscores.sort((a, b) => b.s - a.s); hiscores = hiscores.slice(0, 5);
+  try { localStorage.setItem(KEY + '-hs', JSON.stringify(hiscores.map(({ n, s, d }) => d ? { n, s, d } : { n, s }))); } catch (er) {}
   if (name !== '???') { playerTag = name; try { localStorage.setItem('nachtfalter-tag', playerTag); } catch (er) {} $('tagInput').value = playerTag; }
   cloudSave(); S.entry = null; flushPending(); renderHs(); lastHud = ''; showTab('home');
   if (BRES.again) { BRES.again = false; BATTLE_END = null; overView = false; showTab('home'); battleQueueStart(); }
@@ -3277,11 +3316,13 @@ function flushPending() { if (CLOUD.pending) { const q = CLOUD.pending; CLOUD.pe
 const HALL_OF = { nachtfalter: 'halloffame', tiefsee: 'halloffame2', jaguar: 'halloffame3', buehnenbrand: 'halloffame4', goldrausch: 'halloffame5' };
 let hsTbl = TABLE_ID;
 const HS_OTHER = {};   // Bestenlisten anderer Tische: { all, allOk, day, dayOk, dayErr, tAll, tDay, busy, sub }
-function hsOther(t) { return HS_OTHER[t] || (HS_OTHER[t] = { all: [], allOk: false, day: [], dayOk: false, dayErr: false, tAll: 0, tDay: 0 }); }
+function hsOther(t) { return HS_OTHER[t] || (HS_OTHER[t] = { all: [], allOk: false, day: [], dayOk: false, dayErr: false, week: [], weekOk: false, weekErr: false, tAll: 0, tDay: 0, tWeek: 0 }); }
 function dayUrl(hall) { const d0 = new Date(); d0.setHours(0, 0, 0, 0); return ONLINE.url + '/rest/v1/scores?select=player,n,s,lv,at&tbl=eq.' + hall + '&at=gte.' + encodeURIComponent(d0.toISOString()) + '&order=s.desc&limit=300'; }
+function weekStart() { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d; }
+function weekUrl(hall) { return ONLINE.url + '/rest/v1/scores?select=player,n,s,lv,at&tbl=eq.' + hall + '&at=gte.' + encodeURIComponent(weekStart().toISOString()) + '&order=s.desc&limit=600'; }
 function dayPick(rows, hallRows) { const seen = new Set(), names = new Map(hallRows.map(h => [h.id, h.n])); return cleanHall(rows.filter(v => { const k = String(v.player); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 20)).map(h => Object.assign(h, { n: names.get(h.id) || h.n })); }
 async function loadOther(t, what, force) {
-  const o = hsOther(t), hall = HALL_OF[t], key = what === 'day' ? 'tDay' : 'tAll';
+  const o = hsOther(t), hall = HALL_OF[t], key = what === 'day' ? 'tDay' : what === 'week' ? 'tWeek' : 'tAll';
   if (CLOUD.ready && CLOUD.db && what === 'all') {   // Claude-Artefakt: einmal abonnieren
     if (o.sub) return; o.sub = true;
     try { CLOUD.db.collection(hall).orderBy('s', 'desc').limit(20).onSnapshot(q => { o.all = q.docs.map(x => { const v = x.data() || {}; return { id: x.id, n: cleanName(v.n) || '???', s: Math.max(0, Math.floor(+v.s || 0)), lv: Math.max(1, Math.floor(+v.lv || 1)) }; }); o.allOk = true; if (menuOpen() && menuTab === 'hs' && hsTbl === t) renderHs(); }, () => {}); } catch (e) {}
@@ -3291,18 +3332,27 @@ async function loadOther(t, what, force) {
   o['busy' + what] = true; o[key] = Date.now();
   try {
     if (what === 'all') {
-      const r = await fetch(ONLINE.url + '/rest/v1/bestenliste?select=player,n,s,lv&tbl=eq.' + hall + '&order=s.desc&limit=20', { headers: webHeaders() });
-      if (r.ok) { o.all = cleanHall(await r.json()); o.allOk = true; }
+      const rows = await hallFetch(hall);
+      if (rows) { o.all = rows; o.allOk = true; }
     } else {
-      const r = await fetch(dayUrl(hall), { headers: webHeaders() });
-      if (r.ok) { o.day = dayPick(await r.json(), o.all); o.dayOk = true; o.dayErr = false; } else o.dayErr = true;
+      const r = await fetch(what === 'week' ? weekUrl(hall) : dayUrl(hall), { headers: webHeaders() });
+      if (r.ok) { o[what] = dayPick(await r.json(), o.all); o[what + 'Ok'] = true; o[what + 'Err'] = false; } else o[what + 'Err'] = true;
     }
-  } catch (e) { if (what === 'day') o.dayErr = true; }
+  } catch (e) { if (what !== 'all') o[what + 'Err'] = true; }
   o['busy' + what] = false;
   if (menuOpen() && menuTab === 'hs' && hsTbl === t) renderHs();
 }
 function otherDevice(t) { try { const st = JSON.parse(localStorage.getItem(t + '-hs') || 'null'); if (Array.isArray(st)) return st.filter(x => x && typeof x.s === 'number' && !DEFAULT_HS.some(([n, v]) => n === x.n && v === x.s)).slice(0, 5); } catch (e) {} return []; }
 let hsView = 'today', dayRows = [], dayBusy = false, dayLast = 0, dayErr = false;
+let weekRows = [], weekBusy = false, weekLast = 0, weekErr = false;
+async function webLoadWeek(force) {
+  if (!CLOUD.web || weekBusy || (!force && Date.now() - weekLast < 15000)) return;
+  weekBusy = true; weekLast = Date.now();
+  try { const r = await fetch(weekUrl(HALL), { headers: webHeaders() }); if (r.ok) { weekRows = dayPick(await r.json(), CLOUD.hall); weekErr = false; } else weekErr = true; } catch (e) { weekErr = true; }
+  weekBusy = false;
+  if (menuOpen() && menuTab === 'hs') renderHs();
+}
+function whenTxt(at) { const d = new Date(typeof at === 'number' ? at : String(at)); if (!at || isNaN(d)) return ''; return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: '2-digit' }) + ', ' + d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr'; }
 async function webLoadDay(force) {
   if (!CLOUD.web || dayBusy || (!force && Date.now() - dayLast < 15000)) return;
   dayBusy = true; dayLast = Date.now();
@@ -3318,21 +3368,24 @@ async function webLoadDay(force) {
 }
 function rankList(rows, meId, empty) {
   if (!rows.length) return `<p class="empty">${empty}</p>`;
-  return '<ol class="rank">' + rows.map((h, i) => `<li class="${i < 3 ? 'top top' + (i + 1) : ''}${meId && h.id === meId ? ' me' : ''}${h.fresh ? ' me' : ''}"><span class="pos">${i + 1}</span><span class="who"><b>${esc(h.n)}</b>${meId && h.id === meId ? '<em>du</em>' : ''}${h.lv ? `<small>Level ${h.lv}</small>` : ''}</span><span class="pts">${fmt(h.s)}</span></li>`).join('') + '</ol>';
+  const can = CLOUD.web && PROF.ok !== false;
+  return '<ol class="rank">' + rows.map((h, i) => `<li class="${i < 3 ? 'top top' + (i + 1) : ''}${meId && h.id === meId ? ' me' : ''}${h.fresh ? ' me' : ''}${can && /^[0-9a-f-]{36}$/.test(h.id || '') ? ' click" tabindex="0" role="button" data-pid="' + esc(h.id) + '" data-pn="' + esc(h.n) : ''}"><span class="pos">${i + 1}</span><span class="who"><b>${esc(h.n)}</b>${meId && h.id === meId ? '<em>du</em>' : ''}${h.lv || h.at || h.d ? `<small>${[h.lv ? 'Level ' + h.lv : '', whenTxt(h.at || h.d)].filter(Boolean).join(' · ')}</small>` : ''}</span><span class="pts">${fmt(h.s)}</span></li>`).join('') + '</ol>';
 }
 function renderHs() {
   const pane = $('paneHs'); if (!pane) return;
   const views = [];
-  if (CLOUD.web) views.push(['today', 'Heute']);
+  if (CLOUD.web) views.push(['today', 'Heute'], ['week', 'Woche']);
   if (CLOUD.hallOn) views.push(['all', 'Alltime']);
-  views.push(['device', 'Dieses Gerät']);
+  views.push(['device', 'Gerät']);
   const want = hsView; let hsCur = views.some(v => v[0] === want) ? want : views[0][0];
   const here = hsTbl === TABLE_ID, tName = TBL_NAME[hsTbl] || TNAME, o = here ? null : hsOther(hsTbl);
-  if (here) { if (CLOUD.web) { webLoad(); if (hsCur === 'today') webLoadDay(); } }
-  else { if (CLOUD.web || CLOUD.ready) loadOther(hsTbl, 'all'); if (CLOUD.web && hsCur === 'today') loadOther(hsTbl, 'day'); }
-  const titles = { today: 'Bestenliste Heute', all: 'Bestenliste Alltime', device: 'Bestenliste auf diesem Gerät' };
+  if (here) { if (CLOUD.web) { webLoad(); if (hsCur === 'today') webLoadDay(); if (hsCur === 'week') webLoadWeek(); } }
+  else { if (CLOUD.web || CLOUD.ready) loadOther(hsTbl, 'all'); if (CLOUD.web && hsCur === 'today') loadOther(hsTbl, 'day'); if (CLOUD.web && hsCur === 'week') loadOther(hsTbl, 'week'); }
+  const ws = weekStart(), we = new Date(ws); we.setDate(ws.getDate() + 6); const wTxt = ws.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }) + ' – ' + we.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
+  const titles = { week: 'Bestenliste der Woche', today: 'Bestenliste Heute', all: 'Bestenliste Alltime', device: 'Bestenliste auf diesem Gerät' };
   const notes = {
     today: 'Die besten Spiele von heute auf dem Tisch ' + tName + ', ein Eintrag pro Gerät. Um Mitternacht beginnt eine neue Runde.',
+    week: 'Die besten Spiele dieser Woche (Montag bis Sonntag, ' + wTxt + ') auf dem Tisch ' + tName + ', ein Eintrag pro Gerät. Montag um 0 Uhr beginnt eine neue Woche.',
     all: CLOUD.web ? 'Bester Wert pro Gerät seit Beginn, für alle sichtbar.' : 'Bester Wert pro Person, für alle sichtbar, die dieses Spiel öffnen.' + (CLOUD.canWrite ? '' : ' Mit deiner Freigabe kannst du hier nur lesen.'),
     device: CLOUD.ready ? 'Gesichert in deinem Claude-Konto.' : 'Nur in diesem Browser gespeichert.'
   };
@@ -3341,14 +3394,81 @@ function renderHs() {
   const aRows = here ? CLOUD.hall : o.all, aDone = here ? true : o.allOk;
   const meId = CLOUD.uid;
   if (hsCur === 'today') body = dErr && !dRows.length ? '<p class="empty">Die Liste konnte gerade nicht geladen werden.</p>' : rankList(dRows, meId, dDone ? 'Heute hat auf ' + esc(tName) + ' noch niemand gespielt.' : 'Lädt …');
+  else if (hsCur === 'week') { const wRows = here ? weekRows : o.week, wErr = here ? weekErr : o.weekErr, wDone = here ? weekLast && !weekBusy : o.weekOk || o.weekErr;
+    body = wErr && !wRows.length ? '<p class="empty">Die Liste konnte gerade nicht geladen werden.</p>' : rankList(wRows, meId, wDone ? 'Diese Woche hat auf ' + esc(tName) + ' noch niemand gespielt.' : 'Lädt …'); }
   else if (hsCur === 'all') body = rankList(aRows, meId, aDone ? 'Noch keine Einträge auf ' + esc(tName) + '.' : 'Lädt …');
   else body = rankList((here ? hiscores : otherDevice(hsTbl)).map(h => Object.assign({}, h, { lv: 0 })), null, 'Noch keine Spiele auf ' + esc(tName) + ' auf diesem Gerät.');
   const pick = `<div class="tblpick" role="group" aria-label="Tisch wählen">${BTABLES.map(t => `<button data-hst="${t}" class="tc-${t}" aria-pressed="${t === hsTbl}"><i></i>${TBL_NAME[t]}${t === TABLE_ID ? '<small>aktiv</small>' : ''}</button>`).join('')}</div>`;
   pane.innerHTML = `<div class="hs-head"><h2 class="pane-title">${titles[hsCur]}</h2>${views.length > 1 ? `<div class="subtabs inline" role="group" aria-label="Bestenliste wählen">${views.map(([k, l]) => `<button data-hsv="${k}" aria-pressed="${k === hsCur}">${l}</button>`).join('')}</div>` : ''}</div>
     ${pick}<p class="pane-lead">${esc(tName)}${playerTag ? ' · du spielst als <b>' + esc(playerTag) + '</b>' : ' · Namen unter Mehr → Einstellungen festlegen'}</p>${body}<p class="note">${notes[hsCur]}</p>`;
-  pane.querySelectorAll('[data-hsv]').forEach(b => b.onclick = () => { hsView = b.dataset.hsv; if (hsView === 'today') { if (hsTbl === TABLE_ID) webLoadDay(true); else loadOther(hsTbl, 'day', true); } renderHs(); });
+  pane.querySelectorAll('[data-hsv]').forEach(b => b.onclick = () => { hsView = b.dataset.hsv; if (hsView === 'today') { if (hsTbl === TABLE_ID) webLoadDay(true); else loadOther(hsTbl, 'day', true); } if (hsView === 'week') { if (hsTbl === TABLE_ID) webLoadWeek(true); else loadOther(hsTbl, 'week', true); } renderHs(); });
   pane.querySelectorAll('[data-hst]').forEach(b => b.onclick = () => { hsTbl = b.dataset.hst; renderHs(); });
+  pane.querySelectorAll('[data-pid]').forEach(li => { li.onclick = () => profileOpen(li.dataset.pid, li.dataset.pn); li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); li.click(); } }; });
 }
+
+// ---------- Spielerprofile (Supabase-Tabelle "profiles", nur Web-Version) ----------
+const PROF = { ok: null, last: 0, timer: 0, key: '' };
+try { PROF.key = localStorage.getItem('flipper-pkey') || ''; if (!/^[0-9a-f]{32}$/.test(PROF.key)) { PROF.key = [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join(''); localStorage.setItem('flipper-pkey', PROF.key); } } catch (e) {}
+function profileData() {
+  const t = {};
+  for (const tb of BTABLES) {
+    let L = null, hs = [];
+    if (tb === TABLE_ID) { L = LIFE; hs = hiscores; }
+    else { try { L = JSON.parse(localStorage.getItem(tb + '-stats') || 'null'); } catch (e) {} hs = otherDevice(tb); }
+    const best = Math.max(L && L.best || 0, ...hs.map(x => x.s || 0), 0);
+    if (!L || !L.games) { if (best) t[tb] = { g: 0, hs: best }; continue; }
+    const sums = {}; for (const [k] of STAT_KEYS) if (L.sums && L.sums[k]) sums[k] = Math.round(L.sums[k]);
+    t[tb] = { g: L.games | 0, time: Math.round(L.time || 0), total: Math.round(L.total || 0), hs: best, lv: L.levelMax | 0, combo: L.comboMax | 0, last: L.last && L.last.d || 0, sums };
+  }
+  return { v: 1, t, ach: ACH, acc: ACC.name || '', streak: DAILY.streak | 0 };
+}
+function profileSave(soon) {
+  if (!CLOUD.web || !CLOUD.uid || !PROF.key || PROF.ok === false) return;
+  clearTimeout(PROF.timer);
+  PROF.timer = setTimeout(() => {
+    PROF.last = Date.now();
+    rpc('profile_save', { p_player: CLOUD.uid, p_key: PROF.key, p_n: cleanName(playerTag) || ACC.name || '', p_d: profileData() })
+      .then(() => { PROF.ok = true; }).catch(e => { if (e.code === 'NO_SQL') PROF.ok = false; });
+  }, soon ? 300 : 2500);
+}
+setInterval(() => { if (document.visibilityState === 'visible' && Date.now() - PROF.last > 170000) profileSave(true); }, 30000);
+function fmtWhen(iso) {
+  const d = new Date(iso); if (isNaN(d)) return '–';
+  const ago = (Date.now() - d) / 1000;
+  if (ago < 240) return null; // gerade online
+  const day = new Date(d); day.setHours(0, 0, 0, 0); const today = new Date(); today.setHours(0, 0, 0, 0);
+  const diff = Math.round((today - day) / 864e5), hm = d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+  const date = diff === 0 ? 'heute' : diff === 1 ? 'gestern' : d.toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
+  return 'Zuletzt online ' + date + ', ' + hm + ' Uhr' + (ago < 3600 ? ' (vor ' + Math.max(1, Math.round(ago / 60)) + ' min)' : '');
+}
+async function profileOpen(pid, name) {
+  const v = $('pview'); v.hidden = false;
+  const close = () => { v.hidden = true; v.innerHTML = ''; };
+  v.onclick = e => { if (e.target === v) close(); };
+  const shell = inner => { v.innerHTML = `<div class="pv-card" role="dialog" aria-modal="true" aria-label="Profil"><button class="pv-x" id="pvX" aria-label="Schließen">✕</button>${inner}</div>`; $('pvX').onclick = close; };
+  const head = (n, seenHtml) => `<div class="pv-head"><div class="pv-av" aria-hidden="true">${esc((n || '?').slice(0, 1).toUpperCase())}</div><div><h2>${esc(n || '???')}</h2>${seenHtml}</div></div>`;
+  shell(head(name, '<p class="pv-seen">Lädt …</p>'));
+  let p = null;
+  try { p = await rpc('profile_get', { p_player: pid }); } catch (e) { if (e.code === 'NO_SQL') PROF.ok = false; }
+  if (v.hidden) return;
+  if (!p) { shell(head(name, '') + `<p class="empty" style="margin-top:16px">${PROF.ok === false ? 'Profile sind auf dem Server noch nicht eingerichtet.' : 'Für diesen Spieler gibt es noch kein Profil. Es erscheint, sobald er die neue Version des Spiels öffnet.'}</p>`); return; }
+  const d = p.d || {}, T = d.t || {}, w = fmtWhen(p.seen);
+  const seen = w === null ? '<p class="pv-seen on">Gerade online</p>' : `<p class="pv-seen">${esc(w)}</p>`;
+  const nm = cleanName(p.n) || name;
+  let G = 0, TT = 0, BEST = 0, BT = ''; const SUM = {};
+  for (const tb of BTABLES) { const x = T[tb]; if (!x) continue; G += x.g | 0; TT += x.time || 0; if ((x.hs || 0) > BEST) { BEST = x.hs; BT = tb; } for (const k in (x.sums || {})) SUM[k] = (SUM[k] || 0) + (+x.sums[k] || 0); }
+  const achOn = ACHS.filter(([k]) => d.ach && d.ach[k]);
+  let h = head(nm, seen + (d.acc ? `<p class="pv-seen"><span class="pv-acc">Battle-Konto</span> ${esc(d.acc)}</p>` : ''));
+  h += `<div class="tiles">${tile('Spiele gesamt', fmt(G))}${tile('Spielzeit gesamt', G ? fmtTime(TT) : '–', G ? 'Ø ' + fmtTime(TT / G) + ' pro Spiel' : '')}${tile('Bester Score', BEST ? fmt(BEST) : '–', BT ? esc(TBL_NAME[BT]) : '')}${tile('Erfolge', achOn.length + ' / ' + ACHS.length, d.streak > 1 ? d.streak + ' Tage Serie' : '')}</div>`;
+  h += `<h3 class="sec">Tische</h3><div class="table-wrap" style="margin-top:0"><table class="pv-tbl"><thead><tr><th>Tisch</th><th>Highscore</th><th>Spiele</th><th>Spielzeit</th><th class="opt">Ø Punkte</th><th class="opt">Level</th></tr></thead><tbody>`
+    + BTABLES.map(tb => { const x = T[tb]; if (!x || (!x.g && !x.hs)) return `<tr class="none"><td class="tc-${tb}"><i></i>${esc(TBL_NAME[tb])}</td><td>–</td><td>0</td><td>–</td><td class="opt">–</td><td class="opt">–</td></tr>`;
+      return `<tr><td class="tc-${tb}"><i></i>${esc(TBL_NAME[tb])}</td><td class="hs">${x.hs ? fmt(x.hs) : '–'}</td><td>${fmt(x.g || 0)}</td><td>${x.g ? fmtTime(x.time || 0) : '–'}</td><td class="opt">${x.g ? fmt((x.total || 0) / x.g) : '–'}</td><td class="opt">${x.lv || '–'}</td></tr>`; }).join('') + '</tbody></table></div>';
+  const hits = STAT_KEYS.filter(([k]) => SUM[k] > 0).sort((a, b) => SUM[b[0]] - SUM[a[0]]);
+  if (hits.length) h += `<h3 class="sec">Treffer insgesamt</h3><div class="pv-hits">${hits.map(([k, l]) => `<span class="chip">${esc(l)} <b>${fmt(SUM[k])}</b></span>`).join('')}</div>`;
+  h += `<h3 class="sec">Erfolge · ${achOn.length} von ${ACHS.length}</h3><div class="pv-ach">${[...ACHS].sort((a, b) => (d.ach && d.ach[b[0]] ? 1 : 0) - (d.ach && d.ach[a[0]] ? 1 : 0)).map(([k, t, ds]) => { const at = d.ach && d.ach[k]; return `<div class="${at ? 'on' : ''}" title="${esc(ds)}"><b>${esc(t)}</b><small>${at ? new Date(+at).toLocaleDateString('de-DE') : esc(ds)}</small></div>`; }).join('')}</div>`;
+  shell(h);
+}
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('pview').hidden) { e.stopImmediatePropagation(); $('pview').hidden = true; } }, true);
 renderHs();
 
 // =====================================================================
