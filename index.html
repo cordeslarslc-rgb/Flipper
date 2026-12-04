@@ -5358,9 +5358,10 @@ composer.addPass(bloom);
 composer.addPass(new OutputPass());
 // Pro Grafikstufe ein Budget an Bildpunkten: große, hochauflösende Bildschirme (iPad) rechnen nicht mehr als nötig
 const PIX_BUDGET = [0.65e6, 1.2e6, 2.6e6], DPR_CAP = [1, 1.25, 2];
+let pixScale = 1; // schwache Geräte: Auflösung stufenweise weiter senken, damit die Flipper ohne Verzögerung reagieren
 function pixelRatioFor(l, w, h) {
   const dpr = window.devicePixelRatio || 1, want = l === 2 ? Math.max(dpr, 1.25) : dpr;
-  return Math.max(.6, Math.min(want, DPR_CAP[l], Math.sqrt(PIX_BUDGET[l] / Math.max(1, w * h))));
+  return Math.max(l === 0 ? .4 : .6, Math.min(want, DPR_CAP[l], Math.sqrt(PIX_BUDGET[l] * (l === 0 ? pixScale : 1) / Math.max(1, w * h))));
 }
 function resize() {
   const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -5379,6 +5380,7 @@ const touchDevice = /iPad|iPhone|iPod|Android/.test(navigator.userAgent) || (nav
 let qMode = 'auto', qLevel = touchDevice ? 1 : 2;
 try { const q = localStorage.getItem('nachtfalter-gfx'); if (q && q !== 'auto') { qMode = 'fix'; qLevel = +q; } } catch (e) {}
 function applyQuality(l) {
+  if (l > 0) pixScale = 1;
   qLevel = l;
   key.castShadow = l > 0;
   flashLight.visible = l === 2;   // jedes Punktlicht kostet in jedem Bildpunkt Rechenzeit
@@ -5411,6 +5413,7 @@ function watchPerf(dt) {
   if (perfAcc >= 1.5) {
     const fps = perfN / perfAcc; perfAcc = 0; perfN = 0;
     if (fps < 55 && qLevel > 0) { applyQuality(qLevel - 1); perfWait = 1.5; }
+    else if (fps < 48 && qLevel === 0 && pixScale > .2) { pixScale *= .65; resize(); perfWait = 1.5; }
   }
 }
 
@@ -5875,6 +5878,12 @@ if (T5) $('hurryPill').children[2].textContent = 'Goldmine!';
 if (T2) $('hurryPill').children[2].textContent = 'Wal!';
 if (T3) $('hurryPill').children[2].textContent = 'Maul!';
 applyLevel(); serve(false); resize(); applyQuality(qLevel);
+(function swCheck() { // Grafikbeschleunigung aus -> Hinweis, sonst wundert man sich über träge Flipper
+  let name = ''; try { const gl = renderer.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info'); name = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || ''); } catch (e) {}
+  if (!/swiftshader|llvmpipe|softpipe|basic render|software/i.test(name)) return;
+  qMode = 'auto'; applyQuality(0); pixScale = .5; resize();
+  const show = () => { if (!$('acct').hidden) { setTimeout(show, 1000); return; } const t = $('toast'); t.style.zIndex = 31; t.innerHTML = '<span>⚠️</span><span><b>Grafikbeschleunigung ist aus</b><small>Darum reagieren die Flipper träge. Im Browser unter Einstellungen → System → „Grafikbeschleunigung verwenden“ einschalten und neu starten.</small></span>'; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; t.style.zIndex = ''; }, 12000); }; setTimeout(show, 1500);
+})();
 cloudInit();
 liveInit();
 let swMenu = null; try { swMenu = JSON.parse(sessionStorage.getItem('flipper-swmenu') || 'null'); sessionStorage.removeItem('flipper-swmenu'); } catch (e) {}
