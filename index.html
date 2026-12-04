@@ -916,7 +916,7 @@ seg(208, 70, 208, 114, { e: 0.3, kind: 'post' });
 if (T2 || T3 || T5 || T6) seg(20, 332, 47, 359, { e: 0.3, h: 0.7 }); else seg(20, 330, 60, 380, { e: 0.3, h: 0.7 });
 { seg(356, 316, 338, 343, { e: 0.3, h: 0.7 }); seg(346, 331, 322, 341, { e: 0.2, h: 0.4 });   // Kugel rollt vom Flipper-Gelenk ab, statt darauf liegen zu bleiben
 seg(356, 345, 340, 358, { e: 0.3, h: 0.7 }); }   // schließt die Lücke hinter dem oberen Flipper
-const targets = [150, 185, 220].map((x, i) => { const y = T3 && i === 1 ? 351 : 365; return seg(x - 12, y, x + 12, y, { kind: 'target', e: 0.4 }); });   // Jaguar: Pfeilform
+const targets = (T6 ? [128, 154, 226] : [150, 185, 220]).map((x, i) => { const y = T3 && i === 1 ? 351 : 365; return seg(x - 12, y, x + 12, y, { kind: 'target', e: 0.4 }); });   // Jaguar: Pfeilform
 const LETTERS = T6 ? 'BESTIE' : T5 ? 'WANTED' : T2 ? 'KRAKEN' : T3 ? 'JAGUAR' : T4 ? 'ZUGABE' : 'FALTER';
 const STX = T3 ? [150, 220] : [20, 356], STY = T3 ? [155, 172, 189] : [362, 382, 402];   // Jaguar: Buchstaben an den Tempelwänden
 const standups = STY.map((y, i) => seg(STX[0], y, STX[0], y + 16, { kind: 'standup', e: .35, id: i }))
@@ -955,8 +955,9 @@ let BANDIT = null;
 const TNT = { x: 236, y: 160, r: 10 }, TRAIN_Y = 300;
 const CACTI = T5 ? [[170, 205], [112, 268], [272, 258], [228, 212]].map(([x, y]) => ({ x, y, r: 7, hit: 0, cool: 0 })) : [];
 // Behemoth: fünf Hochhäuser (je 4 Treffer) und ein Panzer, der quer übers Feld rollt
-const TOWERS = T6 ? [[218, 160], [256, 192], [210, 206], [250, 238], [208, 252]].map(([x, y], k) => ({ x, y, r: 9, k, hit: 0, cool: 0, fall: 0 })) : [];
+const TOWERS = T6 ? [[228, 148], [264, 172], [232, 198], [270, 222], [238, 248]].map(([x, y], k) => ({ x, y, r: 9, k, hit: 0, cool: 0, fall: 0 })) : [];
 const TANK_Y = 306;
+if (T6) { const g = { kind: 'post', e: .35, h: .8 }; seg(166, 262, 166, 292, g); seg(204, 262, 204, 292, g); seg(166, 258, 204, 258, { e: .3, h: .8, oneway: true }); }
 let EXP = null;   // Goldrausch: Abzweig der Minenbahn (Stadt-Express)
 if (T5) {
   const c = { kind: 'case', e: .4, h: 1.5 };
@@ -977,9 +978,9 @@ const CORK_PTS = (() => {
   pts.push([302, 206, 1.9], [316, 246, 1.8], [322, 280, 1.7], [321, 300, .9], [318, 318, 0]);
   return pts;
 })();
-const RAMP = T2 ? CORK_PTS.map(p => [p[0], p[1]]) : T3 ? [[60, 262], [48, 212], [56, 165], [78, 130], [110, 116], [134, 138], [128, 185], [150, 228], [190, 242], [235, 240], [266, 248], [285, 272], [305, 300], [318, 318]] : TK ? [[60, 262], [46, 185], [56, 120], [92, 72], [150, 46], [220, 42], [285, 56], [330, 92], [350, 150], [350, 240], [344, 330], [334, 400], [320, 450], [314, 472]] : [[60, 262], [46, 185], [60, 120], [96, 78], [136, 54], [168, 50], [184, 66]];
-const RAMP_H = T2 ? CORK_PTS.map(p => p[2]) : T3 ? [0, .9, 1.8, 2.5, 2.9, 3.0, 2.9, 2.75, 2.6, 2.4, 2.0, 1.3, .6, 0] : TK ? [0, .9, 1.9, 2.6, 3.0, 3.1, 3.1, 3.0, 2.8, 2.4, 1.8, 1.1, .45, 0] : [0, 0.9, 1.8, 2.2, 1.8, 1.0, 0];
-const RAMP_EXIT = T2 || T3 ? [318, 318] : TK ? [314, 474] : [185, 70], RAMP_BACK = T2 ? [330, 224] : [62, 276], FUN_BACK = T2 ? [62, 276] : [330, 224];
+const RAMP = T6 ? [[185, 286], [185, 240], [184, 190], [182, 140], [176, 100], [150, 70], [110, 58], [72, 72], [48, 110], [40, 160], [40, 220], [42, 280], [52, 326], [66, 350]] : T2 ? CORK_PTS.map(p => [p[0], p[1]]) : T3 ? [[60, 262], [48, 212], [56, 165], [78, 130], [110, 116], [134, 138], [128, 185], [150, 228], [190, 242], [235, 240], [266, 248], [285, 272], [305, 300], [318, 318]] : TK ? [[60, 262], [46, 185], [56, 120], [92, 72], [150, 46], [220, 42], [285, 56], [330, 92], [350, 150], [350, 240], [344, 330], [334, 400], [320, 450], [314, 472]] : [[60, 262], [46, 185], [60, 120], [96, 78], [136, 54], [168, 50], [184, 66]];
+const RAMP_H = T6 ? [0, .9, 1.8, 2.5, 2.9, 3.1, 3.1, 3.0, 2.7, 2.2, 1.6, 1.0, .4, 0] : T2 ? CORK_PTS.map(p => p[2]) : T3 ? [0, .9, 1.8, 2.5, 2.9, 3.0, 2.9, 2.75, 2.6, 2.4, 2.0, 1.3, .6, 0] : TK ? [0, .9, 1.9, 2.6, 3.0, 3.1, 3.1, 3.0, 2.8, 2.4, 1.8, 1.1, .45, 0] : [0, 0.9, 1.8, 2.2, 1.8, 1.0, 0];
+const RAMP_EXIT = T6 ? [70, 348] : T2 || T3 ? [318, 318] : TK ? [314, 474] : [185, 70], RAMP_BACK = T6 ? [185, 300] : T2 ? [330, 224] : [62, 276], FUN_BACK = T2 ? [62, 276] : [330, 224];
 
 const mkFlip = (px, py, side, len, rest, up) => ({ px, py, side, len, rest, up, a: rest, w: 0, held: false });
 const flips = [
@@ -991,15 +992,15 @@ const flips = [
 
 const LEVELS = T6 ? [
   { name: 'Hafen', wall: 0x6dff9e, accent: 0x3ad7ff, bump: 0xff6a3d, floor: ['#1f4a52', '#15333c', '#0a1a20'], bg: 0x061418,
-    bumpers: [[88, 172, 18], [148, 146, 18], [124, 222, 18]], goal: { key: 'ramps', n: 2, text: 'Hochbahnen' } },
+    bumpers: [[90, 160, 17], [136, 134, 16], [118, 206, 16]], goal: { key: 'ramps', n: 2, text: 'Hochbahnen' } },
   { name: 'Innenstadt', wall: 0xffb02e, accent: 0x6dff9e, bump: 0xff3d6a, floor: ['#3a3450', '#25203a', '#120f20'], bg: 0x0c0a18,
-    bumpers: [[88, 172, 18], [148, 146, 18], [124, 222, 18], [160, 196, 11]], goal: { key: 'mb', n: 1, text: 'Multiball' } },
+    bumpers: [[90, 160, 17], [136, 134, 16], [118, 206, 16], [140, 176, 10]], goal: { key: 'mb', n: 1, text: 'Multiball' } },
   { name: 'Kraftwerk', wall: 0x9dff3d, accent: 0xfff04a, bump: 0x3dffd0, floor: ['#28502a', '#1a361c', '#0a180c'], bg: 0x061206,
-    bumpers: [[88, 172, 18, 0, 14, 1.3], [148, 146, 18, 14, 0, 1.1], [124, 222, 18]], goal: { key: 'bumps', n: 25, text: 'Bumper und Hochhäuser' } },
+    bumpers: [[90, 160, 17, 0, 12, 1.3], [136, 134, 16, 10, 0, 1.1], [118, 206, 16]], goal: { key: 'bumps', n: 25, text: 'Bumper und Hochhäuser' } },
   { name: 'Gewitternacht', wall: 0x8ab6ff, accent: 0xe8f0ff, bump: 0xb46dff, floor: ['#1c2a52', '#121c3a', '#070c1e'], bg: 0x050a1a,
-    bumpers: [[88, 172, 17], [148, 146, 17], [124, 222, 17], [160, 196, 11, 12, 0, 1.4]], goal: { key: 'falter', n: 1, text: 'B-E-S-T-I-E' } },
+    bumpers: [[90, 160, 16], [136, 134, 16], [118, 206, 16], [140, 176, 10, 8, 0, 1.4]], goal: { key: 'falter', n: 1, text: 'B-E-S-T-I-E' } },
   { name: 'Endkampf', wall: 0xff5a3d, accent: 0x6dff9e, bump: 0xffd23f, floor: ['#5a1a14', '#3a100c', '#180606'], bg: 0x1a0604,
-    bumpers: [[88, 172, 17], [148, 146, 17], [124, 222, 17], [160, 196, 11], [100, 114, 11]], goal: { key: 'ramps', n: 4, text: 'Hochbahnen' }, aurora: true },
+    bumpers: [[90, 160, 16], [136, 134, 16], [118, 206, 16], [140, 176, 10], [100, 110, 10]], goal: { key: 'ramps', n: 4, text: 'Hochbahnen' }, aurora: true },
 ] : T5 ? [
   { name: 'Staubige Straße', wall: 0xffb347, accent: 0x5fe0d0, bump: 0xff5a36, floor: ['#d98a3d', '#a8552a', '#4a2414'], bg: 0x2a1208,
     bumpers: [[88, 170, 19], [150, 150, 19], [128, 222, 19]], goal: { key: 'ramps', n: 2, text: 'Minenbahnen' } },
@@ -1489,7 +1490,7 @@ function newGame() {
     superLit: false, mode: null, modesDone: [0, 0, 0, 0], combo: { n: 0, t: -9 }, endBonus: 0, multiball: false, wizard: false, saveUntil: 0, hurry: null, hurryCount: 0, depth: 0, diveStage: 0, krakenMB: false, planets: [0, 0, 0, 0, 0, 0, 0, 0], pcount: [], novaMB: false, hype: 0, stageMB: false, kisteN: 0, dives: 0,
     trainX: 200, trainT: 0, trainV: 0, trainDir: 1, trainHits: 0, trainCool: 0, duel: null, duels: 0, tnt: 0, fuse: 0, blast: 0,
     aim: null, qd: null, nug: [], nugN: 0, nugCD: 3, storm: null, wind: 0, stormNext: S.time + 55, shotUntil: 0, tricks: 0, weiche: 0, expN: 0,
-    breath: 0, beamUntil: 0, tw: [4, 4, 4, 4, 4], ruins: 0, ruinMB: false, tankX: 190, tankDir: 1, tankDown: 0, tankHits: 0, tankCool: 0, beams: 0 });
+    breath: 0, beamUntil: 0, tw: [4, 4, 4, 4, 4], ruins: 0, ruinMB: false, tankX: 190, tankDir: 1, tankDown: 0, tankHits: 0, tankCool: 0, beams: 0, orbits: 0 });
   VOLT.pop = 0; VOLT.solo = 0; SHARK.hits = 0; SHIELD.hits = 0; KERN.hits = 0; S.saveMag = 0; S.gateUntil = 0; S.idolLit = 0;
   rollovers.forEach(r => r.lit = false); resetTargets();
   G = newG(); lastGame = null; $('menu').hidden = true; document.documentElement.classList.add('booted'); S.paused = false; hideTip();
@@ -1975,7 +1976,19 @@ function monStep(h) {
   if (S.time < S.tankDown) return;
   const sp = S.multiball ? 46 : 30;
   S.tankX += S.tankDir * sp * h;
-  if (S.tankX > 262) { S.tankX = 262; S.tankDir = -1; } else if (S.tankX < 124) { S.tankX = 124; S.tankDir = 1; }
+  if (S.tankX > 262) { S.tankX = 262; S.tankDir = -1; } else if (S.tankX < 140) { S.tankX = 140; S.tankDir = 1; }
+}
+function orbitCheck(b) {
+  if (b.x < 58 && b.y > 140 && b.y < 240 && b.vy < -300) b.orb = S.time;
+  if (b.orb && b.x > 250 && b.y < 80) {
+    b.orb = 0; if (S.time - (b.orbT || -9) < .5) return;
+    b.orbT = S.time; S.orbits = (S.orbits || 0) + 1; stat('orbits');
+    const p = S.multiball && S.ruinMB ? 15000 : modeIs('ramp') ? 8000 : 4000; add(p); bonus(1000); modeScore(p); combo(); breath(5); progress('lanes');
+    MON.roar = 1; FX.sparks(300, 60, 0x6dff9e, 24); popup(290, 70, '+' + fmt(p * (S.wizard ? 3 : 1)), true, 1.4);
+    say('MONSTER-ORBIT! +' + fmt(p * (S.wizard ? 3 : 1)), 1.6, true); jingle([392, 523, 659], 60);
+    if (S.orbits % 4 === 0) { S.lockLit = true; sayLater('LOCK LEUCHTET', 1700, 1.5); }
+  }
+  if (b.orb && S.time - b.orb > 2.5) b.orb = 0;
 }
 function collideTank(b) {
   if (S.time < S.tankDown) return;
@@ -2224,7 +2237,9 @@ function step(h) {
     if (T5) { collideTrain(b); collideTNT(b); collideCactus(b); if (S.nug.length) nugCheck(b); }
     for (const f of flips) collideFlip(b, f);
 
-    if ((T1 || TK || T3) && b.x > 24 && b.x < 98 && b.y > 245 && b.y < 285 && b.vy < -150) { enterRamp(b); trick('MINENBAHN'); continue; }
+    if (T6 && b.x > 166 && b.x < 204 && b.y > 262 && b.y < 292 && b.vy < -150) { enterRamp(b); continue; }
+    if (T6) orbitCheck(b);
+    if (((T1 && !T6) || TK || T3) && b.x > 24 && b.x < 98 && b.y > 245 && b.y < 285 && b.vy < -150) { enterRamp(b); trick('MINENBAHN'); continue; }
     if (T2) {   // Drehscheibe: zieht die Kugel mit und schleudert sie herum
       const dx = b.x - DISC.x, dy = b.y - DISC.y, d = Math.hypot(dx, dy);
       if (d < DISC.r && d > 1) {
@@ -2341,7 +2356,7 @@ function nudge(d = 0) {
 // ---------- Statistik (nur in diesem Browser gespeichert) ----------
 const STAT_KEYS = [['ramps', 'Rampen'], ['funnels', 'Trichter'], ['saucers', 'Loch-Treffer'], ['bumpers', 'Bumper-Treffer'], ['spins', 'Spinner-Drehungen'],
   ['jackpots', 'Jackpots'], ['supers', 'Super-Jackpots'], ['multiballs', 'Multibälle'], ['modes', 'Modi geschafft'], ['wizards', 'Mondnächte'],
-  ['extraBalls', 'Extra-Kugeln'], ['skills', 'Skill Shots'], ['kickbacks', 'Kickbacks'], ['hurries', 'Hurry-Ups'], ['sharks', 'Hai-Treffer'], ['lifts', 'Wasserfälle'], ['shields', 'Schlangen-Treffer'], ['kerns', 'Idol-Treffer'], ['planets', 'Relikte'], ['novas', 'Tempelschätze'], ['kisten', 'Kisten-Treffer'], ['drums', 'Trommel-Treffer'], ['dives', 'Stagedivings'], ['trains', 'Zug-Treffer'], ['duels', 'Duelle gewonnen'], ['blasts', 'Explosionen'], ['rushes', 'Goldräusche'], ['towerHits', 'Hochhaus-Treffer'], ['towers', 'Hochhäuser zerstört'], ['ruins', 'Trümmerstädte'], ['tanks', 'Panzer-Treffer'], ['beams', 'Atemstrahlen'], ['tilts', 'Tilts']];
+  ['extraBalls', 'Extra-Kugeln'], ['skills', 'Skill Shots'], ['kickbacks', 'Kickbacks'], ['hurries', 'Hurry-Ups'], ['sharks', 'Hai-Treffer'], ['lifts', 'Wasserfälle'], ['shields', 'Schlangen-Treffer'], ['kerns', 'Idol-Treffer'], ['planets', 'Relikte'], ['novas', 'Tempelschätze'], ['kisten', 'Kisten-Treffer'], ['drums', 'Trommel-Treffer'], ['dives', 'Stagedivings'], ['trains', 'Zug-Treffer'], ['duels', 'Duelle gewonnen'], ['blasts', 'Explosionen'], ['rushes', 'Goldräusche'], ['towerHits', 'Hochhaus-Treffer'], ['towers', 'Hochhäuser zerstört'], ['ruins', 'Trümmerstädte'], ['tanks', 'Panzer-Treffer'], ['beams', 'Atemstrahlen'], ['orbits', 'Monster-Orbits'], ['tilts', 'Tilts']];
 const newG = () => { const g = { t0: S.time, levelMax: 1, comboMax: 0 }; STAT_KEYS.forEach(([k]) => g[k] = 0); return g; };
 let G = newG(), lastGame = null, overView = false;
 const emptyLife = () => ({ games: 0, time: 0, total: 0, best: 0, levelMax: 0, comboMax: 0, sums: {}, hist: [], last: null, bestGame: null });
@@ -3772,9 +3787,9 @@ function floorTexture() {
     const foot = (x, y, rot) => { g.save(); g.translate(x, y); g.rotate(rot); g.fillStyle = 'rgba(0,0,0,.42)'; g.beginPath(); g.ellipse(0, 3, 6, 8, 0, 0, 7); g.fill(); for (const tx of [-5, 0, 5]) { g.beginPath(); g.moveTo(tx - 2, -4); g.lineTo(tx, -11); g.lineTo(tx + 2, -4); g.fill(); } g.restore(); };
     for (let k = 0; k < 7; k++) { const u = k / 6; foot(170 + (k % 2 ? 12 : -12) - u * 10, 640 - u * 260, -.1); }
     // Platz der Hochhäuser
-    g.fillStyle = 'rgba(10,20,24,.55)'; g.beginPath(); g.roundRect(194, 142, 80, 128, 10); g.fill(); g.strokeStyle = wall + '66'; g.lineWidth = 1.2; g.stroke();
+    g.fillStyle = 'rgba(10,20,24,.55)'; g.beginPath(); g.roundRect(212, 130, 76, 134, 10); g.fill(); g.strokeStyle = wall + '66'; g.lineWidth = 1.2; g.stroke();
     // Panzerstraße
-    g.fillStyle = 'rgba(30,30,26,.6)'; g.fillRect(112, TANK_Y - 13, 164, 26); g.setLineDash([6, 5]); g.strokeStyle = 'rgba(255,210,80,.55)'; g.lineWidth = 1; g.beginPath(); g.moveTo(114, TANK_Y); g.lineTo(274, TANK_Y); g.stroke(); g.setLineDash([]);
+    g.fillStyle = 'rgba(30,30,26,.6)'; g.fillRect(128, TANK_Y - 13, 148, 26); g.setLineDash([6, 5]); g.strokeStyle = 'rgba(255,210,80,.55)'; g.lineWidth = 1; g.beginPath(); g.moveTo(130, TANK_Y); g.lineTo(274, TANK_Y); g.stroke(); g.setLineDash([]);
   } else if (T3) {
     // Fluss vom Wasserfall-Becken quer übers Feld
     g.lineCap = 'round'; g.lineJoin = 'round';
@@ -3945,10 +3960,10 @@ function floorTexture() {
   label(TNAME.toUpperCase(), 185, 538, 21, 'rgba(243,233,255,.85)');
   for (let i = 1; i <= 5; i++) label('×' + i, 125 + (i - 1) * 30, 511, 10, wall);
   label('MULTIBALL', 185, 395, 11, bump);
-  label(T6 ? 'HOCHBAHN' : T2 ? 'WAL' : T3 ? 'LIANE' : T5 ? 'MINENBAHN' : T4 ? 'DRAHTRAMPE' : 'RAMPE', T2 ? 92 : 62, T2 ? 300 : 312, TK ? 6 : 9, acc);
+  label(T6 ? '' : T2 ? 'WAL' : T3 ? 'LIANE' : T5 ? 'MINENBAHN' : T4 ? 'DRAHTRAMPE' : 'RAMPE', T2 ? 92 : 62, T2 ? 300 : 312, TK ? 6 : 9, acc);
   if (T4) { label('BACKSTAGE', SAUCER.x, SAUCER.y + 26, 6, wall); label('STIMMUNG', 185, 474, 7, '#ffffff'); }
   if (T5) { label('SALOON', SAUCER.x, SAUCER.y - 14, 6, wall); label('GOLDADER', 185, 474, 7, '#ffe9a0'); label('DUELL', 205, 288, 5, bump); label('TNT', TNT.x, TNT.y + 32, 6, '#ff5a3a'); label('DAMPFLOK', 300, TRAIN_Y + 4, 5, acc, -Math.PI / 2); label('EXPRESS', 198, 226, 5, '#ffe9a0'); }
-  if (T6) { label('BUNKER', SAUCER.x, SAUCER.y + 26, 6, wall); label('ATEMSTRAHL', 185, 474, 7, acc); label('PANZER', 108, TANK_Y + 4, 5, bump, -Math.PI / 2); label('INNENSTADT', 232, 284, 6, wall); }
+  if (T6) { label('BUNKER', SAUCER.x, SAUCER.y + 26, 6, wall); label('ATEMSTRAHL', 185, 474, 7, acc); label('PANZER', 128, TANK_Y + 3, 5, bump); label('INNENSTADT', 252, 274, 6, wall); label('HOCHBAHN', 185, 252, 6, acc); label('ORBIT', 34, 250, 6, acc, -Math.PI / 2); }
   if (T3) { label('JAGUAR-MAUL', SAUCER.x, SAUCER.y + 26, 6, wall); label('RELIKTE', 185, 474, 7, acc); label('SCHLANGE', 185, SHIELD.y + 28, 6, '#c8ff8a'); label('TEMPELTOR', 185, 226, 6, wall); }
   label('LOCK', LOCK_POS[0], LOCK_POS[1] + (T4 ? -11 : 16), 6, acc); label('EXTRA', 125, 368, 6, acc);
   (T4 ? [] : T6 ? ['KREB', 'ROCH', 'WURM', 'GOLM'] : T5 ? ['POST', 'MINE', 'GOLD', 'STECK'] : T3 ? ['SCHL', 'LIAN', 'WASS', 'JAGD'] : T2 ? ['BLAS', 'KORK', 'STRÖ', 'KRAK'] : ['BUMP', 'RAMP', 'SPIN', 'F-A-L']).forEach((t, i) => label(t, 146 + i * 26, 352, 5, bump));
