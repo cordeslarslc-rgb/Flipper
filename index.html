@@ -48,6 +48,7 @@ body { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 html[data-table="nachtfalter"] { --ground: #0a0a1e; --panel: rgba(26,24,66,.86); --solid: #17163a; --card1: #1c1a46; --card2: #0b0a22; --line: #34317a; --muted: #a6a6dc; --ink: #eeedff; --glow: #6f7bff; }
 html[data-table="tiefsee"] { --ground: #03121a; --panel: rgba(10,44,58,.86); --solid: #0a2632; --card1: #0d3242; --card2: #04151d; --line: #1f5566; --muted: #8fc0c9; --ink: #e5fbff; --amber: #e8c36e; --teal: #3fe0cf; --coral: #ff7a59; --glow: #2fd3c4; }
 html[data-table="jaguar"] { --ground: #03140b; --panel: rgba(12,40,24,.88); --solid: #0a2414; --card1: #113a22; --card2: #04120a; --line: #2c5c3a; --muted: #a9d6b2; --ink: #f6fff0; --teal: #ffd23f; --coral: #3dff8a; --glow: #ffd23f; }
+html[data-table="wildfang"] { --ground: #0a1a10; --panel: rgba(18,46,30,.86); --solid: #10261a; --card1: #1c4a2c; --card2: #0a1c12; --line: #3a7a4c; --muted: #bfe8b0; --ink: #f6fff0; --amber: #ffcf3a; --coral: #ff6a4a; --teal: #7dff6a; --glow: #b6ff5a; }
 html[data-table="behemoth"] { --ground: #050c0d; --panel: rgba(14,34,32,.86); --solid: #0b1a19; --card1: #12302c; --card2: #061210; --line: #24524a; --muted: #9fd8c4; --ink: #effff8; --amber: #ffb02e; --coral: #ff4a3d; --teal: #6dff9e; --glow: #3dffb0; }
 html[data-table="goldrausch"] { --ground: #160a05; --panel: rgba(60,32,16,.86); --solid: #2c170b; --card1: #3a1f0f; --card2: #170b05; --line: #64391d; --muted: #d6b48f; --ink: #fff3e2; --amber: #ffc24a; --coral: #ff6a3d; --teal: #6fd8c8; --glow: #ff9a3d; }
 html[data-table="buehnenbrand"] { --ground: #120507; --panel: rgba(52,16,22,.86); --solid: #2a0c12; --card1: #35111a; --card2: #13060a; --line: #5a2430; --muted: #d4a3a8; --ink: #fff0ec; --amber: #ffcc33; --coral: #ff3b4a; --teal: #ffb347; --glow: #ff3b4a; }
@@ -143,13 +144,13 @@ button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 @keyframes ldMove { from { transform: translateX(-20%); } to { transform: translateX(170%); } }
 .ld-logo:empty::before { content: 'Nachtfalter'; }
 html[data-table="tiefsee"] .ld-logo:empty::before { content: 'Tiefsee'; } html[data-table="jaguar"] .ld-logo:empty::before { content: 'Jaguar'; }
-html[data-table="buehnenbrand"] .ld-logo:empty::before { content: 'Bühnenbrand'; } html[data-table="goldrausch"] .ld-logo:empty::before { content: 'Goldrausch'; } html[data-table="behemoth"] .ld-logo:empty::before { content: 'Monsterstadt'; }
+html[data-table="buehnenbrand"] .ld-logo:empty::before { content: 'Bühnenbrand'; } html[data-table="goldrausch"] .ld-logo:empty::before { content: 'Goldrausch'; } html[data-table="behemoth"] .ld-logo:empty::before { content: 'Monsterstadt'; } html[data-table="wildfang"] .ld-logo:empty::before { content: 'Wildfang'; }
 .ld-msg { color: var(--muted); font-size: .95rem; max-width: 30em; }
 .settings { display: grid; grid-template-columns: max-content 1fr; gap: 8px 14px; align-items: center; font-size: 1.02rem; }
 .settings small { color: var(--muted); font-size: .9rem; align-self: center; }
 #tagInput { width: 11em; font-family: var(--ui); font-size: 1.05rem; background: rgba(255,255,255,.05); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; }
 #tagInput:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; }
-body.t3 .not3, body.t4 .not4, body:not(.t1) .only1, body:not(.t2) .only2, body:not(.t3) .only3, body:not(.t4) .only4, body:not(.t5) .only5, body.t5 .not5 { display: none !important; }
+body.t3 .not3, body.t4 .not4, body:not(.t1) .only1, body:not(.t2) .only2, body:not(.t3) .only3, body:not(.t4) .only4, body:not(.t5) .only5, body.t5 .not5, body:not(.t7) .only7 { display: none !important; }
 .tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 16px; }
 .tablecard { text-align: left; display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border-radius: 12px; text-transform: none; letter-spacing: 0; }
 .tablecard b { font-family: var(--display); font-weight: 400; font-size: 1.05rem; color: var(--ink); }
@@ -262,7 +263,14 @@ h3.sec { margin: 22px 0 10px; font-size: .78rem; letter-spacing: .16em; text-tra
 .tablecard { position: relative; overflow: hidden; padding: 14px 14px 12px 18px; min-height: 92px; justify-content: flex-start; }
 .tablecard i { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--tc); }
 .tablecard em { position: absolute; top: 10px; right: 10px; font-style: normal; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: #1a0e2b; background: var(--amber); padding: 2px 7px; border-radius: 999px; }
-.tc-goldrausch { --tc: linear-gradient(#ffd23f, #c4562e); } .tc-behemoth { --tc: linear-gradient(#6dff9e, #ff4a3d); } .tc-nachtfalter { --tc: linear-gradient(#c77dff, #36e2d4); } .tc-tiefsee { --tc: linear-gradient(#2fd3c4, #1a6fb0); } .tc-jaguar { --tc: linear-gradient(#ffd23f, #1f9e5a); } .tc-buehnenbrand { --tc: linear-gradient(#ffd23f, #ff3b4a); }
+.tc-goldrausch { --tc: linear-gradient(#ffd23f, #c4562e); } .tc-behemoth { --tc: linear-gradient(#6dff9e, #ff4a3d); } .tc-wildfang { --tc: linear-gradient(#ffcf3a, #3ac25a); }
+.dex { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.dex .dx { position: relative; padding: 8px 8px 8px 30px; border-radius: 10px; border: 1px solid var(--line); background: var(--card2); min-width: 0; }
+.dex .dx i { position: absolute; left: 9px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: #333; }
+.dex .dx.on i { background: var(--c); box-shadow: 0 0 10px var(--c); }
+.dex .dx b { display: block; font-size: .92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dex .dx small { color: var(--muted); font-size: .78rem; }
+.dex .dx:not(.on) b { color: var(--muted); } .tc-nachtfalter { --tc: linear-gradient(#c77dff, #36e2d4); } .tc-tiefsee { --tc: linear-gradient(#2fd3c4, #1a6fb0); } .tc-jaguar { --tc: linear-gradient(#ffd23f, #1f9e5a); } .tc-buehnenbrand { --tc: linear-gradient(#ffd23f, #ff3b4a); }
 .tables { margin-top: 0; }
 .tiles { margin-top: 0; }
 .menu-foot { padding: 12px 20px; }
@@ -587,7 +595,7 @@ html.booted .menu:not([hidden]) .menu-card, html.booted .acct:not([hidden]) .acc
 <body>
 <script>
 // Tisch-Farben sofort setzen, bevor irgendetwas gezeichnet wird (kein Aufblitzen des alten Tischs beim Wechsel)
-(function () { var t = 'nachtfalter'; try { var v = localStorage.getItem('flipper-table'); if (['tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth'].indexOf(v) >= 0) t = v; } catch (e) {} document.documentElement.dataset.table = t; })();
+(function () { var t = 'nachtfalter'; try { var v = localStorage.getItem('flipper-table'); if (['tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang'].indexOf(v) >= 0) t = v; } catch (e) {} document.documentElement.dataset.table = t; })();
 // iPhone/iPad als App vom Home-Bildschirm: iOS rechnet die Höhe um die Statusleiste zu kurz, unten bleibt ein Streifen frei
 window.__fixH = function () {
   var app = document.getElementById('app'); if (!app) return;
@@ -700,6 +708,11 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
         <dt class="only5">Weiche und Stadt-Express</dt><dd class="only5">Ganz oben auf der Minenbahn sitzt eine Weiche mit Formsignal. Steht sie auf Grün, biegt die Lore ab und saust über eine Fachwerkbrücke mitten durch die Stadt nach unten, direkt vor Bandit und Dampflok: 5.000 Punkte (im Multiball 15.000) und danach 2 Sekunden Zeit für einen Meisterschuss. Die Weiche stellst du selbst: Flipper-Taste drücken, während die Lore bergauf fährt. Jeder dritte Treffer auf die Dampflok stellt sie ebenfalls auf Express.</dd>
         <dt class="only5">Kaktusfeld</dt><dd class="only5">Vier stachelige Kakteen stehen mitten im Feld und lenken die Kugel unberechenbar ab. Jeder Treffer 250 Punkte und zählt als Kaktus-Treffer.</dd>
         <dt class="only5">Hilfssheriff-Flipper</dt><dd class="only5">Ein dritter Flipper links an der Seite (linke Taste). Von hier aus erreichst du Dampflok, Bandit, Goldmine und die Minenbahn aus nächster Nähe.</dd>
+        <dt class="only7">Wilde Wesen</dt><dd class="only7">In den Wackelbüschen raschelt es: Nach einigen Treffern, oder wenn die Weichenbahn dich in einen leeren Lebensraum bringt, erscheint ein wildes Wesen auf dem Felsen. Du hast 30 Sekunden, um es zu fangen.</dd>
+        <dt class="only7">Fangen</dt><dd class="only7">Jede Runde durch die Fangspirale, ein Sprung in den Beerenkorb, ein Magnet-Wurf oder ein Lockruf aus dem passenden Lebensraum zählt eine Fang-Stufe. Bei 3 von 3 ist das Wesen gefangen. Fängst du ein Wesen erneut, entwickelt es sich weiter, bis Stufe 3.</dd>
+        <dt class="only7">Weichenbahn</dt><dd class="only7">Eingang links. Oben teilt sich die Bahn in Wald, See und Vulkan, die Weiche wechselt alle paar Sekunden – die leuchtende Lampe am Eingang zeigt, wohin es gerade geht. Der Vulkan schluckt die Kugel, bricht aus und schaltet den Magnet an.</dd>
+        <dt class="only7">Magnet und Schanze</dt><dd class="only7">Leuchtet der Magnet in der Mitte, packt er die Kugel und wirft sie quer über den Tisch. Ein kräftiger Schuss über die Sprungschanze links unten fliegt über den Bach in den Beerenkorb.</dd>
+        <dt class="only7">Entwickeln und Arena</dt><dd class="only7">Alle drei Fallziele entwickeln das zuletzt gefangene Wesen. Jedes dritte gefangene Wesen startet das Arena-Duell mit 3 Kugeln, dort zählt die Fangspirale als Jackpot. Das Fangfieber füllt sich mit allem, was du triffst: Bei 100 % zählt 25 Sekunden lang alles doppelt.</dd>
         <dt class="only5">Minenbahn</dt><dd class="only5">Eingang links, blinkender Pfeil. Die Kugel springt in die Lore und fährt auf Holzschienen quer über den Tisch bis in die rechte Inlane. 1.500 Punkte, im Multiball Jackpot. Zu schwache Schüsse rollen zurück.</dd>
         <dt class="only5">Goldmine</dt><dd class="only5">Rechts durch den Spinner nach oben in den Stollen. 5.000 Punkte, danach saust die Kugel durch die Goldwasch-Rinne zum oberen rechten Flipper. Jede zweite Fahrt holt einen Banditen in die Stadt, jede dritte gibt eine Goldader (Bonus ×). Hier holst du den Hurry-Up ab.</dd>
         <dt class="only5">Schnellziehen</dt><dd class="only5">Bei jeder zweiten Fahrt in die Goldmine bleibt die Kugel im Stollen und der Bandit steht dir gegenüber. Warte auf „ZIEH!“ und drück dann so schnell wie möglich einen Flipper-Knopf. Je schneller, desto mehr: bis 50.000 Punkte, die Reaktionszeit steht auf dem Display. Zu früh oder zu langsam: Der Bandit flieht und du musst ihn mit der Kugel treffen.</dd>
@@ -755,7 +768,7 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
         <section class="pane" data-pane="settings" hidden><h2 class="pane-title">Einstellungen</h2>
       <div class="settings">
         <span>Tisch</span>
-        <div class="seg" role="group" aria-label="Tisch"><button data-tbl="nachtfalter">Nachtfalter</button><button data-tbl="tiefsee">Tiefsee</button><button data-tbl="jaguar">Jaguar</button><button data-tbl="buehnenbrand">Bühnenbrand</button><button data-tbl="goldrausch">Goldrausch</button><button data-tbl="behemoth">Monsterstadt</button></div>
+        <div class="seg" role="group" aria-label="Tisch"><button data-tbl="nachtfalter">Nachtfalter</button><button data-tbl="tiefsee">Tiefsee</button><button data-tbl="jaguar">Jaguar</button><button data-tbl="buehnenbrand">Bühnenbrand</button><button data-tbl="goldrausch">Goldrausch</button><button data-tbl="behemoth">Monsterstadt</button><button data-tbl="wildfang">Wildfang</button></div>
         <span>Grafik</span>
         <div class="seg" role="group" aria-label="Grafik">
           <button data-gfx="auto" aria-pressed="true">Auto</button><button data-gfx="2">Hoch</button><button data-gfx="1">Mittel</button><button data-gfx="0">Niedrig</button>
@@ -816,14 +829,14 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
     if (localStorage.getItem('kugelblitz-reset') === '1') return;
     var keep = ['flipper-table', 'flipper-premium', 'nachtfalter-sound', 'nachtfalter-music', 'nachtfalter-gfx', 'nachtfalter-fps', 'nachtfalter-vib', 'nachtfalter-cam', 'nachtfalter-liveshare', 'nachtfalter-live'];
     var del = [];
-    for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (keep.indexOf(k) < 0 && /^(nachtfalter|tiefsee|supernova|jaguar|buehnenbrand|goldrausch|behemoth|flipper)(-|$)/.test(k)) del.push(k); }
+    for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (keep.indexOf(k) < 0 && /^(nachtfalter|tiefsee|supernova|jaguar|buehnenbrand|goldrausch|behemoth|wildfang|flipper)(-|$)/.test(k)) del.push(k); }
     del.forEach(function (k) { localStorage.removeItem(k); });
     try { sessionStorage.clear(); } catch (e) {}
     localStorage.setItem('kugelblitz-reset', '1');
   } catch (e) {}
 })();
 (function () {
-  var N = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', jaguar: 'Jaguar', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch', behemoth: 'Monsterstadt' }, t = 'nachtfalter';
+  var N = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', jaguar: 'Jaguar', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch', behemoth: 'Monsterstadt', wildfang: 'Wildfang' }, t = 'nachtfalter';
   try { if (N[localStorage.getItem('flipper-table')]) t = localStorage.getItem('flipper-table'); } catch (e) {}
   document.documentElement.dataset.table = t; document.getElementById('ldName').textContent = N[t];
 })();
@@ -864,21 +877,21 @@ import { mergeGeometries } from './vendor/three/addons/utils/BufferGeometryUtils
 
 const $ = id => document.getElementById(id);
 // Zwei Tische: Nachtfalter (Original) und Tiefsee (gespiegelte Bahnen, eigene Welt). Wahl bleibt im Browser gespeichert.
-const TABLE_ID = (() => { try { return ['tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth'].includes(localStorage.getItem('flipper-table')) ? localStorage.getItem('flipper-table') : 'nachtfalter'; } catch (e) { return 'nachtfalter'; } })();
+const TABLE_ID = (() => { try { return ['tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang'].includes(localStorage.getItem('flipper-table')) ? localStorage.getItem('flipper-table') : 'nachtfalter'; } catch (e) { return 'nachtfalter'; } })();
 document.documentElement.dataset.table = TABLE_ID;
-const T2 = TABLE_ID === 'tiefsee', T3 = TABLE_ID === 'jaguar', T4 = TABLE_ID === 'buehnenbrand', T5 = TABLE_ID === 'goldrausch', T6 = TABLE_ID === 'behemoth', TK = T4 || T5, T1 = !T2 && !T3 && !TK;
-const TNAME = T6 ? 'Monsterstadt' : T5 ? 'Goldrausch' : T2 ? 'Tiefsee' : T3 ? 'Jaguar' : T4 ? 'Bühnenbrand' : 'Nachtfalter';
-const WIZ = T6 ? 'Endkampf' : T5 ? 'High Noon' : T2 ? 'Leviathan' : T3 ? 'Goldener Tempel' : T4 ? 'Stadion-Finale' : 'Mondnacht';
-const FUNNEL = T6 ? 'Wolkenkratzer' : T5 ? 'Goldmine' : T2 ? 'Wal' : T3 ? 'Jaguar-Maul' : T4 ? 'Kiste' : 'Trichter', FUNNEL_ACC = T6 ? 'den Wolkenkratzer' : T5 ? 'die Goldmine' : T2 ? 'den Wal' : T3 ? 'das Jaguar-Maul' : T4 ? 'die Kiste' : 'den Trichter';
-const RAMPNAME = T6 ? 'Hochbahn' : T5 ? 'Minenbahn' : T2 ? 'Korkenzieher' : T3 ? 'Hängebrücke' : T4 ? 'Drahtrampe' : 'Rampe';
-const KEY = T6 ? 'behemoth' : T5 ? 'goldrausch' : T2 ? 'tiefsee' : T3 ? 'jaguar' : T4 ? 'buehnenbrand' : 'nachtfalter';   // Speicher-Präfix für Bestenliste und Statistik
+const T2 = TABLE_ID === 'tiefsee', T3 = TABLE_ID === 'jaguar', T4 = TABLE_ID === 'buehnenbrand', T5 = TABLE_ID === 'goldrausch', T6 = TABLE_ID === 'behemoth', T7 = TABLE_ID === 'wildfang', TN = T6 || T7, TK = T4 || T5, T1 = !T2 && !T3 && !TK;
+const TNAME = T7 ? 'Wildfang' : T6 ? 'Monsterstadt' : T5 ? 'Goldrausch' : T2 ? 'Tiefsee' : T3 ? 'Jaguar' : T4 ? 'Bühnenbrand' : 'Nachtfalter';
+const WIZ = T7 ? 'Meister-Arena' : T6 ? 'Endkampf' : T5 ? 'High Noon' : T2 ? 'Leviathan' : T3 ? 'Goldener Tempel' : T4 ? 'Stadion-Finale' : 'Mondnacht';
+const FUNNEL = T7 ? 'Fangring' : T6 ? 'Wolkenkratzer' : T5 ? 'Goldmine' : T2 ? 'Wal' : T3 ? 'Jaguar-Maul' : T4 ? 'Kiste' : 'Trichter', FUNNEL_ACC = T7 ? 'den Fangring' : T6 ? 'den Wolkenkratzer' : T5 ? 'die Goldmine' : T2 ? 'den Wal' : T3 ? 'das Jaguar-Maul' : T4 ? 'die Kiste' : 'den Trichter';
+const RAMPNAME = T7 ? 'Weichenbahn' : T6 ? 'Hochbahn' : T5 ? 'Minenbahn' : T2 ? 'Korkenzieher' : T3 ? 'Hängebrücke' : T4 ? 'Drahtrampe' : 'Rampe';
+const KEY = T7 ? 'wildfang' : T6 ? 'behemoth' : T5 ? 'goldrausch' : T2 ? 'tiefsee' : T3 ? 'jaguar' : T4 ? 'buehnenbrand' : 'nachtfalter';   // Speicher-Präfix für Bestenliste und Statistik
 function switchTable(id) {
   if (id === TABLE_ID) return;
   try { localStorage.setItem('flipper-table', id); } catch (e) {}
   try { if (!$('menu').hidden) sessionStorage.setItem('flipper-swmenu', JSON.stringify({ tab: menuTab, y: $('menuBody').scrollTop })); } catch (e) {}
   if (typeof liveTableSwitch === 'function') liveTableSwitch(id);
   // gleiche Optik wie nach dem Neuladen: Name des neuen Tischs auf dem Hintergrund des neuen Tischs
-  const N = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', jaguar: 'Jaguar', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch', behemoth: 'Monsterstadt' };
+  const N = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', jaguar: 'Jaguar', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch', behemoth: 'Monsterstadt', wildfang: 'Wildfang' };
   const l = document.createElement('div'); l.id = 'loading'; l.className = 'in';
   l.innerHTML = '<div class="ld-in"><span class="ld-logo">' + (N[id] || '') + '</span><span class="ld-tag">⚡ Kugelblitz</span><span class="ld-bar"><i></i></span></div>';
   document.documentElement.dataset.table = id; $('app').appendChild(l);
@@ -914,19 +927,19 @@ const slingSegs = slings.map(([A, B, Cc]) => {
 seg(162, 70, 162, 114, { e: 0.3, kind: 'post' });
 seg(208, 70, 208, 114, { e: 0.3, kind: 'post' });
 if (T2 || T3 || T5) seg(20, 332, 47, 359, { e: 0.3, h: 0.7 }); else seg(20, 330, 60, 380, { e: 0.3, h: 0.7 });
-if (T6) seg(356, 330, 316, 380, { e: 0.3, h: 0.7 }); else { seg(356, 316, 338, 343, { e: 0.3, h: 0.7 }); seg(346, 331, 322, 341, { e: 0.2, h: 0.4 });   // Kugel rollt vom Flipper-Gelenk ab, statt darauf liegen zu bleiben
+if (TN) seg(356, 330, 316, 380, { e: 0.3, h: 0.7 }); else { seg(356, 316, 338, 343, { e: 0.3, h: 0.7 }); seg(346, 331, 322, 341, { e: 0.2, h: 0.4 });   // Kugel rollt vom Flipper-Gelenk ab, statt darauf liegen zu bleiben
 seg(356, 345, 340, 358, { e: 0.3, h: 0.7 }); }   // schließt die Lücke hinter dem oberen Flipper
-const targets = (T6 ? [232, 256, 280] : [150, 185, 220]).map((x, i) => { const y = T3 && i === 1 ? 351 : 365; return seg(x - 12, y, x + 12, y, { kind: 'target', e: 0.4 }); });   // Jaguar: Pfeilform
-const LETTERS = T6 ? 'BESTIE' : T5 ? 'WANTED' : T2 ? 'KRAKEN' : T3 ? 'JAGUAR' : T4 ? 'ZUGABE' : 'FALTER';
+const targets = (TN ? [232, 256, 280] : [150, 185, 220]).map((x, i) => { const y = T3 && i === 1 ? 351 : 365; return seg(x - 12, y, x + 12, y, { kind: 'target', e: 0.4 }); });   // Jaguar: Pfeilform
+const LETTERS = T7 ? 'FANGEN' : T6 ? 'BESTIE' : T5 ? 'WANTED' : T2 ? 'KRAKEN' : T3 ? 'JAGUAR' : T4 ? 'ZUGABE' : 'FALTER';
 const STX = T3 ? [150, 220] : [20, 356], STY = T3 ? [155, 172, 189] : [362, 382, 402];   // Jaguar: Buchstaben an den Tempelwänden
 const SDIAG = [[60, 380, 20, 330], [356, 330, 316, 380]], ST_T = [[.06, .3], [.38, .62], [.7, .94]];
-const standups = T6 ? [0, 1].flatMap(k => ST_T.map(([a, c], i) => { const [x1, y1, x2, y2] = SDIAG[k]; return seg(x1 + (x2 - x1) * a, y1 + (y2 - y1) * a, x1 + (x2 - x1) * c, y1 + (y2 - y1) * c, { kind: 'standup', e: .35, id: k * 3 + i }); }))
+const standups = TN ? [0, 1].flatMap(k => ST_T.map(([a, c], i) => { const [x1, y1, x2, y2] = SDIAG[k]; return seg(x1 + (x2 - x1) * a, y1 + (y2 - y1) * a, x1 + (x2 - x1) * c, y1 + (y2 - y1) * c, { kind: 'standup', e: .35, id: k * 3 + i }); }))
   : STY.map((y, i) => seg(STX[0], y, STX[0], y + 16, { kind: 'standup', e: .35, id: i }))
   .concat(STY.map((y, i) => seg(STX[1], y, STX[1], y + 16, { kind: 'standup', e: .35, id: i + 3 })));
 for (const st of standups) { segs.splice(segs.indexOf(st), 1); segs.unshift(st); }   // Ziele vor der Wand prüfen
 const rollovers = [{ x: 140, lit: false, cool: 0 }, { x: 185, lit: false, cool: 0 }, { x: 230, lit: false, cool: 0 }];
 const ROLL_Y = 95;
-const SAUCER = T2 ? { x: 66, y: 256 } : { x: 110, y: 325 };
+const SAUCER = T7 ? { x: 252, y: 324 } : T2 ? { x: 66, y: 256 } : { x: 110, y: 325 };
 // Tiefsee: Drehscheibe in der Mitte und Mittelpunkt der Korkenzieher-Spirale
 const DISC = { x: 185, y: 268, r: 44, w: 6.5 }, CORK = { x: 303, y: 150, r: 26 };
 // Jaguar: Schlange quer übers Feld, goldenes Idol oben, Felsen hinter dem Wasserfall rechts oben
@@ -965,6 +978,12 @@ if (T6) { const g = { kind: 'post', e: .35, h: .8 }, roof = { e: .3, h: .8, onew
   seg(110, 258, 164, 234, roof); seg(164, 234, 226, 262, roof); }   // Dach über beiden Einfahrten: Kugeln von oben rollen seitlich ab
 // Behemoth: Wolkenkratzer-Loch oben in der Häuserschlucht, Monsterklaue links, zweite Rampe (Brücke)
 const SCOOP = { x: 252, y: 142 }, CLAW = { x: 90, y: 282 };
+// Wildfang: Felsen in der Fangspirale, Vulkan oben, Sprungschanze links unten mit Beerenkorb, Magnet in der Mitte
+const WILD = { rock: { x: 190, y: 238, r: 15 }, cone: { x: 190, y: 164, r: 15 }, ramp: { x: 98, y: 358 }, korb: { x: 88, y: 212 }, mag: { x: 254, y: 406 }, spir: { cx: 190, cy: 238, r: 40 } };
+if (T7) { const ring = (c, n, o) => { for (let i = 0; i < n; i++) { const a1 = i / n * Math.PI * 2, a2 = (i + 1) / n * Math.PI * 2; seg(c.x + Math.cos(a1) * c.r, c.y + Math.sin(a1) * c.r, c.x + Math.cos(a2) * c.r, c.y + Math.sin(a2) * c.r, o); } };
+  ring(WILD.rock, 10, { kind: 'case', e: .5, h: 1 }); ring(WILD.cone, 10, { kind: 'case', e: .45, h: 1.4 });
+  seg(88, 212, 88, 212.5, { kind: 'leg', e: .5 }); }   // Pfosten des Beerenkorbs
+let WB = null, SPIR = null;   // Wildfang: drei Äste der Weichenbahn, Fangspirale
 let R2 = null;
 let EXP = null;   // Goldrausch: Abzweig der Minenbahn (Stadt-Express)
 if (T5) {
@@ -973,7 +992,7 @@ if (T5) {
   seg(CASE.x1, CASE.y1, CASE.x, CASE.top, c); seg(CASE.x, CASE.top, CASE.x2, CASE.y1, c);
   BANDIT = seg(190, 252, 220, 252, { kind: 'bandit', e: .35, h: 1.2 }); BANDIT.up = false;
 }
-const VU_POS = i => [131 + i * 12, 432 + (i - 4.5) ** 2 * 1.0], MODE_POS = i => [i % 2 ? 196 : 112, 566 + (i >> 1) * 22], LOCK_POS = T4 ? [322, 222] : [95, 352];
+const VU_POS = i => [131 + i * 12, 432 + (i - 4.5) ** 2 * 1.0], MODE_POS = i => [i % 2 ? 196 : 112, 566 + (i >> 1) * 22], LOCK_POS = T7 ? [276, 340] : T4 ? [322, 222] : [95, 352];
 const SPIN = { x1: 298, x2: 352, y: 272, a: 0, w: 0, half: 0 };
 const KICK = { x: 32, y: 652, fire: 0 };
 // Nachtfalter: Rampe links hoch zur Mitte. Tiefsee: Wal-Rampe rechts durch den Spinner hoch in die rechte Rollover-Bahn.
@@ -986,19 +1005,30 @@ const CORK_PTS = (() => {
   pts.push([302, 206, 1.9], [316, 246, 1.8], [322, 280, 1.7], [321, 300, .9], [318, 318, 0]);
   return pts;
 })();
-const RAMP = T6 ? [[196, 290], [192, 240], [186, 190], [182, 140], [176, 100], [150, 70], [110, 58], [72, 72], [48, 110], [40, 160], [40, 220], [44, 280], [56, 330], [72, 364]] : T2 ? CORK_PTS.map(p => [p[0], p[1]]) : T3 ? [[60, 262], [48, 212], [56, 165], [78, 130], [110, 116], [134, 138], [128, 185], [150, 228], [190, 242], [235, 240], [266, 248], [285, 272], [305, 300], [318, 318]] : TK ? [[60, 262], [46, 185], [56, 120], [92, 72], [150, 46], [220, 42], [285, 56], [330, 92], [350, 150], [350, 240], [344, 330], [334, 400], [320, 450], [314, 472]] : [[60, 262], [46, 185], [60, 120], [96, 78], [136, 54], [168, 50], [184, 66]];
-const RAMP_H = T6 ? [0, .9, 1.8, 2.5, 2.9, 3.1, 3.1, 3.0, 2.7, 2.2, 1.6, .95, .4, 0] : T2 ? CORK_PTS.map(p => p[2]) : T3 ? [0, .9, 1.8, 2.5, 2.9, 3.0, 2.9, 2.75, 2.6, 2.4, 2.0, 1.3, .6, 0] : TK ? [0, .9, 1.9, 2.6, 3.0, 3.1, 3.1, 3.0, 2.8, 2.4, 1.8, 1.1, .45, 0] : [0, 0.9, 1.8, 2.2, 1.8, 1.0, 0];
-const RAMP_EXIT = T6 ? [76, 372] : T2 || T3 ? [318, 318] : TK ? [314, 474] : [185, 70], RAMP_BACK = T6 ? [196, 306] : T2 ? [330, 224] : [62, 276], FUN_BACK = T2 ? [62, 276] : [330, 224];
+const RAMP = T7 ? [[66, 304], [58, 256], [52, 196], [60, 136], [90, 90], [138, 64], [185, 56]] : T6 ? [[196, 290], [192, 240], [186, 190], [182, 140], [176, 100], [150, 70], [110, 58], [72, 72], [48, 110], [40, 160], [40, 220], [44, 280], [56, 330], [72, 364]] : T2 ? CORK_PTS.map(p => [p[0], p[1]]) : T3 ? [[60, 262], [48, 212], [56, 165], [78, 130], [110, 116], [134, 138], [128, 185], [150, 228], [190, 242], [235, 240], [266, 248], [285, 272], [305, 300], [318, 318]] : TK ? [[60, 262], [46, 185], [56, 120], [92, 72], [150, 46], [220, 42], [285, 56], [330, 92], [350, 150], [350, 240], [344, 330], [334, 400], [320, 450], [314, 472]] : [[60, 262], [46, 185], [60, 120], [96, 78], [136, 54], [168, 50], [184, 66]];
+const RAMP_H = T7 ? [0, .9, 1.8, 2.5, 3.0, 3.2, 3.25] : T6 ? [0, .9, 1.8, 2.5, 2.9, 3.1, 3.1, 3.0, 2.7, 2.2, 1.6, .95, .4, 0] : T2 ? CORK_PTS.map(p => p[2]) : T3 ? [0, .9, 1.8, 2.5, 2.9, 3.0, 2.9, 2.75, 2.6, 2.4, 2.0, 1.3, .6, 0] : TK ? [0, .9, 1.9, 2.6, 3.0, 3.1, 3.1, 3.0, 2.8, 2.4, 1.8, 1.1, .45, 0] : [0, 0.9, 1.8, 2.2, 1.8, 1.0, 0];
+const RAMP_EXIT = T7 ? [114, 330] : T6 ? [76, 372] : T2 || T3 ? [318, 318] : TK ? [314, 474] : [185, 70], RAMP_BACK = T7 ? [70, 318] : T6 ? [196, 306] : T2 ? [330, 224] : [62, 276], FUN_BACK = T2 ? [62, 276] : [330, 224];
 
 const mkFlip = (px, py, side, len, rest, up) => ({ px, py, side, len, rest, up, a: rest, w: 0, held: false });
 const flips = [
   mkFlip(115, 620, 0, 60, 0.52, -0.45),
   mkFlip(255, 620, 1, 60, Math.PI - 0.52, Math.PI + 0.45),
-  ...(T6 ? [] : [mkFlip(330, 350, 1, 46, Math.PI - 0.5, Math.PI + 0.32)]),
+  ...(TN ? [] : [mkFlip(330, 350, 1, 46, Math.PI - 0.5, Math.PI + 0.32)]),
   ...(T2 || T3 || T5 ? [mkFlip(52, 372, 0, 44, 0.5, -0.32)] : []),
 ];
 
-const LEVELS = T6 ? [
+const LEVELS = T7 ? [
+  { name: 'Blumenwiese', wall: 0xffe14a, accent: 0x7dff6a, bump: 0xff7ab0, floor: ['#4aa83a', '#2f7a2a', '#17421a'], bg: 0x2a6a9a,
+    bumpers: [[262, 140, 15], [304, 124, 13], [284, 188, 14]], goal: { key: 'catch', n: 1, text: 'Wesen fangen' } },
+  { name: 'Tiefer Wald', wall: 0xa8ff6a, accent: 0xffd23f, bump: 0x5ad15a, floor: ['#2f6a2a', '#1f4a1c', '#0e2410'], bg: 0x173a26,
+    bumpers: [[262, 140, 15], [304, 124, 13], [284, 188, 14, 0, 10, 1.2]], goal: { key: 'ramps', n: 4, text: 'Weichenbahn' } },
+  { name: 'Kristallsee', wall: 0x8ae8ff, accent: 0xffffff, bump: 0x3ab4ff, floor: ['#2a8aa8', '#1a5a7a', '#0a2a40'], bg: 0x1a4a7a,
+    bumpers: [[262, 140, 15], [304, 124, 13], [284, 188, 14]], goal: { key: 'mb', n: 1, text: 'Arena-Multiball' } },
+  { name: 'Vulkanhang', wall: 0xffb03a, accent: 0xff5a2a, bump: 0xffd23f, floor: ['#6a3a22', '#4a2414', '#200c06'], bg: 0x3a1408,
+    bumpers: [[262, 140, 15], [304, 124, 13], [284, 188, 14]], goal: { key: 'catch', n: 3, text: 'Wesen fangen' } },
+  { name: 'Meister-Arena', wall: 0xff6ae0, accent: 0x7dff6a, bump: 0xffe14a, floor: ['#5a2a6a', '#3a1a4a', '#180a22'], bg: 0x2a0a3a,
+    bumpers: [[262, 140, 15], [304, 124, 13], [284, 188, 14]], goal: { key: 'ramps', n: 6, text: 'Weichenbahn' }, aurora: true },
+] : T6 ? [
   { name: 'Hafen', wall: 0x6dff9e, accent: 0x3ad7ff, bump: 0xff6a3d, floor: ['#1f4a52', '#15333c', '#0a1a20'], bg: 0x061418,
     bumpers: [[108, 150, 16], [150, 122, 15], [130, 198, 15]], goal: { key: 'ramps', n: 2, text: 'Rampen' } },
   { name: 'Innenstadt', wall: 0xffb02e, accent: 0x6dff9e, bump: 0xff3d6a, floor: ['#3a3450', '#25203a', '#120f20'], bg: 0x0c0a18,
@@ -1065,7 +1095,12 @@ const LEVELS = T6 ? [
   { name: 'Polarlicht', wall: 0x5cffc8, accent: 0xc77dff, bump: 0xff5d8f, floor: ['#0a2635', '#15123d', '#0a0618'], bg: 0x070512,
     bumpers: [[122, 200, 18, 14, 0, 1.6], [248, 200, 18, 14, 0, 1.4], [185, 150, 16, 30, 0, 1.1], [150, 290, 18], [220, 290, 18]], goal: { key: 'ramps', n: 4, text: 'Rampen' }, aurora: true },
 ];
-const MODES = T6 ? [
+const MODES = T7 ? [
+  { name: 'Wurzelwerk', key: 'bumper', text: 'Wackelbüsche 1.000' },
+  { name: 'Flutwelle', key: 'ramp', text: 'Weichenbahn 10.000' },
+  { name: 'Glutsturm', key: 'spinner', text: 'Spinner 500, Vulkan 15.000' },
+  { name: 'Blitzjagd', key: 'standup', text: 'Buchstabe 5.000' },
+] : T6 ? [
   { name: 'Panzerkrebs', key: 'bumper', text: 'Bumper und Hochhäuser 1.000' },
   { name: 'Sturmrochen', key: 'ramp', text: 'Hochbahn 10.000' },
   { name: 'Magmawurm', key: 'spinner', text: 'Spinner 500, Wolkenkratzer 15.000' },
@@ -1101,13 +1136,13 @@ let bumpers = [];
 const S = {
   score: 0, ballNo: 1, balls: 3, mult: 1, over: true, charge: 0, charging: false, paused: false,
   saveUntil: 0, time: 0, launched: false, tiltMeter: 0, tilted: false, multiball: false, wizard: false,
-  level: 0, round: 1, prog: { ramps: 0, mb: 0, bumps: 0, lanes: 0, falter: 0 },
+  level: 0, round: 1, prog: { ramps: 0, mb: 0, bumps: 0, lanes: 0, falter: 0, catch: 0 },
   lockLit: false, locks: 0, kickback: true, falter: [0, 0, 0, 0, 0, 0], falterDone: 0, extraLit: false, extraBalls: 0,
   superLit: false, mode: null, modesDone: [0, 0, 0, 0], combo: { n: 0, t: -9 }, skill: -1, skillUntil: 0,
   endBonus: 0, credits: 0, entry: null, planets: [0, 0, 0, 0, 0, 0, 0, 0], pcount: [], hype: 0, stageMB: false, kisteN: 0,
   trainX: 200, trainT: 0, trainV: 0, trainDir: 1, trainHits: 0, trainCool: 0, duel: null, duels: 0, tnt: 0, fuse: 0, blast: 0,
   aim: null, qd: null, nug: [], nugN: 0, nugCD: 3, storm: null, wind: 0, stormNext: 60, shotUntil: 0, tricks: 0, weiche: 0, expN: 0,
-  breath: 0, beamUntil: 0, tw: [4, 4, 4, 4, 4], ruins: 0, ruinMB: false, tankX: 190, tankDir: 1, tankDown: 0, tankHits: 0, tankCool: 0, beams: 0,
+  route: 0, routeT: 0, wild: null, got: {}, magnet: 0, feverUntil: 0, bush: 0, catches: 0, lastCaught: -1, breath: 0, beamUntil: 0, tw: [4, 4, 4, 4, 4], ruins: 0, ruinMB: false, tankX: 190, tankDir: 1, tankDown: 0, tankHits: 0, tankCool: 0, beams: 0,
 };
 const LV = () => LEVELS[S.level];
 let balls = [];
@@ -1197,7 +1232,8 @@ const SFX = {
 let musicLevel = 2;   // 0 aus, 1 leise, 2 normal
 try { const v = localStorage.getItem('nachtfalter-music'); if (v !== null && +v >= 0 && +v <= 2) musicLevel = +v; } catch (e) {}
 const MUS = { gain: null, filter: null, next: 0, step: 0, timer: 0 };
-const CHORDS = T6 ? [[38, [50, 53, 57]], [34, [50, 53, 58]], [43, [55, 58, 62]], [45, [57, 61, 64]]]   // Dm Bb Gm A
+const CHORDS = T7 ? [[43, [55, 59, 62]], [40, [55, 59, 64]], [36, [55, 60, 64]], [38, [54, 57, 62]]]   // G Em C D
+  : T6 ? [[38, [50, 53, 57]], [34, [50, 53, 58]], [43, [55, 58, 62]], [45, [57, 61, 64]]]   // Dm Bb Gm A
   : T5 ? [[45, [57, 60, 64]], [43, [55, 59, 62]], [41, [53, 57, 60]], [40, [52, 56, 59]]]   // Am G F E
   : T4 ? [[40, [52, 59, 64]], [36, [48, 55, 60]], [38, [50, 57, 62]], [45, [57, 64, 69]]]   // E5 C5 D5 A5
   : T3 ? [[40, [59, 64, 67]], [36, [60, 64, 67]], [43, [59, 62, 67]], [38, [57, 62, 66]]]   // Em C G D
@@ -1211,7 +1247,7 @@ function musicStyle() {
   if (S.hurry) return 'hurry';
   return 'play';
 }
-const BPM = T6 ? { calm: 72, play: 104, hurry: 112, multi: 120, wizard: 128 } : T5 ? { calm: 76, play: 112, hurry: 120, multi: 128, wizard: 136 } : T4 ? { calm: 96, play: 138, hurry: 146, multi: 152, wizard: 160 } : T3 ? { calm: 84, play: 118, hurry: 126, multi: 132, wizard: 138 } : T2 ? { calm: 70, play: 88, hurry: 96, multi: 100, wizard: 104 } : { calm: 88, play: 112, hurry: 118, multi: 126, wizard: 128 };
+const BPM = T7 ? { calm: 84, play: 120, hurry: 128, multi: 136, wizard: 144 } : T6 ? { calm: 72, play: 104, hurry: 112, multi: 120, wizard: 128 } : T5 ? { calm: 76, play: 112, hurry: 120, multi: 128, wizard: 136 } : T4 ? { calm: 96, play: 138, hurry: 146, multi: 152, wizard: 160 } : T3 ? { calm: 84, play: 118, hurry: 126, multi: 132, wizard: 138 } : T2 ? { calm: 70, play: 88, hurry: 96, multi: 100, wizard: 104 } : { calm: 88, play: 112, hurry: 118, multi: 126, wizard: 128 };
 function mVoice(type, f, t, dur, vol, cutoff, attack = .005) {
   const o = ac.createOscillator(), g = ac.createGain(), lp = ac.createBiquadFilter();
   o.type = type; o.frequency.setValueAtTime(f, t); lp.type = 'lowpass'; lp.frequency.value = cutoff;
@@ -1449,7 +1485,7 @@ function say(m, t = 2, small = false) {
 }
 function sayLater(m, delay, t = 1.8, small = true) { setTimeout(() => say(m, t, small), delay); }
 
-function add(p) { if (!S.tilted && !S.over) S.score += p * (S.wizard ? 3 : 1) * (T6 && S.time < S.beamUntil ? 2 : 1); }
+function add(p) { if (!S.tilted && !S.over) S.score += p * (S.wizard ? 3 : 1) * ((T6 && S.time < S.beamUntil) || (T7 && S.time < S.feverUntil) ? 2 : 1); }
 function bonus(p) { if (!S.tilted) S.endBonus += p; }
 function modeIs(k) { return S.mode && MODES[S.mode.i].key === k; }
 function modeScore(p) { if (S.mode) S.mode.total += p * (S.wizard ? 3 : 1); }
@@ -1480,7 +1516,7 @@ function levelUp() {
   const lb = 10000 * (S.level + 1) * S.round; S.score += lb;
   S.level++; if (S.level >= LEVELS.length) { S.level = 0; S.round++; }
   G.levelMax = Math.max(G.levelMax, lvNum());
-  S.prog = { ramps: 0, mb: 0, bumps: 0, lanes: 0, falter: 0 }; S.saveUntil = Math.max(S.saveUntil, S.time + 10);
+  S.prog = { ramps: 0, mb: 0, bumps: 0, lanes: 0, falter: 0, catch: 0 }; S.saveUntil = Math.max(S.saveUntil, S.time + 10);
   applyLevel();
   FX.moth(1); flash(0); flash(1); dmdFlash(2); say('LEVEL ' + lvNum() + ': ' + LV().name.toUpperCase(), 3); voice('Level ' + lvNum() + '. ' + LV().name);
   jingle([523, 659, 784, 1047, 1319], 100); FX.shake(0.7);
@@ -1493,12 +1529,12 @@ function newGame() {
   TIMERS = [];
   keepAwake(true);
   if (S.credits > 0) S.credits--;
-  Object.assign(S, { score: 0, ballNo: 1, mult: 1, over: false, level: 0, round: 1, prog: { ramps: 0, mb: 0, bumps: 0, lanes: 0, falter: 0 },
+  Object.assign(S, { score: 0, ballNo: 1, mult: 1, over: false, level: 0, round: 1, prog: { ramps: 0, mb: 0, bumps: 0, lanes: 0, falter: 0, catch: 0 },
     lockLit: false, locks: 0, kickback: true, falter: [0, 0, 0, 0, 0, 0], falterDone: 0, extraLit: false, extraBalls: 0,
     superLit: false, mode: null, modesDone: [0, 0, 0, 0], combo: { n: 0, t: -9 }, endBonus: 0, multiball: false, wizard: false, saveUntil: 0, hurry: null, hurryCount: 0, depth: 0, diveStage: 0, krakenMB: false, planets: [0, 0, 0, 0, 0, 0, 0, 0], pcount: [], novaMB: false, hype: 0, stageMB: false, kisteN: 0, dives: 0,
     trainX: 200, trainT: 0, trainV: 0, trainDir: 1, trainHits: 0, trainCool: 0, duel: null, duels: 0, tnt: 0, fuse: 0, blast: 0,
     aim: null, qd: null, nug: [], nugN: 0, nugCD: 3, storm: null, wind: 0, stormNext: S.time + 55, shotUntil: 0, tricks: 0, weiche: 0, expN: 0,
-    breath: 0, beamUntil: 0, tw: [4, 4, 4, 4, 4], ruins: 0, ruinMB: false, tankX: 190, tankDir: 1, tankDown: 0, tankHits: 0, tankCool: 0, beams: 0, orbits: 0, floors: 6, clawLit: false, clawCharge: 0, lastRampK: '', lastRampT: 0 });
+    route: 0, routeT: 0, wild: null, got: {}, magnet: 0, feverUntil: 0, bush: 0, catches: 0, lastCaught: -1, breath: 0, beamUntil: 0, tw: [4, 4, 4, 4, 4], ruins: 0, ruinMB: false, tankX: 190, tankDir: 1, tankDown: 0, tankHits: 0, tankCool: 0, beams: 0, orbits: 0, floors: 6, clawLit: false, clawCharge: 0, lastRampK: '', lastRampT: 0 });
   VOLT.pop = 0; VOLT.solo = 0; SHARK.hits = 0; SHIELD.hits = 0; KERN.hits = 0; S.saveMag = 0; S.gateUntil = 0; S.idolLit = 0;
   rollovers.forEach(r => r.lit = false); resetTargets();
   G = newG(); lastGame = null; $('menu').hidden = true; document.documentElement.classList.add('booted'); S.paused = false; hideTip();
@@ -1520,8 +1556,9 @@ function combo() {
 function hitTarget(s, x, y) {
   s.up = false; add(500); bonus(1000); SFX.target(); popup(x, y, '+500'); FX.sparks(x, y, COL.coral, 25);
   if (!targets.every(t => !t.up)) return;
-  if (TK || T6) hype(.6);
+  if (TK || TN) hype(.6);
   if (T3) relic('drop');
+  if (T7) wildEvolve();
   if (S.multiball) { S.superLit = true; say('SUPER-JACKPOT LEUCHTET', 2, true); jingle([660, 990]); later(.9, resetTargets); }
   else if (!S.lockLit) { S.lockLit = true; say('LOCK LEUCHTET', 2, true); voice('Lock leuchtet'); jingle([523, 784]); }
   else later(.9, resetTargets);
@@ -1531,7 +1568,7 @@ function hitStandup(s, x, y) {
   FX.sparks(x, y, COL.teal, 14);
   if (!S.falter[i]) {
     if (T3) relic('buchstabe');
-    if (TK || T6) hype(.6);
+    if (TK || TN) hype(.6);
     S.falter[i] = 1; const p = modeIs('standup') ? 5000 : 750; popup(x, y, LETTERS[i], true, 1.2); add(p); bonus(500); modeScore(p); SFX.standup(); tone(700 + i * 90, .08, 'triangle', .03);
     if (S.falter.every(Boolean)) {
       S.falterDone++; S.falter = [0, 0, 0, 0, 0, 0]; progress('falter');
@@ -1555,7 +1592,7 @@ function enterRamp(b) {
 function rampDone(b) {
   if (T6) crossCombo('hb');
   if (T3) relic('liane');
-  if (TK || T6) hype(4);
+  if (TK || TN) hype(4);
   if (T2) { dive(50); bubbleBurst(RAMP_EXIT[0], RAMP_EXIT[1], 10); }
   FX.ramp(); flash(0); progress('ramps'); stat('ramps'); bonus(2500); combo();
   if (!S.multiball && !S.hurry && ++S.hurryCount >= 3) { S.hurryCount = 0; later(1.5, startHurry); }
@@ -1568,8 +1605,8 @@ function rampDone(b) {
 const FUN = T2 ? { x: 110, y: 132, R: 1.7, rim: 4.6, bot: 3.6, T: 2.6, a0: -2.3 } : { x: 290, y: 132, R: 1.7, rim: 4.6, bot: 3.6, T: 2.6, a0: -1.0 };
 let funA, funB;
 // Beine des Trichters und eine Bahnstütze stehen auf dem Spielfeld und sind echte Hindernisse
-const FUN_LEGS = !T1 || T6 ? [] : [[290, 161], [265, 118], [315, 118]];
-for (const [x, y] of [...FUN_LEGS, ...(!T1 || T6 ? [] : [[84, 198]])]) seg(x, y, x, y + .5, { kind: 'leg', e: .5 });
+const FUN_LEGS = !T1 || TN ? [] : [[290, 161], [265, 118], [315, 118]];
+for (const [x, y] of [...FUN_LEGS, ...(!T1 || TN ? [] : [[84, 198]])]) seg(x, y, x, y + .5, { kind: 'leg', e: .5 });
 // Hai: schwimmt auf Höhe y = 332 hin und her, zwei Kreise als Körper
 const SHARK = { x: 185, y: 332, vx: 0, t: 0, cool: 0, hits: 0, rage: 0 };
 function sharkStep(h) {
@@ -1698,6 +1735,7 @@ const VOLT = { pop: 0, solo: 0 };
 let stageFx = { flash: 0, pyro: 0 };
 function hype(n) {
   if (T6) { breath(n * 1.1); return; }
+  if (T7) { fever(n); return; }
   if (!TK || S.over || S.tilted || S.stageMB) return;
   const before = S.hype; S.hype = Math.min(100, S.hype + n * .5 / (1 + (S.dives || 0) * .5));
   if (before < 50 && S.hype >= 50) sayLater(T5 ? 'GOLD 50 %' : 'STIMMUNG 50 %', 600, 1.2);
@@ -2014,6 +2052,103 @@ function clawEject(b) { b.claw = 0; b.hold = 0; MON.claw = 0; b.noClaw = S.time 
 function clawThrow(b) {
   b.claw = 0; b.hold = 0; MON.claw = 0; b.r2 = { d: 0, v: 10 }; fxq('throw', CLAW.x, CLAW.y); SFX.launch(1); say('…UND WIRFT!', 1.2, true);
 }
+// ---------- Wildfang: Wesen, Fangspirale, Weichenbahn, Vulkan, Magnet, Sprungschanze ----------
+const WESEN = [   // drei Stufen, Lebensraum (0 Wald, 1 See, 2 Vulkan), Farbe, Körperform
+  ['Moosotter', 'Moosmarder', 'Moosbaron', 0, 0x5ad15a, 0], ['Zweigling', 'Astwichtel', 'Kronenhüter', 0, 0x9a6a3a, 1], ['Pilzbold', 'Schirmling', 'Sporenkönig', 0, 0xe04a4a, 2], ['Rindenigel', 'Borkenstachler', 'Eichenpanzer', 0, 0x7a5a2a, 3],
+  ['Nebelqualle', 'Dunstqualle', 'Sturmqualle', 1, 0x9ad8ff, 2], ['Perlkrebs', 'Muschelritter', 'Korallenfürst', 1, 0xff8a7a, 3], ['Schilfente', 'Röhrichtschwan', 'Wellenkranich', 1, 0xf0f0e0, 1], ['Strudelfisch', 'Wirbelhecht', 'Mahlstromwal', 1, 0x3a7aff, 0],
+  ['Glutling', 'Feuerwiesel', 'Lavaluchs', 2, 0xff7a2a, 0], ['Aschfuchs', 'Rußwolf', 'Kraterwolf', 2, 0x6a6a72, 1], ['Magmolch', 'Schlackenechse', 'Magmadrache', 2, 0xff3a2a, 3], ['Funkenkäfer', 'Glutkäfer', 'Sonnenskarab', 2, 0xffd23f, 2]];
+const HAB = ['Wald', 'See', 'Vulkan'], HAB_COL = [0x5ad15a, 0x3ab4ff, 0xff6a2a];
+let DEX = {}; try { DEX = JSON.parse(localStorage.getItem('wildfang-dex') || '{}') || {}; } catch (e) { DEX = {}; }
+function dexSave() { try { localStorage.setItem('wildfang-dex', JSON.stringify(DEX)); } catch (e) {} }
+const wesenName = (i, st) => WESEN[i][Math.max(0, Math.min(2, (st || 1) - 1))];
+const FX7 = []; function fx7(t, x = 0, y = 0, c = 0) { if (T7 && FX7.length < 40) FX7.push({ t, x, y, c }); }
+function fever(n) {
+  if (S.over || S.tilted || S.time < S.feverUntil) return;
+  const before = S.hype; S.hype = Math.min(100, S.hype + n * .5);
+  if (before < 50 && S.hype >= 50) sayLater('FANGFIEBER 50 %', 600, 1.2);
+  if (S.hype >= 100) { S.hype = 0; S.feverUntil = S.time + 25; S.magnet = Math.max(S.magnet, 2); say('FANGFIEBER! ALLES ×2', 2); voice('Fangfieber!'); dmdFlash(1.5); jingle([523, 659, 784, 1047]); fx7('fever', 185, 300); }
+}
+function wildSpawn(hab) {
+  if (S.over || S.wild || S.tilted) return;
+  const pool = WESEN.map((w, i) => i).filter(i => hab == null || WESEN[i][3] === hab), fresh = pool.filter(i => !(S.got[i] >= 1)), low = pool.filter(i => !(S.got[i] >= 3));
+  const from = fresh.length ? fresh : low.length ? low : pool, i = from[Math.floor(Math.random() * from.length)], st = Math.min(3, (S.got[i] || 0) + 1);
+  S.wild = { i, st, t: S.time + 30, laps: 0 }; S.magnet = Math.max(S.magnet, 1);
+  say('WILD: ' + wesenName(i, st).toUpperCase() + '!', 2.2); voice('Ein wildes Wesen!'); jingle([392, 523, 659]); fx7('spawn', WILD.rock.x, WILD.rock.y, WESEN[i][4]);
+}
+function wildLap(n, what) {
+  if (!S.wild) { add(1500); return; }
+  const k = n * (S.time < S.feverUntil ? 2 : 1); S.wild.laps = Math.min(3, S.wild.laps + k); S.wild.t = Math.max(S.wild.t, S.time + 8);
+  popup(WILD.rock.x, WILD.rock.y - 26, 'FANG ' + S.wild.laps + '/3', true, 1.4); tone(500 + S.wild.laps * 160, .12, 'triangle', .05); fx7('lap', WILD.rock.x, WILD.rock.y, WESEN[S.wild.i][4]);
+  if (what) say(what + ' · FANG ' + S.wild.laps + '/3', 1.2, true);
+  if (S.wild.laps >= 3) later(.3, wildCatch);
+}
+function wildCatch() {
+  const W = S.wild; if (!W || S.over) return; S.wild = null;
+  const i = W.i, st = Math.min(3, (S.got[i] || 0) + 1), evo = st > 1; S.got[i] = st; S.lastCaught = i;
+  if (!(DEX[i] >= st)) { DEX[i] = st; dexSave(); }
+  const p = 10000 * st; add(p); bonus(5000); progress('catch'); stat('catches'); if (evo) stat('evos'); S.catches++;
+  say((evo ? 'ENTWICKELT: ' : 'GEFANGEN: ') + wesenName(i, st).toUpperCase() + ' +' + fmt(p * (S.wizard ? 3 : 1)), 2.4); voice(evo ? 'Entwicklung!' : 'Gefangen!');
+  jingle(evo ? [523, 659, 784, 1047, 1319] : [659, 784, 1047]); dmdFlash(1.6); FX.shake(.3); fx7(evo ? 'evo' : 'catch', WILD.rock.x, WILD.rock.y, WESEN[i][4]);
+  fever(10);
+  if (!S.multiball && S.catches % 3 === 0) later(2, () => { if (!S.over && !S.multiball) { say('ARENA-DUELL! MULTIBALL', 2); startMultiball(3); } });
+}
+function wildEvolve() {   // Drei Fallziele: das zuletzt gefangene Wesen entwickelt sich
+  const i = S.lastCaught; if (i < 0 || (S.got[i] || 0) >= 3) { add(10000); say('ZIELE KOMPLETT +10.000', 1.6); return; }
+  const st = S.got[i] + 1; S.got[i] = st; if (!(DEX[i] >= st)) { DEX[i] = st; dexSave(); }
+  add(15000 * st); stat('evos'); say('ENTWICKELT: ' + wesenName(i, st).toUpperCase() + '!', 2.2); voice('Entwicklung!'); jingle([523, 659, 784, 1047, 1319]); fx7('evo', WILD.rock.x, WILD.rock.y, WESEN[i][4]);
+}
+function wildStep(h) {
+  if (S.time > S.routeT) { S.route = (S.route + 1) % 3; S.routeT = S.time + 2.4; }
+  if (S.wild && S.time > S.wild.t) { say(wesenName(S.wild.i, S.wild.st).toUpperCase() + ' IST ENTKOMMEN', 1.8, true); fx7('flee', WILD.rock.x, WILD.rock.y); S.wild = null; }
+}
+function bushHit() { S.bush++; if (!S.wild && S.bush % 7 === 0) wildSpawn(Math.floor(Math.random() * 3)); }
+function spiralDone(b) {
+  b.sp = null; b.z = 0; b.x = 216; b.y = 330; b.vx = 10; b.vy = 300; stat('spirals'); add(3000); combo(); fever(4); SFX.ramp && SFX.ramp();
+  if (S.multiball) { const j = S.wizard ? 25000 : 10000; add(j); stat('jackpots'); say('SPIRALEN-JACKPOT! ' + fmt(j * (S.wizard ? 3 : 1)), 2); voice('Jackpot!'); jingle([784, 988, 1175, 1568], 80); }
+  wildLap(1, 'FANGSPIRALE'); fx7('spiral', 216, 320);
+}
+function branchDone(b, k) {
+  rampDone(b); fx7('route', b.x, b.y, HAB_COL[k]);
+  if (S.wild && WESEN[S.wild.i][3] === k) wildLap(1, 'LOCKRUF ' + HAB[k].toUpperCase()); else if (!S.wild) wildSpawn(k);
+}
+function craterIn(b) {
+  b.wb = null; b.wild = 'crater'; b.hold = S.time + 1.1; b.x = WILD.cone.x; b.y = WILD.cone.y; b.z = .9; b.vx = b.vy = 0; FX.shake(.3); thump(70, 30, .6, .7); fx7('crater', WILD.cone.x, WILD.cone.y);
+  say('DER VULKAN GRUMMELT …', 1.1, true);
+}
+function magGrab(b) { S.magnet--; b.wild = 'mag'; b.hold = S.time + .9; b.x = WILD.mag.x; b.y = WILD.mag.y; b.vx = b.vy = 0; b.z = 0; add(2500); stat('magnets'); tone(180, .5, 'sawtooth', .03); fx7('mag', WILD.mag.x, WILD.mag.y); say('MAGNET!', 1, true); }
+function korbIn(b) { b.fly = null; b.wild = 'korb'; b.hold = S.time + .9; b.x = WILD.korb.x; b.y = WILD.korb.y; b.z = 1.05; b.vx = b.vy = 0; add(5000); stat('jumps'); fever(6); jingle([784, 1047]); fx7('korb', WILD.korb.x, WILD.korb.y); wildLap(1, 'BEERENKORB'); }
+function wildRelease(b) {
+  const w = b.wild; b.wild = 0; b.hold = 0;
+  if (w === 'crater') { stat('eruptions'); S.magnet++; add(modeIs('spinner') ? 15000 : 5000); fever(8); b.x = WILD.cone.x + (Math.random() - .5) * 10; b.y = WILD.cone.y + 26; b.z = 1; b.vz = 7; b.vx = (Math.random() - .5) * 240; b.vy = 380; FX.shake(.6); thump(55, 25, .9, .9); fx7('erupt', WILD.cone.x, WILD.cone.y); say('AUSBRUCH! MAGNET AN', 1.6); branchDone(b, 2); return; }
+  if (w === 'mag') { const a = -Math.PI / 2 + (Math.random() - .5) * 2.2; b.vx = Math.cos(a) * 820; b.vy = Math.sin(a) * 820; b.noMag = S.time + 1.5; SFX.launch(1); fx7('throw', b.x, b.y); if (S.wild) wildLap(1, 'MAGNET'); return; }
+  if (w === 'korb') { b.x = WILD.korb.x + 8; b.y = WILD.korb.y + 20; b.z = 1; b.vz = 0; b.vx = 60 + Math.random() * 40; b.vy = 220; b.noJump = S.time + 1; return; }
+}
+// eigene Bahnen im Ball-Schritt; true = Kugel ist versorgt
+function wildBall(b, h) {
+  if (b.fly) { const F = b.fly; F.u += h / F.T; const u = Math.min(1, F.u); b.x = F.x0 + (F.x1 - F.x0) * u; b.y = F.y0 + (F.y1 - F.y0) * u; b.z = F.H * 4 * u * (1 - u) + 1.05 * u * u; if (F.u >= 1) korbIn(b); return true; }
+  if (b.sp) { const E = b.sp; [E.d, E.v] = trackStep(SPIR.curve, SPIR.len, E.d, E.v, h);
+    if (E.d >= SPIR.len) { spiralDone(b); return true; }
+    if (E.d <= 0) { b.sp = null; b.z = 0; b.x = 178; b.y = 332; b.vx = (Math.random() - .5) * 40; b.vy = Math.max(150, -E.v * 20); say('Zu schwach!', 1, true); return true; }
+    const q = SPIR.curve.getPointAt(Math.min(1, E.d / SPIR.len)); b.x = q.x * 20 + 200; b.y = q.z * 20 + 360; b.z = Math.max(0, q.y - BR); return true; }
+  if (b.wb) { const E = b.wb, T = WB[E.k]; [E.d, E.v] = trackStep(T.curve, T.len, E.d, E.v, h);
+    if (E.d >= T.len) { if (E.k === 2) { craterIn(b); return true; } const ex = T.exit; b.wb = null; b.z = 0; b.x = ex[0]; b.y = ex[1]; b.vx = ex[2]; b.vy = Math.min(700, Math.max(150, E.v * 20)); branchDone(b, E.k); return true; }
+    if (E.d <= 0) { b.wb = null; b.ramp = rampLen - .02; b.rv = Math.min(-.5, E.v); return true; }
+    const q = T.curve.getPointAt(Math.min(1, E.d / T.len)); b.x = q.x * 20 + 200; b.y = q.z * 20 + 360; b.z = Math.max(0, q.y - BR); return true; }
+  return false;
+}
+function wildTriggers(b, h) {
+  if (b.x > 164 && b.x < 194 && b.y > 300 && b.y < 334 && b.vy < -150 && SPIR) { b.sp = { d: 0, v: Math.max(6, Math.hypot(b.vx, b.vy) / 20 * .9) }; b.vx = b.vy = 0; tone(340, .08, 'triangle', .03); return true; }
+  if (b.x > 42 && b.x < 90 && b.y > 284 && b.y < 318 && b.vy < -150) { enterRamp(b); return true; }
+  if (!(b.noJump > S.time) && Math.abs(b.x - WILD.ramp.x) < 15 && b.y > 344 && b.y < 372 && b.vy < -260) {
+    const sp = Math.hypot(b.vx, b.vy);
+    if (sp > 470) { b.fly = { u: 0, T: .62, x0: b.x, y0: b.y, x1: WILD.korb.x, y1: WILD.korb.y, H: 3.4 }; b.vx = b.vy = 0; SFX.launch(1); say('SPRUNG!', .8, true); return true; }
+    b.vz = 3.5; b.noJump = S.time + .6;
+  }
+  if (S.magnet > 0 && !(b.noMag > S.time)) { const dx = WILD.mag.x - b.x, dy = WILD.mag.y - b.y, d = Math.hypot(dx, dy);
+    if (d < 16 && Math.hypot(b.vx, b.vy) < 1000) { magGrab(b); return true; }
+    if (d < 60 && d > 1) { b.vx += dx / d * 1400 * h; b.vy += dy / d * 1400 * h; } }
+  return false;
+}
 function crossCombo(k) {
   if (S.lastRampK && S.lastRampK !== k && S.time - S.lastRampT < 5) { const p = 15000; add(p); stat('crosses'); fxq('cross', 185, 120); dmdFlash(1.2); say('KREUZ-COMBO! +' + fmt(p * (S.wizard ? 3 : 1)), 1.8); voice('Kreuz-Combo!'); jingle([523, 784, 1047, 1319], 60); S.lastRampK = ''; return; }
   S.lastRampK = k; S.lastRampT = S.time;
@@ -2082,7 +2217,7 @@ function funnelDone() {
 function spinTick() {
   if (T5 && Math.random() < .08) SFX.clink();
   if (T3) relic('spinner');
-  if (TK || T6) hype(.08);
+  if (TK || TN) hype(.08);
   const p = modeIs('spinner') ? 500 : 100; add(p); bonus(100); modeScore(p); SFX.spin(); stat('spins');
 }
 function startMode() {
@@ -2122,7 +2257,7 @@ function saucerCapture(b, viaFunnel = false) {
   if (T2) { stat('funnels'); if (whale) whale.puff = 1; bubbleBurst(SAUCER.x, SAUCER.y, 18); dive(60);
     if (S.multiball && S.krakenMB) { const j = 20000; add(j); stat('jackpots'); FX.moth(1); dmdFlash(1.5); say('KRAKEN-JACKPOT! ' + fmt(j * (S.wizard ? 3 : 1)), 2.2); voice('Kraken-Jackpot!'); jingle([523, 659, 784, 1047, 1319], 80); return; }
     if (S.hurry) { const v = Math.round(S.hurry.v / 10) * 10; S.hurry = null; add(v); stat('hurries'); FX.moth(1); say('HURRY-UP! ' + fmt(v * (S.wizard ? 3 : 1)), 2.2); voice('Hurry-Up!'); jingle([784, 988, 1175, 1568, 2093], 70); if (S.mult < 5) S.mult++; return; } }
-  if (TK || T6) hype(2);
+  if (TK || TN) hype(2);
   if (T5) { WW.revSpin = Math.max(WW.revSpin, .5); SFX.clink(); }
   add(2000); bonus(2000); if (!viaFunnel) combo(); SFX.saucer(); stat('saucers'); FX.sparks(SAUCER.x, SAUCER.y, COL.amber, 16);
   if (S.extraLit) { S.extraLit = false; S.extraBalls++; stat('extraBalls'); say('EXTRA-KUGEL!', 2.5); voice('Extra-Kugel!'); jingle([523, 659, 784, 1047, 1319], 90); return; }
@@ -2173,7 +2308,8 @@ function collideBumper(b, bp) {
     const p = modeIs('bumper') ? 1000 : 100; popup(bp.x, bp.y, '+' + fmt(p * (S.wizard ? 3 : 1)), false, 1.6);
     if (!b.z) b.vz = 2.6 + Math.random();
     if (T2) { dive(1); if (Math.random() < .3) bubbleBurst(bp.x, bp.y, 5); }
-    if (TK || T6) hype(.4);
+    if (TK || TN) hype(.4);
+    if (T7) bushHit();
     bp.flash = 1; add(p); bonus(100); modeScore(p); SFX.bumper(); progress('bumps'); stat('bumpers');
     FX.sparks(bp.x + nx * bp.r, bp.y + ny * bp.r, Math.random() < .5 ? COL.amber : COL.coral, 30); FX.shake(0.18);
   }
@@ -2231,12 +2367,13 @@ function step(h) {
   if (T2) sharkStep(h);
   if (T3) snakeStep(h);
   if (T6) monStep(h);
+  if (T7) wildStep(h);
   if (T5) { trainStep(h); duelStep(h); if (S.aim) S.aim.t += h; if (S.qd) qdStep(h); nugStep(h); stormStep(h); if (S.fuse > 0) { S.fuse -= h; if (S.fuse <= 0) { S.fuse = 0; explode(); } } S.blast = Math.max(0, S.blast - h * .5); }
   if (S.hurry) { S.hurry.t -= h; S.hurry.v = 15000 + 60000 * Math.max(0, S.hurry.t) / 20; if (S.hurry.t <= 0) { S.hurry = null; say('Hurry-Up verpasst', 1.5, true); } }
 
   for (const b of balls) {
     if (b.hold) {
-      if (S.time >= b.hold && !b.locked) { if (T6 && b.scoop) { scoopOut(b); continue; } if (T6 && b.claw) { if (b.claw === 2) clawEject(b); else clawThrow(b); continue; } if (T3 && releaseT3(b)) continue; if (T5 && !b.kiste && !b.aimed && !S.multiball && !S.tilted) { startAim(b); continue; } if (T5 && b.aimed) { fireAim(b); continue; } if (TK && b.kiste) { b.kiste = 0; b.hold = 0; b.wire = { d: 0, v: 5 }; SFX.eject(); FX.shake(.15); continue; } b.hold = 0; b.noSaucer = S.time + .8; b.x = SAUCER.x - 4; b.y = SAUCER.y + 10; b.vx = -50 + Math.random() * 30; b.vy = 170; SFX.eject(); FX.shake(.15); }
+      if (S.time >= b.hold && !b.locked) { if (T6 && b.scoop) { scoopOut(b); continue; } if (T6 && b.claw) { if (b.claw === 2) clawEject(b); else clawThrow(b); continue; } if (T7 && b.wild) { wildRelease(b); continue; } if (T3 && releaseT3(b)) continue; if (T5 && !b.kiste && !b.aimed && !S.multiball && !S.tilted) { startAim(b); continue; } if (T5 && b.aimed) { fireAim(b); continue; } if (TK && b.kiste) { b.kiste = 0; b.hold = 0; b.wire = { d: 0, v: 5 }; SFX.eject(); FX.shake(.15); continue; } b.hold = 0; b.noSaucer = S.time + .8; b.x = SAUCER.x - 4; b.y = SAUCER.y + 10; b.vx = -50 + Math.random() * 30; b.vy = 170; SFX.eject(); FX.shake(.15); }
       continue;
     }
     if (b.fun) {
@@ -2262,6 +2399,7 @@ function step(h) {
       if (E.d <= 0) { b.br = null; b.z = 0; b.ramp = EXP.dB - .02; b.rv = Math.min(-.5, E.v); continue; }
       const q = EXP.curve.getPointAt(Math.min(1, E.d / EXP.len)); b.x = q.x * 20 + 200; b.y = q.z * 20 + 360; b.z = Math.max(0, q.y - BR); continue;
     }
+    if (T7 && wildBall(b, h)) continue;
     if (b.r2) {
       const E = b.r2; [E.d, E.v] = trackStep(R2.curve, R2.len, E.d, E.v, h);
       if (E.d >= R2.len) { b.r2 = null; b.z = 0; b.x = 300; b.y = 372; b.vx = -50; b.vy = Math.min(700, Math.max(140, E.v * 20)); if (E.rev) { b.noRev = S.time + 1; say('Zu schwach!', 1, true); } else bridgeDone(b); continue; }
@@ -2272,6 +2410,7 @@ function step(h) {
       [b.ramp, b.rv] = trackStep(rampCurve, rampLen, b.ramp, b.rv, h);
       if (T3 && b.ramp > rampLen * .62 && b.rv > 10) b.rv = b.ramp > rampLen * .8 ? 10 : Math.max(10, b.rv - 180 * h);   // Jaguar: Bremse am Brückenende, die Kugel rollt sanft auf den Flipper
       if (T5 && EXP && S.weiche && b.rv > 0 && b.ramp >= EXP.dB && b.ramp - b.rv * h < EXP.dB) { b.br = { d: 0, v: b.rv }; b.ramp = -1; continue; }
+      if (T7 && b.ramp >= rampLen) { b.ramp = -1; b.wb = { k: S.route, d: 0, v: Math.max(4, b.rv) }; tone(700, .06, 'square', .02); continue; }
       if (b.ramp >= rampLen) { b.ramp = -1; b.x = RAMP_EXIT[0]; b.y = RAMP_EXIT[1]; b.vx = T6 ? 50 : 0; b.vy = Math.min(700, Math.max(140, b.rv * 20)); if (b.rrev) { b.rrev = 0; b.noRev = S.time + 1; say('Zu schwach!', 1, true); } else rampDone(b); }
       else if (b.ramp <= 0) { b.ramp = -1; b.x = RAMP_BACK[0]; b.y = RAMP_BACK[1]; b.vx = (Math.random() - .5) * 60; b.vy = Math.max(150, -b.rv * 20); if (b.rrev) { b.rrev = 0; rampDone(b); say('HOCHBAHN RÜCKWÄRTS!', 1.4); } else say('Zu schwach!', 1, true); }
       continue;
@@ -2300,7 +2439,8 @@ function step(h) {
     if (T6 && S.time > (b.noScoop || 0) && Math.hypot(b.x - SCOOP.x, b.y - SCOOP.y) < 17) { scoopIn(b); continue; }
     if (T6 && !(b.noClaw > S.time) && Math.hypot(b.vx, b.vy) < 1100 && Math.hypot(b.x - CLAW.x, b.y - CLAW.y) < (S.clawLit ? 20 : 15)) { if (S.clawLit) clawGrab(b); else clawTap(b); continue; }
     if (T6) orbitCheck(b);
-    if (((T1 && !T6) || TK || T3) && b.x > 24 && b.x < 98 && b.y > 245 && b.y < 285 && b.vy < -150) { enterRamp(b); trick('MINENBAHN'); continue; }
+    if (T7 && wildTriggers(b, h)) continue;
+    if (((T1 && !TN) || TK || T3) && b.x > 24 && b.x < 98 && b.y > 245 && b.y < 285 && b.vy < -150) { enterRamp(b); trick('MINENBAHN'); continue; }
     if (T2) {   // Drehscheibe: zieht die Kugel mit und schleudert sie herum
       const dx = b.x - DISC.x, dy = b.y - DISC.y, d = Math.hypot(dx, dy);
       if (d < DISC.r && d > 1) {
@@ -2314,7 +2454,7 @@ function step(h) {
     if (b.x > SPIN.x1 && b.x < SPIN.x2 && (b.py - SPIN.y) * (b.y - SPIN.y) <= 0 && b.py !== b.y) {
       SPIN.w += -b.vy / 22; SFX.spin();
     }
-    if (!T6 && b.x > 300 && b.x < 352 && b.y > 192 && b.y < 228 && b.vy < -200) { if (TK) { if (S.time > (b.noKiste || 0)) { if (T5) { mineIn(b); trick('GOLDMINE'); } else kisteIn(b); continue; } } else if (T3) { if (S.time > (b.noFall || 0)) { fallIn(b); continue; } } else { if (T2) enterRamp(b); else enterFunnel(b); continue; } }
+    if (!TN && b.x > 300 && b.x < 352 && b.y > 192 && b.y < 228 && b.vy < -200) { if (TK) { if (S.time > (b.noKiste || 0)) { if (T5) { mineIn(b); trick('GOLDMINE'); } else kisteIn(b); continue; } } else if (T3) { if (S.time > (b.noFall || 0)) { fallIn(b); continue; } } else { if (T2) enterRamp(b); else enterFunnel(b); continue; } }
     if (b.x < 44 && b.y > 600 && b.y < 665 && S.kickback && !S.tilted) {
       stat('kickbacks'); S.kickback = false; b.vx = 25; b.vy = -1450; b.x = KICK.x; KICK.fire = 1; say('KICKBACK!', 1.4, true); SFX.kick(); FX.shake(.3);
     }
@@ -2330,7 +2470,7 @@ function step(h) {
           rollovers.forEach(q => q.lit = false);
           S.mult = Math.min(5, S.mult + 1); add(1000);
           say('BONUS ×' + S.mult, 1.6); jingle([660, 880, 1100]); progress('lanes');
-          if (TK || T6) hype(2);
+          if (TK || TN) hype(2);
           if (T3) { S.idolLit = S.time + 20; sayLater('IDOL DOPPELT 20 s', 1500, 1.5); }
           if (T5) later(1, () => tntCharge(false));
         }
@@ -2415,7 +2555,7 @@ function nudge(d = 0) {
 }
 
 // ---------- Statistik (nur in diesem Browser gespeichert) ----------
-const STAT_KEYS = [['ramps', 'Rampen'], ['funnels', 'Trichter'], ['saucers', 'Loch-Treffer'], ['bumpers', 'Bumper-Treffer'], ['spins', 'Spinner-Drehungen'],
+const STAT_KEYS = [['catches', 'Wesen gefangen'], ['evos', 'Entwicklungen'], ['spirals', 'Fangspiralen'], ['jumps', 'Sprünge in den Korb'], ['magnets', 'Magnet-Würfe'], ['eruptions', 'Vulkanausbrüche'], ['ramps', 'Rampen'], ['funnels', 'Trichter'], ['saucers', 'Loch-Treffer'], ['bumpers', 'Bumper-Treffer'], ['spins', 'Spinner-Drehungen'],
   ['jackpots', 'Jackpots'], ['supers', 'Super-Jackpots'], ['multiballs', 'Multibälle'], ['modes', 'Modi geschafft'], ['wizards', 'Mondnächte'],
   ['extraBalls', 'Extra-Kugeln'], ['skills', 'Skill Shots'], ['kickbacks', 'Kickbacks'], ['hurries', 'Hurry-Ups'], ['sharks', 'Hai-Treffer'], ['lifts', 'Wasserfälle'], ['shields', 'Schlangen-Treffer'], ['kerns', 'Idol-Treffer'], ['planets', 'Relikte'], ['novas', 'Tempelschätze'], ['kisten', 'Kisten-Treffer'], ['drums', 'Trommel-Treffer'], ['dives', 'Stagedivings'], ['trains', 'Zug-Treffer'], ['duels', 'Duelle gewonnen'], ['blasts', 'Explosionen'], ['rushes', 'Goldräusche'], ['towerHits', 'Hochhaus-Treffer'], ['towers', 'Hochhäuser zerstört'], ['ruins', 'Trümmerstädte'], ['tanks', 'Panzer-Treffer'], ['beams', 'Atemstrahlen'], ['orbits', 'Monster-Orbits'], ['floors', 'Stockwerke'], ['skyfalls', 'Wolkenkratzer gefällt'], ['claws', 'Monsterklauen'], ['crosses', 'Kreuz-Combos'], ['tilts', 'Tilts']];
 const newG = () => { const g = { t0: S.time, levelMax: 1, comboMax: 0 }; STAT_KEYS.forEach(([k]) => g[k] = 0); return g; };
@@ -2425,7 +2565,7 @@ let LIFE = emptyLife();
 const cleanName = v => String(v || '').replace(/[^A-Za-zÄÖÜäöüß0-9 ._-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 12);
 let playerTag = ''; try { playerTag = cleanName(localStorage.getItem('nachtfalter-tag')); } catch (e) {}
 // Speicherung im Claude-Konto: eigene Daten privat, Ruhmeshalle für alle lesbar
-const PROFILE_DOC = T6 ? 'profile-behemoth' : T5 ? 'profile-goldrausch' : T2 ? 'profile-tiefsee' : T3 ? 'profile-jaguar' : T4 ? 'profile-buehnenbrand' : 'profile', HALL = T6 ? 'halloffame6' : T5 ? 'halloffame5' : T2 ? 'halloffame2' : T3 ? 'halloffame3' : T4 ? 'halloffame4' : 'halloffame';
+const PROFILE_DOC = T7 ? 'profile-wildfang' : T6 ? 'profile-behemoth' : T5 ? 'profile-goldrausch' : T2 ? 'profile-tiefsee' : T3 ? 'profile-jaguar' : T4 ? 'profile-buehnenbrand' : 'profile', HALL = T7 ? 'halloffame7' : T6 ? 'halloffame6' : T5 ? 'halloffame5' : T2 ? 'halloffame2' : T3 ? 'halloffame3' : T4 ? 'halloffame4' : 'halloffame';
 // Online-Bestenliste für die eigene Webseite (Supabase). Leer lassen = aus.
 const ONLINE = { url: 'https://xbfjsbmfxathxhshukxt.supabase.co', key: 'sb_publishable_bcU-wtswU51cb5QKVKDSsQ__9H5_NZv' };
 const CLOUD = { db: null, uid: null, ready: false, hall: [], canWrite: true, hallOn: false, web: false };
@@ -2593,7 +2733,7 @@ function liveBadge() {
   });
 }
 const ST_TXT = { play: 'spielt gerade', pause: 'Pause', over: 'zwischen zwei Spielen', entry: 'trägt sich in die Bestenliste ein' };
-const TBL_NAME = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', jaguar: 'Jaguar', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch', behemoth: 'Monsterstadt' };
+const TBL_NAME = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', jaguar: 'Jaguar', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch', behemoth: 'Monsterstadt', wildfang: 'Wildfang' };
 function renderLive() {
   const box = $('liveList'); if (!box) return;
   const now = performance.now();
@@ -2826,6 +2966,10 @@ const ACHS = [
   ['beam', 'Feueratem', 'Lade den Atemstrahl auf 100 %', () => G.beams >= 1],
   ['sky', 'Himmelsstürmer', 'Bring den Wolkenkratzer in Monsterstadt zu Fall', () => G.skyfalls >= 1],
   ['cross', 'Über Kreuz', 'Schaffe eine Kreuz-Combo aus Hochbahn und Brücke', () => G.crosses >= 1],
+  ['fang1', 'Erster Fang', 'Fang auf Wildfang dein erstes Wesen', () => G.catches >= 1],
+  ['evo3', 'Volle Kraft', 'Entwickle ein Wesen bis zur dritten Stufe', () => T7 && Object.values(DEX).some(v => v >= 3)],
+  ['dex12', 'Sammelbuch komplett', 'Fang alle zwölf Wesen auf Wildfang', () => T7 && WESEN.every((w, i) => DEX[i] >= 1)],
+  ['korb', 'Volltreffer', 'Spring mit der Kugel in den Beerenkorb', () => G.jumps >= 1],
   ['endk', 'König der Monster', 'Besiege alle vier Gegner und erreiche den Endkampf', () => T6 && G.wizards >= 1],
 ];
 let ACH = {};
@@ -2945,14 +3089,21 @@ function showTab(tab) {
 }
 function tile(label, value, sub = '') { return `<div class="tile"><span>${label}</span><b>${value}</b>${sub ? `<small>${sub}</small>` : ''}</div>`; }
 function tablesHTML() {
-  return `<h3 class="sec">Tisch wählen</h3><div class="tables" role="group" aria-label="Tisch wählen">${[['nachtfalter', 'Nachtfalter', 'Neon-Nacht, Trichter, Acryl-Rampe, Falter'], ['tiefsee', 'Tiefsee', 'Messing-U-Boot, Drehscheibe, Wal, Korkenzieher'], ['jaguar', 'Jaguar', 'Tempel in der Mitte, Hängebrücke, Wasserfall, 4 Flipper'], ['buehnenbrand', 'Bühnenbrand', 'Rock-Konzert, Drahtrampen, Holzkiste, Bühne' + (premiumLocked() ? ' · Premium ' + PREMIUM.price : '')], ['goldrausch', 'Goldrausch', 'Wilder Westen, Dampflok, Duell, Dynamit, Lore'], ['behemoth', 'Monsterstadt', 'Zwei Rampen, Wolkenkratzer, Monsterklaue, Orbits · Neu']].map(([id, n, d]) =>
+  return `<h3 class="sec">Tisch wählen</h3><div class="tables" role="group" aria-label="Tisch wählen">${[['nachtfalter', 'Nachtfalter', 'Neon-Nacht, Trichter, Acryl-Rampe, Falter'], ['tiefsee', 'Tiefsee', 'Messing-U-Boot, Drehscheibe, Wal, Korkenzieher'], ['jaguar', 'Jaguar', 'Tempel in der Mitte, Hängebrücke, Wasserfall, 4 Flipper'], ['buehnenbrand', 'Bühnenbrand', 'Rock-Konzert, Drahtrampen, Holzkiste, Bühne' + (premiumLocked() ? ' · Premium ' + PREMIUM.price : '')], ['goldrausch', 'Goldrausch', 'Wilder Westen, Dampflok, Duell, Dynamit, Lore'], ['behemoth', 'Monsterstadt', 'Zwei Rampen, Wolkenkratzer, Monsterklaue, Orbits'], ['wildfang', 'Wildfang', 'Wesen fangen, Fangspirale, Weichenbahn, Magnet, Sprungschanze · Neu']].map(([id, n, d]) =>
       `<button class="tablecard tc-${id}${id === TABLE_ID ? ' on' : ''}" data-table="${id}" aria-pressed="${id === TABLE_ID}"><i></i><b>${n}</b><span>${d}</span></button>`).join('')}</div>`;
+}
+function dexHtml() {   // Sammelbuch: alle zwölf Wesen, unbekannte als ???
+  const n = WESEN.filter((w, i) => DEX[i] >= 1).length;
+  return `<h3 class="sec">Sammelbuch · ${n} von 12</h3><div class="dex">${WESEN.map((w, i) => { const st = DEX[i] || 0, c = '#' + w[4].toString(16).padStart(6, '0');
+    return `<div class="dx${st ? ' on' : ''}" style="--c:${c}"><i></i><b>${st ? esc(wesenName(i, st)) : '???'}</b><small>${HAB[w[3]]}${st ? ' · Stufe ' + st : ''}</small></div>`; }).join('')}</div>`;
 }
 function renderHome() {
   const st = menuState(), avg = LIFE.games ? LIFE.total / LIFE.games : 0;
   let h = '';
   if (st === 'start') {
-    h = T6 ? `<div class="hero"><p class="eyebrow">Tisch Monsterstadt · Hochhäuser · Panzer · Atemstrahl · Monsterkämpfe</p><h2>Die Stadt bebt!</h2>
+    h = T7 ? `<div class="hero"><p class="eyebrow">Tisch Wildfang · Fangspirale · Weichenbahn · Magnet · Sprungschanze · Sammelbuch</p><h2>Fang sie dir!</h2>
+      <p>Raus in die Wildnis: In den Wackelbüschen raschelt es, und plötzlich steht ein wildes Wesen auf dem Felsen in der Mitte. Schieß die Kugel durch die Fangspirale, die sich um den Felsen windet – drei Runden, und es gehört dir. Die Weichenbahn teilt sich oben in drei Wege: Wald, See und Vulkan, und jeder Weg lockt andere Wesen an. Ein Magnet schnappt sich die Kugel und schleudert sie quer über den Tisch, die Sprungschanze schießt sie durch die Luft über den Bach in den Beerenkorb. Zwölf Wesen warten auf dich, jedes kann sich zweimal entwickeln – alles landet in deinem Sammelbuch. Fang genug, und die Meister-Arena öffnet sich.</p></div>`
+      : T6 ? `<div class="hero"><p class="eyebrow">Tisch Monsterstadt · Hochhäuser · Panzer · Atemstrahl · Monsterkämpfe</p><h2>Die Stadt bebt!</h2>
       <p>Du bist das Riesenmonster. Zertrümmere die fünf Hochhäuser in der Mitte für den Trümmer-Multiball, schieß den Panzer ab, der quer über den Tisch rollt, und lade deinen Atemstrahl auf: Bei 100 % zählen alle Punkte 20 Sekunden doppelt. Zwei Rampen kreuzen sich über der Stadt, Orbits laufen auf beiden Seiten um den Tisch, der Wolkenkratzer in der Häuserschlucht stürzt Stockwerk für Stockwerk ein und die Monsterklaue packt die Kugel und wirft sie auf die Brücke. Im Bunker startest du Kämpfe gegen vier Gegner-Monster, danach wartet der Endkampf.</p></div>`
       : T5 ? `<div class="hero"><p class="eyebrow">Tisch Goldrausch · Weiche · Revolver-Schuss · Schnellziehen · Staubsturm</p><h2>Zieh, Cowboy!</h2>
       <p>Hier spielst du anders: Du zielst die Kugel selbst mit dem Revolver, gewinnst Duelle mit deiner Reaktionszeit, jagst Goldnuggets, die überall auftauchen, und kämpfst gegen den Staubsturm, der die Kugel zur Seite drückt. Eine Weiche schickt die Lore entweder außen herum oder über eine Fachwerkbrücke mitten durch die Stadt, dazu ein Kaktusfeld und ein dritter Flipper. Außerdem eine Minenbahn mit echter Lore, eine Goldmine mit Wasch-Rinne, eine Dampflok, die quer über den Tisch fährt, ein Bandit, der zum Duell aus dem Boden steigt, und eine Kiste Dynamit, die alles wegsprengt. Schürf genug Gold für den Goldrausch und überleb den High Noon.</p></div>`
@@ -2994,6 +3145,7 @@ function renderHome() {
     if (k1 >= 0 && k2 > k1 && k3 > k2) h = h.slice(0, k1) + h.slice(k2, k3).replace('<h3 class="sec">Tisch wählen</h3>', '<h3 class="sec" style="margin-top:0">Tisch wählen</h3>') + (ACC_OK && !VIEW ? '<div id="battleBox" style="margin-top:28px"></div>' : '') + '<div style="margin-top:22px">' + h.slice(k1, k2) + '</div>' + h.slice(k3);
     else if (ACC_OK && !VIEW) h = '<div id="battleBox"></div>' + h;
   }
+  if (T7 && st === 'start') h += dexHtml();
   if (LIVE_OK && !VIEW) h = '<div class="onlrow"><div class="onl" aria-live="polite"><i></i><span><b class="onl-n">…</b> Spieler online</span></div><button class="bwchip" id="bWaitChip" hidden><i></i><span></span></button></div>' + h;
   const ph = $('paneHome'); if (ph._h !== h) { ph._h = h; ph.innerHTML = h; premiumWire(); bwApply(); ph.querySelectorAll('[data-table]').forEach(b => b.addEventListener('click', () => switchTable(b.dataset.table))); if (LIVE_OK) onlineUi(); } renderBattle();
   if (st === 'entry') {
@@ -3109,7 +3261,7 @@ async function accLogout() {
 }
 
 // ---------- Battle ----------
-const BTABLES = ['nachtfalter', 'tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth'];
+const BTABLES = ['nachtfalter', 'tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang'];
 let BATTLE = null, BATTLE_END = null;   // laufendes bzw. gerade beendetes Battle
 const BQ = { on: false, t0: 0, timer: 0, tick: 0, found: null, drawn: false, waiting: 0, busy: false };
 let BINBOX = null, binboxT = 0;
@@ -3512,7 +3664,7 @@ function entryOk(fixed) {
   if (BRES.again) { BRES.again = false; BATTLE_END = null; overView = false; showTab('home'); battleQueueStart(); }
 }
 function flushPending() { if (CLOUD.pending) { const q = CLOUD.pending; CLOUD.pending = null; cloudHall(q.score, q.lv, true); } }
-const HALL_OF = { nachtfalter: 'halloffame', tiefsee: 'halloffame2', jaguar: 'halloffame3', buehnenbrand: 'halloffame4', goldrausch: 'halloffame5', behemoth: 'halloffame6' };
+const HALL_OF = { nachtfalter: 'halloffame', tiefsee: 'halloffame2', jaguar: 'halloffame3', buehnenbrand: 'halloffame4', goldrausch: 'halloffame5', behemoth: 'halloffame6', wildfang: 'halloffame7' };
 let hsTbl = TABLE_ID;
 const HS_OTHER = {};   // Bestenlisten anderer Tische: { all, allOk, day, dayOk, dayErr, tAll, tDay, busy, sub }
 function hsOther(t) { return HS_OTHER[t] || (HS_OTHER[t] = { all: [], allOk: false, day: [], dayOk: false, dayErr: false, week: [], weekOk: false, weekErr: false, tAll: 0, tDay: 0, tWeek: 0 }); }
@@ -3750,7 +3902,17 @@ function paintBackdrop(force) {   // Bühnen-/Himmelsbild hinter dem Tisch, pass
   let gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, hexCss(top)); gr.addColorStop(.55, hexCss(mid)); gr.addColorStop(1, hexCss(mixHex(L.bg, 0, .35))); g.fillStyle = gr; g.fillRect(0, 0, w, h);
   const glow = (x, y, r, col, a) => { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, hexCss(col, a)); q.addColorStop(1, hexCss(col, 0)); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); };
   const D = Math.max(w, h);
-  if (T6) {   // Stadt bei Nacht: Skyline, Brände, Suchscheinwerfer, Gewitterwolken
+  if (T7) {   // Tag in der Wildnis: Himmel, Sonne, Wolken, Hügel, Vulkan in der Ferne
+    const day = S.level < 3, sky = g.createLinearGradient(0, 0, 0, h);
+    sky.addColorStop(0, day ? '#3a9ae0' : hexCss(mixHex(L.bg, 0xffffff, .1))); sky.addColorStop(.6, day ? '#a8dcff' : hexCss(mixHex(L.bg, L.accent, .3))); sky.addColorStop(1, day ? '#e8f6ff' : hexCss(mixHex(L.bg, L.bump, .3))); g.fillStyle = sky; g.fillRect(0, 0, w, h);
+    glow(w * .78, h * .2, D * .22, 0xfff2a0, .9); g.fillStyle = '#fff8d0'; g.beginPath(); g.arc(w * .78, h * .2, D * .045, 0, 7); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.85)'; for (let i = 0; i < 7; i++) { const x = rn() * w, y = h * (.08 + rn() * .3), r = D * (.03 + rn() * .03); for (let k = 0; k < 4; k++) { g.beginPath(); g.arc(x + k * r * .8, y + (k % 2) * r * .3, r * (1 - Math.abs(k - 1.5) * .2), 0, 7); g.fill(); } }
+    g.fillStyle = '#5a3a2e'; g.beginPath(); g.moveTo(w * .05, h * .72); g.lineTo(w * .2, h * .42); g.lineTo(w * .26, h * .42); g.lineTo(w * .42, h * .72); g.fill(); glow(w * .23, h * .41, D * .08, 0xff6a1a, .8);
+    g.fillStyle = 'rgba(120,110,110,.6)'; for (let k = 0; k < 5; k++) { g.beginPath(); g.arc(w * (.23 + k * .02), h * (.36 - k * .05), D * (.02 + k * .008), 0, 7); g.fill(); }
+    const hill = (y0, col, amp, f) => { g.fillStyle = col; g.beginPath(); g.moveTo(0, h); for (let x = 0; x <= w; x += 8) g.lineTo(x, h * y0 + Math.sin(x / w * f + y0 * 9) * amp * h); g.lineTo(w, h); g.fill(); };
+    hill(.66, '#3a8a4a', .04, 7); hill(.74, '#4aa84a', .035, 11); hill(.84, '#2f7a34', .03, 5);
+    g.fillStyle = '#1f5a28'; for (let i = 0; i < 26; i++) { const x = rn() * w, y = h * (.7 + rn() * .2), s2 = D * (.012 + rn() * .02); g.beginPath(); g.moveTo(x, y - s2 * 3); g.lineTo(x - s2, y); g.lineTo(x + s2, y); g.fill(); }
+  } else if (T6) {   // Stadt bei Nacht: Skyline, Brände, Suchscheinwerfer, Gewitterwolken
     glow(w * .5, h * .78, D * .55, L.bump, .28); glow(w * .2, h * .2, D * .3, L.accent, .12);
     for (let i = 0; i < 90; i++) { g.fillStyle = `rgba(255,255,255,${.1 + rn() * .4})`; g.fillRect(rn() * w, rn() * h * .4, 1, 1); }
     g.globalCompositeOperation = 'lighter';
@@ -3855,7 +4017,24 @@ function floorTexture() {
   const rg = g.createRadialGradient(185, 230, 10, 185, 230, 170);
   rg.addColorStop(0, bump + '40'); rg.addColorStop(1, bump + '00'); g.fillStyle = rg; g.fillRect(0, 0, W, H);
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  if (T6) {
+  if (T7) {
+    // Wiese: Grashalme, Blumen, Bach links, Sandkreis um den Felsen, Lavarisse am Vulkan, Pfad
+    for (let i = 0; i < 1400; i++) { const x = 22 + rnd() * 334, y = 30 + rnd() * 660; g.strokeStyle = `rgba(${160 + rnd() * 60 | 0},${220 + rnd() * 35 | 0},${90 + rnd() * 60 | 0},${.12 + rnd() * .2})`; g.lineWidth = .6; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (rnd() - .5) * 3, y - 3 - rnd() * 3); g.stroke(); }
+    const fl = ['#ffe14a', '#ff7ab0', '#ffffff', '#b48aff', '#ff9a3a']; for (let i = 0; i < 160; i++) { const x = 24 + rnd() * 330, y = 40 + rnd() * 640; g.fillStyle = fl[i % 5]; for (let k = 0; k < 5; k++) { const a = k / 5 * 6.28; g.beginPath(); g.arc(x + Math.cos(a) * 1.3, y + Math.sin(a) * 1.3, .9, 0, 7); g.fill(); } g.fillStyle = '#ffcf3a'; g.beginPath(); g.arc(x, y, .7, 0, 7); g.fill(); }
+    // Pfad von unten zur Spirale
+    g.fillStyle = 'rgba(214,180,120,.35)'; g.beginPath(); g.moveTo(170, 600); g.bezierCurveTo(150, 480, 200, 420, 186, 330); g.lineTo(204, 330); g.bezierCurveTo(222, 430, 176, 480, 200, 600); g.fill();
+    // Bach
+    g.lineCap = 'round'; g.strokeStyle = 'rgba(40,120,200,.85)'; g.lineWidth = 18; g.beginPath(); g.moveTo(14, 270); g.bezierCurveTo(60, 300, 100, 250, 150, 290); g.bezierCurveTo(170, 305, 150, 330, 138, 350); g.stroke();
+    g.strokeStyle = 'rgba(140,220,255,.6)'; g.lineWidth = 2; g.setLineDash([5, 7]); g.beginPath(); g.moveTo(14, 268); g.bezierCurveTo(60, 298, 100, 248, 150, 288); g.stroke(); g.setLineDash([]);
+    // Sand um Felsen und Spirale
+    const sg = g.createRadialGradient(190, 238, 10, 190, 238, 56); sg.addColorStop(0, 'rgba(230,200,140,.8)'); sg.addColorStop(1, 'rgba(230,200,140,0)'); g.fillStyle = sg; g.beginPath(); g.arc(190, 238, 56, 0, 7); g.fill();
+    // Asche und Lavarisse um den Vulkan
+    const vg = g.createRadialGradient(190, 164, 8, 190, 164, 46); vg.addColorStop(0, 'rgba(40,20,14,.9)'); vg.addColorStop(1, 'rgba(40,20,14,0)'); g.fillStyle = vg; g.beginPath(); g.arc(190, 164, 46, 0, 7); g.fill();
+    g.strokeStyle = 'rgba(255,110,30,.85)'; g.lineWidth = 1.2; for (let k = 0; k < 9; k++) { const a = k / 9 * 6.28 + rnd(); g.beginPath(); g.moveTo(190 + Math.cos(a) * 16, 164 + Math.sin(a) * 16); g.lineTo(190 + Math.cos(a + .2) * 28, 164 + Math.sin(a + .2) * 28); g.lineTo(190 + Math.cos(a - .1) * 40, 164 + Math.sin(a - .1) * 40); g.stroke(); }
+    // Magnetfeld und Nest
+    g.strokeStyle = 'rgba(255,80,80,.6)'; g.lineWidth = 1; for (let r = 12; r < 34; r += 7) { g.beginPath(); g.arc(WILD.mag.x, WILD.mag.y, r, 0, 7); g.stroke(); }
+    g.fillStyle = 'rgba(120,80,40,.7)'; g.beginPath(); g.ellipse(252, 324, 19, 14, 0, 0, 7); g.fill();
+  } else if (T6) {
     // Stadtplan: Häuserblocks, leuchtende Straßen, Fußspuren des Monsters
     g.fillStyle = 'rgba(0,0,0,.28)';
     for (let y = 40; y < 680; y += 46) for (let x = 24; x < 350; x += 46) if (rnd() < .8) { g.beginPath(); g.roundRect(x + 4, y + 4, 38, 38, 3); g.fill(); }
@@ -3978,7 +4157,12 @@ function floorTexture() {
   const wing = (cx, cy, rx, ry, rot, col) => { g.save(); g.translate(cx, cy); g.rotate(rot); g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
     g.fillStyle = col + '55'; g.fill(); g.lineWidth = 1.6; g.strokeStyle = col; g.stroke();
     g.beginPath(); g.ellipse(0, -ry * .2, rx * .45, ry * .45, 0, 0, Math.PI * 2); g.strokeStyle = col + 'aa'; g.lineWidth = 1; g.stroke(); g.restore(); };
-  if (T6) {
+  if (T7) {
+    // Fangfieber-Anzeige: Blatt mit Leuchtskala
+    g.save(); g.translate(185, 446); g.fillStyle = 'rgba(20,60,20,.8)'; g.beginPath(); g.ellipse(0, 0, 70, 34, 0, 0, 7); g.fill(); g.strokeStyle = acc; g.lineWidth = 2; g.stroke(); g.restore();
+    for (let i = 0; i < 10; i++) { const [x, y] = VU_POS(i); g.fillStyle = 'rgba(0,0,0,.6)'; g.beginPath(); g.ellipse(x, y, 6, 4.5, 0, 0, 7); g.fill(); }
+    g.font = '5px Bungee, Impact, sans-serif'; g.textAlign = 'center'; g.fillStyle = '#f6fff0'; g.fillText('0', 131, 467); g.fillText('50', 185, 470); g.fillStyle = acc; g.fillText('×2', 238, 467);
+  } else if (T6) {
     // Atemstrahl-Anzeige: Kehle des Monsters mit Glühskala
     g.save(); g.translate(185, 446); const tg = g.createRadialGradient(0, -4, 4, 0, 0, 70); tg.addColorStop(0, acc + '55'); tg.addColorStop(1, 'rgba(6,18,20,.85)'); g.fillStyle = tg; g.beginPath(); g.ellipse(0, 0, 70, 34, 0, 0, 7); g.fill(); g.strokeStyle = acc; g.lineWidth = 2; g.stroke();
     g.fillStyle = 'rgba(255,255,255,.12)'; for (let k = -3; k <= 3; k++) { g.beginPath(); g.moveTo(k * 18 - 5, -30); g.lineTo(k * 18, -20); g.lineTo(k * 18 + 5, -30); g.fill(); } g.restore();
@@ -4037,15 +4221,16 @@ function floorTexture() {
   label(TNAME.toUpperCase(), 185, 538, T6 ? 16 : 21, 'rgba(243,233,255,.85)');
   for (let i = 1; i <= 5; i++) label('×' + i, 125 + (i - 1) * 30, 511, 10, wall);
   label('MULTIBALL', 185, 395, 11, bump);
-  label(T6 ? '' : T2 ? 'WAL' : T3 ? 'LIANE' : T5 ? 'MINENBAHN' : T4 ? 'DRAHTRAMPE' : 'RAMPE', T2 ? 92 : 62, T2 ? 300 : 312, TK ? 6 : 9, acc);
+  label(TN ? '' : T2 ? 'WAL' : T3 ? 'LIANE' : T5 ? 'MINENBAHN' : T4 ? 'DRAHTRAMPE' : 'RAMPE', T2 ? 92 : 62, T2 ? 300 : 312, TK ? 6 : 9, acc);
   if (T4) { label('BACKSTAGE', SAUCER.x, SAUCER.y + 26, 6, wall); label('STIMMUNG', 185, 474, 7, '#ffffff'); }
   if (T5) { label('SALOON', SAUCER.x, SAUCER.y - 14, 6, wall); label('GOLDADER', 185, 474, 7, '#ffe9a0'); label('DUELL', 205, 288, 5, bump); label('TNT', TNT.x, TNT.y + 32, 6, '#ff5a3a'); label('DAMPFLOK', 300, TRAIN_Y + 4, 5, acc, -Math.PI / 2); label('EXPRESS', 198, 226, 5, '#ffe9a0'); }
+  if (T7) { label('NEST', SAUCER.x, SAUCER.y + 24, 6, wall); label('FANGFIEBER', 185, 474, 7, acc); label('FANGSPIRALE', 196, 350, 5, wall); label('VULKAN', 190, 134, 5, '#ff8a3a'); label('MAGNET', WILD.mag.x, WILD.mag.y + 26, 5, '#ff6a6a'); label('SCHANZE', 92, 386, 5, acc); label('BEERENKORB', 88, 244, 4, '#ffd23f'); label('WEICHENBAHN', 40, 300, 5, acc, -Math.PI / 2); label('WALD', 52, 340, 4, '#7dff6a'); label('SEE', 68, 346, 4, '#8ae8ff'); label('VULK.', 84, 352, 4, '#ffa040'); }
   if (T6) { label('BUNKER', SAUCER.x, SAUCER.y + 26, 6, wall); label('ATEMSTRAHL', 185, 474, 7, acc); label('PANZER', 128, TANK_Y + 3, 5, bump); label('WOLKENKRATZER', 252, 170, 5, wall); label('HOCHBAHN', 198, 250, 5, acc); label('BRÜCKE', 134, 246, 5, acc); label('HOCHBAHN', 80, 394, 5, acc); label('BRÜCKE', 306, 394, 5, acc); label('KLAUE', CLAW.x, CLAW.y + 22, 5, bump); label('ORBIT', 34, 250, 6, acc, -Math.PI / 2); label('ORBIT', 330, 200, 6, acc, Math.PI / 2); }
   if (T3) { label('JAGUAR-MAUL', SAUCER.x, SAUCER.y + 26, 6, wall); label('RELIKTE', 185, 474, 7, acc); label('SCHLANGE', 185, SHIELD.y + 28, 6, '#c8ff8a'); label('TEMPELTOR', 185, 226, 6, wall); }
   label('LOCK', LOCK_POS[0], LOCK_POS[1] + (T4 ? -11 : 16), 6, acc); label('EXTRA', 125, 368, 6, acc);
   (T4 ? [] : T6 ? ['KREB', 'ROCH', 'WURM', 'GOLM'] : T5 ? ['POST', 'MINE', 'GOLD', 'STECK'] : T3 ? ['SCHL', 'LIAN', 'WASS', 'JAGD'] : T2 ? ['BLAS', 'KORK', 'STRÖ', 'KRAK'] : ['BUMP', 'RAMP', 'SPIN', 'F-A-L']).forEach((t, i) => label(t, 146 + i * 26, 352, 5, bump));
   label('SPINNER', 321, 300, 7, acc);
-  label(T6 ? '' : T2 ? 'KORKENZIEHER' : T3 ? 'WASSERFALL' : T5 ? 'GOLDMINE' : T4 ? 'KISTE' : 'TRICHTER', 322, 244, T2 || T5 ? 6 : 7, acc);
+  label(TN ? '' : T2 ? 'KORKENZIEHER' : T3 ? 'WASSERFALL' : T5 ? 'GOLDMINE' : T4 ? 'KISTE' : 'TRICHTER', 322, 244, T2 || T5 ? 6 : 7, acc);
   label('KICKBACK', 32, 560, 7, acc, -Math.PI / 2);
   label('KUGEL-SCHUTZ', 185, 680, 8, acc);
   label('LEVEL ' + lvNum(), T4 ? 236 : T5 ? 196 : T3 ? 250 : 185, T4 ? 150 : T5 ? 128 : T3 ? 252 : 140, 10, 'rgba(243,233,255,.7)');
@@ -4135,8 +4320,10 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
   const wrap = (txt, font, maxW) => { lg.font = font; const words = txt.split(' '); const out = ['']; for (const w of words) { const t = out[out.length - 1] ? out[out.length - 1] + ' ' + w : w; if (lg.measureText(t).width > maxW && out[out.length - 1]) out.push(w); else out[out.length - 1] = t; } return out.slice(0, 3); };
   const statusLine = () => {
     if (S.hurry) return 'HURRY-UP ' + fmt(S.hurry.v) + ' · ' + Math.ceil(S.hurry.t) + ' S';
+    if (T7 && S.wild) return 'WILD: ' + wesenName(S.wild.i, S.wild.st).toUpperCase() + ' · FANG ' + S.wild.laps + '/3 · ' + Math.max(0, Math.ceil(S.wild.t - S.time)) + ' S';
     if (S.mode) return (T6 ? 'KAMPF: ' : '') + MODES[S.mode.i].name.toUpperCase() + ' · ' + Math.ceil(S.mode.t) + ' S';
     if (S.wizard) return WIZ.toUpperCase() + ' · PUNKTE ×3';
+    if (T7 && S.time < S.feverUntil) return 'FANGFIEBER · ALLES ×2 · ' + Math.ceil(S.feverUntil - S.time) + ' S';
     if (T6 && S.time < S.beamUntil) return 'ATEMSTRAHL · PUNKTE ×2 · ' + Math.ceil(S.beamUntil - S.time) + ' S';
     if (T5 && S.qd && S.qd.ph < 2) return S.qd.ph ? 'ZIEH!!! JETZT!' : 'SCHNELLZIEHEN · WARTE …';
     if (T5 && S.aim) return 'ZIELEN · FLIPPER = FEUER';
@@ -4144,7 +4331,7 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
     if (T5 && S.duel && S.duel.ph === 1) return 'DUELL · ZIEH! ' + Math.ceil(S.duel.t);
     if (T5 && S.fuse > 0) return 'LUNTE BRENNT · ' + Math.ceil(S.fuse);
     if (BATTLE && BATTLE.running && Math.floor(performance.now() / 3500) % 2) return '⚔ ' + BATTLE.oname.toUpperCase() + ' ' + (BATTLE.opp.length ? fmt(lastOf(BATTLE.opp)) : '–');
-    const L = LV(); const extra = T6 ? 'ATEM ' + Math.floor(S.breath) + '% · HÄUSER ' + S.tw.filter(v => v > 0).length + '/5' : T5 ? 'GOLD ' + Math.floor(S.hype) + '%' : T4 ? 'STIMMUNG ' + Math.floor(S.hype) + '%' : T3 ? 'RELIKTE ' + S.planets.filter(Boolean).length + '/8' : T2 ? 'TIEFE ' + (S.depth || 0) + ' M' : (S.extraBalls ? 'EXTRA-KUGEL' : 'BONUS ×' + S.mult);
+    const L = LV(); const extra = T7 ? 'FIEBER ' + Math.floor(S.hype) + '% · GEFANGEN ' + S.catches : T6 ? 'ATEM ' + Math.floor(S.breath) + '% · HÄUSER ' + S.tw.filter(v => v > 0).length + '/5' : T5 ? 'GOLD ' + Math.floor(S.hype) + '%' : T4 ? 'STIMMUNG ' + Math.floor(S.hype) + '%' : T3 ? 'RELIKTE ' + S.planets.filter(Boolean).length + '/8' : T2 ? 'TIEFE ' + (S.depth || 0) + ' M' : (S.extraBalls ? 'EXTRA-KUGEL' : 'BONUS ×' + S.mult);
     return 'LEVEL ' + lvNum() + ' · ' + L.name.toUpperCase() + ' · ' + extra;
   };
   const chase = (t, col) => {   // Lauflicht am Rand
@@ -4285,8 +4472,13 @@ function buildBumper(b) {
       const a2 = new THREE.Mesh(new THREE.CapsuleGeometry(r * .16, r * .55, 4, 8), cm); a2.position.set(sx * r * 1.3, .8 + (sx > 0 ? .1 : 0), 0); a2.castShadow = true; grp.add(a2); } }
   const top = new THREE.Mesh(new THREE.CircleGeometry(r * .92, 40), new THREE.MeshStandardMaterial({ map: capTexture(), emissive: 0xffffff, emissiveMap: capTexture(), emissiveIntensity: .35, roughness: .35 }));
   top.rotation.x = -Math.PI / 2; top.position.y = .082; cap.add(top);
+  let bush = null;
+  if (T7) { bush = new THREE.Group(); grp.add(bush); const bm = [0x3a9a3a, 0x4ab84a, 0x2f8a34].map(c => new THREE.MeshStandardMaterial({ color: c, roughness: .8, emissive: 0x0a3a08, emissiveIntensity: .3 }));
+    for (let k = 0; k < 9; k++) { const a = k / 9 * Math.PI * 2, rr = r * (1.05 + (k % 2) * .25); const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r * (.42 + (k % 3) * .08), 1), bm[k % 3]); m.position.set(Math.cos(a) * rr, .32 + (k % 3) * .12, Math.sin(a) * rr); m.castShadow = true; bush.add(m); }
+    for (let k = 0; k < 4; k++) { const fl = new THREE.Mesh(new THREE.SphereGeometry(.07, 8, 6), new THREE.MeshStandardMaterial({ color: [0xffe14a, 0xff7ab0, 0xffffff, 0xb48aff][k], emissive: [0xffe14a, 0xff7ab0, 0xffffff, 0xb48aff][k], emissiveIntensity: .4 })); const a = k * 1.7; fl.position.set(Math.cos(a) * r * 1.2, .62, Math.sin(a) * r * 1.2); bush.add(fl); }
+    capM.color.set(0x7dff6a); capM.emissive.set(0x3ac25a); ringMat.color.set(0x5ad15a); ringMat.emissive.set(0x3ac25a); }
   table.add(grp);
-  return { grp, ringMat, capM, cap, ring };
+  return { grp, ringMat, capM, cap, ring, bush };
 }
 
 // ---------- Fallziele ----------
@@ -4313,7 +4505,7 @@ const standupFx = standups.map((s, i) => {
   const left = T3 ? i >= 3 : i < 3, v = V(s.x1, (s.y1 + s.y2) / 2), len = 16 / 20;
   const mat = new THREE.MeshStandardMaterial({ color: COL.teal, emissive: COL.teal, emissiveIntensity: .15, roughness: .4 });
   const face = new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: .1, roughness: .4 });
-  if (T6) { // schräg auf der Seitenwand, Gesicht zum Spielfeld
+  if (TN) { // schräg auf der Seitenwand, Gesicht zum Spielfeld
     const dx = s.x2 - s.x1, dy = s.y2 - s.y1, L = Math.hypot(dx, dy); let nx = dy / L, ny = -dx / L; if (nx * (185 - s.x1) + ny * (330 - s.y1) < 0) { nx = -nx; ny = -ny; }
     const m = V((s.x1 + s.x2) / 2, (s.y1 + s.y2) / 2), ry = Math.atan2(nx, ny), ln = L / 20;
     const box = add3(new THREE.Mesh(new THREE.BoxGeometry(ln, .75, .16), mat)); box.rotation.y = ry; box.position.set(m.x + nx * .21, .4, m.z + ny * .21);
@@ -4387,7 +4579,7 @@ const ARROWS4 = T5 ? [['ramp', 74, 330, .45], ['ramp', 84, 352, .45], ['ramp', 9
   ['drum', 166, 336, .15], ['drum', 185, 330, 0], ['drum', 204, 336, -.15], ['lane', 56, 498, 0], ['lane', 56, 522, 0], ['lane', 314, 498, 0], ['lane', 314, 522, 0]] : [];
 const ARROW_COL = { ramp: 0xffd23f, kiste: 0xff8a1f, drum: 0xff3b4a, duel: 0xff3b2a, lane: 0xffffff };
 const arrowLamps = ARROWS4.map(([grp, x, y, rot]) => Object.assign(insert(tri(.42, .5), lampMat(ARROW_COL[grp]), x, y, rot), { grp }));
-const vuLamps = TK || T6 ? Array.from({ length: 10 }, (_, i) => insert(new THREE.PlaneGeometry(.44, .3), lampMat(T6 ? (i < 5 ? 0x6dff9e : i < 8 ? 0x3ad7ff : 0xb4f0ff) : T5 ? (i < 5 ? 0xffb347 : i < 8 ? 0xffd23f : 0xfff3a0) : i < 6 ? 0x3dff6a : i < 8 ? 0xffd23f : 0xff2b2b), ...VU_POS(i), -(i - 4.5) * .07)) : [];
+const vuLamps = TK || TN ? Array.from({ length: 10 }, (_, i) => insert(new THREE.PlaneGeometry(.44, .3), lampMat(T6 ? (i < 5 ? 0x6dff9e : i < 8 ? 0x3ad7ff : 0xb4f0ff) : T5 ? (i < 5 ? 0xffb347 : i < 8 ? 0xffd23f : 0xfff3a0) : i < 6 ? 0x3dff6a : i < 8 ? 0xffd23f : 0xff2b2b), ...VU_POS(i), -(i - 4.5) * .07)) : [];
 const extraLamp = insert(new THREE.CircleGeometry(.26, 24), lampMat(COL.teal), 125, 352);
 const kickLamp = insert(tri(.4, .45), lampMat(COL.teal), 32, 598);
 const spinLamp = insert(tri(.4, .4), lampMat(COL.teal), 321, 312);
@@ -4495,7 +4687,7 @@ function glassTube(track, r = .55) {
 const FX0 = FUN.x + FUN.R * 20 * Math.cos(FUN.a0), FY0 = FUN.y + FUN.R * 20 * Math.sin(FUN.a0);
 const funCenter = V(FUN.x, FUN.y, FUN.bot);
 let funFlash = null;
-if (T1 && !T6) {
+if (T1 && !TN) {
 funA = trackCurve(T2 ? [[60, 262, BR], [47, 212, 0.9], [43, 166, 2.0], [53, 124, 3.2], [70, 98, 4.3], [FX0, FY0, FUN.rim + BR]]
   : [[330, 215, BR], [341, 182, 1.0], [345, 142, 2.2], [336, 106, 3.5], [320, 88, 4.5], [FX0, FY0, FUN.rim + BR]]);
 funB = trackCurve(T2 ? [[FUN.x, FUN.y, FUN.bot - .25], [104, 172, 2.95], [96, 214, 2.35], [94, 252, 1.6], [99, 288, .85], [105, 308, .45], [SAUCER.x, SAUCER.y, BR * .4]]
@@ -5542,6 +5734,117 @@ if (T5) buildWild();
 
 // ---------- Behemoth: Stadt, Panzer, Hubschrauber, Monster ----------
 let city6 = null;
+// ---------- Wildfang: Bahnen, Felsen mit Wesen, Vulkan, Korb, Schanze, Magnet, Glühwürmchen, Effekte ----------
+let wild7 = null;
+function mkWesen(i, st) {
+  const [, , , hab, col, form] = WESEN[i], g = new THREE.Group(), sc = .62 + st * .16;
+  const skin = new THREE.MeshStandardMaterial({ color: col, roughness: .45, emissive: col, emissiveIntensity: .12 });
+  const belly = new THREE.MeshStandardMaterial({ color: 0xfff3d8, roughness: .6 }), dark = new THREE.MeshStandardMaterial({ color: 0x141014, roughness: .3 }), white = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: .3 });
+  const add = (geo, mat, x, y, z, sx = 1, sy = 1, sz = 1) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.castShadow = true; g.add(m); return m; };
+  if (form === 2) { add(new THREE.SphereGeometry(.42, 20, 14, 0, 6.29, 0, 1.7), skin, 0, .35, 0, 1, 1.05, 1); for (let k = 0; k < 6; k++) { const a = k / 6 * 6.28; add(new THREE.CylinderGeometry(.04, .02, .4, 6), skin, Math.cos(a) * .25, .12, Math.sin(a) * .25); } }
+  else { add(new THREE.SphereGeometry(.36, 20, 14), skin, 0, .36, 0, 1, .95, 1.1); add(new THREE.SphereGeometry(.22, 16, 12), belly, 0, .3, .2, 1, 1, .6); add(new THREE.SphereGeometry(.27, 18, 12), skin, 0, .78, .1); }
+  const hy = form === 2 ? .5 : .82, hz = form === 2 ? .33 : .33;
+  for (const sx of [-1, 1]) { add(new THREE.SphereGeometry(.075, 12, 10), white, sx * .11, hy, hz); add(new THREE.SphereGeometry(.04, 10, 8), dark, sx * .11, hy, hz + .05); }
+  if (form === 0) for (const sx of [-1, 1]) add(new THREE.SphereGeometry(.09, 10, 8), skin, sx * .2, 1.0, .05);   // runde Ohren
+  if (form === 1) for (const sx of [-1, 1]) { const e = add(new THREE.ConeGeometry(.08, .32, 8), skin, sx * .16, 1.1, .05); e.rotation.z = -sx * .35; }   // spitze Ohren
+  if (form === 3) for (let k = 0; k < 5; k++) { const sp = add(new THREE.ConeGeometry(.07, .26, 6), new THREE.MeshStandardMaterial({ color: 0xfff0c0 }), (k - 2) * .1, .72, -.22); sp.rotation.x = -.7; }   // Stacheln
+  if (form !== 2) { const t = add(new THREE.CapsuleGeometry(.06, .3, 4, 8), skin, 0, .35, -.38); t.rotation.x = 1.1; }
+  if (hab === 2 && st > 1) { const f = add(new THREE.ConeGeometry(.1, .3, 8), new THREE.MeshBasicMaterial({ color: 0xffa020 }), 0, 1.15, 0); f.userData.flame = 1; }
+  if (st >= 3) { const cr = add(new THREE.TorusGeometry(.14, .03, 6, 16), new THREE.MeshStandardMaterial({ color: 0xffd23f, metalness: .8, roughness: .2, emissive: 0xffa000, emissiveIntensity: .5 }), 0, form === 2 ? .82 : 1.08, 0); cr.rotation.x = Math.PI / 2; }
+  g.scale.setScalar(sc); return g;
+}
+function wTrack(track, col, sups, w = .58) {
+  const N = Math.max(60, Math.ceil(track.len * 10)), up = new THREE.Vector3(0, 1, 0), fl = [], wl = [], wr = [], Lp = [], Rp = [];
+  for (let i = 0; i <= N; i++) { const t = i / N, p = track.curve.getPointAt(t), tg = track.curve.getTangentAt(t), n = new THREE.Vector3(-tg.z, 0, tg.x).normalize().multiplyScalar(w);
+    const base = p.clone().addScaledVector(up, -BR - .03), a = base.clone().add(n), c = base.clone().sub(n);
+    fl.push(a.x, a.y, a.z, c.x, c.y, c.z); wl.push(a.x, a.y, a.z, a.x, a.y + .45, a.z); wr.push(c.x, c.y, c.z, c.x, c.y + .45, c.z); Lp.push(a.clone().addScaledVector(up, .45)); Rp.push(c.clone().addScaledVector(up, .45)); }
+  const strip = (arr, mat) => { const idx = []; for (let i = 0; i < N; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3)); gg.setIndex(idx); gg.computeVertexNormals(); const m = new THREE.Mesh(gg, mat); m.castShadow = true; table.add(m); return m; };
+  strip(fl, new THREE.MeshStandardMaterial({ color: col, transparent: true, opacity: .4, side: THREE.DoubleSide, roughness: .2, emissive: col, emissiveIntensity: .2, depthWrite: false }));
+  const sm = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: .16, side: THREE.DoubleSide, roughness: .05, depthWrite: false }); strip(wl, sm); strip(wr, sm);
+  const rm = new THREE.MeshStandardMaterial({ color: 0, emissive: col, emissiveIntensity: 1.6 });
+  for (const line of [Lp, Rp]) table.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(line), Math.min(400, N * 2), .045, 6), rm));
+  for (const t of sups) { const p = track.curve.getPointAt(t); support(p.x * 20 + 200, p.z * 20 + 360, p.y - BR - .05); }
+  return rm;
+}
+function buildWildfang() {
+  const C = WILD.spir, sp = [[178, 330, 0], [177, 302, .15]];
+  for (let i = 0; i <= 18; i++) { const a = (108 + 312 * i / 18) * Math.PI / 180; sp.push([C.cx + Math.cos(a) * C.r, C.cy + Math.sin(a) * C.r, i <= 9 ? .35 + i / 9 * 1.15 : 1.5 - (i - 9) / 9 * .55]); }
+  sp.push([214, 298, .5], [216, 328, 0]);
+  SPIR = trackCurve(sp.map(([x, y, hh]) => [x, y, hh + BR]));
+  const BR3 = [
+    [[185, 56, 3.25], [168, 78, 3.0], [148, 108, 2.6], [128, 148, 2.1], [116, 198, 1.5], [112, 248, .9], [112, 292, .35], [114, 324, 0]],
+    [[185, 56, 3.25], [214, 58, 3.2], [262, 64, 3.0], [308, 86, 2.7], [332, 130, 2.2], [340, 190, 1.6], [336, 250, 1.0], [326, 300, .45], [316, 338, 0]],
+    [[185, 56, 3.25], [188, 84, 2.95], [190, 112, 2.5], [190, 136, 2.15], [190, 154, 1.95]]];
+  const EXITS = [[114, 332, 0], [316, 344, -40], null];
+  WB = BR3.map((pts, k) => Object.assign(trackCurve(pts.map(([x, y, hh]) => [x, y, hh + BR])), { exit: EXITS[k] }));
+  const spRail = wTrack(SPIR, 0xffe14a, [.3, .55, .8]);
+  const rails = [wTrack(WB[0], 0x5ad15a, [.45, .75]), wTrack(WB[1], 0x3ab4ff, [.35, .62, .85]), wTrack(WB[2], 0xff6a2a, [])];
+  // Weiche: Klappe oben, zeigt auf den gewählten Weg
+  const wv = V(185, 56, 3.25 + BR); const flap = new THREE.Mesh(new THREE.BoxGeometry(.08, .45, .9), new THREE.MeshStandardMaterial({ color: 0xffe14a, emissive: 0xffe14a, emissiveIntensity: .8 })); flap.position.set(wv.x, wv.y - .05, wv.z); table.add(flap); flap.userData.dyn = true;
+  // Felsen
+  const rv = V(WILD.rock.x, WILD.rock.y), rock = new THREE.Mesh(new THREE.DodecahedronGeometry(.8, 1), new THREE.MeshStandardMaterial({ color: 0x8a8a80, roughness: .9, flatShading: true })); rock.scale.set(1, .7, 1); rock.position.set(rv.x, .45, rv.z); rock.castShadow = true; table.add(rock);
+  const moss = new THREE.Mesh(new THREE.SphereGeometry(.62, 16, 8, 0, 6.29, 0, 1.1), new THREE.MeshStandardMaterial({ color: 0x4ab84a, roughness: .9 })); moss.position.set(rv.x, .62, rv.z); moss.scale.set(1, .5, 1); table.add(moss);
+  const stage = new THREE.Group(); stage.position.set(rv.x, .95, rv.z); table.add(stage); stage.userData.dyn = true;
+  const halo = new THREE.Mesh(new THREE.TorusGeometry(.7, .05, 8, 40), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 })); halo.rotation.x = Math.PI / 2; halo.position.set(rv.x, 1.0, rv.z); table.add(halo); halo.userData.dyn = true;
+  // Vulkan
+  const cv = V(WILD.cone.x, WILD.cone.y), coneM = new THREE.MeshStandardMaterial({ color: 0x5a3a2a, roughness: .95, flatShading: true });
+  const cone = new THREE.Mesh(new THREE.CylinderGeometry(.32, .95, 1.5, 12, 3), coneM); cone.position.set(cv.x, .75, cv.z); cone.castShadow = true; table.add(cone);
+  const lavaM = new THREE.MeshBasicMaterial({ color: 0xff5a1a }); const lava = new THREE.Mesh(new THREE.CircleGeometry(.28, 16), lavaM); lava.rotation.x = -Math.PI / 2; lava.position.set(cv.x, 1.51, cv.z); table.add(lava);
+  const lavaL = new THREE.PointLight(0xff6a2a, 4, 4, 2); lavaL.position.set(cv.x, 1.9, cv.z); table.add(lavaL);
+  // Beerenkorb auf Pfahl
+  const kv = V(WILD.korb.x, WILD.korb.y), wood = new THREE.MeshStandardMaterial({ color: 0x9a6a3a, roughness: .8 });
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(.06, .07, .9, 8), wood); pole.position.set(kv.x, .45, kv.z); table.add(pole);
+  const basket = new THREE.Mesh(new THREE.CylinderGeometry(.62, .42, .4, 18, 1, true), new THREE.MeshStandardMaterial({ color: 0xc08a4a, roughness: .9, side: THREE.DoubleSide })); basket.position.set(kv.x, 1.05, kv.z); basket.castShadow = true; table.add(basket);
+  const bot = new THREE.Mesh(new THREE.CircleGeometry(.42, 18), wood); bot.rotation.x = -Math.PI / 2; bot.position.set(kv.x, .86, kv.z); table.add(bot);
+  for (let k = 0; k < 7; k++) { const a = k / 7 * 6.28, be = new THREE.Mesh(new THREE.SphereGeometry(.1, 8, 6), new THREE.MeshStandardMaterial({ color: k % 2 ? 0xd02a4a : 0x4a3ad0, roughness: .3 })); be.position.set(kv.x + Math.cos(a) * .4, 1.2, kv.z + Math.sin(a) * .4); table.add(be); }
+  // Sprungschanze
+  const jv = V(WILD.ramp.x, WILD.ramp.y + 6), jump = new THREE.Mesh(new THREE.BoxGeometry(1.2, .08, 1.2), new THREE.MeshStandardMaterial({ color: 0xffcf3a, roughness: .5, emissive: 0x6a4a00, emissiveIntensity: .3 })); jump.position.set(jv.x, .25, jv.z); jump.rotation.x = .38; jump.castShadow = true; table.add(jump);
+  // Magnet
+  const mv = V(WILD.mag.x, WILD.mag.y), magM = new THREE.MeshStandardMaterial({ color: 0x2a0a0a, emissive: 0xff3a3a, emissiveIntensity: .2, metalness: .6, roughness: .3 });
+  const mag = new THREE.Mesh(new THREE.CylinderGeometry(.7, .75, .05, 32), magM); mag.position.set(mv.x, .03, mv.z); table.add(mag);
+  const magRing = new THREE.Mesh(new THREE.TorusGeometry(.85, .04, 6, 40), new THREE.MeshBasicMaterial({ color: 0xff6a6a, transparent: true, opacity: .3 })); magRing.rotation.x = Math.PI / 2; magRing.position.set(mv.x, .08, mv.z); table.add(magRing); magRing.userData.dyn = true;
+  // Weg-Lampen an der Einfahrt
+  const routeL = [[52, 330], [68, 336], [84, 342]].map(([x, y], k) => insert(new THREE.CircleGeometry(.26, 3), lampMat(HAB_COL[k]), x, y, Math.PI / 2));
+  // Glühwürmchen / Pollen
+  const NF = 70, fp = new Float32Array(NF * 3), fs = []; for (let i = 0; i < NF; i++) fs.push({ x: (Math.random() - .5) * 16, z: (Math.random() - .5) * 30, y: .5 + Math.random() * 2.5, p: Math.random() * 6.28 });
+  const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.BufferAttribute(fp, 3));
+  const flies = new THREE.Points(fg, new THREE.PointsMaterial({ color: 0xfff6a0, size: .16, transparent: true, opacity: .85, blending: THREE.AdditiveBlending, depthWrite: false })); table.add(flies); flies.userData.dyn = true; flies.frustumCulled = false;
+  // Partikel für Fang, Ausbruch, Sprung
+  const NP = 500, pp = new Float32Array(NP * 3), pc = new Float32Array(NP * 3), P7 = []; for (let i = 0; i < NP; i++) { P7.push({ l: 0 }); pp[i * 3 + 1] = -50; }
+  const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pp, 3)); pg.setAttribute('color', new THREE.BufferAttribute(pc, 3));
+  const parts = new THREE.Points(pg, new THREE.PointsMaterial({ size: .22, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); table.add(parts); parts.userData.dyn = true; parts.frustumCulled = false;
+  let pi = 0; const col3 = new THREE.Color();
+  const burst = (x, y, h, n, col, sp, up, life = 1) => { const v = V(x, y); col3.set(col); for (let k = 0; k < n; k++) { const q = P7[pi], a = Math.random() * 6.28, s = sp * (.3 + Math.random() * .7); Object.assign(q, { x: v.x, y: h, z: v.z, vx: Math.cos(a) * s, vz: Math.sin(a) * s, vy: up * (.4 + Math.random() * .8), l: life * (.6 + Math.random() * .6), r: col3.r, g: col3.g, b: col3.b }); pi = (pi + 1) % NP; } };
+  let shown = -2, figure = null, catchT = 0, flash = 0;
+  wild7 = { update(dt) {
+    const t = performance.now() / 1000;
+    flap.rotation.y = [-.7, .7, 0][S.route] * 1; routeL.forEach((m, k) => lit(m, S.route === k, 2.6));
+    rails.forEach((r, k) => r.emissiveIntensity = S.route === k ? 2.4 + Math.sin(t * 8) * .6 : .9); spRail.emissiveIntensity = S.wild ? 2 + Math.sin(t * 6) : 1.2;
+    const want = S.wild ? S.wild.i * 10 + S.wild.st : -1;
+    if (want !== shown) { if (figure) { stage.remove(figure); figure.traverse(o => { o.geometry && o.geometry.dispose(); }); figure = null; } shown = want; if (S.wild) { figure = mkWesen(S.wild.i, S.wild.st); stage.add(figure); burst(WILD.rock.x, WILD.rock.y, 1.2, 40, WESEN[S.wild.i][4], 2.5, 3); } }
+    if (figure) { figure.rotation.y = Math.sin(t * 1.3) * .6; figure.position.y = Math.abs(Math.sin(t * 3)) * .12 * (1 + (S.wild ? S.wild.laps : 0) * .5); figure.traverse(o => { if (o.userData.flame) o.scale.y = 1 + Math.sin(t * 20) * .3; }); }
+    halo.material.opacity = S.wild ? .25 + S.wild.laps * .2 + Math.sin(t * 6) * .1 : flash; halo.material.color.set(S.wild ? WESEN[S.wild.i][4] : 0xffffff); halo.scale.setScalar(1 + (S.wild ? S.wild.laps * .15 : flash * 1.5)); flash = Math.max(0, flash - dt * 1.5);
+    lavaM.color.setHSL(.04 + Math.sin(t * 3) * .02, 1, .5 + Math.sin(t * 5) * .1); lavaL.intensity = 3 + Math.sin(t * 7) * 1.2 + (balls.some(b => b.wild === 'crater') ? 10 : 0);
+    if (Math.random() < dt * 6) burst(WILD.cone.x, WILD.cone.y, 1.6, 1, 0x664444, .2, 1.2, 2);
+    const on = S.magnet > 0; magM.emissiveIntensity = on ? 1 + Math.sin(t * 10) * .6 : .15; magRing.material.opacity = on ? .7 : .15; magRing.rotation.z = t * (on ? 4 : .5); magRing.scale.setScalar(on ? 1 + Math.sin(t * 6) * .1 : 1);
+    if (S.time < S.feverUntil && Math.random() < dt * 20) burst(20 + Math.random() * 330, 60 + Math.random() * 560, .2, 1, [0xffe14a, 0xff7ab0, 0x7dff6a][Math.floor(Math.random() * 3)], .3, 2.5, 1.2);
+    for (let i = 0; i < NF; i++) { const f = fs[i]; fp[i * 3] = f.x + Math.sin(t * .7 + f.p) * .6; fp[i * 3 + 1] = f.y + Math.sin(t * 1.3 + f.p * 2) * .3; fp[i * 3 + 2] = f.z + Math.cos(t * .5 + f.p) * .6; } fg.attributes.position.needsUpdate = true;
+    while (FX7.length) { const e = FX7.shift();
+      if (e.t === 'spawn') { burst(e.x, e.y, 1.2, 60, e.c, 3, 4); flash = 1; }
+      else if (e.t === 'lap') { burst(e.x, e.y, 1.4, 30, e.c, 2, 3); flash = .6; }
+      else if (e.t === 'catch' || e.t === 'evo') { burst(e.x, e.y, 1.2, e.t === 'evo' ? 160 : 100, e.c, 5, 6, 1.4); burst(e.x, e.y, 1.2, 60, 0xffffff, 3, 8, 1); flash = 1.5; if (figure) figure.scale.multiplyScalar(e.t === 'evo' ? 1.4 : .2); }
+      else if (e.t === 'erupt') { burst(e.x, e.y, 1.6, 140, 0xff6a1a, 2.5, 9, 1.6); burst(e.x, e.y, 1.6, 60, 0xffd23f, 1.5, 11, 1.2); }
+      else if (e.t === 'crater') burst(e.x, e.y, 1.6, 30, 0xff3a1a, 1, 4);
+      else if (e.t === 'korb') burst(e.x, e.y, 1.2, 50, 0xd02a4a, 2, 4);
+      else if (e.t === 'mag' || e.t === 'throw') burst(e.x, e.y, .3, 40, 0xff4a4a, 3, 2);
+      else if (e.t === 'spiral') burst(e.x, e.y, .4, 30, 0xffe14a, 2, 3);
+      else if (e.t === 'route') burst(e.x, e.y, .3, 40, e.c, 2.5, 3);
+      else if (e.t === 'fever') burst(185, 300, .5, 200, 0x7dff6a, 6, 5, 1.5);
+      else if (e.t === 'flee') burst(e.x, e.y, 1.2, 30, 0x888888, 1.5, 2); }
+    for (let i = 0; i < NP; i++) { const q = P7[i]; if (q.l <= 0) { pp[i * 3 + 1] = -50; continue; } q.l -= dt; q.vy -= 9 * dt; q.x += q.vx * dt; q.y = Math.max(.05, q.y + q.vy * dt); q.z += q.vz * dt; pp[i * 3] = q.x; pp[i * 3 + 1] = q.y; pp[i * 3 + 2] = q.z; const k = Math.min(1, q.l * 1.5); pc[i * 3] = q.r * k; pc[i * 3 + 1] = q.g * k; pc[i * 3 + 2] = q.b * k; }
+    pg.attributes.position.needsUpdate = true; pg.attributes.color.needsUpdate = true;
+  } };
+}
 function buildCity() {
   const winTex = (seed, lit) => { const c = document.createElement('canvas'); c.width = 64; c.height = 128; const g = c.getContext('2d'); let sd = seed; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
     g.fillStyle = '#1a2228'; g.fillRect(0, 0, 64, 128); for (let y = 6; y < 124; y += 10) for (let x = 5; x < 60; x += 10) { const on = rn() < lit; g.fillStyle = on ? (rn() < .7 ? '#ffe7a0' : '#9ff0ff') : '#0b1014'; g.fillRect(x, y, 6, 6); }
@@ -5722,6 +6025,7 @@ function buildBehemoth() {
   return K;
 }
 if (T6) buildCity();
+if (T7) buildWildfang();
 
 // ---------- Behemoth: Effekte (Partikel, Trümmer, Feuer, Blitze, Leuchtspur, Suchscheinwerfer, Regen) ----------
 let fx6 = null;
@@ -5881,7 +6185,7 @@ function addLeds(curve, len, track, offsets) {
 addLeds(rampCurve, rampLen, 'ramp', T2 ? [[-.5, .02], [.5, .02]] : TK ? [[-.5, .02], [.5, .02]] : T3 ? [[-.56, -.03], [.56, -.03]] : [[-.68, .12], [.68, .12]]);
 if (T4) addLeds(wire2.curve, wire2.len, 'wire', [[-.5, .02], [.5, .02]]);
 if (T5) addLeds(wire2.curve, wire2.len, 'wire', [[-.56, .1], [.56, .1]]);
-if (T1 && !T6) { addLeds(funA.curve, funA.len, 'up', [[0, .62]]); addLeds(funB.curve, funB.len, 'down', [[-.62, .16], [.62, .16]]); }
+if (T1 && !TN) { addLeds(funA.curve, funA.len, 'up', [[0, .62]]); addLeds(funB.curve, funB.len, 'down', [[-.62, .16], [.62, .16]]); }
 const ledMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(.05, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }), ledPos.length);
 { const m4 = new THREE.Matrix4(); ledPos.forEach((p, i) => { m4.makeTranslation(p.x, p.y, p.z); ledMesh.setMatrixAt(i, m4); ledMesh.setColorAt(i, new THREE.Color(0)); }); }
 ledMesh.userData.dyn = true; table.add(ledMesh);
@@ -6222,6 +6526,7 @@ function sync(dt) {
     fx.ringMat.emissiveIntensity = 1.2 + b.flash * 4; fx.capM.emissiveIntensity = .55 + b.flash * 4;
     if (b.flash > flashLight.intensity / 30) { flashLight.position.set(bx, 1.6, bz); flashLight.color.set(COL.coral); } fx.cap.position.y = 1.08 - b.flash * .2; fx.ring.position.y = .5 - b.flash * .25;
     flashLight.intensity = Math.max(flashLight.intensity, b.flash * 30);
+    if (fx.bush) { fx.bush.rotation.z = Math.sin(now / 30) * b.flash * .18; fx.bush.rotation.x = Math.cos(now / 37) * b.flash * .18; fx.bush.scale.setScalar(1 + b.flash * .12); }
     b.flash = Math.max(0, b.flash - dt * 5);
   });
   slingKick.forEach(s => { s.mat.emissiveIntensity = 2 + s.flash * 8; s.flash = Math.max(0, s.flash - dt * 6); });
@@ -6257,7 +6562,7 @@ function sync(dt) {
         else if (m.grp === 'drum') lit(m, S.stageMB ? blink : stageFx.flash > .2 || ch(k, false), 2.6);
         else if (m.grp === 'duel') lit(m, S.duel && S.duel.ph < 2 ? ch(2 - k, true) : false, 2.8);
         else lit(m, (i % 2 ? slow : !slow), 1.6); }); }
-    { const hv = T6 ? S.breath : S.hype, act = T6 ? S.time < S.beamUntil : S.stageMB; vuLamps.forEach((m, i) => lit(m, act ? Math.floor(now / 90 + i) % 2 : hv >= (i + 1) * 10 || (hv > i * 10 && blink), 2.6)); }
+    { const hv = T6 ? S.breath : S.hype, act = T6 ? S.time < S.beamUntil : T7 ? S.time < S.feverUntil : S.stageMB; vuLamps.forEach((m, i) => lit(m, act ? Math.floor(now / 90 + i) % 2 : hv >= (i + 1) * 10 || (hv > i * 10 && blink), 2.6)); }
     const saucerHot = S.extraLit || S.lockLit || S.superLit || (!S.mode && !S.multiball);
     saucerFx.rimMat.emissiveIntensity = saucerHot ? (blink ? 1.6 : .3) : 0;
   }
@@ -6267,7 +6572,7 @@ function sync(dt) {
   if (LV().aurora) { capMat.emissive.setHSL((t * .06) % 1, .9, .55); __rampRail.emissive.setHSL((t * .06 + .5) % 1, .9, .6); }
   if (S.wizard) capMat.emissive.setHSL((now / 1500) % 1, .9, .6);
   if (funFlash) funFlash.emissiveIntensity = balls.some(b => b.fun && b.fun.ph === 1) ? (blink ? 4 : .6) : .2;
-  syncTiefsee(dt); syncTiefseeExtras(dt); syncJaguar(dt); syncBuehne(dt); if (ww5) ww5.update(dt); if (city6) city6.update(dt); if (fx6) fx6.update(dt);
+  syncTiefsee(dt); syncTiefseeExtras(dt); syncJaguar(dt); syncBuehne(dt); if (ww5) ww5.update(dt); if (city6) city6.update(dt); if (wild7) wild7.update(dt); if (fx6) fx6.update(dt);
   __rampRail.emissiveIntensity = 2 + rampFlash * 5; rampFlash = Math.max(0, rampFlash - dt * 2);
   syncLampMesh();
   dmdFlashT = Math.max(0, dmdFlashT - dt);
@@ -6341,7 +6646,7 @@ function hud() {
   const tNow = performance.now(); if (tNow - checkT > 200) { checkT = tNow; checkDaily(); checkAch(); }
   const g = LV().goal, n = goalN(), have = Math.min(n, S.prog[g.key]);
   const ds = dailyState(), dailyTxt = ds.done ? '' : 'Tagesaufgabe <b>' + fmt(Math.min(ds.task.n, dailyValue(ds.task.key))) + '/' + fmt(ds.task.n) + '</b>';
-  const status = [T6 ? 'Atem <b>' + Math.floor(S.breath) + ' %</b>' + (S.time < S.beamUntil ? ' · <b>Atemstrahl ×2</b>' : '') + ' · Hochhäuser <b>' + S.tw.filter(v => v > 0).length + '/5</b>' + (S.ruinMB ? ' · <b>Trümmer-Multiball</b>' : '') + ' · Panzer <b>' + S.tankHits + '</b>' : '', T5 ? 'Gold <b>' + Math.floor(S.hype) + ' %</b>' + (S.stageMB ? ' · <b>Goldrausch</b>' : '') + (S.duel && S.duel.ph < 2 ? ' · <b>Duell!</b>' : '') + (S.aim ? ' · <b>Zielen!</b>' : '') + (S.qd && S.qd.ph < 2 ? ' · <b>Schnellziehen</b>' : '') + (S.storm ? ' · <b>Staubsturm</b>' : '') + ' · Nuggets <b>' + (S.nugN % 8) + '/8</b>' + (S.weiche ? ' · <b>Weiche: Express</b>' : '') + (S.fuse > 0 ? ' · <b>Lunte brennt</b>' : S.tnt ? ' · Dynamit <b>' + S.tnt + '/3</b>' : '') : '', T4 ? 'Stimmung <b>' + Math.floor(S.hype) + ' %</b>' + (S.stageMB ? ' · <b>Stagediving</b>' : '') : '', T3 ? 'Relikte <b>' + S.planets.filter(Boolean).length + '/8</b>' + (S.novaMB ? ' · <b>Tempelschatz</b>' : '') : '', T3 && S.time < (S.idolLit || 0) ? '<b>Idol ×2</b>' : '', T2 ? 'Tauchtiefe <b>' + (S.depth || 0) + ' m</b>' + (S.krakenMB ? ' · <b>Kraken-Multiball</b>' : '') : '', T2 ? 'Hai <b>' + SHARK.hits + '/5</b>' : '', dailyTxt, S.kickback ? 'Kickback' : '', S.lockLit ? 'Lock leuchtet' : '', S.locks ? 'Gesperrt <b>' + S.locks + '/2</b>' : '',
+  const status = [T7 ? 'Fangfieber <b>' + Math.floor(S.hype) + ' %</b>' + (S.time < S.feverUntil ? ' · <b>×2</b>' : '') + (S.wild ? ' · Wild: <b>' + wesenName(S.wild.i, S.wild.st) + ' ' + S.wild.laps + '/3</b>' : '') + ' · Gefangen <b>' + S.catches + '</b> · Sammelbuch <b>' + WESEN.filter((w, i) => DEX[i] >= 1).length + '/12</b>' : '', T6 ? 'Atem <b>' + Math.floor(S.breath) + ' %</b>' + (S.time < S.beamUntil ? ' · <b>Atemstrahl ×2</b>' : '') + ' · Hochhäuser <b>' + S.tw.filter(v => v > 0).length + '/5</b>' + (S.ruinMB ? ' · <b>Trümmer-Multiball</b>' : '') + ' · Panzer <b>' + S.tankHits + '</b>' : '', T5 ? 'Gold <b>' + Math.floor(S.hype) + ' %</b>' + (S.stageMB ? ' · <b>Goldrausch</b>' : '') + (S.duel && S.duel.ph < 2 ? ' · <b>Duell!</b>' : '') + (S.aim ? ' · <b>Zielen!</b>' : '') + (S.qd && S.qd.ph < 2 ? ' · <b>Schnellziehen</b>' : '') + (S.storm ? ' · <b>Staubsturm</b>' : '') + ' · Nuggets <b>' + (S.nugN % 8) + '/8</b>' + (S.weiche ? ' · <b>Weiche: Express</b>' : '') + (S.fuse > 0 ? ' · <b>Lunte brennt</b>' : S.tnt ? ' · Dynamit <b>' + S.tnt + '/3</b>' : '') : '', T4 ? 'Stimmung <b>' + Math.floor(S.hype) + ' %</b>' + (S.stageMB ? ' · <b>Stagediving</b>' : '') : '', T3 ? 'Relikte <b>' + S.planets.filter(Boolean).length + '/8</b>' + (S.novaMB ? ' · <b>Tempelschatz</b>' : '') : '', T3 && S.time < (S.idolLit || 0) ? '<b>Idol ×2</b>' : '', T2 ? 'Tauchtiefe <b>' + (S.depth || 0) + ' m</b>' + (S.krakenMB ? ' · <b>Kraken-Multiball</b>' : '') : '', T2 ? 'Hai <b>' + SHARK.hits + '/5</b>' : '', dailyTxt, S.kickback ? 'Kickback' : '', S.lockLit ? 'Lock leuchtet' : '', S.locks ? 'Gesperrt <b>' + S.locks + '/2</b>' : '',
     S.extraLit ? 'Extra-Kugel leuchtet' : '', S.extraBalls ? 'Extra-Kugeln <b>' + S.extraBalls + '</b>' : '',
     S.superLit ? 'Super-Jackpot leuchtet' : '', S.wizard ? '<b>' + WIZ + ' ×3</b>' : '', 'Buchstaben <b>' + S.falter.map((v, i) => v ? LETTERS[i] : '·').join('') + '</b>']
     .filter(Boolean).join(' · ');
@@ -6604,7 +6909,7 @@ buildLampMesh();
 mergeStatic();
 for (const m of table.children) if (m.isMesh && !m.userData.dyn && !allLamps.includes(m)) { m.updateMatrix(); m.matrixAutoUpdate = false; }
 $('brandTitle').textContent = TNAME; $('menuLogo').textContent = TNAME;
-document.body.classList.add(T6 ? 't6' : T5 ? 't5' : T2 ? 't2' : T3 ? 't3' : T4 ? 't4' : 't1');
+document.body.classList.add(T7 ? 't7' : T6 ? 't6' : T5 ? 't5' : T2 ? 't2' : T3 ? 't3' : T4 ? 't4' : 't1');
 if (T4) $('hurryPill').children[2].textContent = 'Kiste!';
 if (T5) $('hurryPill').children[2].textContent = 'Goldmine!';
 if (T2) $('hurryPill').children[2].textContent = 'Wal!';
