@@ -2264,16 +2264,16 @@ function step(h) {
     }
     if (b.r2) {
       const E = b.r2; [E.d, E.v] = trackStep(R2.curve, R2.len, E.d, E.v, h);
-      if (E.d >= R2.len) { b.r2 = null; b.z = 0; b.x = 300; b.y = 372; b.vx = -50; b.vy = Math.min(700, Math.max(140, E.v * 20)); bridgeDone(b); continue; }
-      if (E.d <= 0) { b.r2 = null; b.z = 0; b.x = 136; b.y = 300; b.vx = (Math.random() - .5) * 60; b.vy = Math.max(150, -E.v * 20); say('Zu schwach!', 1, true); continue; }
+      if (E.d >= R2.len) { b.r2 = null; b.z = 0; b.x = 300; b.y = 372; b.vx = -50; b.vy = Math.min(700, Math.max(140, E.v * 20)); if (E.rev) { b.noRev = S.time + 1; say('Zu schwach!', 1, true); } else bridgeDone(b); continue; }
+      if (E.d <= 0) { b.r2 = null; b.z = 0; b.x = 136; b.y = 300; b.vx = (Math.random() - .5) * 60; b.vy = Math.max(150, -E.v * 20); if (E.rev) { bridgeDone(b); say('RÜCKWÄRTS ÜBER DIE BRÜCKE!', 1.4); } else say('Zu schwach!', 1, true); continue; }
       const q = R2.curve.getPointAt(Math.min(1, E.d / R2.len)); b.x = q.x * 20 + 200; b.y = q.z * 20 + 360; b.z = Math.max(0, q.y - BR); continue;
     }
     if (b.ramp >= 0) {
       [b.ramp, b.rv] = trackStep(rampCurve, rampLen, b.ramp, b.rv, h);
       if (T3 && b.ramp > rampLen * .62 && b.rv > 10) b.rv = b.ramp > rampLen * .8 ? 10 : Math.max(10, b.rv - 180 * h);   // Jaguar: Bremse am Brückenende, die Kugel rollt sanft auf den Flipper
       if (T5 && EXP && S.weiche && b.rv > 0 && b.ramp >= EXP.dB && b.ramp - b.rv * h < EXP.dB) { b.br = { d: 0, v: b.rv }; b.ramp = -1; continue; }
-      if (b.ramp >= rampLen) { b.ramp = -1; b.x = RAMP_EXIT[0]; b.y = RAMP_EXIT[1]; b.vx = T6 ? 50 : 0; b.vy = Math.min(700, Math.max(140, b.rv * 20)); rampDone(b); }
-      else if (b.ramp <= 0) { b.ramp = -1; b.x = RAMP_BACK[0]; b.y = RAMP_BACK[1]; b.vx = (Math.random() - .5) * 60; b.vy = Math.max(150, -b.rv * 20); say('Zu schwach!', 1, true); }
+      if (b.ramp >= rampLen) { b.ramp = -1; b.x = RAMP_EXIT[0]; b.y = RAMP_EXIT[1]; b.vx = T6 ? 50 : 0; b.vy = Math.min(700, Math.max(140, b.rv * 20)); if (b.rrev) { b.rrev = 0; b.noRev = S.time + 1; say('Zu schwach!', 1, true); } else rampDone(b); }
+      else if (b.ramp <= 0) { b.ramp = -1; b.x = RAMP_BACK[0]; b.y = RAMP_BACK[1]; b.vx = (Math.random() - .5) * 60; b.vy = Math.max(150, -b.rv * 20); if (b.rrev) { b.rrev = 0; rampDone(b); say('HOCHBAHN RÜCKWÄRTS!', 1.4); } else say('Zu schwach!', 1, true); }
       continue;
     }
     if (b.vz || b.z > 0) { b.vz -= 28 * h; b.z += b.vz * h; if (b.z <= 0) { b.z = 0; b.vz = Math.abs(b.vz) > .9 ? -b.vz * .35 : 0; } }
@@ -2292,6 +2292,10 @@ function step(h) {
     for (const f of flips) collideFlip(b, f);
 
     if (T6 && b.x > 168 && b.x < 224 && b.y > 262 && b.y < 300 && b.vy < -120) { enterRamp(b); continue; }
+    if (T6 && !(b.noRev > S.time) && b.vy < -150 && b.y > 348 && b.y < 386) {
+      if (b.x > 56 && b.x < 92 && b.vx < -10) { b.rv = -Math.max(6, Math.hypot(b.vx, b.vy) / 20 * .9); b.ramp = rampLen - .01; b.rrev = 1; b.vx = b.vy = 0; tone(300, .08, 'triangle', .03); continue; }
+    }
+    if (T6 && R2 && !(b.noRev > S.time) && b.vy < -150 && b.vx > 10 && b.y > 348 && b.y < 386 && b.x > 294 && b.x < 324) { b.r2 = { d: R2.len - .01, v: -Math.max(6, Math.hypot(b.vx, b.vy) / 20 * .9), rev: 1 }; b.vx = b.vy = 0; tone(300, .08, 'triangle', .03); continue; }
     if (T6 && R2 && b.x > 110 && b.x < 160 && b.y > 256 && b.y < 294 && b.vy < -120) { b.r2 = { d: 0, v: Math.max(6, Math.hypot(b.vx, b.vy) / 20 * .9) }; b.vx = b.vy = 0; tone(300, .08, 'triangle', .03); continue; }
     if (T6 && S.time > (b.noScoop || 0) && Math.hypot(b.x - SCOOP.x, b.y - SCOOP.y) < 17) { scoopIn(b); continue; }
     if (T6 && !(b.noClaw > S.time) && Math.hypot(b.vx, b.vy) < 1100 && Math.hypot(b.x - CLAW.x, b.y - CLAW.y) < (S.clawLit ? 20 : 15)) { if (S.clawLit) clawGrab(b); else clawTap(b); continue; }
@@ -4036,7 +4040,7 @@ function floorTexture() {
   label(T6 ? '' : T2 ? 'WAL' : T3 ? 'LIANE' : T5 ? 'MINENBAHN' : T4 ? 'DRAHTRAMPE' : 'RAMPE', T2 ? 92 : 62, T2 ? 300 : 312, TK ? 6 : 9, acc);
   if (T4) { label('BACKSTAGE', SAUCER.x, SAUCER.y + 26, 6, wall); label('STIMMUNG', 185, 474, 7, '#ffffff'); }
   if (T5) { label('SALOON', SAUCER.x, SAUCER.y - 14, 6, wall); label('GOLDADER', 185, 474, 7, '#ffe9a0'); label('DUELL', 205, 288, 5, bump); label('TNT', TNT.x, TNT.y + 32, 6, '#ff5a3a'); label('DAMPFLOK', 300, TRAIN_Y + 4, 5, acc, -Math.PI / 2); label('EXPRESS', 198, 226, 5, '#ffe9a0'); }
-  if (T6) { label('BUNKER', SAUCER.x, SAUCER.y + 26, 6, wall); label('ATEMSTRAHL', 185, 474, 7, acc); label('PANZER', 128, TANK_Y + 3, 5, bump); label('WOLKENKRATZER', 252, 170, 5, wall); label('HOCHBAHN', 198, 250, 5, acc); label('BRÜCKE', 134, 246, 5, acc); label('KLAUE', CLAW.x, CLAW.y + 22, 5, bump); label('ORBIT', 34, 250, 6, acc, -Math.PI / 2); label('ORBIT', 330, 200, 6, acc, Math.PI / 2); }
+  if (T6) { label('BUNKER', SAUCER.x, SAUCER.y + 26, 6, wall); label('ATEMSTRAHL', 185, 474, 7, acc); label('PANZER', 128, TANK_Y + 3, 5, bump); label('WOLKENKRATZER', 252, 170, 5, wall); label('HOCHBAHN', 198, 250, 5, acc); label('BRÜCKE', 134, 246, 5, acc); label('HOCHBAHN', 80, 394, 5, acc); label('BRÜCKE', 306, 394, 5, acc); label('KLAUE', CLAW.x, CLAW.y + 22, 5, bump); label('ORBIT', 34, 250, 6, acc, -Math.PI / 2); label('ORBIT', 330, 200, 6, acc, Math.PI / 2); }
   if (T3) { label('JAGUAR-MAUL', SAUCER.x, SAUCER.y + 26, 6, wall); label('RELIKTE', 185, 474, 7, acc); label('SCHLANGE', 185, SHIELD.y + 28, 6, '#c8ff8a'); label('TEMPELTOR', 185, 226, 6, wall); }
   label('LOCK', LOCK_POS[0], LOCK_POS[1] + (T4 ? -11 : 16), 6, acc); label('EXTRA', 125, 368, 6, acc);
   (T4 ? [] : T6 ? ['KREB', 'ROCH', 'WURM', 'GOLM'] : T5 ? ['POST', 'MINE', 'GOLD', 'STECK'] : T3 ? ['SCHL', 'LIAN', 'WASS', 'JAGD'] : T2 ? ['BLAS', 'KORK', 'STRÖ', 'KRAK'] : ['BUMP', 'RAMP', 'SPIN', 'F-A-L']).forEach((t, i) => label(t, 146 + i * 26, 352, 5, bump));
