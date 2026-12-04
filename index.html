@@ -218,7 +218,7 @@ h3.sec { margin: 22px 0 10px; font-size: .78rem; letter-spacing: .16em; text-tra
 /* ---------- Spielerprofil ---------- */
 .pview { position: fixed; inset: 0; z-index: 24; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top)) 16px max(16px, var(--sab, env(safe-area-inset-bottom))); background: rgba(5,2,12,.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .pview[hidden] { display: none; }
-.pv-card { position: relative; width: min(640px, 100%); max-height: 100%; overflow: auto; box-sizing: border-box; border: 1px solid var(--line); border-radius: 20px; padding: 22px 20px 20px; background: radial-gradient(120% 40% at 50% 0%, color-mix(in srgb, var(--glow, var(--teal)) 20%, transparent), transparent 70%), linear-gradient(180deg, var(--card1), var(--card2)); box-shadow: 0 30px 80px rgba(0,0,0,.6); animation: toastIn .25s ease-out; }
+.pv-card { position: relative; width: min(640px, 100%); max-height: 100%; overflow: auto; box-sizing: border-box; border: 1px solid var(--line); border-radius: 20px; padding: 22px 20px 20px; background: radial-gradient(120% 40% at 50% 0%, color-mix(in srgb, var(--glow, var(--teal)) 20%, transparent), transparent 70%), linear-gradient(180deg, var(--card1), var(--card2)); box-shadow: 0 30px 80px rgba(0,0,0,.6); animation: cardIn .3s ease-out; }
 .pv-x { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; padding: 0; border-radius: 50%; font-size: 1.1rem; display: grid; place-items: center; }
 .pv-head { display: flex; align-items: center; gap: 14px; padding-right: 44px; }
 .pv-av { flex: none; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-size: 1.7rem; color: #1a0e2b; background: linear-gradient(135deg, var(--amber), var(--coral)); box-shadow: 0 0 26px -6px var(--amber); }
@@ -463,6 +463,7 @@ details.raw summary { cursor: pointer; font-weight: 700; }
 .bpop { position: absolute; left: 50%; top: 24%; transform: translate(-50%, 0); z-index: 6; min-width: min(320px, 86vw); padding: 16px 20px; border-radius: 18px; text-align: center; pointer-events: none;
   background: linear-gradient(180deg, color-mix(in srgb, var(--card1, #23143a) 96%, transparent), color-mix(in srgb, var(--card2, #120a1f) 96%, transparent)); border: 2px solid var(--amber); box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 50px -10px var(--amber); }
 .bpop.show { animation: bpopIn .45s cubic-bezier(.2,1.6,.4,1); }
+@keyframes cardIn { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes bpopIn { from { transform: translate(-50%, 0) scale(.5); opacity: 0; } to { transform: translate(-50%, 0) scale(1); opacity: 1; } }
 .bpop small { display: block; color: var(--muted); letter-spacing: .14em; text-transform: uppercase; font-size: .74rem; font-weight: 700; }
 .bpop .bp-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 8px; }
@@ -507,7 +508,7 @@ details.raw summary { cursor: pointer; font-weight: 700; }
 .bvs-in .cd { font-family: var(--display); font-size: clamp(4rem, 18vw, 7rem); color: var(--ink); line-height: 1; margin-top: 18px; text-shadow: 0 0 40px var(--glow, var(--amber)); }
 .bvs-in .cd.pop { animation: cdPop .9s ease-out; }
 @keyframes cdPop { 0% { transform: scale(1.8); opacity: 0; } 25% { transform: scale(1); opacity: 1; } 100% { transform: scale(.85); opacity: .6; } }
-.bres-card { width: min(520px, 100%); max-height: 100%; overflow: auto; border: 1px solid var(--amber); border-radius: 22px; padding: 22px 20px 18px; text-align: center; background: var(--card1); box-shadow: 0 0 80px -20px var(--amber); animation: bpopIn .5s cubic-bezier(.2,1.6,.4,1); }
+.bres-card { width: min(520px, 100%); max-height: 100%; overflow: auto; border: 1px solid var(--amber); border-radius: 22px; padding: 22px 20px 18px; text-align: center; background: var(--card1); box-shadow: 0 0 80px -20px var(--amber); animation: cardIn .5s cubic-bezier(.2,1.6,.4,1); }
 .bres-card.win { border-color: var(--teal); box-shadow: 0 0 90px -14px var(--teal); }
 .bres-card.lose { border-color: var(--coral); box-shadow: 0 0 80px -20px var(--coral); }
 .bres-card > small { display: block; color: var(--muted); letter-spacing: .16em; text-transform: uppercase; font-weight: 700; font-size: .8rem; }
