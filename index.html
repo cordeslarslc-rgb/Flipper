@@ -2249,7 +2249,7 @@ function rtOpen() {
   RT.ws = ws;
   ws.onopen = () => { RT.retry = 0; for (const k of RT.topics.keys()) rtJoinTopic(k); };
   ws.onmessage = e => {
-    let m; try { m = JSON.parse(e.data); } catch (er) { return; }
+    RT.rx = performance.now(); let m; try { m = JSON.parse(e.data); } catch (er) { return; }
     const t = RT.topics.get(m.topic); if (!t) return;
     if (m.event === 'phx_reply' && m.ref === t.joinRef) { if (m.payload && m.payload.status === 'ok') { t.joined = true; t.onJoin && t.onJoin(); if (m.topic === LOBBY) hereJoined(); } liveUi(); }
     else if (m.event === 'broadcast' && m.payload) t.onMsg(m.payload.event, m.payload.payload || {});
@@ -2258,7 +2258,12 @@ function rtOpen() {
   };
   ws.onclose = () => { RT.ws = null; PRES.ok = false; for (const t of RT.topics.values()) t.joined = false; liveUi(); if (RT.topics.size) setTimeout(rtOpen, Math.min(15000, 1000 * 2 ** RT.retry++)); };
   ws.onerror = () => {};
-  clearInterval(RT.hb); RT.hb = setInterval(() => rtRaw({ topic: 'phoenix', event: 'heartbeat', payload: {}, ref: String(++RT.ref) }), 25000);
+  RT.rx = performance.now(); clearInterval(RT.hb); RT.hb = setInterval(() => { if (rtStale()) return; rtRaw({ topic: 'phoenix', event: 'heartbeat', payload: {}, ref: String(++RT.ref) }); }, 25000);
+}
+function rtStale() { // keine Antwort mehr vom Server (z. B. nach Standby) -> Verbindung neu aufbauen
+  const ws = RT.ws; if (!ws || ws.readyState !== 1 || performance.now() - (RT.rx || 0) < 60000) return false;
+  RT.ws = null; ws.onclose = ws.onmessage = null; try { ws.close(); } catch (e) {} PRES.ok = false; PRES.tracked = false;
+  for (const t of RT.topics.values()) t.joined = false; liveUi(); rtOpen(); return true;
 }
 function rtJoin(topic, onMsg, onJoin) { if (RT.topics.has(topic)) { Object.assign(RT.topics.get(topic), { onMsg, onJoin }); return; } RT.topics.set(topic, { onMsg, onJoin, joined: false, joinRef: '' }); if (RT.ws && RT.ws.readyState === 1) rtJoinTopic(topic); else rtOpen(); }
 function rtLeave(topic) { const t = RT.topics.get(topic); if (!t) return; rtRaw({ topic, event: 'phx_leave', payload: {}, ref: String(++RT.ref), join_ref: t.joinRef }); RT.topics.delete(topic); }
@@ -2317,22 +2322,21 @@ function hereSend(ask) { HERE.last = performance.now(); rtSend(LOBBY, 'here', { 
 // Presence: der Server weiß, wer verbunden ist, und meldet Kommen/Gehen sofort (auch wenn ein Tab hart geschlossen wird)
 const PRES = { map: new Map(), ok: false, tracked: false };
 function presMsg(ev, p) {
-  const n = v => (v && v.metas ? v.metas.length : 1);
-  if (ev === 'presence_state') { PRES.map = new Map(); for (const k in p) PRES.map.set(k, n(p[k])); }
-  else {
-    for (const k in (p.joins || {})) PRES.map.set(k, (PRES.map.get(k) || 0) + n(p.joins[k]));
-    for (const k in (p.leaves || {})) { const c = (PRES.map.get(k) || 0) - n(p.leaves[k]); if (c > 0) PRES.map.set(k, c); else PRES.map.delete(k); }
-  }
+  // Wert = Zeitpunkt der letzten Meldung; wer sich 50 s nicht neu meldet (tote Verbindung), zählt nicht mehr
+  const now = performance.now(), J = ev === 'presence_state' ? p : (p.joins || {});
+  if (ev === 'presence_state') PRES.map = new Map();
+  for (const k in J) PRES.map.set(k, now);
+  if (ev !== 'presence_state') for (const k in (p.leaves || {})) if (!(k in J)) PRES.map.delete(k);
   PRES.ok = true; onlineUi();
 }
-function presTrack() {
+function presTrack(refresh) {
   const t = RT.topics.get(LOBBY); if (!t || !t.joined) return;
   const on = document.visibilityState !== 'hidden';
-  if (on === PRES.tracked) return; PRES.tracked = on;
-  rtRaw({ topic: LOBBY, event: 'presence', payload: on ? { type: 'presence', event: 'track', payload: { i: HERE.id } } : { type: 'presence', event: 'untrack' }, ref: String(++RT.ref), join_ref: t.joinRef });
+  if (on === PRES.tracked && !(on && refresh)) return; PRES.tracked = on;
+  rtRaw({ topic: LOBBY, event: 'presence', payload: on ? { type: 'presence', event: 'track', payload: { i: HERE.id, t: Date.now() } } : { type: 'presence', event: 'untrack' }, ref: String(++RT.ref), join_ref: t.joinRef });
 }
 function hereJoined() { if (!HERE.t0) HERE.t0 = performance.now(); PRES.tracked = false; presTrack(); hereSend(true); setTimeout(onlineUi, 2600); }
-function onlineCount() { if (PRES.ok && PRES.map.size) return Math.max(1, PRES.map.size); const now = performance.now(); for (const [k, t] of HERE.seen) if (now - t > 50000) HERE.seen.delete(k); return HERE.seen.size + 1; }
+function onlineCount() { if (PRES.ok && PRES.map.size) { const now = performance.now(); let n = 0; for (const [k, t] of PRES.map) { if (now - t < 50000) n++; else if (now - t > 300000) PRES.map.delete(k); } return Math.max(1, n); } const now = performance.now(); for (const [k, t] of HERE.seen) if (now - t > 50000) HERE.seen.delete(k); return HERE.seen.size + 1; }
 function onlineUi() { const ready = PRES.ok || (HERE.t0 && performance.now() - HERE.t0 > 2500), n = onlineCount();
   document.querySelectorAll('.onl-n').forEach(e => { e.textContent = ready ? n : '…'; }); }
 function liveLobbyMsg(ev, p) {
@@ -2469,10 +2473,10 @@ function liveInit() {
   // Lobby immer mithören, damit der Live-Reiter rot wird, sobald jemand spielt
   rtJoin(LOBBY, liveLobbyMsg, () => { rtSend(LOBBY, 'who', {}); if (LIVE.mode === 'send') rtSend(LOBBY, 'ann', liveAnn()); });
   setInterval(() => { liveBadge(); onlineUi(); if (menuOpen() && menuTab === 'live') renderLive(); }, 2000);
-  setInterval(() => { if (!PRES.ok) hereSend(false); }, 20000);
+  setInterval(() => { if (!PRES.ok) hereSend(false); else presTrack(true); }, 20000);
   addEventListener('pagehide', () => { rtSend(LOBBY, 'bye', { i: HERE.id }); const t = RT.topics.get(LOBBY); if (PRES.tracked && t) { PRES.tracked = false; rtRaw({ topic: LOBBY, event: 'presence', payload: { type: 'presence', event: 'untrack' }, ref: String(++RT.ref), join_ref: t.joinRef }); } });
   // Tab im Hintergrund / Handy gesperrt -> nicht mehr als online zaehlen; beim Zurueckkommen Verbindung pruefen
-  document.addEventListener('visibilitychange', () => { presTrack(); if (document.visibilityState === 'visible') { if (!RT.ws) rtOpen(); else if (!PRES.ok) hereSend(true); onlineUi(); } });
+  document.addEventListener('visibilitychange', () => { presTrack(); if (document.visibilityState === 'visible') { if (!RT.ws) rtOpen(); else if (!rtStale() && performance.now() - (RT.rx || 0) > 30000) rtRaw({ topic: 'phoenix', event: 'heartbeat', payload: {}, ref: String(++RT.ref) }); else if (!PRES.ok) hereSend(true); onlineUi(); } });
 }
 
 // ---------- Premium: Tisch Bühnenbrand kostet 5 € (PayPal.me + Freischalt-Code) ----------
