@@ -334,7 +334,9 @@ body.viewing .bar .keys, body.viewing .hint-touch, body.viewing #nudge, body.vie
 .onl b { color: var(--ink); font-variant-numeric: tabular-nums; }
 .onlrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; }
 .onlrow .onl { margin: 0; }
-.bwchip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px; border-radius: 999px; border: 0; font-size: .86rem; color: #1a0e2b; background: var(--amber); text-transform: none; letter-spacing: .02em; animation: bwaitBtn 1.6s ease-in-out infinite; }
+.bwchip { display: inline-flex; align-items: center; gap: 8px; padding: 5px 13px 5px 11px; border-radius: 999px; font-size: .86rem; font-weight: 500; color: var(--muted); background: var(--panel); border: 1px solid color-mix(in srgb, var(--amber) 45%, var(--line)); text-transform: none; letter-spacing: 0; }
+.bwchip i { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 8px var(--amber); animation: onlp 1.6s ease-in-out infinite; }
+.bwchip b { color: var(--ink); }
 .bwchip[hidden] { display: none; }
 @keyframes onlp { 50% { opacity: .35; } }
 .eyebrow { margin: 0 0 6px; color: var(--teal); font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
@@ -547,18 +549,12 @@ details.raw summary { cursor: pointer; font-weight: 700; }
 .bqrow { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .bcount { color: var(--muted); font-size: .98rem; }
 .bcount b { color: var(--amber); font-variant-numeric: tabular-nums; }
-.bwait { display: none; align-items: center; gap: 12px; margin: -2px 0 14px; padding: 10px 14px; border-radius: 12px; color: #1a0e2b; font-weight: 700; font-size: 1.05rem; line-height: 1.25;
-  background: linear-gradient(90deg, var(--amber), color-mix(in srgb, var(--amber) 60%, var(--coral)), var(--amber)); background-size: 200% 100%; animation: bwaitBg 2.4s linear infinite; }
-.bwait b { font-family: var(--display); font-weight: 400; font-size: 1.25rem; }
-.bwait .bw-ic { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 1.15rem; background: rgba(26,14,43,.85); animation: bwaitPing 1.4s ease-out infinite; }
-.bcard.waiting { border-color: var(--amber); animation: bwaitGlow 1.6s ease-in-out infinite; }
+.bwait { display: none; align-items: center; gap: 9px; margin: -2px 0 10px; color: var(--amber); font-weight: 700; font-size: 1rem; line-height: 1.3; }
+.bwait b { font-weight: 700; }
+.bwait .bw-ic { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 8px var(--amber); animation: onlp 1.6s ease-in-out infinite; font-size: 0; }
+.bcard.waiting { border-color: color-mix(in srgb, var(--amber) 55%, var(--line)); box-shadow: 0 0 30px -16px var(--amber); }
 .bcard.waiting .bwait { display: flex; }
-.bcard.waiting #bQueue { animation: bwaitBtn 1.6s ease-in-out infinite; }
-@keyframes bwaitBg { to { background-position: -200% 0; } }
-@keyframes bwaitPing { 0% { box-shadow: 0 0 0 0 rgba(26,14,43,.7); } 100% { box-shadow: 0 0 0 14px rgba(26,14,43,0); } }
-@keyframes bwaitGlow { 50% { box-shadow: 0 0 46px -8px var(--amber); } }
-@keyframes bwaitBtn { 50% { transform: scale(1.07); box-shadow: 0 0 26px -2px var(--amber); } }
-@media (prefers-reduced-motion: reduce) { .bwait, .bwait .bw-ic, .bcard.waiting, .bcard.waiting #bQueue { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .bwait .bw-ic, .bwchip i { animation: none; } }
 @media (max-width: 480px) { .bstats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .broul { grid-template-columns: repeat(6, minmax(0, 1fr)); } .broul > div { grid-column: span 2; } .broul > div:nth-child(n+4) { grid-column: span 3; } .broul > div { padding: 12px 6px 10px; font-size: .95rem; } .bvsrow .av { width: 50px; height: 50px; font-size: 1.4rem; } }
 @media (prefers-reduced-motion: reduce) { .bpop.show, .bsearch .ring { animation: none; } }
 </style>
@@ -2797,7 +2793,7 @@ function renderHome() {
     if (k1 >= 0 && k2 > k1 && k3 > k2) h = h.slice(0, k1) + h.slice(k2, k3).replace('<h3 class="sec">Tisch wählen</h3>', '<h3 class="sec" style="margin-top:0">Tisch wählen</h3>') + (ACC_OK && !VIEW ? '<div id="battleBox" style="margin-top:28px"></div>' : '') + '<div style="margin-top:22px">' + h.slice(k1, k2) + '</div>' + h.slice(k3);
     else if (ACC_OK && !VIEW) h = '<div id="battleBox"></div>' + h;
   }
-  if (LIVE_OK && !VIEW) h = '<div class="onlrow"><div class="onl" aria-live="polite"><i></i><span><b class="onl-n">…</b> Spieler online</span></div><button class="bwchip" id="bWaitChip" hidden>⚔️ <span></span></button></div>' + h;
+  if (LIVE_OK && !VIEW) h = '<div class="onlrow"><div class="onl" aria-live="polite"><i></i><span><b class="onl-n">…</b> Spieler online</span></div><button class="bwchip" id="bWaitChip" hidden><i></i><span></span></button></div>' + h;
   const ph = $('paneHome'); if (ph._h !== h) { ph._h = h; ph.innerHTML = h; premiumWire(); bwApply(); ph.querySelectorAll('[data-table]').forEach(b => b.addEventListener('click', () => switchTable(b.dataset.table))); if (LIVE_OK) onlineUi(); } renderBattle();
   if (st === 'entry') {
     const inp = $('entName'); inp.value = playerTag;
@@ -3045,11 +3041,11 @@ async function loadBstats() {
 function bwApply() {
   const el = $('bCount'); if (el) el.innerHTML = bstatsText();
   const c = $('bNew'), w = bWaiting();
-  const chip = $('bWaitChip'); if (chip) { chip.hidden = !w; if (w) { const n = BSTATS.searching | 0; chip.querySelector('span').textContent = (n === 1 ? '1 Spieler sucht' : n + ' Spieler suchen') + ' einen Battle-Gegner'; } chip.onclick = () => { const t = $('bNew'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' }); }; }
+  const chip = $('bWaitChip'); if (chip) { chip.hidden = !w; if (w) { const n = BSTATS.searching | 0; chip.querySelector('span').innerHTML = '<b>' + n + '</b> ' + (n === 1 ? 'sucht' : 'suchen') + ' einen Battle-Gegner'; } chip.onclick = () => { const t = $('bNew'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' }); }; }
   if (c) { c.classList.toggle('waiting', w); $('bWaitTx').innerHTML = bWaitText(); const q = $('bQueue'); if (q) q.textContent = w ? 'Jetzt antreten' : 'Gegner suchen'; }
 }
 function bWaiting() { return !!(BSTATS && (BSTATS.searching | 0) > 0 && !BQ.on); }
-function bWaitText() { const q = BSTATS ? BSTATS.searching | 0 : 0; return q === 1 ? '<b>1 Spieler</b> wartet gerade auf einen Gegner – fordere ihn heraus!' : '<b>' + q + ' Spieler</b> warten gerade auf einen Gegner – fordere sie heraus!'; }
+function bWaitText() { const q = BSTATS ? BSTATS.searching | 0 : 0; return q === 1 ? '1 Spieler wartet gerade auf einen Gegner' : q + ' Spieler warten gerade auf einen Gegner'; }
 setInterval(() => { if (menuOpen() && menuTab === 'home' && S.over && !document.hidden) loadBstats(); }, 8000);
 function battleRow(it) {
   const m = it.me || [], o = it.opp || [], done = m.length === 3 && o.length === 3, me = lastOf(m), op = lastOf(o);
@@ -3084,7 +3080,7 @@ function renderBattle(fromLoad) {
       <div class="bdraw${dr.done ? '' : ' spin'}" id="bDraw">${dr.done ? esc(TBL_NAME[f.tbl]) : 'Tisch wird ausgelost …'}</div>
       <div class="bgo" id="bGoRow"${dr.done ? '' : ' hidden'}><div class="bgbar"><i id="bBar"></i></div><button class="btn-primary" id="bGo">Los geht's</button></div></div>`;
   } else if (BQ.on) h += `<div class="bcard hot" id="bSearch"><div class="bsearch"><span class="ring" aria-hidden="true"></span><div><h3>Suche Gegner …</h3><p class="bq-t" style="margin:0">Suche läuft</p></div></div><p style="margin:12px 0 0">Lass das Menü offen. Sobald jemand anderes ebenfalls sucht, geht es los.</p><button id="bCancel" style="margin-top:12px">Abbrechen</button></div>`;
-  else h += `<div class="bcard${bWaiting() ? ' waiting' : ''}" id="bNew"><div class="bwait" role="status"><span class="bw-ic" aria-hidden="true">⚔️</span><span id="bWaitTx">${bWaitText()}</span></div><h3>Neues Battle</h3><p>Ihr spielt denselben ausgelosten Tisch mit je 3 Kugeln, nach jeder Kugel siehst du den Zwischenstand. Wer die App während des Battles verlässt, verliert.</p><div class="bqrow"><button class="btn-primary" id="bQueue">${bWaiting() ? 'Jetzt antreten' : 'Gegner suchen'}</button><span class="bcount" id="bCount">${bstatsText()}</span></div></div>`;
+  else h += `<div class="bcard${bWaiting() ? ' waiting' : ''}" id="bNew"><div class="bwait" role="status"><span class="bw-ic" aria-hidden="true"></span><span id="bWaitTx">${bWaitText()}</span></div><h3>Neues Battle</h3><p>Ihr spielt denselben ausgelosten Tisch mit je 3 Kugeln, nach jeder Kugel siehst du den Zwischenstand. Wer die App während des Battles verlässt, verliert.</p><div class="bqrow"><button class="btn-primary" id="bQueue">${bWaiting() ? 'Jetzt antreten' : 'Gegner suchen'}</button><span class="bcount" id="bCount">${bstatsText()}</span></div></div>`;
   const B = BINBOX;
   h += '<h3 class="sub">Spiele-Postfach</h3>';
   if (!B) h += '<p class="hint" style="text-align:left">Lade …</p>';
