@@ -710,7 +710,7 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
         <dt class="only5">Hilfssheriff-Flipper</dt><dd class="only5">Ein dritter Flipper links an der Seite (linke Taste). Von hier aus erreichst du Dampflok, Bandit, Goldmine und die Minenbahn aus nächster Nähe.</dd>
         <dt class="only7">Wilde Wesen</dt><dd class="only7">Nach einigen Treffern in den Wackelbüschen oder wenn eine Rampe oder ein Orbit dich in einen Lebensraum bringt, erscheint ein wildes Wesen über der Fangkapsel. Du hast 30 Sekunden, um es zu fangen.</dd>
         <dt class="only7">Fangen</dt><dd class="only7">Waldbahn, Seebahn, Vulkan-Orbit und Magnet zählen je eine Fang-Stufe, der passende Lebensraum des Wesens zählt doppelt. Bei 3 von 3 ist es gefangen. Fängst du ein Wesen erneut, entwickelt es sich weiter, bis Stufe 3.</dd>
-        <dt class="only7">Rampen</dt><dd class="only7">Waldbahn: Eingang links neben der Kapsel, kommt links auf halber Höhe heraus. Seebahn: Eingang rechts, kommt rechts heraus. Beide kannst du auch rückwärts befahren: von unten in das Rampenende schießen.</dd>
+        <dt class="only7">Rampen</dt><dd class="only7">Kreuzbahnen: Die Waldbahn startet links neben der Kapsel, läuft oben quer übers Feld und kommt rechts unten heraus. Die Seebahn startet rechts, kreuzt hoch über der Waldbahn und kommt links unten heraus. Beide kannst du auch rückwärts befahren: von unten in das Rampenende schießen. Beide kurz nacheinander: Kreuz-Combo.</dd>
         <dt class="only7">Fangkapsel und Multiball</dt><dd class="only7">Triff die Kapsel dreimal von vorne. Dann geht der Deckel auf und die Schanze davor fährt hoch. Schießt du die Kugel die Schanze hinauf, ist sie gefangen und du bekommst eine neue. Bei der dritten gefangenen Kugel hebt sich der Boden der Kapsel und alle drei Kugeln springen heraus: Multiball. Im Multiball ist jeder Kapsel-Treffer ein Jackpot.</dd>
         <dt class="only7">Magnet und Fangfieber</dt><dd class="only7">Ein Vulkan-Orbit schaltet den Magnet an: Er packt die Kugel und wirft sie quer über den Tisch. Alle drei Fallziele entwickeln das zuletzt gefangene Wesen. Das Fangfieber füllt sich mit allem, was du triffst: Bei 100 % zählt 25 Sekunden lang alles doppelt.</dd>
         <dt class="only5">Minenbahn</dt><dd class="only5">Eingang links, blinkender Pfeil. Die Kugel springt in die Lore und fährt auf Holzschienen quer über den Tisch bis in die rechte Inlane. 1.500 Punkte, im Multiball Jackpot. Zu schwache Schüsse rollen zurück.</dd>
@@ -1005,9 +1005,9 @@ const CORK_PTS = (() => {
   pts.push([302, 206, 1.9], [316, 246, 1.8], [322, 280, 1.7], [321, 300, .9], [318, 318, 0]);
   return pts;
 })();
-const RAMP = T7 ? [[118, 302], [114, 258], [108, 212], [104, 168], [98, 132], [84, 112], [64, 116], [50, 134], [42, 166], [38, 208], [40, 252], [46, 296], [58, 334], [72, 364]] : T6 ? [[196, 290], [192, 240], [186, 190], [182, 140], [176, 100], [150, 70], [110, 58], [72, 72], [48, 110], [40, 160], [40, 220], [44, 280], [56, 330], [72, 364]] : T2 ? CORK_PTS.map(p => [p[0], p[1]]) : T3 ? [[60, 262], [48, 212], [56, 165], [78, 130], [110, 116], [134, 138], [128, 185], [150, 228], [190, 242], [235, 240], [266, 248], [285, 272], [305, 300], [318, 318]] : TK ? [[60, 262], [46, 185], [56, 120], [92, 72], [150, 46], [220, 42], [285, 56], [330, 92], [350, 150], [350, 240], [344, 330], [334, 400], [320, 450], [314, 472]] : [[60, 262], [46, 185], [60, 120], [96, 78], [136, 54], [168, 50], [184, 66]];
-const RAMP_H = T7 ? [0, .9, 1.7, 2.4, 2.85, 3.0, 3.0, 2.85, 2.55, 2.1, 1.5, .9, .4, 0] : T6 ? [0, .9, 1.8, 2.5, 2.9, 3.1, 3.1, 3.0, 2.7, 2.2, 1.6, .95, .4, 0] : T2 ? CORK_PTS.map(p => p[2]) : T3 ? [0, .9, 1.8, 2.5, 2.9, 3.0, 2.9, 2.75, 2.6, 2.4, 2.0, 1.3, .6, 0] : TK ? [0, .9, 1.9, 2.6, 3.0, 3.1, 3.1, 3.0, 2.8, 2.4, 1.8, 1.1, .45, 0] : [0, 0.9, 1.8, 2.2, 1.8, 1.0, 0];
-const RAMP_EXIT = T7 ? [76, 372] : T6 ? [76, 372] : T2 || T3 ? [318, 318] : TK ? [314, 474] : [185, 70], RAMP_BACK = T7 ? [118, 320] : T6 ? [196, 306] : T2 ? [330, 224] : [62, 276], FUN_BACK = T2 ? [62, 276] : [330, 224];
+const RAMP = T7 ? [[118, 302], [114, 258], [112, 214], [118, 170], [136, 132], [166, 106], [204, 98], [240, 108], [270, 130], [292, 166], [306, 210], [312, 256], [310, 300], [304, 336], [298, 364]] : T6 ? [[196, 290], [192, 240], [186, 190], [182, 140], [176, 100], [150, 70], [110, 58], [72, 72], [48, 110], [40, 160], [40, 220], [44, 280], [56, 330], [72, 364]] : T2 ? CORK_PTS.map(p => [p[0], p[1]]) : T3 ? [[60, 262], [48, 212], [56, 165], [78, 130], [110, 116], [134, 138], [128, 185], [150, 228], [190, 242], [235, 240], [266, 248], [285, 272], [305, 300], [318, 318]] : TK ? [[60, 262], [46, 185], [56, 120], [92, 72], [150, 46], [220, 42], [285, 56], [330, 92], [350, 150], [350, 240], [344, 330], [334, 400], [320, 450], [314, 472]] : [[60, 262], [46, 185], [60, 120], [96, 78], [136, 54], [168, 50], [184, 66]];
+const RAMP_H = T7 ? [0, .8, 1.5, 2.1, 2.55, 2.8, 2.85, 2.75, 2.5, 2.15, 1.7, 1.2, .7, .3, 0] : T6 ? [0, .9, 1.8, 2.5, 2.9, 3.1, 3.1, 3.0, 2.7, 2.2, 1.6, .95, .4, 0] : T2 ? CORK_PTS.map(p => p[2]) : T3 ? [0, .9, 1.8, 2.5, 2.9, 3.0, 2.9, 2.75, 2.6, 2.4, 2.0, 1.3, .6, 0] : TK ? [0, .9, 1.9, 2.6, 3.0, 3.1, 3.1, 3.0, 2.8, 2.4, 1.8, 1.1, .45, 0] : [0, 0.9, 1.8, 2.2, 1.8, 1.0, 0];
+const RAMP_EXIT = T7 ? [298, 372] : T6 ? [76, 372] : T2 || T3 ? [318, 318] : TK ? [314, 474] : [185, 70], RAMP_BACK = T7 ? [118, 320] : T6 ? [196, 306] : T2 ? [330, 224] : [62, 276], FUN_BACK = T2 ? [62, 276] : [330, 224];
 
 const mkFlip = (px, py, side, len, rest, up) => ({ px, py, side, len, rest, up, a: rest, w: 0, held: false });
 const flips = [
@@ -1591,7 +1591,7 @@ function enterRamp(b) {
 }
 function rampDone(b) {
   if (T7 && !b.see7) habShot(0, RAMP_EXIT[0], RAMP_EXIT[1]);
-  if (T6) crossCombo('hb');
+  if (T6 || T7) crossCombo(b.see7 ? 'see' : 'hb');
   if (T3) relic('liane');
   if (TK || TN) hype(4);
   if (T2) { dive(50); bubbleBurst(RAMP_EXIT[0], RAMP_EXIT[1], 10); }
@@ -2160,7 +2160,7 @@ function wildRelease(b) {
 function wildBall(b, h) {
   if (b.lk) { const L = b.lk; L.u += h / .4; const u = Math.min(1, L.u); b.x = L.x0 + (WILD.orb.x - L.x0) * u; b.y = L.y0 + (WILD.orb.y - L.y0) * u; b.z = 1.4 * Math.sin(u * Math.PI / 2); if (L.u >= 1) orbLocked(b); return true; }
   if (b.rr) { const E = b.rr; [E.d, E.v] = trackStep(RR7.curve, RR7.len, E.d, E.v, h);
-    if (E.d >= RR7.len) { b.rr = null; b.z = 0; b.x = 298; b.y = 372; b.vx = -50; b.vy = Math.min(700, Math.max(140, E.v * 20)); if (E.rev) { b.noRev = S.time + 1; say('Zu schwach!', 1, true); } else seeDone(b); return true; }
+    if (E.d >= RR7.len) { b.rr = null; b.z = 0; b.x = 72; b.y = 372; b.vx = 50; b.vy = Math.min(700, Math.max(140, E.v * 20)); if (E.rev) { b.noRev = S.time + 1; say('Zu schwach!', 1, true); } else seeDone(b); return true; }
     if (E.d <= 0) { b.rr = null; b.z = 0; b.x = 252; b.y = 320; b.vx = (Math.random() - .5) * 60; b.vy = Math.max(150, -E.v * 20); if (E.rev) seeDone(b, true); else say('Zu schwach!', 1, true); return true; }
     const q = RR7.curve.getPointAt(Math.min(1, E.d / RR7.len)); b.x = q.x * 20 + 200; b.y = q.z * 20 + 360; b.z = Math.max(0, q.y - BR); return true; }
   return false;
@@ -2170,8 +2170,8 @@ function wildTriggers(b, h) {
   if (b.x > 94 && b.x < 142 && b.y > 286 && b.y < 320 && b.vy < -150) { enterRamp(b); return true; }
   if (RR7 && b.x > 228 && b.x < 276 && b.y > 286 && b.y < 320 && b.vy < -150) { b.rr = { d: 0, v: Math.max(6, sp) }; b.vx = b.vy = 0; tone(300, .08, 'triangle', .03); return true; }
   if (!(b.noRev > S.time) && b.vy < -150 && b.y > 348 && b.y < 386) {
-    if (b.x > 56 && b.x < 92 && b.vx < -10) { b.rv = -Math.max(6, sp); b.ramp = rampLen - .01; b.rrev = 1; b.vx = b.vy = 0; tone(300, .08, 'triangle', .03); return true; }
-    if (RR7 && b.x > 278 && b.x < 314 && b.vx > 10) { b.rr = { d: RR7.len - .01, v: -Math.max(6, sp), rev: 1 }; b.vx = b.vy = 0; tone(300, .08, 'triangle', .03); return true; }
+    if (b.x > 278 && b.x < 314 && b.vx > 10) { b.rv = -Math.max(6, sp); b.ramp = rampLen - .01; b.rrev = 1; b.vx = b.vy = 0; tone(300, .08, 'triangle', .03); return true; }
+    if (RR7 && b.x > 56 && b.x < 92 && b.vx < -10) { b.rr = { d: RR7.len - .01, v: -Math.max(6, sp), rev: 1 }; b.vx = b.vy = 0; tone(300, .08, 'triangle', .03); return true; }
   }
   if (S.orbOpen && !S.multiball && b.x > WILD.lock.x1 && b.x < WILD.lock.x2 && b.y > WILD.lock.y1 && b.y < WILD.lock.y2 && b.vy < -120) { orbLockIn(b); return true; }
   orbCollide(b); orbit7(b);
@@ -2181,7 +2181,7 @@ function wildTriggers(b, h) {
   return false;
 }
 function crossCombo(k) {
-  if (S.lastRampK && S.lastRampK !== k && S.time - S.lastRampT < 5) { const p = 15000; add(p); stat('crosses'); fxq('cross', 185, 120); dmdFlash(1.2); say('KREUZ-COMBO! +' + fmt(p * (S.wizard ? 3 : 1)), 1.8); voice('Kreuz-Combo!'); jingle([523, 784, 1047, 1319], 60); S.lastRampK = ''; return; }
+  if (S.lastRampK && S.lastRampK !== k && S.time - S.lastRampT < 5) { const p = 15000; add(p); stat('crosses'); fxq('cross', 185, 120); fx7('route', 185, 100, 0xffe14a); dmdFlash(1.2); say('KREUZ-COMBO! +' + fmt(p * (S.wizard ? 3 : 1)), 1.8); voice('Kreuz-Combo!'); jingle([523, 784, 1047, 1319], 60); S.lastRampK = ''; return; }
   S.lastRampK = k; S.lastRampT = S.time;
 }
 function bridgeDone(b) {
@@ -2441,7 +2441,7 @@ function step(h) {
       [b.ramp, b.rv] = trackStep(rampCurve, rampLen, b.ramp, b.rv, h);
       if (T3 && b.ramp > rampLen * .62 && b.rv > 10) b.rv = b.ramp > rampLen * .8 ? 10 : Math.max(10, b.rv - 180 * h);   // Jaguar: Bremse am Brückenende, die Kugel rollt sanft auf den Flipper
       if (T5 && EXP && S.weiche && b.rv > 0 && b.ramp >= EXP.dB && b.ramp - b.rv * h < EXP.dB) { b.br = { d: 0, v: b.rv }; b.ramp = -1; continue; }
-      if (b.ramp >= rampLen) { b.ramp = -1; b.x = RAMP_EXIT[0]; b.y = RAMP_EXIT[1]; b.vx = TN ? 50 : 0; b.vy = Math.min(700, Math.max(140, b.rv * 20)); if (b.rrev) { b.rrev = 0; b.noRev = S.time + 1; say('Zu schwach!', 1, true); } else rampDone(b); }
+      if (b.ramp >= rampLen) { b.ramp = -1; b.x = RAMP_EXIT[0]; b.y = RAMP_EXIT[1]; b.vx = T7 ? -50 : TN ? 50 : 0; b.vy = Math.min(700, Math.max(140, b.rv * 20)); if (b.rrev) { b.rrev = 0; b.noRev = S.time + 1; say('Zu schwach!', 1, true); } else rampDone(b); }
       else if (b.ramp <= 0) { b.ramp = -1; b.x = RAMP_BACK[0]; b.y = RAMP_BACK[1]; b.vx = (Math.random() - .5) * 60; b.vy = Math.max(150, -b.rv * 20); if (b.rrev) { b.rrev = 0; rampDone(b); say(T7 ? 'WALDBAHN RÜCKWÄRTS!' : 'HOCHBAHN RÜCKWÄRTS!', 1.4); } else say('Zu schwach!', 1, true); }
       continue;
     }
@@ -3119,7 +3119,7 @@ function showTab(tab) {
 }
 function tile(label, value, sub = '') { return `<div class="tile"><span>${label}</span><b>${value}</b>${sub ? `<small>${sub}</small>` : ''}</div>`; }
 function tablesHTML() {
-  return `<h3 class="sec">Tisch wählen</h3><div class="tables" role="group" aria-label="Tisch wählen">${[['nachtfalter', 'Nachtfalter', 'Neon-Nacht, Trichter, Acryl-Rampe, Falter'], ['tiefsee', 'Tiefsee', 'Messing-U-Boot, Drehscheibe, Wal, Korkenzieher'], ['jaguar', 'Jaguar', 'Tempel in der Mitte, Hängebrücke, Wasserfall, 4 Flipper'], ['buehnenbrand', 'Bühnenbrand', 'Rock-Konzert, Drahtrampen, Holzkiste, Bühne' + (premiumLocked() ? ' · Premium ' + PREMIUM.price : '')], ['goldrausch', 'Goldrausch', 'Wilder Westen, Dampflok, Duell, Dynamit, Lore'], ['behemoth', 'Monsterstadt', 'Zwei Rampen, Wolkenkratzer, Monsterklaue, Orbits'], ['wildfang', 'Wildfang', 'Wesen fangen, Fangkapsel-Multiball, Wald- und Seebahn, Magnet · Neu']].map(([id, n, d]) =>
+  return `<h3 class="sec">Tisch wählen</h3><div class="tables" role="group" aria-label="Tisch wählen">${[['nachtfalter', 'Nachtfalter', 'Neon-Nacht, Trichter, Acryl-Rampe, Falter'], ['tiefsee', 'Tiefsee', 'Messing-U-Boot, Drehscheibe, Wal, Korkenzieher'], ['jaguar', 'Jaguar', 'Tempel in der Mitte, Hängebrücke, Wasserfall, 4 Flipper'], ['buehnenbrand', 'Bühnenbrand', 'Rock-Konzert, Drahtrampen, Holzkiste, Bühne' + (premiumLocked() ? ' · Premium ' + PREMIUM.price : '')], ['goldrausch', 'Goldrausch', 'Wilder Westen, Dampflok, Duell, Dynamit, Lore'], ['behemoth', 'Monsterstadt', 'Zwei Rampen, Wolkenkratzer, Monsterklaue, Orbits'], ['wildfang', 'Wildfang', 'Wesen fangen, Fangkapsel-Multiball, Kreuzbahnen, Magnet · Neu']].map(([id, n, d]) =>
       `<button class="tablecard tc-${id}${id === TABLE_ID ? ' on' : ''}" data-table="${id}" aria-pressed="${id === TABLE_ID}"><i></i><b>${n}</b><span>${d}</span></button>`).join('')}</div>`;
 }
 function dexHtml() {   // Sammelbuch: alle zwölf Wesen, unbekannte als ???
@@ -3131,8 +3131,8 @@ function renderHome() {
   const st = menuState(), avg = LIFE.games ? LIFE.total / LIFE.games : 0;
   let h = '';
   if (st === 'start') {
-    h = T7 ? `<div class="hero"><p class="eyebrow">Tisch Wildfang · Fangkapsel · Waldbahn · Seebahn · Vulkan-Orbits · Magnet · Sammelbuch</p><h2>Fang sie dir!</h2>
-      <p>Raus in die Wildnis: In den Wackelbüschen raschelt es, und über der Fangkapsel in der Mitte erscheint ein wildes Wesen. Fang es mit drei Schüssen über die Waldbahn links, die Seebahn rechts, die Vulkan-Orbits oder den Magnet – der passende Lebensraum zählt doppelt. Beide Rampen kannst du von vorne und von hinten befahren. Triff dreimal die Fangkapsel, dann springt der Deckel auf und davor fährt eine Schanze hoch: Schieß die Kugel hinein, um sie zu fangen. Drei Kugeln in der Kapsel, und der Boden hebt sich – alle drei Kugeln springen heraus zum Multiball. Zwölf Wesen, jedes kann sich zweimal entwickeln, alles landet in deinem Sammelbuch.</p></div>`
+    h = T7 ? `<div class="hero"><p class="eyebrow">Tisch Wildfang · Fangkapsel · Kreuzbahnen · Vulkan-Orbits · Magnet · Sammelbuch</p><h2>Fang sie dir!</h2>
+      <p>Raus in die Wildnis: In den Wackelbüschen raschelt es, und über der Fangkapsel in der Mitte erscheint ein wildes Wesen. Fang es mit drei Schüssen über die Waldbahn, die Seebahn, die Vulkan-Orbits oder den Magnet – der passende Lebensraum zählt doppelt. Die beiden Rampen kreuzen sich oben über dem Feld: Die Waldbahn bringt dich von links nach rechts, die Seebahn hoch darüber von rechts nach links. Beide kannst du auch rückwärts befahren. Triff dreimal die Fangkapsel, dann springt der Deckel auf und davor fährt eine Schanze hoch: Schieß die Kugel hinein, um sie zu fangen. Drei Kugeln in der Kapsel, und der Boden hebt sich – alle drei Kugeln springen heraus zum Multiball. Zwölf Wesen, jedes kann sich zweimal entwickeln, alles landet in deinem Sammelbuch.</p></div>`
       : T6 ? `<div class="hero"><p class="eyebrow">Tisch Monsterstadt · Hochhäuser · Panzer · Atemstrahl · Monsterkämpfe</p><h2>Die Stadt bebt!</h2>
       <p>Du bist das Riesenmonster. Zertrümmere die fünf Hochhäuser in der Mitte für den Trümmer-Multiball, schieß den Panzer ab, der quer über den Tisch rollt, und lade deinen Atemstrahl auf: Bei 100 % zählen alle Punkte 20 Sekunden doppelt. Zwei Rampen kreuzen sich über der Stadt, Orbits laufen auf beiden Seiten um den Tisch, der Wolkenkratzer in der Häuserschlucht stürzt Stockwerk für Stockwerk ein und die Monsterklaue packt die Kugel und wirft sie auf die Brücke. Im Bunker startest du Kämpfe gegen vier Gegner-Monster, danach wartet der Endkampf.</p></div>`
       : T5 ? `<div class="hero"><p class="eyebrow">Tisch Goldrausch · Weiche · Revolver-Schuss · Schnellziehen · Staubsturm</p><h2>Zieh, Cowboy!</h2>
@@ -4048,21 +4048,21 @@ function floorTexture() {
   rg.addColorStop(0, bump + '40'); rg.addColorStop(1, bump + '00'); g.fillStyle = rg; g.fillRect(0, 0, W, H);
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   if (T7) {
-    // Wiese: Grashalme, Blumen, Bach, Teich, Sand um die Fangkapsel, Pfad
+    // Wiese: Grashalme, Blumen, Bach, Teich, Lichtkranz um die Fangkapsel, Trittsteine
     for (let i = 0; i < 1400; i++) { const x = 22 + rnd() * 334, y = 30 + rnd() * 660; g.strokeStyle = `rgba(${160 + rnd() * 60 | 0},${220 + rnd() * 35 | 0},${90 + rnd() * 60 | 0},${.12 + rnd() * .2})`; g.lineWidth = .6; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (rnd() - .5) * 3, y - 3 - rnd() * 3); g.stroke(); }
     const fl = ['#ffe14a', '#ff7ab0', '#ffffff', '#b48aff', '#ff9a3a']; for (let i = 0; i < 160; i++) { const x = 24 + rnd() * 330, y = 40 + rnd() * 640; g.fillStyle = fl[i % 5]; for (let k = 0; k < 5; k++) { const a = k / 5 * 6.28; g.beginPath(); g.arc(x + Math.cos(a) * 1.3, y + Math.sin(a) * 1.3, .9, 0, 7); g.fill(); } g.fillStyle = '#ffcf3a'; g.beginPath(); g.arc(x, y, .7, 0, 7); g.fill(); }
-    // Pfad von unten zur Fangkapsel
-    g.fillStyle = 'rgba(214,180,120,.35)'; g.beginPath(); g.moveTo(168, 600); g.bezierCurveTo(150, 480, 196, 420, 172, 300); g.lineTo(198, 300); g.bezierCurveTo(224, 430, 178, 480, 202, 600); g.fill();
+    // Trittsteine von unten zur Fangkapsel
+    for (let k = 0; k < 9; k++) { const y = 590 - k * 34, x = 185 + Math.sin(k * 1.3) * 10; g.fillStyle = 'rgba(200,214,190,.55)'; g.beginPath(); g.ellipse(x, y, 9, 6, k * .4, 0, 7); g.fill(); g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1; g.stroke(); }
     // Bach links unter der Waldbahn
     g.lineCap = 'round'; g.strokeStyle = 'rgba(40,120,200,.85)'; g.lineWidth = 16; g.beginPath(); g.moveTo(14, 240); g.bezierCurveTo(50, 260, 70, 220, 92, 250); g.stroke();
     g.strokeStyle = 'rgba(140,220,255,.6)'; g.lineWidth = 2; g.setLineDash([5, 7]); g.beginPath(); g.moveTo(14, 238); g.bezierCurveTo(50, 258, 70, 218, 92, 248); g.stroke(); g.setLineDash([]);
     // Teich rechts unter der Seebahn
     g.fillStyle = 'rgba(40,130,210,.75)'; g.beginPath(); g.ellipse(318, 230, 22, 40, 0, 0, 7); g.fill(); g.strokeStyle = 'rgba(160,230,255,.7)'; g.lineWidth = 1.5; g.stroke();
-    // Sand um die Fangkapsel, Lichtkranz
-    const sg = g.createRadialGradient(185, 222, 10, 185, 222, 50); sg.addColorStop(0, 'rgba(230,200,140,.85)'); sg.addColorStop(1, 'rgba(230,200,140,0)'); g.fillStyle = sg; g.beginPath(); g.arc(185, 222, 50, 0, 7); g.fill();
+    // Lichtkranz um die Fangkapsel
+    const sg = g.createRadialGradient(185, 222, 10, 185, 222, 50); sg.addColorStop(0, 'rgba(255,240,150,.45)'); sg.addColorStop(1, 'rgba(255,240,150,0)'); g.fillStyle = sg; g.beginPath(); g.arc(185, 222, 50, 0, 7); g.fill();
     g.strokeStyle = 'rgba(255,225,74,.7)'; g.lineWidth = 1.2; for (let k = 0; k < 16; k++) { const a = k / 16 * 6.28; g.beginPath(); g.moveTo(185 + Math.cos(a) * 30, 222 + Math.sin(a) * 30); g.lineTo(185 + Math.cos(a) * 40, 222 + Math.sin(a) * 40); g.stroke(); }
     // Schanzen-Spur vor der Kapsel
-    g.fillStyle = 'rgba(60,40,10,.6)'; g.beginPath(); g.roundRect(168, 250, 34, 40, 4); g.fill();
+    g.fillStyle = 'rgba(255,207,58,.25)'; g.beginPath(); g.roundRect(168, 250, 34, 40, 4); g.fill();
     // Vulkanasche oben in den Orbit-Ecken
     for (const [vx, vy] of [[50, 150], [330, 150]]) { const vg = g.createRadialGradient(vx, vy, 4, vx, vy, 30); vg.addColorStop(0, 'rgba(255,90,30,.5)'); vg.addColorStop(1, 'rgba(255,90,30,0)'); g.fillStyle = vg; g.beginPath(); g.arc(vx, vy, 30, 0, 7); g.fill(); }
     // Magnetfeld und Nest
@@ -4258,7 +4258,7 @@ function floorTexture() {
   label(TN ? '' : T2 ? 'WAL' : T3 ? 'LIANE' : T5 ? 'MINENBAHN' : T4 ? 'DRAHTRAMPE' : 'RAMPE', T2 ? 92 : 62, T2 ? 300 : 312, TK ? 6 : 9, acc);
   if (T4) { label('BACKSTAGE', SAUCER.x, SAUCER.y + 26, 6, wall); label('STIMMUNG', 185, 474, 7, '#ffffff'); }
   if (T5) { label('SALOON', SAUCER.x, SAUCER.y - 14, 6, wall); label('GOLDADER', 185, 474, 7, '#ffe9a0'); label('DUELL', 205, 288, 5, bump); label('TNT', TNT.x, TNT.y + 32, 6, '#ff5a3a'); label('DAMPFLOK', 300, TRAIN_Y + 4, 5, acc, -Math.PI / 2); label('EXPRESS', 198, 226, 5, '#ffe9a0'); }
-  if (T7) { label('NEST', SAUCER.x, SAUCER.y + 22, 6, wall); label('FANGFIEBER', 185, 474, 7, acc); label('FANGKAPSEL', 185, 342, 5, '#ffe14a'); label('MAGNET', WILD.mag.x, WILD.mag.y + 26, 5, '#ff6a6a'); label('WALDBAHN', 118, 334, 5, '#7dff6a'); label('SEEBAHN', 252, 334, 5, '#8ae8ff'); label('WALDBAHN', 80, 394, 4, '#7dff6a'); label('SEEBAHN', 296, 394, 4, '#8ae8ff'); label('VULKAN-ORBIT', 30, 260, 5, '#ffa040', -Math.PI / 2); label('VULKAN-ORBIT', 342, 250, 5, '#ffa040', Math.PI / 2); }
+  if (T7) { label('NEST', SAUCER.x, SAUCER.y + 22, 6, wall); label('FANGFIEBER', 185, 474, 7, acc); label('FANGKAPSEL', 185, 342, 5, '#ffe14a'); label('MAGNET', WILD.mag.x, WILD.mag.y + 26, 5, '#ff6a6a'); label('WALDBAHN', 118, 334, 5, '#7dff6a'); label('SEEBAHN', 252, 334, 5, '#8ae8ff'); label('SEEBAHN', 80, 394, 4, '#8ae8ff'); label('WALDBAHN', 296, 394, 4, '#7dff6a'); label('KREUZUNG', 185, 70, 5, '#ffe14a'); label('VULKAN-ORBIT', 30, 260, 5, '#ffa040', -Math.PI / 2); label('VULKAN-ORBIT', 342, 250, 5, '#ffa040', Math.PI / 2); }
   if (T6) { label('BUNKER', SAUCER.x, SAUCER.y + 26, 6, wall); label('ATEMSTRAHL', 185, 474, 7, acc); label('PANZER', 128, TANK_Y + 3, 5, bump); label('WOLKENKRATZER', 252, 170, 5, wall); label('HOCHBAHN', 198, 250, 5, acc); label('BRÜCKE', 134, 246, 5, acc); label('HOCHBAHN', 80, 394, 5, acc); label('BRÜCKE', 306, 394, 5, acc); label('KLAUE', CLAW.x, CLAW.y + 22, 5, bump); label('ORBIT', 34, 250, 6, acc, -Math.PI / 2); label('ORBIT', 330, 200, 6, acc, Math.PI / 2); }
   if (T3) { label('JAGUAR-MAUL', SAUCER.x, SAUCER.y + 26, 6, wall); label('RELIKTE', 185, 474, 7, acc); label('SCHLANGE', 185, SHIELD.y + 28, 6, '#c8ff8a'); label('TEMPELTOR', 185, 226, 6, wall); }
   label('LOCK', LOCK_POS[0], LOCK_POS[1] + (T4 ? -11 : 16), 6, acc); label('EXTRA', 125, 368, 6, acc);
@@ -5801,7 +5801,7 @@ function wTrack(track, col, sups, w = .58) {
   return rm;
 }
 function buildWildfang() {
-  RR7 = trackCurve([[252, 302, 0], [256, 258, .9], [262, 212, 1.7], [266, 168, 2.4], [272, 132, 2.85], [286, 112, 3.0], [306, 116, 3.0], [320, 134, 2.85], [328, 166, 2.55], [332, 208, 2.1], [330, 252, 1.5], [324, 296, .9], [312, 334, .4], [298, 364, 0]].map(([x, y, hh]) => [x, y, hh + BR]));
+  RR7 = trackCurve([[252, 302, 0], [256, 258, 1.0], [258, 214, 1.9], [252, 170, 2.8], [234, 132, 3.6], [204, 106, 4.1], [166, 98, 4.25], [130, 108, 4.2], [100, 130, 3.95], [78, 166, 3.5], [64, 210, 2.9], [58, 256, 2.1], [60, 300, 1.3], [66, 336, .55], [72, 364, 0]].map(([x, y, hh]) => [x, y, hh + BR]));
   const seeRail = wTrack(RR7, 0x3ab4ff, [.2, .42, .62, .8]);
   if (globalThis.__rampRail) globalThis.__rampRail.emissive.set(0x7dff6a);
   if (globalThis.__rampFloor && globalThis.__rampFloor.material) { globalThis.__rampFloor.material.color.set(0x5ad15a); globalThis.__rampFloor.material.emissive.set(0x3a9a3a); globalThis.__rampFloor.material.opacity = .4; }
@@ -5890,6 +5890,18 @@ function buildWildfang() {
     for (let i = 0; i < NP; i++) { const q = P7[i]; if (q.l <= 0) { pp[i * 3 + 1] = -50; continue; } q.l -= dt; q.vy -= 9 * dt; q.x += q.vx * dt; q.y = Math.max(.05, q.y + q.vy * dt); q.z += q.vz * dt; pp[i * 3] = q.x; pp[i * 3 + 1] = q.y; pp[i * 3 + 2] = q.z; const k = Math.min(1, q.l * 1.5); pc[i * 3] = q.r * k; pc[i * 3 + 1] = q.g * k; pc[i * 3 + 2] = q.b * k; }
     pg.attributes.position.needsUpdate = true; pg.attributes.color.needsUpdate = true;
   } };
+}
+function buildWildTop() {
+  const grp = new THREE.Group(), home = V(185, 54, .4); grp.position.copy(home); grp.scale.setScalar(1.25); grp.rotation.x = .25; table.add(grp);
+  const rockM = new THREE.MeshStandardMaterial({ color: 0x6a6a62, roughness: .9, flatShading: true }), mossM = new THREE.MeshStandardMaterial({ color: 0x3aa83a, roughness: .8, flatShading: true });
+  const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(1.5, 0), rockM); rock.scale.set(2.2, .7, .9); rock.position.y = .6; rock.castShadow = true; grp.add(rock);
+  const moss = new THREE.Mesh(new THREE.DodecahedronGeometry(1.45, 0), mossM); moss.scale.set(2.1, .25, .85); moss.position.y = 1.08; grp.add(moss);
+  const crew = [[0, 3, -1.9], [4, 3, 0], [8, 3, 1.9]].map(([i, st, x], k) => { const f = mkWesen(i, st); f.scale.multiplyScalar(1.5); const g = new THREE.Group(); g.position.set(x, 1.3, k === 1 ? -.2 : .1); g.add(f); grp.add(g); return { g, f, ph: k * 2.1 }; });
+  const K = { grp, kick: 0, draw() {}, bodyMat: new THREE.MeshStandardMaterial(), eyeMat: new THREE.MeshStandardMaterial(), update(dt) {
+    const t = performance.now() / 1000; K.kick = Math.max(0, K.kick - dt * .6); const ex = Math.max(K.kick, S.multiball ? .8 : 0, S.wizard ? 1 : 0), cheer = S.wild ? .3 : 0;
+    crew.forEach((c, k) => { c.g.position.y = 1.3 + Math.abs(Math.sin(t * (2 + ex * 6) + c.ph)) * (.08 + ex * .7 + cheer * .2); c.f.rotation.y = Math.sin(t * .8 + c.ph) * .5 + (ex > .5 ? t * 4 : 0); c.f.traverse(o => { if (o.userData.flame) o.scale.y = 1 + Math.sin(t * 20 + k) * .3; }); });
+  } };
+  return K;
 }
 function buildCity() {
   const winTex = (seed, lit) => { const c = document.createElement('canvas'); c.width = 64; c.height = 128; const g = c.getContext('2d'); let sd = seed; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
@@ -6343,7 +6355,7 @@ function buildKraken() {
   return K;
 }
 // ---------- Nachtfalter-Figur über dem Tisch ----------
-const moth = T6 ? buildBehemoth() : T5 ? buildStar() : T2 ? buildKraken() : T3 ? buildJagFigure() : T4 ? buildVolt() : (() => {
+const moth = T7 ? buildWildTop() : T6 ? buildBehemoth() : T5 ? buildStar() : T2 ? buildKraken() : T3 ? buildJagFigure() : T4 ? buildVolt() : (() => {
   const grp = new THREE.Group(), home = V(185, 60, 2.9); grp.position.copy(home); grp.scale.setScalar(1.6); grp.rotation.x = .7; table.add(grp);
   const rod = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, 1.5, 10), satin); rod.rotation.x = Math.PI / 2; rod.position.set(0, -.12, -.85); grp.add(rod);
   const bodyMat = new THREE.MeshStandardMaterial({ color: 0x2a1a3e, roughness: .75, emissive: COL.teal, emissiveIntensity: .1 });
