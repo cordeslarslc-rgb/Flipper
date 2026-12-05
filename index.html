@@ -1141,7 +1141,7 @@ const S = {
   endBonus: 0, credits: 0, entry: null, planets: [0, 0, 0, 0, 0, 0, 0, 0], pcount: [], hype: 0, stageMB: false, kisteN: 0,
   trainX: 200, trainT: 0, trainV: 0, trainDir: 1, trainHits: 0, trainCool: 0, duel: null, duels: 0, tnt: 0, fuse: 0, blast: 0,
   aim: null, qd: null, nug: [], nugN: 0, nugCD: 3, storm: null, wind: 0, stormNext: 60, shotUntil: 0, tricks: 0, weiche: 0, expN: 0,
-  chase: { x: 186, y: 180, hit: 0, cool: 0, dir: 0, run: 0, wp: null, wpT: 0 }, partner: null, orbHits: 0, orbOpen: false, orbLocks: 0, orbEject: 0, orbBump: 0, wild: null, got: {}, magnet: 0, feverUntil: 0, bush: 0, catches: 0, lastCaught: -1, breath: 0, beamUntil: 0, tw: [4, 4, 4, 4, 4], ruins: 0, ruinMB: false, tankX: 190, tankDir: 1, tankDown: 0, tankHits: 0, tankCool: 0, beams: 0,
+  chase: { x: 186, y: 230, hit: 0, cool: 0, dir: 0, run: 0, wp: null, wpT: 0 }, partner: null, orbHits: 0, orbOpen: false, orbLocks: 0, orbEject: 0, orbBump: 0, wild: null, got: {}, magnet: 0, feverUntil: 0, bush: 0, catches: 0, lastCaught: -1, breath: 0, beamUntil: 0, tw: [4, 4, 4, 4, 4], ruins: 0, ruinMB: false, tankX: 190, tankDir: 1, tankDown: 0, tankHits: 0, tankCool: 0, beams: 0,
 };
 const LV = () => LEVELS[S.level];
 let balls = [];
@@ -1585,7 +1585,7 @@ function newGame() {
     superLit: false, mode: null, modesDone: [0, 0, 0, 0], combo: { n: 0, t: -9 }, endBonus: 0, multiball: false, wizard: false, saveUntil: 0, hurry: null, hurryCount: 0, depth: 0, diveStage: 0, krakenMB: false, planets: [0, 0, 0, 0, 0, 0, 0, 0], pcount: [], novaMB: false, hype: 0, stageMB: false, kisteN: 0, dives: 0,
     trainX: 200, trainT: 0, trainV: 0, trainDir: 1, trainHits: 0, trainCool: 0, duel: null, duels: 0, tnt: 0, fuse: 0, blast: 0,
     aim: null, qd: null, nug: [], nugN: 0, nugCD: 3, storm: null, wind: 0, stormNext: S.time + 55, shotUntil: 0, tricks: 0, weiche: 0, expN: 0,
-    chase: { x: 186, y: 180, hit: 0, cool: 0, dir: 0, run: 0, wp: null, wpT: 0 }, partner: null, orbHits: 0, orbOpen: false, orbLocks: 0, orbEject: 0, orbBump: 0, wild: null, got: {}, magnet: 0, feverUntil: 0, bush: 0, catches: 0, lastCaught: -1, breath: 0, beamUntil: 0, tw: [4, 4, 4, 4, 4], ruins: 0, ruinMB: false, tankX: 190, tankDir: 1, tankDown: 0, tankHits: 0, tankCool: 0, beams: 0, orbits: 0, floors: 6, clawLit: false, clawCharge: 0, lastRampK: '', lastRampT: 0 });
+    chase: { x: 186, y: 230, hit: 0, cool: 0, dir: 0, run: 0, wp: null, wpT: 0 }, partner: null, orbHits: 0, orbOpen: false, orbLocks: 0, orbEject: 0, orbBump: 0, wild: null, got: {}, magnet: 0, feverUntil: 0, bush: 0, catches: 0, lastCaught: -1, breath: 0, beamUntil: 0, tw: [4, 4, 4, 4, 4], ruins: 0, ruinMB: false, tankX: 190, tankDir: 1, tankDown: 0, tankHits: 0, tankCool: 0, beams: 0, orbits: 0, floors: 6, clawLit: false, clawCharge: 0, lastRampK: '', lastRampT: 0 });
   VOLT.pop = 0; VOLT.solo = 0; SHARK.hits = 0; SHIELD.hits = 0; KERN.hits = 0; S.saveMag = 0; S.gateUntil = 0; S.idolLit = 0;
   rollovers.forEach(r => r.lit = false); resetTargets();
   G = newG(); lastGame = null; $('menu').hidden = true; document.documentElement.classList.add('booted'); S.paused = false; hideTip();
@@ -2154,18 +2154,18 @@ function wildStep(h) {
   chaseStep(h);
 }
 // Jäger-Wesen oben in der Mitte: läuft der nächsten Kugel hinterher und schubst sie weg
-const CH_OBS = [[WILD.orb.x, WILD.orb.y, 26], [WILD.orb.x, WILD.orb.y + 48, 22], [262, 140, 17], [304, 124, 15], [284, 188, 16], [259, 256, 30], [248, 296, 16], [218, 266, 14], [86, 272, 16]];
+const CH_OBS = [[WILD.orb.x, WILD.orb.y, 26], [WILD.orb.x, WILD.orb.y + 48, 22], [262, 140, 17], [304, 124, 15], [284, 188, 16], [259, 256, 30], [248, 296, 16], [216, 262, 14], [243, 200, 28], [86, 272, 16]];
 function chaseStep(h) {
   const C = S.chase; C.hit = Math.max(0, C.hit - h * 3);
   let tx = null, ty = 0, best = 1e9;
   for (const b of balls) { if (b.ramp >= 0 || b.rr || b.lk || b.hold || b.z > .2 || b.y > 345) continue; const d = Math.hypot(b.x - C.x, b.y - C.y); if (d < best) { best = d; tx = b.x; ty = b.y; } }
-  if (tx === null) { if (!C.wp || S.time > C.wpT || Math.hypot(C.wp[0] - C.x, C.wp[1] - C.y) < 8) { C.wp = [74 + Math.random() * 220, 118 + Math.random() * 210]; C.wpT = S.time + 2 + Math.random() * 2; } tx = C.wp[0]; ty = C.wp[1]; }
-  tx = Math.max(70, Math.min(296, tx)); ty = Math.max(116, Math.min(332, ty));
+  if (tx === null) { if (!C.wp || S.time > C.wpT || Math.hypot(C.wp[0] - C.x, C.wp[1] - C.y) < 8) { C.wp = [74 + Math.random() * 220, 165 + Math.random() * 170]; C.wpT = S.time + 2 + Math.random() * 2; } tx = C.wp[0]; ty = C.wp[1]; }
+  tx = Math.max(70, Math.min(296, tx)); ty = Math.max(160, Math.min(338, ty));
   const dx = tx - C.x, dy = ty - C.y, dd = Math.hypot(dx, dy), st = (best < 1e9 ? 105 : 70) * (S.multiball ? 1.35 : 1) * h;
   C.run = dd > 2 ? 1 : 0;
   if (dd > 1) { C.x += dx / dd * Math.min(dd, st); C.y += dy / dd * Math.min(dd, st); C.dir = Math.atan2(dx, dy); }
   for (const [ox0, oy0, r0] of CH_OBS) { const ox = C.x - ox0, oy = C.y - oy0, od = Math.hypot(ox, oy), om = r0 + 15; if (od < om && od > 0) { C.x = ox0 + ox / od * om; C.y = oy0 + oy / od * om; } }
-  C.x = Math.max(70, Math.min(296, C.x)); C.y = Math.max(116, Math.min(332, C.y));
+  C.x = Math.max(70, Math.min(296, C.x)); C.y = Math.max(160, Math.min(338, C.y));
 }
 function chaseCollide(b) {
   const C = S.chase, m = R + 15; let nx = b.x - C.x, ny = b.y - C.y; const d = Math.hypot(nx, ny);
@@ -2237,7 +2237,7 @@ function wildRelease(b) {
 function wildBall(b, h) {
   if (b.lk) { const L = b.lk; L.u += h / .4; const u = Math.min(1, L.u); b.x = L.x0 + (WILD.orb.x - L.x0) * u; b.y = L.y0 + (WILD.orb.y - L.y0) * u; b.z = 1.4 * Math.sin(u * Math.PI / 2); if (L.u >= 1) orbLocked(b); return true; }
   if (b.rr) { const E = b.rr; [E.d, E.v] = trackStep(RR7.curve, RR7.len, E.d, E.v, h);
-    if (E.d >= RR7.len) { b.rr = null; b.z = 0; b.x = 219; b.y = 312; b.vx = -25; b.vy = Math.min(220, Math.max(100, E.v * 9)); seeDone(b); return true; }
+    if (E.d >= RR7.len) { b.rr = null; b.z = 0; b.x = 216; b.y = 316; b.vx = 0; b.vy = Math.min(220, Math.max(100, E.v * 9)); seeDone(b); return true; }
     if (E.d <= 0) { b.rr = null; b.z = 0; b.x = 248; b.y = 322; b.vx = (Math.random() - .5) * 40; b.vy = Math.max(150, -E.v * 20); say('Zu schwach für den Looping!', 1.2, true); return true; }
     const q = RR7.curve.getPointAt(Math.min(1, E.d / RR7.len)); b.x = q.x * 20 + 200; b.y = q.z * 20 + 360; b.z = Math.max(0, q.y - BR); return true; }
   return false;
@@ -4143,7 +4143,7 @@ function floorTexture() {
     const ox = WILD.orb.x, oy = WILD.orb.y, sg = g.createRadialGradient(ox, oy, 10, ox, oy, 50); sg.addColorStop(0, 'rgba(255,240,150,.45)'); sg.addColorStop(1, 'rgba(255,240,150,0)'); g.fillStyle = sg; g.beginPath(); g.arc(ox, oy, 50, 0, 7); g.fill();
     g.strokeStyle = 'rgba(255,225,74,.7)'; g.lineWidth = 1.2; for (let k = 0; k < 16; k++) { const a = k / 16 * 6.28; g.beginPath(); g.moveTo(ox + Math.cos(a) * 30, oy + Math.sin(a) * 30); g.lineTo(ox + Math.cos(a) * 40, oy + Math.sin(a) * 40); g.stroke(); }
     // Arena des Jäger-Wesens
-    g.fillStyle = 'rgba(255,225,74,.12)'; g.beginPath(); g.roundRect(58, 108, 246, 232, 40); g.fill(); g.strokeStyle = 'rgba(255,225,74,.7)'; g.lineWidth = 2; g.setLineDash([6, 5]); g.stroke(); g.setLineDash([]);
+    g.fillStyle = 'rgba(255,225,74,.12)'; g.beginPath(); g.roundRect(58, 150, 246, 200, 40); g.fill(); g.strokeStyle = 'rgba(255,225,74,.7)'; g.lineWidth = 2; g.setLineDash([6, 5]); g.stroke(); g.setLineDash([]);
     // Schanzen-Spur vor der Kapsel
     g.fillStyle = 'rgba(255,207,58,.25)'; g.beginPath(); g.roundRect(ox - 17, oy + 30, 34, 40, 4); g.fill();
     // Vulkanasche oben in den Orbit-Ecken
@@ -4341,7 +4341,7 @@ function floorTexture() {
   label(TN ? '' : T2 ? 'WAL' : T3 ? 'LIANE' : T5 ? 'MINENBAHN' : T4 ? 'DRAHTRAMPE' : 'RAMPE', T2 ? 92 : 62, T2 ? 300 : 312, TK ? 6 : 9, acc);
   if (T4) { label('BACKSTAGE', SAUCER.x, SAUCER.y + 26, 6, wall); label('STIMMUNG', 185, 474, 7, '#ffffff'); }
   if (T5) { label('SALOON', SAUCER.x, SAUCER.y - 14, 6, wall); label('GOLDADER', 185, 474, 7, '#ffe9a0'); label('DUELL', 205, 288, 5, bump); label('TNT', TNT.x, TNT.y + 32, 6, '#ff5a3a'); label('DAMPFLOK', 300, TRAIN_Y + 4, 5, acc, -Math.PI / 2); label('EXPRESS', 198, 226, 5, '#ffe9a0'); }
-  if (T7) { label('NEST', SAUCER.x, SAUCER.y + 22, 6, wall); label('FANGFIEBER', 185, 474, 7, acc); label('FANGKAPSEL', WILD.orb.x, WILD.orb.y - 38, 5, '#ffe14a'); label('MAGNET', WILD.mag.x, WILD.mag.y + 26, 5, '#ff6a6a'); label('SCHLANGENBAHN', 88, 326, 4, '#7dff6a'); label('VULKAN-ORBIT', 30, 250, 5, '#ffa040', -Math.PI / 2); label('SCHLANGENBAHN', 296, 394, 4, '#7dff6a'); label('LOOPING', 248, 330, 5, '#8ae8ff'); label('ARENA', 186, 112, 6, '#ffe14a'); label('VULKAN-ORBIT', 342, 250, 5, '#ffa040', Math.PI / 2); }
+  if (T7) { label('NEST', SAUCER.x, SAUCER.y + 22, 6, wall); label('FANGFIEBER', 185, 474, 7, acc); label('FANGKAPSEL', WILD.orb.x, WILD.orb.y - 38, 5, '#ffe14a'); label('MAGNET', WILD.mag.x, WILD.mag.y + 26, 5, '#ff6a6a'); label('SCHLANGENBAHN', 88, 326, 4, '#7dff6a'); label('VULKAN-ORBIT', 30, 250, 5, '#ffa040', -Math.PI / 2); label('SCHLANGENBAHN', 296, 394, 4, '#7dff6a'); label('LOOPING', 248, 330, 5, '#8ae8ff'); label('ARENA', 186, 162, 6, '#ffe14a'); label('VULKAN-ORBIT', 342, 250, 5, '#ffa040', Math.PI / 2); }
   if (T6) { label('BUNKER', SAUCER.x, SAUCER.y + 26, 6, wall); label('ATEMSTRAHL', 185, 474, 7, acc); label('PANZER', 128, TANK_Y + 3, 5, bump); label('WOLKENKRATZER', 252, 170, 5, wall); label('HOCHBAHN', 198, 250, 5, acc); label('BRÜCKE', 134, 246, 5, acc); label('HOCHBAHN', 80, 394, 5, acc); label('BRÜCKE', 306, 394, 5, acc); label('KLAUE', CLAW.x, CLAW.y + 22, 5, bump); label('ORBIT', 34, 250, 6, acc, -Math.PI / 2); label('ORBIT', 330, 200, 6, acc, Math.PI / 2); }
   if (T3) { label('JAGUAR-MAUL', SAUCER.x, SAUCER.y + 26, 6, wall); label('RELIKTE', 185, 474, 7, acc); label('SCHLANGE', 185, SHIELD.y + 28, 6, '#c8ff8a'); label('TEMPELTOR', 185, 226, 6, wall); }
   label('LOCK', LOCK_POS[0], LOCK_POS[1] + (T4 ? -11 : 16), 6, acc); label('EXTRA', 125, 368, 6, acc);
@@ -5905,7 +5905,9 @@ let bushT = .2;
 function buildWildfang() {
   const LP = [[248, 314, 0], [248, 294, .25], [248, 272, .5]];
   for (let k = 0; k <= 24; k++) { const a = k / 24 * Math.PI * 2; LP.push([248 + 22 * k / 24, 256 - 26 * Math.sin(a), .7 + 1.3 * (1 - Math.cos(a))]); }
-  LP.push([272, 234, .85], [266, 214, 1.0], [248, 206, 1.1], [230, 210, 1.05], [218, 230, .9], [216, 256, .65], [217, 282, .35], [219, 304, 0]);
+  LP.push([270, 238, .85], [270, 222, .95]);
+  for (let k = 1; k < 12; k++) { const a = k / 12 * Math.PI; LP.push([243 + 27 * Math.cos(a), 212 - 27 * Math.sin(a), 1.0]); }   // runde Kehre nach links
+  LP.push([216, 222, .95], [216, 244, .75], [216, 268, .5], [216, 290, .25], [216, 310, 0]);   // gerade hinunter
   RR7 = trackCurve(LP.map(([x, y, hh]) => [x, y, hh + BR]));
   const seeRail = wTrack2(RR7, 0x3ab4ff, [.9]);
   // Busch oben links: die Schlangenbahn kommt aus ihm heraus
