@@ -4337,14 +4337,14 @@ function floorTexture() {
     g.lineWidth = size * .28; g.strokeStyle = 'rgba(8,4,16,.9)'; g.strokeText(t, 0, 0); g.fillStyle = col; g.fillText(t, 0, 0); g.restore(); };
   label(TNAME.toUpperCase(), 185, 538, T6 ? 16 : 21, 'rgba(243,233,255,.85)');
   for (let i = 1; i <= 5; i++) label('×' + i, 125 + (i - 1) * 30, 511, 10, wall);
-  label('MULTIBALL', 185, 395, 11, bump);
+  label(T7 ? 'ENTWICKLUNG' : 'MULTIBALL', 185, 395, T7 ? 9 : 11, bump);
   label(TN ? '' : T2 ? 'WAL' : T3 ? 'LIANE' : T5 ? 'MINENBAHN' : T4 ? 'DRAHTRAMPE' : 'RAMPE', T2 ? 92 : 62, T2 ? 300 : 312, TK ? 6 : 9, acc);
   if (T4) { label('BACKSTAGE', SAUCER.x, SAUCER.y + 26, 6, wall); label('STIMMUNG', 185, 474, 7, '#ffffff'); }
   if (T5) { label('SALOON', SAUCER.x, SAUCER.y - 14, 6, wall); label('GOLDADER', 185, 474, 7, '#ffe9a0'); label('DUELL', 205, 288, 5, bump); label('TNT', TNT.x, TNT.y + 32, 6, '#ff5a3a'); label('DAMPFLOK', 300, TRAIN_Y + 4, 5, acc, -Math.PI / 2); label('EXPRESS', 198, 226, 5, '#ffe9a0'); }
   if (T7) { label('NEST', SAUCER.x, SAUCER.y + 22, 6, wall); label('FANGFIEBER', 185, 474, 7, acc); label('FANGKAPSEL', WILD.orb.x, WILD.orb.y - 38, 5, '#ffe14a'); label('MAGNET', WILD.mag.x, WILD.mag.y + 26, 5, '#ff6a6a'); label('SCHLANGENBAHN', 88, 326, 4, '#7dff6a'); label('VULKAN-ORBIT', 30, 250, 5, '#ffa040', -Math.PI / 2); label('SCHLANGENBAHN', 296, 394, 4, '#7dff6a'); label('LOOPING', 248, 330, 5, '#8ae8ff'); label('ARENA', 186, 162, 6, '#ffe14a'); label('VULKAN-ORBIT', 342, 250, 5, '#ffa040', Math.PI / 2); }
   if (T6) { label('BUNKER', SAUCER.x, SAUCER.y + 26, 6, wall); label('ATEMSTRAHL', 185, 474, 7, acc); label('PANZER', 128, TANK_Y + 3, 5, bump); label('WOLKENKRATZER', 252, 170, 5, wall); label('HOCHBAHN', 198, 250, 5, acc); label('BRÜCKE', 134, 246, 5, acc); label('HOCHBAHN', 80, 394, 5, acc); label('BRÜCKE', 306, 394, 5, acc); label('KLAUE', CLAW.x, CLAW.y + 22, 5, bump); label('ORBIT', 34, 250, 6, acc, -Math.PI / 2); label('ORBIT', 330, 200, 6, acc, Math.PI / 2); }
   if (T3) { label('JAGUAR-MAUL', SAUCER.x, SAUCER.y + 26, 6, wall); label('RELIKTE', 185, 474, 7, acc); label('SCHLANGE', 185, SHIELD.y + 28, 6, '#c8ff8a'); label('TEMPELTOR', 185, 226, 6, wall); }
-  label('LOCK', LOCK_POS[0], LOCK_POS[1] + (T4 ? -11 : 16), 6, acc); label('EXTRA', 125, 368, 6, acc);
+  if (!T7) label('LOCK', LOCK_POS[0], LOCK_POS[1] + (T4 ? -11 : 16), 6, acc); label('EXTRA', 125, 368, 6, acc);
   (T4 || T7 ? [] : T6 ? ['KREB', 'ROCH', 'WURM', 'GOLM'] : T5 ? ['POST', 'MINE', 'GOLD', 'STECK'] : T3 ? ['SCHL', 'LIAN', 'WASS', 'JAGD'] : T2 ? ['BLAS', 'KORK', 'STRÖ', 'KRAK'] : ['BUMP', 'RAMP', 'SPIN', 'F-A-L']).forEach((t, i) => label(t, 146 + i * 26, 352, 5, bump));
   label('SPINNER', 321, 300, 7, acc);
   label(TN ? '' : T2 ? 'KORKENZIEHER' : T3 ? 'WASSERFALL' : T5 ? 'GOLDMINE' : T4 ? 'KISTE' : 'TRICHTER', 322, 244, T2 || T5 ? 6 : 7, acc);
@@ -4691,7 +4691,7 @@ const mbLamp = insert(new THREE.PlaneGeometry(4.4, .28), lampMat(COL.coral), 185
 const rampLamp = T2 ? insert(tri(.45, .4), lampMat(COL.teal), 92, 285) : insert(tri(.45, .4), lampMat(COL.teal), 60, 290);
 const saveLamp = insert(new THREE.CircleGeometry(.5, 32), lampMat(COL.teal), 185, 655);
 const modeLamps = [0, 1, 2, 3].map(i => insert(new THREE.CircleGeometry(.3, 24), lampMat(COL.coral), ...(T4 ? MODE_POS(i) : [146 + i * 26, 336])));
-const lockLamp = insert(new THREE.CircleGeometry(.26, 24), lampMat(COL.teal), ...LOCK_POS);
+const lockLamp = insert(new THREE.CircleGeometry(.26, 24), lampMat(COL.teal), ...LOCK_POS); if (T7) lockLamp.visible = false;
 const ARROWS4 = T5 ? [['ramp', 74, 330, .45], ['ramp', 84, 352, .45], ['ramp', 94, 374, .45], ['kiste', 300, 330, -.35], ['kiste', 292, 352, -.35], ['kiste', 284, 374, -.35],
   ['duel', 186, 280, .2], ['duel', 205, 274, 0], ['duel', 224, 280, -.2], ['lane', 56, 498, 0], ['lane', 56, 522, 0], ['lane', 314, 498, 0], ['lane', 314, 522, 0]] : T4 ? [['ramp', 74, 330, .45], ['ramp', 84, 352, .45], ['ramp', 94, 374, .45], ['kiste', 300, 330, -.35], ['kiste', 292, 352, -.35], ['kiste', 284, 374, -.35],
   ['drum', 166, 336, .15], ['drum', 185, 330, 0], ['drum', 204, 336, -.15], ['lane', 56, 498, 0], ['lane', 56, 522, 0], ['lane', 314, 498, 0], ['lane', 314, 522, 0]] : [];
@@ -6770,7 +6770,7 @@ function sync(dt) {
   } else {
     rollovers.forEach((r, i) => lit(rollLamps[i], r.lit || (S.skill === i && !S.launched && blink)));
     bonusLamps.forEach((m, i) => lit(m, S.mult >= i + 1));
-    lit(mbLamp, S.multiball ? blink : (S.locks > 0 && slow));
+    lit(mbLamp, T7 ? (S.lastCaught >= 0 && (S.got[S.lastCaught] || 0) < 3 && slow) : S.multiball ? blink : (S.locks > 0 && slow));
     lit(rampLamp, S.multiball ? blink : slow, S.multiball ? 3 : 2);
     lit(saveLamp, t < S.saveUntil && blink);
     modeLamps.forEach((m, i) => lit(m, S.modesDone[i] || (S.mode && S.mode.i === i && blink) || (S.modesDone.every(Boolean) && blink)));
