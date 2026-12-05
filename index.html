@@ -5904,7 +5904,11 @@ function wTrack2(track, col, sups, w = .58) {
 let bushT = .2;
 function buildWildfang() {
   const LP = [[248, 314, 0], [248, 294, .25], [248, 272, .5]];
-  for (let k = 0; k <= 24; k++) { const a = k / 24 * Math.PI * 2; LP.push([248 + 22 * k / 24, 256 - 26 * Math.sin(a), .7 + 1.3 * (1 - Math.cos(a))]); }
+  // senkrechter Kreis bei x = 259; der seitliche Versatz passiert nur unten beim Ein- und Ausfahren
+  const sm = u => u * u * (3 - 2 * u);
+  for (let k = 0; k <= 36; k++) { const a = k / 36 * Math.PI * 2, lo = Math.PI / 3, hi = Math.PI * 5 / 3;
+    const x = a < lo ? 248 + 11 * sm(a / lo) : a > hi ? 259 + 11 * sm((a - hi) / lo) : 259;
+    LP.push([x, 256 - 26 * Math.sin(a), .7 + 1.3 * (1 - Math.cos(a))]); }
   LP.push([270, 238, .85], [270, 222, .95]);
   for (let k = 1; k < 12; k++) { const a = k / 12 * Math.PI; LP.push([243 + 27 * Math.cos(a), 212 - 27 * Math.sin(a), 1.0]); }   // runde Kehre nach links
   LP.push([216, 222, .95], [216, 244, .75], [216, 268, .5], [216, 290, .25], [216, 310, 0]);   // gerade hinunter
