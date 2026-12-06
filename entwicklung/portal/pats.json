@@ -1,0 +1,198 @@
+[
+[
+"(.+?) · (\\d+:\\d\\d)",
+"{1} · $2"
+],
+[
+"(\\d+) Spieler warten gerade auf einen Gegner",
+"$1 players are waiting for an opponent"
+],
+[
+"(\\d+) Spieler gerade im Battle(.*)",
+"$1 players in a battle right now{2}"
+],
+[
+"LOCKRUF (.+)",
+"LURE CALL {1}"
+],
+[
+"Platz (\\d+) in der Bestenliste",
+"Rank $1 on the leaderboard"
+],
+[
+"WEICHE: (.+)",
+"SWITCH: {1}"
+],
+[
+"LEVEL (\\d+)",
+"LEVEL $1"
+],
+[
+"Level (\\d+)",
+"Level $1"
+],
+[
+"(.+?) JAGT JETZT DIE KUGEL!",
+"{1} NOW HUNTS THE BALL!"
+],
+[
+"(.+?) JAGT JETZT",
+"{1} NOW HUNTS"
+],
+[
+"(.+?) JAGT",
+"{1} HUNTS"
+],
+[
+"JETZT DIE KUGEL!",
+"THE BALL NOW!"
+],
+[
+"JETZT DIE",
+"NOW THE"
+],
+[
+"(.+?) IST ENTKOMMEN",
+"{1} GOT AWAY"
+],
+[
+"(.+?) IST",
+"{1}"
+],
+[
+"(?:Schieß|SCHIESS|Schiess) in (.+?)(!?)",
+"Shoot into {1}$2"
+],
+[
+"(.+?) BEREIT – Loch treffen!",
+"{1} READY – hit the hole!"
+],
+[
+"(.+?) BEREIT",
+"{1} READY"
+],
+[
+"(.+?) vorbei",
+"{1} over"
+],
+[
+"(.+?) VORBEI",
+"{1} OVER"
+],
+[
+"BONUS ([\\d.,]+)( × \\d+| ×)?",
+"BONUS #1$2"
+],
+[
+"\\+([\\d.,]+) (.+)",
+"+#1 {2}"
+],
+[
+"(.+?) für (\\d+) s",
+"{1} for $2 s"
+],
+[
+"(.+?) FÜR (\\d+) S",
+"{1} FOR $2 S"
+],
+[
+"(.+?) FÜR",
+"{1} FOR"
+],
+[
+"FÜR (\\d+)",
+"FOR $1"
+],
+[
+"Serie (\\d+) Tag",
+"Streak $1 day"
+],
+[
+"Serie (\\d+) Tage",
+"Streak $1 days"
+],
+[
+"SERIE (\\d+) TAGE?",
+"STREAK $1 DAYS"
+],
+[
+"(Sammelbuch|Erfolge) · (\\d+) von (\\d+)",
+"{1} · $2 of $3"
+],
+[
+"Noch keine Spiele auf (.+?) auf diesem Gerät\\.",
+"No games yet on {1} on this device."
+],
+[
+"Noch keine Einträge auf (.+?)\\.",
+"No entries yet on {1}."
+],
+[
+"(.+?) · Namen unter Mehr → Einstellungen festlegen",
+"{1} · set your name under More → Settings"
+],
+[
+"Automatisch, gerade (.+)",
+"Automatic, now {1}"
+],
+[
+"(.+?) (\\d+)/(\\d+)",
+"{1} $2/$3"
+],
+[
+"(.+?) (\\d+) ?%",
+"{1} $2 %"
+],
+[
+"(.+?) ×(\\d+)",
+"{1} ×$2"
+],
+[
+"(.+?)  ?([+−-]?[\\d.,]+)",
+"{1} #2"
+],
+[
+"(.+?): (.+)",
+"{1}: {2}"
+],
+[
+"(.+?) · (.+)",
+"{1} · {2}"
+],
+[
+"(.+?) – (.+)",
+"{1} – {2}"
+],
+[
+"(.+?)!",
+"{1}!"
+],
+[
+"(.+?):",
+"{1}:"
+],
+[
+"· (.+)",
+"· {1}"
+],
+[
+"\\((.+)\\)",
+"({1})"
+],
+[
+"(.+?) (\\d+) M",
+"{1} $2 M"
+],
+[
+"(.+?)! (.+)",
+"{1}! {2}"
+],
+[
+"(.+?) (\\d+)",
+"{1} $2"
+],
+[
+"(\\S+) (.+)",
+"{1} {2}"
+]
+]

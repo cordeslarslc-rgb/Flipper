@@ -1,0 +1,6 @@
+release/
+vb/node_modules/
+vb/vendor.js
+vb/package*.json
+*.zip
+freischalt-codes.txt

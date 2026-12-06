@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Bungee;src:url(../release/crazygames/fonts/bungee-latin-400-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:700;src:url(../release/crazygames/fonts/barlow-condensed-latin-700-normal.woff2)}
+html,body{margin:0}
+body{width:var(--w);height:var(--h);overflow:hidden;background:radial-gradient(120% 90% at 50% 10%,#3b1f66 0%,#160b29 55%,#0b0614 100%);position:relative;font-family:Bungee}
+.shot{position:absolute;overflow:hidden;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 3px rgba(255,214,80,.35)}
+.shot img{width:100%;height:100%;object-fit:cover}
+.logo{position:absolute;left:0;right:0;text-align:center;color:#ffd84a;text-shadow:0 6px 0 #b5470f,0 10px 30px rgba(0,0,0,.7);letter-spacing:.02em;line-height:1}
+.sub{position:absolute;left:0;right:0;text-align:center;font-family:Barlow;font-weight:700;color:#fff;letter-spacing:.25em;text-shadow:0 3px 12px rgba(0,0,0,.8)}
+.bolt{color:#7cf0ff}
+.glow{position:absolute;inset:0;background:radial-gradient(40% 30% at 50% 0%,rgba(255,200,80,.25),transparent 70%)}
+</style></head><body><div class="glow"></div><div id="root"></div>
+<script>
+const q=new URLSearchParams(location.search), mode=q.get('m');
+const S={wild:'s_wild_p.png',beh:'s_beh_p.png',gold:'s_gold_p.png'};
+const root=document.getElementById('root');
+const shot=(src,x,y,w,h,rot=0,pos='50% 45%')=>root.insertAdjacentHTML('beforeend',`<div class="shot" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${rot}deg)"><img src="${src}" style="object-position:${pos}"></div>`);
+const logo=(y,size)=>root.insertAdjacentHTML('beforeend',`<div class="logo" style="top:${y}px;font-size:${size}px"><span class="bolt">⚡</span>KUGELBLITZ</div>`);
+const sub=(y,size,t)=>root.insertAdjacentHTML('beforeend',`<div class="sub" style="top:${y}px;font-size:${size}px">${t}</div>`);
+if(mode==='land'){document.body.style.setProperty('--w','1920px');document.body.style.setProperty('--h','1080px');
+ shot(S.beh,170,300,500,700,-6); shot(S.gold,1250,300,500,700,6); shot(S.wild,660,285,600,780,0);
+ logo(50,150); sub(215,46,'3D PINBALL · 7 TABLES');}
+if(mode==='port'){document.body.style.setProperty('--w','800px');document.body.style.setProperty('--h','1200px');
+ shot(S.wild,70,300,660,860,0,'50% 40%'); logo(60,92); sub(180,34,'3D PINBALL · 7 TABLES');}
+if(mode==='sq'){document.body.style.setProperty('--w','800px');document.body.style.setProperty('--h','800px');
+ shot(S.beh,40,300,330,460,-6); shot(S.gold,430,300,330,460,6); shot(S.wild,215,250,370,520,0);
+ logo(50,92); sub(170,32,'3D PINBALL');}
+</script></body></html>
