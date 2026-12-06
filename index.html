@@ -2732,11 +2732,11 @@ async function hallFetch(hall) {
   if (HALL_AT) { const r = await fetch(u('player,n,s,lv,at'), { headers: webHeaders() }); if (r.ok) return cleanHall(await r.json()); if (r.status !== 400) return null; HALL_AT = false; }
   const r = await fetch(u('player,n,s,lv'), { headers: webHeaders() }); return r.ok ? cleanHall(await r.json()) : null;
 }
-// Alltime-Platz eines Ergebnisses: wie viele andere Spieler haben online mehr Punkte? (null = unbekannt, z. B. offline)
+// Alltime-Platz eines Ergebnisses: wie viele Einträge der Online-Bestenliste (auch der eigene alte Bestwert) haben mehr Punkte? (null = unbekannt, z. B. offline)
 async function allTimeRank(score) {
-  const fromHall = () => { if (!CLOUD.hallOn && !CLOUD.ready) return null; const H = CLOUD.hall.filter(h => h.id !== CLOUD.uid), n = H.filter(h => h.s > score).length; return n < H.length || H.length < 20 ? n + 1 : null; };
+  const fromHall = () => { if (!CLOUD.hallOn && !CLOUD.ready) return null; const H = CLOUD.hall, n = H.filter(h => h.s > score).length; return n < H.length || H.length < 20 ? n + 1 : null; };
   if (CLOUD.web && ONLINE.url) {
-    try { const r = await fetch(ONLINE.url + '/rest/v1/bestenliste?select=player&tbl=eq.' + HALL + '&s=gt.' + Math.floor(score) + (CLOUD.uid ? '&player=neq.' + CLOUD.uid : ''), { headers: webHeaders({ Prefer: 'count=exact', Range: '0-0' }) });
+    try { const r = await fetch(ONLINE.url + '/rest/v1/bestenliste?select=player&tbl=eq.' + HALL + '&s=gt.' + Math.floor(score), { headers: webHeaders({ Prefer: 'count=exact', Range: '0-0' }) });
       const m = /\/(\d+)/.exec(r.headers.get('content-range') || ''); if (r.ok && m) return +m[1] + 1; } catch (e) {}
   }
   return fromHall();
