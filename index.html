@@ -2668,7 +2668,7 @@ function endBall() {
 }
 let overTok = 0;
 function gameOver() {
-  const prevBest = Math.max(LIFE.best || 0, hiscores[0]?.s || 0), rank = hiscores.filter(q => q.s >= S.score).length + 1;
+  const prevBest = Math.max(LIFE.best || 0, hiscores[0]?.s || 0);
   S.over = true; balls = [mkBall()]; TIMERS = [];
   S.over = false; try { finishGame(); } catch (e) { console.warn(e); } S.over = true;
   try { keepAwake(false); } catch (e) {}
@@ -2676,7 +2676,8 @@ function gameOver() {
   const at = (ms, fn) => setTimeout(() => { if (tok === overTok && S.over && !S.entry) fn(); }, ms);   // nichts mehr, wenn schon ein neues Spiel läuft
   // erst „GAME OVER“ mit Endstand oben im Display, dann Match, dann das Menü
   // Game-Over-Tafel sofort: GAME OVER zerbröselt, Endstand (mit Bonus), Platz/Rekord, Match – dazu nur der Game-Over-Sound
-  msgEl.textContent = ''; S.go = { t0: performance.now(), score: S.score, bonus: S.goBonus || '', rank: S.score > 0 && rank <= 5 ? rank : 0, rec: S.score > prevBest && S.score > 0, lv: G.levelMax || 1, combo: G.comboMax || 0 }; SFX.gameover();
+  msgEl.textContent = ''; S.go = { t0: performance.now(), score: S.score, bonus: S.goBonus || '', rank: 0, rec: S.score > prevBest && S.score > 0, lv: G.levelMax || 1, combo: G.comboMax || 0 }; SFX.gameover();
+  S.atRank = 0; if (S.score > 0) { const goRef = S.go; allTimeRank(S.score).then(r => { if (!r) return; S.atRank = r; if (lastGame) lastGame.atRank = r; if (S.go === goRef) S.go.rank = r; if (menuOpen() && menuTab === 'home' && !S.entry) renderHome(); }).catch(() => {}); }   // Platz in der Alltime-Bestenliste
   const hit = m === mine;
   at(4800, () => { if (S.go) S.go.match = 'MATCH ' + String(m).padStart(2, '0'); });
   if (hit) { S.credits++; at(6000, () => { if (S.go) S.go.match = 'MATCH! FREISPIEL'; }); }
@@ -2730,6 +2731,15 @@ async function hallFetch(hall) {
   const u = sel => ONLINE.url + '/rest/v1/bestenliste?select=' + sel + '&tbl=eq.' + hall + '&order=s.desc&limit=20';
   if (HALL_AT) { const r = await fetch(u('player,n,s,lv,at'), { headers: webHeaders() }); if (r.ok) return cleanHall(await r.json()); if (r.status !== 400) return null; HALL_AT = false; }
   const r = await fetch(u('player,n,s,lv'), { headers: webHeaders() }); return r.ok ? cleanHall(await r.json()) : null;
+}
+// Alltime-Platz eines Ergebnisses: wie viele andere Spieler haben online mehr Punkte? (null = unbekannt, z. B. offline)
+async function allTimeRank(score) {
+  const fromHall = () => { if (!CLOUD.hallOn && !CLOUD.ready) return null; const H = CLOUD.hall.filter(h => h.id !== CLOUD.uid), n = H.filter(h => h.s > score).length; return n < H.length || H.length < 20 ? n + 1 : null; };
+  if (CLOUD.web && ONLINE.url) {
+    try { const r = await fetch(ONLINE.url + '/rest/v1/bestenliste?select=player&tbl=eq.' + HALL + '&s=gt.' + Math.floor(score) + (CLOUD.uid ? '&player=neq.' + CLOUD.uid : ''), { headers: webHeaders({ Prefer: 'count=exact', Range: '0-0' }) });
+      const m = /\/(\d+)/.exec(r.headers.get('content-range') || ''); if (r.ok && m) return +m[1] + 1; } catch (e) {}
+  }
+  return fromHall();
 }
 let webBusy = false, webLast = 0;
 async function webLoad(force) {
@@ -3277,16 +3287,15 @@ function renderHome() {
       <div class="tiles">${tile('Punkte', fmt(S.score))}${tile('Kugel', S.ballNo + ' / ' + S.balls)}${tile('Level', lvNum() + ' · ' + LV().name)}${tile('Läuft gerade', mode)}</div>
       <div class="chips">${STAT_KEYS.filter(([k]) => G[k]).slice(0, 8).map(([k, l]) => `<span class="chip">${l} <b>${fmt(G[k])}</b></span>`).join('') || '<span class="chip">Noch keine Treffer in diesem Spiel</span>'}</div>`;
   } else if (st === 'entry') {
-    const rank = hiscores.filter(x => x.s >= S.score).length + 1;
-    h = `<div class="hero"><p class="eyebrow">Platz ${rank} in der Bestenliste</p><h2>Neuer Highscore!</h2></div>
+    h = `<div class="hero"><p class="eyebrow">${S.atRank ? 'Alltime-Platz ' + S.atRank : 'Highscore auf diesem Gerät'}</p><h2>Neuer Highscore!</h2></div>
       <div class="bigscore">${fmt(S.score)}</div>
       <p class="hint" style="text-align:left">Gib deinen Namen ein (bis 12 Zeichen) und tippe auf Eintragen.</p>
       <form class="entry-form" id="entForm"><input id="entName" maxlength="12" autocomplete="nickname" spellcheck="false" enterkeyhint="done" aria-label="Dein Name" placeholder="Dein Name"><button id="entOk" class="btn-primary" type="submit">Eintragen</button></form>`;
   } else {
-    const g = lastGame, rank = hiscores.findIndex(x => x.s === g.score && x.fresh) + 1;
+    const g = lastGame, rank = g.atRank || 0;
     const diff = LIFE.games > 1 ? (g.score - (LIFE.total - g.score) / (LIFE.games - 1)) / Math.max(1, (LIFE.total - g.score) / (LIFE.games - 1)) : 0;
     const cmp = LIFE.games > 1 ? `<span class="delta ${diff >= 0 ? 'up' : 'down'}">${diff >= 0 ? '▲' : '▼'} ${Math.abs(Math.round(diff * 100))} %</span> gegenüber deinem bisherigen Schnitt` : 'Dein erstes gewertetes Spiel';
-    h = `<div class="goscreen"><div class="hero"><p class="eyebrow">${esc(TBL_NAME[TABLE_ID] || '')} · ${g.score >= LIFE.best && LIFE.games > 1 ? 'Neuer persönlicher Rekord' : rank ? 'Platz ' + rank + ' in der Bestenliste' : 'Spielende'}</p><h2>Game Over</h2></div>
+    h = `<div class="goscreen"><div class="hero"><p class="eyebrow">${esc(TBL_NAME[TABLE_ID] || '')} · ${g.score >= LIFE.best && LIFE.games > 1 ? 'Neuer persönlicher Rekord' : rank ? 'Alltime-Platz ' + rank : 'Spielende'}</p><h2>Game Over</h2></div>
       <div class="bigscore">${fmt(g.score)}</div><p class="hint" style="text-align:left">${cmp}</p>
       <h3 class="sec">Dein Spiel</h3>
       <div class="tiles">${tile('Spieldauer', fmtTime(g.dur))}${tile('Höchstes Level', g.levelMax)}${tile('Beste Combo', g.comboMax > 1 ? '×' + g.comboMax : '–')}${tile('Multibälle', g.multiballs)}${tile('Erfolge', ACHS.filter(([k]) => ACH[k]).length + ' / ' + ACHS.length)}</div>
@@ -4497,8 +4506,7 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
   };
   // Game-Over-Bildschirm
   const ease = u => 1 - Math.pow(1 - Math.min(1, Math.max(0, u)), 3);
-  const goInfo = g => g.match || (g.rec ? 'NEUER REKORD!' : g.rank ? 'PLATZ ' + g.rank + ' DER BESTENLISTE' : 'DANKE FÜRS SPIELEN');
-  let crumble = null;
+    let crumble = null;
   const drawGO = (u, A, B) => {   // 0–1 s GAME OVER blinkt, dann zerbröselt es; Endstand zählt hoch, darunter Bonus, Platz/Rekord, Match
     const g = S.go;
     if (!crumble || crumble.g !== g) {
@@ -4509,7 +4517,7 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
     }
     if (u > 1.7) {
       lg.save(); lg.globalAlpha = ease((u - 1.7) / .4); put(fmt(Math.round(g.score * ease((u - 1.7) / 1.1))), DW / 2, 38, BIG, B, DW - 16); lg.restore();
-      const info = g.match || (u < 3.3 && g.bonus ? g.bonus : u < 3.3 ? '' : g.rec ? 'NEUER REKORD!' : g.rank ? 'PLATZ ' + g.rank + ' DER BESTENLISTE' : 'DANKE FÜRS SPIELEN');
+      const info = g.match || (u < 3.3 && g.bonus ? g.bonus : u < 3.3 ? '' : g.rec ? 'NEUER REKORD!' : g.rank ? 'ALLTIME-PLATZ ' + g.rank : 'DANKE FÜRS SPIELEN');
       if (info && !(g.rec && !g.match && u > 3.3 && Math.floor(u * 3) % 2)) put(info, DW / 2, 72, MID, A, DW - 14);
       if (u > 2.4) put('LEVEL ' + g.lv + (g.combo > 1 ? '  ·  BESTE COMBO ×' + g.combo : ''), DW / 2, 95, SMALL, B, DW - 20);
     }
