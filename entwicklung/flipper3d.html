@@ -6904,6 +6904,35 @@ try { const c = +localStorage.getItem('nachtfalter-cam'); if (c > 0 && c < CAMS.
 const UP_WORLD = new THREE.Vector3(0, 1, 0), UP_TABLE = new THREE.Vector3(0, Math.sin(.12), -Math.cos(.12));
 const camPos = new THREE.Vector3(0, 40, 45), camLook = new THREE.Vector3(0, 0, 0);
 const tmp = new THREE.Vector3();
+// Hochformat (Handy/Tablet): Automat so einpassen, dass er zwischen Punkteleiste oben und Level-Anzeige unten liegt
+const fitCam = new THREE.PerspectiveCamera(), fitV = new THREE.Vector3();
+let fitKey = '', fitRes = null, camOff = 0, camOffOn = false;
+function hudBand(H) {
+  let top = 0, bot = 0;
+  for (const e of document.querySelectorAll('.hud h1, .hud .stats')) { const r = e.getBoundingClientRect(); if (r.height) top = Math.max(top, r.bottom); }
+  const pl = document.querySelector('.pills .pill'); if (pl) { const r = pl.getBoundingClientRect(); if (r.height && r.top > H * .5) bot = H - r.top; }
+  return [top + 6, bot + 6];
+}
+function camFit(pos, look) {
+  const W = canvas.clientWidth, H = canvas.clientHeight;
+  if (!W || !H || W > H * 1.05) return { pos, off: 0 };
+  const [ht, hb] = hudBand(H);
+  const key = [camMode, W, H, Math.round(ht), Math.round(hb), pos.x.toFixed(2), pos.y.toFixed(2), pos.z.toFixed(2)].join('|');
+  if (key === fitKey) return fitRes;
+  const lo = -1 + 2 * hb / H, hi = 1 - 2 * ht / H;
+  const pts = [[-11.3, 15.6, -19.1], [11.3, 15.6, -19.1], [-11.3, 1.9, 20.3], [11.3, 1.9, 20.3]].map(q => table.localToWorld(new THREE.Vector3(...q)));
+  fitCam.fov = camera.fov; fitCam.aspect = W / H; fitCam.updateProjectionMatrix();
+  const p = pos.clone(); let off = 0;
+  for (let it = 0; it < 6; it++) {
+    fitCam.position.copy(p); fitCam.lookAt(look); fitCam.updateMatrixWorld();
+    let y0 = 9, y1 = -9, x1 = 0;
+    for (const q of pts) { fitV.copy(q).project(fitCam); y0 = Math.min(y0, fitV.y); y1 = Math.max(y1, fitV.y); x1 = Math.max(x1, Math.abs(fitV.x)); }
+    const sc = Math.max((y1 - y0) / (hi - lo) * 1.02, x1 / .97);
+    if (it === 5 || Math.abs(sc - 1) < .005) { off = -((y1 + y0) / 2 - (hi + lo) / 2) * H / 2; break; }
+    p.sub(look).multiplyScalar(clamp(sc, .8, 1.6)).add(look);
+  }
+  fitKey = key; fitRes = { pos: p, off }; return fitRes;
+}
 function updateCamera(dt) {
   const fit = Math.max(1, 0.78 / camera.aspect);
   const lead = balls.find(onField) || balls[0];
@@ -6934,6 +6963,11 @@ function updateCamera(dt) {
   }
   table.localToWorld(look);
   const k = 1 - Math.exp(-dt * (camMode === 1 ? 4 : 6));
+  let offT = 0;
+  if (camMode === 0 || camMode === 6) { const r = camFit(pos, look); pos = r.pos; offT = r.off; }
+  camOff += (offT - camOff) * k;
+  if (Math.abs(camOff) > .5) { const W = canvas.clientWidth, H = canvas.clientHeight; camera.setViewOffset(W, H, 0, camOff, W, H); camOffOn = true; }
+  else if (camOffOn) { camera.clearViewOffset(); camOffOn = false; }
   camPos.lerp(pos, k); camLook.lerp(look, k);
   camera.position.copy(camPos);
   if (shakeAmt > 0) camera.position.add(tmp.set((Math.random() - .5) * shakeAmt, (Math.random() - .5) * shakeAmt, 0));
