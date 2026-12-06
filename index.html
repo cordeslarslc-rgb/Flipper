@@ -1212,15 +1212,23 @@ const SFX = {
   drum() { buzz(20); thump(150, 42, .32, .75); noise(.16, 1900, .6, .45); noise(.5, 7000, .5, .08); },
   eject() { thump(150, 50, .16, .55); noise(.09, 1200, 1, .25); },
   drain() { buzz(90); thump(120, 28, .7, .55); },
-  lost() {   // Kugel endgültig weg: absteigendes „Wah-wah-wah-waaah“
-    const a = audio(); if (!a) return; const t0 = a.currentTime + .15;
-    [[392, .28], [370, .28], [349, .28], [330, .9]].forEach(([f, d], i) => {
-      const st = t0 + i * .3, o = a.createOscillator(), o2 = a.createOscillator(), g = a.createGain(), lp = a.createBiquadFilter(), l = a.createOscillator(), lg = a.createGain();
-      o.type = 'sawtooth'; o2.type = 'triangle'; o.frequency.setValueAtTime(f, st); o2.frequency.setValueAtTime(f / 2, st);
-      if (i === 3) { o.frequency.exponentialRampToValueAtTime(f * .82, st + d); o2.frequency.exponentialRampToValueAtTime(f * .41, st + d); l.frequency.value = 5.5; lg.gain.value = 7; l.connect(lg); lg.connect(o.frequency); lg.connect(o2.frequency); l.start(st); l.stop(st + d + .05); }
-      lp.type = 'lowpass'; lp.frequency.setValueAtTime(1600, st); lp.frequency.exponentialRampToValueAtTime(500, st + d);
-      g.gain.setValueAtTime(.0001, st); g.gain.exponentialRampToValueAtTime(.06, st + .03); g.gain.setValueAtTime(.06, st + d * .6); g.gain.exponentialRampToValueAtTime(.0001, st + d);
-      o.connect(lp); o2.connect(lp); lp.connect(g).connect(master); o.start(st); o2.start(st); o.stop(st + d + .05); o2.stop(st + d + .05); });
+  lost() {   // Kugel endgültig weg: Arcade-„Power-Down“, die Tonhöhe rutscht in die Tiefe, dazu ein dumpfer Plumps
+    const a = audio(); if (!a) return; const t0 = a.currentTime + .05, d = .75;
+    const lp = a.createBiquadFilter(), g = a.createGain(); lp.type = 'lowpass'; lp.Q.value = 6; lp.frequency.setValueAtTime(3000, t0); lp.frequency.exponentialRampToValueAtTime(260, t0 + d);
+    g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(.07, t0 + .02); g.gain.setValueAtTime(.07, t0 + d * .55); g.gain.exponentialRampToValueAtTime(.0001, t0 + d);
+    lp.connect(g).connect(master);
+    for (const [type, f, det] of [['square', 880, 0], ['sawtooth', 880, 9], ['triangle', 440, 0]]) { const o = a.createOscillator(); o.type = type; o.detune.value = det;
+      o.frequency.setValueAtTime(f, t0); o.frequency.exponentialRampToValueAtTime(f / 9, t0 + d); o.connect(lp); o.start(t0); o.stop(t0 + d + .05); }
+    const tr = a.createOscillator(), tg = a.createGain(); tr.frequency.value = 22; tg.gain.value = .035; tr.connect(tg).connect(g.gain); tr.start(t0); tr.stop(t0 + d);   // leichtes Flattern
+    setTimeout(() => { thump(90, 34, .35, .5); noise(.18, 500, .6, .2); }, (d - .05) * 1000);
+  },
+  gameover() {   // Game Over: drei fallende Töne, dann ein tiefer Moll-Akkord, der ausklingt
+    const a = audio(); if (!a) return; const t0 = a.currentTime + .05;
+    const note = (f, st, d, v, type = 'triangle') => { const o = a.createOscillator(), o2 = a.createOscillator(), g = a.createGain(); o.type = type; o2.type = 'square'; o.frequency.value = f; o2.frequency.value = f; o2.detune.value = 6;
+      const g2 = a.createGain(); g2.gain.value = .25; g.gain.setValueAtTime(.0001, st); g.gain.exponentialRampToValueAtTime(v, st + .02); g.gain.setValueAtTime(v, st + d * .5); g.gain.exponentialRampToValueAtTime(.0001, st + d);
+      o.connect(g); o2.connect(g2).connect(g); g.connect(master); o.start(st); o2.start(st); o.stop(st + d + .05); o2.stop(st + d + .05); };
+    [[784, 0], [659, .22], [523, .44], [494, .66]].forEach(([f, dt]) => note(f, t0 + dt, .26, .09));
+    for (const f of [131, 156, 196, 262]) note(f, t0 + .95, 1.9, .07);
   },
   launch(c) { noise(.16, 900 + c * 1000, .8, .3); thump(210, 60, .12, .35); },
   click(v) { const t = performance.now(); if (t - lastClick < 35) return; lastClick = t; noise(.025, 3500, 2, Math.min(.18, v / 6000)); },
@@ -2656,21 +2664,26 @@ function endBall() {
   if (S.ballNo >= S.balls) { gameOver(); return; }
   S.ballNo++; serve(); sayLater('Kugel ' + S.ballNo, 2300, 1.5, false);
 }
+let overTok = 0;
 function gameOver() {
   S.over = true; balls = [mkBall()]; TIMERS = [];
   S.over = false; try { finishGame(); } catch (e) { console.warn(e); } S.over = true;
   try { keepAwake(false); } catch (e) {}
-  const m = Math.floor(Math.random() * 10) * 10, mine = Math.floor(S.score / 10) % 10 * 10;
-  sayLater('MATCH ' + String(m).padStart(2, '0'), 2400, 2, false);
+  const m = Math.floor(Math.random() * 10) * 10, mine = Math.floor(S.score / 10) % 10 * 10, tok = ++overTok;
+  const at = (ms, fn) => setTimeout(() => { if (tok === overTok && S.over && !S.entry) fn(); }, ms);   // nichts mehr, wenn schon ein neues Spiel läuft
+  // erst „GAME OVER“ mit Endstand oben im Display, dann Match, dann das Menü
+  at(2400, () => { say('GAME OVER', 3.4, false); dmdFlash(1); SFX.gameover(); if (!BATTLE_END) setTimeout(() => voice('Spiel vorbei'), 1400); });
+  at(6000, () => say('MATCH ' + String(m).padStart(2, '0'), 2, false));
   const hit = m === mine;
-  if (hit) { S.credits++; setTimeout(() => voice('Freispiel!'), 4400); sayLater('MATCH! FREISPIEL', 4400, 2.2, false); setTimeout(() => jingle([1047, 1319, 1568]), 4400); }
+  if (hit) { S.credits++; at(8000, () => { voice('Freispiel!'); say('MATCH! FREISPIEL', 2.2, false); jingle([1047, 1319, 1568]); }); }
   const fin = () => {
+    if (tok !== overTok || !S.over) return;
     msgEl.textContent = '';
     if (S.score > (hiscores[4]?.s || 0)) openEntry();
-    else { if (BRES.again) overView = false; if (!BATTLE_END) voice('Spiel vorbei'); openMenu('home'); BATTLE_END = null; if (BRES.again) { BRES.again = false; battleQueueStart(); } }
+    else { if (BRES.again) overView = false; openMenu('home'); BATTLE_END = null; if (BRES.again) { BRES.again = false; battleQueueStart(); } }
   };
-  if (BATTLE_END) { const B = BATTLE_END; setTimeout(() => { BRES.after = fin; bresShow(B); }, 1800); }
-  else setTimeout(fin, hit ? 6800 : 4600);
+  if (BATTLE_END) { const B = BATTLE_END; setTimeout(() => { BRES.after = fin; bresShow(B); }, 5200); }
+  else setTimeout(fin, hit ? 10800 : 8600);
 }
 
 function launch() {
@@ -4490,10 +4503,12 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
     if (S.entry) {
       put('NEUER HIGHSCORE!', DW / 2, 22, MID, A); put(fmt(S.score), DW / 2, 54, BIG, B);
       put('TRAG DICH EIN', DW / 2, 88, SMALL, A);
-    } else if (m && m !== 'GAME OVER') {
+    } else if (m === 'GAME OVER') {
+      put('GAME OVER', DW / 2, 38, BIG, A); put(fmt(S.score), DW / 2, 82, MID, B);
+    } else if (m) {
       const ls = wrap(m.toUpperCase(), MID, DW - 16), y0 = 48 - (ls.length - 1) * 11;
       ls.forEach((l, i) => put(l, DW / 2, y0 + i * 22, MID, A, DW - 16));
-      put(S.over ? TNAME.toUpperCase() : fmt(S.score), DW / 2, 94, SMALL, B);
+      put(S.over && !S.score ? TNAME.toUpperCase() : fmt(S.score), DW / 2, 94, SMALL, B);
     } else if (S.over) {
       const pages = [[TNAME.toUpperCase(), 'START: LEERTASTE'], ['LETZTES SPIEL', fmt(S.score)], ['BESTENLISTE', '']];
       if (S.credits) pages.push(['FREISPIELE', String(S.credits)]);
