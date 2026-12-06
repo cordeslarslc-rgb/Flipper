@@ -1210,9 +1210,6 @@ function sVerb(a, out, sec = 1.8, wet = .35) {
 function sEnv(g, t, a1, peak, hold, rel) { g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a1); g.gain.setValueAtTime(peak, t + a1 + hold); g.gain.exponentialRampToValueAtTime(.0001, t + a1 + hold + rel); }
 function sBoom(a, out, t, f0, f1, d, v) { const o = a.createOscillator(), g = a.createGain(); o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d); sEnv(g, t, .004, v, 0, d); o.connect(g).connect(out); o.start(t); o.stop(t + d + .05); }
 function sWhoosh(a, out, t, d, f0, f1, v, q = 1.2) { const s = a.createBufferSource(); s.buffer = noiseBuf; s.loop = true; const f = a.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = q; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + d); const g = a.createGain(); sEnv(g, t, d * .3, v, 0, d * .7); s.connect(f).connect(g).connect(out); s.start(t); s.stop(t + d + .05); }
-function sBell(a, out, f, t, v = .2, d = 1.6) { const car = a.createOscillator(), mod = a.createOscillator(), mg = a.createGain(), g = a.createGain();
-  car.frequency.value = f; mod.frequency.value = f * 3.5; mg.gain.setValueAtTime(f * 2.2, t); mg.gain.exponentialRampToValueAtTime(f * .05, t + d);
-  mod.connect(mg).connect(car.frequency); car.connect(g).connect(out); sEnv(g, t, .005, v, 0, d); car.start(t); mod.start(t); car.stop(t + d + .1); mod.stop(t + d + .1); }
 let lastClick = 0;
 const SFX = {
   flip() { buzz(8); noise(.05, 2600, 1.2, .3); thump(170, 55, .09, .4); },
@@ -1225,10 +1222,6 @@ const SFX = {
   drum() { buzz(20); thump(150, 42, .32, .75); noise(.16, 1900, .6, .45); noise(.5, 7000, .5, .08); },
   eject() { thump(150, 50, .16, .55); noise(.09, 1200, 1, .25); },
   drain() { buzz(90); thump(120, 28, .7, .55); },
-  lost() {   // Kugel endgültig weg: die Kugel rauscht in den Abfluss, satter Bass-Schlag mit kurzem Hall
-    const a = audio(); if (!a) return; const t = a.currentTime + .03, out = a.createGain(); out.gain.value = .6; out.connect(master);
-    const r = sVerb(a, out, 1.4, .3); sWhoosh(a, r, t, .45, 2400, 300, .35, 2); sBoom(a, r, t + .4, 140, 36, 1.0, .95); sBoom(a, r, t + .4, 70, 30, 1.2, .6); sBell(a, r, 233, t + .55, .08, 1.2);
-  },
   gameover() {   // Game Over: fallende Retro-Melodie, dann Akkord mit Schlag
     const a = audio(); if (!a) return; const t = a.currentTime + .03, out = a.createGain(); out.gain.value = .8; out.connect(master);
     const r = sVerb(a, out, 1.8, .3);
@@ -2661,10 +2654,11 @@ function drain(b) {
 }
 function endBall() {
   if (S.over || balls.length) return;
-  SFX.drain(); SFX.lost(); FX.shake(0.3);
-  const eb = S.tilted ? 0 : S.endBonus * S.mult;
-  S.score += eb;
-  say(S.tilted ? 'BONUS VERFALLEN' : 'BONUS ' + fmt(S.endBonus) + ' × ' + S.mult, 2.2, true);
+  const last = (S.extraBalls <= 0 || (BATTLE && BATTLE.running)) && S.ballNo >= S.balls;
+  const eb = S.tilted ? 0 : S.endBonus * S.mult, ebInfo = S.tilted ? 'BONUS VERFALLEN' : eb > 0 ? 'BONUS ' + fmt(S.endBonus) + ' × ' + S.mult : '';
+  S.score += eb; FX.shake(0.3);
+  if (!last) { SFX.drain(); say(ebInfo || 'BONUS 0', 2.2, true); }   // letzte Kugel: nur der Game-Over-Sound, der Bonus steht auf der Game-Over-Tafel
+  S.goBonus = last ? ebInfo : '';
   S.duel = null; S.fuse = 0; S.aim = null; S.qd = null; S.nug = []; if (S.storm) { S.storm = null; S.stormNext = S.time + 60; } S.wind = 0;
   S.mode = null; S.hurry = null; S.krakenMB = false; S.novaMB = false; S.stageMB = false; if (T6 && S.ruinMB) cityRebuild(); S.multiball = false; S.wizard = false; S.superLit = false; S.endBonus = 0; S.mult = 1;
   if (BATTLE && BATTLE.running) { S.extraBalls = 0; battleBallDone(S.ballNo, S.score); }
@@ -2681,18 +2675,19 @@ function gameOver() {
   const m = Math.floor(Math.random() * 10) * 10, mine = Math.floor(S.score / 10) % 10 * 10, tok = ++overTok;
   const at = (ms, fn) => setTimeout(() => { if (tok === overTok && S.over && !S.entry) fn(); }, ms);   // nichts mehr, wenn schon ein neues Spiel läuft
   // erst „GAME OVER“ mit Endstand oben im Display, dann Match, dann das Menü
-  S.go = null; at(2400, () => { S.go = { t0: performance.now(), score: S.score, rank: S.score > 0 && rank <= 5 ? rank : 0, rec: S.score > prevBest && S.score > 0, lv: G.levelMax || 1, combo: G.comboMax || 0 }; SFX.gameover(); if (!BATTLE_END) setTimeout(() => voice('Spiel vorbei'), 1400); });
-  at(6000, () => { if (S.go) S.go.match = 'MATCH ' + String(m).padStart(2, '0'); });
+  // Game-Over-Tafel sofort: GAME OVER zerbröselt, Endstand (mit Bonus), Platz/Rekord, Match – dazu nur der Game-Over-Sound
+  msgEl.textContent = ''; S.go = { t0: performance.now(), score: S.score, bonus: S.goBonus || '', rank: S.score > 0 && rank <= 5 ? rank : 0, rec: S.score > prevBest && S.score > 0, lv: G.levelMax || 1, combo: G.comboMax || 0 }; SFX.gameover();
   const hit = m === mine;
-  if (hit) { S.credits++; at(8000, () => { voice('Freispiel!'); if (S.go) S.go.match = 'MATCH! FREISPIEL'; jingle([1047, 1319, 1568]); }); }
+  at(4800, () => { if (S.go) S.go.match = 'MATCH ' + String(m).padStart(2, '0'); });
+  if (hit) { S.credits++; at(6000, () => { if (S.go) S.go.match = 'MATCH! FREISPIEL'; }); }
   const fin = () => {
     if (tok !== overTok || !S.over) return;
     msgEl.textContent = ''; S.go = null;
     if (S.score > (hiscores[4]?.s || 0)) openEntry();
     else { if (BRES.again) overView = false; openMenu('home'); BATTLE_END = null; if (BRES.again) { BRES.again = false; battleQueueStart(); } }
   };
-  if (BATTLE_END) { const B = BATTLE_END; setTimeout(() => { BRES.after = fin; bresShow(B); }, 5200); }
-  else setTimeout(fin, hit ? 10800 : 8600);
+  if (BATTLE_END) { const B = BATTLE_END; setTimeout(() => { BRES.after = fin; bresShow(B); }, 4600); }
+  else setTimeout(fin, hit ? 8400 : 7200);
 }
 
 function launch() {
@@ -4504,25 +4499,32 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
   const ease = u => 1 - Math.pow(1 - Math.min(1, Math.max(0, u)), 3);
   const goInfo = g => g.match || (g.rec ? 'NEUER REKORD!' : g.rank ? 'PLATZ ' + g.rank + ' DER BESTENLISTE' : 'DANKE FÜRS SPIELEN');
   let crumble = null;
-  const drawGO = (u, A, B, inv) => {
-    const g = S.go, count = k => fmt(Math.round(g.score * ease(k)));
-    {   // Zerfall: GAME OVER zerbröselt Pixel für Pixel, dahinter erscheint der Punktestand
-      if (!crumble || crumble.g !== g) {
-        const c = document.createElement('canvas'); c.width = DW; c.height = DH; const x = c.getContext('2d'); x.font = BIG; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff';
-        const k = fit('GAME OVER', BIG, DW - 12); x.save(); x.translate(DW / 2, 50); x.scale(k, 1); x.fillText('GAME OVER', 0, 0); x.restore();
-        const d = x.getImageData(0, 0, DW, DH).data, P = []; for (let y = 0; y < DH; y++) for (let xx = 0; xx < DW; xx++) if (d[(y * DW + xx) * 4 + 3] > 120) P.push({ x: xx, y, dl: 1.3 + (xx / DW) * .7 + Math.random() * .5, vx: (Math.random() - .5) * 20 });
-        crumble = { g, P };
-      }
-      if (u > 2.2) { const k = ease((u - 2.2) / .6); lg.save(); lg.globalAlpha = k; put(count((u - 2.2) / 1.2), DW / 2, 42, BIG, B, DW - 16); lg.restore();
-        if (u > 3.4) { const ls = wrap(goInfo(g), MID, DW - 20); ls.forEach((l, i) => put(l, DW / 2, 80 + i * 16 - (ls.length - 1) * 8, MID, A)); } }
-      lg.fillStyle = u < 1.3 && Math.floor(u * 4) % 2 ? B : A;
-      for (const q of crumble.P) { const f = u - q.dl; if (f < 0) { lg.fillRect(q.x, q.y, 1, 1); continue; } const yy = q.y + 60 * f * f * 2, xx = q.x + q.vx * f; if (yy < DH) { lg.globalAlpha = Math.max(0, 1 - f * .8); lg.fillRect(Math.round(xx), Math.round(yy), 1, 1); lg.globalAlpha = 1; } }
+  const drawGO = (u, A, B) => {   // 0–1 s GAME OVER blinkt, dann zerbröselt es; Endstand zählt hoch, darunter Bonus, Platz/Rekord, Match
+    const g = S.go;
+    if (!crumble || crumble.g !== g) {
+      const c = document.createElement('canvas'); c.width = DW; c.height = DH; const x = c.getContext('2d'); x.font = BIG; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff';
+      const k = fit('GAME OVER', BIG, DW - 12); x.save(); x.translate(DW / 2, 50); x.scale(k, 1); x.fillText('GAME OVER', 0, 0); x.restore();
+      const d = x.getImageData(0, 0, DW, DH).data, P = []; for (let y = 0; y < DH; y++) for (let xx = 0; xx < DW; xx++) if (d[(y * DW + xx) * 4 + 3] > 120) P.push({ x: xx, y, dl: 1.0 + (xx / DW) * .6 + Math.random() * .4, vx: (Math.random() - .5) * 20 });
+      crumble = { g, P };
     }
+    if (u > 1.7) {
+      lg.save(); lg.globalAlpha = ease((u - 1.7) / .4); put(fmt(Math.round(g.score * ease((u - 1.7) / 1.1))), DW / 2, 38, BIG, B, DW - 16); lg.restore();
+      const info = g.match || (u < 3.3 && g.bonus ? g.bonus : u < 3.3 ? '' : g.rec ? 'NEUER REKORD!' : g.rank ? 'PLATZ ' + g.rank + ' DER BESTENLISTE' : 'DANKE FÜRS SPIELEN');
+      if (info && !(g.rec && !g.match && u > 3.3 && Math.floor(u * 3) % 2)) put(info, DW / 2, 72, MID, A, DW - 14);
+      if (u > 2.4) put('LEVEL ' + g.lv + (g.combo > 1 ? '  ·  BESTE COMBO ×' + g.combo : ''), DW / 2, 95, SMALL, B, DW - 20);
+    }
+    lg.fillStyle = Math.floor(u * 4) % 2 ? B : A;
+    for (const q of crumble.P) { const f = u - q.dl; if (f < 0) { lg.fillRect(q.x, q.y, 1, 1); continue; } const yy = q.y + 120 * f * f, xx = q.x + q.vx * f; if (yy < DH) { lg.globalAlpha = Math.max(0, 1 - f * 1.2); lg.fillRect(Math.round(xx), Math.round(yy), 1, 1); lg.globalAlpha = 1; } }
   };
+  // Laufende Anzeige: Punkte rollen hoch, Meldungen springen auf, kurze Meldungen groß
+  let disp = 0, dispT = 0, msgLast = '', msgT0 = 0;
   drawDMD = () => {
     const now = performance.now(), t = now / 1000, inv = dmdFlashT > 0 && Math.floor(now / 110) % 2 === 0;
     const m = msgEl.textContent, page = Math.floor(now / 2600);
-    const key = [S.go ? Math.floor(now / 33) + (S.go.match || '') : '', m, S.score, S.ballNo, S.over, !!S.entry, statusLine(), inv, Math.floor(t * 5), S.over ? page : 0, S.entry ? S.entry.c.join() : ''].join('|');
+    { const dt = Math.min(.1, (now - dispT) / 1000); dispT = now; if (S.score < disp || S.over) disp = S.score; else if (disp < S.score) disp = Math.min(S.score, disp + Math.max(37, (S.score - disp) * dt * 7)); }
+    if (m !== msgLast) { msgLast = m; msgT0 = now; }
+    const mu = (now - msgT0) / 1000, saveOn = !S.over && S.launched && S.time < S.saveUntil;
+    const key = [S.go ? Math.floor(now / 33) + (S.go.match || '') : '', m && mu < .3 ? Math.floor(now / 33) : '', Math.round(disp), saveOn ? Math.ceil(S.saveUntil - S.time) + '' + Math.floor(t * 3) % 2 : '', m, S.score, S.ballNo, S.over, !!S.entry, statusLine(), inv, Math.floor(t * 5), S.over ? page : 0, S.entry ? S.entry.c.join() : ''].join('|');
     if (key === lastDmd) return; lastDmd = key;
     const [C1, C2, C0] = PAL;
     lg.fillStyle = inv ? C1 : '#000'; lg.fillRect(0, 0, DW, DH); lg.textBaseline = 'middle';
@@ -4532,11 +4534,12 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
       put('NEUER HIGHSCORE!', DW / 2, 22, MID, A); put(fmt(S.score), DW / 2, 54, BIG, B);
       put('TRAG DICH EIN', DW / 2, 88, SMALL, A);
     } else if (S.go && S.over) {
-      drawGO((now - S.go.t0) / 1000, A, B, inv);
+      drawGO((now - S.go.t0) / 1000, A, B);
     } else if (m) {
-      const ls = wrap(m.toUpperCase(), MID, DW - 16), y0 = 48 - (ls.length - 1) * 11;
-      ls.forEach((l, i) => put(l, DW / 2, y0 + i * 22, MID, A, DW - 16));
-      put(S.over && !S.score ? TNAME.toUpperCase() : fmt(S.score), DW / 2, 94, SMALL, B);
+      const M = m.toUpperCase(), bigOk = M.length <= 10 && fit(M, BIG, DW - 16) > .8, F = bigOk ? BIG : MID, lh = bigOk ? 30 : 22;
+      const ls = bigOk ? [M] : wrap(M, MID, DW - 16), y0 = 46 - (ls.length - 1) * lh / 2, k = .6 + .4 * ease(mu / .18);   // springt kurz auf
+      lg.save(); lg.translate(DW / 2, 46); lg.scale(k, k); lg.translate(-DW / 2, -46); ls.forEach((l, i) => put(l, DW / 2, y0 + i * lh, F, A, DW - 16)); lg.restore();
+      put(S.over && !S.score ? TNAME.toUpperCase() : fmt(disp), DW / 2, 94, SMALL, B);
     } else if (S.over) {
       const pages = [[TNAME.toUpperCase(), 'START: LEERTASTE'], ['LETZTES SPIEL', fmt(S.score)], ['BESTENLISTE', '']];
       if (S.credits) pages.push(['FREISPIELE', String(S.credits)]);
@@ -4544,8 +4547,13 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
       if (p[0] === 'BESTENLISTE') { put('BESTENLISTE', DW / 2, 14, SMALL, B); hiscores.slice(0, 4).forEach((h, i) => { put((i + 1) + '. ' + (h.n || '???'), 10, 34 + i * 18, MID, A, 100, 'left'); put(fmt(h.s), DW - 10, 34 + i * 18, MID, B, 74, 'right'); }); }
       else { put(p[0], DW / 2, 42, p[0] === TNAME.toUpperCase() ? BIG : MID, A); if (p[1] && !(p[1] === 'START: LEERTASTE' && Math.floor(t * 2) % 2)) put(p[1], DW / 2, 80, p[1] === 'START: LEERTASTE' ? MID : BIG, B); }
     } else {
-      put(TNAME.toUpperCase(), 8, 13, SMALL, B, 90, 'left'); put('KUGEL ' + S.ballNo + '/' + S.balls, DW - 8, 13, SMALL, B, 80, 'right');
-      put(fmt(S.score), DW / 2, 50, BIG, A, DW - 14);
+      if (saveOn) { if (Math.floor(t * 3) % 2) put('KUGEL-SCHUTZ ' + Math.ceil(S.saveUntil - S.time) + ' S', 8, 13, SMALL, A, 100, 'left'); }
+      else put(TNAME.toUpperCase(), 8, 13, SMALL, B, 90, 'left');
+      put('KUGEL ' + S.ballNo + '/' + S.balls, DW - 8, 13, SMALL, B, 80, 'right');
+      put(fmt(disp), DW / 2, 46, BIG, A, DW - 14);
+      const best = Math.max(hiscores[0]?.s || 0, LIFE.best || 0);   // Balken bis zum Rekord
+      if (best > 0 && disp > best) { if (Math.floor(t * 3) % 2) put('★ NEUER REKORD ★', DW / 2, 69, SMALL, A); }
+      else if (best > 0) { const x0 = 36, w = DW - 72; lg.fillStyle = B; lg.globalAlpha = .3; lg.fillRect(x0, 68, w, 2); lg.globalAlpha = 1; lg.fillRect(x0, 68, Math.round(w * disp / best), 2); }
       put(statusLine(), DW / 2, 88, SMALL, B, DW - 14);
     }
     bg.imageSmoothingEnabled = false; bg.fillStyle = C0; bg.fillRect(0, 0, big.width, big.height);
