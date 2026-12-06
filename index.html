@@ -1200,6 +1200,19 @@ function thump(f0, f1, d, v) {
   o.frequency.setValueAtTime(f0, a.currentTime); o.frequency.exponentialRampToValueAtTime(f1, a.currentTime + d); env(g, v, d);
   o.connect(g).connect(master); o.start(); o.stop(a.currentTime + d + .02);
 }
+// Bausteine für die größeren Sounds (Hall, Hüllkurve, Bass-Schlag, Rauschen, Glocke)
+function sVerb(a, out, sec = 1.8, wet = .35) {
+  const n = Math.floor(a.sampleRate * sec), ir = a.createBuffer(2, n, a.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.6); }
+  const cv = a.createConvolver(); cv.buffer = ir; const wg = a.createGain(); wg.gain.value = wet; const dry = a.createGain();
+  cv.connect(wg).connect(out); dry.connect(out); dry.connect(cv); return dry;
+}
+function sEnv(g, t, a1, peak, hold, rel) { g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a1); g.gain.setValueAtTime(peak, t + a1 + hold); g.gain.exponentialRampToValueAtTime(.0001, t + a1 + hold + rel); }
+function sBoom(a, out, t, f0, f1, d, v) { const o = a.createOscillator(), g = a.createGain(); o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d); sEnv(g, t, .004, v, 0, d); o.connect(g).connect(out); o.start(t); o.stop(t + d + .05); }
+function sWhoosh(a, out, t, d, f0, f1, v, q = 1.2) { const s = a.createBufferSource(); s.buffer = noiseBuf; s.loop = true; const f = a.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = q; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + d); const g = a.createGain(); sEnv(g, t, d * .3, v, 0, d * .7); s.connect(f).connect(g).connect(out); s.start(t); s.stop(t + d + .05); }
+function sBell(a, out, f, t, v = .2, d = 1.6) { const car = a.createOscillator(), mod = a.createOscillator(), mg = a.createGain(), g = a.createGain();
+  car.frequency.value = f; mod.frequency.value = f * 3.5; mg.gain.setValueAtTime(f * 2.2, t); mg.gain.exponentialRampToValueAtTime(f * .05, t + d);
+  mod.connect(mg).connect(car.frequency); car.connect(g).connect(out); sEnv(g, t, .005, v, 0, d); car.start(t); mod.start(t); car.stop(t + d + .1); mod.stop(t + d + .1); }
 let lastClick = 0;
 const SFX = {
   flip() { buzz(8); noise(.05, 2600, 1.2, .3); thump(170, 55, .09, .4); },
@@ -1212,23 +1225,18 @@ const SFX = {
   drum() { buzz(20); thump(150, 42, .32, .75); noise(.16, 1900, .6, .45); noise(.5, 7000, .5, .08); },
   eject() { thump(150, 50, .16, .55); noise(.09, 1200, 1, .25); },
   drain() { buzz(90); thump(120, 28, .7, .55); },
-  lost() {   // Kugel endgültig weg: Arcade-„Power-Down“, die Tonhöhe rutscht in die Tiefe, dazu ein dumpfer Plumps
-    const a = audio(); if (!a) return; const t0 = a.currentTime + .05, d = .75;
-    const lp = a.createBiquadFilter(), g = a.createGain(); lp.type = 'lowpass'; lp.Q.value = 6; lp.frequency.setValueAtTime(3000, t0); lp.frequency.exponentialRampToValueAtTime(260, t0 + d);
-    g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(.07, t0 + .02); g.gain.setValueAtTime(.07, t0 + d * .55); g.gain.exponentialRampToValueAtTime(.0001, t0 + d);
-    lp.connect(g).connect(master);
-    for (const [type, f, det] of [['square', 880, 0], ['sawtooth', 880, 9], ['triangle', 440, 0]]) { const o = a.createOscillator(); o.type = type; o.detune.value = det;
-      o.frequency.setValueAtTime(f, t0); o.frequency.exponentialRampToValueAtTime(f / 9, t0 + d); o.connect(lp); o.start(t0); o.stop(t0 + d + .05); }
-    const tr = a.createOscillator(), tg = a.createGain(); tr.frequency.value = 22; tg.gain.value = .035; tr.connect(tg).connect(g.gain); tr.start(t0); tr.stop(t0 + d);   // leichtes Flattern
-    setTimeout(() => { thump(90, 34, .35, .5); noise(.18, 500, .6, .2); }, (d - .05) * 1000);
+  lost() {   // Kugel endgültig weg: die Kugel rauscht in den Abfluss, satter Bass-Schlag mit kurzem Hall
+    const a = audio(); if (!a) return; const t = a.currentTime + .03, out = a.createGain(); out.gain.value = .6; out.connect(master);
+    const r = sVerb(a, out, 1.4, .3); sWhoosh(a, r, t, .45, 2400, 300, .35, 2); sBoom(a, r, t + .4, 140, 36, 1.0, .95); sBoom(a, r, t + .4, 70, 30, 1.2, .6); sBell(a, r, 233, t + .55, .08, 1.2);
   },
-  gameover() {   // Game Over: drei fallende Töne, dann ein tiefer Moll-Akkord, der ausklingt
-    const a = audio(); if (!a) return; const t0 = a.currentTime + .05;
-    const note = (f, st, d, v, type = 'triangle') => { const o = a.createOscillator(), o2 = a.createOscillator(), g = a.createGain(); o.type = type; o2.type = 'square'; o.frequency.value = f; o2.frequency.value = f; o2.detune.value = 6;
-      const g2 = a.createGain(); g2.gain.value = .25; g.gain.setValueAtTime(.0001, st); g.gain.exponentialRampToValueAtTime(v, st + .02); g.gain.setValueAtTime(v, st + d * .5); g.gain.exponentialRampToValueAtTime(.0001, st + d);
-      o.connect(g); o2.connect(g2).connect(g); g.connect(master); o.start(st); o2.start(st); o.stop(st + d + .05); o2.stop(st + d + .05); };
-    [[784, 0], [659, .22], [523, .44], [494, .66]].forEach(([f, dt]) => note(f, t0 + dt, .26, .09));
-    for (const f of [131, 156, 196, 262]) note(f, t0 + .95, 1.9, .07);
+  gameover() {   // Game Over: fallende Retro-Melodie, dann Akkord mit Schlag
+    const a = audio(); if (!a) return; const t = a.currentTime + .03, out = a.createGain(); out.gain.value = .8; out.connect(master);
+    const r = sVerb(a, out, 1.8, .3);
+    const sq = (f, st, d, v = .06) => { const o = a.createOscillator(), o2 = a.createOscillator(), g = a.createGain(), lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600;
+      o.type = 'square'; o2.type = 'sawtooth'; o.frequency.value = f; o2.frequency.value = f * 1.003; sEnv(g, st, .01, v, d * .5, d * .5); o.connect(lp); o2.connect(lp); lp.connect(g).connect(r); o.start(st); o2.start(st); o.stop(st + d + .1); o2.stop(st + d + .1); };
+    [[523, 0], [494, .15], [466, .3], [440, .45]].forEach(([f, dt]) => sq(f, t + dt, .14)); sq(415, t + .62, .6);
+    for (const f of [220, 261.6, 311, 415]) sq(f, t + 1.35, 1.6, .045);
+    sBoom(a, r, t + 1.35, 150, 40, .8, .9); sWhoosh(a, r, t + 1.35, .5, 6000, 2000, .12, .8);
   },
   launch(c) { noise(.16, 900 + c * 1000, .8, .3); thump(210, 60, .12, .35); },
   click(v) { const t = performance.now(); if (t - lastClick < 35) return; lastClick = t; noise(.025, 3500, 2, Math.min(.18, v / 6000)); },
@@ -2666,19 +2674,20 @@ function endBall() {
 }
 let overTok = 0;
 function gameOver() {
+  const prevBest = Math.max(LIFE.best || 0, hiscores[0]?.s || 0), rank = hiscores.filter(q => q.s >= S.score).length + 1;
   S.over = true; balls = [mkBall()]; TIMERS = [];
   S.over = false; try { finishGame(); } catch (e) { console.warn(e); } S.over = true;
   try { keepAwake(false); } catch (e) {}
   const m = Math.floor(Math.random() * 10) * 10, mine = Math.floor(S.score / 10) % 10 * 10, tok = ++overTok;
   const at = (ms, fn) => setTimeout(() => { if (tok === overTok && S.over && !S.entry) fn(); }, ms);   // nichts mehr, wenn schon ein neues Spiel läuft
   // erst „GAME OVER“ mit Endstand oben im Display, dann Match, dann das Menü
-  at(2400, () => { say('GAME OVER', 3.4, false); dmdFlash(1); SFX.gameover(); if (!BATTLE_END) setTimeout(() => voice('Spiel vorbei'), 1400); });
-  at(6000, () => say('MATCH ' + String(m).padStart(2, '0'), 2, false));
+  S.go = null; at(2400, () => { S.go = { t0: performance.now(), score: S.score, rank: S.score > 0 && rank <= 5 ? rank : 0, rec: S.score > prevBest && S.score > 0, lv: G.levelMax || 1, combo: G.comboMax || 0 }; SFX.gameover(); if (!BATTLE_END) setTimeout(() => voice('Spiel vorbei'), 1400); });
+  at(6000, () => { if (S.go) S.go.match = 'MATCH ' + String(m).padStart(2, '0'); });
   const hit = m === mine;
-  if (hit) { S.credits++; at(8000, () => { voice('Freispiel!'); say('MATCH! FREISPIEL', 2.2, false); jingle([1047, 1319, 1568]); }); }
+  if (hit) { S.credits++; at(8000, () => { voice('Freispiel!'); if (S.go) S.go.match = 'MATCH! FREISPIEL'; jingle([1047, 1319, 1568]); }); }
   const fin = () => {
     if (tok !== overTok || !S.over) return;
-    msgEl.textContent = '';
+    msgEl.textContent = ''; S.go = null;
     if (S.score > (hiscores[4]?.s || 0)) openEntry();
     else { if (BRES.again) overView = false; openMenu('home'); BATTLE_END = null; if (BRES.again) { BRES.again = false; battleQueueStart(); } }
   };
@@ -4491,10 +4500,29 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
     lg.fillStyle = col; const per = 2 * (DW + DH) - 4, off = Math.floor(t * 18) % 6;
     for (let k = off; k < per; k += 6) { let x, y; if (k < DW) { x = k; y = 0; } else if (k < DW + DH - 1) { x = DW - 1; y = k - DW + 1; } else if (k < 2 * DW + DH - 2) { x = DW - 1 - (k - DW - DH + 2); y = DH - 1; } else { x = 0; y = DH - 1 - (k - 2 * DW - DH + 3); } lg.fillRect(x, y, 1, 1); }
   };
+  // Game-Over-Bildschirm
+  const ease = u => 1 - Math.pow(1 - Math.min(1, Math.max(0, u)), 3);
+  const goInfo = g => g.match || (g.rec ? 'NEUER REKORD!' : g.rank ? 'PLATZ ' + g.rank + ' DER BESTENLISTE' : 'DANKE FÜRS SPIELEN');
+  let crumble = null;
+  const drawGO = (u, A, B, inv) => {
+    const g = S.go, count = k => fmt(Math.round(g.score * ease(k)));
+    {   // Zerfall: GAME OVER zerbröselt Pixel für Pixel, dahinter erscheint der Punktestand
+      if (!crumble || crumble.g !== g) {
+        const c = document.createElement('canvas'); c.width = DW; c.height = DH; const x = c.getContext('2d'); x.font = BIG; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff';
+        const k = fit('GAME OVER', BIG, DW - 12); x.save(); x.translate(DW / 2, 50); x.scale(k, 1); x.fillText('GAME OVER', 0, 0); x.restore();
+        const d = x.getImageData(0, 0, DW, DH).data, P = []; for (let y = 0; y < DH; y++) for (let xx = 0; xx < DW; xx++) if (d[(y * DW + xx) * 4 + 3] > 120) P.push({ x: xx, y, dl: 1.3 + (xx / DW) * .7 + Math.random() * .5, vx: (Math.random() - .5) * 20 });
+        crumble = { g, P };
+      }
+      if (u > 2.2) { const k = ease((u - 2.2) / .6); lg.save(); lg.globalAlpha = k; put(count((u - 2.2) / 1.2), DW / 2, 42, BIG, B, DW - 16); lg.restore();
+        if (u > 3.4) { const ls = wrap(goInfo(g), MID, DW - 20); ls.forEach((l, i) => put(l, DW / 2, 80 + i * 16 - (ls.length - 1) * 8, MID, A)); } }
+      lg.fillStyle = u < 1.3 && Math.floor(u * 4) % 2 ? B : A;
+      for (const q of crumble.P) { const f = u - q.dl; if (f < 0) { lg.fillRect(q.x, q.y, 1, 1); continue; } const yy = q.y + 60 * f * f * 2, xx = q.x + q.vx * f; if (yy < DH) { lg.globalAlpha = Math.max(0, 1 - f * .8); lg.fillRect(Math.round(xx), Math.round(yy), 1, 1); lg.globalAlpha = 1; } }
+    }
+  };
   drawDMD = () => {
     const now = performance.now(), t = now / 1000, inv = dmdFlashT > 0 && Math.floor(now / 110) % 2 === 0;
     const m = msgEl.textContent, page = Math.floor(now / 2600);
-    const key = [m, S.score, S.ballNo, S.over, !!S.entry, statusLine(), inv, Math.floor(t * 5), S.over ? page : 0, S.entry ? S.entry.c.join() : ''].join('|');
+    const key = [S.go ? Math.floor(now / 33) + (S.go.match || '') : '', m, S.score, S.ballNo, S.over, !!S.entry, statusLine(), inv, Math.floor(t * 5), S.over ? page : 0, S.entry ? S.entry.c.join() : ''].join('|');
     if (key === lastDmd) return; lastDmd = key;
     const [C1, C2, C0] = PAL;
     lg.fillStyle = inv ? C1 : '#000'; lg.fillRect(0, 0, DW, DH); lg.textBaseline = 'middle';
@@ -4503,8 +4531,8 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
     if (S.entry) {
       put('NEUER HIGHSCORE!', DW / 2, 22, MID, A); put(fmt(S.score), DW / 2, 54, BIG, B);
       put('TRAG DICH EIN', DW / 2, 88, SMALL, A);
-    } else if (m === 'GAME OVER') {
-      put('GAME OVER', DW / 2, 38, BIG, A); put(fmt(S.score), DW / 2, 82, MID, B);
+    } else if (S.go && S.over) {
+      drawGO((now - S.go.t0) / 1000, A, B, inv);
     } else if (m) {
       const ls = wrap(m.toUpperCase(), MID, DW - 16), y0 = 48 - (ls.length - 1) * 11;
       ls.forEach((l, i) => put(l, DW / 2, y0 + i * 22, MID, A, DW - 16));
