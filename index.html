@@ -1620,7 +1620,7 @@ function newGame() {
   applyLevel(); serve();
   if (BATTLE && BATTLE.running) { bset('flipper-battle-run', null); rpc('battle_forfeit', { p_token: ACC.token, p_id: BATTLE.id }).catch(() => {}); BATTLE = null; battlePill(); say('Battle abgebrochen', 2, true); }
   else if (BATTLE) battleStartRun();
-  say('Skill Shot: blinkendes Licht treffen!', 2.5, true); jingle([440, 660, 880]);
+  say(TNAME.toUpperCase(), 2.2, false); jingle([440, 660, 880]);
 }
 const inLane = b => b.x > 356 && b.y > 600;
 const onField = b => b.ramp < 0 && !b.hold && !b.fun && !b.wire && !b.br;
@@ -2264,10 +2264,9 @@ function wildRelease(b) {
 // eigene Bahnen im Ball-Schritt; true = Kugel ist versorgt
 function wildBall(b, h) {
   if (b.lk) { const L = b.lk; L.u += h / .4; const u = Math.min(1, L.u); b.x = L.x0 + (WILD.orb.x - L.x0) * u; b.y = L.y0 + (WILD.orb.y - L.y0) * u; b.z = 1.4 * Math.sin(u * Math.PI / 2); if (L.u >= 1) orbLocked(b); return true; }
-  if (b.rr) { const E = b.rr, past = E.d > RR7.dLoop, nearHole = E.d > RR7.dHole - 3.5; [E.d, E.v] = trackStep(RR7.curve, RR7.len, E.d, E.v, h, past ? (nearHole ? 3 : 9) : -99);   // nach dem Kreis schiebt die Hochbahn mit
+  if (b.rr) { const E = b.rr, past = E.d > RR7.dLoop; [E.d, E.v] = trackStep(RR7.curve, RR7.len, E.d, E.v, h, past ? 9 : -99);   // nach dem Kreis schiebt die Hochbahn mit
     if (past) E.v = Math.min(E.v, 30);   // gemütlich durch die Schlangenlinien
-    if (nearHole && E.v > 4) E.v = Math.max(4, E.v - 220 * h);   // Bremse vor dem Loch
-    if (E.d >= RR7.dHole) { b.rr = null; [b.x, b.y] = RR7.hole; b.z = LOOP7.out[2]; b.vz = 0; b.vx = -10; b.vy = 15; thump(160, 60, .12, .3); seeDone(b); return true; }   // fällt durchs Loch auf die Inlane
+    if (E.d >= RR7.dHole) { b.rr = null; [b.x, b.y] = RR7.hole; b.z = LOOP7.out[2]; b.vz = 0; { const tg = RR7.curve.getTangentAt(1), v = Math.min(30, E.v) * 1.2; b.vx = tg.x * v; b.vy = tg.z * v; } thump(160, 60, .12, .3); seeDone(b); return true; }   // fällt mit etwas Schwung durchs Loch auf die Inlane
     if (E.d <= 0) { b.rr = null; b.z = 0; b.x = LOOP7.x; b.y = 322; b.vx = (Math.random() - .5) * 40; b.vy = Math.max(150, -E.v * 20); say('Zu schwach für den Looping!', 1.2, true); return true; }
     const q = RR7.curve.getPointAt(Math.min(1, E.d / RR7.len)); b.x = q.x * 20 + 200; b.y = q.z * 20 + 360; b.z = Math.max(0, q.y - BR); return true; }
   return false;
@@ -2657,15 +2656,17 @@ function endBall() {
   const last = (S.extraBalls <= 0 || (BATTLE && BATTLE.running)) && S.ballNo >= S.balls;
   const eb = S.tilted ? 0 : S.endBonus * S.mult, ebInfo = S.tilted ? 'BONUS VERFALLEN' : eb > 0 ? 'BONUS ' + fmt(S.endBonus) + ' × ' + S.mult : '';
   S.score += eb; FX.shake(0.3);
-  if (!last) { SFX.drain(); say(ebInfo || 'BONUS 0', 2.2, true); }   // letzte Kugel: nur der Game-Over-Sound, der Bonus steht auf der Game-Over-Tafel
+  if (!last) { SFX.drain(); say(ebInfo || 'BONUS 0', 2.4, false); }   // letzte Kugel: nur der Game-Over-Sound, der Bonus steht auf der Game-Over-Tafel
   S.goBonus = last ? ebInfo : '';
   S.duel = null; S.fuse = 0; S.aim = null; S.qd = null; S.nug = []; if (S.storm) { S.storm = null; S.stormNext = S.time + 60; } S.wind = 0;
   S.mode = null; S.hurry = null; S.krakenMB = false; S.novaMB = false; S.stageMB = false; if (T6 && S.ruinMB) cityRebuild(); S.multiball = false; S.wizard = false; S.superLit = false; S.endBonus = 0; S.mult = 1;
   if (BATTLE && BATTLE.running) { S.extraBalls = 0; battleBallDone(S.ballNo, S.score); }
-  if (S.extraBalls > 0) { S.extraBalls--; serve(); sayLater('NOCHMAL SCHIESSEN!', 2300, 2, false); return; }
+  if (S.extraBalls > 0) { S.extraBalls--; serve(); ballCall('NOCHMAL SCHIESSEN!'); return; }
   if (S.ballNo >= S.balls) { gameOver(); return; }
-  S.ballNo++; serve(); sayLater('Kugel ' + S.ballNo, 2300, 1.5, false);
+  S.ballNo++; serve(); ballCall('KUGEL ' + S.ballNo);
 }
+// nach dem Bonus: „KUGEL 2“ bleibt stehen, bis die Kugel abgeschossen ist
+function ballCall(txt) { setTimeout(() => { if (!S.over && !S.launched && balls.some(inLane)) say(txt, 900, false); }, 2400); }
 let overTok = 0;
 function gameOver() {
   const prevBest = Math.max(LIFE.best || 0, hiscores[0]?.s || 0);
@@ -2694,7 +2695,7 @@ function gameOver() {
 function launch() {
   if (!S.over && !S.entry) {
     const b = balls.find(q => inLane(q) && Math.abs(q.vy) < 80 && !q.hold);
-    if (b) { b.vy = -(650 + 850 * S.charge); b.vx = 0; SFX.launch(S.charge); FX.shake(0.1 + S.charge * 0.2); }
+    if (b) { b.vy = -(650 + 850 * S.charge); b.vx = 0; SFX.launch(S.charge); FX.shake(0.1 + S.charge * 0.2); if (/^(KUGEL \d|NOCHMAL SCHIESSEN)/.test(msgEl.textContent)) msgEl.textContent = ''; }
   }
   S.charging = false; S.charge = 0;
 }
