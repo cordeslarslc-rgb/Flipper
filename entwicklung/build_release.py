@@ -13,7 +13,9 @@ s=s.replace("'Die 3D-Engine lädt nicht. Prüfe die Verbindung und lade die Seit
 import re
 im=s.index('<script type="importmap">'); ie=s.index('</script>\n',im)+len('</script>\n'); s=s[:im]+s[ie:]
 s=s.replace("from 'three';","from './vendor/three/three.module.js';").replace("from 'three/addons/","from './vendor/three/addons/")
+s=s.replace("import('three/addons/","import('./vendor/three/addons/")
 assert "from 'three" not in s
+assert "import('three" not in s
 r("<style>\n","""<style>
 @font-face { font-family: "Bungee"; font-weight: 400; font-display: block; src: url("fonts/bungee-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: swap; src: url("fonts/barlow-condensed-latin-500-normal.woff2") format("woff2"); }

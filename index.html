@@ -49,6 +49,7 @@ html[data-table="nachtfalter"] { --ground: #0a0a1e; --panel: rgba(26,24,66,.86);
 html[data-table="tiefsee"] { --ground: #03121a; --panel: rgba(10,44,58,.86); --solid: #0a2632; --card1: #0d3242; --card2: #04151d; --line: #1f5566; --muted: #8fc0c9; --ink: #e5fbff; --amber: #e8c36e; --teal: #3fe0cf; --coral: #ff7a59; --glow: #2fd3c4; }
 html[data-table="jaguar"] { --ground: #03140b; --panel: rgba(12,40,24,.88); --solid: #0a2414; --card1: #113a22; --card2: #04120a; --line: #2c5c3a; --muted: #a9d6b2; --ink: #f6fff0; --teal: #ffd23f; --coral: #3dff8a; --glow: #ffd23f; }
 html[data-table="wildfang"] { --ground: #0a1a10; --panel: rgba(18,46,30,.86); --solid: #10261a; --card1: #1c4a2c; --card2: #0a1c12; --line: #3a7a4c; --muted: #bfe8b0; --ink: #f6fff0; --amber: #ffcf3a; --coral: #ff6a4a; --teal: #7dff6a; --glow: #b6ff5a; }
+html[data-table="piratenbucht"] { --ground: #04161c; --panel: rgba(10,40,52,.88); --solid: #0a2430; --card1: #10384a; --card2: #04141c; --line: #2a6478; --muted: #a8d8e0; --ink: #fff8ec; --amber: #ffc45a; --coral: #ff5a4a; --teal: #3fe0d0; --glow: #ffb347; }
 html[data-table="behemoth"] { --ground: #050c0d; --panel: rgba(14,34,32,.86); --solid: #0b1a19; --card1: #12302c; --card2: #061210; --line: #24524a; --muted: #9fd8c4; --ink: #effff8; --amber: #ffb02e; --coral: #ff4a3d; --teal: #6dff9e; --glow: #3dffb0; }
 html[data-table="goldrausch"] { --ground: #160a05; --panel: rgba(60,32,16,.86); --solid: #2c170b; --card1: #3a1f0f; --card2: #170b05; --line: #64391d; --muted: #d6b48f; --ink: #fff3e2; --amber: #ffc24a; --coral: #ff6a3d; --teal: #6fd8c8; --glow: #ff9a3d; }
 html[data-table="buehnenbrand"] { --ground: #120507; --panel: rgba(52,16,22,.86); --solid: #2a0c12; --card1: #35111a; --card2: #13060a; --line: #5a2430; --muted: #d4a3a8; --ink: #fff0ec; --amber: #ffcc33; --coral: #ff3b4a; --teal: #ffb347; --glow: #ff3b4a; }
@@ -144,7 +145,7 @@ button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 @keyframes ldMove { from { transform: translateX(-20%); } to { transform: translateX(170%); } }
 .ld-logo:empty::before { content: 'Nachtfalter'; }
 html[data-table="tiefsee"] .ld-logo:empty::before { content: 'Tiefsee'; } html[data-table="jaguar"] .ld-logo:empty::before { content: 'Jaguar'; }
-html[data-table="buehnenbrand"] .ld-logo:empty::before { content: 'Bühnenbrand'; } html[data-table="goldrausch"] .ld-logo:empty::before { content: 'Goldrausch'; } html[data-table="behemoth"] .ld-logo:empty::before { content: 'Monsterstadt'; } html[data-table="wildfang"] .ld-logo:empty::before { content: 'Wildfang'; }
+html[data-table="buehnenbrand"] .ld-logo:empty::before { content: 'Bühnenbrand'; } html[data-table="goldrausch"] .ld-logo:empty::before { content: 'Goldrausch'; } html[data-table="behemoth"] .ld-logo:empty::before { content: 'Monsterstadt'; } html[data-table="wildfang"] .ld-logo:empty::before { content: 'Wildfang'; } html[data-table="piratenbucht"] .ld-logo:empty::before { content: 'Piratenbucht'; }
 .ld-msg { color: var(--muted); font-size: .95rem; max-width: 30em; }
 .settings { display: grid; grid-template-columns: max-content 1fr; gap: 8px 14px; align-items: center; font-size: 1.02rem; }
 .settings small { color: var(--muted); font-size: .9rem; align-self: center; }
@@ -263,7 +264,7 @@ h3.sec { margin: 22px 0 10px; font-size: .78rem; letter-spacing: .16em; text-tra
 .tablecard { position: relative; overflow: hidden; padding: 14px 14px 12px 18px; min-height: 92px; justify-content: flex-start; }
 .tablecard i { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--tc); }
 .tablecard em { position: absolute; top: 10px; right: 10px; font-style: normal; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: #1a0e2b; background: var(--amber); padding: 2px 7px; border-radius: 999px; }
-.tc-goldrausch { --tc: linear-gradient(#ffd23f, #c4562e); } .tc-behemoth { --tc: linear-gradient(#6dff9e, #ff4a3d); } .tc-wildfang { --tc: linear-gradient(#ffcf3a, #3ac25a); }
+.tc-goldrausch { --tc: linear-gradient(#ffd23f, #c4562e); } .tc-behemoth { --tc: linear-gradient(#6dff9e, #ff4a3d); } .tc-wildfang { --tc: linear-gradient(#ffcf3a, #3ac25a); } .tc-piratenbucht { --tc: linear-gradient(#ffc45a, #1f9ab0); }
 .dex { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
 .dex .dx { position: relative; padding: 8px 8px 8px 30px; border-radius: 10px; border: 1px solid var(--line); background: var(--card2); min-width: 0; }
 .dex .dx i { position: absolute; left: 9px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: #333; }
@@ -595,7 +596,7 @@ html.booted .menu:not([hidden]) .menu-card, html.booted .acct:not([hidden]) .acc
 <body>
 <script>
 // Tisch-Farben sofort setzen, bevor irgendetwas gezeichnet wird (kein Aufblitzen des alten Tischs beim Wechsel)
-(function () { var t = 'nachtfalter'; try { var v = localStorage.getItem('flipper-table'); if (['tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang'].indexOf(v) >= 0) t = v; } catch (e) {} document.documentElement.dataset.table = t; })();
+(function () { var t = 'nachtfalter'; try { var v = localStorage.getItem('flipper-table'); if (['tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang', 'piratenbucht'].indexOf(v) >= 0) t = v; } catch (e) {} document.documentElement.dataset.table = t; })();
 // iPhone/iPad als App vom Home-Bildschirm: iOS rechnet die Höhe um die Statusleiste zu kurz, unten bleibt ein Streifen frei
 window.__fixH = function () {
   var app = document.getElementById('app'); if (!app) return;
@@ -770,7 +771,7 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
         <section class="pane" data-pane="settings" hidden><h2 class="pane-title">Einstellungen</h2>
       <div class="settings">
         <span>Tisch</span>
-        <div class="seg" role="group" aria-label="Tisch"><button data-tbl="nachtfalter">Nachtfalter</button><button data-tbl="tiefsee">Tiefsee</button><button data-tbl="jaguar">Jaguar</button><button data-tbl="buehnenbrand">Bühnenbrand</button><button data-tbl="goldrausch">Goldrausch</button><button data-tbl="behemoth">Monsterstadt</button><button data-tbl="wildfang">Wildfang</button></div>
+        <div class="seg" role="group" aria-label="Tisch"><button data-tbl="nachtfalter">Nachtfalter</button><button data-tbl="tiefsee">Tiefsee</button><button data-tbl="jaguar">Jaguar</button><button data-tbl="buehnenbrand">Bühnenbrand</button><button data-tbl="goldrausch">Goldrausch</button><button data-tbl="behemoth">Monsterstadt</button><button data-tbl="wildfang">Wildfang</button><button data-tbl="piratenbucht">Piratenbucht</button></div>
         <span>Grafik</span>
         <div class="seg" role="group" aria-label="Grafik">
           <button data-gfx="auto" aria-pressed="true">Auto</button><button data-gfx="2">Hoch</button><button data-gfx="1">Mittel</button><button data-gfx="0">Niedrig</button>
@@ -831,14 +832,14 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
     if (localStorage.getItem('kugelblitz-reset') === '1') return;
     var keep = ['flipper-table', 'flipper-premium', 'nachtfalter-sound', 'nachtfalter-music', 'nachtfalter-gfx', 'nachtfalter-fps', 'nachtfalter-vib', 'nachtfalter-cam', 'nachtfalter-liveshare', 'nachtfalter-live'];
     var del = [];
-    for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (keep.indexOf(k) < 0 && /^(nachtfalter|tiefsee|supernova|jaguar|buehnenbrand|goldrausch|behemoth|wildfang|flipper)(-|$)/.test(k)) del.push(k); }
+    for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (keep.indexOf(k) < 0 && /^(nachtfalter|tiefsee|supernova|jaguar|buehnenbrand|goldrausch|behemoth|wildfang|piratenbucht|flipper)(-|$)/.test(k)) del.push(k); }
     del.forEach(function (k) { localStorage.removeItem(k); });
     try { sessionStorage.clear(); } catch (e) {}
     localStorage.setItem('kugelblitz-reset', '1');
   } catch (e) {}
 })();
 (function () {
-  var N = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', jaguar: 'Jaguar', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch', behemoth: 'Monsterstadt', wildfang: 'Wildfang' }, t = 'nachtfalter';
+  var N = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', jaguar: 'Jaguar', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch', behemoth: 'Monsterstadt', wildfang: 'Wildfang', piratenbucht: 'Piratenbucht' }, t = 'nachtfalter';
   try { if (N[localStorage.getItem('flipper-table')]) t = localStorage.getItem('flipper-table'); } catch (e) {}
   document.documentElement.dataset.table = t; document.getElementById('ldName').textContent = N[t];
 })();
@@ -879,21 +880,21 @@ import { mergeGeometries } from './vendor/three/addons/utils/BufferGeometryUtils
 
 const $ = id => document.getElementById(id);
 // Zwei Tische: Nachtfalter (Original) und Tiefsee (gespiegelte Bahnen, eigene Welt). Wahl bleibt im Browser gespeichert.
-const TABLE_ID = (() => { try { return ['tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang'].includes(localStorage.getItem('flipper-table')) ? localStorage.getItem('flipper-table') : 'nachtfalter'; } catch (e) { return 'nachtfalter'; } })();
+const TABLE_ID = (() => { try { return ['tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang', 'piratenbucht'].includes(localStorage.getItem('flipper-table')) ? localStorage.getItem('flipper-table') : 'nachtfalter'; } catch (e) { return 'nachtfalter'; } })();
 document.documentElement.dataset.table = TABLE_ID;
-const T2 = TABLE_ID === 'tiefsee', T3 = TABLE_ID === 'jaguar', T4 = TABLE_ID === 'buehnenbrand', T5 = TABLE_ID === 'goldrausch', T6 = TABLE_ID === 'behemoth', T7 = TABLE_ID === 'wildfang', TN = T6 || T7, TK = T4 || T5, T1 = !T2 && !T3 && !TK;
-const TNAME = T7 ? 'Wildfang' : T6 ? 'Monsterstadt' : T5 ? 'Goldrausch' : T2 ? 'Tiefsee' : T3 ? 'Jaguar' : T4 ? 'Bühnenbrand' : 'Nachtfalter';
-const WIZ = T7 ? 'Meister-Arena' : T6 ? 'Endkampf' : T5 ? 'High Noon' : T2 ? 'Leviathan' : T3 ? 'Goldener Tempel' : T4 ? 'Stadion-Finale' : 'Mondnacht';
-const FUNNEL = T7 ? 'Fangkapsel' : T6 ? 'Wolkenkratzer' : T5 ? 'Goldmine' : T2 ? 'Wal' : T3 ? 'Jaguar-Maul' : T4 ? 'Kiste' : 'Trichter', FUNNEL_ACC = T7 ? 'die Fangkapsel' : T6 ? 'den Wolkenkratzer' : T5 ? 'die Goldmine' : T2 ? 'den Wal' : T3 ? 'das Jaguar-Maul' : T4 ? 'die Kiste' : 'den Trichter';
-const RAMPNAME = T7 ? 'Schlangenbahn' : T6 ? 'Hochbahn' : T5 ? 'Minenbahn' : T2 ? 'Korkenzieher' : T3 ? 'Hängebrücke' : T4 ? 'Drahtrampe' : 'Rampe';
-const KEY = T7 ? 'wildfang' : T6 ? 'behemoth' : T5 ? 'goldrausch' : T2 ? 'tiefsee' : T3 ? 'jaguar' : T4 ? 'buehnenbrand' : 'nachtfalter';   // Speicher-Präfix für Bestenliste und Statistik
+const T2 = TABLE_ID === 'tiefsee', T3 = TABLE_ID === 'jaguar', T4 = TABLE_ID === 'buehnenbrand', T5 = TABLE_ID === 'goldrausch', T6 = TABLE_ID === 'behemoth', T7 = TABLE_ID === 'wildfang', T8 = TABLE_ID === 'piratenbucht', TN = T6 || T7, TK = T4 || T5, T1 = !T2 && !T3 && !TK;
+const TNAME = T8 ? 'Piratenbucht' : T7 ? 'Wildfang' : T6 ? 'Monsterstadt' : T5 ? 'Goldrausch' : T2 ? 'Tiefsee' : T3 ? 'Jaguar' : T4 ? 'Bühnenbrand' : 'Nachtfalter';
+const WIZ = T8 ? 'Schatzinsel' : T7 ? 'Meister-Arena' : T6 ? 'Endkampf' : T5 ? 'High Noon' : T2 ? 'Leviathan' : T3 ? 'Goldener Tempel' : T4 ? 'Stadion-Finale' : 'Mondnacht';
+const FUNNEL = T8 ? 'Looping' : T7 ? 'Fangkapsel' : T6 ? 'Wolkenkratzer' : T5 ? 'Goldmine' : T2 ? 'Wal' : T3 ? 'Jaguar-Maul' : T4 ? 'Kiste' : 'Trichter', FUNNEL_ACC = T8 ? 'den Looping' : T7 ? 'die Fangkapsel' : T6 ? 'den Wolkenkratzer' : T5 ? 'die Goldmine' : T2 ? 'den Wal' : T3 ? 'das Jaguar-Maul' : T4 ? 'die Kiste' : 'den Trichter';
+const RAMPNAME = T8 ? 'Achterbahn' : T7 ? 'Schlangenbahn' : T6 ? 'Hochbahn' : T5 ? 'Minenbahn' : T2 ? 'Korkenzieher' : T3 ? 'Hängebrücke' : T4 ? 'Drahtrampe' : 'Rampe';
+const KEY = T8 ? 'piratenbucht' : T7 ? 'wildfang' : T6 ? 'behemoth' : T5 ? 'goldrausch' : T2 ? 'tiefsee' : T3 ? 'jaguar' : T4 ? 'buehnenbrand' : 'nachtfalter';   // Speicher-Präfix für Bestenliste und Statistik
 function switchTable(id) {
   if (id === TABLE_ID) return;
   try { localStorage.setItem('flipper-table', id); } catch (e) {}
   try { if (!$('menu').hidden) sessionStorage.setItem('flipper-swmenu', JSON.stringify({ tab: menuTab, y: $('menuBody').scrollTop })); } catch (e) {}
   if (typeof liveTableSwitch === 'function') liveTableSwitch(id);
   // gleiche Optik wie nach dem Neuladen: Name des neuen Tischs auf dem Hintergrund des neuen Tischs
-  const N = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', jaguar: 'Jaguar', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch', behemoth: 'Monsterstadt', wildfang: 'Wildfang' };
+  const N = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', jaguar: 'Jaguar', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch', behemoth: 'Monsterstadt', wildfang: 'Wildfang', piratenbucht: 'Piratenbucht' };
   const l = document.createElement('div'); l.id = 'loading'; l.className = 'in';
   l.innerHTML = '<div class="ld-in"><span class="ld-logo">' + (N[id] || '') + '</span><span class="ld-tag">⚡ Kugelblitz</span><span class="ld-bar"><i></i></span></div>';
   document.documentElement.dataset.table = id; $('app').appendChild(l);
@@ -909,9 +910,21 @@ const fmt = n => Math.round(n).toLocaleString('de-DE');
 // =====================================================================
 const segs = [];
 const seg = (x1, y1, x2, y2, o = {}) => { const s = { x1, y1, x2, y2, e: o.e ?? 0.45, kick: o.kick || 0, kind: o.kind || 'wall', up: true, h: o.h ?? 0.9, id: o.id, lvl: o.lvl, oneway: o.oneway }; segs.push(s); return s; };
-for (let i = 0; i < 28; i++) {
+if (T8) {   // Piratenbucht: oben eckig, mit schrägen Ecken, damit keine Kugel in der Ecke liegen bleibt
+  seg(20, 200, 20, 44, { h: 1.3 }); seg(20, 44, 44, 20, { h: 1.3 }); seg(44, 20, 356, 20, { h: 1.3 }); seg(356, 20, 380, 44, { h: 1.3 }); seg(380, 44, 380, 200, { h: 1.3 });
+} else for (let i = 0; i < 28; i++) {
   const a1 = Math.PI + Math.PI * i / 28, a2 = Math.PI + Math.PI * (i + 1) / 28;
   seg(200 + 180 * Math.cos(a1), 200 + 180 * Math.sin(a1), 200 + 180 * Math.cos(a2), 200 + 180 * Math.sin(a2), { h: 1.3 });
+}
+// Piratenbucht: Schiffsrumpf hinten rechts (Hindernis mit Kanonenpforte vorne), Palmeninsel unten in der Mitte, zwei Bojen
+const SHIP8 = { x1: 272, x2: 346, y1: 26, y2: 46, gate: [286, 332], cx: 309, aim: -.45 };   // hinten rechts in der Ecke, Kanone zielt schräg aufs Feld
+const ring8 = (x, y, r, n = 8) => { for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2, b = (k + 1) / n * Math.PI * 2; seg(x + Math.cos(a) * r, y + Math.sin(a) * r, x + Math.cos(b) * r, y + Math.sin(b) * r, { kind: 'leg', e: .45 }); } };
+if (T8) {
+  const { x1, x2, y1, y2 } = SHIP8;
+  seg(x1 + 8, y1, x2 - 8, y1, { kind: 'leg', e: .4 }); seg(x1, y1 + 9, x1 + 8, y1, { kind: 'leg', e: .4 }); seg(x2 - 8, y1, x2, y1 + 9, { kind: 'leg', e: .4 });
+  seg(x1, y1 + 9, x1 + 6, y2, { kind: 'leg', e: .4 }); seg(x2, y1 + 9, x2 - 6, y2, { kind: 'leg', e: .4 });
+  seg(x1 + 6, y2, SHIP8.gate[0], y2, { kind: 'leg', e: .4 }); seg(SHIP8.gate[1], y2, x2 - 6, y2, { kind: 'leg', e: .4 });
+  ring8(185, 508, 12); ring8(84, 404, 5, 6); ring8(286, 404, 5, 6);
 }
 seg(20, 200, 20, 720, { h: 1.3 });          // linke Außenwand bis ganz unten (Outlane)
 seg(380, 200, 380, 700, { h: 1.3 });
@@ -935,7 +948,7 @@ if (TN) seg(356, 330, 316, 380, { e: 0.3, h: 0.7 }); else { seg(356, 316, 338, 3
 seg(356, 345, 340, 358, { e: 0.3, h: 0.7 }); }   // schließt die Lücke hinter dem oberen Flipper
 const TGT_Y = T7 ? 148 : 365;   // Wildfang: Fallziele oben in der Mitte
 const targets = (T7 ? [154, 178, 202] : TN ? [232, 256, 280] : [150, 185, 220]).map((x, i) => { const y = T3 && i === 1 ? 351 : TGT_Y; return seg(x - 12, y, x + 12, y, { kind: 'target', e: 0.4 }); });   // Jaguar: Pfeilform
-const LETTERS = T7 ? 'FANGEN' : T6 ? 'BESTIE' : T5 ? 'WANTED' : T2 ? 'KRAKEN' : T3 ? 'JAGUAR' : T4 ? 'ZUGABE' : 'FALTER';
+const LETTERS = T8 ? 'KAPERN' : T7 ? 'FANGEN' : T6 ? 'BESTIE' : T5 ? 'WANTED' : T2 ? 'KRAKEN' : T3 ? 'JAGUAR' : T4 ? 'ZUGABE' : 'FALTER';
 const STX = T3 ? [150, 220] : [20, 356], STY = T3 ? [155, 172, 189] : [362, 382, 402];   // Jaguar: Buchstaben an den Tempelwänden
 const SDIAG = [[60, 380, 20, 330], [356, 330, 316, 380]], ST_T = [[.06, .3], [.38, .62], [.7, .94]];
 const standups = TN ? [0, 1].flatMap(k => ST_T.map(([a, c], i) => { const [x1, y1, x2, y2] = SDIAG[k]; return seg(x1 + (x2 - x1) * a, y1 + (y2 - y1) * a, x1 + (x2 - x1) * c, y1 + (y2 - y1) * c, { kind: 'standup', e: .35, id: k * 3 + i }); }))
@@ -1008,9 +1021,20 @@ const CORK_PTS = (() => {
   pts.push([302, 206, 1.9], [316, 246, 1.8], [322, 280, 1.7], [321, 300, .9], [318, 318, 0]);
   return pts;
 })();
-const RAMP = T7 ? [[88, 300], [86, 256], [80, 210], [72, 164], [68, 124], [72, 98], [110, 84], [160, 92], [210, 84], [258, 94], [298, 108], [322, 140], [326, 184], [318, 226], [322, 268], [314, 310], [304, 342], [298, 368]] : T6 ? [[196, 290], [192, 240], [186, 190], [182, 140], [176, 100], [150, 70], [110, 58], [72, 72], [48, 110], [40, 160], [40, 220], [44, 280], [56, 330], [72, 364]] : T2 ? CORK_PTS.map(p => [p[0], p[1]]) : T3 ? [[60, 262], [48, 212], [56, 165], [78, 130], [110, 116], [134, 138], [128, 185], [150, 228], [190, 242], [235, 240], [266, 248], [285, 272], [305, 300], [318, 318]] : TK ? [[60, 262], [46, 185], [56, 120], [92, 72], [150, 46], [220, 42], [285, 56], [330, 92], [350, 150], [350, 240], [344, 330], [334, 400], [320, 450], [314, 472]] : [[60, 262], [46, 185], [60, 120], [96, 78], [136, 54], [168, 50], [184, 66]];
-const RAMP_H = T7 ? [0, .8, 1.6, 2.4, 2.9, 3.05, 3.1, 3.1, 3.05, 2.95, 2.8, 2.55, 2.2, 1.8, 1.35, .85, .35, 0] : T6 ? [0, .9, 1.8, 2.5, 2.9, 3.1, 3.1, 3.0, 2.7, 2.2, 1.6, .95, .4, 0] : T2 ? CORK_PTS.map(p => p[2]) : T3 ? [0, .9, 1.8, 2.5, 2.9, 3.0, 2.9, 2.75, 2.6, 2.4, 2.0, 1.3, .6, 0] : TK ? [0, .9, 1.9, 2.6, 3.0, 3.1, 3.1, 3.0, 2.8, 2.4, 1.8, 1.1, .45, 0] : [0, 0.9, 1.8, 2.2, 1.8, 1.0, 0];
-const RAMP_EXIT = T7 ? [298, 372] : T6 ? [76, 372] : T2 || T3 ? [318, 318] : TK ? [314, 474] : [185, 70], RAMP_BACK = T7 ? [88, 318] : T6 ? [196, 306] : T2 ? [330, 224] : [62, 276], FUN_BACK = T2 ? [62, 276] : [330, 224];
+// Piratenbucht: zwei Achterbahnen statt Trichter. Punkte [x, y, Höhe]; loopPts setzt einen senkrechten Looping ein
+function loopPts(x, y, h, dx, dy, R, shift) {   // Start (x, y, h), Fahrtrichtung (dx, dy), Radius in Einheiten, Seitversatz in px
+  const out = [], sx = -dy, sy = dx;
+  for (let k = 1; k < 12; k++) { const a = k / 12 * Math.PI * 2, f = R * 20 * Math.sin(a), q = shift * k / 12; out.push([x + dx * f + sx * q, y + dy * f + sy * q, h + R * (1 - Math.cos(a))]); }
+  return out;
+}
+// Außen: links an der Wand hoch, oben an der Kante entlang, rechts hinunter, unten rechts eine Spirale bis zur Inlane
+function coilPts(cx, cy, r, a0, turns, h0, h1, n) { const out = []; for (let k = 0; k <= n; k++) { const u = k / n, a = a0 + u * turns * Math.PI * 2; out.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r, h0 + (h1 - h0) * u]); } return out; }
+const TRACK_A = [[60, 262, 0], [42, 222, .9], [30, 170, 1.8], [28, 110, 2.6], [30, 52, 3.3], [44, 18, 3.55], [90, 8, 3.6], [185, 6, 3.56], [280, 8, 3.5], [352, 16, 3.42], [372, 50, 3.3], [374, 120, 3.0], [372, 200, 2.6], [368, 280, 2.2], [362, 340, 1.9], ...coilPts(334, 396, 26, -.35, 1.15, 1.75, .9, 14), [330, 440, .55], [320, 462, .2], [314, 474, 0]];
+// Looping-Bahn: zwei Loopings rechts übereinander, dann im Bogen oben quer und links hinunter ins Loch
+const TRACK_B = [[326, 222, R / 20], [323, 206, .45], [321, 196, .8], ...loopPts(321, 196, .8, 0, -1, .9, 10), [331, 182, .95], [332, 164, 1.1], [331, 152, 1.15], ...loopPts(331, 152, 1.15, 0, -1, .85, -10), [320, 136, 1.3], [310, 108, 1.55], [290, 84, 1.8], [256, 68, 1.95], [204, 62, 2.0], [152, 64, 2.0], [114, 74, 1.95], [92, 96, 1.85], [80, 130, 1.75], [76, 170, 1.6], [78, 210, 1.4], [86, 250, 1.1], [98, 284, .75], [106, 308, .4], [110, 325, R / 50]];
+const RAMP = T8 ? TRACK_A.map(p => [p[0], p[1]]) : T7 ? [[88, 300], [86, 256], [80, 210], [72, 164], [68, 124], [72, 98], [110, 84], [160, 92], [210, 84], [258, 94], [298, 108], [322, 140], [326, 184], [318, 226], [322, 268], [314, 310], [304, 342], [298, 368]] : T6 ? [[196, 290], [192, 240], [186, 190], [182, 140], [176, 100], [150, 70], [110, 58], [72, 72], [48, 110], [40, 160], [40, 220], [44, 280], [56, 330], [72, 364]] : T2 ? CORK_PTS.map(p => [p[0], p[1]]) : T3 ? [[60, 262], [48, 212], [56, 165], [78, 130], [110, 116], [134, 138], [128, 185], [150, 228], [190, 242], [235, 240], [266, 248], [285, 272], [305, 300], [318, 318]] : TK ? [[60, 262], [46, 185], [56, 120], [92, 72], [150, 46], [220, 42], [285, 56], [330, 92], [350, 150], [350, 240], [344, 330], [334, 400], [320, 450], [314, 472]] : [[60, 262], [46, 185], [60, 120], [96, 78], [136, 54], [168, 50], [184, 66]];
+const RAMP_H = T8 ? TRACK_A.map(p => p[2]) : T7 ? [0, .8, 1.6, 2.4, 2.9, 3.05, 3.1, 3.1, 3.05, 2.95, 2.8, 2.55, 2.2, 1.8, 1.35, .85, .35, 0] : T6 ? [0, .9, 1.8, 2.5, 2.9, 3.1, 3.1, 3.0, 2.7, 2.2, 1.6, .95, .4, 0] : T2 ? CORK_PTS.map(p => p[2]) : T3 ? [0, .9, 1.8, 2.5, 2.9, 3.0, 2.9, 2.75, 2.6, 2.4, 2.0, 1.3, .6, 0] : TK ? [0, .9, 1.9, 2.6, 3.0, 3.1, 3.1, 3.0, 2.8, 2.4, 1.8, 1.1, .45, 0] : [0, 0.9, 1.8, 2.2, 1.8, 1.0, 0];
+const RAMP_EXIT = T7 ? [298, 372] : T6 ? [76, 372] : T2 || T3 ? [318, 318] : TK || T8 ? [314, 474] : [185, 70], RAMP_BACK = T7 ? [88, 318] : T6 ? [196, 306] : T2 ? [330, 224] : [62, 276], FUN_BACK = T2 ? [62, 276] : [330, 224];
 
 const mkFlip = (px, py, side, len, rest, up) => ({ px, py, side, len, rest, up, a: rest, w: 0, held: false });
 const flips = [
@@ -1020,7 +1044,18 @@ const flips = [
   ...(T2 || T3 || T5 ? [mkFlip(52, 372, 0, 44, 0.5, -0.32)] : []),
 ];
 
-const LEVELS = T7 ? [
+const LEVELS = T8 ? [
+  { name: 'Ruhige See', wall: 0xffc45a, accent: 0x3fe0d0, bump: 0xff6a3d, floor: ['#1fb0b8', '#13808e', '#0a4a5a'], bg: 0x0c3a52,
+    bumpers: [[122, 160, 17], [170, 142, 17], [152, 208, 17]], goal: { key: 'ramps', n: 2, text: 'Achterbahn-Fahrten' } },
+  { name: 'Schmugglerbucht', wall: 0xffd87a, accent: 0x6af0ff, bump: 0xd9643f, floor: ['#178a9a', '#0f5e70', '#063040'], bg: 0x0a2034,
+    bumpers: [[122, 160, 17], [170, 142, 17], [152, 208, 17], [214, 248, 12]], goal: { key: 'mb', n: 1, text: 'Multiball' } },
+  { name: 'Sturmflut', wall: 0x9adfff, accent: 0xe8f6ff, bump: 0x3d8aff, floor: ['#2a6478', '#1a4456', '#0a2230'], bg: 0x071620,
+    bumpers: [[122, 160, 17, 12, 0, 1.3], [170, 142, 17, 14, 0, 1.1], [152, 208, 17, 18, 0, .9]], goal: { key: 'bumps', n: 25, text: 'Fässer' } },
+  { name: 'Geisterstunde', wall: 0x8affc8, accent: 0xb59bff, bump: 0x5affb0, floor: ['#1a5a62', '#123a48', '#061a24'], bg: 0x040e16,
+    bumpers: [[122, 160, 16], [170, 142, 16], [152, 208, 16, 0, 12, 1.5], [214, 248, 12, 18, 0, 1.2]], goal: { key: 'falter', n: 1, text: 'K-A-P-E-R-N' } },
+  { name: 'Schatzinsel', wall: 0xffe14a, accent: 0xff9a3d, bump: 0xffd23f, floor: ['#3fd0c0', '#1f9aa8', '#0c5a70'], bg: 0x1a4a6a,
+    bumpers: [[122, 160, 16, 10, 0, 1.6], [170, 142, 16, 10, 0, 1.4], [152, 208, 16], [214, 248, 12], [206, 186, 10]], goal: { key: 'ramps', n: 4, text: 'Achterbahn-Fahrten' }, aurora: true },
+] : T7 ? [
   { name: 'Blumenwiese', wall: 0xffe14a, accent: 0x7dff6a, bump: 0xff7ab0, floor: ['#4aa83a', '#2f7a2a', '#17421a'], bg: 0x2a6a9a,
     bumpers: [[262, 140, 15], [304, 124, 13], [284, 188, 14]], goal: { key: 'catch', n: 1, text: 'Wesen fangen' } },
   { name: 'Tiefer Wald', wall: 0xa8ff6a, accent: 0xffd23f, bump: 0x5ad15a, floor: ['#2f6a2a', '#1f4a1c', '#0e2410'], bg: 0x173a26,
@@ -1098,7 +1133,12 @@ const LEVELS = T7 ? [
   { name: 'Polarlicht', wall: 0x5cffc8, accent: 0xc77dff, bump: 0xff5d8f, floor: ['#0a2635', '#15123d', '#0a0618'], bg: 0x070512,
     bumpers: [[122, 200, 18, 14, 0, 1.6], [248, 200, 18, 14, 0, 1.4], [185, 150, 16, 30, 0, 1.1], [150, 290, 18], [220, 290, 18]], goal: { key: 'ramps', n: 4, text: 'Rampen' }, aurora: true },
 ];
-const MODES = T7 ? [
+const MODES = T8 ? [
+  { name: 'Breitseite', key: 'bumper', text: 'Fässer 1.000' },
+  { name: 'Enterhaken', key: 'ramp', text: 'Achterbahn 10.000' },
+  { name: 'Mahlstrom', key: 'spinner', text: 'Spinner 500, Looping 15.000' },
+  { name: 'Flaggenjagd', key: 'standup', text: 'Buchstabe 5.000' },
+] : T7 ? [
   { name: 'Wurzelwerk', key: 'bumper', text: 'Wackelbüsche 1.000' },
   { name: 'Flutwelle', key: 'ramp', text: 'Rampen 10.000' },
   { name: 'Glutsturm', key: 'spinner', text: 'Spinner 500, Orbit 15.000' },
@@ -1254,7 +1294,8 @@ const SFX = {
 let musicLevel = 2;   // 0 aus, 1 leise, 2 normal
 try { const v = localStorage.getItem('nachtfalter-music'); if (v !== null && +v >= 0 && +v <= 2) musicLevel = +v; } catch (e) {}
 const MUS = { gain: null, filter: null, next: 0, step: 0, timer: 0 };
-const CHORDS = T7 ? [[43, [55, 59, 62]], [40, [55, 59, 64]], [36, [55, 60, 64]], [38, [54, 57, 62]]]   // G Em C D
+const CHORDS = T8 ? [[38, [50, 53, 57]], [45, [57, 61, 64]], [43, [55, 58, 62]], [45, [57, 61, 64]]]   // Dm A Gm A
+  : T7 ? [[43, [55, 59, 62]], [40, [55, 59, 64]], [36, [55, 60, 64]], [38, [54, 57, 62]]]   // G Em C D
   : T6 ? [[38, [50, 53, 57]], [34, [50, 53, 58]], [43, [55, 58, 62]], [45, [57, 61, 64]]]   // Dm Bb Gm A
   : T5 ? [[45, [57, 60, 64]], [43, [55, 59, 62]], [41, [53, 57, 60]], [40, [52, 56, 59]]]   // Am G F E
   : T4 ? [[40, [52, 59, 64]], [36, [48, 55, 60]], [38, [50, 57, 62]], [45, [57, 64, 69]]]   // E5 C5 D5 A5
@@ -1269,7 +1310,7 @@ function musicStyle() {
   if (S.hurry) return 'hurry';
   return 'play';
 }
-const BPM = T7 ? { calm: 100, play: 138, hurry: 146, multi: 152, wizard: 160 } : T6 ? { calm: 72, play: 104, hurry: 112, multi: 120, wizard: 128 } : T5 ? { calm: 76, play: 112, hurry: 120, multi: 128, wizard: 136 } : T4 ? { calm: 96, play: 138, hurry: 146, multi: 152, wizard: 160 } : T3 ? { calm: 84, play: 118, hurry: 126, multi: 132, wizard: 138 } : T2 ? { calm: 70, play: 88, hurry: 96, multi: 100, wizard: 104 } : { calm: 88, play: 112, hurry: 118, multi: 126, wizard: 128 };
+const BPM = T8 ? { calm: 88, play: 124, hurry: 132, multi: 140, wizard: 148 } : T7 ? { calm: 100, play: 138, hurry: 146, multi: 152, wizard: 160 } : T6 ? { calm: 72, play: 104, hurry: 112, multi: 120, wizard: 128 } : T5 ? { calm: 76, play: 112, hurry: 120, multi: 128, wizard: 136 } : T4 ? { calm: 96, play: 138, hurry: 146, multi: 152, wizard: 160 } : T3 ? { calm: 84, play: 118, hurry: 126, multi: 132, wizard: 138 } : T2 ? { calm: 70, play: 88, hurry: 96, multi: 100, wizard: 104 } : { calm: 88, play: 112, hurry: 118, multi: 126, wizard: 128 };
 function mVoice(type, f, t, dur, vol, cutoff, attack = .005) {
   const o = ac.createOscillator(), g = ac.createGain(), lp = ac.createBiquadFilter();
   o.type = type; o.frequency.setValueAtTime(f, t); lp.type = 'lowpass'; lp.frequency.value = cutoff;
@@ -1284,6 +1325,7 @@ function mNoise(t, dur, vol, type, freq, q = .8) {
 }
 function mKick(t, v = .9) { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + .13); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + .32); o.connect(g).connect(MUS.gain); o.start(t); o.stop(t + .35); }
 function musicStep(t, step, style) {
+  if (T8) { shantyStep(t, step, style); return; }
   if (T7) { fieldStep(t, step, style); return; }
   if (T4) { rockStep(t, step, style); return; }
   if (T5) { westStep(t, step, style); return; }
@@ -1419,6 +1461,29 @@ function mClop(t, hi, v = 1) { mNoise(t, .05, .22 * v, 'bandpass', hi ? 2600 : 1
 const WEST_MEL = [76, 0, 74, 72, 71, 0, 69, 0, 72, 0, 71, 69, 68, 0, 64, 0];
 const WEST_WHISTLE = [[81, 6], [79, 2], [76, 8], [77, 6], [76, 2], [72, 8], [74, 6], [72, 2], [71, 8], [69, 4], [68, 4], [69, 8]];
 const WEST_SLOTS = (() => { const o = []; let k = 0; for (const w of WEST_WHISTLE) { o[k] = w; k += w[1]; } return o; })();
+// Piratenbucht: Seemannslied mit Akkordeon, Umpa-Bass und Wellenrauschen (eigene Melodie)
+const SHANTY_MEL = [{ 0: 62, 4: 65, 6: 69, 8: 69, 10: 67, 12: 65, 14: 64 }, { 0: 64, 4: 61, 6: 64, 8: 69, 12: 67 }, { 0: 67, 4: 70, 6: 69, 8: 67, 10: 65, 12: 62, 14: 65 }, { 0: 64, 4: 61, 8: 57, 12: 61 }];
+function mAccordion(t, n, dur, vol) { const f = mtof(n); mVoice('sawtooth', f, t, dur, vol, 1500, .02); mVoice('sawtooth', f * 1.006, t, dur, vol * .7, 1300, .02); }
+function shantyStep(t, step, style) {
+  const bar = Math.floor(step / 16) % 4, s16 = step % 16, [root, chord] = CHORDS[bar], d16 = 60 / BPM[style] / 4;
+  const drive = style === 'multi' || style === 'wizard';
+  if (style === 'calm') {
+    if (s16 === 0) { mVoice('triangle', mtof(root - 12), t, d16 * 14, .12, 400, .05); for (const n of chord) mAccordion(t, n, d16 * 12, .018); }
+    if (s16 === 0 && bar % 2 === 0) mNoise(t, d16 * 14, .05, 'lowpass', 600);   // Welle
+    const m = SHANTY_MEL[bar][s16]; if (m && bar < 2) mPluck(t, m, d16 * 4, .05);
+    return;
+  }
+  // Umpa: Bass auf 1 und 3, Akkord auf 2 und 4
+  if (s16 === 0) mVoice('triangle', mtof(root - 12), t, d16 * 3, .3, 600);
+  if (s16 === 8) mVoice('triangle', mtof(root - 5), t, d16 * 3, .26, 600);
+  if (s16 === 4 || s16 === 12 || (drive && s16 % 4 === 2)) for (const n of chord) mAccordion(t, n, d16 * 1.6, .022);
+  if (s16 === 0 || s16 === 8) mKick(t, drive ? .9 : .7);
+  if (s16 === 4 || s16 === 12) mNoise(t, .09, drive ? .35 : .22, 'bandpass', 1800, .9);   // Stampfen und Klatschen
+  if (drive && s16 % 2 === 1) mNoise(t, .03, .12, 'highpass', 6000);
+  // Melodie auf dem Akkordeon, im Multiball eine Oktave höher
+  const m = SHANTY_MEL[bar][s16]; if (m && (bar < 3 || drive || style === 'hurry')) mAccordion(t, m + (style === 'wizard' ? 12 : 0), d16 * 2.6, .05);
+  if (style === 'hurry' && s16 % 4 === 2) mVoice('triangle', 1760, t, .1, .04, 5000);   // Schiffsglocke
+}
 function westStep(t, step, style) {
   const bar = Math.floor(step / 16) % 4, s16 = step % 16, [root, chord] = CHORDS[bar], d16 = 60 / BPM[style] / 4;
   const drive = style === 'multi' || style === 'wizard';
@@ -1684,9 +1749,10 @@ function rampDone(b) {
 // Trichterbahn: Drahtbahn hoch, Kreiseln im Trichter, Drahtbahn ins Loch
 const FUN = T2 ? { x: 110, y: 132, R: 1.7, rim: 4.6, bot: 3.6, T: 2.6, a0: -2.3 } : { x: 290, y: 132, R: 1.7, rim: 4.6, bot: 3.6, T: 2.6, a0: -1.0 };
 let funA, funB;
+const CHAIN8 = { a: 1e9, b: 1e9 };   // Piratenbucht: ab hier zieht ein Kettenantrieb die Kugel weiter (kein Hängenbleiben zwischen Loopings)
 // Beine des Trichters und eine Bahnstütze stehen auf dem Spielfeld und sind echte Hindernisse
-const FUN_LEGS = !T1 || TN ? [] : [[290, 161], [265, 118], [315, 118]];
-for (const [x, y] of [...FUN_LEGS, ...(!T1 || TN ? [] : [[84, 198]])]) seg(x, y, x, y + .5, { kind: 'leg', e: .5 });
+const FUN_LEGS = !T1 || TN || T8 ? [] : [[290, 161], [265, 118], [315, 118]];
+for (const [x, y] of [...FUN_LEGS, ...(!T1 || TN || T8 ? [] : [[84, 198]])]) seg(x, y, x, y + .5, { kind: 'leg', e: .5 });
 // Hai: schwimmt auf Höhe y = 332 hin und her, zwei Kreise als Körper
 const SHARK = { x: 185, y: 332, vx: 0, t: 0, cool: 0, hits: 0, rage: 0 };
 function sharkStep(h) {
@@ -1805,6 +1871,21 @@ function releaseT3(b) {
 function discDone(b) {
   add(2500); bonus(1000); popup(DISC.x, DISC.y, 'STRUDEL', true, 1); tone(330, .2, 'sine', .05); jingle([392, 523, 659], 60);
   if (whale) whale.puff = 1; bubbleBurst(DISC.x, DISC.y, 14); dive(20);
+}
+// Piratenbucht: Kugel fliegt durch die Kanonenpforte ins Schiff, kurz darauf schießt die Kanone sie wieder raus
+function shipIn(b) {
+  b.ship = 1; b.hold = S.time + 1.1; b.vx = b.vy = 0; b.x = SHIP8.cx; b.y = SHIP8.y1 + 9;
+  add(2500); bonus(1500); stat('saucers'); tone(220, .12, 'square', .04); FX.moth(.6);
+  say('KANONE GELADEN …', 1, true); popup(SHIP8.cx, 80, 'AN BORD', true, 1);
+}
+function shipFire(b) {
+  b.ship = 0; b.hold = 0; b.noShip = S.time + 1.2; b.z = 0;
+  const a = SHIP8.aim + (Math.random() - .5) * .5, sp = 1000 + Math.random() * 200;
+  b.x = SHIP8.cx; b.y = SHIP8.y2 + 12; b.vx = Math.sin(a) * sp; b.vy = Math.cos(a) * sp;
+  const p = modeIs('bumper') ? 15000 : 5000; add(p); modeScore(modeIs('bumper') ? p : 0); combo();
+  say('BREITSEITE! ' + fmt(p * (S.wizard ? 3 : 1)), 1.6); thump(140, 40, .3, .6); tone(90, .35, 'sawtooth', .05);
+  FX.shake(.6); flash(1); FX.sparks(SHIP8.cx, SHIP8.y2 + 12, 0xffb347, 26); FX.moth(1);
+  if (typeof moth !== 'undefined' && moth.fireCannon) moth.fireCannon();
 }
 function enterFunnel(b) {
   b.fun = { ph: 0, d: 0, t: 0, v: Math.max(6, Math.hypot(b.vx, b.vy) / 20 * .9) }; b.vx = b.vy = 0;
@@ -2514,13 +2595,15 @@ function step(h) {
 
   for (const b of balls) {
     if (b.hold) {
-      if (S.time >= b.hold && !b.locked) { if (T6 && b.scoop) { scoopOut(b); continue; } if (T6 && b.claw) { if (b.claw === 2) clawEject(b); else clawThrow(b); continue; } if (T7 && b.wild) { wildRelease(b); continue; } if (T3 && releaseT3(b)) continue; if (T5 && !b.kiste && !b.aimed && !S.multiball && !S.tilted) { startAim(b); continue; } if (T5 && b.aimed) { fireAim(b); continue; } if (TK && b.kiste) { b.kiste = 0; b.hold = 0; b.wire = { d: 0, v: 5 }; SFX.eject(); FX.shake(.15); continue; } b.hold = 0; b.noSaucer = S.time + .8; b.x = SAUCER.x - 4; b.y = SAUCER.y + 10; b.vx = -50 + Math.random() * 30; b.vy = 170; SFX.eject(); FX.shake(.15); }
+      if (S.time >= b.hold && !b.locked) { if (T8 && b.ship) { shipFire(b); continue; } if (T6 && b.scoop) { scoopOut(b); continue; } if (T6 && b.claw) { if (b.claw === 2) clawEject(b); else clawThrow(b); continue; } if (T7 && b.wild) { wildRelease(b); continue; } if (T3 && releaseT3(b)) continue; if (T5 && !b.kiste && !b.aimed && !S.multiball && !S.tilted) { startAim(b); continue; } if (T5 && b.aimed) { fireAim(b); continue; } if (TK && b.kiste) { b.kiste = 0; b.hold = 0; b.wire = { d: 0, v: 5 }; SFX.eject(); FX.shake(.15); continue; } b.hold = 0; b.noSaucer = S.time + .8; b.x = SAUCER.x - 4; b.y = SAUCER.y + 10; b.vx = -50 + Math.random() * 30; b.vy = 170; SFX.eject(); FX.shake(.15); }
       continue;
     }
     if (b.fun) {
       const F = b.fun;
       if (F.ph === 0) {
         [F.d, F.v] = trackStep(funA.curve, funA.len, F.d, F.v, h);
+        if (T8 && F.d > CHAIN8.b && F.v < 14) F.v = Math.min(14, F.v + 40 * h);
+        if (T8 && F.d >= funA.len) { b.fun = null; funnelDone(); saucerCapture(b, true); continue; }
         if (F.d >= funA.len) { F.ph = 1; F.t = 0; SFX.whirl(FUN.T); flash(1); }
         else if (F.d <= 0) { b.fun = null; b.x = FUN_BACK[0]; b.y = FUN_BACK[1]; b.vx = (Math.random() - .5) * 60; b.vy = Math.max(150, -F.v * 20); say('Zu schwach!', 1, true); continue; }
       }
@@ -2549,6 +2632,7 @@ function step(h) {
     }
     if (b.ramp >= 0) {
       [b.ramp, b.rv] = trackStep(rampCurve, rampLen, b.ramp, b.rv, h);
+      if (T8 && b.ramp > CHAIN8.a && b.rv < 18) b.rv = Math.min(18, b.rv + 50 * h);
       if (T7 && b.ramp > rampLen * .8 && b.rv > 7) { b.rv = Math.max(7, b.rv - 150 * h); if (!b.brk7) { b.brk7 = 1; tone(900, .25, 'sawtooth', .015); } }   // Wildfang: Bremse vor dem Auslauf
       if (T3 && b.ramp > rampLen * .62 && b.rv > 10) b.rv = b.ramp > rampLen * .8 ? 10 : Math.max(10, b.rv - 180 * h);   // Jaguar: Bremse am Brückenende, die Kugel rollt sanft auf den Flipper
       if (T5 && EXP && S.weiche && b.rv > 0 && b.ramp >= EXP.dB && b.ramp - b.rv * h < EXP.dB) { b.br = { d: 0, v: b.rv }; b.ramp = -1; continue; }
@@ -2582,6 +2666,7 @@ function step(h) {
     if (T6 && !(b.noClaw > S.time) && Math.hypot(b.vx, b.vy) < 1100 && Math.hypot(b.x - CLAW.x, b.y - CLAW.y) < (S.clawLit ? 20 : 15)) { if (S.clawLit) clawGrab(b); else clawTap(b); continue; }
     if (T6) orbitCheck(b);
     if (T7 && wildTriggers(b, h)) continue;
+    if (T8 && b.vy < -60 && b.x > SHIP8.gate[0] && b.x < SHIP8.gate[1] && b.y < SHIP8.y2 + 6 && b.y > SHIP8.y1 + 6 && S.time > (b.noShip || 0)) { shipIn(b); continue; }
     if (((T1 && !TN) || TK || T3) && b.x > 24 && b.x < 98 && b.y > 245 && b.y < 285 && b.vy < -150) { enterRamp(b); trick('MINENBAHN'); continue; }
     if (T2) {   // Drehscheibe: zieht die Kugel mit und schleudert sie herum
       const dx = b.x - DISC.x, dy = b.y - DISC.y, d = Math.hypot(dx, dy);
@@ -2721,7 +2806,7 @@ let LIFE = emptyLife();
 const cleanName = v => String(v || '').replace(/[^A-Za-zÄÖÜäöüß0-9 ._-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 12);
 let playerTag = ''; try { playerTag = cleanName(localStorage.getItem('nachtfalter-tag')); } catch (e) {}
 // Speicherung im Claude-Konto: eigene Daten privat, Ruhmeshalle für alle lesbar
-const PROFILE_DOC = T7 ? 'profile-wildfang' : T6 ? 'profile-behemoth' : T5 ? 'profile-goldrausch' : T2 ? 'profile-tiefsee' : T3 ? 'profile-jaguar' : T4 ? 'profile-buehnenbrand' : 'profile', HALL = T7 ? 'halloffame7' : T6 ? 'halloffame6' : T5 ? 'halloffame5' : T2 ? 'halloffame2' : T3 ? 'halloffame3' : T4 ? 'halloffame4' : 'halloffame';
+const PROFILE_DOC = T8 ? 'profile-piratenbucht' : T7 ? 'profile-wildfang' : T6 ? 'profile-behemoth' : T5 ? 'profile-goldrausch' : T2 ? 'profile-tiefsee' : T3 ? 'profile-jaguar' : T4 ? 'profile-buehnenbrand' : 'profile', HALL = T8 ? 'halloffame8' : T7 ? 'halloffame7' : T6 ? 'halloffame6' : T5 ? 'halloffame5' : T2 ? 'halloffame2' : T3 ? 'halloffame3' : T4 ? 'halloffame4' : 'halloffame';
 // Online-Bestenliste für die eigene Webseite (Supabase). Leer lassen = aus.
 const ONLINE = { url: 'https://xbfjsbmfxathxhshukxt.supabase.co', key: 'sb_publishable_bcU-wtswU51cb5QKVKDSsQ__9H5_NZv' };
 const CLOUD = { db: null, uid: null, ready: false, hall: [], canWrite: true, hallOn: false, web: false };
@@ -2898,7 +2983,7 @@ function liveBadge() {
   });
 }
 const ST_TXT = { play: 'spielt gerade', pause: 'Pause', over: 'zwischen zwei Spielen', entry: 'trägt sich in die Bestenliste ein' };
-const TBL_NAME = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', jaguar: 'Jaguar', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch', behemoth: 'Monsterstadt', wildfang: 'Wildfang' };
+const TBL_NAME = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', jaguar: 'Jaguar', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch', behemoth: 'Monsterstadt', wildfang: 'Wildfang', piratenbucht: 'Piratenbucht' };
 function renderLive() {
   const box = $('liveList'); if (!box) return;
   const now = performance.now();
@@ -3254,7 +3339,7 @@ function showTab(tab) {
 }
 function tile(label, value, sub = '') { return `<div class="tile"><span>${label}</span><b>${value}</b>${sub ? `<small>${sub}</small>` : ''}</div>`; }
 function tablesHTML() {
-  return `<h3 class="sec">Tisch wählen</h3><div class="tables" role="group" aria-label="Tisch wählen">${[['nachtfalter', 'Nachtfalter', 'Neon-Nacht, Trichter, Acryl-Rampe, Falter'], ['tiefsee', 'Tiefsee', 'Messing-U-Boot, Drehscheibe, Wal, Korkenzieher'], ['jaguar', 'Jaguar', 'Tempel in der Mitte, Hängebrücke, Wasserfall, 4 Flipper'], ['buehnenbrand', 'Bühnenbrand', 'Rock-Konzert, Drahtrampen, Holzkiste, Bühne' + (premiumLocked() ? ' · Premium ' + PREMIUM.price : '')], ['goldrausch', 'Goldrausch', 'Wilder Westen, Dampflok, Duell, Dynamit, Lore'], ['behemoth', 'Monsterstadt', 'Zwei Rampen, Wolkenkratzer, Monsterklaue, Orbits'], ['wildfang', 'Wildfang', 'Wesen fangen, Fangkapsel-Multiball, Schlangenbahn, Looping, Arena-Jäger · Neu']].map(([id, n, d]) =>
+  return `<h3 class="sec">Tisch wählen</h3><div class="tables" role="group" aria-label="Tisch wählen">${[['nachtfalter', 'Nachtfalter', 'Neon-Nacht, Trichter, Acryl-Rampe, Falter'], ['tiefsee', 'Tiefsee', 'Messing-U-Boot, Drehscheibe, Wal, Korkenzieher'], ['jaguar', 'Jaguar', 'Tempel in der Mitte, Hängebrücke, Wasserfall, 4 Flipper'], ['buehnenbrand', 'Bühnenbrand', 'Rock-Konzert, Drahtrampen, Holzkiste, Bühne' + (premiumLocked() ? ' · Premium ' + PREMIUM.price : '')], ['goldrausch', 'Goldrausch', 'Wilder Westen, Dampflok, Duell, Dynamit, Lore'], ['behemoth', 'Monsterstadt', 'Zwei Rampen, Wolkenkratzer, Monsterklaue, Orbits'], ['wildfang', 'Wildfang', 'Wesen fangen, Fangkapsel-Multiball, Schlangenbahn, Looping, Arena-Jäger'], ['piratenbucht', 'Piratenbucht', 'Hafen mit Piratenschiff, zwei Achterbahnen mit Looping, Kanonen · Neu']].map(([id, n, d]) =>
       `<button class="tablecard tc-${id}${id === TABLE_ID ? ' on' : ''}" data-table="${id}" aria-pressed="${id === TABLE_ID}"><i></i><b>${n}</b><span>${d}</span></button>`).join('')}</div>`;
 }
 function dexHtml() {   // Sammelbuch: alle zwölf Wesen, unbekannte als ???
@@ -3266,7 +3351,9 @@ function renderHome() {
   const st = menuState(), avg = LIFE.games ? LIFE.total / LIFE.games : 0;
   let h = '';
   if (st === 'start') {
-    h = T7 ? `<div class="hero"><p class="eyebrow">Tisch Wildfang · Fangkapsel · Schlangenbahn · Looping · Arena-Jäger · Magnet · Sammelbuch</p><h2>Fang sie dir!</h2>
+    h = T8 ? `<div class="hero"><p class="eyebrow">Tisch Piratenbucht · 5 Level · Achterbahn · Looping · Kanonen</p><h2>Leinen los!</h2>
+      <p>Ein Piratenhafen mit Türmen, Palmen und Kanonen. Schick die Kugel auf die Achterbahn, jag sie durch den Looping und kapere die Buchstaben K-A-P-E-R-N. Schaffe alle vier Modi, dann segelst du zur Schatzinsel.</p></div>`
+      : T7 ? `<div class="hero"><p class="eyebrow">Tisch Wildfang · Fangkapsel · Schlangenbahn · Looping · Arena-Jäger · Magnet · Sammelbuch</p><h2>Fang sie dir!</h2>
       <p>Raus in die Wildnis: In den Wackelbüschen oben rechts raschelt es, und über der Fangkapsel links erscheint ein wildes Wesen. Fang es mit drei Schüssen: Die grüne Einfahrt links neben der Kapsel führt in einen Busch, aus dem die Schlangenbahn oben quer über den Tisch und an der rechten Seite in Schlangenlinien hinunter auf den rechten Flipper führt. Rechts der Mitte geht es durch einen Looping, danach fährt die Kugel in der Luft nach rechts oben und in Schlangenlinien an der rechten Seite hinunter auf den rechten Flipper. Triff dreimal die Fangkapsel, dann springt der Deckel auf und davor fährt eine Schanze hoch: Schieß die Kugel hinein. Drei Kugeln in der Kapsel, und der Boden hebt sich – Multiball, und du hast ein Wesen gefangen. Es springt in die Arena und jagt die Kugel durch die ganze obere Hälfte des Tisches. Zwölf Wesen, jedes kann sich zweimal entwickeln, alles landet in deinem Sammelbuch.</p></div>`
       : T6 ? `<div class="hero"><p class="eyebrow">Tisch Monsterstadt · Hochhäuser · Panzer · Atemstrahl · Monsterkämpfe</p><h2>Die Stadt bebt!</h2>
       <p>Du bist das Riesenmonster. Zertrümmere die fünf Hochhäuser in der Mitte für den Trümmer-Multiball, schieß den Panzer ab, der quer über den Tisch rollt, und lade deinen Atemstrahl auf: Bei 100 % zählen alle Punkte 20 Sekunden doppelt. Zwei Rampen kreuzen sich über der Stadt, Orbits laufen auf beiden Seiten um den Tisch, der Wolkenkratzer in der Häuserschlucht stürzt Stockwerk für Stockwerk ein und die Monsterklaue packt die Kugel und wirft sie auf die Brücke. Im Bunker startest du Kämpfe gegen vier Gegner-Monster, danach wartet der Endkampf.</p></div>`
@@ -3425,7 +3512,7 @@ async function accLogout() {
 }
 
 // ---------- Battle ----------
-const BTABLES = ['nachtfalter', 'tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang'];
+const BTABLES = ['nachtfalter', 'tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang', 'piratenbucht'];
 let BATTLE = null, BATTLE_END = null;   // laufendes bzw. gerade beendetes Battle
 const BQ = { on: false, t0: 0, timer: 0, tick: 0, found: null, drawn: false, waiting: 0, busy: false };
 let BINBOX = null, binboxT = 0;
@@ -3828,7 +3915,7 @@ function entryOk(fixed) {
   if (BRES.again) { BRES.again = false; BATTLE_END = null; overView = false; showTab('home'); battleQueueStart(); }
 }
 function flushPending() { if (CLOUD.pending) { const q = CLOUD.pending; CLOUD.pending = null; cloudHall(q.score, q.lv, true); } }
-const HALL_OF = { nachtfalter: 'halloffame', tiefsee: 'halloffame2', jaguar: 'halloffame3', buehnenbrand: 'halloffame4', goldrausch: 'halloffame5', behemoth: 'halloffame6', wildfang: 'halloffame7' };
+const HALL_OF = { nachtfalter: 'halloffame', tiefsee: 'halloffame2', jaguar: 'halloffame3', buehnenbrand: 'halloffame4', goldrausch: 'halloffame5', behemoth: 'halloffame6', wildfang: 'halloffame7', piratenbucht: 'halloffame8' };
 let hsTbl = TABLE_ID;
 const HS_OTHER = {};   // Bestenlisten anderer Tische: { all, allOk, day, dayOk, dayErr, tAll, tDay, busy, sub }
 function hsOther(t) { return HS_OTHER[t] || (HS_OTHER[t] = { all: [], allOk: false, day: [], dayOk: false, dayErr: false, week: [], weekOk: false, weekErr: false, tAll: 0, tDay: 0, tWeek: 0 }); }
@@ -4066,7 +4153,21 @@ function paintBackdrop(force) {   // Bühnen-/Himmelsbild hinter dem Tisch, pass
   let gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, hexCss(top)); gr.addColorStop(.55, hexCss(mid)); gr.addColorStop(1, hexCss(mixHex(L.bg, 0, .35))); g.fillStyle = gr; g.fillRect(0, 0, w, h);
   const glow = (x, y, r, col, a) => { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, hexCss(col, a)); q.addColorStop(1, hexCss(col, 0)); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); };
   const D = Math.max(w, h);
-  if (T7) {   // Tag in der Wildnis: Himmel, Sonne, Wolken, Hügel, Vulkan in der Ferne
+  if (T8) {   // Meer bis zum Horizont: Abendhimmel, Sonne, Inseln mit Palmen, Wellen; Sturm und Geisterstunde dunkler
+    const lv = S.level, dark = lv === 2 || lv === 3, sky = g.createLinearGradient(0, 0, 0, h * .62);
+    sky.addColorStop(0, dark ? '#0a1424' : lv === 4 ? '#3a7ad0' : '#2a4a8a'); sky.addColorStop(.7, dark ? hexCss(mixHex(L.bg, L.accent, .25)) : lv === 4 ? '#9ad8ff' : '#ff9a6a'); sky.addColorStop(1, dark ? hexCss(mixHex(L.bg, L.bump, .3)) : lv === 4 ? '#e8f8ff' : '#ffd08a');
+    g.fillStyle = sky; g.fillRect(0, 0, w, h * .62);
+    if (dark) { for (let i = 0; i < 120; i++) { g.fillStyle = `rgba(255,255,255,${.15 + rn() * .5})`; g.fillRect(rn() * w, rn() * h * .5, 1, 1); } g.fillStyle = '#f4f0d8'; g.beginPath(); g.arc(w * .8, h * .16, D * .03, 0, 7); g.fill(); glow(w * .8, h * .16, D * .12, 0xd8f0ff, .4); }
+    else { glow(w * .7, h * .5, D * .3, 0xffc070, .8); g.fillStyle = '#fff0c0'; g.beginPath(); g.arc(w * .7, h * .52, D * .05, 0, 7); g.fill(); }
+    g.fillStyle = dark ? 'rgba(40,50,70,.7)' : 'rgba(255,255,255,.7)'; for (let i = 0; i < 6; i++) { const x = rn() * w, y = h * (.08 + rn() * .3), rr = D * (.025 + rn() * .03); for (let k = 0; k < 4; k++) { g.beginPath(); g.arc(x + k * rr * .8, y + (k % 2) * rr * .3, rr * (1 - Math.abs(k - 1.5) * .2), 0, 7); g.fill(); } }
+    const sea = g.createLinearGradient(0, h * .6, 0, h); sea.addColorStop(0, dark ? '#0c2a3a' : '#1f8aa8'); sea.addColorStop(1, dark ? '#04121a' : '#0a4a62'); g.fillStyle = sea; g.fillRect(0, h * .6, w, h * .4);
+    g.strokeStyle = dark ? 'rgba(160,220,255,.18)' : 'rgba(255,255,255,.35)'; g.lineWidth = 1; for (let i = 0; i < 70; i++) { const x = rn() * w, y = h * (.62 + rn() * .38), l = D * (.01 + rn() * .03); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + l / 2, y - 2, x + l, y); g.stroke(); }
+    if (!dark) { g.fillStyle = 'rgba(255,220,150,.35)'; for (let i = 0; i < 18; i++) g.fillRect(w * .7 - D * .05 + rn() * D * .1, h * (.62 + i * .02), D * (.02 + rn() * .05), 1.5); }
+    const isle = (x, wd, ht) => { g.fillStyle = dark ? '#0a1a14' : '#2a6a3a'; g.beginPath(); g.ellipse(x, h * .61, wd, ht, 0, Math.PI, 0); g.fill(); g.fillStyle = dark ? '#1a2a20' : '#e8d29a'; g.fillRect(x - wd, h * .605, wd * 2, h * .008);
+      for (let k = 0; k < 3; k++) { const px = x + (k - 1) * wd * .45, py = h * .61 - ht * .8; g.strokeStyle = dark ? '#0a1a14' : '#5a3a1a'; g.lineWidth = 2; g.beginPath(); g.moveTo(px, h * .61); g.quadraticCurveTo(px + 4, py + 10, px + 2, py); g.stroke();
+        g.fillStyle = dark ? '#0e2018' : '#2a8a3a'; for (let a = 0; a < 5; a++) { g.beginPath(); g.ellipse(px + 2 + Math.cos(a * 1.25) * 7, py + Math.sin(a * 1.25) * 3, 8, 2.5, a * 1.25, 0, 7); g.fill(); } } };
+    isle(w * .14, D * .09, D * .05); isle(w * .9, D * .07, D * .035);
+  } else if (T7) {   // Tag in der Wildnis: Himmel, Sonne, Wolken, Hügel, Vulkan in der Ferne
     const day = S.level < 3, sky = g.createLinearGradient(0, 0, 0, h);
     sky.addColorStop(0, day ? '#3a9ae0' : hexCss(mixHex(L.bg, 0xffffff, .1))); sky.addColorStop(.6, day ? '#a8dcff' : hexCss(mixHex(L.bg, L.accent, .3))); sky.addColorStop(1, day ? '#e8f6ff' : hexCss(mixHex(L.bg, L.bump, .3))); g.fillStyle = sky; g.fillRect(0, 0, w, h);
     glow(w * .78, h * .2, D * .22, 0xfff2a0, .9); g.fillStyle = '#fff8d0'; g.beginPath(); g.arc(w * .78, h * .2, D * .045, 0, 7); g.fill();
@@ -4181,7 +4282,24 @@ function floorTexture() {
   const rg = g.createRadialGradient(185, 230, 10, 185, 230, 170);
   rg.addColorStop(0, bump + '40'); rg.addColorStop(1, bump + '00'); g.fillStyle = rg; g.fillRect(0, 0, W, H);
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  if (T7) {
+  if (T8) {
+    // Hafenbecken: helles Türkis, Lichtnetz vom Wasser, Sandbank unten, Steinkante, Holzstege
+    for (let i = 0; i < 900; i++) { const x = 20 + rnd() * 340, y = 20 + rnd() * 620, len = 6 + rnd() * 14, a = rnd() * 6.3;
+      g.strokeStyle = `rgba(220,255,250,${.06 + rnd() * .14})`; g.lineWidth = .5 + rnd() * .9; g.beginPath(); g.moveTo(x, y);
+      g.quadraticCurveTo(x + Math.cos(a) * len * .5 + (rnd() - .5) * 6, y + Math.sin(a) * len * .5 + (rnd() - .5) * 6, x + Math.cos(a) * len, y + Math.sin(a) * len); g.stroke(); }
+    for (let i = 0; i < 60; i++) { const x = 22 + rnd() * 336, y = 30 + rnd() * 560; g.fillStyle = `rgba(255,255,255,${.08 + rnd() * .12})`; g.beginPath(); g.ellipse(x, y, 3 + rnd() * 6, 1 + rnd() * 2, rnd() * 3, 0, 7); g.fill(); }
+    const sand = g.createLinearGradient(0, 560, 0, 720); sand.addColorStop(0, 'rgba(240,214,160,0)'); sand.addColorStop(.3, 'rgba(240,214,160,.6)'); sand.addColorStop(1, 'rgba(214,180,120,.9)');
+    g.fillStyle = sand; g.fillRect(0, 560, W, 160);
+    g.strokeStyle = 'rgba(150,110,60,.3)'; g.lineWidth = .8; for (let y = 610; y < 720; y += 8) { g.beginPath(); for (let x = 20; x <= 360; x += 6) g.lineTo(x, y + Math.sin(x / 12 + y) * 2); g.stroke(); }
+    // Schaumkante, wo das Wasser auf den Sand trifft
+    g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 2; g.beginPath(); for (let x = 20; x <= 360; x += 4) g.lineTo(x, 586 + Math.sin(x / 9) * 3 + Math.sin(x / 23) * 4); g.stroke();
+    // Kaimauer aus Steinen an beiden Seiten oben
+    for (const [x0, x1] of [[20, 44], [336, 356]]) for (let y = 40; y < 330; y += 12) for (let x = x0; x < x1; x += 12) { g.fillStyle = `rgba(${150 + rnd() * 40 | 0},${140 + rnd() * 30 | 0},${120 + rnd() * 30 | 0},.75)`; g.beginPath(); g.roundRect(x + 1, y + (x % 24 ? 6 : 0) + 1, 10, 10, 2); g.fill(); }
+    // Holzsteg unter den Flippern
+    for (let k = 0; k < 9; k++) { const y = 628 + k * 10; g.fillStyle = k % 2 ? 'rgba(120,72,36,.85)' : 'rgba(140,86,44,.85)'; g.fillRect(70, y, 230, 9); g.fillStyle = 'rgba(40,20,8,.5)'; for (const x of [80, 185, 290]) { g.beginPath(); g.arc(x, y + 4.5, 1.1, 0, 7); g.fill(); } }
+    // Strudel-Wirbel unter dem Trichter
+    g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1.2; for (let k = 0; k < 4; k++) { g.beginPath(); for (let a = 0; a < 9; a += .2) { const rr = 4 + a * 4.2; g.lineTo(290 + Math.cos(a + k * 1.57) * rr, 140 + Math.sin(a + k * 1.57) * rr * .8); } g.stroke(); }
+  } else if (T7) {
     // Wiese: Grashalme, Blumen, Bach, Teich, Lichtkranz um die Fangkapsel, Trittsteine
     for (let i = 0; i < 1400; i++) { const x = 22 + rnd() * 334, y = 30 + rnd() * 660; g.strokeStyle = `rgba(${160 + rnd() * 60 | 0},${220 + rnd() * 35 | 0},${90 + rnd() * 60 | 0},${.12 + rnd() * .2})`; g.lineWidth = .6; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (rnd() - .5) * 3, y - 3 - rnd() * 3); g.stroke(); }
     const fl = ['#ffe14a', '#ff7ab0', '#ffffff', '#b48aff', '#ff9a3a']; for (let i = 0; i < 160; i++) { const x = 24 + rnd() * 330, y = 40 + rnd() * 640; g.fillStyle = fl[i % 5]; for (let k = 0; k < 5; k++) { const a = k / 5 * 6.28; g.beginPath(); g.arc(x + Math.cos(a) * 1.3, y + Math.sin(a) * 1.3, .9, 0, 7); g.fill(); } g.fillStyle = '#ffcf3a'; g.beginPath(); g.arc(x, y, .7, 0, 7); g.fill(); }
@@ -4324,7 +4442,18 @@ function floorTexture() {
   const wing = (cx, cy, rx, ry, rot, col) => { g.save(); g.translate(cx, cy); g.rotate(rot); g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
     g.fillStyle = col + '55'; g.fill(); g.lineWidth = 1.6; g.strokeStyle = col; g.stroke();
     g.beginPath(); g.ellipse(0, -ry * .2, rx * .45, ry * .45, 0, 0, Math.PI * 2); g.strokeStyle = col + 'aa'; g.lineWidth = 1; g.stroke(); g.restore(); };
-  if (T7) {
+  if (T8) {
+    // Windrose als Herzstück
+    g.save(); g.translate(185, 445);
+    g.fillStyle = 'rgba(8,40,52,.55)'; g.beginPath(); g.arc(0, 0, 58, 0, 7); g.fill();
+    g.strokeStyle = '#f4e2b8'; g.lineWidth = 1.5; g.beginPath(); g.arc(0, 0, 54, 0, 7); g.stroke(); g.lineWidth = .7; g.beginPath(); g.arc(0, 0, 46, 0, 7); g.stroke();
+    for (let k = 0; k < 32; k++) { const a = k / 32 * Math.PI * 2, r1 = k % 4 ? 50 : 46; g.beginPath(); g.moveTo(Math.cos(a) * r1, Math.sin(a) * r1); g.lineTo(Math.cos(a) * 54, Math.sin(a) * 54); g.stroke(); }
+    const pt = (a, len, wd, c1, c2) => { for (const sd of [-1, 1]) { g.fillStyle = sd < 0 ? c1 : c2; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(a + sd * Math.PI / 2) * wd, Math.sin(a + sd * Math.PI / 2) * wd); g.lineTo(Math.cos(a) * len, Math.sin(a) * len); g.closePath(); g.fill(); } };
+    for (let k = 0; k < 8; k++) pt(k * Math.PI / 4 + Math.PI / 8, 30, 5, '#2a6478', '#3fa0b0');
+    for (let k = 0; k < 4; k++) pt(k * Math.PI / 2 - Math.PI / 2, 44, 8, wall, '#b8862a');
+    g.fillStyle = bump; g.beginPath(); g.arc(0, 0, 4, 0, 7); g.fill();
+    g.font = '9px Bungee, Impact, sans-serif'; g.textAlign = 'center'; g.fillStyle = '#fff4d8'; g.fillText('N', 0, -46 + 3); g.restore();
+  } else if (T7) {
     // Fangfieber-Anzeige: Blatt mit Leuchtskala
     g.save(); g.translate(185, 446); g.fillStyle = 'rgba(20,60,20,.8)'; g.beginPath(); g.ellipse(0, 0, 70, 34, 0, 0, 7); g.fill(); g.strokeStyle = acc; g.lineWidth = 2; g.stroke(); g.restore();
     for (let i = 0; i < 10; i++) { const [x, y] = VU_POS(i); g.fillStyle = 'rgba(0,0,0,.6)'; g.beginPath(); g.ellipse(x, y, 6, 4.5, 0, 0, 7); g.fill(); }
@@ -4388,16 +4517,16 @@ function floorTexture() {
   label(TNAME.toUpperCase(), 185, 538, T6 ? 16 : 21, 'rgba(243,233,255,.85)');
   for (let i = 1; i <= 5; i++) label('×' + i, 125 + (i - 1) * 30, 511, 10, wall);
   label(T7 ? 'ENTWICKLUNG' : 'MULTIBALL', T7 ? 178 : 185, T7 ? 176 : 395, T7 ? 6 : 11, bump);
-  label(TN ? '' : T2 ? 'WAL' : T3 ? 'LIANE' : T5 ? 'MINENBAHN' : T4 ? 'DRAHTRAMPE' : 'RAMPE', T2 ? 92 : 62, T2 ? 300 : 312, TK ? 6 : 9, acc);
+  label(TN ? '' : T8 ? 'ACHTERBAHN' : T2 ? 'WAL' : T3 ? 'LIANE' : T5 ? 'MINENBAHN' : T4 ? 'DRAHTRAMPE' : 'RAMPE', T2 ? 92 : 62, T2 ? 300 : 312, TK ? 6 : 9, acc);
   if (T4) { label('BACKSTAGE', SAUCER.x, SAUCER.y + 26, 6, wall); label('STIMMUNG', 185, 474, 7, '#ffffff'); }
   if (T5) { label('SALOON', SAUCER.x, SAUCER.y - 14, 6, wall); label('GOLDADER', 185, 474, 7, '#ffe9a0'); label('DUELL', 205, 288, 5, bump); label('TNT', TNT.x, TNT.y + 32, 6, '#ff5a3a'); label('DAMPFLOK', 300, TRAIN_Y + 4, 5, acc, -Math.PI / 2); label('EXPRESS', 198, 226, 5, '#ffe9a0'); }
   if (T7) { label('NEST', SAUCER.x, SAUCER.y - 16, 5, wall); label('FANGFIEBER', 185, 474, 7, acc); label('FANGKAPSEL', WILD.orb.x, WILD.orb.y - 38, 5, '#ffe14a'); label('MAGNET', WILD.mag.x, WILD.mag.y + 26, 5, '#ff6a6a'); label('SCHLANGENBAHN', 88, 326, 4, '#7dff6a'); label('VULKAN-ORBIT', 30, 250, 5, '#ffa040', -Math.PI / 2); label('SCHLANGENBAHN', 296, 394, 4, '#7dff6a'); label('LOOPING', LOOP7.x, 330, 5, '#8ae8ff'); label('ARENA', 186, 196, 6, '#ffe14a'); label('VULKAN-ORBIT', 342, 250, 5, '#ffa040', Math.PI / 2); }
   if (T6) { label('BUNKER', SAUCER.x, SAUCER.y + 26, 6, wall); label('ATEMSTRAHL', 185, 474, 7, acc); label('PANZER', 128, TANK_Y + 3, 5, bump); label('WOLKENKRATZER', 252, 170, 5, wall); label('HOCHBAHN', 198, 250, 5, acc); label('BRÜCKE', 134, 246, 5, acc); label('HOCHBAHN', 80, 394, 5, acc); label('BRÜCKE', 306, 394, 5, acc); label('KLAUE', CLAW.x, CLAW.y + 22, 5, bump); label('ORBIT', 34, 250, 6, acc, -Math.PI / 2); label('ORBIT', 330, 200, 6, acc, Math.PI / 2); }
   if (T3) { label('JAGUAR-MAUL', SAUCER.x, SAUCER.y + 26, 6, wall); label('RELIKTE', 185, 474, 7, acc); label('SCHLANGE', 185, SHIELD.y + 28, 6, '#c8ff8a'); label('TEMPELTOR', 185, 226, 6, wall); }
   if (!T7) label('LOCK', LOCK_POS[0], LOCK_POS[1] + (T4 ? -11 : 16), 6, acc); label('EXTRA', 125, 368, 6, acc);
-  (T4 || T7 ? [] : T6 ? ['KREB', 'ROCH', 'WURM', 'GOLM'] : T5 ? ['POST', 'MINE', 'GOLD', 'STECK'] : T3 ? ['SCHL', 'LIAN', 'WASS', 'JAGD'] : T2 ? ['BLAS', 'KORK', 'STRÖ', 'KRAK'] : ['BUMP', 'RAMP', 'SPIN', 'F-A-L']).forEach((t, i) => label(t, 146 + i * 26, 352, 5, bump));
+  (T4 || T7 ? [] : T8 ? ['FASS', 'BAHN', 'LOOP', 'FLAG'] : T6 ? ['KREB', 'ROCH', 'WURM', 'GOLM'] : T5 ? ['POST', 'MINE', 'GOLD', 'STECK'] : T3 ? ['SCHL', 'LIAN', 'WASS', 'JAGD'] : T2 ? ['BLAS', 'KORK', 'STRÖ', 'KRAK'] : ['BUMP', 'RAMP', 'SPIN', 'F-A-L']).forEach((t, i) => label(t, 146 + i * 26, 352, 5, bump));
   label('SPINNER', 321, 300, 7, acc);
-  label(TN ? '' : T2 ? 'KORKENZIEHER' : T3 ? 'WASSERFALL' : T5 ? 'GOLDMINE' : T4 ? 'KISTE' : 'TRICHTER', 322, 244, T2 || T5 ? 6 : 7, acc);
+  label(TN ? '' : T8 ? 'LOOPING' : T2 ? 'KORKENZIEHER' : T3 ? 'WASSERFALL' : T5 ? 'GOLDMINE' : T4 ? 'KISTE' : 'TRICHTER', 322, 244, T2 || T5 ? 6 : 7, acc);
   label('KICKBACK', 32, 560, 7, acc, -Math.PI / 2); if (T7) label('KICKBACK', 338, 560, 7, acc, Math.PI / 2);
   label('KUGEL-SCHUTZ', 185, 680, 8, acc);
   label('LEVEL ' + lvNum(), T4 ? 236 : T5 ? 196 : T3 ? 250 : T7 ? 120 : 185, T4 ? 150 : T5 ? 128 : T3 ? 252 : T7 ? 128 : 140, 10, 'rgba(243,233,255,.7)');
@@ -4419,7 +4548,12 @@ function cabRnd(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) 
 function cabMotif(g, x, y, s, rnd, L) {
   const W = hexCss(L.wall, .9), A = hexCss(L.accent, .85), B = hexCss(L.bump, .85);
   g.save(); g.translate(x, y); g.rotate((rnd() - .5) * .8);
-  if (T7) {        // Blume
+  if (T8) {        // Anker oder Kompassstern
+    if (rnd() < .55) { g.strokeStyle = rnd() < .5 ? W : A; g.lineWidth = s * .14; g.lineCap = 'round';
+      g.beginPath(); g.arc(0, -s * .72, s * .16, 0, 7); g.moveTo(0, -s * .56); g.lineTo(0, s * .8); g.moveTo(-s * .4, -s * .3); g.lineTo(s * .4, -s * .3); g.stroke();
+      g.beginPath(); g.arc(0, s * .1, s * .7, .35, Math.PI - .35); g.stroke(); }
+    else { g.fillStyle = rnd() < .5 ? B : W; g.beginPath(); for (let k = 0; k < 8; k++) { const rr = k % 2 ? s * .3 : s, a = k * Math.PI / 4; g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } g.closePath(); g.fill(); }
+  } else if (T7) {        // Blume
     const c = [W, B, A, '#ffffffcc'][Math.floor(rnd() * 4)];
     g.fillStyle = c; for (let k = 0; k < 5; k++) { const a = k * Math.PI * 2 / 5; g.beginPath(); g.ellipse(Math.cos(a) * s * .5, Math.sin(a) * s * .5, s * .42, s * .26, a, 0, 7); g.fill(); }
     g.fillStyle = hexCss(L.wall, 1); g.beginPath(); g.arc(0, 0, s * .26, 0, 7); g.fill();
@@ -4694,6 +4828,31 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
   }
 }
 
+// ---------- Piratenbucht: 3D-Modelle (Kenney Pirate Kit, CC0) aus modelle/piraten/ ----------
+// Jedes Modell wird einmal geladen und danach als Kopie eingesetzt (Bumper werden bei jedem Level neu gebaut)
+const PIR_BASE = (location.pathname.includes('/entwicklung/') ? '../' : '') + 'modelle/', pirCache = {};   // Modelle ohne Ordner kommen aus piraten/
+let pirLoader = null;
+function pirModel(n) {
+  if (!pirLoader) pirLoader = import('./vendor/three/addons/loaders/GLTFLoader.js').then(({ GLTFLoader }) => new GLTFLoader());
+  if (!pirCache[n]) pirCache[n] = pirLoader.then(ld => ld.loadAsync(PIR_BASE + (n.includes('/') ? n : 'piraten/' + n) + '.glb')).then(g => {
+    g.scene.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.userData.pir = 1; o.material.envMap = envTex; o.material.envMapIntensity = .35; } }); return g.scene; });
+  return pirCache[n].then(sc => sc.clone());
+}
+// Modell n in par setzen: Position, Größe (sy/sz optional getrennt), Drehung um y
+function pirPut(n, par, x, y, z, s, ry = 0, sy = s, sz = s) {
+  return pirModel(n).then(o => { o.position.set(x, y, z); o.scale.set(s, sy, sz); o.rotation.y = ry; par.add(o); return o; }).catch(e => { console.warn('Modell fehlt:', n, e); return null; });
+}
+// Holz für Wände, Pfosten, Schleudern und die Planke
+const pirWood = T8 ? (() => {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 256; const g = c.getContext('2d');
+  for (let k = 0; k < 8; k++) { g.fillStyle = ['#8a5a32', '#7a4c28', '#946238', '#82532c'][k % 4]; g.fillRect(0, k * 32, 256, 32); g.fillStyle = 'rgba(40,20,8,.55)'; g.fillRect(0, k * 32 + 30, 256, 2);
+    g.strokeStyle = 'rgba(50,26,10,.25)'; g.lineWidth = 1; for (let i = 0; i < 4; i++) { const y = k * 32 + 5 + i * 7; g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= 256; x += 16) g.lineTo(x, y + Math.sin(x / 30 + k + i) * 1.5); g.stroke(); }
+    g.fillStyle = 'rgba(30,14,4,.7)'; for (const x of [(k * 70) % 256 + 10, (k * 70 + 128) % 256 + 10]) { g.beginPath(); g.arc(x, k * 32 + 9, 2, 0, 7); g.arc(x, k * 32 + 22, 2, 0, 7); g.fill(); } }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t;
+})() : null;
+const woodMat = T8 ? new THREE.MeshStandardMaterial({ map: pirWood, color: 0xffffff, roughness: .8, metalness: 0 }) : null;
+const ropeMat = T8 ? new THREE.MeshStandardMaterial({ color: 0xd8c08a, roughness: .95 }) : null;
+
 // ---------- Wände, Neonröhren, Pfosten ----------
 function tubeAlong(points, r, mat) {
   const path = new THREE.CurvePath();
@@ -4706,7 +4865,7 @@ for (const s of segs) {
   const [x1, z1] = P(s.x1, s.y1), [x2, z2] = P(s.x2, s.y2);
   const L = Math.hypot(x2 - x1, z2 - z1), ang = -Math.atan2(z2 - z1, x2 - x1);
   const th = s.kind === 'post' ? .14 : .26;
-  const body = add3(new THREE.Mesh(new THREE.BoxGeometry(L + .02, s.h, th), s.kind === 'post' ? chrome : darkMetal), true, true);
+  const body = add3(new THREE.Mesh(new THREE.BoxGeometry(L + .02, s.h, th), T8 ? woodMat : s.kind === 'post' ? chrome : darkMetal), true, true);
   body.position.set((x1 + x2) / 2, base + s.h / 2, (z1 + z2) / 2); body.rotation.y = ang;
   if (s.kind !== 'post') add3(tubeAlong([V(s.x1, s.y1, base + s.h + .07), V(s.x2, s.y2, base + s.h + .07)], .085, capMat), false);
 }
@@ -4715,9 +4874,9 @@ const POSTS = [[68, 450], [68, 530], [108, 556], [302, 450], [302, 530], [262, 5
 const postGeo = new THREE.CylinderGeometry(.17, .17, 1.2, 16), capGeo = new THREE.SphereGeometry(.2, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), ringGeo = new THREE.TorusGeometry(.22, .07, 10, 24);
 for (const [x, y, lv] of POSTS) {
   const v = V(x, y), b0 = lv ? DECK_H : 0;
-  const p = add3(new THREE.Mesh(postGeo, chrome)); p.position.set(v.x, b0 + .6, v.z);
-  const c = add3(new THREE.Mesh(capGeo, chrome)); c.position.set(v.x, b0 + 1.2, v.z);
-  const r = add3(new THREE.Mesh(ringGeo, rubber)); r.rotation.x = Math.PI / 2; r.position.set(v.x, b0 + BR, v.z);
+  const p = add3(new THREE.Mesh(postGeo, T8 ? woodMat : chrome)); p.position.set(v.x, b0 + .6, v.z);
+  const c = add3(new THREE.Mesh(capGeo, T8 ? darkMetal : chrome)); c.position.set(v.x, b0 + 1.2, v.z);
+  const r = add3(new THREE.Mesh(ringGeo, T8 ? ropeMat : rubber)); r.rotation.x = Math.PI / 2; r.position.set(v.x, b0 + BR, v.z);
 }
 function extrude(shape, depth, mat, bevel = .05) {
   const geo = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: bevel > 0, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 3, curveSegments: 24 });
@@ -4726,13 +4885,13 @@ function extrude(shape, depth, mat, bevel = .05) {
 }
 
 // ---------- Schleudern ----------
-const slingBodyMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .15, metalness: 0, transparent: true, opacity: .55, emissive: COL.teal, emissiveIntensity: .35 });
+const slingBodyMat = T8 ? woodMat : new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .15, metalness: 0, transparent: true, opacity: .55, emissive: COL.teal, emissiveIntensity: .35 });
 const slingKick = slings.map(([A, B, Cc]) => {
   const pts = [A, B, Cc].map(p => P(...p)), ctr = pts.reduce((a, p) => [a[0] + p[0] / 3, a[1] + p[1] / 3], [0, 0]);
   const shrink = pts.map(p => [ctr[0] + (p[0] - ctr[0]) * .78, ctr[1] + (p[1] - ctr[1]) * .78]);
   const sh = new THREE.Shape(); sh.moveTo(shrink[0][0], -shrink[0][1]); sh.lineTo(shrink[1][0], -shrink[1][1]); sh.lineTo(shrink[2][0], -shrink[2][1]); sh.closePath();
   add3(extrude(sh, .75, slingBodyMat, .08)).position.y = .05;
-  add3(tubeAlong([A, B, Cc, A].map(p => V(p[0], p[1], BR)), .09, whiteRubber));
+  add3(tubeAlong([A, B, Cc, A].map(p => V(p[0], p[1], BR)), .09, T8 ? ropeMat : whiteRubber));
   const mat = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: COL.teal, emissiveIntensity: 2 });
   const [x1, z1] = pts[0], [x2, z2] = pts[2];
   const bar = add3(new THREE.Mesh(new THREE.BoxGeometry(Math.hypot(x2 - x1, z2 - z1) * .7, .14, .14), mat), false);
@@ -4791,6 +4950,11 @@ function buildBumper(b) {
     for (let k = 0; k < 9; k++) { const a = k / 9 * Math.PI * 2, rr = r * (1.05 + (k % 2) * .25); const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r * (.42 + (k % 3) * .08), 1), bm[k % 3]); m.position.set(Math.cos(a) * rr, .32 + (k % 3) * .12, Math.sin(a) * rr); m.castShadow = true; bush.add(m); }
     for (let k = 0; k < 4; k++) { const fl = new THREE.Mesh(new THREE.SphereGeometry(.07, 8, 6), new THREE.MeshStandardMaterial({ color: [0xffe14a, 0xff7ab0, 0xffffff, 0xb48aff][k], emissive: [0xffe14a, 0xff7ab0, 0xffffff, 0xb48aff][k], emissiveIntensity: .4 })); const a = k * 1.7; fl.position.set(Math.cos(a) * r * 1.2, .62, Math.sin(a) * r * 1.2); bush.add(fl); }
     capM.color.set(0x7dff6a); capM.emissive.set(0x3ac25a); ringMat.color.set(0x5ad15a); ringMat.emissive.set(0x3ac25a); }
+  if (T8) {   // Pulverfass statt Glaskappe; der goldene Ring darunter leuchtet bei Treffern
+    grp.children.forEach((m, k) => { if (k === 2 || k === 3) m.visible = false; }); capDisc.visible = false; top.visible = false;
+    ringMat.color.set(0xffc45a); ringMat.emissive.set(0xff9a2a); ring.material = ropeMat;
+    pirPut('barrel', cap, 0, -.95, 0, r * .95 / .67, b.x * .1, r * .72 / .67);
+  }
   table.add(grp);
   return { grp, ringMat, capM, cap, ring, bush };
 }
@@ -4807,7 +4971,9 @@ const targetMeshes = targets.map(t => {
   const [x1, z1] = P(t.x1, t.y1), [x2] = P(t.x2, t.y2);
   const m = add3(new THREE.Mesh(new THREE.BoxGeometry(x2 - x1 - .06, .8, .16), new THREE.MeshStandardMaterial({ color: COL.coral, emissive: COL.coral, emissiveIntensity: .8, roughness: .35 })));
   const face = new THREE.Mesh(new THREE.PlaneGeometry(x2 - x1 - .12, .74), new THREE.MeshStandardMaterial({ map: targetTex, emissive: 0xffffff, emissiveMap: targetTex, emissiveIntensity: .25, transparent: true, roughness: .4 })); face.position.z = .085; m.add(face);
-  m.position.set((x1 + x2) / 2, .4, z1); m.userData.dyn = true; return m;
+  m.position.set((x1 + x2) / 2, .4, z1); m.userData.dyn = true;
+  if (T8) { m.material.visible = false; face.visible = false; pirPut('crate', m, 0, -.4, -.1, (x2 - x1 - .08) / 1.08, 0, 1.05, .5); }
+  return m;
 });
 
 // ---------- F-A-L-T-E-R Stehziele ----------
@@ -4838,6 +5004,7 @@ const saucerFx = (() => {
   const rimMat = new THREE.MeshStandardMaterial({ color: 0xe6e2f0, metalness: 1, roughness: .2, envMap: envTex, emissive: COL.amber, emissiveIntensity: 0 });
   const rim = add3(new THREE.Mesh(new THREE.TorusGeometry(.68, .07, 12, 40), rimMat)); rim.rotation.x = Math.PI / 2; rim.position.set(v.x, .05, v.z);
   const kicker = add3(new THREE.Mesh(new THREE.BoxGeometry(.5, .5, .1), chrome)); kicker.position.set(v.x - .55, .25, v.z - .3); kicker.rotation.y = .6;
+  if (T8) { const cv = V(SAUCER.x + 4, SAUCER.y - 27); pirPut('chest', table, cv.x, .1, cv.z, .85, .15); }
   return { rimMat };
 })();
 
@@ -4929,6 +5096,12 @@ const laneGate = (() => {
 
 // ---------- Rampe ----------
 if (T2 || T3 || TK) { const pts = RAMP.map((p, i) => { const [x, z] = P(...p); return new THREE.Vector3(x, RAMP_H[i] + BR, z); }); rampCurve = new THREE.CatmullRomCurve3(pts, false, 'centripetal'); rampLen = rampCurve.getLength(); if (T5) buildExpress(); globalThis.__rampRail = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: COL.teal }); globalThis.__rampFloor = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial()); }
+else if (T8) {   // Achterbahn: Kurve hier, Schienen in buildCoasters()
+  rampCurve = new THREE.CatmullRomCurve3(RAMP.map((p, i) => { const [x, z] = P(...p); return new THREE.Vector3(x, RAMP_H[i] + BR, z); }), false, 'centripetal');
+  rampLen = rampCurve.getLength();
+  globalThis.__rampRail = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: COL.teal, emissiveIntensity: 2 });
+  let hi = -1; for (let i = 0; i <= 400; i++) { const y = rampCurve.getPointAt(i / 400).y; if (y > hi) { hi = y; CHAIN8.a = i / 400 * rampLen; } }
+}
 else {
   const pts = RAMP.map((p, i) => { const [x, z] = P(...p); return new THREE.Vector3(x, RAMP_H[i] + BR, z); });
   rampCurve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
@@ -4950,6 +5123,11 @@ else {
     const m = new THREE.Mesh(g, mat); m.castShadow = true; table.add(m); return m;
   };
   globalThis.__rampFloor = strip(floorPos, new THREE.MeshStandardMaterial({ color: COL.teal, transparent: true, opacity: .2, side: THREE.DoubleSide, roughness: .08, emissive: COL.teal, emissiveIntensity: .08, depthWrite: false }));
+  if (T8) {   // Planke: Holzbretter quer zur Fahrtrichtung
+    const uv = []; for (let i = 0; i <= N; i++) { const v = i / N * rampLen / 1.3; uv.push(0, v, 1, v); }
+    __rampFloor.geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    __rampFloor.material = new THREE.MeshStandardMaterial({ map: pirWood, roughness: .8, side: THREE.DoubleSide });
+  }
   const sideMat = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: .18, side: THREE.DoubleSide, roughness: .05, envMap: envTex, depthWrite: false });
   strip(wallL, sideMat); strip(wallR, sideMat);
   const railM = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: COL.teal, emissiveIntensity: 2 });
@@ -4957,9 +5135,61 @@ else {
   for (const t of [.12, .26, .42, .58, .74, .86]) {
     const p = rampCurve.getPointAt(t), hgt = p.y - BR;
     if (hgt < .3) continue;
-    const c = add3(new THREE.Mesh(new THREE.CylinderGeometry(.08, .08, hgt, 10), chrome)); c.position.set(p.x, hgt / 2, p.z);
+    const c = add3(new THREE.Mesh(new THREE.CylinderGeometry(T8 ? .13 : .08, T8 ? .15 : .08, hgt, 10), T8 ? woodMat : chrome)); c.position.set(p.x, hgt / 2, p.z);
   }
   globalThis.__rampRail = railM;
+}
+
+// ---------- Piratenbucht: zwei Achterbahnen aus Kenney-Holzschienen (Coaster Kit, CC0) ----------
+// Mitgeführter Rahmen entlang der Bahn: bleibt auch im Looping stabil (kein Umklappen über Kopf)
+function railFrames(curve, n) {
+  const up = new THREE.Vector3(0, 1, 0), out = []; let side = null;
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, p = curve.getPointAt(t), tg = curve.getTangentAt(t);
+    if (!side) side = new THREE.Vector3().crossVectors(tg, up).normalize(); else side.addScaledVector(tg, -side.dot(tg)).normalize();
+    out.push({ t, p, tg, side: side.clone(), nrm: new THREE.Vector3().crossVectors(side, tg).normalize() });
+  }
+  return out;
+}
+const COASTER = { cart: null, frames: null, d: .6, v: 0 };
+function frameMatrix(f, off, sx = 1) {   // Modell-Achsen: x quer, y nach oben (zur Bahn), z in Fahrtrichtung
+  const M = new THREE.Matrix4().makeBasis(f.side.clone().negate(), f.nrm, f.tg);
+  M.scale(new THREE.Vector3(sx, 1, 1)); M.setPosition(f.p.clone().addScaledVector(f.nrm, off)); return M;
+}
+function buildCoasters() {
+  const loopNeon = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffb347, emissiveIntensity: 1.8 });
+  [{ curve: rampCurve, len: rampLen, neon: __rampRail }, { ...funA, neon: loopNeon }].forEach((tr, k) => {
+    const n = Math.ceil(tr.len / .2), F = railFrames(tr.curve, n);   // ein Holzsegment ist 0,2 lang: lückenlos, ohne Überlappung
+    if (k === 0) COASTER.frames = F;
+    // Leuchtende Führungsschienen links und rechts
+    for (const sd of [-1, 1]) { const pts = F.map(f => f.p.clone().addScaledVector(f.side, sd * .6).addScaledVector(f.nrm, .1)); table.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), n * 2, .04, 6), tr.neon)); }
+    // Holzschienen: ein Kenney-Segment pro Stück, entlang der Bahn gedreht
+    pirModel('achterbahn/coaster-wood-segment').then(o => {
+      let mesh = null; o.traverse(m => { if (m.isMesh && !mesh) mesh = m; });
+      const im = new THREE.InstancedMesh(mesh.geometry, mesh.material, F.length); im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false; im.userData.pir = 1;
+      F.forEach((f, i) => im.setMatrixAt(i, frameMatrix(f, -BR - .24, 1.15)));
+      im.instanceMatrix.needsUpdate = true; table.add(im);
+    }).catch(() => {});
+    // Holzstützen nur am Rand, wo keine Kugel darunter rollt
+    let last = -9;
+    F.forEach(f => {
+      const d = f.t * tr.len, px = f.p.x * 20 + 200, py = f.p.z * 20 + 360, hgt = f.p.y - BR - .3;
+      if (d - last < 2 || f.nrm.y < .8 || hgt < .5 || !(px < 54 || px > 336 || py < 60)) return;
+      last = d; pirPut('achterbahn/support-small', table, f.p.x, 0, f.p.z, .9, 0, hgt);
+    });
+    // Eingangstor am Start
+    { const f = F[Math.round(n * .025)]; pirPut('achterbahn/ride-entrance', table, f.p.x, 0, f.p.z, 1.2, Math.atan2(f.tg.x, f.tg.z)); }
+  });
+  // Wagen auf der Achterbahn: wartet am Start, fährt vor der Kugel her und rollt danach zurück
+  pirModel('achterbahn/coaster-train-front').then(o => { o.matrixAutoUpdate = false; table.add(o); COASTER.cart = o; }).catch(() => {});
+}
+function syncCoaster(dt) {
+  const C = COASTER; if (!C.cart || !C.frames) return;
+  const rb = balls.find(b => b.ramp >= 0);
+  if (rb) { C.d = Math.min(rampLen - .9, rb.ramp + .85); C.v = 0; }
+  else if (C.d > .6) { C.v = Math.min(14, C.v + dt * 10); C.d = Math.max(.6, C.d - C.v * dt); }
+  const F = C.frames, f = F[Math.min(F.length - 1, Math.round(C.d / rampLen * (F.length - 1)))];
+  C.cart.matrix.copy(frameMatrix(f, -BR + .02, 1));
 }
 
 // ---------- Trichterbahn: Glasröhre hinauf, Trichter, Acryl-Rinne hinunter ins Loch ----------
@@ -5014,10 +5244,11 @@ const FX0 = FUN.x + FUN.R * 20 * Math.cos(FUN.a0), FY0 = FUN.y + FUN.R * 20 * Ma
 const funCenter = V(FUN.x, FUN.y, FUN.bot);
 let funFlash = null;
 if (T1 && !TN) {
-funA = trackCurve(T2 ? [[60, 262, BR], [47, 212, 0.9], [43, 166, 2.0], [53, 124, 3.2], [70, 98, 4.3], [FX0, FY0, FUN.rim + BR]]
+funA = trackCurve(T8 ? TRACK_B : T2 ? [[60, 262, BR], [47, 212, 0.9], [43, 166, 2.0], [53, 124, 3.2], [70, 98, 4.3], [FX0, FY0, FUN.rim + BR]]
   : [[330, 215, BR], [341, 182, 1.0], [345, 142, 2.2], [336, 106, 3.5], [320, 88, 4.5], [FX0, FY0, FUN.rim + BR]]);
-funB = trackCurve(T2 ? [[FUN.x, FUN.y, FUN.bot - .25], [104, 172, 2.95], [96, 214, 2.35], [94, 252, 1.6], [99, 288, .85], [105, 308, .45], [SAUCER.x, SAUCER.y, BR * .4]]
+funB = T8 ? funA : trackCurve(T2 ? [[FUN.x, FUN.y, FUN.bot - .25], [104, 172, 2.95], [96, 214, 2.35], [94, 252, 1.6], [99, 288, .85], [105, 308, .45], [SAUCER.x, SAUCER.y, BR * .4]]
   : [[FUN.x, FUN.y, FUN.bot - .25], [252, 124, 3.15], [208, 110, 2.9], [162, 112, 2.6], [118, 152, 2.2], [84, 198, 1.7], [90, 256, 1.1], [104, 302, .55], [SAUCER.x, SAUCER.y, BR * .4]]);
+if (T8) { let up = 0; for (let i = 0; i <= 600; i++) { const y = funA.curve.getPointAt(i / 600).y; if (y > 2.3) up = 1; else if (up && y < 1.2) { CHAIN8.b = i / 600 * funA.len; break; } } buildCoasters(); } else {
 glassTube(funA);
 halfPipe(funB);
 // Stützen: auf den Rollover-Führungen, neben der Rampe und an der Außenwand
@@ -5069,6 +5300,7 @@ if (T2) { // Tiefsee: Rinne hängt an zwei Armen an der linken Wand
   const base = new THREE.Mesh(new THREE.CylinderGeometry(.34, .34, .08, 24), satin); base.position.copy(dome.position).y -= .04; grp.add(base);
   funFlash = domeMat;
   mergeChildren(grp);
+}
 }
 }   // Ende: nur Nachtfalter
 // ---------- Tiefsee: Drehscheibe, Wal, Korkenzieher-Rampe ----------
@@ -6625,17 +6857,17 @@ function funnelPos(b) {
 // ---------- Lauflichter an Rampe, Glasröhre und Rinne (eine Instanz-Gruppe, ein Zeichenaufruf) ----------
 const ledPos = [], ledInfo = [];
 function addLeds(curve, len, track, offsets) {
-  const n = Math.floor(len / .36), upV = new THREE.Vector3(0, 1, 0);
+  const n = Math.floor(len / .36), upV = new THREE.Vector3(0, 1, 0), FR = T8 ? railFrames(curve, n) : null;
   for (let i = 0; i <= n; i++) {
     const t = i / n, p = curve.getPointAt(t), tg = curve.getTangentAt(t);
-    const side = new THREE.Vector3().crossVectors(tg, upV).normalize(), u = new THREE.Vector3().crossVectors(side, tg).normalize();
+    const side = FR ? FR[i].side : new THREE.Vector3().crossVectors(tg, upV).normalize(), u = FR ? FR[i].nrm : new THREE.Vector3().crossVectors(side, tg).normalize();
     for (const [a, b2] of offsets) { ledPos.push(p.clone().addScaledVector(side, a).addScaledVector(u, b2)); ledInfo.push({ track, d: t * len }); }
   }
 }
 addLeds(rampCurve, rampLen, 'ramp', T2 ? [[-.5, .02], [.5, .02]] : TK ? [[-.5, .02], [.5, .02]] : T3 ? [[-.56, -.03], [.56, -.03]] : [[-.68, .12], [.68, .12]]);
 if (T4) addLeds(wire2.curve, wire2.len, 'wire', [[-.5, .02], [.5, .02]]);
 if (T5) addLeds(wire2.curve, wire2.len, 'wire', [[-.56, .1], [.56, .1]]);
-if (T1 && !TN) { addLeds(funA.curve, funA.len, 'up', [[0, .62]]); addLeds(funB.curve, funB.len, 'down', [[-.62, .16], [.62, .16]]); }
+if (T1 && !TN) { addLeds(funA.curve, funA.len, 'up', T8 ? [[-.62, .1], [.62, .1]] : [[0, .62]]); if (!T8) addLeds(funB.curve, funB.len, 'down', [[-.62, .16], [.62, .16]]); }
 const ledMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(.05, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }), ledPos.length);
 { const m4 = new THREE.Matrix4(); ledPos.forEach((p, i) => { m4.makeTranslation(p.x, p.y, p.z); ledMesh.setMatrixAt(i, m4); ledMesh.setColorAt(i, new THREE.Color(0)); }); }
 ledMesh.userData.dyn = true; table.add(ledMesh);
@@ -6747,7 +6979,91 @@ function buildKraken() {
   return K;
 }
 // ---------- Nachtfalter-Figur über dem Tisch ----------
-const moth = T7 ? buildWildTop() : T6 ? buildBehemoth() : T5 ? buildStar() : T2 ? buildKraken() : T3 ? buildJagFigure() : T4 ? buildVolt() : (() => {
+function buildPirates() {   // Piratenbucht: echte 3D-Modelle (Kenney-Kits, CC0) aus modelle/
+  // Kanonenschiff hinten rechts in der Ecke: Rumpf ist ein Hindernis (SHIP8), durch die Pforte vorne geht es hinein
+  const home = V(SHIP8.cx, (SHIP8.y1 + SHIP8.y2) / 2, 0), grp = new THREE.Group(); grp.position.copy(home); table.add(grp);
+  const deco = new THREE.Group(); table.add(deco);
+  const bodyMat = new THREE.MeshStandardMaterial({ color: 0x331a08, emissive: 0xffb347, emissiveIntensity: 1.2, roughness: .5 });
+  const eyeMat = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffd27a, emissiveIntensity: 2.5 });
+  const lamp = new THREE.PointLight(0xffb060, 0, 7, 2); lamp.position.set(0, 1.6, .9); grp.add(lamp);
+  for (const x of [-1.5, 1.5]) { const l = new THREE.Mesh(new THREE.SphereGeometry(.09, 10, 8), eyeMat); l.position.set(x, .9, .55); grp.add(l); }
+  const ship = new THREE.Group(); grp.add(ship);
+  const ghost = new THREE.Group(); ghost.visible = false; table.add(ghost);
+  const cannons = [], flags = [], bob = [];
+  const at = (px, py, h = 0) => V(px, py, h);
+  const P2 = (n, par, v, s, ry = 0, sy, sz) => pirPut(n, par, v.x, v.y, v.z, s, ry, sy ?? s, sz ?? s);
+  pirPut('ship-pirate-large', ship, 0, -.05, 0, .27, Math.PI / 2);
+  pirPut('barrel', ship, -1.1, .5, -.1, .2); pirPut('barrel', ship, -.8, .5, .15, .2, 1); pirPut('chest', ship, 1.05, .52, 0, .22, -.3);
+  // Bugkanone zeigt aufs Spielfeld; Mündungsblitz beim Schuss
+  const gun = new THREE.Group(); gun.position.set(0, .5, .45); gun.rotation.y = SHIP8.aim; ship.add(gun);
+  pirPut('cannon', gun, 0, 0, 0, .5, 0);
+  const flashM = new THREE.MeshBasicMaterial({ color: 0xffd27a, transparent: true, opacity: 0, depthWrite: false });
+  const muzzle = new THREE.Mesh(new THREE.SphereGeometry(.35, 12, 8), flashM); muzzle.position.set(0, .3, 1.1); gun.add(muzzle);
+  const gunLight = new THREE.PointLight(0xffa040, 0, 8, 2); gunLight.position.set(0, .6, 1.4); gun.add(gunLight);
+  let recoil = 0;
+  // Kanonen auf den Schleudern, Mündung nach oben ins Feld, daneben Kugelstapel
+  for (const [px, ry] of [[81, Math.PI - .35], [289, Math.PI + .35]]) {
+    P2('cannon', deco, at(px, 520, .95), .78, ry).then(c => c && cannons.push(c));
+    for (const [dx, dy, h] of [[-9, 22, 0], [-2, 24, 0], [-5.5, 23, .3]]) P2('cannon-ball', deco, at(px + dx * (px < 185 ? 1 : -1), 520 + dy, .95 + .2 + h), .32);
+  }
+  // Wimpel auf den Bahnpfosten, Flaschen auf den Inlane-Pfosten, Piratenflagge am Spinner
+  for (const px of [162, 208]) P2('flag-pirate-pennant', deco, at(px, 70, 1.25), .34, Math.PI).then(f => f && flags.push(f));
+  for (const [px, py] of [[68, 450], [302, 450], [41, 452]]) P2('bottle', deco, at(px, py, 1.28), .5, px);
+  P2('flag-pirate', deco, at(SPIN.x2, SPIN.y, 1.2), .45, Math.PI).then(f => f && flags.push(f));
+  // Ecken oben hinter den Schrägen: Burgturm links, Wachturm rechts
+  P2('tower-complete-small', deco, at(21, 21), .3, .4);
+  P2('tower-watch', deco, at(379, 21), .3, -.5);
+  // Palmeninsel unten in der Mitte (Hindernis) und zwei Bojen (Hindernisse)
+  P2('patch-sand', deco, at(185, 508), .17, .3); P2('palm-detailed-bend', deco, at(183, 506), .3, 2.2); P2('rocks-sand-b', deco, at(194, 514), .12, 1);
+  for (const px of [84, 286]) P2('boote/buoy-flag', deco, at(px, 404), .42, px).then(b => b && bob.push(b));
+  // Im toten Winkel unter den Inlanes: Insel mit Palme und Kisten links, Felsen mit Palme rechts, Boote am Steg
+  P2('patch-sand-foliage', deco, at(66, 652), .13, .4); P2('palm-bend', deco, at(62, 648), .3, .5); P2('crate-bottles', deco, at(98, 664), .3, .3);
+  P2('rocks-sand-b', deco, at(306, 652), .22, 2); P2('palm-straight', deco, at(310, 650), .3, 1.4);
+  P2('boat-row-small', deco, at(90, 700), .32, 1.3).then(b => b && bob.push(b));
+  P2('boote/boat-sail-a', deco, at(286, 698), .2, -1.2).then(b => b && bob.push(b));
+  // Ziel-Tor über dem Achterbahn-Ausgang, Fähnchen am Loch, Laternen auf den Außenpfosten
+  P2('boote/gate-finish', deco, at(RAMP_EXIT[0], RAMP_EXIT[1] + 6), .24, .45);
+  P2('minigolf/flag-large-red', deco, at(SAUCER.x - 20, SAUCER.y + 4), .9, .4).then(f => f && flags.push(f));
+  for (const [px, py] of [[44, 560], [326, 560]]) P2('feiertag/lantern', deco, at(px, py, 1.3), .45, 0);
+  // Geisterstunde (Graveyard Kit): Grabsteine und Kürbisse im Hafenbecken unten, Gruft am Steg
+  const grusel = new THREE.Group(); grusel.visible = false; table.add(grusel);
+  for (const [px, py, n, sc] of [[50, 690, 'gravestone-cross', .9], [70, 706, 'gravestone-round', .9], [320, 690, 'gravestone-cross', .9], [300, 708, 'gravestone-broken', 1.2], [118, 690, 'pumpkin-carved', 1.6], [252, 690, 'pumpkin-tall-carved', 1.6], [185, 714, 'crypt-small', .6]]) P2('grusel/' + n, grusel, at(px, py), sc, px);
+  for (const [px, py] of [[68, 530], [302, 530]]) P2('grusel/lantern-candle', grusel, at(px, py, 1.3), 1.1);
+  for (const [px, py] of [[21, 21], [379, 21]]) P2('grusel/fire-basket', grusel, at(px, py, 2.05), 1.6);
+  pirModel('ship-ghost').then(g => { g.scale.setScalar(.32); ghost.add(g);
+    g.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = .6; o.material.emissive = new THREE.Color(0x66ffd0); o.material.emissiveIntensity = .5; o.castShadow = false; } }); }).catch(() => {});
+  // Meer unter dem Gehäuse
+  const seaM = new THREE.MeshStandardMaterial({ color: 0x0f5d73, roughness: .25, metalness: .1, envMap: envTex, envMapIntensity: .6 });
+  const wc = document.createElement('canvas'); wc.width = wc.height = 128; { const g = wc.getContext('2d'), q = g.createRadialGradient(64, 64, 8, 64, 64, 64); q.addColorStop(0, '#fff'); q.addColorStop(.55, '#ccc'); q.addColorStop(1, '#000'); g.fillStyle = q; g.fillRect(0, 0, 128, 128); }
+  seaM.alphaMap = new THREE.CanvasTexture(wc); seaM.transparent = true; seaM.depthWrite = false;
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), seaM); water.rotation.x = -Math.PI / 2; water.position.y = -2.65; water.receiveShadow = true; table.add(water);
+  const o = { grp, home, kick: 0, bodyMat, eyeMat, draw() { seaM.color.set(LV().bg).lerp(new THREE.Color(0x1a8aa0), .7); }, fly: 0, t: 0, fire: 0 };
+  o.fireCannon = () => { recoil = 1; };
+  o.update = dt => {
+    syncCoaster(dt);
+    grusel.visible = LV().name === 'Geisterstunde' || S.wizard;
+    o.t += dt; o.kick = Math.max(0, o.kick - dt * .6);
+    const excite = Math.max(o.kick, S.multiball ? .6 : 0, S.wizard ? 1 : 0), loaded = balls.some(b => b.ship);
+    ship.rotation.z = Math.sin(o.t * 1.3) * (.02 + excite * .04) + (loaded ? Math.sin(o.t * 30) * .01 : 0);
+    eyeMat.emissiveIntensity = 2 + excite * 3 + (excite > .5 && Math.floor(o.t * 8) % 2 ? 2 : 0);
+    lamp.intensity = 2 + excite * 6;
+    // Bugkanone: Rückstoß, Mündungsblitz, Licht
+    recoil = Math.max(0, recoil - dt * 2.5); gun.position.z = .45 - recoil * .35 + (loaded ? Math.sin(o.t * 40) * .01 : 0);
+    flashM.opacity = Math.max(0, recoil - .55) * 2; muzzle.scale.setScalar(1 + (1 - recoil) * 1.5); gunLight.intensity = recoil * recoil * 40;
+    flags.forEach((f, i) => f.rotation.y = Math.PI + Math.sin(o.t * 3 + i) * .25);
+    bob.forEach((b, i) => { b.rotation.z = Math.sin(o.t * 1.1 + i * 1.7) * .06; });
+    // Kanonen auf den Schleudern zucken bei Treffern zurück
+    o.fire = Math.max(0, o.fire - dt * 4); cannons.forEach(c => c.position.z = c.userData.z0 ?? (c.userData.z0 = c.position.z)); if (o.kick > .5) o.fire = 1;
+    cannons.forEach(c => c.position.z = c.userData.z0 + o.fire * .12);
+    // Wizard: Geisterschiff kreist über dem Tisch
+    o.fly += ((S.wizard ? 1 : 0) - o.fly) * Math.min(1, dt * 1.2);
+    ghost.visible = o.fly > .02;
+    if (ghost.visible) { const a = o.t * .5; ghost.position.set(Math.sin(a) * 6, 4.5 + Math.sin(o.t * 2) * .3, -2 + Math.cos(a) * 9); ghost.rotation.y = a + Math.PI / 2; ghost.scale.setScalar(o.fly); }
+  };
+  o.draw();
+  return o;
+}
+const moth = T8 ? buildPirates() : T7 ? buildWildTop() : T6 ? buildBehemoth() : T5 ? buildStar() : T2 ? buildKraken() : T3 ? buildJagFigure() : T4 ? buildVolt() : (() => {
   const grp = new THREE.Group(), home = V(185, 60, 2.9); grp.position.copy(home); grp.scale.setScalar(1.6); grp.rotation.x = .7; table.add(grp);
   const rod = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, 1.5, 10), satin); rod.rotation.x = Math.PI / 2; rod.position.set(0, -.12, -.85); grp.add(rod);
   const bodyMat = new THREE.MeshStandardMaterial({ color: 0x2a1a3e, roughness: .75, emissive: COL.teal, emissiveIntensity: .1 });
@@ -7081,7 +7397,7 @@ function sync(dt) {
     bp.m.visible = on;
     if (!on) return;
     let x, y, z;
-    if (b.kiste) { bp.m.visible = false; return; }
+    if (b.kiste || b.ship) { bp.m.visible = false; return; }
     if (b.wire) { bp.m.position.copy(wire2.curve.getPointAt(Math.min(1, b.wire.d / wire2.len))); bp.m.rotation.x += b.wire.v * dt; return; }
     if (b.fun) { const q = funnelPos(b); x = q.x; y = q.y; z = q.z; }
     else if (b.br && EXP) { const p = EXP.curve.getPointAt(Math.min(1, b.br.d / EXP.len)); x = p.x; y = p.y; z = p.z; }
@@ -7107,11 +7423,11 @@ function applyLevel() {
   const L = LV();
   bumpers = L.bumpers.map(([x, y, r, ax = 0, ay = 0, sp = 0]) => ({ x, y, bx: x, by: y, r, ax, ay, sp, ph: Math.random() * 6, vx: 0, vy: 0, flash: 0 }));
   COL.amber = L.wall; COL.teal = L.accent; COL.coral = L.bump;
-  for (const fx of bumperFx) { table.remove(fx.grp); fx.grp.traverse(o => { o.geometry?.dispose(); if (o.material && o.material.map !== capTex) o.material.dispose(); }); }
+  for (const fx of bumperFx) { table.remove(fx.grp); fx.grp.traverse(o => { if (o.userData.pir) return; o.geometry?.dispose(); if (o.material && o.material.map !== capTex) o.material.dispose(); }); }
   bumperFx = bumpers.map(buildBumper);
   bgLv = L; paintBackdrop(true); scene.fog.color.set(L.bg);
   capMat.emissive.set(L.wall);
-  slingBodyMat.emissive.set(L.accent); slingKick.forEach(s => s.mat.emissive.set(L.accent));
+  if (!T8) slingBodyMat.emissive.set(L.accent); slingKick.forEach(s => s.mat.emissive.set(L.accent));
   targetMeshes.forEach(m => { m.material.emissive.set(L.bump); m.material.color.set(L.bump); });
   standupFx.forEach(fx => { fx.mat.color.set(L.accent); fx.mat.emissive.set(L.accent); });
   flipRubber.color.set(L.accent);
@@ -7119,7 +7435,7 @@ function applyLevel() {
   [mbLamp, ...modeLamps].forEach(m => m.material.emissive.set(L.bump));
   [rampLamp, saveLamp, lockLamp, extraLamp, kickLamp, spinLamp].forEach(m => m.material.emissive.set(L.accent));
   saucerFx.rimMat.emissive.set(L.wall);
-  __rampRail.emissive.set(L.accent); __rampFloor.material.color.set(L.accent); __rampFloor.material.emissive.set(L.accent);
+  __rampRail.emissive.set(L.accent); if (!T8) { __rampFloor.material.color.set(L.accent); __rampFloor.material.emissive.set(L.accent); }
   flipMat.emissive.set(L.accent);
   funMat.color.set(L.accent); funMat.emissive.set(L.accent); funNeon.emissive.set(L.accent);
   if (discMesh) discMesh.userData.draw();
@@ -7407,7 +7723,7 @@ buildLampMesh();
 mergeStatic();
 for (const m of table.children) if (m.isMesh && !m.userData.dyn && !allLamps.includes(m)) { m.updateMatrix(); m.matrixAutoUpdate = false; }
 $('brandTitle').textContent = TNAME; $('menuLogo').textContent = TNAME;
-document.body.classList.add(T7 ? 't7' : T6 ? 't6' : T5 ? 't5' : T2 ? 't2' : T3 ? 't3' : T4 ? 't4' : 't1');
+document.body.classList.add(T8 ? 't1' : T7 ? 't7' : T6 ? 't6' : T5 ? 't5' : T2 ? 't2' : T3 ? 't3' : T4 ? 't4' : 't1');
 if (T4) $('hurryPill').children[2].textContent = 'Kiste!';
 if (T5) $('hurryPill').children[2].textContent = 'Goldmine!';
 if (T2) $('hurryPill').children[2].textContent = 'Wal!';
