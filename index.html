@@ -6847,7 +6847,8 @@ const PIX_BUDGET = [0.65e6, 1.2e6, 2.6e6], DPR_CAP = [1, 1.25, 2];
 let pixScale = 1; // schwache Geräte: Auflösung stufenweise weiter senken, damit die Flipper ohne Verzögerung reagieren
 function pixelRatioFor(l, w, h) {
   const dpr = window.devicePixelRatio || 1, want = l === 2 ? Math.max(dpr, 1.25) : dpr;
-  return Math.max(l === 0 ? .4 : .6, Math.min(want, DPR_CAP[l], Math.sqrt(PIX_BUDGET[l] * (l === 0 ? pixScale : 1) / Math.max(1, w * h))));
+  const bud = l === 2 && touchDevice ? 1.7e6 : PIX_BUDGET[l];   // Tablets: „Hoch“ mit etwas weniger Bildpunkten, sonst wird es zäh
+  return Math.max(l === 0 ? .4 : .6, Math.min(want, DPR_CAP[l], Math.sqrt(bud * (l === 0 ? pixScale : 1) / Math.max(1, w * h))));
 }
 function resize() {
   const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -6872,7 +6873,7 @@ function applyQuality(l) {
   flashLight.visible = l === 2;   // jedes Punktlicht kostet in jedem Bildpunkt Rechenzeit
   fill.visible = l > 0;
   renderer.shadowMap.type = l === 2 ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
-  const samples = l === 2 ? 4 : 2;
+  const samples = l === 2 && !touchDevice ? 4 : 2;   // Tablet/Handy: hohe Pixeldichte, 2-fach-Glättung reicht
   for (const rt of [composer.renderTarget1, composer.renderTarget2]) if (rt.samples !== samples) { rt.samples = samples; rt.dispose(); }
   const size = l === 2 ? 2048 : 1024;
   if (key.shadow.mapSize.x !== size) { key.shadow.mapSize.set(size, size); if (key.shadow.map) { key.shadow.map.dispose(); key.shadow.map = null; } }
@@ -6892,12 +6893,22 @@ function setFps(on) {
   fpsOn = on; $('fps').hidden = !on; try { localStorage.setItem('nachtfalter-fps', on ? '1' : '0'); } catch (e) {}
   document.querySelectorAll('[data-fps]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.fps === '1') === on)));
 }
+let slowN = 0, slowHinted = false;
 function watchPerf(dt) {
-  if (qMode !== 'auto' || document.hidden || S.paused) return;
+  if (document.hidden || S.paused) return;
   if (perfWait > 0) { perfWait -= dt; return; }
   perfAcc += dt; perfN++;
   if (perfAcc >= 1.5) {
     const fps = perfN / perfAcc; perfAcc = 0; perfN = 0;
+    if (qMode !== 'auto') {   // feste Grafikstufe: nichts umstellen, aber einmal auf „Auto“ hinweisen, wenn es deutlich ruckelt
+      slowN = fps < 32 && qLevel > 0 && !S.over ? slowN + 1 : 0;
+      if (slowN >= 3 && !slowHinted && $('toast').hidden) {
+        slowHinted = true; const t = $('toast');
+        t.innerHTML = '<span>🐢</span><span><b>Ruckelt es?</b><small>Die Grafik steht fest auf „' + QUAL[qLevel] + '“. Unter Einstellungen → Grafik „Auto“ wählen, dann passt sich das Spiel deinem Gerät an.</small></span>';
+        t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 9000);
+      }
+      return;
+    }
     if (fps < 55 && qLevel > 0) { applyQuality(qLevel - 1); perfWait = 1.5; }
     else if (fps < 48 && qLevel === 0 && pixScale > .2) { pixScale *= .65; resize(); perfWait = 1.5; }
   }
@@ -7344,7 +7355,7 @@ function frame(now) {
 function mergeStatic() {
   const groups = new Map();
   for (const m of [...table.children]) {
-    if (!m.isMesh || m.userData.dyn || allLamps.includes(m)) continue;
+    if (!m.isMesh || Array.isArray(m.material) || m.userData.dyn || allLamps.includes(m)) continue;
     const k = m.material.uuid + '|' + m.castShadow + '|' + m.receiveShadow + '|' + m.renderOrder;
     if (!groups.has(k)) groups.set(k, []); groups.get(k).push(m);
   }
