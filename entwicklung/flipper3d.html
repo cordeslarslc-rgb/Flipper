@@ -907,6 +907,10 @@ if (T8) {   // Piratenbucht: oben eckig, mit schrägen Ecken, damit keine Kugel 
 }
 // Piratenbucht: Schiffsrumpf links (Hindernis mit Kanonenpforte vorne), Berg mit Höhle links, Rampenmund der Achterbahn in der Mitte
 const SHIP8 = { x1: 118, x2: 182, y1: 196, y2: 218, gate: [130, 170], cx: 150, aim: .25 };   // links neben dem Berg, Kanone zielt schräg aufs Feld
+// Inseln wie eingezeichnet: links oben um den Looping (schließt an Wand und Berg an), rechts eine Spitze nach links an der Achterbahn
+const ISLE8 = {
+  left: [[20, 44], [44, 20], [150, 20], [164, 34], [169, 62], [161, 92], [143, 112], [113, 124], [94, 140], [86, 160]],
+  right: [[356, 96], [345, 108], [337, 135], [326, 170], [338, 184], [350, 194], [356, 200]] };
 const ring8 = (x, y, r, n = 8) => { for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2, b = (k + 1) / n * Math.PI * 2; seg(x + Math.cos(a) * r, y + Math.sin(a) * r, x + Math.cos(b) * r, y + Math.sin(b) * r, { kind: 'leg', e: .45 }); } };
 if (T8) {
   const { x1, x2, y1, y2 } = SHIP8;
@@ -915,6 +919,9 @@ if (T8) {
   seg(x1 + 6, y2, SHIP8.gate[0], y2, { kind: 'leg', e: .4 }); seg(SHIP8.gate[1], y2, x2 - 6, y2, { kind: 'leg', e: .4 });
   seg(20, 140, 86, 160, { kind: 'leg', e: .35 }); seg(86, 160, 98, 200, { kind: 'leg', e: .35 }); seg(98, 200, 92, 236, { kind: 'leg', e: .35 }); seg(92, 236, 20, 236, { kind: 'leg', e: .35 });   // Berg (Höhleneingang unten)
   seg(246, 336, 246, 240, { kind: 'leg', e: .3 });   // Seitenwand links am Fuß der Achterbahn (rechts frei: Schusslinie zum Schiff)
+  // Inseln: Schatzinsel oben unter dem Looping der Höhlenbahn (hängt an der Oberwand), kleine Palmeninsel rechts neben den Bumpern
+  for (const pl of [ISLE8.left, ISLE8.right]) pl.forEach((q, i, a) => { if (i) seg(a[i - 1][0], a[i - 1][1], q[0], q[1], { kind: 'leg', e: .4 }); });
+  seg(356, 200, 356, 96, { kind: 'leg', e: .35 });   // rechte Insel = linke Wand der Abschussbahn bis oben
 }
 seg(20, 200, 20, 720, { h: 1.3 });          // linke Außenwand bis ganz unten (Outlane)
 seg(380, 200, 380, 700, { h: 1.3 });
@@ -931,9 +938,8 @@ const slingSegs = slings.map(([A, B, Cc]) => {
   seg(A[0], A[1], B[0], B[1], { kind: 'slingside' }); seg(B[0], B[1], Cc[0], Cc[1], { kind: 'slingside' });
   return k;
 });
-seg(162, 70, 162, 114, { e: 0.3, kind: 'post' });
-seg(208, 70, 208, 114, { e: 0.3, kind: 'post' });
-if (T2 || T3 || T5) seg(20, 332, 47, 359, { e: 0.3, h: 0.7 }); else seg(20, 330, 60, 380, { e: 0.3, h: 0.7 });
+if (!T8) { seg(162, 70, 162, 114, { e: 0.3, kind: 'post' }); seg(208, 70, 208, 114, { e: 0.3, kind: 'post' }); }   // Piratenbucht: dort liegt die Schatzinsel
+if (T2 || T3 || T5) seg(20, 332, 47, 359, { e: 0.3, h: 0.7 }); else if (T8) seg(20, 326, 34, 378, { e: 0.3, h: 0.7 }); else seg(20, 330, 60, 380, { e: 0.3, h: 0.7 });   // Piratenbucht: steil, die Kugel aus der Höhlenbahn rollt in die Inlane
 if (TN) seg(356, 330, 316, 380, { e: 0.3, h: 0.7 }); else { seg(356, 316, 338, 343, { e: 0.3, h: 0.7 }); seg(346, 331, 322, 341, { e: 0.2, h: 0.4 });   // Kugel rollt vom Flipper-Gelenk ab, statt darauf liegen zu bleiben
 seg(356, 345, 340, 358, { e: 0.3, h: 0.7 }); }   // schließt die Lücke hinter dem oberen Flipper
 const TGT_Y = T7 ? 148 : 365;   // Wildfang: Fallziele oben in der Mitte
@@ -945,8 +951,8 @@ const standups = TN ? [0, 1].flatMap(k => ST_T.map(([a, c], i) => { const [x1, y
   : STY.map((y, i) => seg(STX[0], y, STX[0], y + 16, { kind: 'standup', e: .35, id: i }))
   .concat(STY.map((y, i) => seg(STX[1], y, STX[1], y + 16, { kind: 'standup', e: .35, id: i + 3 })));
 for (const st of standups) { segs.splice(segs.indexOf(st), 1); segs.unshift(st); }   // Ziele vor der Wand prüfen
-const rollovers = [{ x: 140, lit: false, cool: 0 }, { x: 185, lit: false, cool: 0 }, { x: 230, lit: false, cool: 0 }];
-const ROLL_Y = 95;
+const rollovers = (T8 ? [190, 222, 254] : [140, 185, 230]).map(x => ({ x, lit: false, cool: 0 }));   // Piratenbucht: oben liegt die Insel
+const ROLL_Y = T8 ? 140 : 95;
 const SAUCER = T7 ? { x: 178, y: 127 } : T2 ? { x: 66, y: 256 } : { x: 110, y: 325 };
 // Tiefsee: Drehscheibe in der Mitte und Mittelpunkt der Korkenzieher-Spirale
 const DISC = { x: 185, y: 268, r: 44, w: 6.5 }, CORK = { x: 303, y: 150, r: 26 };
@@ -1021,7 +1027,7 @@ function loopPts(x, y, h, dx, dy, R, shift) {   // Start (x, y, h), Fahrtrichtun
 function coilPts(cx, cy, r, a0, turns, h0, h1, n) { const out = []; for (let k = 0; k <= n; k++) { const u = k / n, a = a0 + u * turns * Math.PI * 2; out.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r, h0 + (h1 - h0) * u]); } return out; }
 const TRACK_A = [[259, 318, 0], [260, 290, .45], [262, 252, 1.1], [256, 216, 1.6], [236, 192, 1.95], [200, 174, 2.2], [160, 164, 2.45], [118, 150, 2.7], [84, 128, 2.95], [54, 96, 3.15], [38, 62, 3.35], [50, 28, 3.5], [92, 12, 3.6], [185, 8, 3.62], [280, 10, 3.55], [350, 18, 3.45], [370, 50, 3.3], [373, 110, 3.0], [372, 168, 2.65], [371, 198, 2.45], ...loopPts(371, 206, 2.4, 0, 1, .9, -12), [357, 238, 2.25], [350, 280, 2.0], [342, 330, 1.7], [332, 380, 1.4], [322, 420, 1.15], [316, 446, 1.0]];
 // Höhlenbahn (ohne Looping): links in die Höhle im Berg, oben links im Bogen herum, an der linken Wand durch den Berg zurück, Ende als Loch in der Luft über der linken Inlane
-const TRACK_B = [[60, 262, R / 20], [57, 236, .55], [56, 212, .85], [62, 182, 1.15], [79, 148, 1.45], [112, 132, 1.65], [150, 120, 1.8], [182, 106, 1.9], [192, 80, 1.95], [172, 50, 2.0], [130, 38, 2.0], [86, 44, 1.95], [52, 66, 1.85], [34, 100, 1.75], [29, 140, 1.62], [28, 190, 1.48], [28, 240, 1.35], [32, 300, 1.22], [40, 360, 1.12], [50, 410, 1.05], [56, 434, 1.0]];
+const TRACK_B = [[60, 262, R / 20], [57, 236, .55], [56, 212, .85], [62, 182, 1.15], [79, 148, 1.45], [112, 132, 1.65], [150, 120, 1.8], [182, 106, 1.9], [192, 80, 1.95], [172, 50, 2.0], [130, 38, 2.0], [86, 44, 1.95], [52, 66, 1.85], [34, 100, 1.75], [29, 140, 1.62], [28, 190, 1.48], [28, 240, 1.35], [29, 282, 1.26], [32, 312, 1.2]];
 const RAMP = T8 ? TRACK_A.map(p => [p[0], p[1]]) : T7 ? [[88, 300], [86, 256], [80, 210], [72, 164], [68, 124], [72, 98], [110, 84], [160, 92], [210, 84], [258, 94], [298, 108], [322, 140], [326, 184], [318, 226], [322, 268], [314, 310], [304, 342], [298, 368]] : T6 ? [[196, 290], [192, 240], [186, 190], [182, 140], [176, 100], [150, 70], [110, 58], [72, 72], [48, 110], [40, 160], [40, 220], [44, 280], [56, 330], [72, 364]] : T2 ? CORK_PTS.map(p => [p[0], p[1]]) : T3 ? [[60, 262], [48, 212], [56, 165], [78, 130], [110, 116], [134, 138], [128, 185], [150, 228], [190, 242], [235, 240], [266, 248], [285, 272], [305, 300], [318, 318]] : TK ? [[60, 262], [46, 185], [56, 120], [92, 72], [150, 46], [220, 42], [285, 56], [330, 92], [350, 150], [350, 240], [344, 330], [334, 400], [320, 450], [314, 472]] : [[60, 262], [46, 185], [60, 120], [96, 78], [136, 54], [168, 50], [184, 66]];
 const RAMP_H = T8 ? TRACK_A.map(p => p[2]) : T7 ? [0, .8, 1.6, 2.4, 2.9, 3.05, 3.1, 3.1, 3.05, 2.95, 2.8, 2.55, 2.2, 1.8, 1.35, .85, .35, 0] : T6 ? [0, .9, 1.8, 2.5, 2.9, 3.1, 3.1, 3.0, 2.7, 2.2, 1.6, .95, .4, 0] : T2 ? CORK_PTS.map(p => p[2]) : T3 ? [0, .9, 1.8, 2.5, 2.9, 3.0, 2.9, 2.75, 2.6, 2.4, 2.0, 1.3, .6, 0] : TK ? [0, .9, 1.9, 2.6, 3.0, 3.1, 3.1, 3.0, 2.8, 2.4, 1.8, 1.1, .45, 0] : [0, 0.9, 1.8, 2.2, 1.8, 1.0, 0];
 const RAMP_EXIT = T7 ? [298, 372] : T6 ? [76, 372] : T2 || T3 ? [318, 318] : T8 ? [316, 446] : TK ? [314, 474] : [185, 70], RAMP_BACK = T7 ? [88, 318] : T6 ? [196, 306] : T8 ? [259, 340] : T2 ? [330, 224] : [62, 276], FUN_BACK = T2 || T8 ? [62, 276] : [330, 224];
@@ -1044,7 +1050,7 @@ const LEVELS = T8 ? [
   { name: 'Geisterstunde', wall: 0x8affc8, accent: 0xb59bff, bump: 0x5affb0, floor: ['#1a5a62', '#123a48', '#061a24'], bg: 0x040e16,
     bumpers: [[262, 76, 15], [318, 68, 15], [292, 122, 15, 0, 10, 1.5], [214, 248, 12, 18, 0, 1.2]], goal: { key: 'falter', n: 1, text: 'K-A-P-E-R-N' } },
   { name: 'Schatzinsel', wall: 0xffe14a, accent: 0xff9a3d, bump: 0xffd23f, floor: ['#3fd0c0', '#1f9aa8', '#0c5a70'], bg: 0x1a4a6a,
-    bumpers: [[262, 76, 15, 8, 0, 1.6], [318, 68, 15, 8, 0, 1.4], [292, 122, 15], [214, 248, 12], [340, 150, 10]], goal: { key: 'ramps', n: 4, text: 'Achterbahn-Fahrten' }, aurora: true },
+    bumpers: [[262, 76, 15, 8, 0, 1.6], [318, 68, 15, 8, 0, 1.4], [292, 122, 15], [214, 248, 12], [226, 182, 10]], goal: { key: 'ramps', n: 4, text: 'Achterbahn-Fahrten' }, aurora: true },
 ] : T7 ? [
   { name: 'Blumenwiese', wall: 0xffe14a, accent: 0x7dff6a, bump: 0xff7ab0, floor: ['#4aa83a', '#2f7a2a', '#17421a'], bg: 0x2a6a9a,
     bumpers: [[262, 140, 15], [304, 124, 13], [284, 188, 14]], goal: { key: 'catch', n: 1, text: 'Wesen fangen' } },
@@ -4540,9 +4546,9 @@ function floorTexture() {
   label(TN ? '' : T8 ? 'HÖHLENBAHN' : T2 ? 'KORKENZIEHER' : T3 ? 'WASSERFALL' : T5 ? 'GOLDMINE' : T4 ? 'KISTE' : 'TRICHTER', T8 ? 60 : 322, T8 ? 300 : 244, T2 || T5 ? 6 : 7, acc);
   label('KICKBACK', 32, 560, 7, acc, -Math.PI / 2); if (T7) label('KICKBACK', 338, 560, 7, acc, Math.PI / 2);
   label('KUGEL-SCHUTZ', 185, 680, 8, acc);
-  label('LEVEL ' + lvNum(), T4 ? 236 : T5 ? 196 : T3 ? 250 : T7 ? 120 : 185, T4 ? 150 : T5 ? 128 : T3 ? 252 : T7 ? 128 : 140, 10, 'rgba(243,233,255,.7)');
+  label('LEVEL ' + lvNum(), T8 ? 286 : T4 ? 236 : T5 ? 196 : T3 ? 250 : T7 ? 120 : 185, T8 ? 168 : T4 ? 150 : T5 ? 128 : T3 ? 252 : T7 ? 128 : 140, 10, 'rgba(243,233,255,.7)');
   for (let y = 300; y < 600; y += 40) { g.fillStyle = acc + '66'; g.beginPath(); g.moveTo(368, y); g.lineTo(375, y + 12); g.lineTo(361, y + 12); g.fill(); }
-  g.strokeStyle = wall + '88'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(28, 460); g.lineTo(28, 200); g.arc(200, 200, 172, Math.PI, 0); g.lineTo(372, 690); g.stroke();
+  if (!T8) { g.strokeStyle = wall + '88'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(28, 460); g.lineTo(28, 200); g.arc(200, 200, 172, Math.PI, 0); g.lineTo(372, 690); g.stroke(); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
   return t;
 }
@@ -4841,12 +4847,13 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
 
 // ---------- Piratenbucht: 3D-Modelle (Kenney Pirate Kit, CC0) aus modelle/piraten/ ----------
 // Jedes Modell wird einmal geladen und danach als Kopie eingesetzt (Bumper werden bei jedem Level neu gebaut)
-const PIR_BASE = (location.pathname.includes('/entwicklung/') ? '../' : '') + 'modelle/', pirCache = {};   // Modelle ohne Ordner kommen aus piraten/
+const PIR_BASE = (location.pathname.includes('/entwicklung/') ? '../' : '') + 'modelle/', pirCache = {}, PIR_ALL = [];   // PIR_ALL: alle Ladevorgänge, der Ladebildschirm wartet darauf   // Modelle ohne Ordner kommen aus piraten/
 let pirLoader = null;
 function pirModel(n) {
   if (!pirLoader) pirLoader = import('three/addons/loaders/GLTFLoader.js').then(({ GLTFLoader }) => new GLTFLoader());
   if (!pirCache[n]) pirCache[n] = pirLoader.then(ld => ld.loadAsync(PIR_BASE + (n.includes('/') ? n : 'piraten/' + n) + '.glb')).then(g => {
     g.scene.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.userData.pir = 1; o.material.envMap = envTex; o.material.envMapIntensity = .35; } }); return g.scene; });
+  if (!PIR_ALL.includes(pirCache[n])) PIR_ALL.push(pirCache[n]);
   return pirCache[n].then(sc => sc.clone());
 }
 // Modell n in par setzen: Position, Größe (sy/sz optional getrennt), Drehung um y
@@ -4880,8 +4887,8 @@ for (const s of segs) {
   body.position.set((x1 + x2) / 2, base + s.h / 2, (z1 + z2) / 2); body.rotation.y = ang;
   if (s.kind !== 'post') add3(tubeAlong([V(s.x1, s.y1, base + s.h + .07), V(s.x2, s.y2, base + s.h + .07)], .085, capMat), false);
 }
-const POSTS = [[68, 450], [68, 530], [108, 556], [302, 450], [302, 530], [262, 556], [162, 70], [162, 114], [208, 70], [208, 114],
-  T2 || T3 ? [47, 359] : [60, 380], [338, 343], [356, 250], [41, 452], [T2 ? 337 : 334, T2 ? 441 : 445], [44, 560], [326, 560], [SPIN.x1, SPIN.y]];
+const POSTS = [[68, 450], [68, 530], [108, 556], [302, 450], [302, 530], [262, 556], ...(T8 ? [] : [[162, 70], [162, 114], [208, 70], [208, 114]]),
+  T2 || T3 ? [47, 359] : T8 ? [34, 378] : [60, 380], [338, 343], [356, 250], [41, 452], [T2 ? 337 : 334, T2 ? 441 : 445], [44, 560], [326, 560], [SPIN.x1, SPIN.y]];
 const postGeo = new THREE.CylinderGeometry(.17, .17, 1.2, 16), capGeo = new THREE.SphereGeometry(.2, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), ringGeo = new THREE.TorusGeometry(.22, .07, 10, 24);
 for (const [x, y, lv] of POSTS) {
   const v = V(x, y), b0 = lv ? DECK_H : 0;
@@ -5227,7 +5234,7 @@ function buildCoasters() {
     { const ep = tr.curve.getPointAt(1), et = tr.curve.getTangentAt(1).setY(0).normalize(), fy = ep.y - BR - .05;
       const ring = new THREE.Mesh(new THREE.TorusGeometry(.62, .09, 10, 36), woodMat); ring.rotation.x = -Math.PI / 2; ring.position.set(ep.x + et.x * .2, fy, ep.z + et.z * .2); ring.castShadow = true; table.add(ring);
       const rim = new THREE.Mesh(new THREE.TorusGeometry(.66, .035, 8, 36), tr.neon); rim.rotation.x = -Math.PI / 2; rim.position.copy(ring.position); rim.position.y += .07; table.add(rim);
-      const post = new THREE.Mesh(new THREE.CylinderGeometry(.07, .09, fy, 8), woodMat); post.position.set(ring.position.x + et.x * .75, fy / 2, ring.position.z + et.z * .75); post.castShadow = true; table.add(post); }
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(.07, .09, fy, 8), woodMat), side = k === 1 ? [-.72, 0] : [et.x * .75, et.z * .75]; post.position.set(ring.position.x + side[0], fy / 2, ring.position.z + side[1]); post.castShadow = true; table.add(post); }   // Höhlenbahn: Pfosten an der Seitenwand, nicht im Fallweg
   });
   buildCave();
   for (const px of [246]) { const a = V(px, 240), b2 = V(px, 336), w = new THREE.Mesh(new THREE.BoxGeometry(.1, .45, a.distanceTo(b2)), woodMat); w.position.set(a.x, .22, (a.z + b2.z) / 2); w.castShadow = true; table.add(w); }
@@ -7058,7 +7065,19 @@ function buildPirates() {   // Piratenbucht: echte 3D-Modelle (Kenney-Kits, CC0)
     for (const [dx, dy, h] of [[-9, 22, 0], [-2, 24, 0], [-5.5, 23, .3]]) P2('cannon-ball', deco, at(px + dx * (px < 185 ? 1 : -1), 520 + dy, .95 + .2 + h), .32);
   }
   // Wimpel auf den Bahnpfosten, Flaschen auf den Inlane-Pfosten, Piratenflagge am Spinner
-  for (const px of [162, 208]) P2('flag-pirate-pennant', deco, at(px, 70, 1.25), .34, Math.PI).then(f => f && flags.push(f));
+  // Schatzinsel oben und Palmeninsel rechts: Sandkörper mit Schaumkante, darauf Palmen, Felsen, Schatzkiste
+  { const sandM = new THREE.MeshStandardMaterial({ color: 0xe9d29c, roughness: .95 }), wetM = new THREE.MeshStandardMaterial({ color: 0xc9b07a, roughness: .7 }), foamM = new THREE.MeshBasicMaterial({ color: 0xf2fbff, transparent: true, opacity: .75 });
+    const isle = (pts, h) => { const sh = new THREE.Shape(pts.map(([x, y]) => { const v = V(x, y); return new THREE.Vector2(v.x, -v.z); }));
+      const geo = new THREE.ExtrudeGeometry(sh, { depth: h, bevelEnabled: true, bevelThickness: .12, bevelSize: .22, bevelSegments: 3, curveSegments: 16 });
+      const m = new THREE.Mesh(geo, [sandM, wetM]); m.rotation.x = -Math.PI / 2; m.position.y = -.12; m.receiveShadow = true; m.castShadow = true; table.add(m);
+      const ring = pts.concat([pts[0]]).map(([x, y]) => V(x, y, .05)); const f = tubeAlong(ring, .05, foamM); table.add(f); };
+    // oben: Rand an der Oberwand weggelassen (dort schließt die Insel an die Wand an)
+    isle(ISLE8.left.concat([[20, 140]]), .22); isle(ISLE8.right, .22);
+    P2('palm-straight', deco, at(122, 78, .22), .46, .6); P2('palm-detailed-bend', deco, at(104, 96, .22), .26, 2.6); P2('palm-detailed-bend', deco, at(146, 64, .22), .22, 4.2);
+    P2('chest', deco, at(128, 100, .22), .62, .25); P2('barrel', deco, at(150, 92, .22), .32, .5); P2('rocks-sand-b', deco, at(70, 34, .22), .12, 1.2); P2('rocks-sand-b', deco, at(34, 70, .22), .1, 2.4); P2('crate', deco, at(100, 30, .22), .3, .3);
+    P2('palm-detailed-bend', deco, at(346, 150, .22), .3, -1.9); P2('rocks-sand-b', deco, at(342, 178, .22), .08, .4); P2('rocks-sand-b', deco, at(350, 118, .22), .07, 2);
+    // kleine Goldkreuz-Markierung: X markiert den Schatz
+    const xm = new THREE.MeshBasicMaterial({ color: 0xc0392b }); for (const r of [.7, -.7]) { const b = new THREE.Mesh(new THREE.BoxGeometry(.7, .03, .1), xm); const v = V(112, 108, .24); b.position.copy(v); b.rotation.y = r; table.add(b); } }
   for (const [px, py] of [[68, 450], [302, 450], [41, 452]]) P2('bottle', deco, at(px, py, 1.28), .5, px);
   P2('flag-pirate', deco, at(SPIN.x2, SPIN.y, 1.2), .45, Math.PI).then(f => f && flags.push(f));
   // Ecken oben hinter den Schrägen: Burgturm links, Wachturm rechts
@@ -7105,7 +7124,7 @@ function buildPirates() {   // Piratenbucht: echte 3D-Modelle (Kenney-Kits, CC0)
   const wingG = new THREE.BufferGeometry(); wingG.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, .34, .05, -.1, .26, 0, .14], 3)); wingG.computeVertexNormals();
   const bats = Array.from({ length: 7 }, () => { const g = new THREE.Group(), l = new THREE.Mesh(wingG, batM), r = new THREE.Mesh(wingG, batM); r.scale.x = -1; g.add(l, r, new THREE.Mesh(new THREE.SphereGeometry(.07, 6, 5), batM)); g.visible = false; table.add(g); return { g, l, r, v: new THREE.Vector3(), t: 9, ph: Math.random() * 6 }; });
   // Fackeln am Höhleneingang
-  const caveMouth = V(56, 240, 0), torchL = new THREE.PointLight(0xff8a30, 0, 5, 2); torchL.position.set(caveMouth.x, 1.4, caveMouth.z + .4); table.add(torchL);
+  const caveMouth = V(56, 240, 0), torchL = new THREE.Sprite(new THREE.SpriteMaterial({ map: smTex, color: 0xff8a30, transparent: true, opacity: .4, blending: THREE.AdditiveBlending, depthWrite: false })); torchL.position.set(caveMouth.x, 1.1, caveMouth.z - .2); torchL.scale.set(4.2, 2.6, 1); table.add(torchL);   // Leuchtschein statt echter Lampe (schont Handys)
   const flameM = new THREE.MeshBasicMaterial({ color: 0xffb347, transparent: true, opacity: .9 }), flames = [];
   for (const dx of [-1.6, 1.7]) { const st = new THREE.Mesh(new THREE.CylinderGeometry(.05, .06, 1.1, 6), woodMat); st.position.set(caveMouth.x + dx, .55, caveMouth.z - .5); st.castShadow = true; table.add(st);
     const f = new THREE.Mesh(new THREE.ConeGeometry(.12, .34, 8), flameM); f.position.set(caveMouth.x + dx, 1.25, caveMouth.z - .5); table.add(f); flames.push(f); }
@@ -7122,7 +7141,7 @@ function buildPirates() {   // Piratenbucht: echte 3D-Modelle (Kenney-Kits, CC0)
     for (let k = 0; k < n; k++) { const i = fwN = (fwN + 1) % FWN, a = Math.random() * Math.PI * 2, e = Math.random() * 2 - 1, r = Math.sqrt(1 - e * e), s = sp * (.75 + Math.random() * .25), cc = k % 4 ? c : c2;
       fwPos[i * 3] = pos.x; fwPos[i * 3 + 1] = pos.y; fwPos[i * 3 + 2] = pos.z; fwVel[i * 3] = Math.cos(a) * r * s; fwVel[i * 3 + 1] = e * s; fwVel[i * 3 + 2] = Math.sin(a) * r * s;
       fwLife[i] = fwMax[i] = 1.1 + Math.random() * .7; fwBase[i * 3] = cc.r * 1.1; fwBase[i * 3 + 1] = cc.g * 1.1; fwBase[i * 3 + 2] = cc.b * 1.1; } };
-  const fwLight = new THREE.PointLight(0xffffff, 0, 30, 1.5); table.add(fwLight); let fwFlash = 0;
+  const fwLight = new THREE.Sprite(new THREE.SpriteMaterial({ map: smTex, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })); fwLight.scale.setScalar(7); table.add(fwLight); let fwFlash = 0;
   let rkN = 0, rkQueue = [];
   o.rockets = n => { for (let k = 0; k < n; k++) rkQueue.push(o.t + k * .22); };
   const launch = () => { const r = rockets[rkN = (rkN + 1) % rockets.length], side = rkN % 2, v = V(side ? 379 : 21, 21, 2.2); r.m.position.copy(v); r.v.set((side ? -1 : 1) * (3 + Math.random() * 4), 7 + Math.random() * 2.5, 5 + Math.random() * 5); r.t = 0; r.T = .8 + Math.random() * .3; r.col = FW[Math.floor(Math.random() * FW.length)]; r.m.visible = true; tone(1400 + Math.random() * 600, .25, 'sine', .012); };
@@ -7150,15 +7169,15 @@ function buildPirates() {   // Piratenbucht: echte 3D-Modelle (Kenney-Kits, CC0)
       if (fwLife[i] <= 0) { fwPos[j + 1] = -100; continue; }
       fwVel[j] *= d; fwVel[j + 1] = fwVel[j + 1] * d - 2.2 * dt; fwVel[j + 2] *= d; fwPos[j] += fwVel[j] * dt; fwPos[j + 1] += fwVel[j + 1] * dt; fwPos[j + 2] += fwVel[j + 2] * dt;
       const q = fwLife[i] / fwMax[i], f = q * (q < .35 ? (Math.random() < .5 ? 1 : .2) : 1); fwCol[j] = fwBase[j] * f; fwCol[j + 1] = fwBase[j + 1] * f; fwCol[j + 2] = fwBase[j + 2] * f; }
-    fwGeo.attributes.position.needsUpdate = true; fwGeo.attributes.color.needsUpdate = true; fwFlash = Math.max(0, fwFlash - dt * 3); fwLight.intensity = fwFlash * 25;
+    fwGeo.attributes.position.needsUpdate = true; fwGeo.attributes.color.needsUpdate = true; fwFlash = Math.max(0, fwFlash - dt * 3); fwLight.material.opacity = fwFlash * .8; fwLight.visible = fwFlash > 0;
     for (const r of rockets) if (r.m.visible) { r.t += dt; r.v.y -= 9 * dt; r.m.position.addScaledVector(r.v, dt); const [x, y] = tl(r.m.position); if (Math.random() < .7) FX.burst(x, y, r.m.position.y, 0xffc070, 1, .6, -1);
-      if (r.t >= r.T) { r.m.visible = false; fwBurst(r.m.position, r.col, 90, 7.5); FX.burst(x, y, r.m.position.y, 0xffffff, 12, 3, 0); fwLight.position.copy(r.m.position); fwLight.color.set(r.col); fwFlash = 1; thump(90 + Math.random() * 40, 40, .12, .25); noise(.25, 1800, 1.5, .12); } }
+      if (r.t >= r.T) { r.m.visible = false; fwBurst(r.m.position, r.col, 90, 7.5); FX.burst(x, y, r.m.position.y, 0xffffff, 12, 3, 0); fwLight.position.copy(r.m.position); fwLight.material.color.set(r.col); fwFlash = 1; thump(90 + Math.random() * 40, 40, .12, .25); noise(.25, 1800, 1.5, .12); } }
     // Feuerschweif hinter der abgeschossenen Kugel, Funken unter der schnellen Achterbahn
     if (trail) { trail.t -= dt; const b = trail.b; if (trail.t <= 0 || !balls.includes(b) || b.ship) trail = null; else { FX.burst(b.x, b.y, .45, Math.random() < .5 ? 0xff7a20 : 0xffd040, 3, 1.2, 1.2); if (Math.random() < .25) puff(V(b.x, b.y, .5), 1, 0x9a948c, .5, .5, .8); } }
     for (const b of balls) if (b.ramp >= 0 && Math.abs(b.rv) > 15 && Math.random() < .45) { const q = rampCurve.getPointAt(Math.min(1, b.ramp / rampLen)), [x, y] = tl(q); FX.burst(x, y, q.y - BR - .1, 0xffb060, 1, 1.5, .5); }
     // Höhle: Fackeln flackern, beim Einfahren leuchtet der Eingang auf
     caveGlow = Math.max(0, caveGlow - dt * 1.2); const fk = .8 + Math.sin(o.t * 23) * .12 + Math.sin(o.t * 37) * .08;
-    flames.forEach((f, i) => { f.scale.set(1, fk + (i ? .05 : 0) + caveGlow * .8, 1); }); torchL.intensity = (1.6 + caveGlow * 6) * fk;
+    flames.forEach((f, i) => { f.scale.set(1, fk + (i ? .05 : 0) + caveGlow * .8, 1); }); torchL.material.opacity = Math.min(1, (.3 + caveGlow * .6) * fk);
     // Schiff offen (alle Fallziele unten): Ring pulsiert vor der Pforte
     const open = !S.multiball && targets.every(t => !t.up); openM.opacity += ((open ? .55 + Math.sin(o.t * 8) * .35 : 0) - openM.opacity) * Math.min(1, dt * 8); openR.scale.setScalar(1 + (open ? Math.sin(o.t * 8) * .08 : 0));
     grusel.visible = LV().name === 'Geisterstunde' || S.wizard;
@@ -7871,7 +7890,20 @@ if (!VIEW) { if (ss.get('flipper-open-live')) { ss.del('flipper-open-live'); ope
 if (swMenu && swMenu.y > 0) { const mb = $('menuBody'); let touched = false; const stop = () => { touched = true; }; mb.addEventListener('pointerdown', stop, { once: true }); mb.addEventListener('wheel', stop, { once: true });
   for (const d of [0, 120, 500, 1200]) setTimeout(() => { if (!touched) mb.scrollTop = swMenu.y; }, d); }
 accBoot();
-try { if (sessionStorage.getItem('flipper-autostart')) { sessionStorage.removeItem('flipper-autostart'); if (!VIEW && menuState() === 'start' && premiumOk && !BATTLE) setTimeout(() => { if (menuOpen() && menuState() === 'start') newGame(); }, 450); } } catch (e) {}
-{ const l = $('loading'); l.classList.add('out'); setTimeout(() => l.remove(), 400); } window.__flipperReady = true;
+let autoStart = false; try { if (sessionStorage.getItem('flipper-autostart')) { sessionStorage.removeItem('flipper-autostart'); autoStart = true; } } catch (e) {}
+// Ladebildschirm erst ausblenden, wenn alle 3D-Modelle da sind (höchstens 15 s warten), Shader vorher übersetzen
+const bootDone = () => {
+  if (window.__flipperReady) return;
+  try { renderer.compile(scene, camera); } catch (e) {}
+  const l = $('loading'); l.classList.add('out'); setTimeout(() => l.remove(), 400); window.__flipperReady = true;
+  if (autoStart && !VIEW && menuState() === 'start' && premiumOk && !BATTLE) setTimeout(() => { if (menuOpen() && menuState() === 'start') newGame(); }, 350);
+};
+if (PIR_ALL.length) {
+  const bar = document.querySelector('#loading .ld-bar i'), msg = $('ldMsg');
+  const tick = () => { const done = PIR_ALL.filter(q => q._ok).length; if (bar) { bar.style.animation = 'none'; bar.style.width = Math.round(15 + 85 * done / PIR_ALL.length) + '%'; } if (msg && !msg.textContent) msg.textContent = 'Lade 3D-Modelle …'; };
+  PIR_ALL.forEach(q => q.then(() => { q._ok = 1; tick(); }, () => { q._ok = 1; tick(); })); tick();
+  const all = async () => { let n; do { n = PIR_ALL.length; await Promise.allSettled(PIR_ALL.slice()); await new Promise(r => setTimeout(r, 60)); } while (PIR_ALL.length !== n); };
+  Promise.race([all(), new Promise(r => setTimeout(r, 15000))]).then(() => requestAnimationFrame(() => requestAnimationFrame(bootDone)));
+} else bootDone();
 requestAnimationFrame(frame);
 </script>
