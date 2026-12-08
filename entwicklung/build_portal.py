@@ -26,7 +26,7 @@ r('<style>\n', '<script>\n' + head + '</script>\n<style>\n')
 rx(r"const ONLINE = \{ url: '[^']*', key: '[^']*' \};", "const PORTAL = true;\nconst ONLINE = { url: %s, key: %s };" % (json.dumps(ON['url']), json.dumps(ON['key'])))
 assert 'xbfjsbmfxathxhshukxt' not in s
 r("const LIVE_OK = !!(ONLINE.url && ONLINE.key) && !(window.claude && window.claude.use);", "const LIVE_OK = false;")
-r("function profileSave(soon) {\n  if (!CLOUD.web", "function profileSave(soon) {\n  if (PORTAL || !CLOUD.web")
+# Profile (Statistik, Erfolge) werden jetzt auch auf CrazyGames gespeichert: gleiche Datenbank wie die Website
 # keine Bezahl-Links
 rx(r"paypal: 'https://paypal\.me/[^']*'", "paypal: ''")
 rx(r"function premiumCard\(\) \{[\s\S]*?\n\}\nfunction premiumWire", "function premiumCard() { return ''; }\nfunction premiumWire")

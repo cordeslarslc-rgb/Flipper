@@ -8194,7 +8194,7 @@ function profileData() {
   return { v: 1, t, ach: ACH, acc: ACC.name || '', streak: DAILY.streak | 0 };
 }
 function profileSave(soon) {
-  if (PORTAL || !CLOUD.web || !CLOUD.uid || !PROF.key || PROF.ok === false) return;
+  if (!CLOUD.web || !CLOUD.uid || !PROF.key || PROF.ok === false) return;
   clearTimeout(PROF.timer);
   PROF.timer = setTimeout(() => {
     PROF.last = Date.now();
@@ -8236,7 +8236,7 @@ async function profileOpen(pid, name) {
   let p = null;
   try { p = await rpc('profile_get', { p_player: pid }); } catch (e) { if (e.code === 'NO_SQL') PROF.ok = false; }
   if (v.hidden) return;
-  if (!p) { shell(head(name, '') + `<p class="empty" style="margin-top:16px">${PROF.ok === false ? 'Profile sind auf dem Server noch nicht eingerichtet.' : 'Für diesen Spieler gibt es noch kein Profil. Es erscheint, sobald er die neue Version des Spiels öffnet.'}</p>`); return; }
+  const noProf = !p; if (!p) p = { d: {}, all: [{ seen: null, d: {} }] };   // ohne Profil: Highscores trotzdem aus der Bestenliste
   const list = Array.isArray(p.all) && p.all.length ? p.all : [{ seen: p.seen, d: p.d }];
   const T = {}, d = { ach: {}, streak: 0, acc: p.acc || (p.d && p.d.acc) || '' }; let seenMax = 0;
   for (const it of list) {
@@ -8255,16 +8255,17 @@ async function profileOpen(pid, name) {
   } catch (e) {}
   if (v.hidden) return;
   const devs = list.length, w = fmtWhen(seenMax ? new Date(seenMax).toISOString() : p.seen);
-  const seen = w === null ? '<p class="pv-seen on">Gerade online</p>' : `<p class="pv-seen">${esc(w)}</p>`;
+  const seen = noProf ? '' : w === null ? '<p class="pv-seen on">Gerade online</p>' : `<p class="pv-seen">${esc(w)}</p>`;
+  const dshort = v => { const t = new Date(typeof v === 'number' ? v : String(v || '')); return !v || isNaN(t) ? '–' : t.toLocaleDateString(__LOC, { day: '2-digit', month: '2-digit', year: '2-digit' }); };
   const nm = cleanName(p.n) || name;
   let G = 0, TT = 0, BEST = 0, BT = ''; const SUM = {};
   for (const tb of BTABLES) { const x = T[tb]; if (!x) continue; G += x.g | 0; TT += x.time || 0; if ((x.hs || 0) > BEST) { BEST = x.hs; BT = tb; } for (const k in (x.sums || {})) SUM[k] = (SUM[k] || 0) + (+x.sums[k] || 0); }
   const achOn = ACHS.filter(([k]) => d.ach && d.ach[k]);
   let h = head(nm, seen + (d.acc ? `<p class="pv-seen"><span class="pv-acc">Battle-Konto</span> ${esc(d.acc)}</p>` : ''));
   h += `<div class="tiles">${tile('Spiele gesamt', fmt(G), devs > 1 ? 'auf ' + devs + ' Geräten' : '')}${tile('Spielzeit gesamt', G ? fmtTime(TT) : '–', G ? 'Ø ' + fmtTime(TT / G) + ' pro Spiel' : '')}${tile('Bester Score', BEST ? fmt(BEST) : '–', BT ? esc(TBL_NAME[BT]) : '')}${tile('Erfolge', achOn.length + ' / ' + ACHS.length, d.streak > 1 ? d.streak + ' Tage Serie' : '')}</div>`;
-  h += `<h3 class="sec">Tische</h3><div class="table-wrap" style="margin-top:0"><table class="pv-tbl"><thead><tr><th>Tisch</th><th>Highscore</th><th>Spiele</th><th>Spielzeit</th><th class="opt">Ø Punkte</th><th class="opt">Level</th></tr></thead><tbody>`
-    + BTABLES.map(tb => { const x = T[tb]; if (!x || (!x.g && !x.hs)) return `<tr class="none"><td class="tc-${tb}"><i></i>${esc(TBL_NAME[tb])}</td><td>–</td><td>0</td><td>–</td><td class="opt">–</td><td class="opt">–</td></tr>`;
-      return `<tr><td class="tc-${tb}"><i></i>${esc(TBL_NAME[tb])}</td><td class="hs">${x.hs ? `<button class="pv-hsb" data-bg="${tb}" aria-expanded="false" title="Rekord-Match anzeigen">${fmt(x.hs)}</button>` : '–'}</td><td>${fmt(x.g || 0)}</td><td>${x.g ? fmtTime(x.time || 0) : '–'}</td><td class="opt">${x.g ? fmt((x.total || 0) / x.g) : '–'}</td><td class="opt">${x.lv || '–'}</td></tr>`; }).join('') + '</tbody></table></div>';
+  h += `<h3 class="sec">Tische</h3><div class="table-wrap" style="margin-top:0"><table class="pv-tbl"><thead><tr><th>Tisch</th><th>Highscore</th><th>Datum</th><th>Spiele</th><th>Spielzeit</th><th class="opt">Ø Punkte</th><th class="opt">Level</th></tr></thead><tbody>`
+    + BTABLES.map(tb => { const x = T[tb]; if (!x || (!x.g && !x.hs)) return `<tr class="none"><td class="tc-${tb}"><i></i>${esc(TBL_NAME[tb])}</td><td>–</td><td>–</td><td>0</td><td>–</td><td class="opt">–</td><td class="opt">–</td></tr>`;
+      return `<tr><td class="tc-${tb}"><i></i>${esc(TBL_NAME[tb])}</td><td class="hs">${x.hs ? `<button class="pv-hsb" data-bg="${tb}" aria-expanded="false" title="Rekord-Match anzeigen">${fmt(x.hs)}</button>` : '–'}</td><td>${x.bg && x.bg.s >= x.hs ? dshort(x.bg.d) : '–'}</td><td>${x.g ? fmt(x.g) : x.hs ? '–' : '0'}</td><td>${x.g ? fmtTime(x.time || 0) : '–'}</td><td class="opt">${x.g ? fmt((x.total || 0) / x.g) : '–'}</td><td class="opt">${x.lv || '–'}</td></tr>`; }).join('') + '</tbody></table></div>';
   const hits = STAT_KEYS.filter(([k]) => SUM[k] > 0).sort((a, b) => SUM[b[0]] - SUM[a[0]]);
   if (hits.length) h += `<h3 class="sec">Treffer insgesamt</h3><div class="pv-hits">${hits.map(([k, l]) => `<span class="chip">${esc(l)} <b>${fmt(SUM[k])}</b></span>`).join('')}</div>`;
   h += `<h3 class="sec">Erfolge · ${achOn.length} von ${ACHS.length}</h3><div class="pv-ach">${[...ACHS].sort((a, b) => (d.ach && d.ach[b[0]] ? 1 : 0) - (d.ach && d.ach[a[0]] ? 1 : 0)).map(([k, t, ds]) => { const at = d.ach && d.ach[k]; return `<div class="${at ? 'on' : ''}" title="${esc(ds)}"><b>${esc(t)}</b><small>${at ? new Date(+at).toLocaleDateString(__LOC) : esc(ds)}</small></div>`; }).join('')}</div>`;
@@ -8284,7 +8285,7 @@ async function profileOpen(pid, name) {
         <div class="pv-bgstats"><span><small>Punkte</small><b>${fmt(bg.s)}</b></span>${bg.t ? `<span><small>Dauer</small><b>${fmtTime(bg.t)}</b></span>` : ''}${bg.lv ? `<span><small>Level</small><b>${bg.lv}</b></span>` : ''}${bg.combo > 1 ? `<span><small>Beste Combo</small><b>×${bg.combo}</b></span>` : ''}</div>
         ${hits.length ? `<div class="pv-hits">${hits.map(([k, l]) => `<span class="chip">${esc(l)} <b>${fmt(bg.hits[k])}</b></span>`).join('')}</div>` : bg.hits ? '' : '<p class="pv-bgnone" style="margin:0">Einzelne Treffer wurden für dieses ältere Spiel nicht gespeichert.</p>'}</div>`;
     }
-    row.innerHTML = `<td colspan="6">${inner}</td>`; tr.after(row);
+    row.innerHTML = `<td colspan="7">${inner}</td>`; tr.after(row);
   });
 }
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('pview').hidden) { e.stopImmediatePropagation(); $('pview').hidden = true; } }, true);
