@@ -4033,7 +4033,7 @@ let hsTbl = TABLE_ID;
 const HS_OTHER = {};   // Bestenlisten anderer Tische: { all, allOk, day, dayOk, dayErr, tAll, tDay, busy, sub }
 function hsOther(t) { return HS_OTHER[t] || (HS_OTHER[t] = { all: [], allOk: false, day: [], dayOk: false, dayErr: false, week: [], weekOk: false, weekErr: false, tAll: 0, tDay: 0, tWeek: 0 }); }
 function dayUrl(hall) { const d0 = new Date(); d0.setHours(0, 0, 0, 0); return ONLINE.url + '/rest/v1/scores?select=player,n,s,lv,at&tbl=eq.' + hall + '&at=gte.' + encodeURIComponent(d0.toISOString()) + '&order=s.desc&limit=300'; }
-function weekStart() { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d; }
+function weekStart() { return new Date(Date.now() - 7 * 864e5); }   // gleitend: die letzten 7 Tage bis jetzt
 function weekUrl(hall) { return ONLINE.url + '/rest/v1/scores?select=player,n,s,lv,at&tbl=eq.' + hall + '&at=gte.' + encodeURIComponent(weekStart().toISOString()) + '&order=s.desc&limit=600'; }
 function dayPick(rows, hallRows) { const seen = new Set(), names = new Map(hallRows.map(h => [h.id, h.n])); return cleanHall(rows.filter(v => { const k = String(v.player); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 20)).map(h => Object.assign(h, { n: names.get(h.id) || h.n })); }
 async function loadOther(t, what, force) {
@@ -4089,18 +4089,18 @@ function rankList(rows, meId, empty) {
 function renderHs() {
   const pane = $('paneHs'); if (!pane) return;
   const views = [];
-  if (CLOUD.web) views.push(['today', 'Heute'], ['week', 'Woche']);
+  if (CLOUD.web) views.push(['today', 'Heute'], ['week', '7 Tage']);
   if (CLOUD.hallOn) views.push(['all', 'Alltime']);
   views.push(['device', 'Gerät']);
   const want = hsView; let hsCur = views.some(v => v[0] === want) ? want : views[0][0];
   const here = hsTbl === TABLE_ID, tName = TBL_NAME[hsTbl] || TNAME, o = here ? null : hsOther(hsTbl);
   if (here) { if (CLOUD.web) { webLoad(); if (hsCur === 'today') webLoadDay(); if (hsCur === 'week') webLoadWeek(); } }
   else { if (CLOUD.web || CLOUD.ready) loadOther(hsTbl, 'all'); if (CLOUD.web && hsCur === 'today') loadOther(hsTbl, 'day'); if (CLOUD.web && hsCur === 'week') loadOther(hsTbl, 'week'); }
-  const ws = weekStart(), we = new Date(ws); we.setDate(ws.getDate() + 6); const wTxt = ws.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }) + ' – ' + we.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
-  const titles = { week: 'Bestenliste der Woche', today: 'Bestenliste Heute', all: 'Bestenliste Alltime', device: 'Bestenliste auf diesem Gerät' };
+  const ws = weekStart(), we = new Date(); const wTxt = ws.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }) + ' – ' + we.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
+  const titles = { week: 'Bestenliste der letzten 7 Tage', today: 'Bestenliste Heute', all: 'Bestenliste Alltime', device: 'Bestenliste auf diesem Gerät' };
   const notes = {
     today: 'Die besten Spiele von heute auf dem Tisch ' + tName + ', ein Eintrag pro Gerät. Um Mitternacht beginnt eine neue Runde.',
-    week: 'Die besten Spiele dieser Woche (Montag bis Sonntag, ' + wTxt + ') auf dem Tisch ' + tName + ', ein Eintrag pro Gerät. Montag um 0 Uhr beginnt eine neue Woche.',
+    week: 'Die besten Spiele der letzten 7 Tage (' + wTxt + ') auf dem Tisch ' + tName + ', ein Eintrag pro Gerät. Ältere Spiele fallen nach und nach heraus.',
     all: CLOUD.web ? 'Bester Wert pro Gerät seit Beginn, für alle sichtbar.' : 'Bester Wert pro Person, für alle sichtbar, die dieses Spiel öffnen.' + (CLOUD.canWrite ? '' : ' Mit deiner Freigabe kannst du hier nur lesen.'),
     device: CLOUD.ready ? 'Gesichert in deinem Claude-Konto.' : 'Nur in diesem Browser gespeichert.'
   };
