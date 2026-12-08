@@ -3710,10 +3710,12 @@ function battleLeave() {
   const was = BATTLE || BQ.found || BQ.pend; BATTLE = null; BQ.found = null; BQ.pend = null; clearTimeout(bcdT); $('battlePill').hidden = true; BINBOX = null;
   battleLeftMsg = 'Du hast die App während des Battles gegen ' + (was.oname || 'deinen Gegner') + ' verlassen. Das Battle ist verloren.';
 }
-let battleLeftMsg = '';
+let battleLeftMsg = '', bHideT = 0;
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) battleLeave();
-  else if (battleLeftMsg) { const m = battleLeftMsg; battleLeftMsg = ''; setTimeout(() => bpop(`<small>Battle</small><div class="bp-head">Rausgegangen</div><p style="margin:6px 0 0;color:var(--muted)">${esc(m)}</p>`, 5), 400); if (menuOpen()) showTab('home'); }
+  // kurz wegschalten (anderer Tab, Nachricht lesen) ist erlaubt: erst nach 40 s weg gilt man als rausgegangen
+  if (document.hidden) { clearTimeout(bHideT); bHideT = setTimeout(() => { if (document.hidden) battleLeave(); }, 40000); return; }
+  clearTimeout(bHideT);
+  if (battleLeftMsg) { const m = battleLeftMsg; battleLeftMsg = ''; setTimeout(() => bpop(`<small>Battle</small><div class="bp-head">Rausgegangen</div><p style="margin:6px 0 0;color:var(--muted)">${esc(m)}</p>`, 5), 400); if (menuOpen()) showTab('home'); }
 });
 addEventListener('pagehide', battleLeave);
 function battleGo(m) {
