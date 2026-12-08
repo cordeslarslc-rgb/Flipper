@@ -7457,8 +7457,9 @@ function hudBand(H) {
 }
 function camFit(pos, look) {
   const W = canvas.clientWidth, H = canvas.clientHeight;
-  if (!W || !H || W > H * 1.05) return { pos, off: 0 };
-  const [ht, hb] = hudBand(H);
+  if (!W || !H) return { pos, off: 0 };
+  let [ht, hb] = hudBand(H);
+  if (W > H * 1.05) ht = 8;   // Querformat (PC): Anzeigen stehen links/rechts, oben reicht ein schmaler Rand
   const key = [camMode, W, H, Math.round(ht), Math.round(hb), pos.x.toFixed(2), pos.y.toFixed(2), pos.z.toFixed(2)].join('|');
   if (key === fitKey) return fitRes;
   const lo = -1 + 2 * hb / H, hi = 1 - 2 * ht / H;
@@ -7474,6 +7475,16 @@ function camFit(pos, look) {
     p.sub(look).multiplyScalar(clamp(sc, .8, 1.6)).add(look);
   }
   fitKey = key; fitRes = { pos: p, off }; return fitRes;
+}
+// Wie weit muss das Bild hoch, damit die Vorderkante des Automaten unten ganz zu sehen ist? (Pixel, 0 = passt)
+function frontFit(pos, look) {
+  const W = canvas.clientWidth, H = canvas.clientHeight; if (!W || !H) return 0;
+  const hb = hudBand(H)[1], lo = -1 + 2 * hb / H;
+  fitCam.fov = camera.fov; fitCam.aspect = W / H; fitCam.updateProjectionMatrix();
+  fitCam.position.copy(pos); fitCam.lookAt(look); fitCam.updateMatrixWorld();
+  let y0 = 9;
+  for (const q of [[-11.3, 1.9, 20.3], [11.3, 1.9, 20.3], [0, 1.9, 20.3]]) { fitV.copy(table.localToWorld(new THREE.Vector3(...q))).project(fitCam); y0 = Math.min(y0, fitV.y); }
+  return y0 < lo ? Math.min(H * .32, (lo - y0) * H / 2 + 4) : 0;
 }
 function updateCamera(dt) {
   const fit = Math.max(1, 0.78 / camera.aspect);
@@ -7508,6 +7519,7 @@ function updateCamera(dt) {
   const k = 1 - Math.exp(-dt * (camMode === 1 ? 4 : 6));
   let offT = 0;
   if (camMode === 0 || camMode === 6) { const r = camFit(pos, look); pos = r.pos; offT = r.off; }
+  else if (camMode === 1 && lead) offT = frontFit(pos, look) * clamp((lead.y - 380) / 180, 0, 1);   // Kugel unten: Bild hochschieben, damit die Vorderkante nicht abgeschnitten ist
   camOff += (offT - camOff) * k;
   if (Math.abs(camOff) > .5) { const W = canvas.clientWidth, H = canvas.clientHeight; camera.setViewOffset(W, H, 0, camOff, W, H); camOffOn = true; }
   else if (camOffOn) { camera.clearViewOffset(); camOffOn = false; }

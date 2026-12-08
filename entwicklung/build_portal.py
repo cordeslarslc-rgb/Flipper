@@ -18,7 +18,7 @@ rx(r'<html lang="de">', '<html lang="en">')
 rx(r'<link rel="manifest"[^\n]*\n', '')
 rx(r'<meta name="apple-mobile-web-app[^\n]*\n', '', 3)
 rx(r'<meta property="og:[^\n]*\n', '', 3)
-rx(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Kugelblitz – 3D pinball with seven tables, multiball, wizard modes and an online leaderboard.">')
+rx(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Kugelblitz – 3D pinball with eight tables, multiball, wizard modes and an online leaderboard.">')
 r('<style>\n', '<script>\n' + head + '</script>\n<style>\n')
 
 # ---- Portal-Schalter
@@ -180,6 +180,18 @@ s = s[:a] + """  var foreign = '';
 s = s.replace("'Die 3D-Engine lädt nicht. Lade die Seite neu oder öffne sie über einen Webserver (nicht per Doppelklick).'", "'Die 3D-Engine lädt nicht. Lade die Seite neu.' + (foreign ? ' (' + foreign + ')' : '')", 1)
 assert "(foreign ? ' ('" in s
 
+# 3D-Modelle (Piratenbucht) direkt einbetten: GLTF-Lader aus dem Bündel, .glb und Texturen als data:-URLs
+import base64 as _b64
+MOD = {}
+for dp, dn, fn in os.walk('../modelle'):
+    for f in fn:
+        if f.endswith('.glb') or f.endswith('.png'):
+            rel = os.path.relpath(os.path.join(dp, f), '../modelle').replace(os.sep, '/')
+            MOD[rel] = ('data:model/gltf-binary;base64,' if f.endswith('.glb') else 'data:image/png;base64,') + _b64.b64encode(open(os.path.join(dp, f), 'rb').read()).decode()
+r("pirLoader = import('./vendor/three/addons/loaders/GLTFLoader.js').then(({ GLTFLoader }) => new GLTFLoader());",
+  "pirLoader = Promise.resolve(window.__V).then(({ GLTFLoader }) => { const mg = new THREE.LoadingManager(); mg.setURLModifier(u => { const i = String(u).lastIndexOf('modelle/'); return i >= 0 && window.__MOD[u.slice(i + 8)] || u; }); return new GLTFLoader(mg); });")
+s = s.replace('<script type="module">', '<script>window.__MOD = ' + json.dumps(MOD) + ';</script>\n<script type="module">', 1)
+
 # three.js direkt einbetten (keine separaten Modul-Dateien, die Portale nicht laden)
 import subprocess, re as _re2
 subprocess.run('cd vb && npx esbuild entry.js --bundle --format=iife --minify --target=es2019 --outfile=vendor.js --log-level=warning', shell=True, check=True)
@@ -196,6 +208,7 @@ assert 'vendor/' not in s, 'vendor-Verweis übrig'
 if os.path.exists(DST): shutil.rmtree(DST)
 os.makedirs(DST)
 for f in ['lizenzen']: shutil.copytree('../' + f, DST + '/' + f)
+shutil.copy('../modelle/piraten/LIZENZ-Kenney-CC0.txt', DST + '/lizenzen/Kenney-CC0.txt')
 for f in ['icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png']: shutil.copy(SRC + '/' + f, DST + '/' + f)
 open(DST + '/index.html', 'w').write(s)
 if '--zip' in sys.argv:

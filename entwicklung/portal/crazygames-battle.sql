@@ -111,7 +111,7 @@ $$;
 create or replace function public.battle_join(p_token text) returns json
 language plpgsql security definer set search_path = public as $$
 declare me uuid := _acc(p_token); opp uuid; b battles;
-        tbls text[] := array['nachtfalter', 'tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang'];
+        tbls text[] := array['nachtfalter', 'tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang', 'piratenbucht'];
 begin
   if me is null then raise exception 'NO_SESSION'; end if;
   select * into b from battles where p1 = me and not seen1 order by created desc limit 1;

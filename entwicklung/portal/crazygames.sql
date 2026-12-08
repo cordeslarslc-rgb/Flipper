@@ -14,7 +14,7 @@ create table if not exists public.scores (
 -- Regeln für jeden Eintrag
 alter table public.scores drop constraint if exists scores_tbl_check;
 alter table public.scores add constraint scores_tbl_check
-  check (tbl in ('halloffame','halloffame2','halloffame3','halloffame4','halloffame5','halloffame6','halloffame7'));
+  check (tbl in ('halloffame','halloffame2','halloffame3','halloffame4','halloffame5','halloffame6','halloffame7','halloffame8'));
 alter table public.scores drop constraint if exists scores_s_check;
 alter table public.scores add constraint scores_s_check check (s > 0 and s < 50000000);
 alter table public.scores drop constraint if exists scores_lv_check;
