@@ -3040,7 +3040,7 @@ function herePing(on) {
 }
 if (ONLINE.url && (LIVE_OK || IS_PORTAL) && !VIEW) {
   setTimeout(() => herePing(true), 500);
-  setInterval(() => { if (document.visibilityState !== 'hidden') herePing(true); }, 45000);
+  setInterval(() => { if (document.visibilityState !== 'hidden') herePing(true); }, 15000);   // Zähler alle 15 s auffrischen
   setInterval(() => onlineUi(), 1500);
   document.addEventListener('visibilitychange', () => herePing(document.visibilityState !== 'hidden'));
   addEventListener('pagehide', () => herePing(false));
