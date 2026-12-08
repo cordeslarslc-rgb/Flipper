@@ -2619,7 +2619,9 @@ function collideFlip(b, f) {
   const rvx = b.vx - sx, rvy = b.vy - sy, vn = rvx * nx + rvy * ny;
   if (vn < 0) {
     const tx2 = rvx - vn * nx, ty2 = rvy - vn * ny;       // tangentialer Anteil: etwas Grip auf dem Gummi
-    b.vx = rvx - 1.35 * vn * nx - .08 * tx2 + sx; b.vy = rvy - 1.35 * vn * ny - .08 * ty2 + sy;
+    // nur bei echten Treffern Grip und Rückprall; liegt/rollt die Kugel auf dem Flipper, rollt sie frei (sonst kriecht sie nur ganz langsam)
+    const hit = -vn > 60, e = hit ? 1.35 : 1, g = hit ? .08 : 0;
+    b.vx = rvx - e * vn * nx - g * tx2 + sx; b.vy = rvy - e * vn * ny - g * ty2 + sy;
     if (-vn > 500) { SFX.click(-vn); FX.sparks(cx, cy, COL.teal, 10); if (-vn > 1100 && !b.z) b.vz = 1.4; }
   }
 }
@@ -2829,6 +2831,17 @@ function endBall() {
 // nach dem Bonus: „KUGEL 2“ bleibt stehen, bis die Kugel abgeschossen ist
 function ballCall(txt) { setTimeout(() => { if (!S.over && !S.launched && balls.some(inLane)) say(txt, 900, false); }, 2400); }
 let overTok = 0;
+// Pausemenü → Beenden: Spiel sofort aus, Punkte zählen (Bestenliste, Statistik), zurück ins Hauptmenü. Ein laufendes Battle gilt als aufgegeben.
+function quitGame() {
+  if (S.over) { openMenu('home'); return; }
+  overTok++;
+  if (BATTLE && BATTLE.running) { bset('flipper-battle-run', null); rpc('battle_forfeit', { p_token: ACC.token, p_id: BATTLE.id }).catch(() => {}); BATTLE = null; battlePill(); }
+  S.paused = false; balls = [mkBall()]; TIMERS = [];
+  if (S.score > 0) { try { finishGame(); } catch (e) { console.warn(e); } }
+  S.over = true; S.go = null; msgEl.textContent = '';
+  try { keepAwake(false); } catch (e) {}
+  overView = false; openMenu('home');
+}
 function gameOver() {
   const prevBest = Math.max(LIFE.best || 0, hiscores[0]?.s || 0);
   S.over = true; balls = [mkBall()]; TIMERS = [];
@@ -3506,7 +3519,7 @@ function renderFoot() {
   const st = menuState(), a = $('menuActions'); let hint = '', html = '';
   $('menu').classList.toggle('m-over', st === 'over');
   if (st === 'start' || (st === 'over' && BATTLE && !BATTLE.running)) { html = '<button class="btn-primary" data-act="start">' + (BATTLE && !BATTLE.running ? 'Battle starten' : 'Spiel starten') + '</button>'; hint = 'Leertaste startet'; if (!premiumOk) { html = ''; hint = 'Premium-Tisch: erst freischalten'; } }
-  else if (st === 'pause') { html = '<button data-act="new">Neues Spiel</button><button class="btn-primary" data-act="resume">Weiterspielen</button>'; hint = 'Esc oder Leertaste spielt weiter'; }
+  else if (st === 'pause') { html = '<button data-act="quit">Beenden</button><button data-act="new">Neues Spiel</button><button class="btn-primary" data-act="resume">Weiterspielen</button>'; hint = 'Esc oder Leertaste spielt weiter'; }
   else if (st === 'over') { html = '<button data-act="home">Hauptmenü</button><button class="btn-primary" data-act="start">Nochmal spielen</button>'; hint = 'Leertaste startet ein neues Spiel'; }
   else hint = 'Namen eingeben';
   $('menuHint').textContent = hint; if (a._h === html) return; a._h = html; a.innerHTML = html;
@@ -3517,6 +3530,7 @@ function menuAct(act) {
   if (act === 'start' && BATTLE && !BATTLE.running) battleIntro();
   else if (act === 'start' || act === 'new') newGame();
   else if (act === 'resume') closeMenu();
+  else if (act === 'quit') quitGame();
   else if (act === 'stats') showTab('stats');
   else if (act === 'home') { overView = false; showTab('home'); $('menuBody').scrollTop = 0; }
 }
