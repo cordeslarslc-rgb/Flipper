@@ -6826,7 +6826,7 @@ function endBall() {
   S.mode = null; S.hurry = null; S.krakenMB = false; S.novaMB = false; S.stageMB = false; if (T6 && S.ruinMB) cityRebuild(); S.multiball = false; S.wizard = false; S.superLit = false; S.endBonus = 0; S.mult = 1;
   if (BATTLE && BATTLE.running) { S.extraBalls = 0; battleBallDone(S.ballNo, S.score); }
   if (S.extraBalls > 0) { S.extraBalls--; serve(); ballCall('NOCHMAL SCHIESSEN!'); return; }
-  if (S.ballNo >= S.balls) { if (portalRevive()) return; gameOver(); return; }
+  if (S.ballNo >= S.balls) { gameOver(); return; }
   S.ballNo++; serve(); ballCall('KUGEL ' + S.ballNo);
 }
 // nach dem Bonus: „KUGEL 2“ bleibt stehen, bis die Kugel abgeschossen ist

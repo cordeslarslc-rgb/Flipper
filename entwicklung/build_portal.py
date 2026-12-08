@@ -93,7 +93,7 @@ function newGame0() {
   S.revived = false;""")
 # Extrakugel per Werbung beim letzten Ball
 r("function endBall() {\n  if (S.over || balls.length) return;", "function endBall() {\n  if (S.over || balls.length || portalAsk || CG.adBusy) return;")
-r("  if (S.ballNo >= S.balls) { gameOver(); return; }\n", "  if (S.ballNo >= S.balls) { if (portalRevive()) return; gameOver(); return; }\n")
+# (Extra-Kugel per Werbung beim letzten Ball ist abgeschaltet: portalRevive wird nicht mehr aufgerufen)
 r("function gameOver() {", """let portalAsk = null;
 function portalRevive() {
   if (!CG.sdk || S.revived || S.tilted || BATTLE || S.score < 1000) return false;
