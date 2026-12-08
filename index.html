@@ -3588,7 +3588,7 @@ async function accSubmit(e) {
     const d = await rpc(accMode === 'reg' ? 'acc_register' : 'acc_login', { p_name: name, p_pw: pw });
     ACC.token = d.token; accStore.set(d.token, keep); $('accPw').value = ''; $('accPw2').value = '';
     accReady(d);
-  } catch (err) { $('acctErr').textContent = ACC_ERR[err.code] || 'Keine Verbindung zum Server. Prüfe das Internet und versuch es nochmal.'; if (!ACC_ERR[err.code]) $('accOffline').hidden = false; }
+  } catch (err) { $('acctErr').textContent = ACC_ERR[err.code] || 'Keine Verbindung zum Server. Prüfe das Internet und versuch es nochmal.'; if (!ACC_ERR[err.code] || err.code === 'NO_SQL') $('accOffline').hidden = false; }   // Konten fehlen auf dem Server: trotzdem spielen lassen
   $('accGo').disabled = false;
 }
 async function accBoot() {
