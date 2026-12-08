@@ -22,8 +22,8 @@ rx(r'<meta name="description" content="[^"]*">', '<meta name="description" conte
 r('<style>\n', '<script>\n' + head + '</script>\n<style>\n')
 
 # ---- Portal-Schalter
-r("const ONLINE = { url: 'https://xbfjsbmfxathxhshukxt.supabase.co', key: 'sb_publishable_bcU-wtswU51cb5QKVKDSsQ__9H5_NZv' };",
-  "const PORTAL = true;\nconst ONLINE = { url: %s, key: %s };" % (json.dumps(ON['url']), json.dumps(ON['key'])))
+# gleiche Datenbank wie die Website (portal/online.json); hier nur den Portal-Schalter davor
+rx(r"const ONLINE = \{ url: '[^']*', key: '[^']*' \};", "const PORTAL = true;\nconst ONLINE = { url: %s, key: %s };" % (json.dumps(ON['url']), json.dumps(ON['key'])))
 assert 'xbfjsbmfxathxhshukxt' not in s
 r("const LIVE_OK = !!(ONLINE.url && ONLINE.key) && !(window.claude && window.claude.use);", "const LIVE_OK = false;")
 r("function profileSave(soon) {\n  if (!CLOUD.web", "function profileSave(soon) {\n  if (PORTAL || !CLOUD.web")
@@ -76,20 +76,7 @@ s = s.replace("$('tagInput').addEventListener('keydown', e => e.stopPropagation(
 r('<div class="bwho"><span>Angemeldet als <b>', '<div class="bwho"><span>Du spielst als <b>')
 # Spieler online über die Datenbank (ohne Echtzeit-Verbindung)
 r("""  if (LIVE_OK && !VIEW) h = '<div class="onlrow">""", """  if ((LIVE_OK || (PORTAL && ONLINE.url)) && !VIEW) h = '<div class="onlrow">""")
-r("function onlineUi() {", """const HERE2 = { n: 0, ok: false, timer: 0 };
-function portalOnl() { document.querySelectorAll('.onl-n').forEach(e => { const t = HERE2.ok ? String(Math.max(1, HERE2.n)) : '…'; if (e.textContent !== t) e.textContent = t; }); }
-function herePing(on) {
-  if (!PORTAL || !ONLINE.url) return;
-  rpc('here_ping', { p_dev: HERE.id, p_on: on }, !on).then(n => { if (typeof n === 'number') { HERE2.n = n; HERE2.ok = true; portalOnl(); } }).catch(() => {});
-}
-if (PORTAL && ONLINE.url) {
-  herePing(true);
-  setInterval(() => { if (document.visibilityState !== 'hidden') herePing(true); }, 45000);
-  setInterval(portalOnl, 1500);
-  document.addEventListener('visibilitychange', () => herePing(document.visibilityState !== 'hidden'));
-  addEventListener('pagehide', () => herePing(false));
-}
-function onlineUi() { if (PORTAL) return portalOnl();""")
+# Spieler online: here_ping steckt jetzt im Spiel selbst (Website und CrazyGames gemeinsam)
 # ---- CrazyGames-Abläufe
 # Laden fertig
 r("window.__flipperReady = true;", "window.__flipperReady = true; CG.loaded(); if (CG.user) cgUser();")

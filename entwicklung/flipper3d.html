@@ -979,7 +979,7 @@ if (T8) {
 
   seg(246, 336, 246, 240, { kind: 'leg', e: .3 });   // Seitenwand links am Fuß der Achterbahn (rechts frei: Schusslinie zum Schiff)
   // Inseln (siehe ISLE8)
-  for (const k of ['left', 'right', 'mid']) smooth8(ISLE8[k], ISLE8_PIN[k], 2).forEach((a, i, A) => { const b = A[(i + 1) % A.length]; if (a.f && b.f && k === 'left') return; seg(a.p[0], a.p[1], b.p[0], b.p[1], { kind: 'leg', e: .4 }); });   // rechte Insel: die gerade Kante ist zugleich die Wand der Abschussbahn
+  for (const k of ['left', 'right']) smooth8(ISLE8[k], ISLE8_PIN[k], 2).forEach((a, i, A) => { const b = A[(i + 1) % A.length]; if (a.f && b.f && k === 'left') return; seg(a.p[0], a.p[1], b.p[0], b.p[1], { kind: 'leg', e: .4 }); });   // rechte Insel: die gerade Kante ist zugleich die Wand der Abschussbahn
 }
 seg(20, 200, 20, 720, { h: 1.3 });          // linke Außenwand bis ganz unten (Outlane)
 seg(380, 200, 380, 700, { h: 1.3 });
@@ -998,7 +998,7 @@ const slingSegs = slings.map(([A, B, Cc]) => {
 });
 if (!T8) { seg(162, 70, 162, 114, { e: 0.3, kind: 'post' }); seg(208, 70, 208, 114, { e: 0.3, kind: 'post' }); }   // Piratenbucht: dort liegt die Schatzinsel
 if (T2 || T3 || T5) seg(20, 332, 47, 359, { e: 0.3, h: 0.7 }); else if (T8) seg(20, 326, 34, 378, { e: 0.3, h: 0.7 }); else seg(20, 330, 60, 380, { e: 0.3, h: 0.7 });   // Piratenbucht: steil, die Kugel aus der Inselbahn rollt in die Inlane
-if (TN) seg(356, 330, 316, 380, { e: 0.3, h: 0.7 }); else { seg(356, 316, 338, 343, { e: 0.3, h: 0.7 }); seg(346, 331, 322, 341, { e: 0.2, h: 0.4 });   // Kugel rollt vom Flipper-Gelenk ab, statt darauf liegen zu bleiben
+if (TN || T8) seg(356, 330, 316, 380, { e: 0.3, h: 0.7 }); else { seg(356, 316, 338, 343, { e: 0.3, h: 0.7 }); seg(346, 331, 322, 341, { e: 0.2, h: 0.4 });   // Kugel rollt vom Flipper-Gelenk ab, statt darauf liegen zu bleiben
 seg(356, 345, 340, 358, { e: 0.3, h: 0.7 }); }   // schließt die Lücke hinter dem oberen Flipper
 const TGT_Y = T7 ? 148 : 365;   // Wildfang: Fallziele oben in der Mitte
 const targets = (T7 ? [154, 178, 202] : TN ? [232, 256, 280] : [150, 185, 220]).map((x, i) => { const y = T3 && i === 1 ? 351 : TGT_Y; return seg(x - 12, y, x + 12, y, { kind: 'target', e: 0.4 }); });   // Jaguar: Pfeilform
@@ -1094,7 +1094,7 @@ const mkFlip = (px, py, side, len, rest, up) => ({ px, py, side, len, rest, up, 
 const flips = [
   mkFlip(115, 620, 0, 60, 0.52, -0.45),
   mkFlip(255, 620, 1, 60, Math.PI - 0.52, Math.PI + 0.45),
-  ...(TN ? [] : [mkFlip(330, 350, 1, 46, Math.PI - 0.5, Math.PI + 0.32)]),
+  ...(TN || T8 ? [] : [mkFlip(330, 350, 1, 46, Math.PI - 0.5, Math.PI + 0.32)]),   // Piratenbucht: ohne oberen Flipper
   ...(T2 || T3 || T5 ? [mkFlip(52, 372, 0, 44, 0.5, -0.32)] : []),
 ];
 
@@ -1942,9 +1942,9 @@ function shipIn(b) {
 }
 function shipFire(b) {
   b.ship = 0; b.hold = 0; b.noShip = S.time + 1.2; b.z = 0;
-  // Schüsse fächern nach rechts übers Feld auf (seitlich, schräg, flacher) statt alle gerade nach unten Richtung Abfluss
+  // Schüsse gehen nach vorne aufs Feld (leicht gefächert: Fässer, Mitte, rechte Seite), nicht mehr zur Seite
   S.shipShot = ((S.shipShot || 0) + 1) % 3;
-  const a = [1.5, 1.15, .8][S.shipShot] + (Math.random() - .5) * .2, sp = 820 + Math.random() * 120;
+  const a = [.42, .22, .04][S.shipShot] + (Math.random() - .5) * .12, sp = 560 + Math.random() * 90;
   b.x = SHIP8.cx; b.y = SHIP8.y2 + 12; b.vx = Math.sin(a) * sp; b.vy = Math.cos(a) * sp;
   const p = modeIs('bumper') ? 15000 : 5000; add(p); modeScore(modeIs('bumper') ? p : 0); combo();
   say('BREITSEITE! ' + fmt(p * (S.wizard ? 3 : 1)), 1.6); thump(140, 40, .3, .6); tone(90, .35, 'sawtooth', .05);
@@ -2884,7 +2884,7 @@ let playerTag = ''; try { playerTag = cleanName(localStorage.getItem('nachtfalte
 // Speicherung im Claude-Konto: eigene Daten privat, Ruhmeshalle für alle lesbar
 const PROFILE_DOC = T8 ? 'profile-piratenbucht' : T7 ? 'profile-wildfang' : T6 ? 'profile-behemoth' : T5 ? 'profile-goldrausch' : T2 ? 'profile-tiefsee' : T3 ? 'profile-jaguar' : T4 ? 'profile-buehnenbrand' : 'profile', HALL = T8 ? 'halloffame8' : T7 ? 'halloffame7' : T6 ? 'halloffame6' : T5 ? 'halloffame5' : T2 ? 'halloffame2' : T3 ? 'halloffame3' : T4 ? 'halloffame4' : 'halloffame';
 // Online-Bestenliste für die eigene Webseite (Supabase). Leer lassen = aus.
-const ONLINE = { url: 'https://xbfjsbmfxathxhshukxt.supabase.co', key: 'sb_publishable_bcU-wtswU51cb5QKVKDSsQ__9H5_NZv' };
+const ONLINE = { url: 'https://wanmigkspajugmobcjev.supabase.co', key: 'sb_publishable_ffjRgzHIeVrZXtLyURJJag_Lc5u1GPk' };   // gemeinsame Datenbank mit der CrazyGames-Version (Bestenliste, Konten, Battles, Spieler online)
 const CLOUD = { db: null, uid: null, ready: false, hall: [], canWrite: true, hallOn: false, web: false };
 function webHeaders(extra) { return Object.assign({ apikey: ONLINE.key, 'Content-Type': 'application/json' }, ONLINE.key.startsWith('sb_') ? {} : { Authorization: 'Bearer ' + ONLINE.key }, extra || {}); }
 function cleanHall(rows) { return rows.map(v => ({ id: String(v.player || v.id || ''), n: cleanName(v.n) || '???', s: Math.max(0, Math.floor(+v.s || 0)), lv: Math.max(1, Math.floor(+v.lv || 1)), at: v.at || 0 })); }
@@ -3030,7 +3030,24 @@ function presTrack(refresh) {
 }
 function hereJoined() { if (!HERE.t0) HERE.t0 = performance.now(); PRES.tracked = false; presTrack(); hereSend(true); setTimeout(onlineUi, 2600); }
 function onlineCount() { if (PRES.ok && PRES.map.size) { const now = performance.now(); let n = 0; for (const [k, t] of PRES.map) { if (now - t < 70000) n++; else if (now - t > 300000) PRES.map.delete(k); } return Math.max(1, n); } const now = performance.now(); for (const [k, t] of HERE.seen) if (now - t > 70000) HERE.seen.delete(k); return HERE.seen.size + 1; }
-function onlineUi() { const ready = PRES.ok || (HERE.t0 && performance.now() - HERE.t0 > 2500), n = onlineCount();
+// Spieler online über die Datenbank: zählt Website und CrazyGames gemeinsam
+const IS_PORTAL = typeof PORTAL !== 'undefined' && PORTAL;
+const HERE2 = { n: 0, ok: false };
+function portalOnl() { document.querySelectorAll('.onl-n').forEach(e => { const t = HERE2.ok ? String(Math.max(1, HERE2.n)) : '…'; if (e.textContent !== t) e.textContent = t; }); }
+function herePing(on) {
+  if (!ONLINE.url || !(LIVE_OK || IS_PORTAL) || VIEW) return;
+  rpc('here_ping', { p_dev: HERE.id, p_on: on }, !on).then(n => { if (typeof n === 'number') { HERE2.n = n; HERE2.ok = true; onlineUi(); } }).catch(() => {});
+}
+if (ONLINE.url && (LIVE_OK || IS_PORTAL) && !VIEW) {
+  setTimeout(() => herePing(true), 500);
+  setInterval(() => { if (document.visibilityState !== 'hidden') herePing(true); }, 45000);
+  setInterval(() => onlineUi(), 1500);
+  document.addEventListener('visibilitychange', () => herePing(document.visibilityState !== 'hidden'));
+  addEventListener('pagehide', () => herePing(false));
+}
+function onlineUi() {
+  if (IS_PORTAL || HERE2.ok) return portalOnl();
+  const ready = PRES.ok || (HERE.t0 && performance.now() - HERE.t0 > 2500), n = onlineCount();
   document.querySelectorAll('.onl-n').forEach(e => { e.textContent = ready ? n : '…'; }); }
 function liveLobbyMsg(ev, p) {
   if (ev === 'here' && typeof p.i === 'string' && p.i !== HERE.id && p.i.length < 20) { HERE.seen.set(p.i, performance.now()); if (p.a) setTimeout(() => { if (performance.now() - HERE.last > 1500) hereSend(false); }, 200 + Math.random() * 1300); onlineUi(); return; }
@@ -3214,12 +3231,14 @@ function cloudSave() {
   }, 400);
 }
 function cloudHall(score, lv, now) {
-  // Kommt gleich die Namenseingabe, erst danach eintragen (mit dem neuen Namen)
-  if (!now && score > 0 && S.score > (hiscores[4]?.s || 0)) { CLOUD.pending = { score, lv }; return; }
+  // Sofort bei Spielende eintragen, sobald ein Name bekannt ist (Konto, CrazyGames-Name oder zuletzt benutzter Name).
+  // Nur ganz ohne Namen wartet der Eintrag auf die Namenseingabe – und wird spätestens beim Verlassen der Seite gesendet.
+  const known = (ACC_OK && ACC.token && ACC.name) || cleanName(playerTag);
+  if (!now && !known && score > 0 && S.score > (hiscores[4]?.s || 0)) { CLOUD.pending = { score, lv }; return; }
   if (CLOUD.web && score > 0) {
     const mine = CLOUD.hall.find(h => h.id === CLOUD.uid), myDay = dayLast && !dayErr ? (dayRows.find(h => h.id === CLOUD.uid) || { s: 0 }) : null;
     if (mine && mine.s >= score && myDay && myDay.s >= score) return;
-    const send = n => fetch(ONLINE.url + '/rest/v1/scores', { method: 'POST', headers: webHeaders({ Prefer: 'return=minimal' }), body: JSON.stringify({ player: CLOUD.uid, tbl: HALL, n, s: Math.min(99999999, Math.floor(score)), lv: Math.min(99, Math.max(1, lv | 0)) }) });
+    const send = n => fetch(ONLINE.url + '/rest/v1/scores', { method: 'POST', keepalive: true, headers: webHeaders({ Prefer: 'return=minimal' }), body: JSON.stringify({ player: CLOUD.uid, tbl: HALL, n, s: Math.min(99999999, Math.floor(score)), lv: Math.min(99, Math.max(1, lv | 0)) }) });
     const full = cleanName(playerTag) || '???', short = full.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3) || '???';
     send(full).then(r => r.status === 400 && full !== short ? send(short) : r).then(() => { webLoad(true); webLoadDay(true); webLoadWeek(true); }).catch(() => {});
     return;
@@ -3992,6 +4011,7 @@ function entryOk(fixed) {
   if (BRES.again) { BRES.again = false; BATTLE_END = null; overView = false; showTab('home'); battleQueueStart(); }
 }
 function flushPending() { if (CLOUD.pending) { const q = CLOUD.pending; CLOUD.pending = null; cloudHall(q.score, q.lv, true); } }
+addEventListener('pagehide', flushPending); document.addEventListener('visibilitychange', () => { if (document.hidden) flushPending(); });
 const HALL_OF = { nachtfalter: 'halloffame', tiefsee: 'halloffame2', jaguar: 'halloffame3', buehnenbrand: 'halloffame4', goldrausch: 'halloffame5', behemoth: 'halloffame6', wildfang: 'halloffame7', piratenbucht: 'halloffame8' };
 let hsTbl = TABLE_ID;
 const HS_OTHER = {};   // Bestenlisten anderer Tische: { all, allOk, day, dayOk, dayErr, tAll, tDay, busy, sub }
@@ -5231,7 +5251,7 @@ function railFrames(curve, n) {
   }
   return out;
 }
-const COASTER = { cart: null, frames: null, d: .6, v: 0 };
+const COASTER = { cart: null, frames: null, d: 1, v: 0 };
 function frameMatrix(f, off, sx = 1) {   // Modell-Achsen: x quer, y nach oben (zur Bahn), z in Fahrtrichtung
   const M = new THREE.Matrix4().makeBasis(f.side.clone().negate(), f.nrm, f.tg);
   M.scale(new THREE.Vector3(sx, 1, 1)); M.setPosition(f.p.clone().addScaledVector(f.nrm, off)); return M;
@@ -5266,14 +5286,14 @@ function buildCoasters() {
       const post = new THREE.Mesh(new THREE.CylinderGeometry(.07, .09, fy, 8), woodMat), side = k === 1 ? [-.72, 0] : [et.x * .75, et.z * .75]; post.position.set(ring.position.x + side[0], fy / 2, ring.position.z + side[1]); post.castShadow = true; table.add(post); }   // Höhlenbahn: Pfosten an der Seitenwand, nicht im Fallweg
   });
   for (const px of [246]) { const a = V(px, 240), b2 = V(px, 336), w = new THREE.Mesh(new THREE.BoxGeometry(.1, .45, a.distanceTo(b2)), woodMat); w.position.set(a.x, .22, (a.z + b2.z) / 2); w.castShadow = true; table.add(w); }
-  // Wagen auf der Achterbahn: wartet am Start, fährt vor der Kugel her und rollt danach zurück
-  pirModel('achterbahn/coaster-train-front').then(o => { o.matrixAutoUpdate = false; table.add(o); COASTER.cart = o; }).catch(() => {});
+  // Piratenschiff auf der Achterbahn: wartet am Start, fährt vor der Kugel her und rollt danach zurück
+  pirModel('ship-pirate-large').then(o => { const g = new THREE.Group(); o.scale.setScalar(.14); g.add(o); g.matrixAutoUpdate = false; table.add(g); COASTER.cart = g; }).catch(() => {});
 }
 function syncCoaster(dt) {
   const C = COASTER; if (!C.cart || !C.frames) return;
   const rb = balls.find(b => b.ramp >= 0);
-  if (rb) { C.d = Math.min(rampLen - .9, rb.ramp + .85); C.v = 0; }
-  else if (C.d > .6) { C.v = Math.min(14, C.v + dt * 10); C.d = Math.max(.6, C.d - C.v * dt); }
+  if (rb) { C.d = Math.min(rampLen - 1.1, rb.ramp + 1.3); C.v = 0; }
+  else if (C.d > 1) { C.v = Math.min(14, C.v + dt * 10); C.d = Math.max(1, C.d - C.v * dt); }
   const F = C.frames, f = F[Math.min(F.length - 1, Math.round(C.d / rampLen * (F.length - 1)))];
   C.cart.matrix.copy(frameMatrix(f, -BR + .02, 1));
 }
@@ -6950,10 +6970,10 @@ function addLeds(curve, len, track, offsets) {
     for (const [a, b2] of offsets) { ledPos.push(p.clone().addScaledVector(side, a).addScaledVector(u, b2)); ledInfo.push({ track, d: t * len }); }
   }
 }
-addLeds(rampCurve, rampLen, 'ramp', T2 ? [[-.5, .02], [.5, .02]] : TK ? [[-.5, .02], [.5, .02]] : T3 ? [[-.56, -.03], [.56, -.03]] : [[-.68, .12], [.68, .12]]);
+if (!T8) addLeds(rampCurve, rampLen, 'ramp', T2 ? [[-.5, .02], [.5, .02]] : TK ? [[-.5, .02], [.5, .02]] : T3 ? [[-.56, -.03], [.56, -.03]] : [[-.68, .12], [.68, .12]]);
 if (T4) addLeds(wire2.curve, wire2.len, 'wire', [[-.5, .02], [.5, .02]]);
 if (T5) addLeds(wire2.curve, wire2.len, 'wire', [[-.56, .1], [.56, .1]]);
-if (T1 && !TN) { addLeds(funA.curve, funA.len, 'up', T8 ? [[-.62, .1], [.62, .1]] : [[0, .62]]); if (!T8) addLeds(funB.curve, funB.len, 'down', [[-.62, .16], [.62, .16]]); }
+if (T1 && !TN && !T8) { addLeds(funA.curve, funA.len, 'up', [[0, .62]]); addLeds(funB.curve, funB.len, 'down', [[-.62, .16], [.62, .16]]); }
 const ledMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(.05, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }), ledPos.length);
 { const m4 = new THREE.Matrix4(); ledPos.forEach((p, i) => { m4.makeTranslation(p.x, p.y, p.z); ledMesh.setMatrixAt(i, m4); ledMesh.setColorAt(i, new THREE.Color(0)); }); }
 ledMesh.userData.dyn = true; table.add(ledMesh);
@@ -7003,7 +7023,7 @@ function syncLeds(now) {
     else ledTmp.copy(ledBase).multiplyScalar(v);
     ledMesh.setColorAt(i, ledTmp);
   }
-  ledMesh.instanceColor.needsUpdate = true;
+  if (ledMesh.instanceColor) ledMesh.instanceColor.needsUpdate = true;
 }
 
 // ---------- Blitzlicht-Dome an Rampe und Trichtereingang ----------
@@ -7106,11 +7126,10 @@ function buildPirates() {   // Piratenbucht: echte 3D-Modelle (Kenney-Kits, CC0)
         const sw = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(O)), shallowM); sw.rotation.x = -Math.PI / 2; sw.position.y = .012; table.add(sw); }
       let run = []; const flush = () => { if (run.length > 1) table.add(tubeAlong(run.map(([x, y]) => V(x, y, .04)), .045, foamM)); run = []; };
       A.concat([A[0]]).forEach((a, i, L) => { const b = L[i + 1]; if (!b) return flush(); if (a.f && b.f) { flush(); return; } if (!run.length) run.push(a.p); run.push(b.p); }); flush(); };
-    isle('left'); isle('right'); isle('mid');
+    isle('left'); isle('right');
     P2('palm-straight', deco, at(122, 78, .22), .46, .6); P2('palm-detailed-bend', deco, at(104, 96, .22), .26, 2.6); P2('palm-detailed-bend', deco, at(146, 64, .22), .22, 4.2);
     P2('chest', deco, at(128, 100, .22), .62, .25); P2('barrel', deco, at(150, 92, .22), .32, .5); P2('rocks-sand-b', deco, at(70, 34, .22), .12, 1.2); P2('rocks-sand-b', deco, at(34, 70, .22), .1, 2.4); P2('crate', deco, at(100, 30, .22), .3, .3);
     P2('palm-straight', deco, at(272, 30, .22), .4, 1.1); P2('rocks-sand-b', deco, at(222, 34, .22), .1, .7); P2('palm-detailed-bend', deco, at(28, 196, .22), .24, -1.2); P2('rocks-sand-b', deco, at(84, 196, .22), .1, 2);
-    P2('palm-detailed-bend', deco, at(222, 150, .22), .28, 1); P2('rocks-sand-b', deco, at(240, 170, .22), .08, .3); P2('barrel', deco, at(206, 162, .22), .28, 1.4);
     P2('palm-detailed-bend', deco, at(346, 150, .22), .3, -1.9); P2('rocks-sand-b', deco, at(342, 178, .22), .08, .4); P2('rocks-sand-b', deco, at(350, 118, .22), .07, 2);
     // kleine Goldkreuz-Markierung: X markiert den Schatz
     const xm = new THREE.MeshBasicMaterial({ color: 0xc0392b }); for (const r of [.7, -.7]) { const b = new THREE.Mesh(new THREE.BoxGeometry(.7, .03, .1), xm); const v = V(112, 108, .24); b.position.copy(v); b.rotation.y = r; table.add(b); } }

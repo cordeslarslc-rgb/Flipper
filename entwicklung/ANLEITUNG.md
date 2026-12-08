@@ -33,7 +33,8 @@ python3 build_portal.py --zip   # -> release/crazygames/ und kugelblitz-crazygam
 - `en_1..en_10.json` → `python3 merge.py` → `en.json` (Wörterbuch), `pats.json` (Muster für dynamische Texte).
 - Neue deutsche Texte im Spiel brauchen eine Übersetzung: Testbuild bauen, `node portal/collect.js`
   listet fehlende Texte; ergänzen in einer `en_*.json`, dann `merge.py`.
-- `online.json` – Supabase-Projekt „Flipper Crazygames“ (nur URL + öffentlicher Schlüssel).
+- `online.json` – Supabase-Projekt „Flipper Crazygames“ (nur URL + öffentlicher Schlüssel). Die Website (Freunde) nutzt
+  dieselbe Datenbank: gemeinsame Bestenliste, Konten, Battles und „Spieler online“. Profile: `freunde-gemeinsam.sql`.
 - `crazygames.sql`, `crazygames-battle.sql` – Datenbank (Bestenliste, Battles, Gäste, Online-Zähler).
 - Tests: `tsdk.js` (SDK/Werbung, mit `sdkmock.js`), `tbattle.js` (Battles), `tmenu.js` (Menüs),
   `collect.js` (Übersetzung); Bilder: `cover.html`/`cover.js`, `shots.js`, Video: `rec.js`.
