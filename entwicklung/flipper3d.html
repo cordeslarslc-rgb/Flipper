@@ -5305,8 +5305,7 @@ function buildCoasters() {
   [{ curve: rampCurve, len: rampLen, neon: __rampRail }, { ...funA, neon: loopNeon }].forEach((tr, k) => {
     const n = Math.ceil(tr.len / .2), F = railFrames(tr.curve, n);   // ein Holzsegment ist 0,2 lang: lückenlos, ohne Überlappung
     if (k === 0) COASTER.frames = F;
-    // Leuchtende Führungsschienen links und rechts
-    for (const sd of [-1, 1]) { const pts = F.map(f => f.p.clone().addScaledVector(f.side, sd * .6).addScaledVector(f.nrm, .1)); table.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), n * 2, .04, 6), tr.neon)); }
+    // (keine Leuchtstreifen an den Holzbahnen)
     // Holzbahn aus einem Stück: Bretterboden und zwei durchgehende Seitenbretter, ohne Lücken
     table.add(sweep8(F, tr.len, -.62, .62, -BR - .16, -BR - .02, bedMat8, 1, 1.3));
     for (const sd of [-1, 1]) table.add(sweep8(F, tr.len, sd < 0 ? -.7 : .6, sd < 0 ? -.6 : .7, -BR - .16, -BR + .14, railMat8, 0, 2));   // niedrige Randleiste
