@@ -757,7 +757,7 @@ html.booted .menu:not([hidden]) .menu-card, html.booted .acct:not([hidden]) .acc
 <body>
 <script>
 // Tisch-Farben sofort setzen, bevor irgendetwas gezeichnet wird (kein Aufblitzen des alten Tischs beim Wechsel)
-(function () { var t = 'nachtfalter'; try { var v = localStorage.getItem('flipper-table'); if (['tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang', 'piratenbucht'].indexOf(v) >= 0) t = v; } catch (e) {} document.documentElement.dataset.table = t; })();
+(function () { var t = 'piratenbucht'; try { var v = localStorage.getItem('flipper-table'); if (['nachtfalter', 'tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang', 'piratenbucht'].indexOf(v) >= 0) t = v; } catch (e) {} document.documentElement.dataset.table = t; })();
 // iPhone/iPad als App vom Home-Bildschirm: iOS rechnet die Höhe um die Statusleiste zu kurz, unten bleibt ein Streifen frei
 window.__fixH = function () {
   var app = document.getElementById('app'); if (!app) return;
@@ -1001,7 +1001,7 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
   } catch (e) {}
 })();
 (function () {
-  var N = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', jaguar: 'Jaguar', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch', behemoth: 'Monsterstadt', wildfang: 'Wildfang', piratenbucht: 'Piratenbucht' }, t = 'nachtfalter';
+  var N = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', jaguar: 'Jaguar', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch', behemoth: 'Monsterstadt', wildfang: 'Wildfang', piratenbucht: 'Piratenbucht' }, t = 'piratenbucht';
   try { if (N[localStorage.getItem('flipper-table')]) t = localStorage.getItem('flipper-table'); } catch (e) {}
   document.documentElement.dataset.table = t; document.getElementById('ldName').textContent = N[t];
 })();
@@ -4905,7 +4905,7 @@ const { EffectComposer, RenderPass, UnrealBloomPass, OutputPass, RoomEnvironment
 
 const $ = id => document.getElementById(id);
 // Zwei Tische: Nachtfalter (Original) und Tiefsee (gespiegelte Bahnen, eigene Welt). Wahl bleibt im Browser gespeichert.
-const TABLE_ID = (() => { try { return ['tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang', 'piratenbucht'].includes(localStorage.getItem('flipper-table')) ? localStorage.getItem('flipper-table') : 'nachtfalter'; } catch (e) { return 'nachtfalter'; } })();
+const TABLE_ID = (() => { try { return ['nachtfalter', 'tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang', 'piratenbucht'].includes(localStorage.getItem('flipper-table')) ? localStorage.getItem('flipper-table') : 'piratenbucht'; } catch (e) { return 'piratenbucht'; } })();
 document.documentElement.dataset.table = TABLE_ID;
 const T2 = TABLE_ID === 'tiefsee', T3 = TABLE_ID === 'jaguar', T4 = TABLE_ID === 'buehnenbrand', T5 = TABLE_ID === 'goldrausch', T6 = TABLE_ID === 'behemoth', T7 = TABLE_ID === 'wildfang', T8 = TABLE_ID === 'piratenbucht', TN = T6 || T7, TK = T4 || T5, T1 = !T2 && !T3 && !TK;
 const TNAME = T8 ? 'Piratenbucht' : T7 ? 'Wildfang' : T6 ? 'Monsterstadt' : T5 ? 'Goldrausch' : T2 ? 'Tiefsee' : T3 ? 'Jaguar' : T4 ? 'Bühnenbrand' : 'Nachtfalter';
@@ -7488,7 +7488,7 @@ function showTab(tab) {
 }
 function tile(label, value, sub = '') { return `<div class="tile"><span>${label}</span><b>${value}</b>${sub ? `<small>${sub}</small>` : ''}</div>`; }
 function tablesHTML() {
-  return `<h3 class="sec">Tisch wählen</h3><div class="tables" role="group" aria-label="Tisch wählen">${[['nachtfalter', 'Nachtfalter', 'Neon-Nacht, Trichter, Acryl-Rampe, Falter'], ['tiefsee', 'Tiefsee', 'Messing-U-Boot, Drehscheibe, Wal, Korkenzieher'], ['jaguar', 'Jaguar', 'Tempel in der Mitte, Hängebrücke, Wasserfall, 4 Flipper'], ['buehnenbrand', 'Bühnenbrand', 'Rock-Konzert, Drahtrampen, Holzkiste, Bühne' + (premiumLocked() ? ' · Premium ' + PREMIUM.price : '')], ['goldrausch', 'Goldrausch', 'Wilder Westen, Dampflok, Duell, Dynamit, Lore'], ['behemoth', 'Monsterstadt', 'Zwei Rampen, Wolkenkratzer, Monsterklaue, Orbits'], ['wildfang', 'Wildfang', 'Wesen fangen, Fangkapsel-Multiball, Schlangenbahn, Looping, Arena-Jäger'], ['piratenbucht', 'Piratenbucht', 'Hafen mit Kanonenschiff, Achterbahn mit Looping, Inselbahn, Schatzinseln · Neu']].map(([id, n, d]) =>
+  return `<h3 class="sec">Tisch wählen</h3><div class="tables" role="group" aria-label="Tisch wählen">${[['piratenbucht', 'Piratenbucht', 'Hafen mit Kanonenschiff, Achterbahn mit Looping, Inselbahn, Schatzinseln · Neu'], ['nachtfalter', 'Nachtfalter', 'Neon-Nacht, Trichter, Acryl-Rampe, Falter'], ['tiefsee', 'Tiefsee', 'Messing-U-Boot, Drehscheibe, Wal, Korkenzieher'], ['jaguar', 'Jaguar', 'Tempel in der Mitte, Hängebrücke, Wasserfall, 4 Flipper'], ['buehnenbrand', 'Bühnenbrand', 'Rock-Konzert, Drahtrampen, Holzkiste, Bühne' + (premiumLocked() ? ' · Premium ' + PREMIUM.price : '')], ['goldrausch', 'Goldrausch', 'Wilder Westen, Dampflok, Duell, Dynamit, Lore'], ['behemoth', 'Monsterstadt', 'Zwei Rampen, Wolkenkratzer, Monsterklaue, Orbits'], ['wildfang', 'Wildfang', 'Wesen fangen, Fangkapsel-Multiball, Schlangenbahn, Looping, Arena-Jäger']].map(([id, n, d]) =>
       `<button class="tablecard tc-${id}${id === TABLE_ID ? ' on' : ''}" data-table="${id}" aria-pressed="${id === TABLE_ID}"><i></i><b>${n}</b><span>${d}</span></button>`).join('')}</div>`;
 }
 function dexHtml() {   // Sammelbuch: alle zwölf Wesen, unbekannte als ???
@@ -7688,7 +7688,7 @@ async function accLogout() {
 }
 
 // ---------- Battle ----------
-const BTABLES = ['nachtfalter', 'tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang', 'piratenbucht'];
+const BTABLES = ['piratenbucht', 'nachtfalter', 'tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang'];
 let BATTLE = null, BATTLE_END = null;   // laufendes bzw. gerade beendetes Battle
 const BQ = { on: false, t0: 0, timer: 0, tick: 0, found: null, drawn: false, waiting: 0, busy: false };
 let BINBOX = null, binboxT = 0;
