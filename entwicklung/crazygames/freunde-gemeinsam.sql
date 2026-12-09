@@ -33,7 +33,9 @@ language sql stable security definer set search_path = public as $$
   select json_build_object('seen', p.seen, 'n', p.n, 'd', p.d, 'acc', a.name,
     'all', (select json_agg(json_build_object('seen', q.seen, 'd', q.d) order by q.seen desc) from profiles q
             where q.player = p.player or (p.account is not null and q.account = p.account)))
-  from profiles p left join accounts a on a.id = p.account where p.player = p_player
+  from profiles p left join accounts a on a.id = p.account
+  where p.player = p_player or p.account::text = p_player   -- Bestenliste speichert bei Konten die Konto-ID
+  order by (p.player = p_player) desc, p.seen desc limit 1
 $$;
 grant execute on function public.profile_save(text, text, text, jsonb, text, boolean), public.profile_get(text) to anon, authenticated;
 
