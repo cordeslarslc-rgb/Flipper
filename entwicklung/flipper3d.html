@@ -5273,7 +5273,9 @@ function railFrames(curve, n) {
   const up = new THREE.Vector3(0, 1, 0), out = []; let side = null;
   for (let i = 0; i <= n; i++) {
     const t = i / n, p = curve.getPointAt(t), tg = curve.getTangentAt(t);
-    if (!side) side = new THREE.Vector3().crossVectors(tg, up).normalize(); else side.addScaledVector(tg, -side.dot(tg)).normalize();
+    // flache Stücke: Seite immer waagerecht (Bahn liegt gerade, nicht schief); steile Stücke (Looping): vom letzten Stück übernehmen
+    const s2 = Math.abs(tg.y) < .6 || !side ? new THREE.Vector3().crossVectors(tg, up) : side.clone().addScaledVector(tg, -side.dot(tg));
+    s2.normalize(); if (side && s2.dot(side) < 0) s2.negate(); side = s2;
     out.push({ t, p, tg, side: side.clone(), nrm: new THREE.Vector3().crossVectors(side, tg).normalize() });
   }
   return out;
@@ -5317,11 +5319,9 @@ function buildCoasters() {
       last = d; pirPut('achterbahn/support-small', table, f.p.x, 0, f.p.z, .9, 0, hgt);
     });
     // Eingangstor am Start der Achterbahn (die Inselbahn hat keins)
-    // Bahnende: offener Ring in der Luft, die Kugel fällt hindurch
-    { const ep = tr.curve.getPointAt(1), et = tr.curve.getTangentAt(1).setY(0).normalize(), fy = ep.y - BR - .05;
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(.62, .09, 10, 36), woodMat); ring.rotation.x = -Math.PI / 2; ring.position.set(ep.x + et.x * .2, fy, ep.z + et.z * .2); ring.castShadow = true; table.add(ring);
-      const rim = new THREE.Mesh(new THREE.TorusGeometry(.66, .035, 8, 36), tr.neon); rim.rotation.x = -Math.PI / 2; rim.position.copy(ring.position); rim.position.y += .07; table.add(rim);
-      const post = new THREE.Mesh(new THREE.CylinderGeometry(.07, .09, fy, 8), woodMat), side = k === 1 ? [-.72, 0] : [et.x * .75, et.z * .75]; post.position.set(ring.position.x + side[0], fy / 2, ring.position.z + side[1]); post.castShadow = true; table.add(post); }   // Höhlenbahn: Pfosten an der Seitenwand, nicht im Fallweg
+    // Bahnende: sauberer Abschluss mit Stütze unter dem Brett (kein Ring mehr), die Kugel rollt vorne herunter
+    { const ep = tr.curve.getPointAt(1), et = tr.curve.getTangentAt(1).setY(0).normalize(), fy = ep.y - BR - .16;
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(.09, .11, fy, 10), railMat8); post.position.set(ep.x - et.x * .45, fy / 2, ep.z - et.z * .45); post.castShadow = true; table.add(post); }
   });
   // (Holzwand links neben dem Fuß der Achterbahn entfernt)
   // Piratenschiff auf der Achterbahn: wartet am Start, fährt vor der Kugel her und rollt danach zurück
@@ -7163,7 +7163,7 @@ function buildPirates() {   // Piratenbucht: echte 3D-Modelle (Kenney-Kits, CC0)
     // kleine Goldkreuz-Markierung: X markiert den Schatz
     const xm = new THREE.MeshBasicMaterial({ color: 0xc0392b }); for (const r of [.7, -.7]) { const b = new THREE.Mesh(new THREE.BoxGeometry(.7, .03, .1), xm); const v = V(112, 108, .24); b.position.copy(v); b.rotation.y = r; table.add(b); } }
   for (const [px, py] of [[68, 450], [302, 450], [41, 452]]) P2('bottle', deco, at(px, py, 1.28), .5, px);
-  P2('flag-pirate', deco, at(SPIN.x2, SPIN.y, 1.2), .45, Math.PI).then(f => f && flags.push(f));
+  P2('flag-pirate', deco, at(SPIN.x1, SPIN.y, 1.2), .45, Math.PI).then(f => f && flags.push(f));
   // Ecken oben hinter den Schrägen: Burgturm links, Wachturm rechts
   P2('tower-complete-small', deco, at(21, 21), .3, .4);
   P2('tower-watch', deco, at(379, 21), .3, -.5);
