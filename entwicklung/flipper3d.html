@@ -108,14 +108,14 @@ button {
 }
 button:hover { border-color: var(--amber); }
 button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
-#loading { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; text-align: center; padding: 16px; transition: opacity .35s ease; background: #05060d; }
+#loading { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; text-align: center; padding: 16px; transition: opacity .35s ease; --spl: url(splash-wide.jpg); background: #05060d var(--spl) center / cover no-repeat; }
 #loading.out { opacity: 0; pointer-events: none; }
 /* Titelbild als Ladebildschirm: Querformat breit, Hochformat hoch; Tischname und Ladebalken unten */
-#loading::before { content: ''; position: absolute; inset: 0; background: #05060d url(splash-wide.jpg) center top / cover no-repeat; animation: ldImg .3s ease both; }
+#loading::before { content: ''; position: absolute; inset: 0; background: var(--spl) center / contain no-repeat; -webkit-backdrop-filter: blur(22px) brightness(.55); backdrop-filter: blur(22px) brightness(.55); }   /* ganzes Bild vorne, Ränder mit unscharfer Kopie gefüllt */
 @keyframes ldImg { from { opacity: 0; } }
-#loading.in::before { animation: none; }
-@media (orientation: portrait) { #loading::before { background-image: url(splash-tall.jpg); } }
-@media (min-aspect-ratio: 16/9) { #loading::before { background-size: auto 100%; background-position: center; } }   /* breiter als das Bild: ganz zeigen, Ränder dunkel */
+#loading:not(.in) { animation: ldImg .3s ease backwards; }
+@media (orientation: portrait) { #loading { --spl: url(splash-tall.jpg); } #loading::before { background-size: cover; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (max-aspect-ratio: 16/9) and (orientation: landscape) { #loading::before { background-size: cover; -webkit-backdrop-filter: none; backdrop-filter: none; } }
 #loading::after { content: ''; position: absolute; inset: auto 0 0; height: 32%; background: linear-gradient(transparent, rgba(0,0,0,.82)); }
 #loading .ld-in { position: absolute; z-index: 1; left: 0; right: 0; bottom: max(28px, 6vh); gap: 6px; }
 #loading .ld-logo { font-size: clamp(1.3rem, 4.5vw, 2rem); filter: drop-shadow(0 2px 6px rgba(0,0,0,.8)); }
