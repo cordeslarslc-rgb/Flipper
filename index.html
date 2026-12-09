@@ -4252,8 +4252,7 @@ async function profileOpen(pid, name) {
       if (row.s > o.hs) { o.hs = row.s; o.lv = Math.max(o.lv, row.lv | 0); if (!o.bg || o.bg.s < row.s) o.bg = { s: row.s, d: row.at || '', lv: row.lv | 0 }; } }
   } catch (e) {}
   if (v.hidden) return;
-  const devs = list.length, w = fmtWhen(seenMax ? new Date(seenMax).toISOString() : p.seen);
-  const seen = noProf ? '' : w === null ? '<p class="pv-seen on">Gerade online</p>' : `<p class="pv-seen">${esc(w)}</p>`;
+  const devs = list.length, seen = '';   // „Zuletzt online“ / „Gerade online“ wird nicht mehr angezeigt
   const dshort = v => { const t = new Date(typeof v === 'number' ? v : String(v || '')); return !v || isNaN(t) ? '–' : t.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: '2-digit' }); };
   const nm = cleanName(p.n) || name;
   let G = 0, TT = 0, BEST = 0, BT = ''; const SUM = {};
