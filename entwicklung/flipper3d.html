@@ -5275,15 +5275,20 @@ else {
 // ---------- Piratenbucht: zwei Achterbahnen aus Kenney-Holzschienen (Coaster Kit, CC0) ----------
 // Mitgeführter Rahmen entlang der Bahn: bleibt auch im Looping stabil (kein Umklappen über Kopf)
 function railFrames(curve, n) {
-  const up = new THREE.Vector3(0, 1, 0), out = []; let side = null;
+  const up = new THREE.Vector3(0, 1, 0), P = [], T = [], steep = [];
+  for (let i = 0; i <= n; i++) { const t = i / n; P.push(curve.getPointAt(t)); T.push(curve.getTangentAt(t)); steep.push(Math.abs(T[i].y) > .5); }
+  // nahe am Looping (±K Stücke): feste Querachse von vor dem Looping, sonst verdreht sich die Bahn im seitlich versetzten Looping
+  const K = 12, near = steep.map((_, i) => steep.slice(Math.max(0, i - K), i + K + 1).some(Boolean));
+  let side = null, ref = null; const S = [];
   for (let i = 0; i <= n; i++) {
-    const t = i / n, p = curve.getPointAt(t), tg = curve.getTangentAt(t);
-    // flache Stücke: Seite immer waagerecht (Bahn liegt gerade, nicht schief); steile Stücke (Looping): vom letzten Stück übernehmen
-    const s2 = Math.abs(tg.y) < .6 || !side ? new THREE.Vector3().crossVectors(tg, up) : side.clone().addScaledVector(tg, -side.dot(tg));
-    s2.normalize(); if (side && s2.dot(side) < 0) s2.negate(); side = s2;
-    out.push({ t, p, tg, side: side.clone(), nrm: new THREE.Vector3().crossVectors(side, tg).normalize() });
+    const tg = T[i]; let s2;
+    if (near[i] && ref) s2 = ref.clone().addScaledVector(tg, -ref.dot(tg));
+    else s2 = Math.abs(tg.y) < .6 || !side ? new THREE.Vector3().crossVectors(tg, up) : side.clone().addScaledVector(tg, -side.dot(tg));
+    s2.normalize(); if (side && s2.dot(side) < 0) s2.negate(); side = s2; if (!near[i]) ref = side.clone(); S.push(side.clone());
   }
-  return out;
+  // weich glätten, damit keine Knicke an den Übergängen bleiben
+  for (let it = 0; it < 6; it++) for (let i = 1; i < n; i++) { const v = S[i - 1].clone().add(S[i]).add(S[i]).add(S[i + 1]); v.addScaledVector(T[i], -v.dot(T[i])).normalize(); S[i] = v; }
+  return P.map((p, i) => ({ t: i / n, p, tg: T[i], side: S[i], nrm: new THREE.Vector3().crossVectors(S[i], T[i]).normalize() }));
 }
 const COASTER = { cart: null, frames: null, d: 1, v: 0 };
 function frameMatrix(f, off, sx = 1) {   // Modell-Achsen: x quer, y nach oben (zur Bahn), z in Fahrtrichtung
