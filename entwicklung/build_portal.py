@@ -198,7 +198,7 @@ if os.path.exists(DST): shutil.rmtree(DST)
 os.makedirs(DST)
 for f in ['lizenzen']: shutil.copytree('../' + f, DST + '/' + f)
 shutil.copy('../modelle/piraten/LIZENZ-Kenney-CC0.txt', DST + '/lizenzen/Kenney-CC0.txt')
-for f in ['icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png']: shutil.copy(SRC + '/' + f, DST + '/' + f)
+for f in ['icon.svg', 'icon-32.png', 'icon-180.png', 'icon-192.png', 'icon-512.png']: shutil.copy(SRC + '/' + f, DST + '/' + f)
 open(DST + '/index.html', 'w').write(s)
 if '--zip' in sys.argv:
     if os.path.exists('kugelblitz-crazygames.zip'): os.remove('kugelblitz-crazygames.zip')

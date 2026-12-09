@@ -13,10 +13,10 @@
 <meta name="apple-mobile-web-app-title" content="Kugelblitz">
 <meta property="og:title" content="Kugelblitz – 3D-Flipper">
 <meta property="og:description" content="3D-Flipper im Browser: fünf Tische, Battle 1 gegen 1, Multiball und Bestenliste.">
-<meta property="og:image" content="icon-512.png">
-<link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
-<link rel="icon" href="icon-192.png?v=2" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="icon-180.png?v=2">
+<meta property="og:image" content="icon-512.png?v=3">
+<link rel="icon" href="icon-32.png?v=3" sizes="32x32" type="image/png">
+<link rel="icon" href="icon-192.png?v=3" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png?v=3">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/bungee-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -1105,7 +1105,7 @@ function loopPts(x, y, h, dx, dy, R, shift) {   // Start (x, y, h), Fahrtrichtun
 function coilPts(cx, cy, r, a0, turns, h0, h1, n) { const out = []; for (let k = 0; k <= n; k++) { const u = k / n, a = a0 + u * turns * Math.PI * 2; out.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r, h0 + (h1 - h0) * u]); } return out; }
 const TRACK_A = [[261, 286, 0], [262, 256, .7], [257, 218, 1.5], [236, 192, 1.95], [200, 174, 2.2], [160, 164, 2.45], [118, 150, 2.7], [84, 128, 2.95], [54, 96, 3.15], [38, 62, 3.35], [50, 28, 3.5], [92, 12, 3.6], [185, 8, 3.62], [280, 10, 3.55], [350, 18, 3.45], [370, 50, 3.3], [373, 110, 3.0], [372, 168, 2.65], [371, 198, 2.45], ...loopPts(371, 206, 2.4, 0, 1, .9, 32), [339, 238, 2.25], [340, 280, 2.0], [342, 330, 1.7], [332, 380, 1.4], [322, 420, 1.15], [316, 446, 1.0]];
 // Inselbahn (ohne Looping): links hinauf über die Schatzinsel, oben links im Bogen herum, an der linken Wand zurück, Ende als Loch in der Luft über der linken Inlane
-const TRACK_B = [[60, 262, R / 20], [57, 236, .55], [56, 212, .85], [62, 182, 1.15], [79, 148, 1.45], [112, 132, 1.65], [150, 120, 1.8], [182, 106, 1.9], [192, 80, 1.95], [172, 50, 2.0], [130, 38, 2.0], [86, 44, 1.95], [52, 66, 1.85], [34, 100, 1.75], [29, 140, 1.62], [28, 190, 1.48], [28, 240, 1.35], [29, 282, 1.26], [32, 312, 1.2]];
+const TRACK_B = [[60, 262, R / 20], [57, 236, .55], [56, 212, .85], [62, 182, 1.15], [79, 148, 1.45], [112, 132, 1.65], [150, 120, 1.8], [182, 106, 1.9], [192, 80, 1.95], [172, 50, 2.0], [130, 38, 2.0], [86, 44, 1.95], [52, 66, 1.85], [46, 100, 1.75], [45, 140, 1.62], [44, 190, 1.48], [44, 240, 1.35], [42, 282, 1.26], [40, 312, 1.2]];   // Abstand zur linken Wand: Holzrand nicht abgeschnitten
 const RAMP = T8 ? TRACK_A.map(p => [p[0], p[1]]) : T7 ? [[88, 300], [86, 256], [80, 210], [72, 164], [68, 124], [72, 98], [110, 84], [160, 92], [210, 84], [258, 94], [298, 108], [322, 140], [326, 184], [318, 226], [322, 268], [314, 310], [304, 342], [298, 368]] : T6 ? [[196, 290], [192, 240], [186, 190], [182, 140], [176, 100], [150, 70], [110, 58], [72, 72], [48, 110], [40, 160], [40, 220], [44, 280], [56, 330], [72, 364]] : T2 ? CORK_PTS.map(p => [p[0], p[1]]) : T3 ? [[60, 262], [48, 212], [56, 165], [78, 130], [110, 116], [134, 138], [128, 185], [150, 228], [190, 242], [235, 240], [266, 248], [285, 272], [305, 300], [318, 318]] : TK ? [[60, 262], [46, 185], [56, 120], [92, 72], [150, 46], [220, 42], [285, 56], [330, 92], [350, 150], [350, 240], [344, 330], [334, 400], [320, 450], [314, 472]] : [[60, 262], [46, 185], [60, 120], [96, 78], [136, 54], [168, 50], [184, 66]];
 const RAMP_H = T8 ? TRACK_A.map(p => p[2]) : T7 ? [0, .8, 1.6, 2.4, 2.9, 3.05, 3.1, 3.1, 3.05, 2.95, 2.8, 2.55, 2.2, 1.8, 1.35, .85, .35, 0] : T6 ? [0, .9, 1.8, 2.5, 2.9, 3.1, 3.1, 3.0, 2.7, 2.2, 1.6, .95, .4, 0] : T2 ? CORK_PTS.map(p => p[2]) : T3 ? [0, .9, 1.8, 2.5, 2.9, 3.0, 2.9, 2.75, 2.6, 2.4, 2.0, 1.3, .6, 0] : TK ? [0, .9, 1.9, 2.6, 3.0, 3.1, 3.1, 3.0, 2.8, 2.4, 1.8, 1.1, .45, 0] : [0, 0.9, 1.8, 2.2, 1.8, 1.0, 0];
 const RAMP_EXIT = T7 ? [298, 372] : T6 ? [76, 372] : T2 || T3 ? [318, 318] : T8 ? [316, 446] : TK ? [314, 474] : [185, 70], RAMP_BACK = T7 ? [88, 318] : T6 ? [196, 306] : T8 ? [259, 340] : T2 ? [330, 224] : [62, 276], FUN_BACK = T2 || T8 ? [62, 276] : [330, 224];
