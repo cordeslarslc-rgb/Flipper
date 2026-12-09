@@ -246,10 +246,10 @@ button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 @media (max-aspect-ratio: 16/9) and (orientation: landscape) { #loading::before { background-size: cover; -webkit-backdrop-filter: none; backdrop-filter: none; } }
 #loading::after { content: ''; position: absolute; inset: auto 0 0; height: 32%; background: linear-gradient(transparent, rgba(0,0,0,.82)); }
 #loading .ld-in { position: absolute; z-index: 1; left: 0; right: 0; bottom: max(28px, 6vh); gap: 6px; }
-#loading .ld-logo { font-size: clamp(1.3rem, 4.5vw, 2rem); filter: drop-shadow(0 2px 6px rgba(0,0,0,.8)); }
+#loading .ld-logo { background: linear-gradient(90deg, #ffd25a, #ff7a4a); -webkit-background-clip: text; background-clip: text; font-size: clamp(1.3rem, 4.5vw, 2rem); filter: drop-shadow(0 2px 6px rgba(0,0,0,.8)); }
 #loading .ld-tag { display: none; }
-#loading .ld-bar { width: min(320px, 60vw); height: 6px; background: rgba(255,255,255,.22); }
-#loading .ld-msg { color: #fff; text-shadow: 0 1px 4px #000; }
+#loading .ld-bar { width: min(320px, 60vw); height: 6px; background: rgba(255,255,255,.22); } #loading .ld-bar i { background: linear-gradient(90deg, #ffd25a, #ff7a4a); }
+#loading .ld-msg { color: #fff; text-shadow: 0 1px 4px #000; min-height: 1.4em; font-size: .9rem; }   /* Platz immer frei, damit nichts springt */
 #app:has(#loading:not(.out)) .bar { visibility: hidden; }   /* Knöpfe nicht durch den Ladebildschirm scheinen lassen */
 #loading.in .ld-in { animation: ldIn .25s ease; }
 @keyframes ldIn { from { opacity: 0; } }
@@ -4951,7 +4951,7 @@ function switchTable(id) {
   // gleiche Optik wie nach dem Neuladen: Name des neuen Tischs auf dem Hintergrund des neuen Tischs
   const N = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', jaguar: 'Jaguar', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch', behemoth: 'Monsterstadt', wildfang: 'Wildfang', piratenbucht: 'Piratenbucht' };
   const l = document.createElement('div'); l.id = 'loading'; l.className = 'in';
-  l.innerHTML = '<div class="ld-in"><span class="ld-logo">' + (N[id] || '') + '</span><span class="ld-tag">⚡ Kugelblitz</span><span class="ld-bar"><i></i></span></div>';
+  l.innerHTML = '<div class="ld-in"><span class="ld-logo">' + (N[id] || '') + '</span><span class="ld-tag">⚡ Kugelblitz</span><span class="ld-bar"><i></i></span><span class="ld-msg"></span></div>';
   document.documentElement.dataset.table = id; $('app').appendChild(l);
   setTimeout(() => location.reload(), 260);
 }
