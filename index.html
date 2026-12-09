@@ -997,9 +997,10 @@ if (T8) {
   seg(x1, y1 + 9, x1 + 6, y2, { kind: 'leg', e: .4 }); seg(x2, y1 + 9, x2 - 6, y2, { kind: 'leg', e: .4 });
   seg(x1 + 6, y2, SHIP8.gate[0], y2, { kind: 'leg', e: .4 }); seg(SHIP8.gate[1], y2, x2 - 6, y2, { kind: 'leg', e: .4 });
 
+  seg(356, 96, 356, 250, { h: 1.3 });   // ohne rechte Insel: Wand der Abschussbahn bis oben
   seg(246, 336, 246, 240, { kind: 'leg', e: .3 });   // Seitenwand links am Fuß der Achterbahn (rechts frei: Schusslinie zum Schiff)
   // Inseln (siehe ISLE8)
-  for (const k of ['left', 'right']) smooth8(ISLE8[k], ISLE8_PIN[k], 2).forEach((a, i, A) => { const b = A[(i + 1) % A.length]; if (a.f && b.f && k === 'left') return; seg(a.p[0], a.p[1], b.p[0], b.p[1], { kind: 'leg', e: .4 }); });   // rechte Insel: die gerade Kante ist zugleich die Wand der Abschussbahn
+  for (const k of ['left']) smooth8(ISLE8[k], ISLE8_PIN[k], 2).forEach((a, i, A) => { const b = A[(i + 1) % A.length]; if (a.f && b.f && k === 'left') return; seg(a.p[0], a.p[1], b.p[0], b.p[1], { kind: 'leg', e: .4 }); });   // rechte Insel: die gerade Kante ist zugleich die Wand der Abschussbahn
 }
 seg(20, 200, 20, 720, { h: 1.3 });          // linke Außenwand bis ganz unten (Outlane)
 seg(380, 200, 380, 700, { h: 1.3 });
@@ -1307,6 +1308,16 @@ function noise(d, freq, q, v) {
   const f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q;
   const g = a.createGain(); env(g, v, d);
   src.connect(f).connect(g).connect(master); src.start(a.currentTime, Math.random() * .8); src.stop(a.currentTime + d + .02);
+}
+// Piratenbucht: Schiff legt ab – tiefes Schiffshorn, Wellenrauschen, knarzendes Holz
+function shipSail() {
+  const a = audio(); if (!a) return; const t = a.currentTime;
+  const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520; const g = a.createGain();
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(.13, t + .12); g.gain.setValueAtTime(.13, t + .9); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.5);
+  lp.connect(g).connect(master);
+  for (const f of [98, 98.7, 147]) { const o = a.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.connect(lp); o.start(t); o.stop(t + 1.55); }
+  noise(1.3, 380, .6, .12); setTimeout(() => noise(.9, 260, .5, .08), 350);
+  for (const d of [80, 260, 520]) setTimeout(() => noise(.12, 900 + Math.random() * 400, 6, .05), d);
 }
 function thump(f0, f1, d, v) {
   const a = audio(); if (!a) return;
@@ -1806,7 +1817,7 @@ function trackStep(curve, len, d, v, h, minV = -99) {
   return [d + v * h, v];
 }
 function enterRamp(b) {
-  b.rv = Math.max(6, Math.hypot(b.vx, b.vy) / 20 * .9); b.ramp = 0; b.rp8 = 0; b.vx = 0; b.vy = 0; tone(300, .08, 'triangle', .03);
+  b.rv = Math.max(6, Math.hypot(b.vx, b.vy) / 20 * .9); b.ramp = 0; b.rp8 = 0; b.vx = 0; b.vy = 0; tone(300, .08, 'triangle', .03); if (T8) shipSail();
 }
 function rampDone(b) {
   if (T7 && !b.see7) habShot(0, RAMP_EXIT[0], RAMP_EXIT[1]);
@@ -5293,20 +5304,28 @@ function frameMatrix(f, off, sx = 1) {   // Modell-Achsen: x quer, y nach oben (
   const M = new THREE.Matrix4().makeBasis(f.side.clone().negate(), f.nrm, f.tg);
   M.scale(new THREE.Vector3(sx, 1, 1)); M.setPosition(f.p.clone().addScaledVector(f.nrm, off)); return M;
 }
+// Quader-Profil entlang der Bahn ziehen (Seite s0..s1, Höhe n0..n1 relativ zur Kugelmitte); across=1: Bretter quer zur Fahrtrichtung
+let bedMat8 = null;
+function sweep8(F, len, s0, s1, n0, n1, mat, across, rep) {
+  const pos = [], uv = [], idx = [], ring = [[s0, n1], [s1, n1], [s1, n0], [s0, n0]], N = F.length;
+  F.forEach(f => { const d = f.t * len; ring.concat([ring[0]]).forEach(([sv, nv], j) => {
+    const q = f.p.clone().addScaledVector(f.side, sv).addScaledVector(f.nrm, nv); pos.push(q.x, q.y, q.z);
+    uv.push(across ? (j === 1 || j === 2 ? 1 : 0) : d / rep, across ? d / rep : j / 4); }); });
+  for (let i = 0; i < N - 1; i++) for (let j = 0; j < 4; j++) { const a = i * 5 + j, b = a + 1, c = a + 5, e = a + 6; idx.push(a, c, b, b, c, e); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true; return m;
+}
 function buildCoasters() {
+  bedMat8 = new THREE.MeshStandardMaterial({ map: pirWood, color: 0xe8c9a0, roughness: .85, side: THREE.DoubleSide });
   const loopNeon = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffb347, emissiveIntensity: 1.8 });
   [{ curve: rampCurve, len: rampLen, neon: __rampRail }, { ...funA, neon: loopNeon }].forEach((tr, k) => {
     const n = Math.ceil(tr.len / .2), F = railFrames(tr.curve, n);   // ein Holzsegment ist 0,2 lang: lückenlos, ohne Überlappung
     if (k === 0) COASTER.frames = F;
     // Leuchtende Führungsschienen links und rechts
     for (const sd of [-1, 1]) { const pts = F.map(f => f.p.clone().addScaledVector(f.side, sd * .6).addScaledVector(f.nrm, .1)); table.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), n * 2, .04, 6), tr.neon)); }
-    // Holzschienen: ein Kenney-Segment pro Stück, entlang der Bahn gedreht
-    pirModel('achterbahn/coaster-wood-segment').then(o => {
-      let mesh = null; o.traverse(m => { if (m.isMesh && !mesh) mesh = m; });
-      const im = new THREE.InstancedMesh(mesh.geometry, mesh.material, F.length); im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false; im.userData.pir = 1;
-      F.forEach((f, i) => im.setMatrixAt(i, frameMatrix(f, -BR - .24, 1.15)));
-      im.instanceMatrix.needsUpdate = true; table.add(im);
-    }).catch(() => {});
+    // Holzbahn aus einem Stück: Bretterboden und zwei durchgehende Seitenbretter, ohne Lücken
+    table.add(sweep8(F, tr.len, -.62, .62, -BR - .16, -BR - .02, bedMat8, 1, 1.3));
+    for (const sd of [-1, 1]) table.add(sweep8(F, tr.len, sd < 0 ? -.72 : .6, sd < 0 ? -.6 : .72, -BR - .16, .05, woodMat, 0, 2));
     // Holzstützen nur am Rand, wo keine Kugel darunter rollt
     let last = -9;
     F.forEach(f => {
@@ -5315,7 +5334,6 @@ function buildCoasters() {
       last = d; pirPut('achterbahn/support-small', table, f.p.x, 0, f.p.z, .9, 0, hgt);
     });
     // Eingangstor am Start der Achterbahn (die Inselbahn hat keins)
-    if (k === 0) { const f = F[Math.round(n * .03)]; pirPut('achterbahn/ride-entrance', table, f.p.x, 0, f.p.z, 1.2, Math.atan2(f.tg.x, f.tg.z)); }
     // Bahnende: offener Ring in der Luft, die Kugel fällt hindurch
     { const ep = tr.curve.getPointAt(1), et = tr.curve.getTangentAt(1).setY(0).normalize(), fy = ep.y - BR - .05;
       const ring = new THREE.Mesh(new THREE.TorusGeometry(.62, .09, 10, 36), woodMat); ring.rotation.x = -Math.PI / 2; ring.position.set(ep.x + et.x * .2, fy, ep.z + et.z * .2); ring.castShadow = true; table.add(ring);
@@ -7163,11 +7181,10 @@ function buildPirates() {   // Piratenbucht: echte 3D-Modelle (Kenney-Kits, CC0)
         const sw = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(O)), shallowM); sw.rotation.x = -Math.PI / 2; sw.position.y = .012; table.add(sw); }
       let run = []; const flush = () => { if (run.length > 1) table.add(tubeAlong(run.map(([x, y]) => V(x, y, .04)), .045, foamM)); run = []; };
       A.concat([A[0]]).forEach((a, i, L) => { const b = L[i + 1]; if (!b) return flush(); if (a.f && b.f) { flush(); return; } if (!run.length) run.push(a.p); run.push(b.p); }); flush(); };
-    isle('left'); isle('right');
+    isle('left');
     P2('palm-straight', deco, at(122, 78, .22), .46, .6); P2('palm-detailed-bend', deco, at(104, 96, .22), .26, 2.6); P2('palm-detailed-bend', deco, at(146, 64, .22), .22, 4.2);
     P2('chest', deco, at(128, 100, .22), .62, .25); P2('barrel', deco, at(150, 92, .22), .32, .5); P2('rocks-sand-b', deco, at(70, 34, .22), .12, 1.2); P2('rocks-sand-b', deco, at(34, 70, .22), .1, 2.4); P2('crate', deco, at(100, 30, .22), .3, .3);
     P2('palm-straight', deco, at(272, 30, .22), .4, 1.1); P2('rocks-sand-b', deco, at(222, 34, .22), .1, .7); P2('palm-detailed-bend', deco, at(28, 196, .22), .24, -1.2); P2('rocks-sand-b', deco, at(84, 196, .22), .1, 2);
-    P2('palm-detailed-bend', deco, at(346, 150, .22), .3, -1.9); P2('rocks-sand-b', deco, at(342, 178, .22), .08, .4); P2('rocks-sand-b', deco, at(350, 118, .22), .07, 2);
     // kleine Goldkreuz-Markierung: X markiert den Schatz
     const xm = new THREE.MeshBasicMaterial({ color: 0xc0392b }); for (const r of [.7, -.7]) { const b = new THREE.Mesh(new THREE.BoxGeometry(.7, .03, .1), xm); const v = V(112, 108, .24); b.position.copy(v); b.rotation.y = r; table.add(b); } }
   for (const [px, py] of [[68, 450], [302, 450], [41, 452]]) P2('bottle', deco, at(px, py, 1.28), .5, px);
