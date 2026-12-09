@@ -139,6 +139,8 @@ if '--test' in sys.argv:
     s = s.replace("function updateCamera(dt) {", "function updateCamera(dt) { if (window.__cam) { camera.position.set(...window.__cam[0]); camera.lookAt(...window.__cam[1]); return; }", 1)
     s = s.replace("requestAnimationFrame(frame);\n}\n", "requestAnimationFrame(frame);\n}\nwindow.__pin = { S, get balls() { return balls; }, newGame, launch, openMenu, showTab, step, flips, startMultiball, nudge, sim(sec) { for (let i = 0; i < sec * 480; i++) step(1 / 480); } };\n", 1)
 
+# Im CrazyGames-Fenster (iframe) liefert das iPhone trotzdem den Notch-Abstand oben: Anzeigen rutschen dann weit nach unten
+s = re.sub(r'env\(safe-area-inset-top(, ?0px)?\)', '0px', s)
 # Schriften direkt einbetten (CDN-Portale blockieren sonst ggf. Schriftdateien)
 import base64, re as _re
 s = _re.sub(r'<link rel="preload" href="fonts/[^"]+"[^>]*>\n', '', s)

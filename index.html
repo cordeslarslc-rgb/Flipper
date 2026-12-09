@@ -707,7 +707,6 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
   <div class="bar">
     <span class="keys"><kbd>←</kbd>/<kbd>→</kbd> Flipper · <kbd>Leertaste</kbd> Abschuss · <kbd>↑</kbd> schubsen · <kbd>C</kbd> Kamera · <kbd>P</kbd> Pause</span>
     <span class="touch hint-touch">Links/rechts tippen · rechts halten = Abschuss</span>
-    <button id="nudge" class="touch">Schubsen</button>
     <button id="cam">Kamera: Tisch</button>
     <button id="rules">Menü</button>
     <button id="newGame" class="wide">Neues Spiel</button>
@@ -7827,7 +7826,7 @@ $('liveEnd').onclick = liveEndView;
 $('menuX').onclick = () => closeMenu();
 $('lrOk').onclick = () => { $('liveResult').hidden = true; };
 $('lrBack').onclick = liveEndView;
-btn('nudge', nudge);
+
 btn('cam', cycleCam);
 btn('rules', () => openMenu('home'));
 let wakeLock = null;
@@ -8013,11 +8012,9 @@ applyLevel(); serve(false); resize(); applyQuality(qLevel);
     + '<button id="wSnd" aria-label="Ton" title="Ton an/aus"></button>'
     + '<button id="wMenu" class="lbl" aria-label="Menü (P)" title="Menü: Pause, Tisch wählen, Bestenliste (P)">' + IC.menu + '<span>MENÜ</span></button>';
   $('app').appendChild(bar);
-  const nb = document.createElement('button'); nb.id = 'wNudge'; nb.setAttribute('aria-label', 'Schubsen'); nb.innerHTML = IC.nudge; $('app').appendChild(nb);
   const click = (el, fn) => el.addEventListener('click', e => { e.currentTarget.blur(); fn(); });
   click($('wMenu'), () => { if (!menuOpen() && !S.entry) openMenu('home'); });
   click($('wCam'), () => cycleCam());
-  click(nb, () => nudge());
   let lastSnd = soundMode || 1;
   const sndIcon = () => { const b = $('wSnd'), on = !!soundMode; if (b.dataset.on === String(on)) return; b.dataset.on = String(on); b.innerHTML = on ? IC.on : IC.off; b.setAttribute('aria-pressed', String(on)); };
   click($('wSnd'), () => { if (soundMode) { lastSnd = soundMode; setSound(0); } else setSound(lastSnd); sndIcon(); });
