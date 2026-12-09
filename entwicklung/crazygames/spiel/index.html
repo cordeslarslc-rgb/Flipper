@@ -4971,7 +4971,7 @@ if (T8) {
   seg(x1, y1 + 9, x1 + 6, y2, { kind: 'leg', e: .4 }); seg(x2, y1 + 9, x2 - 6, y2, { kind: 'leg', e: .4 });
   seg(x1 + 6, y2, SHIP8.gate[0], y2, { kind: 'leg', e: .4 }); seg(SHIP8.gate[1], y2, x2 - 6, y2, { kind: 'leg', e: .4 });
 
-  seg(356, 96, 356, 250, { h: 1.3 });   // ohne rechte Insel: Wand der Abschussbahn bis oben
+  seg(356, 96, 356, 214, { h: 1.3 });   // unten offen: Kugel auf der Abschuss-Klappe rollt nach links ins Feld (sonst gefangen)
    // Seitenwand links am Fuß der Achterbahn (rechts frei: Schusslinie zum Schiff)
   // Inseln (siehe ISLE8)
   for (const k of ['left']) smooth8(ISLE8[k], ISLE8_PIN[k], 2).forEach((a, i, A) => { const b = A[(i + 1) % A.length]; if (a.f && b.f && k === 'left') return; seg(a.p[0], a.p[1], b.p[0], b.p[1], { kind: 'leg', e: .4 }); });   // rechte Insel: die gerade Kante ist zugleich die Wand der Abschussbahn
@@ -5000,7 +5000,7 @@ const targets = (T7 ? [154, 178, 202] : TN ? [232, 256, 280] : [150, 185, 220]).
 const LETTERS = T8 ? 'KAPERN' : T7 ? 'FANGEN' : T6 ? 'BESTIE' : T5 ? 'WANTED' : T2 ? 'KRAKEN' : T3 ? 'JAGUAR' : T4 ? 'ZUGABE' : 'FALTER';
 const STX = T3 ? [150, 220] : [20, 356], STY = T3 ? [155, 172, 189] : [362, 382, 402];   // Jaguar: Buchstaben an den Tempelwänden
 const SDIAG = [[60, 380, 20, 330], [356, 330, 316, 380]], ST_T = [[.06, .3], [.38, .62], [.7, .94]];
-const standups = TN ? [0, 1].flatMap(k => ST_T.map(([a, c], i) => { const [x1, y1, x2, y2] = SDIAG[k]; return seg(x1 + (x2 - x1) * a, y1 + (y2 - y1) * a, x1 + (x2 - x1) * c, y1 + (y2 - y1) * c, { kind: 'standup', e: .35, id: k * 3 + i }); }))
+const standups = T8 ? [] : TN ? [0, 1].flatMap(k => ST_T.map(([a, c], i) => { const [x1, y1, x2, y2] = SDIAG[k]; return seg(x1 + (x2 - x1) * a, y1 + (y2 - y1) * a, x1 + (x2 - x1) * c, y1 + (y2 - y1) * c, { kind: 'standup', e: .35, id: k * 3 + i }); }))
   : STY.map((y, i) => seg(STX[0], y, STX[0], y + 16, { kind: 'standup', e: .35, id: i }))
   .concat(STY.map((y, i) => seg(STX[1], y, STX[1], y + 16, { kind: 'standup', e: .35, id: i + 3 })));
 for (const st of standups) { segs.splice(segs.indexOf(st), 1); segs.unshift(st); }   // Ziele vor der Wand prüfen
@@ -5073,12 +5073,12 @@ const CORK_PTS = (() => {
 // Piratenbucht: zwei Achterbahnen statt Trichter. Punkte [x, y, Höhe]; loopPts setzt einen senkrechten Looping ein
 function loopPts(x, y, h, dx, dy, R, shift) {   // Start (x, y, h), Fahrtrichtung (dx, dy), Radius in Einheiten, Seitversatz in px
   const out = [], sx = -dy, sy = dx;
-  for (let k = 1; k < 12; k++) { const a = k / 12 * Math.PI * 2, f = R * 20 * Math.sin(a), q = shift * k / 12; out.push([x + dx * f + sx * q, y + dy * f + sy * q, h + R * (1 - Math.cos(a))]); }
+  for (let k = 1; k < 24; k++) { const a = k / 24 * Math.PI * 2, f = R * 20 * Math.sin(a), q = shift * k / 24; out.push([x + dx * f + sx * q, y + dy * f + sy * q, h + R * (1 - Math.cos(a))]); }
   return out;
 }
 // Achterbahn: startet in der Mitte, über die Bumper nach oben links, oben quer, rechts hinunter mit Looping, Ende als Loch in der Luft über der rechten Inlane
 function coilPts(cx, cy, r, a0, turns, h0, h1, n) { const out = []; for (let k = 0; k <= n; k++) { const u = k / n, a = a0 + u * turns * Math.PI * 2; out.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r, h0 + (h1 - h0) * u]); } return out; }
-const TRACK_A = [[259, 318, 0], [260, 290, .45], [262, 252, 1.1], [256, 216, 1.6], [236, 192, 1.95], [200, 174, 2.2], [160, 164, 2.45], [118, 150, 2.7], [84, 128, 2.95], [54, 96, 3.15], [38, 62, 3.35], [50, 28, 3.5], [92, 12, 3.6], [185, 8, 3.62], [280, 10, 3.55], [350, 18, 3.45], [370, 50, 3.3], [373, 110, 3.0], [372, 168, 2.65], [371, 198, 2.45], ...loopPts(371, 206, 2.4, 0, 1, .9, -12), [357, 238, 2.25], [350, 280, 2.0], [342, 330, 1.7], [332, 380, 1.4], [322, 420, 1.15], [316, 446, 1.0]];
+const TRACK_A = [[261, 286, 0], [262, 256, .7], [257, 218, 1.5], [236, 192, 1.95], [200, 174, 2.2], [160, 164, 2.45], [118, 150, 2.7], [84, 128, 2.95], [54, 96, 3.15], [38, 62, 3.35], [50, 28, 3.5], [92, 12, 3.6], [185, 8, 3.62], [280, 10, 3.55], [350, 18, 3.45], [370, 50, 3.3], [373, 110, 3.0], [372, 168, 2.65], [371, 198, 2.45], ...loopPts(371, 206, 2.4, 0, 1, .9, 32), [339, 238, 2.25], [340, 280, 2.0], [342, 330, 1.7], [332, 380, 1.4], [322, 420, 1.15], [316, 446, 1.0]];
 // Inselbahn (ohne Looping): links hinauf über die Schatzinsel, oben links im Bogen herum, an der linken Wand zurück, Ende als Loch in der Luft über der linken Inlane
 const TRACK_B = [[60, 262, R / 20], [57, 236, .55], [56, 212, .85], [62, 182, 1.15], [79, 148, 1.45], [112, 132, 1.65], [150, 120, 1.8], [182, 106, 1.9], [192, 80, 1.95], [172, 50, 2.0], [130, 38, 2.0], [86, 44, 1.95], [52, 66, 1.85], [34, 100, 1.75], [29, 140, 1.62], [28, 190, 1.48], [28, 240, 1.35], [29, 282, 1.26], [32, 312, 1.2]];
 const RAMP = T8 ? TRACK_A.map(p => [p[0], p[1]]) : T7 ? [[88, 300], [86, 256], [80, 210], [72, 164], [68, 124], [72, 98], [110, 84], [160, 92], [210, 84], [258, 94], [298, 108], [322, 140], [326, 184], [318, 226], [322, 268], [314, 310], [304, 342], [298, 368]] : T6 ? [[196, 290], [192, 240], [186, 190], [182, 140], [176, 100], [150, 70], [110, 58], [72, 72], [48, 110], [40, 160], [40, 220], [44, 280], [56, 330], [72, 364]] : T2 ? CORK_PTS.map(p => [p[0], p[1]]) : T3 ? [[60, 262], [48, 212], [56, 165], [78, 130], [110, 116], [134, 138], [128, 185], [150, 228], [190, 242], [235, 240], [266, 248], [285, 272], [305, 300], [318, 318]] : TK ? [[60, 262], [46, 185], [56, 120], [92, 72], [150, 46], [220, 42], [285, 56], [330, 92], [350, 150], [350, 240], [344, 330], [334, 400], [320, 450], [314, 472]] : [[60, 262], [46, 185], [60, 120], [96, 78], [136, 54], [168, 50], [184, 66]];
@@ -5800,6 +5800,7 @@ function enterRamp(b) {
   b.rv = Math.max(6, Math.hypot(b.vx, b.vy) / 20 * .9); b.ramp = 0; b.rp8 = 0; b.vx = 0; b.vy = 0; tone(300, .08, 'triangle', .03);
 }
 function rampDone(b) {
+  if (T8) pirLetter(RAMP_EXIT[0], RAMP_EXIT[1]);
   if (T7 && !b.see7) habShot(0, RAMP_EXIT[0], RAMP_EXIT[1]);
   if (T6 || T7) crossCombo(b.see7 ? 'see' : 'hb');
   if (T3) relic('liane');
@@ -5940,7 +5941,10 @@ function discDone(b) {
   if (whale) whale.puff = 1; bubbleBurst(DISC.x, DISC.y, 14); dive(20);
 }
 // Piratenbucht: Kugel fliegt durch die Kanonenpforte ins Schiff, kurz darauf schießt die Kanone sie wieder raus
+// Piratenbucht: keine Stehziele an der Seite, K-A-P-E-R-N sammelt man über Achterbahn, Inselbahn und Schiff
+function pirLetter(x, y) { const i = S.falter.findIndex(v => !v); if (i >= 0 && i < 6) hitStandup({ id: i }, x, y); }
 function shipIn(b) {
+  pirLetter(SHIP8.cx, SHIP8.y1);
   b.ship = 1; b.hold = S.time + 1.1; b.vx = b.vy = 0; b.x = SHIP8.cx; b.y = SHIP8.y1 + 9;
   add(2500); bonus(1500); stat('saucers'); tone(220, .12, 'square', .04); FX.moth(.6);
   S.shipN = (S.shipN || 0) + 1; pir8('shipLoad');
@@ -6507,6 +6511,7 @@ function startHurry() {
   voice('Hurry-Up! Schieß in ' + FUNNEL_ACC + '!'); jingle([523, 587, 659, 698, 784, 880], 70);
 }
 function funnelDone() {
+  if (T8) pirLetter(70, 380);
   popup(T8 ? 70 : FUN.x, T8 ? 400 : FUN.y, '+7.500', true, T8 ? 2 : 5.2);
   stat('funnels'); add(7500); bonus(3000); combo();
   if (S.hurry) { const v = Math.round(S.hurry.v / 10) * 10; S.hurry = null; add(v); stat('hurries'); FX.moth(1); FX.shake(.5); say('HURRY-UP! ' + fmt(v * (S.wizard ? 3 : 1)), 2.2); voice('Hurry-Up!'); jingle([784, 988, 1175, 1568, 2093], 70); if (S.mult < 5) S.mult++; return; }
@@ -6754,7 +6759,7 @@ function step(h) {
     if (T6) orbitCheck(b);
     if (T7 && wildTriggers(b, h)) continue;
     if (T8 && b.vy < -60 && b.x > SHIP8.gate[0] && b.x < SHIP8.gate[1] && b.y < SHIP8.y2 + 6 && b.y > SHIP8.y1 + 6 && S.time > (b.noShip || 0)) { shipIn(b); continue; }
-    if (T8 && b.x > 248 && b.x < 270 && b.y > 296 && b.y < 334 && b.vy < -150) { enterRamp(b); continue; }   // Piratenbucht: Achterbahn in der Mitte
+    if (T8 && b.x > 249 && b.x < 273 && b.y > 266 && b.y < 302 && b.vy < -150) { enterRamp(b); continue; }   // Piratenbucht: Achterbahn in der Mitte
     if (T8 && b.x > 24 && b.x < 92 && b.y > 240 && b.y < 285 && b.vy < -150) { enterFunnel(b); continue; }   // Piratenbucht: Inselbahn links
     if (((T1 && !TN && !T8) || TK || T3) && b.x > 24 && b.x < 98 && b.y > 245 && b.y < 285 && b.vy < -150) { enterRamp(b); trick('MINENBAHN'); continue; }
     if (T2) {   // Drehscheibe: zieht die Kugel mit und schleudert sie herum
