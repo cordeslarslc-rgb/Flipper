@@ -136,8 +136,6 @@ button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 #loading.out { opacity: 0; pointer-events: none; }
 /* Titelbild als Ladebildschirm: Querformat breit, Hochformat hoch; Tischname und Ladebalken unten */
 #loading::before { content: ''; position: absolute; inset: 0; background: var(--spl) center / contain no-repeat; -webkit-backdrop-filter: blur(22px) brightness(.55); backdrop-filter: blur(22px) brightness(.55); }   /* ganzes Bild vorne, Ränder mit unscharfer Kopie gefüllt */
-@keyframes ldImg { from { opacity: 0; } }
-#loading:not(.in) { animation: ldImg .3s ease backwards; }
 @media (orientation: portrait) { #loading { --spl: url(splash-tall.jpg); } #loading::before { background-size: cover; -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @media (max-aspect-ratio: 16/9) and (orientation: landscape) { #loading::before { background-size: cover; -webkit-backdrop-filter: none; backdrop-filter: none; } }
 #loading::after { content: ''; position: absolute; inset: auto 0 0; height: 32%; background: linear-gradient(transparent, rgba(0,0,0,.82)); }
