@@ -3050,7 +3050,9 @@ function liveTick(now) {
 }
 // --- Liste der laufenden Spiele ---
 // ---------- Spieler online: jede offene Seite meldet sich alle 20 s in der Lobby ----------
-const HERE = { id: Math.random().toString(36).slice(2, 10), seen: new Map(), last: 0, t0: 0 };
+// Geräte-ID bleibt im Browser gespeichert: Neuladen/erneutes Öffnen zählt nicht als weiterer Spieler
+const HERE_ID = (() => { let id = ''; try { id = localStorage.getItem('kugelblitz-dev') || ''; } catch (e) {} if (!/^[a-z0-9]{8,20}$/.test(id)) { id = (Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10)).replace(/[^a-z0-9]/g, '').slice(0, 16); try { localStorage.setItem('kugelblitz-dev', id); } catch (e) {} } return id; })();
+const HERE = { id: HERE_ID, seen: new Map(), last: 0, t0: 0 };
 function hereSend(ask) { HERE.last = performance.now(); rtSend(LOBBY, 'here', { i: HERE.id, a: ask ? 1 : 0 }); }
 // Presence: der Server weiß, wer verbunden ist, und meldet Kommen/Gehen sofort (auch wenn ein Tab hart geschlossen wird)
 const PRES = { map: new Map(), ok: false, tracked: false };
