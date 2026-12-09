@@ -1796,7 +1796,7 @@ function trackStep(curve, len, d, v, h, minV = -99) {
   return [d + v * h, v];
 }
 function enterRamp(b) {
-  b.rv = Math.max(6, Math.hypot(b.vx, b.vy) / 20 * .9); b.ramp = 0; b.rp8 = 0; b.vx = 0; b.vy = 0; tone(300, .08, 'triangle', .03); if (T8) shipSail();
+  b.rv = Math.max(6, Math.hypot(b.vx, b.vy) / 20 * .9); b.ramp = 0; b.rp8 = 0; b.vx = 0; b.vy = 0; tone(300, .08, 'triangle', .03);
 }
 function rampDone(b) {
   if (T7 && !b.see7) habShot(0, RAMP_EXIT[0], RAMP_EXIT[1]);
