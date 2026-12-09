@@ -9335,7 +9335,7 @@ function frameMatrix(f, off, sx = 1) {   // Modell-Achsen: x quer, y nach oben (
   M.scale(new THREE.Vector3(sx, 1, 1)); M.setPosition(f.p.clone().addScaledVector(f.nrm, off)); return M;
 }
 // Quader-Profil entlang der Bahn ziehen (Seite s0..s1, Höhe n0..n1 relativ zur Kugelmitte); across=1: Bretter quer zur Fahrtrichtung
-let bedMat8 = null;
+let bedMat8 = null, railMat8 = null;
 function sweep8(F, len, s0, s1, n0, n1, mat, across, rep) {
   const pos = [], uv = [], idx = [], ring = [[s0, n1], [s1, n1], [s1, n0], [s0, n0]], N = F.length;
   F.forEach(f => { const d = f.t * len; ring.concat([ring[0]]).forEach(([sv, nv], j) => {
@@ -9346,7 +9346,12 @@ function sweep8(F, len, s0, s1, n0, n1, mat, across, rep) {
   const m = new THREE.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true; return m;
 }
 function buildCoasters() {
-  bedMat8 = new THREE.MeshStandardMaterial({ map: pirWood, color: 0xe8c9a0, roughness: .85, side: THREE.DoubleSide });
+  // helles Holz wie bei den früheren Bahnteilen
+  const lw = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+    for (let k = 0; k < 8; k++) { g.fillStyle = ['#e9a86c', '#dd9c60', '#f0b47c', '#e4a266'][k % 4]; g.fillRect(0, k * 16, 128, 16); g.fillStyle = 'rgba(120,64,26,.45)'; g.fillRect(0, k * 16 + 15, 128, 1); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })();
+  bedMat8 = new THREE.MeshStandardMaterial({ map: lw, roughness: .85, side: THREE.DoubleSide });
+  railMat8 = new THREE.MeshStandardMaterial({ map: lw, color: 0xf2d2b0, roughness: .8, side: THREE.DoubleSide });
   const loopNeon = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffb347, emissiveIntensity: 1.8 });
   [{ curve: rampCurve, len: rampLen, neon: __rampRail }, { ...funA, neon: loopNeon }].forEach((tr, k) => {
     const n = Math.ceil(tr.len / .2), F = railFrames(tr.curve, n);   // ein Holzsegment ist 0,2 lang: lückenlos, ohne Überlappung
@@ -9355,7 +9360,7 @@ function buildCoasters() {
     for (const sd of [-1, 1]) { const pts = F.map(f => f.p.clone().addScaledVector(f.side, sd * .6).addScaledVector(f.nrm, .1)); table.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), n * 2, .04, 6), tr.neon)); }
     // Holzbahn aus einem Stück: Bretterboden und zwei durchgehende Seitenbretter, ohne Lücken
     table.add(sweep8(F, tr.len, -.62, .62, -BR - .16, -BR - .02, bedMat8, 1, 1.3));
-    for (const sd of [-1, 1]) table.add(sweep8(F, tr.len, sd < 0 ? -.72 : .6, sd < 0 ? -.6 : .72, -BR - .16, .05, woodMat, 0, 2));
+    for (const sd of [-1, 1]) table.add(sweep8(F, tr.len, sd < 0 ? -.7 : .6, sd < 0 ? -.6 : .7, -BR - .16, -BR + .14, railMat8, 0, 2));   // niedrige Randleiste
     // Holzstützen nur am Rand, wo keine Kugel darunter rollt
     let last = -9;
     F.forEach(f => {
@@ -10533,7 +10538,7 @@ function wTrack2(track, col, sups, w = .58) {
   for (const t of sups) { const p = track.curve.getPointAt(t); support(p.x * 20 + 200, p.z * 20 + 360, p.y - BR - .05); }
   return rm;
 }
-let bushT = .2;
+let bushT = -9;   // Busch an der Schlangenbahn entfernt
 function buildWildfang() {
   // Looping: gerade hoch, senkrechter Kreis in Schussrichtung (seitlich versetzt, damit Ein- und Ausfahrt aneinander vorbeigehen),
   // danach in der Luft weiter hoch über die Büsche, oben über die Schlangenbahn nach rechts und an der rechten Seite
@@ -10561,14 +10566,6 @@ function buildWildfang() {
     const lipP = []; for (let k = 0; k <= 24; k++) { const th = ang - Math.PI * .62 + k / 24 * Math.PI * 1.24; lipP.push(new THREE.Vector3(rc.x + Math.sin(th) * .66, fy + .5, rc.z + Math.cos(th) * .66)); }
     add3(tubeAlong(lipP, .045, ringM)); RR7.hole = [rc.x * 20 + 200, rc.z * 20 + 360];
     support(LC.out[0] + 16, LC.out[1] + 6, LC.out[2]); }
-  // Busch oben links: die Schlangenbahn kommt aus ihm heraus
-  { const bv = V(72, 98, 3.05 + BR), bm = new THREE.MeshStandardMaterial({ color: 0x2f9a3a, roughness: .8, flatShading: true }), bm2 = new THREE.MeshStandardMaterial({ color: 0x5ad15a, roughness: .7, flatShading: true });
-    let tb = 0, bd = 1e9; for (let u = 0; u < .5; u += .002) { const q = rampCurve.getPointAt(u), d = q.distanceTo(bv); if (d < bd) { bd = d; tb = u; } } bushT = tb;
-    const tg = rampCurve.getTangentAt(tb), sd = new THREE.Vector3(-tg.z, 0, tg.x).normalize();
-    for (let k = 0; k < 14; k++) { const a = k / 14 * Math.PI * 2, r = .5 + (k % 3) * .14, m = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), k % 2 ? bm : bm2);
-      const along = Math.cos(a) * 1.0, ring = Math.sin(a); m.position.copy(bv).addScaledVector(tg, along * .9).addScaledVector(sd, ring > 0 ? .95 : -.95).add(new THREE.Vector3(0, .25 + Math.abs(Math.cos(a * 2)) * .5, 0)); m.castShadow = true; table.add(m); }
-    for (let k = 0; k < 4; k++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(.62, 0), bm); m.position.copy(bv).addScaledVector(tg, (k - 1.5) * .55).add(new THREE.Vector3(0, 1.0, 0)); table.add(m); }
-    for (let k = 0; k < 6; k++) { const f = new THREE.Mesh(new THREE.SphereGeometry(.1, 8, 6), new THREE.MeshStandardMaterial({ color: [0xff7ab0, 0xffe14a, 0xffffff][k % 3], emissive: [0xff7ab0, 0xffe14a, 0xffffff][k % 3], emissiveIntensity: .4 })); const a = k * 1.1; f.position.copy(bv).add(new THREE.Vector3(Math.cos(a) * .9, 1.2 + (k % 2) * .3, Math.sin(a) * .9)); table.add(f); } }
   if (globalThis.__rampRail) globalThis.__rampRail.emissive.set(0x7dff6a);
   if (globalThis.__rampFloor && globalThis.__rampFloor.material) { globalThis.__rampFloor.material.color.set(0x5ad15a); globalThis.__rampFloor.material.emissive.set(0x3a9a3a); globalThis.__rampFloor.material.opacity = .4; }
   // Fangkapsel: Erd-Schale unten, grüner Deckel mit Goldband und Bernstein, hebt sich hinten an
@@ -10707,7 +10704,7 @@ function buildWildfang() {
   } };
 }
 function buildWildTop() {
-  const grp = new THREE.Group(), home = V(185, 54, .4); grp.position.copy(home); grp.scale.setScalar(1.25); grp.rotation.x = .25; table.add(grp);
+  const grp = new THREE.Group(), home = V(185, 26, .4); grp.position.copy(home); grp.scale.setScalar(1.1); grp.rotation.x = .25; table.add(grp);   // weiter hinten, nicht mehr in der Schlangenbahn
   const rockM = new THREE.MeshStandardMaterial({ color: 0x6a6a62, roughness: .9, flatShading: true }), mossM = new THREE.MeshStandardMaterial({ color: 0x3aa83a, roughness: .8, flatShading: true });
   const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(1.5, 0), rockM); rock.scale.set(2.2, .7, .9); rock.position.y = .6; rock.castShadow = true; grp.add(rock);
   const moss = new THREE.Mesh(new THREE.DodecahedronGeometry(1.45, 0), mossM); moss.scale.set(2.1, .25, .85); moss.position.y = 1.08; grp.add(moss);
