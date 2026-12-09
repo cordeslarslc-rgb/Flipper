@@ -620,6 +620,18 @@ html.booted .menu:not([hidden]) .menu-card, html.booted .acct:not([hidden]) .acc
 /*WEBBAR-ENDE*/
 </style>
 <script>
+// Neuer Aufruf der Seite (kein Neuladen durch Tischwechsel/Live/Battle): zufälliger Tisch und sofort spielen, ohne Menü
+(function () {
+  try {
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    var fresh = nav ? nav.type !== 'reload' : !(performance.navigation && performance.navigation.type === 1);
+    var ss = sessionStorage;
+    if (!fresh || ss.getItem('flipper-watch') || ss.getItem('flipper-open-live') || ss.getItem('flipper-autostart') || ss.getItem('flipper-bswitch')) return;
+    var all = ['nachtfalter', 'tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang', 'piratenbucht'];
+    localStorage.setItem('flipper-table', all[Math.floor(Math.random() * all.length)]);
+    ss.setItem('flipper-autostart', '1');
+  } catch (e) {}
+})();
 // Tisch-Farben sofort setzen, bevor irgendetwas gezeichnet wird (kein Aufblitzen des alten Tischs beim Wechsel)
 (function () { var t = 'piratenbucht'; try { var v = localStorage.getItem('flipper-table'); if (['nachtfalter', 'tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang', 'piratenbucht'].indexOf(v) >= 0) t = v; } catch (e) {} document.documentElement.dataset.table = t; })();
 // iPhone/iPad als App vom Home-Bildschirm: iOS rechnet die Höhe um die Statusleiste zu kurz, unten bleibt ein Streifen frei
@@ -858,7 +870,7 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
     var del = [];
     for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (keep.indexOf(k) < 0 && /^(nachtfalter|tiefsee|supernova|jaguar|buehnenbrand|goldrausch|behemoth|wildfang|piratenbucht|flipper)(-|$)/.test(k)) del.push(k); }
     del.forEach(function (k) { localStorage.removeItem(k); });
-    try { sessionStorage.clear(); } catch (e) {}
+    try { var auto = sessionStorage.getItem('flipper-autostart'); sessionStorage.clear(); if (auto) sessionStorage.setItem('flipper-autostart', auto); } catch (e) {}
     localStorage.setItem('kugelblitz-reset', '1');
   } catch (e) {}
 })();
@@ -8034,7 +8046,7 @@ let autoStart = false; try { if (sessionStorage.getItem('flipper-autostart')) { 
 const bootDone = () => {
   if (window.__flipperReady) return;
   try { renderer.compile(scene, camera); } catch (e) {}
-  if (autoStart && !VIEW && menuState() === 'start' && premiumOk && !BATTLE) newGame();   // gewählter Tisch: gleich spielen, ohne dass das Menü noch einmal aufblitzt
+  if (autoStart && !VIEW && menuState() === 'start' && premiumOk && !BATTLE && $('acct').hidden) newGame();   // gewählter Tisch: gleich spielen, ohne dass das Menü noch einmal aufblitzt
   const l = $('loading'); l.classList.add('out'); setTimeout(() => l.remove(), 400); window.__flipperReady = true;
 };
 if (PIR_ALL.length) {
