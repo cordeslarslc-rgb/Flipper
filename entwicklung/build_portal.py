@@ -198,7 +198,11 @@ if os.path.exists(DST): shutil.rmtree(DST)
 os.makedirs(DST)
 for f in ['lizenzen']: shutil.copytree('../' + f, DST + '/' + f)
 shutil.copy('../modelle/piraten/LIZENZ-Kenney-CC0.txt', DST + '/lizenzen/Kenney-CC0.txt')
-for f in ['icon.svg', 'splash-wide.jpg', 'splash-tall.jpg', 'icon-32.png', 'icon-180.png', 'icon-192.png', 'icon-512.png']: shutil.copy(SRC + '/' + f, DST + '/' + f)
+for f in ['icon.svg', 'icon-32.png', 'icon-180.png', 'icon-192.png', 'icon-512.png']: shutil.copy(SRC + '/' + f, DST + '/' + f)
+# Ladebild direkt einbetten: kommt sofort mit der Seite, auch ohne Zusatzdateien
+import base64
+for f in ['splash-wide.jpg', 'splash-tall.jpg']:
+    s = s.replace('url(' + f + ')', 'url(data:image/jpeg;base64,' + base64.b64encode(open(SRC + '/' + f, 'rb').read()).decode() + ')')
 open(DST + '/index.html', 'w').write(s)
 if '--zip' in sys.argv:
     if os.path.exists('kugelblitz-crazygames.zip'): os.remove('kugelblitz-crazygames.zip')
