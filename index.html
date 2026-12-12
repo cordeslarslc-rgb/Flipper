@@ -4886,12 +4886,80 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
   if (document.fonts) document.fonts.ready.then(drawBackglass);
   // Der ganze Aufsatz ist ein digitaler LED-Bildschirm (192 × 108 Punkte), jede Maschine in ihren Farben
   const DW = 192, DH = 108, PXL = 5;
-  const lo = document.createElement('canvas'); lo.width = DW; lo.height = DH; const lg = lo.getContext('2d');
+  const lo = document.createElement('canvas'); lo.width = DW; lo.height = DH; const lgLo = lo.getContext('2d'); let lg = lgLo;
   // Die Anzeige sitzt im dunklen Innenfeld des gemalten Rahmens (anzeige-….webp, 16:9); nur die leuchtenden Punkte werden darübergelegt
   const frameImg = tblImg('anzeige', () => { lastDmd = ''; drawDMD(); });
   const big = document.createElement('canvas'); big.width = 1600; big.height = 900; const bg = big.getContext('2d');
   const IW = DW * PXL, IH = DH * PXL, IX = (big.width - IW) / 2, IY = Math.round((big.height - IH) * .47);
   const dots = document.createElement('canvas'); dots.width = IW; dots.height = IH; const dg = dots.getContext('2d');
+  // Moderne Anzeige (mit Rahmenbild): scharfe Schrift mit Leuchten statt Punktmatrix; gleiche Koordinaten wie die 192 × 108 Punkte
+  const hd = document.createElement('canvas'); hd.width = IW; hd.height = IH; const lgHd = hd.getContext('2d');
+  // Jeder Tisch: eigene Farben (a = Punkte, b = Text, c = Akzent), Schrift (b = Bungee, n = schmal) und Anordnung
+  const TH = {
+    nachtfalter:  { a: '#f6e6ff', b: '#9ff0ff', c: '#c77dff', f: 'b', lay: 'center' },
+    tiefsee:      { a: '#e4fdff', b: '#ffd98a', c: '#3fe0cf', f: 'n', lay: 'gauge' },
+    jaguar:       { a: '#fff6cf', b: '#8dffb4', c: '#ffd23f', f: 'b', lay: 'split' },
+    buehnenbrand: { a: '#ffffff', b: '#ffd23f', c: '#ff4a3c', f: 'n', lay: 'eq' },
+    goldrausch:   { a: '#ffe9b8', b: '#ffad66', c: '#ffc24a', f: 'b', lay: 'stars' },
+    behemoth:     { a: '#ecfff6', b: '#ff6a5a', c: '#3dffa0', f: 'n', lay: 'hazard' },
+    wildfang:     { a: '#ffffff', b: '#ffe866', c: '#7dff6a', f: 'b', lay: 'card' },
+    piratenbucht: { a: '#fff4dc', b: '#6ff0e6', c: '#ffc45a', f: 'b', lay: 'banner' },
+  }[TABLE_ID];
+  const HF = px => TH.f === 'b' ? `400 ${px}px Bungee, Impact, sans-serif` : `700 ${Math.round(px * 1.3)}px "Barlow Condensed", Arial Narrow, sans-serif`;
+  const HS = px => `700 ${px}px "Barlow Condensed", Arial Narrow, sans-serif`;
+  const glo = (col, b = 16) => { lg.shadowColor = col; lg.shadowBlur = b; }, noGlo = () => { lg.shadowBlur = 0; };
+  const rr = (x, y, w, h, r) => { lg.beginPath(); lg.roundRect(x, y, w, h, r); };
+  const rgba = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
+  const pips = (cx, y, align = 'center') => {   // Kugeln als Punkte: voll = noch im Spiel
+    const tot = Math.min(6, Math.max(S.balls, S.ballNo)), left = Math.max(0, S.balls - S.ballNo + 1), gap = 7.5;
+    const x0 = align === 'left' ? cx : align === 'right' ? cx - (tot - 1) * gap : cx - (tot - 1) * gap / 2;
+    for (let i = 0; i < tot; i++) { lg.beginPath(); lg.arc(x0 + i * gap, y, 2.6, 0, 7); if (i < left) { glo(TH.c, 10); lg.fillStyle = TH.c; lg.fill(); noGlo(); } else { lg.strokeStyle = rgba(TH.c, .5); lg.lineWidth = .6; lg.stroke(); } }
+  };
+  const chip = (txt, cx, y, fill, ink) => { lg.font = HS(10); const w = lg.measureText(txt).width + 10; rr(cx - w / 2, y - 6, w, 12, 6); lg.fillStyle = fill; lg.fill(); put(txt, cx, y + .5, HS(10), ink, w); return w; };
+  const drawMain = (t, saveOn, best) => {
+    const L = TH.lay, blink = Math.floor(t * 3) % 2, A = TH.a, B = TH.b, C = TH.c;
+    const top = saveOn ? (blink ? 'KUGEL-SCHUTZ ' + Math.ceil(S.saveUntil - S.time) + ' S' : '') : TNAME.toUpperCase();
+    const rec = best > 0 && disp > best, stat = rec ? (blink ? '★ NEUER REKORD ★' : '') : statusLine();
+    const score = (x, y, px, align = 'center', maxW = DW - 20) => { glo(C, 22); put(fmt(disp), x, y, HF(px), A, maxW, align); noGlo(); };
+    const line = (y, x0 = 20, x1 = DW - 20) => { const gr = lg.createLinearGradient(x0, 0, x1, 0); gr.addColorStop(0, rgba(C, 0)); gr.addColorStop(.5, rgba(C, .9)); gr.addColorStop(1, rgba(C, 0)); lg.fillStyle = gr; lg.fillRect(x0, y, x1 - x0, .7); };
+    if (L === 'center') {   // Name links, Kugeln rechts, Punkte groß in der Mitte, Leuchtlinie, Status unten
+      put(top, 12, 14, HS(11), B, 110, 'left'); pips(DW - 12, 14, 'right');
+      score(DW / 2, 50, 31); line(72); put(stat, DW / 2, 87, HS(11), B, DW - 20);
+    } else if (L === 'card') {   // Punkte in einer Karte, Kugeln und Level oben in den Ecken
+      pips(14, 13, 'left'); chip('LEVEL ' + lvNum(), DW - 30, 13, C, '#0a1a0a');
+      rr(22, 22, DW - 44, 52, 9); lg.fillStyle = rgba(C, .12); lg.fill(); lg.strokeStyle = rgba(C, .7); lg.lineWidth = .8; lg.stroke();
+      put(top || ' ', DW / 2, 31, HS(9), C, DW - 60); score(DW / 2, 53, 25, 'center', DW - 60); put(stat, DW / 2, 89, HS(11), B, DW - 20);
+    } else if (L === 'gauge') {   // Punkte links, rechts eine Tiefenskala, Status mit Akzentbalken
+      put(top, 12, 14, HS(11), B, 120, 'left'); pips(DW - 30, 14, 'right');
+      score(12, 48, 30, 'left', DW - 50);
+      const d = Math.min(1, (S.depth || 0) / 1000); lg.fillStyle = rgba(C, .25); rr(DW - 18, 24, 5, 56, 2.5); lg.fill(); glo(C, 10); lg.fillStyle = C; rr(DW - 18, 24 + 56 * (1 - d), 5, Math.max(5, 56 * d), 2.5); lg.fill(); noGlo();
+      for (let k = 0; k <= 4; k++) lg.fillRect(DW - 22, 24 + k * 14, 2.5, .6);
+      lg.fillStyle = C; lg.fillRect(12, 81, 2, 12); put(stat, 18, 87.5, HS(11), B, DW - 50, 'left');
+    } else if (L === 'hazard') {   // Warnstreifen oben, Punkte links, Kugeln als Zahl rechts
+      lg.save(); rr(10, 6, DW - 20, 6, 2); lg.clip(); for (let x = 4 - (t * 12) % 8; x < DW; x += 8) { lg.fillStyle = Math.round(x / 8) % 2 ? B : rgba(C, .9); lg.beginPath(); lg.moveTo(x, 12); lg.lineTo(x + 4, 6); lg.lineTo(x + 8, 6); lg.lineTo(x + 4, 12); lg.fill(); } lg.restore();
+      put(top, 12, 22, HS(10), C, 110, 'left');
+      score(12, 50, 30, 'left', DW - 60);
+      put('KUGEL', DW - 12, 36, HS(9), C, 40, 'right'); glo(B, 12); put(S.ballNo + '/' + S.balls, DW - 12, 52, HF(16), B, 40, 'right'); noGlo();
+      lg.fillStyle = rgba(C, .18); rr(10, 79, DW - 20, 16, 3); lg.fill(); put(stat, DW / 2, 87.5, HS(11), A, DW - 28);
+    } else if (L === 'eq') {   // Equalizer-Balken hinter den Punkten, wie bei einer Bühnenanzeige
+      for (let i = 0; i < 30; i++) { const h = 6 + 22 * Math.abs(Math.sin(t * (2.2 + (i % 5) * .7) + i * 1.7)) * (.5 + .5 * Math.sin(i * .9)) ** 2; const gr = lg.createLinearGradient(0, 100 - h, 0, 100); gr.addColorStop(0, rgba(B, .5)); gr.addColorStop(1, rgba(C, .25)); lg.fillStyle = gr; rr(8 + i * 6, 100 - h, 4, h, 1.5); lg.fill(); }
+      put(top, 12, 14, HS(11), B, 110, 'left'); pips(DW - 12, 14, 'right');
+      score(DW / 2, 48, 32); glo('#000', 8); put(stat, DW / 2, 72, HS(11), A, DW - 24); noGlo();
+    } else if (L === 'stars') {   // Steckbrief-Stil: Sterne neben den Punkten, Name oben mittig zwischen Linien
+      put(top, DW / 2, 13, HS(11), B, 120); line(13, 10, 50); line(13, DW - 50, DW - 10);
+      score(DW / 2, 46, 27, 'center', DW - 56); lg.font = '400 16px sans-serif'; glo(C, 12); put('★', 16, 46, HF(14), C, 20); put('★', DW - 16, 46, HF(14), C, 20); noGlo();
+      pips(DW / 2, 68); put(stat, DW / 2, 88, HS(11), B, DW - 20);
+    } else if (L === 'banner') {   // Band oben mit Name, Punkte groß, Kanonenkugeln darunter
+      lg.font = HS(11); const w = Math.min(DW - 50, lg.measureText(top || 'X').width + 26), x0 = DW / 2 - w / 2;
+      lg.beginPath(); lg.moveTo(x0 - 6, 6); lg.lineTo(x0 + w + 6, 6); lg.lineTo(x0 + w, 13); lg.lineTo(x0 + w + 6, 20); lg.lineTo(x0 - 6, 20); lg.lineTo(x0, 13); lg.closePath(); lg.fillStyle = rgba(C, .9); lg.fill();
+      put(top, DW / 2, 13.5, HS(11), '#2a1606', w - 10);
+      score(DW / 2, 49, 30); pips(DW / 2, 70); put(stat, DW / 2, 88, HS(11), B, DW - 20);
+    } else {   // split: Level-Kapsel oben, Punkte, unten Kugeln links und Status rechts
+      chip('LEVEL ' + lvNum() + ' · ' + LV().name.toUpperCase(), DW / 2, 13, rgba(C, .9), '#1a1206');
+      score(DW / 2, 47, 30); line(67);
+      pips(14, 86, 'left'); put(top, DW - 12, 82, HS(9), C, 100, 'right'); put(stat.replace(/^LEVEL \d+ · [^·]+· /, ''), DW - 12, 92, HS(10), B, 130, 'right');
+    }
+  };
   const mask = document.createElement('canvas'); mask.width = IW; mask.height = IH;   // runde Punkte (deckend), sonst durchsichtig
   { const m = mask.getContext('2d'); m.fillStyle = '#fff';
     for (let y = 0; y < DH; y++) for (let x = 0; x < DW; x++) { m.beginPath(); m.arc(x * PXL + PXL / 2, y * PXL + PXL / 2, PXL * .42, 0, 7); m.fill(); } }
@@ -4900,7 +4968,7 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
   let lastDmd = '';
   const fit = (txt, font, maxW) => { lg.font = font; const w = lg.measureText(txt).width; return w > maxW ? maxW / w : 1; };
   const put = (txt, x, y, font, col, maxW = DW - 12, align = 'center') => { const k = fit(txt, font, maxW); lg.save(); lg.translate(x, y); lg.scale(k, 1); lg.textAlign = align; lg.fillStyle = col; lg.font = font; lg.fillText(txt, 0, 0); lg.restore(); };
-  const BIG = '400 30px Bungee, Impact, sans-serif', MID = '400 17px Bungee, Impact, sans-serif', SMALL = '700 11px "Barlow Condensed", Arial Narrow, sans-serif';
+  let BIG = '400 30px Bungee, Impact, sans-serif', MID = '400 17px Bungee, Impact, sans-serif'; const SMALL = '700 11px "Barlow Condensed", Arial Narrow, sans-serif';
   const wrap = (txt, font, maxW) => { lg.font = font; const words = txt.split(' '); const out = ['']; for (const w of words) { const t = out[out.length - 1] ? out[out.length - 1] + ' ' + w : w; if (lg.measureText(t).width > maxW && out[out.length - 1]) out.push(w); else out[out.length - 1] = t; } return out.slice(0, 3); };
   const statusLine = () => {
     if (S.hurry) return 'HURRY-UP ' + fmt(S.hurry.v) + ' · ' + Math.ceil(S.hurry.t) + ' S';
@@ -4953,8 +5021,12 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
     const key = [S.go ? Math.floor(now / 33) + (S.go.match || '') : '', m && mu < .3 ? Math.floor(now / 33) : '', Math.round(disp), saveOn ? Math.ceil(S.saveUntil - S.time) + '' + Math.floor(t * 3) % 2 : '', m, S.score, S.ballNo, S.over, !!S.entry, statusLine(), inv, Math.floor(t * 5), S.over ? page : 0, S.entry ? S.entry.c.join() : ''].join('|');
     if (key === lastDmd) return; lastDmd = key;
     const [C1, C2, C0] = PAL;
-    lg.fillStyle = inv ? C1 : '#000'; lg.fillRect(0, 0, DW, DH); lg.textBaseline = 'middle';
-    const A = inv ? '#000' : C1, B = inv ? '#000' : C2;
+    const HDm = !!frameImg.ok;
+    if (HDm) { lg = lgHd; lg.setTransform(PXL, 0, 0, PXL, 0, 0); lg.clearRect(0, 0, DW, DH); BIG = HF(30); MID = HF(17); }
+    else { lg = lgLo; lg.fillStyle = inv ? C1 : '#000'; lg.fillRect(0, 0, DW, DH); }
+    lg.textBaseline = 'middle';
+    const A = HDm ? TH.a : inv ? '#000' : C1, B = HDm ? TH.b : inv ? '#000' : C2;
+    if (HDm) { const gr = lg.createRadialGradient(DW / 2, DH / 2, 4, DW / 2, DH / 2, DW * .6); gr.addColorStop(0, rgba(TH.c, .16)); gr.addColorStop(1, rgba(TH.c, 0)); lg.fillStyle = gr; lg.fillRect(0, 0, DW, DH); }
     if (!frameImg.ok) chase(t, B);
     if (S.entry) {
       put('NEUER HIGHSCORE!', DW / 2, 22, MID, A); put(fmt(S.score), DW / 2, 54, BIG, B);
@@ -4972,6 +5044,8 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
       const p = pages[page % pages.length];
       if (p[0] === 'BESTENLISTE') { put('BESTENLISTE', DW / 2, 14, SMALL, B); hiscores.slice(0, 4).forEach((h, i) => { put((i + 1) + '. ' + (h.n || '???'), 10, 34 + i * 18, MID, A, 100, 'left'); put(fmt(h.s), DW - 10, 34 + i * 18, MID, B, 74, 'right'); }); }
       else { put(p[0], DW / 2, 42, p[0] === TNAME.toUpperCase() ? BIG : MID, A); if (p[1] && !(p[1] === 'START: LEERTASTE' && Math.floor(t * 2) % 2)) put(p[1], DW / 2, 80, p[1] === 'START: LEERTASTE' ? MID : BIG, B); }
+    } else if (HDm) {
+      drawMain(t, saveOn, Math.max(hiscores[0]?.s || 0, LIFE.best || 0));
     } else {
       if (saveOn) { if (Math.floor(t * 3) % 2) put('KUGEL-SCHUTZ ' + Math.ceil(S.saveUntil - S.time) + ' S', 8, 13, SMALL, A, 100, 'left'); }
       else put(TNAME.toUpperCase(), 8, 13, SMALL, B, 90, 'left');
@@ -4979,12 +5053,11 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
       put(fmt(disp), DW / 2, 46, BIG, A, DW - 14);
       const best = Math.max(hiscores[0]?.s || 0, LIFE.best || 0);   // Balken bis zum Rekord
       if (best > 0 && disp > best) { if (Math.floor(t * 3) % 2) put('★ NEUER REKORD ★', DW / 2, 69, SMALL, A); }
-      else if (best > 0) { const x0 = 36, w = DW - 72; lg.fillStyle = B; lg.globalAlpha = .3; lg.fillRect(x0, 68, w, 2); lg.globalAlpha = 1; lg.fillRect(x0, 68, Math.round(w * disp / best), 2); }
       put(statusLine(), DW / 2, 88, SMALL, B, DW - 14);
     }
     if (frameImg.ok) bg.drawImage(frameImg, 0, 0, big.width, big.height); else { bg.fillStyle = C0; bg.fillRect(0, 0, big.width, big.height); }
     bg.globalCompositeOperation = 'lighter';
-    if (frameImg.ok) { bg.globalAlpha = .05; bg.drawImage(mask, IX, IY); bg.globalAlpha = 1; }   // unbeleuchtete Punkte, ganz schwach
+    if (HDm) { bg.globalCompositeOperation = 'source-over'; bg.drawImage(hd, IX, IY); dtex.needsUpdate = true; return; }
     dg.globalCompositeOperation = 'source-over'; dg.imageSmoothingEnabled = false; dg.clearRect(0, 0, IW, IH); dg.drawImage(lo, 0, 0, IW, IH);
     dg.globalCompositeOperation = 'destination-in'; dg.drawImage(mask, 0, 0);
     bg.drawImage(dots, IX, IY);
@@ -7242,7 +7315,7 @@ function buildPirates() {   // Piratenbucht: echte 3D-Modelle (Kenney-Kits, CC0)
   const seaM = new THREE.MeshStandardMaterial({ color: 0x0f5d73, roughness: .25, metalness: .1, envMap: envTex, envMapIntensity: .6 });
   const wc = document.createElement('canvas'); wc.width = wc.height = 128; { const g = wc.getContext('2d'), q = g.createRadialGradient(64, 64, 8, 64, 64, 64); q.addColorStop(0, '#fff'); q.addColorStop(.55, '#ccc'); q.addColorStop(1, '#000'); g.fillStyle = q; g.fillRect(0, 0, 128, 128); }
   seaM.alphaMap = new THREE.CanvasTexture(wc); seaM.transparent = true; seaM.depthWrite = false;
-  const water = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), seaM); water.rotation.x = -Math.PI / 2; water.position.y = -2.65; water.receiveShadow = true; table.add(water);
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), seaM); water.rotation.x = -Math.PI / 2; water.position.y = -2.65; water.receiveShadow = true; water.visible = false; table.add(water);   // aus: der blaue Schein ums Gehäuse stört vor dem Hintergrundbild
   const o = { grp, home, kick: 0, bodyMat, eyeMat, draw() { seaM.color.set(LV().bg).lerp(new THREE.Color(0x1a8aa0), .7); }, fly: 0, t: 0, fire: 0 };
   // ---------- Spezialeffekte ----------
   const tl = q => [q.x * 20 + 200, q.z * 20 + 360];   // Tischkoordinaten (Einheiten) -> Pixel
