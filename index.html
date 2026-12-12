@@ -13,10 +13,10 @@
 <meta name="apple-mobile-web-app-title" content="Kugelblitz">
 <meta property="og:title" content="Kugelblitz – 3D-Flipper">
 <meta property="og:description" content="3D-Flipper im Browser: fünf Tische, Battle 1 gegen 1, Multiball und Bestenliste.">
-<meta property="og:image" content="icon-512.png?v=3">
-<link rel="icon" href="icon-32.png?v=3" sizes="32x32" type="image/png">
-<link rel="icon" href="icon-192.png?v=3" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="icon-180.png?v=3">
+<meta property="og:image" content="icon-512.png">
+<link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="icon-192.png?v=2" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png?v=2">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/bungee-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -4311,14 +4311,32 @@ renderer.shadowMap.autoUpdate = false;
 const scene = new THREE.Scene();
 const bgCanvas = document.createElement('canvas'), bgTex = new THREE.CanvasTexture(bgCanvas); bgTex.colorSpace = THREE.SRGBColorSpace;
 let bgLv = null, bgSize = '';
+// Gemalte Bilder je Tisch aus bilder/: Hintergrund (hg-…) und Rahmen der Punkteanzeige (anzeige-…); der Ladebildschirm wartet darauf
+const IMG_BASE = (location.pathname.includes('/entwicklung/') ? '../' : '') + 'bilder/', IMG_WAIT = [];
+function tblImg(kind, cb) {
+  const im = new Image(); im.decoding = 'async';
+  IMG_WAIT.push(new Promise(res => { im.onload = () => { im.ok = true; try { cb && cb(); } catch (e) {} res(); }; im.onerror = () => res(); }));
+  im.src = IMG_BASE + kind + '-' + TABLE_ID + '.webp'; return im;
+}
+const bgImg = tblImg('hg', () => paintBackdrop(true));
+const BG_X = { nachtfalter: 1, tiefsee: .2, jaguar: .1, buehnenbrand: .5, goldrausch: .5, behemoth: .15, wildfang: .5, piratenbucht: .2 }[TABLE_ID] ?? .5;   // welcher Bildteil bei schmalen Fenstern sichtbar bleibt
 function hexCss(h, a = 1) { return `rgba(${h >> 16 & 255},${h >> 8 & 255},${h & 255},${a})`; }
 function mixHex(a, b, t) { const c = k => Math.round((a >> k & 255) * (1 - t) + (b >> k & 255) * t); return (c(16) << 16) | (c(8) << 8) | c(0); }
 function paintBackdrop(force) {   // Bühnen-/Himmelsbild hinter dem Tisch, passend zum Tisch und Level
   if (!bgLv) return;
-  const cw = Math.max(1, canvas.clientWidth), ch = Math.max(1, canvas.clientHeight), k = 640 / Math.max(cw, ch);
+  const cw = Math.max(1, canvas.clientWidth), ch = Math.max(1, canvas.clientHeight), k = (bgImg.ok ? Math.min(1, 1600 / Math.max(cw, ch)) * Math.max(cw, ch) : 640) / Math.max(cw, ch);
   const w = Math.max(64, Math.round(cw * k)), h = Math.max(64, Math.round(ch * k)), key = w + 'x' + h;
   if (!force && key === bgSize) return; bgSize = key;
+  if (bgCanvas.width !== w || bgCanvas.height !== h) bgTex.dispose();   // neue Größe: Textur neu anlegen, sonst bleibt das alte Bild
   bgCanvas.width = w; bgCanvas.height = h; const g = bgCanvas.getContext('2d'), L = bgLv;
+  if (bgImg.ok) {   // Bild füllt den Hintergrund (mittig zugeschnitten), spätere Level etwas dunkler in der Levelfarbe
+    const iw = bgImg.naturalWidth, ih = bgImg.naturalHeight, sc = Math.max(w / iw, h / ih);
+    g.drawImage(bgImg, (w - iw * sc) * BG_X, (h - ih * sc) / 2, iw * sc, ih * sc);
+    const lv = Math.max(0, LEVELS.indexOf(L)), dim = [0, .14, .32, .42, .08][lv] || 0;
+    if (dim) { g.fillStyle = hexCss(L.bg, dim); g.fillRect(0, 0, w, h); }
+    const D = Math.max(w, h), vg = g.createRadialGradient(w / 2, h / 2, D * .3, w / 2, h / 2, D * .8); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.35)'); g.fillStyle = vg; g.fillRect(0, 0, w, h);
+    bgTex.needsUpdate = true; return;
+  }
   let rnd = 7; const rn = () => (rnd = (rnd * 16807) % 2147483647) / 2147483647;
   const top = mixHex(L.bg, L.accent, .16), mid = mixHex(L.bg, L.bump, .07);
   let gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, hexCss(top)); gr.addColorStop(.55, hexCss(mid)); gr.addColorStop(1, hexCss(mixHex(L.bg, 0, .35))); g.fillStyle = gr; g.fillRect(0, 0, w, h);
@@ -4869,9 +4887,13 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
   // Der ganze Aufsatz ist ein digitaler LED-Bildschirm (192 × 108 Punkte), jede Maschine in ihren Farben
   const DW = 192, DH = 108, PXL = 5;
   const lo = document.createElement('canvas'); lo.width = DW; lo.height = DH; const lg = lo.getContext('2d');
-  const big = document.createElement('canvas'); big.width = DW * PXL; big.height = DH * PXL; const bg = big.getContext('2d');
-  const mask = document.createElement('canvas'); mask.width = big.width; mask.height = big.height;
-  { const m = mask.getContext('2d'); m.fillStyle = '#030106'; m.fillRect(0, 0, mask.width, mask.height); m.globalCompositeOperation = 'destination-out';
+  // Die Anzeige sitzt im dunklen Innenfeld des gemalten Rahmens (anzeige-….webp, 16:9); nur die leuchtenden Punkte werden darübergelegt
+  const frameImg = tblImg('anzeige', () => { lastDmd = ''; drawDMD(); });
+  const big = document.createElement('canvas'); big.width = 1600; big.height = 900; const bg = big.getContext('2d');
+  const IW = DW * PXL, IH = DH * PXL, IX = (big.width - IW) / 2, IY = Math.round((big.height - IH) * .47);
+  const dots = document.createElement('canvas'); dots.width = IW; dots.height = IH; const dg = dots.getContext('2d');
+  const mask = document.createElement('canvas'); mask.width = IW; mask.height = IH;   // runde Punkte (deckend), sonst durchsichtig
+  { const m = mask.getContext('2d'); m.fillStyle = '#fff';
     for (let y = 0; y < DH; y++) for (let x = 0; x < DW; x++) { m.beginPath(); m.arc(x * PXL + PXL / 2, y * PXL + PXL / 2, PXL * .42, 0, 7); m.fill(); } }
   const PAL = T5 ? ['#ffc24a', '#ff7a2f', '#2a1606'] : T4 ? ['#ff5a3c', '#ffcc33', '#2a0a08'] : T3 ? ['#ffd23f', '#3dff8a', '#06200f'] : T2 ? ['#3fe0cf', '#e8c36e', '#06201f'] : ['#d77dff', '#4fd6e0', '#1a0b2a'];
   const dtex = new THREE.CanvasTexture(big); dtex.colorSpace = THREE.SRGBColorSpace; dtex.anisotropy = 4;
@@ -4923,7 +4945,7 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
   // Laufende Anzeige: Punkte rollen hoch, Meldungen springen auf, kurze Meldungen groß
   let disp = 0, dispT = 0, msgLast = '', msgT0 = 0;
   drawDMD = () => {
-    const now = performance.now(), t = now / 1000, inv = dmdFlashT > 0 && Math.floor(now / 110) % 2 === 0;
+    const now = performance.now(), t = now / 1000, inv = !frameImg.ok && dmdFlashT > 0 && Math.floor(now / 110) % 2 === 0;
     const m = msgEl.textContent, page = Math.floor(now / 2600);
     { const dt = Math.min(.1, (now - dispT) / 1000); dispT = now; if (S.score < disp || S.over) disp = S.score; else if (disp < S.score) disp = Math.min(S.score, disp + Math.max(37, (S.score - disp) * dt * 7)); }
     if (m !== msgLast) { msgLast = m; msgT0 = now; }
@@ -4933,7 +4955,7 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
     const [C1, C2, C0] = PAL;
     lg.fillStyle = inv ? C1 : '#000'; lg.fillRect(0, 0, DW, DH); lg.textBaseline = 'middle';
     const A = inv ? '#000' : C1, B = inv ? '#000' : C2;
-    chase(t, B);
+    if (!frameImg.ok) chase(t, B);
     if (S.entry) {
       put('NEUER HIGHSCORE!', DW / 2, 22, MID, A); put(fmt(S.score), DW / 2, 54, BIG, B);
       put('TRAG DICH EIN', DW / 2, 88, SMALL, A);
@@ -4960,49 +4982,29 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
       else if (best > 0) { const x0 = 36, w = DW - 72; lg.fillStyle = B; lg.globalAlpha = .3; lg.fillRect(x0, 68, w, 2); lg.globalAlpha = 1; lg.fillRect(x0, 68, Math.round(w * disp / best), 2); }
       put(statusLine(), DW / 2, 88, SMALL, B, DW - 14);
     }
-    bg.imageSmoothingEnabled = false; bg.fillStyle = C0; bg.fillRect(0, 0, big.width, big.height);
-    bg.globalCompositeOperation = 'lighter'; bg.drawImage(lo, 0, 0, big.width, big.height);
-    bg.globalCompositeOperation = 'source-over'; bg.drawImage(mask, 0, 0);
-    bg.imageSmoothingEnabled = true; bg.globalAlpha = .35; bg.globalCompositeOperation = 'lighter'; bg.drawImage(lo, 0, 0, big.width, big.height);
+    if (frameImg.ok) bg.drawImage(frameImg, 0, 0, big.width, big.height); else { bg.fillStyle = C0; bg.fillRect(0, 0, big.width, big.height); }
+    bg.globalCompositeOperation = 'lighter';
+    if (frameImg.ok) { bg.globalAlpha = .05; bg.drawImage(mask, IX, IY); bg.globalAlpha = 1; }   // unbeleuchtete Punkte, ganz schwach
+    dg.globalCompositeOperation = 'source-over'; dg.imageSmoothingEnabled = false; dg.clearRect(0, 0, IW, IH); dg.drawImage(lo, 0, 0, IW, IH);
+    dg.globalCompositeOperation = 'destination-in'; dg.drawImage(mask, 0, 0);
+    bg.drawImage(dots, IX, IY);
+    bg.imageSmoothingEnabled = true; bg.globalAlpha = .35; bg.drawImage(lo, IX, IY, IW, IH);
     bg.globalAlpha = 1; bg.globalCompositeOperation = 'source-over';
     dtex.needsUpdate = true;
   };
   drawBackglass = () => { lastDmd = ''; };
   drawDMD();
   if (document.fonts) document.fonts.ready.then(() => { lastDmd = ''; drawDMD(); });
-  const screen = new THREE.Mesh(new THREE.PlaneGeometry(20.6, 11.6), new THREE.MeshBasicMaterial({ map: dtex, toneMapped: false, color: 0xf4f4f4 }));
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(22.3, 22.3 * 9 / 16), new THREE.MeshBasicMaterial({ map: dtex, toneMapped: false, color: 0xf4f4f4 }));
   const BB_UP = 2.4;   // Tafel höher über dem Spielfeld, damit Rampen die untere Zeile nicht verdecken
-  screen.position.set(0, 6.25 + BB_UP, -18.97); table.add(screen);   // Abstände zu Rahmen und Kopfteil groß genug, sonst flackert es (Tiefenkonflikt)
+  screen.position.set(0, 8.6, -18.97); table.add(screen);   // Abstände zu Rahmen und Kopfteil groß genug, sonst flackert es (Tiefenkonflikt)
   const frameArt = cabArt(1024, 707, 'frame', 71);
   const bezel = add3(new THREE.Mesh(new THREE.BoxGeometry(22.3, 14.7, .2), [darkMetal, darkMetal, darkMetal, darkMetal, artMat(frameArt, { emissive: 0xffffff, emissiveMap: frameArt, emissiveIntensity: .25 }), darkMetal]), false); bezel.position.set(0, 7.45, -19.1);
-  // schmaler Chromrahmen direkt um die Anzeige
-  for (const [w, h, x, y] of [[21, .2, 0, 14.55], [21, .2, 0, 2.75], [.2, 11.9, -10.4, 8.65], [.2, 11.9, 10.4, 8.65]]) { const f = add3(new THREE.Mesh(new THREE.BoxGeometry(w, h, .14), chrome), false); f.position.set(x, y, -18.92); }
-  // Lauflicht-Birnen um die Anzeige
-  { const pts = []; const step = .62;
-    for (let x = -10.4; x <= 10.41; x += step) pts.push([x, 14.85]);
-    for (let y = 14.85 - step; y >= 3.1; y -= step) pts.push([10.75, y]);
-    for (let y = 3.1; y <= 14.85 - step + .01; y += step) pts.push([-10.75, y]);
-    const bulbs = new THREE.InstancedMesh(new THREE.SphereGeometry(.13, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }), pts.length);
-    const m4 = new THREE.Matrix4(); pts.forEach(([x, y], i) => { m4.makeTranslation(x, y, -18.88); bulbs.setMatrixAt(i, m4); bulbs.setColorAt(i, new THREE.Color(0)); });
-    bulbs.userData.dyn = true; table.add(bulbs);
-    const ca = new THREE.Color(), cb = new THREE.Color(), ct = new THREE.Color();
-    globalThis.__bulbs = (now) => {
-      const L = LV(); ca.set(L.wall); cb.set(L.accent);
-      const fast = S.over ? 0 : S.multiball ? 3 : 1;
-      for (let i = 0; i < pts.length; i++) {
-        let v;
-        if (S.over) v = .25 + .25 * Math.sin(now / 700 + i * .3);
-        else { const ph = ((i - now / (fast > 1 ? 45 : 140)) % 4 + 4) % 4; v = ph < 1 ? 1.6 : .22; }
-        ct.copy(i % 2 ? ca : cb).multiplyScalar(v); bulbs.setColorAt(i, ct);
-      }
-      bulbs.instanceColor.needsUpdate = true;
-    };
-  }
 }
 
 // ---------- Piratenbucht: 3D-Modelle (Kenney Pirate Kit, CC0) aus modelle/piraten/ ----------
 // Jedes Modell wird einmal geladen und danach als Kopie eingesetzt (Bumper werden bei jedem Level neu gebaut)
-const PIR_BASE = (location.pathname.includes('/entwicklung/') ? '../' : '') + 'modelle/', pirCache = {}, PIR_ALL = [];   // PIR_ALL: alle Ladevorgänge, der Ladebildschirm wartet darauf   // Modelle ohne Ordner kommen aus piraten/
+const PIR_BASE = (location.pathname.includes('/entwicklung/') ? '../' : '') + 'modelle/', pirCache = {}, PIR_ALL = IMG_WAIT;   // PIR_ALL: alle Ladevorgänge, der Ladebildschirm wartet darauf   // Modelle ohne Ordner kommen aus piraten/
 let pirLoader = null;
 function pirModel(n) {
   if (!pirLoader) pirLoader = import('./vendor/three/addons/loaders/GLTFLoader.js').then(({ GLTFLoader }) => new GLTFLoader());
@@ -8081,7 +8083,7 @@ const bootDone = () => {
 };
 if (PIR_ALL.length) {
   const bar = document.querySelector('#loading .ld-bar i'), msg = $('ldMsg');
-  const tick = () => { const done = PIR_ALL.filter(q => q._ok).length; if (bar) { bar.style.animation = "none"; bar.style.transition = "width .3s ease"; bar.style.width = Math.round(15 + 85 * done / PIR_ALL.length) + '%'; } if (msg && !msg.textContent) msg.textContent = 'Lade 3D-Modelle …'; };
+  const tick = () => { const done = PIR_ALL.filter(q => q._ok).length; if (bar) { bar.style.animation = "none"; bar.style.transition = "width .3s ease"; bar.style.width = Math.round(15 + 85 * done / PIR_ALL.length) + '%'; } if (msg && !msg.textContent) msg.textContent = T8 ? 'Lade 3D-Modelle …' : 'Lade Bilder …'; };
   PIR_ALL.forEach(q => q.then(() => { q._ok = 1; tick(); }, () => { q._ok = 1; tick(); })); tick();
   const all = async () => { let n; do { n = PIR_ALL.length; await Promise.allSettled(PIR_ALL.slice()); await new Promise(r => setTimeout(r, 60)); } while (PIR_ALL.length !== n); };
   Promise.race([all(), new Promise(r => setTimeout(r, 15000))]).then(() => requestAnimationFrame(() => requestAnimationFrame(bootDone)));
