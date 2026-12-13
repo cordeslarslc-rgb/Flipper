@@ -18,7 +18,8 @@
 <link rel="icon" href="icon-192.png?v=2" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="icon-180.png?v=2">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preload" href="splash-tall.jpg" as="image" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
+<link rel="preload" href="splash-phone.jpg" as="image" media="(max-aspect-ratio: 3/5)" fetchpriority="high">
+<link rel="preload" href="splash-tall.jpg" as="image" media="(min-aspect-ratio: 3/5) and (max-aspect-ratio: 4/5)" fetchpriority="high">
 <link rel="preload" href="splash-square.jpg" as="image" media="(min-aspect-ratio: 4/5) and (max-aspect-ratio: 5/4)" fetchpriority="high">
 <link rel="preload" href="splash-wide.jpg" as="image" media="(min-aspect-ratio: 5/4)" fetchpriority="high">
 <link rel="preload" href="fonts/bungee-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -143,8 +144,9 @@ html:has(#loading:not(.out)), html:has(#loading:not(.out)) body { background: li
 #loading::before { content: ''; position: absolute; inset: 0; background: var(--spl) center / cover no-repeat; opacity: 0; transition: opacity .3s ease; }   /* Bild erst zeigen, wenn es geladen ist: kein schwarzer Zwischenschritt */
 #loading.ok::before { opacity: 1; } #loading.now::before { transition: none; }   /* ganzes Bild vorne, Ränder mit unscharfer Kopie gefüllt */
 @media (orientation: portrait) { #loading { --spl: url(splash-tall.jpg); } }
-@media (orientation: portrait) { #loading::before { background-position: 52% 50%; } }   /* Handy hoch: Bild füllt den ganzen Schirm, der Schriftzug bleibt ganz drauf */
-@media (max-aspect-ratio: 11/25) { #loading::before { background-size: 140vw auto; background-position: 52% 0; } #loading.ok { background: #05060d var(--spl) center / cover no-repeat; } #loading::before { -webkit-backdrop-filter: blur(22px) brightness(.55); backdrop-filter: blur(22px) brightness(.55); } }   /* nur extrem schmale Geräte: oben bündig, unten liegt der Ladebalken */
+@media (orientation: portrait) { #loading::before { background-position: 52% 50%; } }
+@media (max-aspect-ratio: 3/5) { #loading { --spl: url(splash-phone.jpg); } #loading::before { background-position: 50% 50%; } }   /* Handy hoch: eigenes, oben und unten verlängertes Bild – ganzes Motiv, keine Ränder */
+@media (max-aspect-ratio: 11/25) { #loading::before { background-size: 100% auto; } }   /* extrem schmal: ganze Breite, oben/unten Farbverlauf */   /* nur extrem schmale Geräte: oben bündig, unten liegt der Ladebalken */
 @media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 5/4) { #loading { --spl: url(splash-square.jpg); } }   /* fast quadratisch: eigenes Bild */
 #loading::after { content: ''; position: absolute; inset: auto 0 0; height: 32%; background: linear-gradient(transparent, rgba(0,0,0,.82)); }
 #loading .ld-in { position: absolute; z-index: 1; left: 0; right: 0; bottom: max(28px, 6vh); gap: 6px; }
@@ -905,7 +907,7 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
   </div>
   <div id="loading"><div class="ld-in"><span class="ld-logo" id="ldName"></span><span class="ld-tag">⚡ Kugelblitz</span><span class="ld-bar"><i></i></span><span class="ld-msg" id="ldMsg"></span></div></div>
   <script>(function () {   // Titelbild vorladen; erst wenn es da ist, sanft einblenden (aus dem Speicher: sofort)
-    var l = document.getElementById('loading'), a = innerWidth / Math.max(1, innerHeight), f = a < .8 ? 'splash-tall.jpg' : a <= 1.25 ? 'splash-square.jpg' : 'splash-wide.jpg';
+    var l = document.getElementById('loading'), a = innerWidth / Math.max(1, innerHeight), f = a <= .6 ? 'splash-phone.jpg' : a < .8 ? 'splash-tall.jpg' : a <= 1.25 ? 'splash-square.jpg' : 'splash-wide.jpg';
     var i = new Image(), ok = function () { l.classList.add('ok'); }; i.onload = i.onerror = ok; i.src = f; if (i.complete) l.classList.add('ok', 'now'); setTimeout(ok, 3000);
     try { var m = document.querySelector('meta[name=theme-color]'); if (m) { window.__themeC = m.content; m.content = '#143669'; } } catch (e) {}
   })();</script>
