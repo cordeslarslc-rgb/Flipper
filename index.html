@@ -908,7 +908,9 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
   <div id="loading"><div class="ld-in"><span class="ld-logo" id="ldName"></span><span class="ld-tag">⚡ Kugelblitz</span><span class="ld-bar"><i></i></span><span class="ld-msg" id="ldMsg"></span></div></div>
   <script>(function () {   // Titelbild vorladen; erst wenn es da ist, sanft einblenden (aus dem Speicher: sofort)
     var l = document.getElementById('loading'), a = innerWidth / Math.max(1, innerHeight), f = a <= .6 ? 'splash-phone.jpg' : a < .8 ? 'splash-tall.jpg' : a <= 1.25 ? 'splash-square.jpg' : 'splash-wide.jpg';
-    var i = new Image(), ok = function () { l.classList.add('ok'); }; i.onload = i.onerror = ok; i.src = f; if (i.complete) l.classList.add('ok', 'now'); setTimeout(ok, 3000);
+    var seen = false; try { seen = localStorage.getItem('kb-splash') === f; } catch (e) {}
+    if (seen) l.classList.add('ok', 'now');   // schon einmal geladen: sofort zeigen, kein Zwischenbild (Safari meldet gespeicherte Bilder erst verspätet als fertig)
+    var i = new Image(), ok = function () { l.classList.add('ok'); try { localStorage.setItem('kb-splash', f); } catch (e) {} }; i.onload = ok; i.onerror = function () { l.classList.add('ok'); }; i.src = f; if (i.complete) l.classList.add('ok', 'now'); setTimeout(function () { l.classList.add('ok'); }, 3000);
     try { var m = document.querySelector('meta[name=theme-color]'); if (m) { window.__themeC = m.content; m.content = '#143669'; } } catch (e) {}
   })();</script>
 </div>
