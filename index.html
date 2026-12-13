@@ -5430,7 +5430,7 @@ function buildCoasters() {
   });
   // (Holzwand links neben dem Fuß der Achterbahn entfernt)
   // Piratenschiff auf der Achterbahn: wartet am Start, fährt vor der Kugel her und rollt danach zurück
-  pirModel('ship-pirate-large').then(o => { const g = new THREE.Group(); o.scale.setScalar(.14); g.add(o); g.matrixAutoUpdate = false; table.add(g); COASTER.cart = g; }).catch(() => {});
+  // (kein mitfahrendes Schiffchen auf der Achterbahn)
 }
 function syncCoaster(dt) {
   const C = COASTER; if (!C.cart || !C.frames) return;
