@@ -4416,8 +4416,8 @@ const camera = new THREE.PerspectiveCamera(40, 1, 0.5, 300);   // nahe Ebene nic
 const pmrem = new THREE.PMREMGenerator(renderer);
 const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
-scene.add(new THREE.HemisphereLight(0xb8a8e0, 0x1a1028, 0.68));
-const key = new THREE.DirectionalLight(0xfff1dc, 1.95);
+scene.add(new THREE.HemisphereLight(0xb8a8e0, 0x2a2238, 0.78));
+const key = new THREE.DirectionalLight(0xfff1dc, 1.8);
 key.position.set(-8, 30, 8); key.castShadow = true;
 key.shadow.mapSize.set(2048, 2048);
 Object.assign(key.shadow.camera, { left: -16, right: 16, top: 24, bottom: -24, near: 1, far: 70 });
@@ -4435,11 +4435,11 @@ const BR = R / 20;
 const hex = c => '#' + c.toString(16).padStart(6, '0');
 const add3 = (m, cast = true, recv = false) => { m.castShadow = cast; m.receiveShadow = recv; table.add(m); return m; };
 
-const chrome = new THREE.MeshStandardMaterial({ color: 0xe6e2f0, metalness: 1, roughness: .18, envMap: envTex, envMapIntensity: 1 });
+const chrome = new THREE.MeshStandardMaterial({ color: 0xe6e2f0, metalness: 1, roughness: .18, envMap: envTex, envMapIntensity: .85 });
 const darkMetal = new THREE.MeshStandardMaterial({ color: 0x2c2240, metalness: .75, roughness: .35, envMap: envTex, envMapIntensity: .5 });
 const rubber = new THREE.MeshStandardMaterial({ color: 0x111014, roughness: .85 });
-const whiteRubber = new THREE.MeshStandardMaterial({ color: 0xf2eee8, roughness: .7 });
-const capMat = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: COL.amber, emissiveIntensity: 1.5 });
+const whiteRubber = new THREE.MeshStandardMaterial({ color: 0xdcd8d2, roughness: .75 });
+const capMat = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: COL.amber, emissiveIntensity: 1.2 });
 
 // ---------- Spielfeld-Grafik ----------
 function floorTexture() {
@@ -4702,13 +4702,16 @@ function floorTexture() {
   label('LEVEL ' + lvNum(), T8 ? 310 : T4 ? 236 : T5 ? 196 : T3 ? 250 : T7 ? 120 : 185, T8 ? 210 : T4 ? 150 : T5 ? 128 : T3 ? 252 : T7 ? 128 : 140, 10, 'rgba(243,233,255,.7)');
   for (let y = 300; y < 600; y += 40) { g.fillStyle = acc + '66'; g.beginPath(); g.moveTo(368, y); g.lineTo(375, y + 12); g.lineTo(361, y + 12); g.fill(); }
   if (!T8) { g.strokeStyle = wall + '88'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(28, 460); g.lineTo(28, 200); g.arc(200, 200, 172, Math.PI, 0); g.lineTo(372, 690); g.stroke(); }
+  { const lf = g.createLinearGradient(0, 0, 0, H); lf.addColorStop(0, 'rgb(22,20,30)'); lf.addColorStop(1, 'rgb(46,42,58)');   // dunkle Stellen sanft aufhellen (unten stärker), helle bleiben fast gleich
+    g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = lf; g.fillRect(0, 0, W, H); g.restore(); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
   return t;
 }
-const floorMat = new THREE.MeshStandardMaterial({ map: floorTexture(), roughness: .4, metalness: .05, envMap: envTex, envMapIntensity: .22 });   // weniger Spiegelung, sonst wirkt das Spielfeld von oben milchig
+const floorMat = new THREE.MeshStandardMaterial({ map: floorTexture(), roughness: .4, metalness: .05, envMap: envTex, envMapIntensity: .22 });
+floorMat.emissiveMap = floorMat.map; floorMat.emissive.set(0xffffff); floorMat.emissiveIntensity = .08;   // Spielfeld-Grafik leicht selbstleuchtend: untere, schattige Bereiche saufen nicht ab
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(20, 36), floorMat);
 floor.rotation.x = -Math.PI / 2; add3(floor, false, true);
-if (document.fonts) document.fonts.ready.then(() => { floorMat.map.dispose(); floorMat.map = floorTexture(); floorMat.needsUpdate = true; });
+if (document.fonts) document.fonts.ready.then(() => { floorMat.map.dispose(); floorMat.map = floorMat.emissiveMap = floorTexture(); floorMat.needsUpdate = true; });
 
 // ---------- Gehäuse ----------
 const cabMat = new THREE.MeshStandardMaterial({ color: 0x1c1030, roughness: .3, metalness: .35, envMap: envTex, envMapIntensity: .4 });
@@ -5270,7 +5273,7 @@ const kickLamp = insert(tri(.4, .45), lampMat(COL.teal), 32, 598), kickLamp2 = T
 const spinLamp = insert(tri(.4, .4), lampMat(COL.teal), 321, 312);
 
 // ---------- Flipper ----------
-const flipMat = new THREE.MeshStandardMaterial({ color: 0xfbf8ff, roughness: .25, metalness: 0, emissive: COL.teal, emissiveIntensity: .08 });
+const flipMat = new THREE.MeshStandardMaterial({ color: 0xe4e0ea, roughness: .34, metalness: 0, emissive: COL.teal, emissiveIntensity: .08 });
 const flipRubber = new THREE.MeshStandardMaterial({ color: COL.teal, roughness: .6 });
 const flipMeshes = flips.map(f => {
   const L = f.len / 20, r1 = 9 / 20, r2 = 5 / 20;
@@ -5565,7 +5568,7 @@ function buildTiefsee() {
   // Mittelmast der Spirale und zwei Stützen
   const cv = V(CORK.x, CORK.y);
   const mast = add3(new THREE.Mesh(new THREE.CylinderGeometry(.12, .16, 3.6, 16), chrome)); mast.position.set(cv.x, 1.8, cv.z);
-  const capM = add3(new THREE.Mesh(new THREE.SphereGeometry(.2, 16, 10), new THREE.MeshStandardMaterial({ color: 0x000000, emissive: COL.amber, emissiveIntensity: 1.5 })), false); capM.position.set(cv.x, 3.65, cv.z);
+  const capM = add3(new THREE.Mesh(new THREE.SphereGeometry(.2, 16, 10), new THREE.MeshStandardMaterial({ color: 0x000000, emissive: COL.amber, emissiveIntensity: 1.2 })), false); capM.position.set(cv.x, 3.65, cv.z);
   for (const t of [.2, .86]) { const p = rampCurve.getPointAt(t), h = p.y - BR; const post = add3(new THREE.Mesh(new THREE.CylinderGeometry(.07, .07, h, 10), chrome)); post.position.set(p.x, h / 2, p.z); }
 
   // Wal mit Maul über dem Loch
@@ -7761,7 +7764,7 @@ function applyLevel() {
   if (stage4) { stage4.drawDrum(); stage4.neonMat.emissive.set(L.accent); stage4.shellMat.color.set(L.bump); stage4.shellMat.emissive.set(L.bump); }
   if (jag3) jag3.recolor();
   if (fishFx) { fishFx.mat.color.set(L.wall); fishFx.mat.emissive.set(L.wall); } jellies.forEach(j => { j.mat.color.set(L.accent); j.mat.emissive.set(L.accent); });
-  floorMat.map.dispose(); floorMat.map = floorTexture(); floorMat.needsUpdate = true;
+  floorMat.map.dispose(); floorMat.map = floorMat.emissiveMap = floorTexture(); floorMat.needsUpdate = true;
   cabArts.forEach(t => t.userData.draw()); cabMat.color.set(mixHex(L.bg, 0x000000, .35));
   ledBase.set(L.accent); ledHot.set(L.wall); moth.draw(); moth.bodyMat.emissive.set(L.accent); moth.eyeMat.emissive.set(L.bump);
   flashers.forEach(fl => fl.mat.emissive.set(L.wall));
