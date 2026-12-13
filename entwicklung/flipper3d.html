@@ -5396,7 +5396,7 @@ if (TNF) {
   // D: Pfeile aus drei Winkeln auf dem Boden; sie laufen an, wenn dort gerade etwas zu holen ist
   const chev = (() => { const sh = new THREE.Shape(); sh.moveTo(-.55, -.18); sh.lineTo(0, .3); sh.lineTo(.55, -.18); sh.lineTo(.55, .06); sh.lineTo(0, .54); sh.lineTo(-.55, .06); sh.closePath(); return new THREE.ShapeGeometry(sh); })();
   const arrows = [
-    { x: 44, y: 322, to: [40, 268], on: () => modeIs('ramp') || LV().goal.key === 'ramps', col: 0x4fd6e0 },
+    { x: 71, y: 322, to: [60, 262], on: () => modeIs('ramp') || LV().goal.key === 'ramps', col: 0x4fd6e0 },
     { x: 268, y: 332, to: [312, 268], on: () => modeIs('spinner') || S.moonN === 1, col: 0xffb347 },
     { x: 185, y: 300, to: [185, 200], on: () => modeIs('bumper') || LV().goal.key === 'bumps', col: 0xff5d73 },
   ].map(a => {
@@ -7460,7 +7460,7 @@ function buildPirates() {   // Piratenbucht: echte 3D-Modelle (Kenney-Kits, CC0)
   return o;
 }
 const moth = T8 ? buildPirates() : T7 ? buildWildTop() : T6 ? buildBehemoth() : T5 ? buildStar() : T2 ? buildKraken() : T3 ? buildJagFigure() : T4 ? buildVolt() : (() => {
-  const grp = new THREE.Group(), home = V(185, 60, 2.9); grp.position.copy(home); grp.scale.setScalar(1.6); grp.rotation.x = .7; table.add(grp);
+  const grp = new THREE.Group(), home = V(185, 56, 3.9); grp.position.copy(home); grp.scale.setScalar(1.45); grp.rotation.x = .7; table.add(grp);
   const rod = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, 1.5, 10), satin); rod.rotation.x = Math.PI / 2; rod.position.set(0, -.12, -.85); grp.add(rod);
   const bodyMat = new THREE.MeshStandardMaterial({ color: 0x2a1a3e, roughness: .75, emissive: COL.teal, emissiveIntensity: .1 });
   const body = new THREE.Mesh(new THREE.CapsuleGeometry(.16, .8, 6, 14), bodyMat); body.rotation.x = Math.PI / 2; body.castShadow = true; grp.add(body);
@@ -7504,7 +7504,7 @@ function syncMoth(dt) {
   moth.kick = Math.max(0, moth.kick - dt * .5);
   const excite = Math.max(moth.kick, S.multiball ? .7 : 0, S.wizard ? 1 : 0);
   moth.phase += dt * (2.4 + excite * 10);
-  const amp = .22 + excite * .5, a = Math.sin(moth.phase) * amp + .12;
+  const amp = .22 + excite * .5, a = .2 + (Math.sin(moth.phase) * .5 + .5) * amp * 1.5;   // Flügel schlagen nur nach oben: nichts taucht in Rampe oder Röhre
   for (const w of moth.wings) w.pivot.rotation.z = w.sx * (a * (w.hind ? .8 : 1));
   moth.eyeMat.emissiveIntensity = 2.2 + excite * 4 + (excite > .5 && Math.floor(performance.now() / 120) % 2 ? 2 : 0);
   moth.fly += ((S.wizard ? 1 : 0) - moth.fly) * Math.min(1, dt * 1.5);
