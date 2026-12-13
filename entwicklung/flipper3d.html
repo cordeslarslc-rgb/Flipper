@@ -5481,9 +5481,8 @@ if (TNF) {
 if (T2) {
   const chev = (() => { const sh = new THREE.Shape(); sh.moveTo(-.55, -.18); sh.lineTo(0, .3); sh.lineTo(.55, -.18); sh.lineTo(.55, .06); sh.lineTo(0, .54); sh.lineTo(-.55, .06); sh.closePath(); return new THREE.ShapeGeometry(sh); })();
   const arrows = [
-    { x: 294, y: 376, to: [322, 300], on: () => modeIs('ramp') || LV().goal.key === 'ramps', col: 0x5ff2dc },
-    { x: 104, y: 322, to: [68, 262], on: () => LV().goal.key === 'mb' || S.extraLit, col: 0xffb347 },
-    { x: 236, y: 330, to: [208, 296], on: () => modeIs('spinner') || S.time < (S.rauschUntil || 0), col: 0xff6fa5 },
+    { x: 258, y: 314, to: [312, 262], on: () => modeIs('ramp') || LV().goal.key === 'ramps', col: 0x5ff2dc },
+    { x: 130, y: 300, to: [84, 262], on: () => LV().goal.key === 'mb' || S.extraLit, col: 0xffb347 },
   ].map(a => {
     const g = new THREE.Group(); g.position.copy(V(a.x, a.y, .03)); const dx = a.to[0] - a.x, dy = a.to[1] - a.y; g.rotation.y = Math.atan2(-dx, -dy); table.add(g);
     a.mats = [0, 1, 2].map(k => { const m = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: a.col, emissiveIntensity: .35, transparent: true, opacity: .95, depthWrite: false }); const c = new THREE.Mesh(chev, m); c.rotation.x = -Math.PI / 2; c.position.z = -k * .62; g.add(c); return m; });
@@ -5504,7 +5503,7 @@ if (T2) {
     if (H) { const v = V(H.x, H.y); shell.position.set(v.x, 0, v.z); shell.rotation.y = .4; lid.rotation.x = -(.75 + .15 * Math.sin(t * 2.4)); pearl.material.emissiveIntensity = .5 + .4 * Math.sin(t * 6);
       const left = Math.max(0, (H.until - S.time) / 10); ring.position.set(v.x, .03, v.z); ring.scale.setScalar(.7 + left * .7); ring.material.opacity = .4 + .4 * (Math.floor(t * 4) % 2); }
     for (const a of arrows) { const on = !S.over && a.on(); a.mats.forEach((m, k) => { m.emissiveIntensity = on ? (Math.floor(t * 6) % 3 === 2 - k ? 2.4 : .5) : .3; }); }
-    if (discMesh) { const m = discMesh.material[1], rausch = S.time < (S.rauschUntil || 0); m.emissiveIntensity += ((rausch ? .9 + .3 * Math.sin(t * 8) : .35) - m.emissiveIntensity) * Math.min(1, dt * 4); }
+    if (discMesh) { const m = discMesh.material[1], rausch = S.time < (S.rauschUntil || 0) || modeIs('spinner'); m.emissiveIntensity += ((rausch ? .9 + .3 * Math.sin(t * 8) : .35) - m.emissiveIntensity) * Math.min(1, dt * 4); }
   };
 }
 
