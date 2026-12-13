@@ -1050,6 +1050,7 @@ LANE_GATE.sw = 0;
 { seg(20, 420, 28, 430, { e: .3, h: .7 }); seg(356, 420, 349, 430, { e: .3, h: .7 }); }   // Ablenker unter den Buchstaben
 seg(41, 452, 44, 470); seg(44, 470, 44, 560); seg(44, 560, 121, 613);     // Trenner Outlane/Inlane + Inlane-Schräge
 seg(T2 ? 337 : 334, T2 ? 441 : 445, 326, 470); seg(326, 470, 326, 560); seg(326, 560, 249, 613);   // schräge Spitze lenkt in die Inlane
+if (T2) seg(349, 430, 337, 441, { e: .3, h: .7 });   // Tiefsee: die Lücke zwischen Ablenker und Spitze ist schmaler als die Kugel – schließen, sonst verkeilt sie sich dort
 const slings = [[[68, 450], [68, 530], [108, 556]], [[302, 450], [302, 530], [262, 556]]];
 const slingSegs = slings.map(([A, B, Cc]) => {
   const k = seg(A[0], A[1], Cc[0], Cc[1], { kick: 520, kind: 'sling', e: 0.3 });
@@ -1856,14 +1857,14 @@ function tsStep(h) {   // Tiefsee: ab und zu öffnet sich eine Muschel; 3 Perlen
   if (!S.launched || S.over || S.tilted) { S.pearl = null; return; }
   if ((S.bubSnd = (S.bubSnd || 3) - h) <= 0) { S.bubSnd = 2.5 + Math.random() * 4; bubbleSnd(); }
   const F = S.pearl;
-  if (!F) { if (S.time > (S.pearlNext || 0)) { if (!S.pearlNext) { S.pearlNext = S.time + 16; return; } const P = PEARL_SPOTS[Math.floor(Math.random() * PEARL_SPOTS.length)]; S.pearl = { x: P[0], y: P[1], until: S.time + 10 }; say('MUSCHEL OFFEN!', 1.4, true); tone(660, .12, 'sine', .03); tone(990, .1, 'sine', .025); } return; }
+  if (!F) { if (S.time > (S.pearlNext || 0)) { if (!S.pearlNext) { S.pearlNext = S.time + 16; return; } const P = PEARL_SPOTS[Math.floor(Math.random() * PEARL_SPOTS.length)]; S.pearl = { x: P[0], y: P[1], until: S.time + 10 }; say('MUSCHEL OFFEN!', 1.4, true); pearlBell(.5); } return; }
   if (S.time > F.until) { S.pearl = null; S.pearlNext = S.time + 20; say('Muschel zu', 1.2, true); return; }
   for (const b of balls) if (!b.hold && !(b.ramp >= 0) && !b.fun && Math.hypot(b.x - F.x, b.y - F.y) < 17) {
     G.pearls = (G.pearls || 0) + 1; S.pearlN = (S.pearlN || 0) + 1; const p = 5000; add(p); bonus(1500);
     popup(F.x, F.y, '+' + fmt(p * (S.wizard ? 3 : 1) * (S.time < (S.rauschUntil || 0) ? 2 : 1)), true, 1.3); FX.sparks(F.x, F.y, 0xffd6f0, 24); bubbleBurst(F.x, F.y, 14);
     S.pearl = null; S.pearlNext = S.time + 18;
-    if (S.pearlN >= 3) { S.pearlN = 0; S.rauschUntil = S.time + 20; say('TIEFENRAUSCH! PUNKTE ×2', 2.2); jingle([392, 523, 659, 784, 1047], 100); flash(0); flash(1); dmdFlash(2); if (whale) whale.puff = 1; whaleCall(); }
-    else { say('PERLE ' + S.pearlN + '/3', 1.4, true); jingle([1047, 1319, 1568], 70); }
+    pearlBell(1); if (S.pearlN >= 3) { S.pearlN = 0; S.rauschUntil = S.time + 20; say('TIEFENRAUSCH! PUNKTE ×2', 2.2); jingle([392, 523, 659, 784, 1047], 100); flash(0); flash(1); dmdFlash(2); if (whale) whale.puff = 1; whaleCall(); }
+    else say('PERLE ' + S.pearlN + '/3', 1.4, true);
     return;
   }
 }
@@ -1872,11 +1873,24 @@ function krakenGrab() {   // Tiefsee: K-R-A-K-E-N komplett – ein Tentakel pack
   const b = balls.find(b => onField(b) && !(b.z > .2) && b.y < 640 && !inLane(b));
   if (!b) return;
   b.hold = S.time + 2.3; b.grab = 1; b.vx = b.vy = 0; b.z = 0; b.vz = 0; S.grab = { b, t0: S.time, x: b.x, y: b.y };
-  say('DER KRAKE GREIFT ZU!', 1.6); voice('Der Krake greift zu!'); moth.kick = 1; tone(110, .5, 'sawtooth', .03); bubbleBurst(b.x, b.y, 10); FX.shake(.3);
+  say('DER KRAKE GREIFT ZU!', 1.6); voice('Der Krake greift zu!'); moth.kick = 1; krakenGrowl(); bubbleBurst(b.x, b.y, 10); FX.shake(.3);
 }
 function krakenThrow(b) {
   b.grab = 0; b.hold = 0; S.grab = null; b.x = DISC.x + (Math.random() - .5) * 8; b.y = DISC.y - 12; b.vx = (Math.random() - .5) * 60; b.vy = 40; b.z = 2.2; b.vz = -1; b.noSaucer = S.time + 1;
   const j = 25000; add(j); stat('jackpots'); dmdFlash(1.5); FX.moth(1); say('KRAKEN-GRIFF! ' + fmt(j * (S.wizard ? 3 : 1)), 2.2); jingle([392, 523, 659, 784, 1047], 80); FX.shake(.4); bubbleBurst(DISC.x, DISC.y, 16);
+}
+function pearlBell(v = 1) {   // glockenhelles Klingen: unharmonische Teiltöne, lang ausklingend
+  const a = audio(); if (!a) return; const t = a.currentTime;
+  for (const [f, g0, d] of [[1568, .05, 1.4], [1568 * 2.76, .022, .8], [1568 * 5.4, .012, .45], [2093, .03, 1.1]]) { const o = a.createOscillator(), g = a.createGain(); o.type = 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(g0 * v, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(master); o.start(t); o.stop(t + d + .02); }
+}
+function krakenGrowl() {   // tiefes Grollen, wenn der Krake zupackt
+  const a = audio(); if (!a) return; const t = a.currentTime;
+  const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(260, t); lp.frequency.linearRampToValueAtTime(520, t + .4); lp.frequency.linearRampToValueAtTime(200, t + 1.3);
+  const g = a.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16, t + .12); g.gain.setValueAtTime(.16, t + .7); g.gain.exponentialRampToValueAtTime(.0001, t + 1.4); lp.connect(g).connect(master);
+  const lfo = a.createOscillator(), lg = a.createGain(); lfo.frequency.value = 9; lg.gain.value = 6; lfo.connect(lg); lfo.start(t); lfo.stop(t + 1.45);
+  for (const f of [52, 55.5, 78]) { const o = a.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * .8, t + 1.3); lg.connect(o.frequency); o.connect(lp); o.start(t); o.stop(t + 1.45); }
+  noise(1.1, 140, .7, .1);
 }
 function bubbleSnd(n = 1 + Math.floor(Math.random() * 3)) {   // leises Blubbern unter Wasser
   const a = audio(); if (!a) return;
@@ -5272,6 +5286,22 @@ function buildBumper(b) {
       const a2 = new THREE.Mesh(new THREE.CapsuleGeometry(r * .16, r * .55, 4, 8), cm); a2.position.set(sx * r * 1.3, .8 + (sx > 0 ? .1 : 0), 0); a2.castShadow = true; grp.add(a2); } }
   const top = new THREE.Mesh(new THREE.CircleGeometry(r * .92, 40), new THREE.MeshStandardMaterial({ map: capTexture(), emissive: 0xffffff, emissiveMap: capTexture(), emissiveIntensity: .35, roughness: .35 }));
   top.rotation.x = -Math.PI / 2; top.position.y = .082; cap.add(top);
+  let anem = null;
+  if (T2) {   // Tiefsee: Seeanemone statt Glaskappe – Fuß, Mundscheibe und ein Kranz aus Tentakeln, die bei Treffern zusammenzucken
+    grp.children.forEach((m, k) => { if (k === 2 || k === 3) m.visible = false; }); cap.visible = false;
+    const body = new THREE.MeshStandardMaterial({ color: COL.coral, emissive: COL.coral, emissiveIntensity: .3, roughness: .55 });
+    const col = new THREE.Mesh(new THREE.CylinderGeometry(r * .74, r * .6, .62, 28), body); col.position.y = .58; col.castShadow = true; grp.add(col);
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(r * .9, r * .76, .14, 28), body); disc.position.y = .94; disc.castShadow = true; grp.add(disc);
+    const mouthM = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xfff0a0, emissiveIntensity: 1.2 });
+    const mouth = new THREE.Mesh(new THREE.CircleGeometry(r * .3, 20), mouthM); mouth.rotation.x = -Math.PI / 2; mouth.position.y = 1.015; grp.add(mouth);
+    const tenM = new THREE.MeshStandardMaterial({ color: new THREE.Color(COL.coral).lerp(new THREE.Color(0xffffff), .3), emissive: COL.coral, emissiveIntensity: .45, roughness: .5 });
+    const tipM = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff4c0, emissiveIntensity: 1.3 });
+    const NA = 26, armG = new THREE.CylinderGeometry(.035, .075, .62, 6); armG.translate(0, .31, 0);
+    const armI = new THREE.InstancedMesh(armG, tenM, NA), tipI = new THREE.InstancedMesh(new THREE.SphereGeometry(.07, 8, 6), tipM, NA);
+    armI.castShadow = true; armI.userData.dyn = tipI.userData.dyn = true; armI.frustumCulled = tipI.frustumCulled = false; grp.add(armI, tipI);
+    const base = [...Array(NA)].map((_, k) => { const inner = k >= 16, n = inner ? 10 : 16, j = inner ? k - 16 : k; return { a: j / n * Math.PI * 2 + (inner ? .3 : 0), rr: r * (inner ? .42 : .78), tilt: inner ? .35 : .95, len: inner ? .8 : 1 }; });
+    anem = { armI, tipI, base, mouthM };
+  }
   let bush = null;
   if (T7) { bush = new THREE.Group(); grp.add(bush); const bm = [0x3a9a3a, 0x4ab84a, 0x2f8a34].map(c => new THREE.MeshStandardMaterial({ color: c, roughness: .8, emissive: 0x0a3a08, emissiveIntensity: .3 }));
     for (let k = 0; k < 9; k++) { const a = k / 9 * Math.PI * 2, rr = r * (1.05 + (k % 2) * .25); const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r * (.42 + (k % 3) * .08), 1), bm[k % 3]); m.position.set(Math.cos(a) * rr, .32 + (k % 3) * .12, Math.sin(a) * rr); m.castShadow = true; bush.add(m); }
@@ -5283,7 +5313,7 @@ function buildBumper(b) {
     pirPut('barrel', cap, 0, -.95, 0, r * .95 / .67, b.x * .1, r * .72 / .67);
   }
   table.add(grp);
-  return { grp, ringMat, capM, cap, ring, bush };
+  return { grp, ringMat, capM, cap, ring, bush, anem };
 }
 
 // ---------- Fallziele ----------
@@ -5383,7 +5413,7 @@ const rampLamp = T2 ? insert(tri(.45, .4), lampMat(COL.teal), 92, 285) : insert(
 if (TNF) { allLamps.splice(allLamps.indexOf(rampLamp), 1); table.remove(rampLamp); }   // Nachtfalter: der große Lichtpfeil zeigt die Rampe
 const saveLamp = insert(new THREE.CircleGeometry(.5, 32), lampMat(COL.teal), 185, 655);
 const modeLamps = [0, 1, 2, 3].map(i => insert(new THREE.CircleGeometry(.3, 24), lampMat(COL.coral), ...(T4 ? MODE_POS(i) : [146 + i * 26, 336])));
-const modeIcons = !T2 ? [] : modeLamps.map((m, i) => { m.scale.setScalar(1.3);   // Tiefsee: Symbole über den Modus-Lampen – Blasen, Korkenzieher, Strudel, Krake
+const modeIcons = !T2 ? [] : modeLamps.map((m, i) => { m.scale.setScalar(1.7);   // Tiefsee: Symbole über den Modus-Lampen – Blasen, Korkenzieher, Strudel, Krake
   const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
   g.lineCap = g.lineJoin = 'round'; g.translate(32, 32); g.scale(4, 4);
   for (const pass of [0, 1]) { g.strokeStyle = pass ? '#fff' : 'rgba(10,4,20,.9)'; g.lineWidth = pass ? 1.6 : 3.2; g.beginPath();
@@ -5393,7 +5423,7 @@ const modeIcons = !T2 ? [] : modeLamps.map((m, i) => { m.scale.setScalar(1.3);  
     else { g.moveTo(3.4, -2); g.arc(0, -2, 3.4, 0, Math.PI, true); g.closePath(); for (let k = 0; k < 4; k++) { const x0 = -2.7 + k * 1.8, sd = k < 2 ? -1 : 1; g.moveTo(x0, -1.6); g.quadraticCurveTo(x0 + sd * 2.2, 1.2, x0 + sd * 1.2, 4.6); } }
     g.stroke(); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
-  const o = new THREE.Mesh(new THREE.PlaneGeometry(.78, .78), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false, opacity: .6 }));
+  const o = new THREE.Mesh(new THREE.PlaneGeometry(1.02, 1.02), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false, opacity: .6 }));
   o.rotation.x = -Math.PI / 2; o.position.copy(m.position); o.position.y = .02; o.userData.dyn = true; table.add(o); return o;
 });
 const lockLamp = insert(new THREE.CircleGeometry(.26, 24), lampMat(COL.teal), ...LOCK_POS); if (T7) lockLamp.visible = false;
@@ -5574,7 +5604,7 @@ if (T2) {
     return { arms, tm, ph: i * 2.1 };
   });
   const coralM = new THREE.MeshStandardMaterial({ color: 0xff8a5c, emissive: 0xff5a3a, emissiveIntensity: .35, roughness: .6 }), up3 = new THREE.Vector3(0, 1, 0), zA = new THREE.Vector3(0, 0, 1);
-  for (const [x, y, sc] of [[112, 700, 1.4], [258, 700, 1.25]]) {
+  for (const [x, y, sc] of [[106, 684, 2], [264, 684, 1.8]]) {
     const g = new THREE.Group(), v = V(x, y); g.position.set(v.x, 0, v.z); g.scale.setScalar(sc); g.rotation.y = x; table.add(g);
     const br = (p, dir, len, rad, d) => { const e = p.clone().addScaledVector(dir, len), m = new THREE.Mesh(new THREE.CylinderGeometry(rad * .75, rad, len, 6), coralM); m.position.copy(p).lerp(e, .5); m.quaternion.setFromUnitVectors(up3, dir); g.add(m);
       if (d < 3) for (const s2 of [-1, 1]) { const nd = dir.clone().applyAxisAngle(zA, s2 * .55).applyAxisAngle(up3, d * 1.1 + .4); br(e, nd.normalize(), len * .74, rad * .74, d + 1); }
@@ -5582,11 +5612,22 @@ if (T2) {
     br(new THREE.Vector3(), up3.clone(), .36, .075, 0); mergeChildren(g);
   }
   const star = new THREE.Shape(); for (let k = 0; k <= 10; k++) { const a = k / 10 * Math.PI * 2 - Math.PI / 2, rr = k % 2 ? .13 : .34; k ? star.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : star.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); }
-  const starGeo = new THREE.ExtrudeGeometry(star, { depth: .03, bevelEnabled: true, bevelSize: .04, bevelThickness: .03, bevelSegments: 2 }); starGeo.rotateX(-Math.PI / 2); starGeo.scale(1.5, 1.5, 1.5);
-  for (const [x, y, rot, c] of [[50, 694, .4, 0xff9a4a], [322, 690, 1.3, 0xffc04a]]) { const m = new THREE.Mesh(starGeo, new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: .25, roughness: .7 })); m.position.copy(V(x, y, .02)); m.rotation.y = rot; table.add(m); }
-  // Kraken-Griff: ein Tentakel aus Kugelgliedern
-  const NT = 40, tentM = new THREE.MeshStandardMaterial({ color: 0xd37ab0, roughness: .4, emissive: 0xb04a90, emissiveIntensity: .45 });
-  const tent = new THREE.InstancedMesh(new THREE.SphereGeometry(.3, 12, 8), tentM, NT); tent.visible = false; tent.frustumCulled = false; tent.castShadow = true; table.add(tent);
+  const starGeo = new THREE.ExtrudeGeometry(star, { depth: .03, bevelEnabled: true, bevelSize: .04, bevelThickness: .03, bevelSegments: 2 }); starGeo.rotateX(-Math.PI / 2); starGeo.scale(2, 1.5, 2);
+  for (const [x, y, rot, c] of [[130, 674, .4, 0xff9a4a], [240, 676, 1.3, 0xffc04a]]) { const m = new THREE.Mesh(starGeo, new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: .25, roughness: .7 })); m.position.copy(V(x, y, .02)); m.rotation.y = rot; table.add(m); }
+  // Lichtspiel: wellige Sonnenlicht-Muster wandern langsam über das Spielfeld
+  const caus = (() => { const N = 256, c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d'), im = g.createImageData(N, N), TAU = Math.PI * 2;
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const u = x / N * TAU, v = y / N * TAU;
+      const a = 1 - Math.abs(Math.sin(3 * u + 1.4 * Math.sin(2 * v + .9 * Math.sin(4 * u)))), b = 1 - Math.abs(Math.sin(3 * v + 1.3 * Math.sin(2 * u + .8 * Math.sin(3 * v))));
+      const k = Math.min(1, Math.pow(a, 7) + Math.pow(b, 7)) * 255, o = (y * N + x) * 4; im.data[o] = im.data[o + 1] = im.data[o + 2] = k; im.data[o + 3] = 255; }
+    g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })();
+  const causPl = [[.11, 0x9fefff, 2.6, 4.6], [.08, 0x7fd8ff, 1.9, 3.4]].map(([op, col, rx, ry], k) => { const tx = caus.clone(); tx.repeat.set(rx, ry); tx.needsUpdate = true;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(W / 20, H / 20), new THREE.MeshBasicMaterial({ map: tx, color: col, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+    m.rotation.x = -Math.PI / 2; m.position.copy(V(W / 2, H / 2, .026 + k * .002)); m.renderOrder = 1; m.userData.dyn = true; table.add(m); return tx; });
+  // Kraken-Griff: ein Tentakel aus Kugelgliedern, schlängelt sich seitlich heran und wickelt sich um die Kugel
+  const NT = 46, NC = 9, NS = 20, tentM = new THREE.MeshStandardMaterial({ color: 0xd37ab0, roughness: .4, emissive: 0xb04a90, emissiveIntensity: .45 });
+  const tent = new THREE.InstancedMesh(new THREE.SphereGeometry(.3, 12, 8), tentM, NT + NC); tent.visible = false;
+  const suck = new THREE.InstancedMesh(new THREE.SphereGeometry(.09, 8, 6), new THREE.MeshStandardMaterial({ color: 0xffe0f0, roughness: .5, emissive: 0xff9ad0, emissiveIntensity: .3 }), NS); suck.visible = false; suck.frustumCulled = false; table.add(suck);
+  const g1 = new THREE.Vector3(), g2 = new THREE.Vector3(), gt = new THREE.Vector3(); tent.frustumCulled = false; tent.castShadow = true; table.add(tent);
   const gm = new THREE.Matrix4(), gq = new THREE.Quaternion(), gs = new THREE.Vector3(), gp = new THREE.Vector3(), gc = new THREE.Vector3(), gb = new THREE.Vector3();
   // Tiefenmesser auf der linken Seitenwand: füllt sich mit der Tauchtiefe bis zum Kraken
   const GY0 = 300, GY1 = 560, GL = (GY1 - GY0) / 20, gauge = new THREE.Group(); gauge.position.copy(V(19, (GY0 + GY1) / 2, 1.5)); table.add(gauge);
@@ -5603,13 +5644,22 @@ if (T2) {
       const left = Math.max(0, (H.until - S.time) / 10); ring.position.set(v.x, .03, v.z); ring.scale.setScalar(.7 + left * .7); ring.material.opacity = .4 + .4 * (Math.floor(t * 4) % 2); }
     for (const a of arrows) { const on = !S.over && a.on(); a.mats.forEach((m, k) => { m.emissiveIntensity = on ? (Math.floor(t * 6) % 3 === 2 - k ? 2.4 : .5) : .3; }); }
     for (const A of anem) A.arms.forEach(p => p.rotation.set(0, -p.userData.a, -(p.userData.tilt + .14 * Math.sin(t * 1.5 + p.userData.a * 2 + A.ph))));
-    const G2 = S.grab; tent.visible = !!G2; grabBall = null;
+    for (const [k, tx] of causPl.entries()) { tx.offset.x = Math.sin(t * .05 + k * 2) * .6 + t * (k ? -.011 : .008); tx.offset.y = t * (k ? .014 : -.01); }
+    const G2 = S.grab; tent.visible = suck.visible = !!G2; grabBall = null;
     if (G2) { const u = S.time - G2.t0, b0 = V(G2.x, G2.y, BR), hov = V(DISC.x, DISC.y - 12, BR + 2.2);
       if (u < .55) gb.copy(b0); else { const k = Math.min(1, (u - .55) / 1.1), e = k * k * (3 - 2 * k); gb.copy(b0).lerp(hov, e); gb.y += Math.sin(e * Math.PI) * 1.4; if (k >= 1) gb.x += Math.sin(t * 28) * .05; }
-      grabBall = gb; const top = gp.copy(moth.grp.position); top.y -= .5; top.z += .9; const reach = Math.min(1, u / .55);
-      gc.copy(top).lerp(gb, .5); gc.y += 2.2;
-      for (let i = 0; i < NT; i++) { const s = i / (NT - 1) * reach, a = 1 - s; gs.set(a * a * top.x + 2 * a * s * gc.x + s * s * gb.x, a * a * top.y + 2 * a * s * gc.y + s * s * gb.y + Math.sin(t * 9 + i * .7) * .06, a * a * top.z + 2 * a * s * gc.z + s * s * gb.z);
-        gm.compose(gs, gq, tmpP.setScalar(1.25 - s * .65)); tent.setMatrixAt(i, gm); }
+      grabBall = gb; const top = gp.copy(moth.grp.position); top.y -= .5; top.z += .9; const reach = Math.min(1, u / .55), side = G2.x < 185 ? -1 : 1;
+      g1.copy(top); g1.x += side * 4.5; g1.y += 1.2; g1.z += 2.5; g2.copy(gb); g2.x += side * 2.2; g2.y += 2.4; g2.z -= 1.2;   // seitlicher Bogen statt gerader Linie
+      let sk = 0;
+      for (let i = 0; i < NT; i++) { const s = i / (NT - 1) * reach, a = 1 - s, w = .35 * Math.sin(t * 7 - s * 11) * s * a * 4;
+        gs.set(a * a * a * top.x + 3 * a * a * s * g1.x + 3 * a * s * s * g2.x + s * s * s * gb.x, a * a * a * top.y + 3 * a * a * s * g1.y + 3 * a * s * s * g2.y + s * s * s * gb.y, a * a * a * top.z + 3 * a * a * s * g1.z + 3 * a * s * s * g2.z + s * s * s * gb.z);
+        gs.x += w * .7; gs.z += w * .5 * side;
+        const sc = 1.25 - s * .7; gm.compose(gs, gq, tmpP.setScalar(sc)); tent.setMatrixAt(i, gm);
+        if (i % 2 && sk < NS) { gt.copy(gs); gt.y -= .26 * sc; gm.compose(gt, gq, tmpP.setScalar(sc)); suck.setMatrixAt(sk++, gm); } }
+      for (; sk < NS; sk++) { gm.compose(gb, gq, tmpP.setScalar(.001)); suck.setMatrixAt(sk, gm); }
+      for (let i = 0; i < NC; i++) { const th = i / NC * Math.PI * 1.7 + t * 2, on = reach >= 1 ? 1 : .001;   // Spitze wickelt sich um die Kugel
+        gs.set(gb.x + Math.cos(th) * .48, gb.y + .1 - i * .03, gb.z + Math.sin(th) * .48); gm.compose(gs, gq, tmpP.setScalar(.55 * on)); tent.setMatrixAt(NT + i, gm); }
+      suck.instanceMatrix.needsUpdate = true;
       tent.instanceMatrix.needsUpdate = true; moth.kick = Math.max(moth.kick, .6); }
     const dep = Math.min(1, (S.depth || 0) / 1600); dShow += (dep - dShow) * Math.min(1, dt * 3); fill.scale.y = Math.max(.001, dShow * GL);
     if (dShow < .5) dCol.copy(dA).lerp(dB, dShow * 2); else dCol.copy(dB).lerp(dC, dShow * 2 - 1); fillM.emissive.copy(dCol); fillM.emissiveIntensity = 1.3 + (S.krakenMB ? .8 * Math.sin(t * 10) : 0);
@@ -7931,6 +7981,11 @@ function sync(dt) {
     fx.ringMat.emissiveIntensity = 1.2 + b.flash * 4; fx.capM.emissiveIntensity = .55 + b.flash * 4;
     if (b.flash > flashLight.intensity / 30) { flashLight.position.set(bx, 1.6, bz); flashLight.color.set(COL.coral); } fx.cap.position.y = 1.08 - b.flash * .2; fx.ring.position.y = .5 - b.flash * .25;
     flashLight.intensity = Math.max(flashLight.intensity, b.flash * 30);
+    if (fx.anem) { const A = fx.anem, c = b.flash; A.mouthM.emissiveIntensity = 1.2 + c * 4;
+      for (let k = 0; k < A.base.length; k++) { const B = A.base[k], tl = B.tilt * (1 - c * .8) + .12 * Math.sin(now / 650 + B.a * 3 + i), sy = B.len * (1 - c * .4);
+        tmpE.set(0, -B.a, -tl); tmpQ.setFromEuler(tmpE); tmpP.set(Math.cos(B.a) * B.rr, 1, Math.sin(B.a) * B.rr); tmpS.set(1, sy, 1); tmpM.compose(tmpP, tmpQ, tmpS); A.armI.setMatrixAt(k, tmpM);
+        const L = .62 * sy; tmpP.x += Math.sin(tl) * Math.cos(B.a) * L; tmpP.y += Math.cos(tl) * L; tmpP.z += Math.sin(tl) * Math.sin(B.a) * L; tmpS.set(1, 1, 1); tmpM.compose(tmpP, tmpQ, tmpS); A.tipI.setMatrixAt(k, tmpM); }
+      A.armI.instanceMatrix.needsUpdate = A.tipI.instanceMatrix.needsUpdate = true; }
     if (fx.bush) { fx.bush.rotation.z = Math.sin(now / 30) * b.flash * .18; fx.bush.rotation.x = Math.cos(now / 37) * b.flash * .18; fx.bush.scale.setScalar(1 + b.flash * .12); }
     b.flash = Math.max(0, b.flash - dt * 5);
   });
