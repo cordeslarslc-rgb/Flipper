@@ -934,7 +934,7 @@ const $ = id => document.getElementById(id);
 // Zwei Tische: Nachtfalter (Original) und Tiefsee (gespiegelte Bahnen, eigene Welt). Wahl bleibt im Browser gespeichert.
 const TABLE_ID = (() => { try { return ['nachtfalter', 'tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang', 'piratenbucht'].includes(localStorage.getItem('flipper-table')) ? localStorage.getItem('flipper-table') : 'piratenbucht'; } catch (e) { return 'piratenbucht'; } })();
 document.documentElement.dataset.table = TABLE_ID;
-const T2 = TABLE_ID === 'tiefsee', T3 = TABLE_ID === 'jaguar', T4 = TABLE_ID === 'buehnenbrand', T5 = TABLE_ID === 'goldrausch', T6 = TABLE_ID === 'behemoth', T7 = TABLE_ID === 'wildfang', T8 = TABLE_ID === 'piratenbucht', TN = T6 || T7, TK = T4 || T5, T1 = !T2 && !T3 && !TK;
+const T2 = TABLE_ID === 'tiefsee', T3 = TABLE_ID === 'jaguar', T4 = TABLE_ID === 'buehnenbrand', T5 = TABLE_ID === 'goldrausch', T6 = TABLE_ID === 'behemoth', T7 = TABLE_ID === 'wildfang', T8 = TABLE_ID === 'piratenbucht', TN = T6 || T7, TK = T4 || T5, T1 = !T2 && !T3 && !TK, TNF = T1 && !TN && !T8;
 const TNAME = T8 ? 'Piratenbucht' : T7 ? 'Wildfang' : T6 ? 'Monsterstadt' : T5 ? 'Goldrausch' : T2 ? 'Tiefsee' : T3 ? 'Jaguar' : T4 ? 'Bühnenbrand' : 'Nachtfalter';
 const WIZ = T8 ? 'Schatzinsel' : T7 ? 'Meister-Arena' : T6 ? 'Endkampf' : T5 ? 'High Noon' : T2 ? 'Leviathan' : T3 ? 'Goldener Tempel' : T4 ? 'Stadion-Finale' : 'Mondnacht';
 const FUNNEL = T8 ? 'Inselbahn' : T7 ? 'Fangkapsel' : T6 ? 'Wolkenkratzer' : T5 ? 'Goldmine' : T2 ? 'Wal' : T3 ? 'Jaguar-Maul' : T4 ? 'Kiste' : 'Trichter', FUNNEL_ACC = T8 ? 'die Inselbahn' : T7 ? 'die Fangkapsel' : T6 ? 'den Wolkenkratzer' : T5 ? 'die Goldmine' : T2 ? 'den Wal' : T3 ? 'das Jaguar-Maul' : T4 ? 'die Kiste' : 'den Trichter';
@@ -1199,15 +1199,15 @@ const LEVELS = T8 ? [
     bumpers: [[115, 170, 18, 12, 0, 1.6], [255, 165, 18, 12, 0, 1.4], [185, 178, 16, 28, 0, 1.1], [185, 132, 11]], goal: { key: 'ramps', n: 4, text: 'Korkenzieher' }, aurora: true },
 ] : [
   { name: 'Dämmerung', wall: 0xffb347, accent: 0x4fd6e0, bump: 0xff5d73, floor: ['#311a52', '#22123c', '#160b26'], bg: 0x0f0819,
-    bumpers: [[132, 205, 22], [238, 205, 22], [185, 285, 22]], goal: { key: 'ramps', n: 2, text: 'Rampen' } },
+    bumpers: [[185, 145, 20], [135, 198, 20], [235, 198, 20]], goal: { key: 'ramps', n: 2, text: 'Rampen' } },
   { name: 'Mitternacht', wall: 0xb388ff, accent: 0xff4fd8, bump: 0xffd166, floor: ['#1c1254', '#110a36', '#07041c'], bg: 0x07051a,
-    bumpers: [[132, 205, 22], [238, 205, 22], [185, 285, 22], [185, 150, 16]], goal: { key: 'mb', n: 1, text: 'Multiball' } },
+    bumpers: [[185, 145, 20], [135, 198, 20], [235, 198, 20], [100, 140, 15]], goal: { key: 'mb', n: 1, text: 'Multiball' } },
   { name: 'Sturm', wall: 0x6ec8ff, accent: 0xa98aff, bump: 0x3d7bff, floor: ['#0f2c47', '#0a1d31', '#04101c'], bg: 0x040c16,
-    bumpers: [[132, 205, 22, 25, 0, 1.3], [238, 205, 22, 25, 0, 1.1], [185, 285, 22, 50, 0, 0.9]], goal: { key: 'bumps', n: 25, text: 'Bumper' } },
+    bumpers: [[135, 198, 20, 14, 0, 1.3], [235, 198, 20, 14, 0, 1.1], [185, 150, 20, 20, 0, 0.9]], goal: { key: 'bumps', n: 25, text: 'Bumper' } },
   { name: 'Glühwürmchen', wall: 0xb6ff5c, accent: 0xffe14d, bump: 0xff9f1c, floor: ['#133522', '#0b2015', '#05100a'], bg: 0x050f09,
-    bumpers: [[118, 210, 18], [252, 210, 18], [185, 168, 18], [185, 290, 18, 0, 18, 1.5]], goal: { key: 'falter', n: 1, text: 'F-A-L-T-E-R' } },
+    bumpers: [[128, 192, 18], [242, 192, 18], [185, 146, 18], [100, 140, 15, 0, 14, 1.5]], goal: { key: 'falter', n: 1, text: 'F-A-L-T-E-R' } },
   { name: 'Polarlicht', wall: 0x5cffc8, accent: 0xc77dff, bump: 0xff5d8f, floor: ['#0a2635', '#15123d', '#0a0618'], bg: 0x070512,
-    bumpers: [[122, 200, 18, 14, 0, 1.6], [248, 200, 18, 14, 0, 1.4], [185, 150, 16, 30, 0, 1.1], [150, 290, 18], [220, 290, 18]], goal: { key: 'ramps', n: 4, text: 'Rampen' }, aurora: true },
+    bumpers: [[130, 196, 18, 12, 0, 1.6], [240, 196, 18, 12, 0, 1.4], [185, 148, 16, 20, 0, 1.1], [100, 140, 14], [185, 240, 13]], goal: { key: 'ramps', n: 4, text: 'Rampen' }, aurora: true },
 ];
 const MODES = T8 ? [
   { name: 'Breitseite', key: 'bumper', text: 'Fässer 1.000' },
@@ -1793,6 +1793,14 @@ function hitTarget(s, x, y) {
   if (S.multiball) { S.superLit = true; say('SUPER-JACKPOT LEUCHTET', 2, true); jingle([660, 990]); later(.9, resetTargets); }
   else if (!S.lockLit) { S.lockLit = true; say('LOCK LEUCHTET', 2, true); voice('Lock leuchtet'); jingle([523, 784]); }
   else later(.9, resetTargets);
+}
+// Nachtfalter: zwei Flügel-Ziele über den Schleudern; beide leuchten → Flügelschlag-Bonus
+const WINGS = TNF ? [seg(78, 402, 98, 420, { kind: 'wing', e: .4 }), seg(292, 402, 272, 420, { kind: 'wing', e: .4 })] : [];
+function wingHit(s, x, y) {
+  FX.sparks(x, y, COL.coral, 12);
+  if (!s.lit) { s.lit = 1; add(750); bonus(250); popup(x, y, 'FLÜGEL', true, 1); SFX.standup(); tone(880, .08, 'triangle', .03); }
+  else { add(250); tone(660, .05, 'triangle', .02); }
+  if (WINGS.every(w => w.lit)) { WINGS.forEach(w => { w.lit = 0; }); add(5000); bonus(1000); say('FLÜGELSCHLAG +5.000', 1.6, true); jingle([659, 784, 988], 80); }
 }
 function hitStandup(s, x, y) {
   const i = s.id;
@@ -2623,6 +2631,7 @@ function collideSeg(b, s) {
     if (s.kind === 'bandit' && -vn > 60) { const was = S.duel && S.duel.ph === 1; banditHit(cx, cy); if (was) trick('BANDIT'); }
     if (s.kind === 'drum' && -vn > 90 && S.time - (s.last || -9) > .3) { s.last = S.time; drumHit(cx, cy); }
     if (s.kind === 'standup' && -vn > 90 && S.time - (s.last || -9) > .4) { s.last = S.time; s.flash = 1; hitStandup(s, cx, cy); }
+    if (s.kind === 'wing' && -vn > 90 && S.time - (s.last || -9) > .4) { s.last = S.time; s.flash = 1; wingHit(s, cx, cy); }
     if (s.kind === 'temple' && -vn > 110 && S.time > KERN.cool) idolHit();
   }
 }
@@ -4699,7 +4708,7 @@ function floorTexture() {
   label(TN ? '' : T8 ? 'INSELBAHN' : T2 ? 'KORKENZIEHER' : T3 ? 'WASSERFALL' : T5 ? 'GOLDMINE' : T4 ? 'KISTE' : 'TRICHTER', T8 ? 60 : 322, T8 ? 300 : 244, T2 || T5 ? 6 : 7, acc);
   label('KICKBACK', 32, 560, 7, acc, -Math.PI / 2); if (T7) label('KICKBACK', 338, 560, 7, acc, Math.PI / 2);
   label('KUGEL-SCHUTZ', 185, 680, 8, acc);
-  label('LEVEL ' + lvNum(), T8 ? 310 : T4 ? 236 : T5 ? 196 : T3 ? 250 : T7 ? 120 : 185, T8 ? 210 : T4 ? 150 : T5 ? 128 : T3 ? 252 : T7 ? 128 : 140, 10, 'rgba(243,233,255,.7)');
+  label('LEVEL ' + lvNum(), T8 ? 310 : T4 ? 236 : T5 ? 196 : T3 ? 250 : T7 ? 120 : 185, T8 ? 210 : T4 ? 150 : T5 ? 128 : T3 ? 252 : T7 ? 128 : TNF ? 252 : 140, 10, 'rgba(243,233,255,.7)');
   for (let y = 300; y < 600; y += 40) { g.fillStyle = acc + '66'; g.beginPath(); g.moveTo(368, y); g.lineTo(375, y + 12); g.lineTo(361, y + 12); g.fill(); }
   if (!T8) { g.strokeStyle = wall + '88'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(28, 460); g.lineTo(28, 200); g.arc(200, 200, 172, Math.PI, 0); g.lineTo(372, 690); g.stroke(); }
   { const lf = g.createLinearGradient(0, 0, 0, H); lf.addColorStop(0, 'rgb(22,20,30)'); lf.addColorStop(1, 'rgb(46,42,58)');   // dunkle Stellen sanft aufhellen (unten stärker), helle bleiben fast gleich
@@ -5066,7 +5075,7 @@ function tubeAlong(points, r, mat) {
   return new THREE.Mesh(new THREE.TubeGeometry(path, Math.max(8, points.length * 4), r, 10, false), mat);
 }
 for (const s of segs) {
-  if (['target', 'sling', 'slingside', 'standup', 'leg', 'deckfront', 'oneway', 'gate', 'lanegate', 'stage', 'drum', 'case', 'bandit', 'pyr', 'temple'].includes(s.kind)) continue;
+  if (['target', 'sling', 'slingside', 'standup', 'leg', 'deckfront', 'oneway', 'gate', 'lanegate', 'stage', 'drum', 'case', 'bandit', 'pyr', 'temple', 'wing'].includes(s.kind)) continue;
   const base = s.lvl === 1 ? DECK_H : 0;
   const [x1, z1] = P(s.x1, s.y1), [x2, z2] = P(s.x2, s.y2);
   const L = Math.hypot(x2 - x1, z2 - z1), ang = -Math.atan2(z2 - z1, x2 - x1);
@@ -5338,13 +5347,78 @@ else {
   const sideMat = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: .18, side: THREE.DoubleSide, roughness: .05, envMap: envTex, depthWrite: false });
   strip(wallL, sideMat); strip(wallR, sideMat);
   const railM = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: COL.teal, emissiveIntensity: 2 });
-  for (const line of [left, right]) table.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(line), 220, .05, 8), railM));
+  for (const line of [left, right]) table.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(line), 220, TNF ? .075 : .05, 8), railM));
+  if (TNF) {   // Nachtfalter: farbiges Glas und leuchtende Unterkanten, damit die Rampe von vorne gut zu sehen ist
+    __rampFloor.material.opacity = .45; __rampFloor.material.emissiveIntensity = .32; sideMat.opacity = .32; sideMat.color.set(0xd9c6ff);
+    for (const line of [left, right]) table.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(line.map(v => v.clone().addScaledVector(up, -.55))), 220, .045, 6), railM));
+    railM.emissiveIntensity = 2.6;
+  }
   for (const t of [.12, .26, .42, .58, .74, .86]) {
     const p = rampCurve.getPointAt(t), hgt = p.y - BR;
     if (hgt < .3) continue;
     const c = add3(new THREE.Mesh(new THREE.CylinderGeometry(T8 ? .13 : .08, T8 ? .15 : .08, hgt, 10), T8 ? woodMat : chrome)); c.position.set(p.x, hgt / 2, p.z);
   }
   globalThis.__rampRail = railM;
+}
+
+// ---------- Nachtfalter: Lichtpfeile, Flügel-Ziele, Laternen, Blumen, Glühwürmchen ----------
+if (TNF) {
+  const accM = () => new THREE.MeshStandardMaterial({ color: 0x000000, emissive: COL.teal, emissiveIntensity: .35, transparent: true, opacity: .95, depthWrite: false });
+  // D: Pfeile aus drei Winkeln auf dem Boden; sie laufen an, wenn dort gerade etwas zu holen ist
+  const chev = (() => { const sh = new THREE.Shape(); sh.moveTo(-.55, -.18); sh.lineTo(0, .3); sh.lineTo(.55, -.18); sh.lineTo(.55, .06); sh.lineTo(0, .54); sh.lineTo(-.55, .06); sh.closePath(); return new THREE.ShapeGeometry(sh); })();
+  const arrows = [
+    { x: 74, y: 314, to: [56, 262], on: () => modeIs('ramp') || LV().goal.key === 'ramps', col: 0x4fd6e0 },
+    { x: 288, y: 322, to: [326, 250], on: () => modeIs('spinner'), col: 0xffb347 },
+    { x: 185, y: 300, to: [185, 200], on: () => modeIs('bumper') || LV().goal.key === 'bumps', col: 0xff5d73 },
+  ].map(a => {
+    const g = new THREE.Group(); const v = V(a.x, a.y, .03); g.position.copy(v); const dx = a.to[0] - a.x, dy = a.to[1] - a.y; g.rotation.y = Math.atan2(-dx, -dy); table.add(g);
+    a.mats = [0, 1, 2].map(k => { const m = accM(); m.emissive.set(a.col); const c = new THREE.Mesh(chev, m); c.rotation.x = -Math.PI / 2; c.position.z = -k * .62; g.add(c); return m; });
+    return a;
+  });
+  // E: Flügel-Ziele (Kästchen mit leuchtendem Flügel darüber)
+  const wingTex = (() => { const c = document.createElement('canvas'); c.width = 128; c.height = 96; const g = c.getContext('2d');
+    const w = (sx) => { g.beginPath(); g.moveTo(64, 70); g.bezierCurveTo(64 + sx * 10, 10, 64 + sx * 62, 0, 64 + sx * 58, 40); g.bezierCurveTo(64 + sx * 54, 62, 64 + sx * 30, 80, 64, 70); g.fill(); };
+    const gr = g.createRadialGradient(64, 50, 4, 64, 50, 64); gr.addColorStop(0, '#fff3fb'); gr.addColorStop(.5, '#ff7ad9'); gr.addColorStop(1, '#8a5cff'); g.fillStyle = gr; w(-1); w(1);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const wingFx = WINGS.map(s => {
+    const dx = s.x2 - s.x1, dy = s.y2 - s.y1, L = Math.hypot(dx, dy) / 20, m = V((s.x1 + s.x2) / 2, (s.y1 + s.y2) / 2), ry = -Math.atan2(dy, dx);
+    const mat = new THREE.MeshStandardMaterial({ color: 0x2a1640, emissive: 0xff5dc8, emissiveIntensity: .2, roughness: .4 });
+    const box = add3(new THREE.Mesh(new THREE.BoxGeometry(L, .7, .18), mat)); box.position.set(m.x, .35, m.z); box.rotation.y = ry;
+    const wm = new THREE.MeshBasicMaterial({ map: wingTex, transparent: true, opacity: .55, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
+    const wing = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.28), wm); wing.position.set(m.x, 1.2, m.z); wing.rotation.y = ry; table.add(wing);
+    return { s, mat, wm, wing };
+  });
+  // C: Laternen auf den Seitenwänden
+  const lanternM = new THREE.MeshStandardMaterial({ color: 0x1a0f24, roughness: .5, metalness: .4 }), glowM = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffc46b, emissiveIntensity: 1.6 });
+  for (const [x, y] of [[20, 270], [20, 520], [380, 300], [380, 540]]) {
+    const v = V(x, y), g = new THREE.Group(); g.position.set(v.x, 1.3, v.z); g.scale.setScalar(1.7); table.add(g);
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(.035, .035, .5, 6), lanternM); pole.position.y = .25; g.add(pole);
+    const cage = new THREE.Mesh(new THREE.CylinderGeometry(.16, .13, .32, 6), glowM); cage.position.y = .62; g.add(cage);
+    const cap = new THREE.Mesh(new THREE.ConeGeometry(.2, .14, 6), lanternM); cap.position.y = .85; g.add(cap);
+  }
+  // C: leuchtende Blumen in den toten Ecken unter den Inlanes
+  const petalGeo = new THREE.SphereGeometry(.2, 10, 8); petalGeo.scale(1, .35, .5);
+  const flowers = [[76, 668, 0xff7ad9], [104, 702, 0xb48cff], [294, 668, 0xb48cff], [266, 702, 0xff7ad9]].map(([x, y, c], i) => {
+    const g = new THREE.Group(); const v = V(x, y); g.position.set(v.x, .05, v.z); g.scale.setScalar(1.25 - (i % 2) * .25); table.add(g);
+    const pm = new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: .7, roughness: .5 });
+    for (let k = 0; k < 6; k++) { const pt = new THREE.Mesh(petalGeo, pm); const a = k / 6 * Math.PI * 2; pt.position.set(Math.cos(a) * .2, .08, Math.sin(a) * .2); pt.rotation.y = -a; pt.rotation.z = .35; g.add(pt); }
+    const core = new THREE.Mesh(new THREE.SphereGeometry(.09, 10, 8), new THREE.MeshStandardMaterial({ color: 0xffe9a0, emissive: 0xffd36b, emissiveIntensity: 1.4 })); core.position.y = .14; g.add(core);
+    return { g, pm, ph: i * 1.7 };
+  });
+  // C: Glühwürmchen schweben über dem Spielfeld
+  const NFF = 26, ffBase = [], ffPos = new Float32Array(NFF * 3);
+  for (let i = 0; i < NFF; i++) { const v = V(40 + Math.random() * 300, 50 + Math.random() * 560); ffBase.push([v.x, .9 + Math.random() * 1.6, v.z, Math.random() * 6.3, .5 + Math.random() * .6]); }
+  const ffGeo = new THREE.BufferGeometry(); ffGeo.setAttribute('position', new THREE.BufferAttribute(ffPos, 3));
+  const dot = (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d'); const gr = g.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,250,200,1)'); gr.addColorStop(.35, 'rgba(255,230,120,.6)'); gr.addColorStop(1, 'rgba(255,220,100,0)'); g.fillStyle = gr; g.fillRect(0, 0, 32, 32); return new THREE.CanvasTexture(c); })();
+  const ff = new THREE.Points(ffGeo, new THREE.PointsMaterial({ map: dot, size: 1.4, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xffe066 })); ff.frustumCulled = false; table.add(ff);
+  globalThis.__nf = (dt, now, blink) => {
+    const t = now / 1000;
+    for (const a of arrows) { const on = !S.over && a.on(); a.mats.forEach((m, k) => { m.emissiveIntensity = on ? (Math.floor(t * 6) % 3 === 2 - k ? 2.4 : .5) : .32; }); }
+    for (const w of wingFx) { const lit = w.s.lit; w.mat.emissiveIntensity = (lit ? 1.4 : .2) + (w.s.flash || 0) * 3; w.wm.opacity = lit ? 1 : .55 + .12 * Math.sin(t * 2); w.wing.scale.x = lit ? 1 + .12 * Math.sin(t * 9) : 1; w.s.flash = Math.max(0, (w.s.flash || 0) - dt * 5); }
+    for (const f of flowers) { f.pm.emissiveIntensity = .55 + .3 * Math.sin(t * 1.3 + f.ph); f.g.rotation.y += dt * .15; }
+    for (let i = 0; i < NFF; i++) { const [x, y, z, ph, sp] = ffBase[i]; ffPos[i * 3] = x + Math.sin(t * sp + ph) * .6; ffPos[i * 3 + 1] = y + Math.sin(t * sp * 1.7 + ph) * .25; ffPos[i * 3 + 2] = z + Math.cos(t * sp * .8 + ph) * .6; }
+    ffGeo.attributes.position.needsUpdate = true; ff.material.opacity = .65 + .35 * Math.sin(t * 3.1);
+  };
 }
 
 // ---------- Piratenbucht: zwei Achterbahnen aus Kenney-Holzschienen (Coaster Kit, CC0) ----------
@@ -7670,6 +7744,7 @@ function sync(dt) {
   });
   spinFx.rotation.x = SPIN.a;
   if (globalThis.__bulbs) __bulbs(now);
+  if (globalThis.__nf) __nf(dt, now, blink);
   laneGate.rotation.x = -LANE_GATE.sw * 1.25; LANE_GATE.sw = Math.max(0, LANE_GATE.sw - dt * 2.2);
   kickFx.m.position.z = kickFx.z - KICK.fire * .8; if (kickFx2) kickFx2.m.position.z = kickFx2.z - KICK2.fire * .8;
   const pv = V(368, 697 + S.charge * 18, BR); plungerM.position.copy(pv); plungerTip.position.set(pv.x, pv.y, pv.z - .65);
