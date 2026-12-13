@@ -4938,7 +4938,7 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
   const dtex = new THREE.CanvasTexture(big); dtex.colorSpace = THREE.SRGBColorSpace; dtex.anisotropy = 4;
   let lastDmd = '';
   const fit = (txt, font, maxW) => { lg.font = font; const w = lg.measureText(txt).width; return w > maxW ? maxW / w : 1; };
-  const put = (txt, x, y, font, col, maxW = DW - 12, align = 'center') => { const k = fit(txt, font, maxW); lg.save(); lg.translate(x, y); lg.scale(k, 1); lg.textAlign = align; lg.fillStyle = col; lg.font = font; lg.fillText(txt, 0, 0); lg.restore(); };
+  const put = (txt, x, y, font, col, maxW = DW - 12, align = 'center') => { const k = fit(txt, font, maxW); lg.save(); lg.translate(x, y); lg.scale(k, lg === lgHd ? Math.min(1, k / .86) : 1); lg.textAlign = align; lg.fillStyle = col; lg.font = font; lg.fillText(txt, 0, 0); lg.restore(); };
   let BIG = '400 30px Bungee, Impact, sans-serif', MID = '400 17px Bungee, Impact, sans-serif'; const SMALL = '700 11px "Barlow Condensed", Arial Narrow, sans-serif';
   const wrap = (txt, font, maxW) => { lg.font = font; const words = txt.split(' '); const out = ['']; for (const w of words) { const t = out[out.length - 1] ? out[out.length - 1] + ' ' + w : w; if (lg.measureText(t).width > maxW && out[out.length - 1]) out.push(w); else out[out.length - 1] = t; } return out.slice(0, 3); };
   const statusLine = () => {
