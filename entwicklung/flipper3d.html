@@ -57,7 +57,7 @@ h1 { font-family: var(--display); font-weight: 400; font-size: 1.3rem; margin: 0
 }
 .pill .lv { color: var(--amber); }
 .pill.mode { border-color: var(--coral); color: var(--coral); }
-.pill.status { color: var(--muted); font-size: .8rem; gap: 12px; white-space: normal; text-align: center; }
+.pill.status { color: var(--muted); font-size: .8rem; gap: 3px 12px; white-space: normal; text-align: center; }
 .pill.status b { color: var(--teal); font-weight: 700; }
 .meter { width: 80px; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
 .meter i { display: block; height: 100%; width: 0; background: var(--teal); transition: width .3s; }
@@ -7882,7 +7882,7 @@ function hud() {
   const status = [T7 ? 'Fangfieber <b>' + Math.floor(S.hype) + ' %</b>' + (S.time < S.feverUntil ? ' · <b>×2</b>' : '') + (S.wild ? ' · Wild: <b>' + wesenName(S.wild.i, S.wild.st) + ' ' + S.wild.laps + '/3</b>' : '') + ' · Gefangen <b>' + S.catches + '</b> · Sammelbuch <b>' + WESEN.filter((w, i) => DEX[i] >= 1).length + '/12</b>' : '', T6 ? 'Atem <b>' + Math.floor(S.breath) + ' %</b>' + (S.time < S.beamUntil ? ' · <b>Atemstrahl ×2</b>' : '') + ' · Hochhäuser <b>' + S.tw.filter(v => v > 0).length + '/5</b>' + (S.ruinMB ? ' · <b>Trümmer-Multiball</b>' : '') + ' · Panzer <b>' + S.tankHits + '</b>' : '', T5 ? 'Gold <b>' + Math.floor(S.hype) + ' %</b>' + (S.stageMB ? ' · <b>Goldrausch</b>' : '') + (S.duel && S.duel.ph < 2 ? ' · <b>Duell!</b>' : '') + (S.aim ? ' · <b>Zielen!</b>' : '') + (S.qd && S.qd.ph < 2 ? ' · <b>Schnellziehen</b>' : '') + (S.storm ? ' · <b>Staubsturm</b>' : '') + ' · Nuggets <b>' + (S.nugN % 8) + '/8</b>' + (S.weiche ? ' · <b>Weiche: Express</b>' : '') + (S.fuse > 0 ? ' · <b>Lunte brennt</b>' : S.tnt ? ' · Dynamit <b>' + S.tnt + '/3</b>' : '') : '', T4 ? 'Stimmung <b>' + Math.floor(S.hype) + ' %</b>' + (S.stageMB ? ' · <b>Stagediving</b>' : '') : '', T3 ? 'Relikte <b>' + S.planets.filter(Boolean).length + '/8</b>' + (S.novaMB ? ' · <b>Tempelschatz</b>' : '') : '', T3 && S.time < (S.idolLit || 0) ? '<b>Idol ×2</b>' : '', T2 ? 'Tauchtiefe <b>' + (S.depth || 0) + ' m</b>' + (S.krakenMB ? ' · <b>Kraken-Multiball</b>' : '') : '', T2 ? 'Hai <b>' + SHARK.hits + '/5</b>' : '', dailyTxt, S.kickback ? 'Kickback' : '', S.lockLit ? 'Lock leuchtet' : '', S.locks ? 'Gesperrt <b>' + S.locks + '/2</b>' : '',
     S.extraLit ? 'Extra-Kugel leuchtet' : '', S.extraBalls ? 'Extra-Kugeln <b>' + S.extraBalls + '</b>' : '',
     S.superLit ? 'Super-Jackpot leuchtet' : '', S.wizard ? '<b>' + WIZ + ' ×3</b>' : '', 'Buchstaben <b>' + S.falter.map((v, i) => v ? LETTERS[i] : '·').join('') + '</b>']
-    .filter(Boolean).join(' · ');
+    .filter(Boolean).map(x => '<span style="white-space:nowrap">' + x + '</span>').join('');
   const s = [S.score, S.ballNo, S.mult, S.level, S.round, have, status, S.mode ? S.mode.i + ':' + Math.ceil(S.mode.t) : '', S.over, S.hurry ? Math.round(S.hurry.v / 500) : ''].join();
   if (s === lastHud) return; lastHud = s;
   $('score').textContent = fmt(S.score);
