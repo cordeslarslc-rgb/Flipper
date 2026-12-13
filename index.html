@@ -952,7 +952,7 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
   function fail(m) { if (window.__flipperReady || err) return; err = m; show(why() || ('Ladefehler: ' + m + ' – bitte Browser aktualisieren und neu laden.')); }
   window.addEventListener('error', function (e) {
     var t = e && e.target;
-    if (t && t !== window && (t.src || t.href)) return fail('Datei nicht geladen (' + String(t.src || t.href).split('/').pop() + ')');
+    if (t && t !== window && (t.src || t.href)) { var u = String(t.src || t.href); if (/\.(woff2?|ttf|webp|jpe?g|png|svg|gif|mp3|ogg|webmanifest)(\?|$)/i.test(u) || t.tagName === 'IMG') return; return fail('Datei nicht geladen (' + u.split('/').pop() + ')'); }   // Schriften und Bilder sind verzichtbar: keine Fehlermeldung
     fail((e && e.message || 'Skriptfehler') + (e && e.filename ? ' [' + e.filename.split('/').pop() + ':' + e.lineno + ']' : ''));
   }, true);
   window.addEventListener('unhandledrejection', function (e) { var r = e && e.reason; fail(String(r && r.message || r || 'Fehler')); });
