@@ -1018,7 +1018,7 @@ const slingSegs = slings.map(([A, B, Cc]) => {
   seg(A[0], A[1], B[0], B[1], { kind: 'slingside' }); seg(B[0], B[1], Cc[0], Cc[1], { kind: 'slingside' });
   return k;
 });
-if (!T8) { seg(162, 70, 162, 114, { e: 0.3, kind: 'post' }); seg(208, 70, 208, 114, { e: 0.3, kind: 'post' }); }   // Piratenbucht: dort liegt die Schatzinsel
+if (!T8 && !TNF) { seg(162, 70, 162, 114, { e: 0.3, kind: 'post' }); seg(208, 70, 208, 114, { e: 0.3, kind: 'post' }); }   // Piratenbucht: dort liegt die Schatzinsel
 if (T2 || T3 || T5) seg(20, 332, 47, 359, { e: 0.3, h: 0.7 }); else if (T8) seg(20, 326, 34, 378, { e: 0.3, h: 0.7 }); else seg(20, 330, 60, 380, { e: 0.3, h: 0.7 });   // Piratenbucht: steil, die Kugel aus der Inselbahn rollt in die Inlane
 if (TN || T8) seg(356, 330, 316, 380, { e: 0.3, h: 0.7 }); else { seg(356, 316, 338, 343, { e: 0.3, h: 0.7 }); seg(346, 331, 322, 341, { e: 0.2, h: 0.4 });   // Kugel rollt vom Flipper-Gelenk ab, statt darauf liegen zu bleiben
 seg(356, 345, 340, 358, { e: 0.3, h: 0.7 }); }   // schließt die Lücke hinter dem oberen Flipper
@@ -1794,8 +1794,6 @@ function hitTarget(s, x, y) {
   else if (!S.lockLit) { S.lockLit = true; say('LOCK LEUCHTET', 2, true); voice('Lock leuchtet'); jingle([523, 784]); }
   else later(.9, resetTargets);
 }
-// Nachtfalter: zwei Flügel-Ziele über den Schleudern; beide leuchten → Flügelschlag-Bonus
-const WINGS = TNF ? [seg(78, 402, 98, 420, { kind: 'wing', e: .4 }), seg(292, 402, 272, 420, { kind: 'wing', e: .4 })] : [];
 // Nachtfalter: zwei Treffer in den Trichter → Mondlicht (20 s Punkte ×2)
 function moonShot() {
   if (S.time < (S.moonUntil || 0)) { add(5000); return; }
@@ -1814,12 +1812,6 @@ function nfStep(h) {
     G.ffN = (G.ffN || 0) + 1; const p = 5000 * Math.min(G.ffN, 4); add(p); bonus(1500); popup(F.x, F.y, '+' + fmt(p * (S.wizard ? 3 : 1) * (S.time < (S.moonUntil || 0) ? 2 : 1)), true, 1.3);
     say('GLÜHWÜRMCHEN!', 1.2, true); jingle([988, 1319, 1568], 70); FX.sparks(F.x, F.y, 0xffe066, 24); S.ffh = null; S.ffNext = S.time + 18; return;
   }
-}
-function wingHit(s, x, y) {
-  FX.sparks(x, y, COL.coral, 12);
-  if (!s.lit) { s.lit = 1; add(750); bonus(250); popup(x, y, 'FLÜGEL', true, 1); SFX.standup(); tone(880, .08, 'triangle', .03); }
-  else { add(250); tone(660, .05, 'triangle', .02); }
-  if (WINGS.every(w => w.lit)) { WINGS.forEach(w => { w.lit = 0; }); add(5000); bonus(1000); say('FLÜGELSCHLAG +5.000', 1.6, true); jingle([659, 784, 988], 80); }
 }
 function hitStandup(s, x, y) {
   const i = s.id;
@@ -2650,7 +2642,6 @@ function collideSeg(b, s) {
     if (s.kind === 'bandit' && -vn > 60) { const was = S.duel && S.duel.ph === 1; banditHit(cx, cy); if (was) trick('BANDIT'); }
     if (s.kind === 'drum' && -vn > 90 && S.time - (s.last || -9) > .3) { s.last = S.time; drumHit(cx, cy); }
     if (s.kind === 'standup' && -vn > 90 && S.time - (s.last || -9) > .4) { s.last = S.time; s.flash = 1; hitStandup(s, cx, cy); }
-    if (s.kind === 'wing' && -vn > 90 && S.time - (s.last || -9) > .4) { s.last = S.time; s.flash = 1; wingHit(s, cx, cy); }
     if (s.kind === 'temple' && -vn > 110 && S.time > KERN.cool) idolHit();
   }
 }
@@ -5112,7 +5103,7 @@ function tubeAlong(points, r, mat) {
   return new THREE.Mesh(new THREE.TubeGeometry(path, Math.max(8, points.length * 4), r, 10, false), mat);
 }
 for (const s of segs) {
-  if (['target', 'sling', 'slingside', 'standup', 'leg', 'deckfront', 'oneway', 'gate', 'lanegate', 'stage', 'drum', 'case', 'bandit', 'pyr', 'temple', 'wing'].includes(s.kind)) continue;
+  if (['target', 'sling', 'slingside', 'standup', 'leg', 'deckfront', 'oneway', 'gate', 'lanegate', 'stage', 'drum', 'case', 'bandit', 'pyr', 'temple'].includes(s.kind)) continue;
   const base = s.lvl === 1 ? DECK_H : 0;
   const [x1, z1] = P(s.x1, s.y1), [x2, z2] = P(s.x2, s.y2);
   const L = Math.hypot(x2 - x1, z2 - z1), ang = -Math.atan2(z2 - z1, x2 - x1);
@@ -5121,7 +5112,7 @@ for (const s of segs) {
   body.position.set((x1 + x2) / 2, base + s.h / 2, (z1 + z2) / 2); body.rotation.y = ang;
   if (s.kind !== 'post') add3(tubeAlong([V(s.x1, s.y1, base + s.h + .07), V(s.x2, s.y2, base + s.h + .07)], .085, capMat), false);
 }
-const POSTS = [[68, 450], [68, 530], [108, 556], [302, 450], [302, 530], [262, 556], ...(T8 ? [] : [[162, 70], [162, 114], [208, 70], [208, 114]]),
+const POSTS = [[68, 450], [68, 530], [108, 556], [302, 450], [302, 530], [262, 556], ...(T8 || TNF ? [] : [[162, 70], [162, 114], [208, 70], [208, 114]]),
   T2 || T3 ? [47, 359] : T8 ? [34, 378] : [60, 380], [338, 343], [356, 250], [41, 452], [T2 ? 337 : 334, T2 ? 441 : 445], [44, 560], [326, 560], [SPIN.x1, SPIN.y]];
 const postGeo = new THREE.CylinderGeometry(.17, .17, 1.2, 16), capGeo = new THREE.SphereGeometry(.2, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), ringGeo = new THREE.TorusGeometry(.22, .07, 10, 24);
 for (const [x, y, lv] of POSTS) {
@@ -5413,20 +5404,6 @@ if (TNF) {
     a.mats = [0, 1, 2].map(k => { const m = accM(); m.emissive.set(a.col); const c = new THREE.Mesh(chev, m); c.rotation.x = -Math.PI / 2; c.position.z = -k * .62; g.add(c); return m; });
     return a;
   });
-  // E: Flügel-Ziele (Kästchen mit leuchtendem Flügel darüber)
-  const wingTex = (() => { const c = document.createElement('canvas'); c.width = 128; c.height = 96; const g = c.getContext('2d'); g.fillStyle = '#1c0f2e'; g.fillRect(0, 0, 128, 96); g.strokeStyle = '#ffd36b'; g.lineWidth = 5; g.strokeRect(3, 3, 122, 90);
-    const w = (sx) => { g.beginPath(); g.moveTo(64, 70); g.bezierCurveTo(64 + sx * 10, 10, 64 + sx * 62, 0, 64 + sx * 58, 40); g.bezierCurveTo(64 + sx * 54, 62, 64 + sx * 30, 80, 64, 70); g.fill(); };
-    const gr = g.createRadialGradient(64, 50, 4, 64, 50, 64); gr.addColorStop(0, '#fff3fb'); gr.addColorStop(.5, '#ff7ad9'); gr.addColorStop(1, '#8a5cff'); g.fillStyle = gr; w(-1); w(1);
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
-  const wingFx = WINGS.map(s => {
-    const dx = s.x2 - s.x1, dy = s.y2 - s.y1, L = Math.hypot(dx, dy) / 20, m = V((s.x1 + s.x2) / 2, (s.y1 + s.y2) / 2), ry = -Math.atan2(dy, dx);
-    let nx = dy, ny = -dx; const nl = Math.hypot(nx, ny); nx /= nl; ny /= nl; if (nx * (185 - s.x1) + ny * (330 - s.y1) < 0) { nx = -nx; ny = -ny; }   // Gesicht zum Spielfeld
-    const mat = new THREE.MeshStandardMaterial({ color: 0x2a1640, emissive: 0xff5dc8, emissiveIntensity: .15, roughness: .4, metalness: .2 });
-    const box = add3(new THREE.Mesh(new THREE.BoxGeometry(L, .82, .14), mat)); box.position.set(m.x - nx * .04, .41, m.z - ny * .04); box.rotation.y = ry;
-    const wm = new THREE.MeshStandardMaterial({ map: wingTex, emissive: 0xffffff, emissiveMap: wingTex, emissiveIntensity: .25, roughness: .35 });
-    const wing = new THREE.Mesh(new THREE.PlaneGeometry(L * .94, .76), wm); wing.position.set(m.x + nx * .045, .42, m.z + ny * .045); wing.rotation.y = Math.atan2(nx, ny); table.add(wing);
-    return { s, mat, wm, wing };
-  });
   // C: Laternen auf den Seitenwänden
   const lanternM = new THREE.MeshStandardMaterial({ color: 0x1a0f24, roughness: .5, metalness: .4 }), glowM = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffc46b, emissiveIntensity: 1.6 });
   for (const [x, y] of [[20, 270], [20, 520], [380, 300], [380, 540]]) {
@@ -5461,7 +5438,6 @@ if (TNF) {
       const left = Math.max(0, (H.until - S.time) / 10); huntRing.position.set(v.x, .03, v.z); huntRing.scale.setScalar(.6 + left * .8); huntRing.material.opacity = .45 + .4 * (Math.floor(t * 4) % 2); }
     const moonOn = S.time < (S.moonUntil || 0); moonSpr.material.opacity += ((moonOn ? .95 : 0) - moonSpr.material.opacity) * Math.min(1, dt * 3);
     for (const a of arrows) { const on = !S.over && a.on(); a.mats.forEach((m, k) => { m.emissiveIntensity = on ? (Math.floor(t * 6) % 3 === 2 - k ? 2.4 : .5) : .32; }); }
-    for (const w of wingFx) { const lit = w.s.lit; w.mat.emissiveIntensity = (lit ? 1.4 : .2) + (w.s.flash || 0) * 3; w.wm.emissiveIntensity = (lit ? 1.1 + .25 * Math.sin(t * 8) : .22) + (w.s.flash || 0) * 1.5; w.s.flash = Math.max(0, (w.s.flash || 0) - dt * 5); }
     for (const f of flowers) { f.pm.emissiveIntensity = .55 + .3 * Math.sin(t * 1.3 + f.ph); f.g.rotation.y += dt * .15; }
     for (let i = 0; i < NFF; i++) { const [x, y, z, ph, sp] = ffBase[i]; ffPos[i * 3] = x + Math.sin(t * sp + ph) * .6; ffPos[i * 3 + 1] = y + Math.sin(t * sp * 1.7 + ph) * .25; ffPos[i * 3 + 2] = z + Math.cos(t * sp * .8 + ph) * .6; }
     ffGeo.attributes.position.needsUpdate = true; const moon = S.time < (S.moonUntil || 0); ff.material.opacity = (moon ? .85 : .4) + .2 * Math.sin(t * 3.1); ff.material.size = moon ? 1.15 : .85;
