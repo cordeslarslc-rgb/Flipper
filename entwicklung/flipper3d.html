@@ -1710,7 +1710,7 @@ function say(m, t = 2, small = false) {
 }
 function sayLater(m, delay, t = 1.8, small = true) { setTimeout(() => say(m, t, small), delay); }
 
-function add(p) { if (!S.tilted && !S.over) S.score += p * (S.wizard ? 3 : 1) * ((T6 && S.time < S.beamUntil) || (T7 && S.time < S.feverUntil) ? 2 : 1); }
+function add(p) { if (!S.tilted && !S.over) S.score += p * (S.wizard ? 3 : 1) * ((T6 && S.time < S.beamUntil) || (T7 && S.time < S.feverUntil) || (TNF && S.time < (S.moonUntil || 0)) ? 2 : 1); }
 function bonus(p) { if (!S.tilted) S.endBonus += p; }
 function modeIs(k) { return S.mode && MODES[S.mode.i].key === k; }
 function modeScore(p) { if (S.mode) S.mode.total += p * (S.wizard ? 3 : 1); }
@@ -1796,6 +1796,25 @@ function hitTarget(s, x, y) {
 }
 // Nachtfalter: zwei Flügel-Ziele über den Schleudern; beide leuchten → Flügelschlag-Bonus
 const WINGS = TNF ? [seg(78, 402, 98, 420, { kind: 'wing', e: .4 }), seg(292, 402, 272, 420, { kind: 'wing', e: .4 })] : [];
+// Nachtfalter: zwei Treffer in den Trichter → Mondlicht (20 s Punkte ×2)
+function moonShot() {
+  if (S.time < (S.moonUntil || 0)) { add(5000); return; }
+  S.moonN = (S.moonN || 0) + 1;
+  if (S.moonN < 2) { say('NOCH 1× TRICHTER: MONDLICHT', 1.6, true); return; }
+  S.moonN = 0; S.moonUntil = S.time + 20; say('MONDLICHT! PUNKTE ×2', 2.2); jingle([523, 784, 1047, 1568], 110); flash(0); flash(1); dmdFlash(2);
+}
+// Nachtfalter: Glühwürmchen-Jagd – ab und zu leuchtet auf dem Feld ein Glühwürmchen auf; mit der Kugel einsammeln
+const FF_SPOTS = [[185, 250], [140, 292], [232, 292], [120, 412], [250, 412], [185, 200]];
+function nfStep(h) {
+  if (!S.launched || S.over || S.tilted) { S.ffh = null; return; }
+  const F = S.ffh;
+  if (!F) { if (S.time > (S.ffNext || 0)) { if (!S.ffNext) { S.ffNext = S.time + 18; return; } const P = FF_SPOTS[Math.floor(Math.random() * FF_SPOTS.length)]; S.ffh = { x: P[0], y: P[1], until: S.time + 10 }; say('GLÜHWÜRMCHEN FANGEN!', 1.4, true); tone(1320, .1, 'sine', .03); } return; }
+  if (S.time > F.until) { S.ffh = null; S.ffNext = S.time + 22; say('Glühwürmchen entwischt', 1.2, true); return; }
+  for (const b of balls) if (!b.hold && !(b.ramp >= 0) && !b.fun && Math.hypot(b.x - F.x, b.y - F.y) < 17) {
+    G.ffN = (G.ffN || 0) + 1; const p = 5000 * Math.min(G.ffN, 4); add(p); bonus(1500); popup(F.x, F.y, '+' + fmt(p * (S.wizard ? 3 : 1) * (S.time < (S.moonUntil || 0) ? 2 : 1)), true, 1.3);
+    say('GLÜHWÜRMCHEN!', 1.2, true); jingle([988, 1319, 1568], 70); FX.sparks(F.x, F.y, 0xffe066, 24); S.ffh = null; S.ffNext = S.time + 18; return;
+  }
+}
 function wingHit(s, x, y) {
   FX.sparks(x, y, COL.coral, 12);
   if (!s.lit) { s.lit = 1; add(750); bonus(250); popup(x, y, 'FLÜGEL', true, 1); SFX.standup(); tone(880, .08, 'triangle', .03); }
@@ -2542,7 +2561,7 @@ function startHurry() {
 function funnelDone() {
   if (T8) pirLetter(70, 380);
   popup(T8 ? 70 : FUN.x, T8 ? 400 : FUN.y, '+7.500', true, T8 ? 2 : 5.2);
-  stat('funnels'); add(7500); bonus(3000); combo();
+  stat('funnels'); add(7500); bonus(3000); combo(); if (TNF) moonShot();
   if (S.hurry) { const v = Math.round(S.hurry.v / 10) * 10; S.hurry = null; add(v); stat('hurries'); FX.moth(1); FX.shake(.5); say('HURRY-UP! ' + fmt(v * (S.wizard ? 3 : 1)), 2.2); voice('Hurry-Up!'); jingle([784, 988, 1175, 1568, 2093], 70); if (S.mult < 5) S.mult++; return; }
   if (S.mult < 5) S.mult++;
   if (modeIs('spinner')) { add(15000); modeScore(15000); }
@@ -2708,6 +2727,7 @@ function step(h) {
   if (T3) snakeStep(h);
   if (T6) monStep(h);
   if (T7) wildStep(h);
+  if (TNF) nfStep(h);
   if (T5) { trainStep(h); duelStep(h); if (S.aim) S.aim.t += h; if (S.qd) qdStep(h); nugStep(h); stormStep(h); if (S.fuse > 0) { S.fuse -= h; if (S.fuse <= 0) { S.fuse = 0; explode(); } } S.blast = Math.max(0, S.blast - h * .5); }
   if (S.hurry) { S.hurry.t -= h; S.hurry.v = 15000 + 60000 * Math.max(0, S.hurry.t) / 20; if (S.hurry.t <= 0) { S.hurry = null; say('Hurry-Up verpasst', 1.5, true); } }
 
@@ -4708,9 +4728,16 @@ function floorTexture() {
   label(TN ? '' : T8 ? 'INSELBAHN' : T2 ? 'KORKENZIEHER' : T3 ? 'WASSERFALL' : T5 ? 'GOLDMINE' : T4 ? 'KISTE' : 'TRICHTER', T8 ? 60 : 322, T8 ? 300 : 244, T2 || T5 ? 6 : 7, acc);
   label('KICKBACK', 32, 560, 7, acc, -Math.PI / 2); if (T7) label('KICKBACK', 338, 560, 7, acc, Math.PI / 2);
   label('KUGEL-SCHUTZ', 185, 680, 8, acc);
-  label('LEVEL ' + lvNum(), T8 ? 310 : T4 ? 236 : T5 ? 196 : T3 ? 250 : T7 ? 120 : 185, T8 ? 210 : T4 ? 150 : T5 ? 128 : T3 ? 252 : T7 ? 128 : TNF ? 252 : 140, 10, 'rgba(243,233,255,.7)');
+  label(TNF ? '' : 'LEVEL ' + lvNum(), T8 ? 310 : T4 ? 236 : T5 ? 196 : T3 ? 250 : T7 ? 120 : 185, T8 ? 210 : T4 ? 150 : T5 ? 128 : T3 ? 252 : T7 ? 128 : TNF ? 252 : 140, 10, 'rgba(243,233,255,.7)');
   for (let y = 300; y < 600; y += 40) { g.fillStyle = acc + '66'; g.beginPath(); g.moveTo(368, y); g.lineTo(375, y + 12); g.lineTo(361, y + 12); g.fill(); }
   if (!T8) { g.strokeStyle = wall + '88'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(28, 460); g.lineTo(28, 200); g.arc(200, 200, 172, Math.PI, 0); g.lineTo(372, 690); g.stroke(); }
+  if (TNF) {   // unterer Bereich: Mondschein, Mondsichel und Sterne statt leerer Fläche
+    const mg = g.createRadialGradient(185, 592, 4, 185, 592, 105); mg.addColorStop(0, 'rgba(200,180,255,.2)'); mg.addColorStop(1, 'rgba(200,180,255,0)'); g.fillStyle = mg; g.fillRect(70, 480, 230, 220);
+    g.save(); g.beginPath(); g.arc(185, 594, 14, 0, 7); g.clip(); g.beginPath(); g.arc(185, 594, 14, 0, 7); g.arc(192, 588, 12.5, 0, 7, true); g.shadowColor = 'rgba(255,230,170,.9)'; g.shadowBlur = 10; g.fillStyle = 'rgba(255,238,196,.75)'; g.fill('evenodd'); g.restore();
+    let sd = 11; const r2 = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 26; i++) { const x = 118 + r2() * 134, y = 562 + r2() * 70; if (Math.hypot(x - 185, y - 594) < 22) continue; const r = .8 + r2() * 1.6;
+      g.fillStyle = `rgba(255,244,214,${.35 + r2() * .45})`; g.beginPath(); g.moveTo(x, y - r * 2); g.lineTo(x + r * .5, y - r * .5); g.lineTo(x + r * 2, y); g.lineTo(x + r * .5, y + r * .5); g.lineTo(x, y + r * 2); g.lineTo(x - r * .5, y + r * .5); g.lineTo(x - r * 2, y); g.lineTo(x - r * .5, y - r * .5); g.fill(); }
+  }
   { const lf = g.createLinearGradient(0, 0, 0, H); lf.addColorStop(0, 'rgb(22,20,30)'); lf.addColorStop(1, 'rgb(46,42,58)');   // dunkle Stellen sanft aufhellen (unten stärker), helle bleiben fast gleich
     g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = lf; g.fillRect(0, 0, W, H); g.restore(); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
@@ -4946,6 +4973,8 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
     if (T7 && S.wild) return 'WILD: ' + wesenName(S.wild.i, S.wild.st).toUpperCase() + ' · FANG ' + S.wild.laps + '/3 · ' + Math.max(0, Math.ceil(S.wild.t - S.time)) + ' S';
     if (S.mode) return (T6 ? 'KAMPF: ' : '') + MODES[S.mode.i].name.toUpperCase() + ' · ' + Math.ceil(S.mode.t) + ' S';
     if (S.wizard) return WIZ.toUpperCase() + ' · PUNKTE ×3';
+    if (TNF && S.time < (S.moonUntil || 0)) return 'MONDLICHT · PUNKTE ×2 · ' + Math.ceil(S.moonUntil - S.time) + ' S';
+    if (TNF && S.ffh) return 'GLÜHWÜRMCHEN FANGEN · ' + Math.max(0, Math.ceil(S.ffh.until - S.time)) + ' S';
     if (T7 && S.time < S.feverUntil) return 'FANGFIEBER · ALLES ×2 · ' + Math.ceil(S.feverUntil - S.time) + ' S';
     if (T6 && S.time < S.beamUntil) return 'ATEMSTRAHL · PUNKTE ×2 · ' + Math.ceil(S.beamUntil - S.time) + ' S';
     if (T5 && S.qd && S.qd.ph < 2) return S.qd.ph ? 'ZIEH!!! JETZT!' : 'SCHNELLZIEHEN · WARTE …';
@@ -5357,9 +5386,9 @@ else {
   const railM = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: COL.teal, emissiveIntensity: 2 });
   for (const line of [left, right]) table.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(line), 220, TNF ? .075 : .05, 8), railM));
   if (TNF) {   // Nachtfalter: farbiges Glas und leuchtende Unterkanten, damit die Rampe von vorne gut zu sehen ist
-    __rampFloor.material.opacity = .45; __rampFloor.material.emissiveIntensity = .32; sideMat.opacity = .32; sideMat.color.set(0xd9c6ff);
-    for (const line of [left, right]) table.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(line.map(v => v.clone().addScaledVector(up, -.55))), 220, .045, 6), railM));
-    railM.emissiveIntensity = 2.6;
+    __rampFloor.material.opacity = .36; __rampFloor.material.emissiveIntensity = .2; sideMat.opacity = .28; sideMat.color.set(0xd9c6ff);
+    for (const line of [left, right]) table.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(line.map(v => v.clone().addScaledVector(up, -.55))), 220, .035, 6), railM));
+    railM.emissiveIntensity = 1.8;
   }
   for (const t of [.12, .26, .42, .58, .74, .86]) {
     const p = rampCurve.getPointAt(t), hgt = p.y - BR;
@@ -5376,7 +5405,7 @@ if (TNF) {
   const chev = (() => { const sh = new THREE.Shape(); sh.moveTo(-.55, -.18); sh.lineTo(0, .3); sh.lineTo(.55, -.18); sh.lineTo(.55, .06); sh.lineTo(0, .54); sh.lineTo(-.55, .06); sh.closePath(); return new THREE.ShapeGeometry(sh); })();
   const arrows = [
     { x: 74, y: 314, to: [56, 262], on: () => modeIs('ramp') || LV().goal.key === 'ramps', col: 0x4fd6e0 },
-    { x: 288, y: 322, to: [326, 250], on: () => modeIs('spinner'), col: 0xffb347 },
+    { x: 288, y: 322, to: [326, 250], on: () => modeIs('spinner') || S.moonN === 1, col: 0xffb347 },
     { x: 185, y: 300, to: [185, 200], on: () => modeIs('bumper') || LV().goal.key === 'bumps', col: 0xff5d73 },
   ].map(a => {
     const g = new THREE.Group(); const v = V(a.x, a.y, .03); g.position.copy(v); const dx = a.to[0] - a.x, dy = a.to[1] - a.y; g.rotation.y = Math.atan2(-dx, -dy); table.add(g);
@@ -5384,16 +5413,17 @@ if (TNF) {
     return a;
   });
   // E: Flügel-Ziele (Kästchen mit leuchtendem Flügel darüber)
-  const wingTex = (() => { const c = document.createElement('canvas'); c.width = 128; c.height = 96; const g = c.getContext('2d');
+  const wingTex = (() => { const c = document.createElement('canvas'); c.width = 128; c.height = 96; const g = c.getContext('2d'); g.fillStyle = '#1c0f2e'; g.fillRect(0, 0, 128, 96); g.strokeStyle = '#ffd36b'; g.lineWidth = 5; g.strokeRect(3, 3, 122, 90);
     const w = (sx) => { g.beginPath(); g.moveTo(64, 70); g.bezierCurveTo(64 + sx * 10, 10, 64 + sx * 62, 0, 64 + sx * 58, 40); g.bezierCurveTo(64 + sx * 54, 62, 64 + sx * 30, 80, 64, 70); g.fill(); };
     const gr = g.createRadialGradient(64, 50, 4, 64, 50, 64); gr.addColorStop(0, '#fff3fb'); gr.addColorStop(.5, '#ff7ad9'); gr.addColorStop(1, '#8a5cff'); g.fillStyle = gr; w(-1); w(1);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
   const wingFx = WINGS.map(s => {
     const dx = s.x2 - s.x1, dy = s.y2 - s.y1, L = Math.hypot(dx, dy) / 20, m = V((s.x1 + s.x2) / 2, (s.y1 + s.y2) / 2), ry = -Math.atan2(dy, dx);
-    const mat = new THREE.MeshStandardMaterial({ color: 0x2a1640, emissive: 0xff5dc8, emissiveIntensity: .2, roughness: .4 });
-    const box = add3(new THREE.Mesh(new THREE.BoxGeometry(L, .7, .18), mat)); box.position.set(m.x, .35, m.z); box.rotation.y = ry;
-    const wm = new THREE.MeshBasicMaterial({ map: wingTex, transparent: true, opacity: .55, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
-    const wing = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.28), wm); wing.position.set(m.x, 1.2, m.z); wing.rotation.y = ry; table.add(wing);
+    let nx = dy, ny = -dx; const nl = Math.hypot(nx, ny); nx /= nl; ny /= nl; if (nx * (185 - s.x1) + ny * (330 - s.y1) < 0) { nx = -nx; ny = -ny; }   // Gesicht zum Spielfeld
+    const mat = new THREE.MeshStandardMaterial({ color: 0x2a1640, emissive: 0xff5dc8, emissiveIntensity: .15, roughness: .4, metalness: .2 });
+    const box = add3(new THREE.Mesh(new THREE.BoxGeometry(L, .82, .14), mat)); box.position.set(m.x - nx * .04, .41, m.z - ny * .04); box.rotation.y = ry;
+    const wm = new THREE.MeshStandardMaterial({ map: wingTex, emissive: 0xffffff, emissiveMap: wingTex, emissiveIntensity: .25, roughness: .35 });
+    const wing = new THREE.Mesh(new THREE.PlaneGeometry(L * .94, .76), wm); wing.position.set(m.x + nx * .045, .42, m.z + ny * .045); wing.rotation.y = Math.atan2(nx, ny); table.add(wing);
     return { s, mat, wm, wing };
   });
   // C: Laternen auf den Seitenwänden
@@ -5414,18 +5444,26 @@ if (TNF) {
     return { g, pm, ph: i * 1.7 };
   });
   // C: Glühwürmchen schweben über dem Spielfeld
-  const NFF = 26, ffBase = [], ffPos = new Float32Array(NFF * 3);
-  for (let i = 0; i < NFF; i++) { const v = V(40 + Math.random() * 300, 50 + Math.random() * 560); ffBase.push([v.x, .9 + Math.random() * 1.6, v.z, Math.random() * 6.3, .5 + Math.random() * .6]); }
+  const NFF = 14, ffBase = [], ffPos = new Float32Array(NFF * 3);
+  for (let i = 0; i < NFF; i++) { const side = i % 3, v = side === 2 ? V(60 + Math.random() * 250, 30 + Math.random() * 70) : V(side ? 310 + Math.random() * 40 : 28 + Math.random() * 40, 120 + Math.random() * 420); ffBase.push([v.x, .9 + Math.random() * 1.6, v.z, Math.random() * 6.3, .5 + Math.random() * .6]); }
   const ffGeo = new THREE.BufferGeometry(); ffGeo.setAttribute('position', new THREE.BufferAttribute(ffPos, 3));
   const dot = (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d'); const gr = g.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,250,200,1)'); gr.addColorStop(.35, 'rgba(255,230,120,.6)'); gr.addColorStop(1, 'rgba(255,220,100,0)'); g.fillStyle = gr; g.fillRect(0, 0, 32, 32); return new THREE.CanvasTexture(c); })();
-  const ff = new THREE.Points(ffGeo, new THREE.PointsMaterial({ map: dot, size: 1.4, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xffe066 })); ff.frustumCulled = false; table.add(ff);
+  const ff = new THREE.Points(ffGeo, new THREE.PointsMaterial({ map: dot, size: .85, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xffe066 })); ff.frustumCulled = false; table.add(ff);
+  const huntGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: 0xffe680, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); huntGlow.scale.setScalar(1.6); huntGlow.visible = false; table.add(huntGlow);
+  const huntRing = new THREE.Mesh(new THREE.RingGeometry(.55, .82, 40), new THREE.MeshBasicMaterial({ color: 0xffe066, transparent: true, opacity: .8, depthWrite: false, side: THREE.DoubleSide })); huntRing.rotation.x = -Math.PI / 2; huntRing.visible = false; table.add(huntRing);
+  const moonSpr = new THREE.Sprite(new THREE.SpriteMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const gr = g.createRadialGradient(64, 64, 18, 64, 64, 64); gr.addColorStop(0, 'rgba(255,246,220,1)'); gr.addColorStop(.32, 'rgba(255,240,200,.95)'); gr.addColorStop(.36, 'rgba(190,200,255,.45)'); gr.addColorStop(1, 'rgba(150,160,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })(), transparent: true, depthWrite: false, opacity: 0 }));
+  { const v = V(92, 52, 4.4); moonSpr.position.copy(v); moonSpr.scale.setScalar(3.4); table.add(moonSpr); }
   globalThis.__nf = (dt, now, blink) => {
     const t = now / 1000;
+    const H = S.ffh; huntGlow.visible = huntRing.visible = !!H;
+    if (H) { const v = V(H.x, H.y); huntGlow.position.set(v.x + Math.sin(t * 3) * .12, .75 + Math.sin(t * 5) * .12, v.z + Math.cos(t * 2.3) * .12); huntGlow.material.opacity = .75 + .25 * Math.sin(t * 9);
+      const left = Math.max(0, (H.until - S.time) / 10); huntRing.position.set(v.x, .03, v.z); huntRing.scale.setScalar(.6 + left * .8); huntRing.material.opacity = .45 + .4 * (Math.floor(t * 4) % 2); }
+    const moonOn = S.time < (S.moonUntil || 0); moonSpr.material.opacity += ((moonOn ? .95 : 0) - moonSpr.material.opacity) * Math.min(1, dt * 3);
     for (const a of arrows) { const on = !S.over && a.on(); a.mats.forEach((m, k) => { m.emissiveIntensity = on ? (Math.floor(t * 6) % 3 === 2 - k ? 2.4 : .5) : .32; }); }
-    for (const w of wingFx) { const lit = w.s.lit; w.mat.emissiveIntensity = (lit ? 1.4 : .2) + (w.s.flash || 0) * 3; w.wm.opacity = lit ? 1 : .55 + .12 * Math.sin(t * 2); w.wing.scale.x = lit ? 1 + .12 * Math.sin(t * 9) : 1; w.s.flash = Math.max(0, (w.s.flash || 0) - dt * 5); }
+    for (const w of wingFx) { const lit = w.s.lit; w.mat.emissiveIntensity = (lit ? 1.4 : .2) + (w.s.flash || 0) * 3; w.wm.emissiveIntensity = (lit ? 1.1 + .25 * Math.sin(t * 8) : .22) + (w.s.flash || 0) * 1.5; w.s.flash = Math.max(0, (w.s.flash || 0) - dt * 5); }
     for (const f of flowers) { f.pm.emissiveIntensity = .55 + .3 * Math.sin(t * 1.3 + f.ph); f.g.rotation.y += dt * .15; }
     for (let i = 0; i < NFF; i++) { const [x, y, z, ph, sp] = ffBase[i]; ffPos[i * 3] = x + Math.sin(t * sp + ph) * .6; ffPos[i * 3 + 1] = y + Math.sin(t * sp * 1.7 + ph) * .25; ffPos[i * 3 + 2] = z + Math.cos(t * sp * .8 + ph) * .6; }
-    ffGeo.attributes.position.needsUpdate = true; ff.material.opacity = .65 + .35 * Math.sin(t * 3.1);
+    ffGeo.attributes.position.needsUpdate = true; const moon = S.time < (S.moonUntil || 0); ff.material.opacity = (moon ? .85 : .4) + .2 * Math.sin(t * 3.1); ff.material.size = moon ? 1.15 : .85;
   };
 }
 
