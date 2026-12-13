@@ -135,11 +135,10 @@ button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 #loading { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; text-align: center; padding: 16px; transition: opacity .35s ease; --spl: url(splash-wide.jpg); background: #05060d var(--spl) center / cover no-repeat; }
 #loading.out { opacity: 0; pointer-events: none; }
 /* Titelbild als Ladebildschirm: Querformat breit, Hochformat hoch; Tischname und Ladebalken unten */
-#loading::before { content: ''; position: absolute; inset: 0; background: var(--spl) center / contain no-repeat; -webkit-backdrop-filter: blur(22px) brightness(.55); backdrop-filter: blur(22px) brightness(.55); }   /* ganzes Bild vorne, Ränder mit unscharfer Kopie gefüllt */
+#loading::before { content: ''; position: absolute; inset: 0; background: var(--spl) center / cover no-repeat; -webkit-backdrop-filter: blur(22px) brightness(.55); backdrop-filter: blur(22px) brightness(.55); }   /* ganzes Bild vorne, Ränder mit unscharfer Kopie gefüllt */
 @media (orientation: portrait) { #loading { --spl: url(splash-tall.jpg); } }
-@media (orientation: portrait) and (min-aspect-ratio: 3/5) { #loading::before { background-size: cover; -webkit-backdrop-filter: none; backdrop-filter: none; } }   /* nur breitere Hochformate füllen; schmale Handys zeigen das ganze Bild mit unscharfem Rand, damit der Titel nicht abgeschnitten wird */
-@media (max-aspect-ratio: 16/9) and (orientation: landscape) { #loading::before { background-size: cover; -webkit-backdrop-filter: none; backdrop-filter: none; } }
-@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 5/4) { #loading { --spl: url(splash-square.jpg); } #loading::before { background-size: cover; -webkit-backdrop-filter: none; backdrop-filter: none; } }   /* fast quadratisch: eigenes Bild */
+@media (orientation: portrait) and (max-aspect-ratio: 3/5) { #loading::before { background-size: contain; } }   /* nur sehr schmale Handys: ganzes Bild mit unscharfem Rand, sonst wäre der Titel abgeschnitten */
+@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 5/4) { #loading { --spl: url(splash-square.jpg); } }   /* fast quadratisch: eigenes Bild */
 #loading::after { content: ''; position: absolute; inset: auto 0 0; height: 32%; background: linear-gradient(transparent, rgba(0,0,0,.82)); }
 #loading .ld-in { position: absolute; z-index: 1; left: 0; right: 0; bottom: max(28px, 6vh); gap: 6px; }
 #loading .ld-logo { background: linear-gradient(90deg, #ffd25a, #ff7a4a); -webkit-background-clip: text; background-clip: text; font-size: clamp(1.3rem, 4.5vw, 2rem); filter: drop-shadow(0 2px 6px rgba(0,0,0,.8)); }
@@ -4898,17 +4897,17 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
   const hd = document.createElement('canvas'); hd.width = IW; hd.height = IH; const lgHd = hd.getContext('2d');
   // Jeder Tisch: eigene Farben (a = Punkte, b = Text, c = Akzent), Schrift (b = Bungee, n = schmal) und Anordnung
   const TH = {
-    nachtfalter:  { a: '#f6e6ff', b: '#9ff0ff', c: '#c77dff', f: 'b', lay: 'center' },
+    nachtfalter:  { a: '#f6e6ff', b: '#9ff0ff', c: '#c77dff', f: 'n', lay: 'center' },
     tiefsee:      { a: '#e4fdff', b: '#ffd98a', c: '#3fe0cf', f: 'n', lay: 'gauge' },
-    jaguar:       { a: '#fff6cf', b: '#8dffb4', c: '#ffd23f', f: 'b', lay: 'split' },
+    jaguar:       { a: '#fff6cf', b: '#8dffb4', c: '#ffd23f', f: 'n', lay: 'split' },
     buehnenbrand: { a: '#ffffff', b: '#ffd23f', c: '#ff4a3c', f: 'n', lay: 'eq' },
-    goldrausch:   { a: '#ffe9b8', b: '#ffad66', c: '#ffc24a', f: 'b', lay: 'stars' },
+    goldrausch:   { a: '#ffe9b8', b: '#ffad66', c: '#ffc24a', f: 'n', lay: 'stars' },
     behemoth:     { a: '#ecfff6', b: '#ff6a5a', c: '#3dffa0', f: 'n', lay: 'hazard' },
-    wildfang:     { a: '#ffffff', b: '#ffe866', c: '#7dff6a', f: 'b', lay: 'card' },
-    piratenbucht: { a: '#fff4dc', b: '#6ff0e6', c: '#ffc45a', f: 'b', lay: 'banner' },
+    wildfang:     { a: '#ffffff', b: '#ffe866', c: '#7dff6a', f: 'n', lay: 'card' },
+    piratenbucht: { a: '#fff4dc', b: '#6ff0e6', c: '#ffc45a', f: 'n', lay: 'banner' },
   }[TABLE_ID];
-  const HF = px => TH.f === 'b' ? `400 ${px}px Bungee, Impact, sans-serif` : `700 ${Math.round(px * 1.3)}px "Barlow Condensed", Arial Narrow, sans-serif`;
-  const HS = px => `700 ${px}px "Barlow Condensed", Arial Narrow, sans-serif`;
+  const HF = px => `700 ${Math.round(px * 1.3)}px "Barlow Condensed", "Segoe UI", Roboto, Arial, sans-serif`;   // klare, moderne Schrift
+  const HS = px => `700 ${px}px "Barlow Condensed", "Segoe UI", Roboto, Arial, sans-serif`;
   const glo = (col, b = 16) => { lg.shadowColor = col; lg.shadowBlur = b; }, noGlo = () => { lg.shadowBlur = 0; };
   const rr = (x, y, w, h, r) => { lg.beginPath(); lg.roundRect(x, y, w, h, r); };
   const rgba = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
@@ -5009,6 +5008,7 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
       if (info && !(g.rec && !g.match && u > 3.3 && Math.floor(u * 3) % 2)) put(info, DW / 2, 72, MID, A, DW - 14);
       if (u > 2.4) put('LEVEL ' + g.lv + (g.combo > 1 ? '  ·  BESTE COMBO ×' + g.combo : ''), DW / 2, 95, SMALL, B, DW - 20);
     }
+    if (lg === lgHd) { if (u < 1.7) { lg.save(); lg.globalAlpha = u < 1 ? 1 : 1 - (u - 1) / .7; glo(TH.c, 22); put('GAME OVER', DW / 2, 50 + (u > 1 ? (u - 1) * 14 : 0), BIG, u < 1 && Math.floor(u * 4) % 2 ? B : A); noGlo(); lg.restore(); } return; }   // moderne Anzeige: weich ausblenden statt zerbröseln
     lg.fillStyle = Math.floor(u * 4) % 2 ? B : A;
     for (const q of crumble.P) { const f = u - q.dl; if (f < 0) { lg.fillRect(q.x, q.y, 1, 1); continue; } const yy = q.y + 120 * f * f, xx = q.x + q.vx * f; if (yy < DH) { lg.globalAlpha = Math.max(0, 1 - f * 1.2); lg.fillRect(Math.round(xx), Math.round(yy), 1, 1); lg.globalAlpha = 1; } }
   };
