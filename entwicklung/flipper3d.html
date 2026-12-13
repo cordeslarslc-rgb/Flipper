@@ -108,12 +108,17 @@ button {
 }
 button:hover { border-color: var(--amber); }
 button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
-#loading { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; text-align: center; padding: 16px; transition: opacity .35s ease; --spl: url(splash-wide.jpg); background: #05060d var(--spl) center / cover no-repeat; }
+#loading { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; text-align: center; padding: 16px; transition: opacity .35s ease; --spl: url(splash-wide.jpg); background: linear-gradient(#143669, #1a1430 55%, #280e0e); }
+#loading.ok { background: #05060d var(--spl) center / cover no-repeat; }   /* Bild erst zeigen, wenn es geladen ist: kein schwarzer Zwischenschritt */
+html.iosgap #loading { position: absolute; }   /* iOS-Web-App: feste Ebenen schneidet iOS unten ab, deshalb wie die App auf volle Höhe */
+html:has(#loading:not(.out)), html:has(#loading:not(.out)) body { background: linear-gradient(#143669, #280e0e) fixed; }   /* Ränder unter Status- und Adressleiste passend zum Bild */
 #loading.out { opacity: 0; pointer-events: none; }
 /* Titelbild als Ladebildschirm: Querformat breit, Hochformat hoch; Tischname und Ladebalken unten */
-#loading::before { content: ''; position: absolute; inset: 0; background: var(--spl) center / cover no-repeat; -webkit-backdrop-filter: blur(22px) brightness(.55); backdrop-filter: blur(22px) brightness(.55); }   /* ganzes Bild vorne, Ränder mit unscharfer Kopie gefüllt */
+#loading::before { content: ''; position: absolute; inset: 0; background: var(--spl) center / cover no-repeat; -webkit-backdrop-filter: blur(22px) brightness(.55); backdrop-filter: blur(22px) brightness(.55); opacity: 0; transition: opacity .3s ease; }
+#loading.ok::before { opacity: 1; } #loading.now::before { transition: none; }   /* ganzes Bild vorne, Ränder mit unscharfer Kopie gefüllt */
 @media (orientation: portrait) { #loading { --spl: url(splash-tall.jpg); } }
-@media (orientation: portrait) and (max-aspect-ratio: 3/5) { #loading::before { background-size: contain; } }   /* nur sehr schmale Handys: ganzes Bild mit unscharfem Rand, sonst wäre der Titel abgeschnitten */
+@media (orientation: portrait) { #loading::before { background-position: 52% 50%; } }   /* Handy hoch: Bild füllt den ganzen Schirm, der Schriftzug bleibt ganz drauf */
+@media (max-aspect-ratio: 11/25) { #loading::before { background-size: 140vw auto; background-position: 52% 0; } }   /* nur extrem schmale Geräte: oben bündig, unten liegt der Ladebalken */
 @media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 5/4) { #loading { --spl: url(splash-square.jpg); } }   /* fast quadratisch: eigenes Bild */
 #loading::after { content: ''; position: absolute; inset: auto 0 0; height: 32%; background: linear-gradient(transparent, rgba(0,0,0,.82)); }
 #loading .ld-in { position: absolute; z-index: 1; left: 0; right: 0; bottom: max(28px, 6vh); gap: 6px; }
@@ -869,6 +874,11 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
     </div>
   </div>
   <div id="loading"><div class="ld-in"><span class="ld-logo" id="ldName"></span><span class="ld-tag">⚡ Kugelblitz</span><span class="ld-bar"><i></i></span><span class="ld-msg" id="ldMsg"></span></div></div>
+  <script>(function () {   // Titelbild vorladen; erst wenn es da ist, sanft einblenden (aus dem Speicher: sofort)
+    var l = document.getElementById('loading'), a = innerWidth / Math.max(1, innerHeight), f = a < .8 ? 'splash-tall.jpg' : a <= 1.25 ? 'splash-square.jpg' : 'splash-wide.jpg';
+    var i = new Image(), ok = function () { l.classList.add('ok'); }; i.onload = i.onerror = ok; i.src = f; if (i.complete) l.classList.add('ok', 'now'); setTimeout(ok, 3000);
+    try { var m = document.querySelector('meta[name=theme-color]'); if (m) { window.__themeC = m.content; m.content = '#143669'; } } catch (e) {}
+  })();</script>
 </div>
 
 <script>
@@ -956,7 +966,7 @@ function switchTable(id) {
   if (typeof liveTableSwitch === 'function') liveTableSwitch(id);
   // gleiche Optik wie nach dem Neuladen: Name des neuen Tischs auf dem Hintergrund des neuen Tischs
   const N = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', jaguar: 'Jaguar', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch', behemoth: 'Monsterstadt', wildfang: 'Wildfang', piratenbucht: 'Piratenbucht' };
-  const l = document.createElement('div'); l.id = 'loading'; l.className = 'in';
+  const l = document.createElement('div'); l.id = 'loading'; l.className = 'in ok now';
   l.innerHTML = '<div class="ld-in"><span class="ld-logo">' + (N[id] || '') + '</span><span class="ld-tag">⚡ Kugelblitz</span><span class="ld-bar"><i></i></span><span class="ld-msg"></span></div>';
   document.documentElement.dataset.table = id; $('app').appendChild(l);
   setTimeout(() => location.reload(), 260);
@@ -7568,7 +7578,7 @@ const PIX_BUDGET = [0.65e6, 1.2e6, 2.6e6], DPR_CAP = [1, 1.25, 2];
 let pixScale = 1; // schwache Geräte: Auflösung stufenweise weiter senken, damit die Flipper ohne Verzögerung reagieren
 function pixelRatioFor(l, w, h) {
   const dpr = window.devicePixelRatio || 1, want = l === 2 ? Math.max(dpr, 1.25) : dpr;
-  const bud = l === 2 && touchDevice ? 1.7e6 : PIX_BUDGET[l];   // Tablets: „Hoch“ mit etwas weniger Bildpunkten, sonst wird es zäh
+  const bud = l === 2 && touchDevice ? (Math.min(w, h) < 520 ? 1.1e6 : 1.7e6) : PIX_BUDGET[l];   // Handy: knapp 1,8-fache Pixeldichte ist auf dem kleinen Schirm genauso scharf, aber viel schneller   // Tablets: „Hoch“ mit etwas weniger Bildpunkten, sonst wird es zäh
   return Math.max(l === 0 ? .4 : .6, Math.min(want, DPR_CAP[l], Math.sqrt(bud * (l === 0 ? pixScale : 1) / Math.max(1, w * h))));
 }
 function resize() {
@@ -7591,9 +7601,9 @@ function applyQuality(l) {
   if (l > 0) pixScale = 1;
   qLevel = l;
   key.castShadow = l > 0;
-  flashLight.visible = l === 2;   // jedes Punktlicht kostet in jedem Bildpunkt Rechenzeit
+  flashLight.visible = l === 2 && !touchDevice;   // jedes Punktlicht kostet in jedem Bildpunkt Rechenzeit
   fill.visible = l > 0;
-  renderer.shadowMap.type = l === 2 ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
+  renderer.shadowMap.type = l === 2 && !touchDevice ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
   const samples = l === 2 && !touchDevice ? 4 : 2;   // Tablet/Handy: hohe Pixeldichte, 2-fach-Glättung reicht
   for (const rt of [composer.renderTarget1, composer.renderTarget2]) if (rt.samples !== samples) { rt.samples = samples; rt.dispose(); }
   const size = l === 2 ? 2048 : 1024;
@@ -8081,7 +8091,7 @@ function frame(now) {
   sync(dt); updateCamera(dt); hud(); watchPerf(raw); musicTick();
   let sp = 0; for (const b of balls) if (onField(b) && !S.over) sp += Math.hypot(b.vx, b.vy);
   rolling(sp);
-  frameNo++; if (qLevel === 2 || (qLevel === 1 && frameNo % 3 === 0)) renderer.shadowMap.needsUpdate = true;
+  frameNo++; if ((qLevel === 2 && (!touchDevice || frameNo % 2 === 0)) || (qLevel === 1 && frameNo % 3 === 0)) renderer.shadowMap.needsUpdate = true;   // Handy: Schatten jedes zweite Bild, spart einen ganzen Szenen-Durchgang
   fpsTick(raw);
   if (qLevel < 2) renderer.render(scene, camera); else composer.render();
   requestAnimationFrame(frame);
@@ -8209,6 +8219,7 @@ const bootDone = () => {
   try { renderer.compile(scene, camera); } catch (e) {}
   if (autoStart && !VIEW && menuState() === 'start' && premiumOk && !BATTLE && $('acct').hidden) newGame();   // gewählter Tisch: gleich spielen, ohne dass das Menü noch einmal aufblitzt
   const l = $('loading'); l.classList.add('out'); setTimeout(() => l.remove(), 400); window.__flipperReady = true;
+  try { const m = document.querySelector('meta[name=theme-color]'); if (m && window.__themeC) m.content = window.__themeC; } catch (e) {}
 };
 if (PIR_ALL.length) {
   const bar = document.querySelector('#loading .ld-bar i'), msg = $('ldMsg');
