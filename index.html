@@ -4928,7 +4928,7 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
       score(DW / 2, 50, 31); line(72); put(stat, DW / 2, 87, HS(11), B, DW - 20);
     } else if (L === 'card') {   // Punkte in einer Karte, Kugeln und Level oben in den Ecken
       pips(14, 13, 'left'); chip('LEVEL ' + lvNum(), DW - 30, 13, C, '#0a1a0a');
-      rr(22, 22, DW - 44, 52, 9); lg.fillStyle = rgba(C, .12); lg.fill(); lg.strokeStyle = rgba(C, .7); lg.lineWidth = .8; lg.stroke();
+      rr(22, 22, DW - 44, 52, 9); lg.strokeStyle = rgba(C, .7); lg.lineWidth = .8; lg.stroke();
       put(top || ' ', DW / 2, 31, HS(9), C, DW - 60); score(DW / 2, 53, 25, 'center', DW - 60); put(stat, DW / 2, 89, HS(11), B, DW - 20);
     } else if (L === 'gauge') {   // Punkte links, rechts eine Tiefenskala, Status mit Akzentbalken
       put(top, 12, 14, HS(11), B, 120, 'left'); pips(DW - 30, 14, 'right');
@@ -4941,7 +4941,7 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
       put(top, 12, 22, HS(10), C, 110, 'left');
       score(12, 50, 30, 'left', DW - 60);
       put('KUGEL', DW - 12, 36, HS(9), C, 40, 'right'); glo(B, 12); put(S.ballNo + '/' + S.balls, DW - 12, 52, HF(16), B, 40, 'right'); noGlo();
-      lg.fillStyle = rgba(C, .18); rr(10, 79, DW - 20, 16, 3); lg.fill(); put(stat, DW / 2, 87.5, HS(11), A, DW - 28);
+      put(stat, DW / 2, 87.5, HS(11), A, DW - 28);
     } else if (L === 'eq') {   // Equalizer-Balken hinter den Punkten, wie bei einer Bühnenanzeige
       for (let i = 0; i < 30; i++) { const h = 6 + 22 * Math.abs(Math.sin(t * (2.2 + (i % 5) * .7) + i * 1.7)) * (.5 + .5 * Math.sin(i * .9)) ** 2; const gr = lg.createLinearGradient(0, 100 - h, 0, 100); gr.addColorStop(0, rgba(B, .5)); gr.addColorStop(1, rgba(C, .25)); lg.fillStyle = gr; rr(8 + i * 6, 100 - h, 4, h, 1.5); lg.fill(); }
       put(top, 12, 14, HS(11), B, 110, 'left'); pips(DW - 12, 14, 'right');
@@ -4950,10 +4950,8 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
       put(top, DW / 2, 13, HS(11), B, 120); line(13, 10, 50); line(13, DW - 50, DW - 10);
       score(DW / 2, 46, 27, 'center', DW - 56); lg.font = '400 16px sans-serif'; glo(C, 12); put('★', 16, 46, HF(14), C, 20); put('★', DW - 16, 46, HF(14), C, 20); noGlo();
       pips(DW / 2, 68); put(stat, DW / 2, 88, HS(11), B, DW - 20);
-    } else if (L === 'banner') {   // Band oben mit Name, Punkte groß, Kanonenkugeln darunter
-      lg.font = HS(11); const w = Math.min(DW - 50, lg.measureText(top || 'X').width + 26), x0 = DW / 2 - w / 2;
-      lg.beginPath(); lg.moveTo(x0 - 6, 6); lg.lineTo(x0 + w + 6, 6); lg.lineTo(x0 + w, 13); lg.lineTo(x0 + w + 6, 20); lg.lineTo(x0 - 6, 20); lg.lineTo(x0, 13); lg.closePath(); lg.fillStyle = rgba(C, .9); lg.fill();
-      put(top, DW / 2, 13.5, HS(11), '#2a1606', w - 10);
+    } else if (L === 'banner') {   // ohne Namen oben: nur Punkte, Kanonenkugeln und Status; Kugel-Schutz blinkt oben
+      if (saveOn) put(top, DW / 2, 13, HS(11), C, DW - 40);
       score(DW / 2, 49, 30); pips(DW / 2, 70); put(stat, DW / 2, 88, HS(11), B, DW - 20);
     } else {   // split: Level-Kapsel oben, Punkte, unten Kugeln links und Status rechts
       chip('LEVEL ' + lvNum() + ' · ' + LV().name.toUpperCase(), DW / 2, 13, rgba(C, .9), '#1a1206');
@@ -5028,7 +5026,6 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
     else { lg = lgLo; lg.fillStyle = inv ? C1 : '#000'; lg.fillRect(0, 0, DW, DH); }
     lg.textBaseline = 'middle';
     const A = HDm ? TH.a : inv ? '#000' : C1, B = HDm ? TH.b : inv ? '#000' : C2;
-    if (HDm) { const gr = lg.createRadialGradient(DW / 2, DH / 2, 4, DW / 2, DH / 2, DW * .6); gr.addColorStop(0, rgba(TH.c, .16)); gr.addColorStop(1, rgba(TH.c, 0)); lg.fillStyle = gr; lg.fillRect(0, 0, DW, DH); }
     if (!frameImg.ok) chase(t, B);
     if (S.entry) {
       put('NEUER HIGHSCORE!', DW / 2, 22, MID, A); put(fmt(S.score), DW / 2, 54, BIG, B);
