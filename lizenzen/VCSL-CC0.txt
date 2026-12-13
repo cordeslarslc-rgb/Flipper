@@ -1,0 +1,6 @@
+Musik des Tisches "Jaguar" (musik/dschungel.mp3):
+Einzelne Instrumenten-Aufnahmen (Marimba, Schlitztrommel, Conga, Bongos, Shaker,
+Rahmentrommel, Okarina, Kalimba) aus der Versilian Community Sample Library (VCSL),
+https://github.com/sgossner/VCSL
+Lizenz: Creative Commons CC0 1.0 Universal (gemeinfrei, keine Bedingungen).
+Die Aufnahmen wurden gekürzt, in der Lautstärke angeglichen und zu einer Datei zusammengefügt.

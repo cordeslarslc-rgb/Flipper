@@ -1148,8 +1148,8 @@ const TRACK_A = [[261, 286, 0], [262, 256, .7], [257, 218, 1.5], [236, 192, 1.95
 // Inselbahn (ohne Looping): links hinauf über die Schatzinsel, oben links im Bogen herum, an der linken Wand zurück, Ende als Loch in der Luft über der linken Inlane
 const TRACK_B = [[60, 262, R / 20], [57, 236, .55], [56, 212, .85], [62, 182, 1.15], [79, 148, 1.45], [112, 132, 1.65], [150, 120, 1.8], [182, 106, 1.9], [192, 80, 1.95], [172, 50, 2.0], [130, 38, 2.0], [86, 44, 1.95], [52, 66, 1.85], [46, 100, 1.75], [45, 140, 1.62], [44, 190, 1.48], [44, 240, 1.35], [42, 282, 1.26], [41, 312, 1.18], [43, 336, 1.08], [50, 358, .96]];   // Bahnende verlängert: bis kurz vor die linke Inlane   // Abstand zur linken Wand: Holzrand nicht abgeschnitten
 const EX3 = 296, EY3 = 290;   // Jaguar: Brücke endet früher, die Abfahrt rechts ist kürzer
-const RAMP = T8 ? TRACK_A.map(p => [p[0], p[1]]) : T7 ? [[88, 300], [86, 256], [80, 210], [72, 164], [68, 124], [72, 98], [110, 84], [160, 92], [210, 84], [258, 94], [298, 108], [322, 140], [326, 184], [318, 226], [322, 268], [314, 310], [304, 342], [298, 368]] : T6 ? [[196, 290], [192, 240], [186, 190], [182, 140], [176, 100], [150, 70], [110, 58], [72, 72], [48, 110], [40, 160], [40, 220], [44, 280], [56, 330], [72, 364]] : T2 ? CORK_PTS.map(p => [p[0], p[1]]) : T3 ? [[60, 262], [48, 212], [56, 165], [78, 130], [110, 116], [134, 138], [128, 185], [150, 228], [190, 242], [235, 240], [262, 250], [282, 268], [EX3, EY3]] : TK ? [[60, 262], [46, 185], [56, 120], [92, 72], [150, 46], [220, 42], [285, 56], [330, 92], [350, 150], [350, 240], [344, 330], [334, 400], [320, 450], [314, 472]] : [[60, 262], [46, 185], [60, 120], [96, 78], [136, 54], [168, 50], [184, 66]];
-const RAMP_H = T8 ? TRACK_A.map(p => p[2]) : T7 ? [0, .8, 1.6, 2.4, 2.9, 3.05, 3.1, 3.1, 3.05, 2.95, 2.8, 2.55, 2.2, 1.8, 1.35, .85, .35, 0] : T6 ? [0, .9, 1.8, 2.5, 2.9, 3.1, 3.1, 3.0, 2.7, 2.2, 1.6, .95, .4, 0] : T2 ? CORK_PTS.map(p => p[2]) : T3 ? [0, .9, 1.8, 2.5, 2.9, 3.0, 2.9, 2.75, 2.6, 2.3, 1.55, .7, 0] : TK ? [0, .9, 1.9, 2.6, 3.0, 3.1, 3.1, 3.0, 2.8, 2.4, 1.8, 1.1, .45, 0] : [0, 0.9, 1.8, 2.2, 1.8, 1.0, 0];
+const RAMP = T8 ? TRACK_A.map(p => [p[0], p[1]]) : T7 ? [[88, 300], [86, 256], [80, 210], [72, 164], [68, 124], [72, 98], [110, 84], [160, 92], [210, 84], [258, 94], [298, 108], [322, 140], [326, 184], [318, 226], [322, 268], [314, 310], [304, 342], [298, 368]] : T6 ? [[196, 290], [192, 240], [186, 190], [182, 140], [176, 100], [150, 70], [110, 58], [72, 72], [48, 110], [40, 160], [40, 220], [44, 280], [56, 330], [72, 364]] : T2 ? CORK_PTS.map(p => [p[0], p[1]]) : T3 ? [[60, 262], [44, 226], [58, 196], [44, 162], [64, 130], [104, 113], [134, 138], [128, 185], [150, 228], [190, 242], [235, 240], [262, 250], [282, 268], [EX3, EY3]] : TK ? [[60, 262], [46, 185], [56, 120], [92, 72], [150, 46], [220, 42], [285, 56], [330, 92], [350, 150], [350, 240], [344, 330], [334, 400], [320, 450], [314, 472]] : [[60, 262], [46, 185], [60, 120], [96, 78], [136, 54], [168, 50], [184, 66]];
+const RAMP_H = T8 ? TRACK_A.map(p => p[2]) : T7 ? [0, .8, 1.6, 2.4, 2.9, 3.05, 3.1, 3.1, 3.05, 2.95, 2.8, 2.55, 2.2, 1.8, 1.35, .85, .35, 0] : T6 ? [0, .9, 1.8, 2.5, 2.9, 3.1, 3.1, 3.0, 2.7, 2.2, 1.6, .95, .4, 0] : T2 ? CORK_PTS.map(p => p[2]) : T3 ? [0, .75, 1.5, 2.2, 2.7, 3.0, 3.0, 2.9, 2.75, 2.6, 2.3, 1.55, .7, 0] : TK ? [0, .9, 1.9, 2.6, 3.0, 3.1, 3.1, 3.0, 2.8, 2.4, 1.8, 1.1, .45, 0] : [0, 0.9, 1.8, 2.2, 1.8, 1.0, 0];
 const RAMP_EXIT = T7 ? [298, 372] : T6 ? [76, 372] : T3 ? [EX3, EY3] : T2 ? [318, 318] : T8 ? [316, 446] : TK ? [314, 474] : [185, 70], RAMP_BACK = T7 ? [88, 318] : T6 ? [196, 306] : T8 ? [259, 340] : T2 ? [330, 224] : [62, 276], FUN_BACK = T2 || T8 ? [62, 276] : [330, 224];
 
 const mkFlip = (px, py, side, len, rest, up) => ({ px, py, side, len, rest, up, a: rest, w: 0, held: false });
@@ -1456,7 +1456,7 @@ function musicStep(t, step, style) {
   if (T4) { rockStep(t, step, style); return; }
   if (T5) { westStep(t, step, style); return; }
   if (T2) { deepStep(t, step, style); return; }
-  if (T3) { jungleStep(t, step, style); return; }
+  if (T3) { if (JGS.buf) jungleStep2(t, step, style); else jungleStep(t, step, style); return; }
   const bar = Math.floor(step / 16) % 4, s16 = step % 16, [root, chord] = CHORDS[bar], dur16 = 60 / BPM[style] / 4;
   const drive = style === 'multi' || style === 'wizard';
   // Flächen zu jedem Takt
@@ -1697,6 +1697,63 @@ function jungleStep(t, step, style) {
   if (drive && s16 === 0) mEcho('sine', mtof(chord[bar] + 12), t, d16 * 7, .04, 3000, .08, .5);
   if (s16 === 14 && bar === 3) bird(t);
 }
+// Jaguar: neues Dschungel-Stück aus echten Instrumenten-Aufnahmen (VCSL, CC0): Marimba, Schlitztrommel, Congas, Bongos, Shaker, Rahmentrommel, Okarina, Kalimba.
+// Alle Töne stecken in einer Datei; bis sie geladen ist, läuft das alte, erzeugte Stück.
+const JGS = { buf: null, busy: false, seg: {}, off: {"mar_C2": [0, 2.2], "mar_G2": [2.45, 2.0], "mar_F3": [4.7, 1.8], "mar_C4": [6.75, 1.5], "mar_G4": [8.5, 1.3], "mar_F5": [10.05, 1.0], "mar_C6": [11.3, 0.9], "log_hi": [12.45, 0.9], "log_lo": [13.6, 0.9], "conga": [14.75, 0.6], "conga_slap": [15.6, 0.5], "tumba": [16.35, 0.6], "bongo_h": [17.2, 0.45], "bongo_l": [17.9, 0.5], "shk_d": [18.65, 0.25], "shk_u": [19.15, 0.25], "boom": [19.65, 1.6], "oca_C4": [21.5, 2.6], "oca_E4": [24.35, 2.6], "oca_A4": [27.2, 2.6], "oca_C5": [30.05, 2.6], "kal_Fs4": [32.9, 2.2], "kal_B3": [35.35, 2.4]} };
+function jgLoad() {
+  if (!T3 || JGS.busy || !ac) return; JGS.busy = true;
+  fetch('musik/dschungel.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(ab => new Promise((ok, no) => ac.decodeAudioData(ab, ok, no))).then(buf => {
+    const d = buf.getChannelData(0), sr = buf.sampleRate;
+    for (const k in JGS.off) { const [s, len] = JGS.off[k]; let i = Math.max(0, Math.floor((s - .01) * sr)); const lim = Math.min(d.length - 1, i + Math.floor(.2 * sr)); while (i < lim && Math.abs(d[i]) < .004) i++; JGS.seg[k] = [Math.max(0, i / sr - .002), len]; }
+    JGS.buf = buf;
+  }).catch(() => { JGS.busy = false; });
+}
+function jgPlay(k, t, rate, vol, dur = 0, pan = 0) {
+  const g = JGS.seg[k]; if (!g || !MUS.jg) return;
+  const src = ac.createBufferSource(); src.buffer = JGS.buf; src.playbackRate.value = rate;
+  const gn = ac.createGain(), L = Math.min(g[1] / rate, dur || 99);
+  gn.gain.setValueAtTime(vol, t); if (dur && dur < g[1] / rate) { gn.gain.setValueAtTime(vol, t + Math.max(.02, L - .12)); gn.gain.linearRampToValueAtTime(.0001, t + L); }
+  let node = src.connect(gn); if (pan && ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = pan; node = node.connect(p); }
+  node.connect(MUS.jg); src.start(t, g[0], Math.min(g[1], L * rate + .01)); src.stop(t + L + .05);
+}
+// Gemessene Tonhöhe jeder Aufnahme (Midi, mit Feinstimmung) und ihr Name in der Datei
+const JG_MAR = [[47.94, 'mar_C2'], [54.94, 'mar_G2'], [64.99, 'mar_F3'], [72.04, 'mar_C4'], [78.98, 'mar_G4'], [88.98, 'mar_F5'], [96.01, 'mar_C6']];
+const JG_OCA = [[72.12, 'oca_C4'], [76, 'oca_E4'], [80.9, 'oca_A4'], [84.25, 'oca_C5']], JG_KAL = [[70.94, 'kal_B3'], [78.43, 'kal_Fs4']];
+const jgNear = (list, n) => list.reduce((a, b) => Math.abs(b[0] - n) < Math.abs(a[0] - n) ? b : a);
+function jgMar(n, t, v, pan = 0) { const [b, k] = jgNear(JG_MAR, n); jgPlay(k, t, Math.pow(2, (n - b) / 12), v, 0, pan); }
+function jgOca(n, t, v, dur) { const [b, k] = jgNear(JG_OCA, n); jgPlay(k, t, Math.pow(2, (n - b) / 12), v, dur, .15); }
+function jgKal(n, t, v) { const [b, k] = jgNear(JG_KAL, n); jgPlay(k, t, Math.pow(2, (n - b) / 12), v, 0, -.3); }
+// 8 Takte: Dm Dm Bb C | Dm F C A
+const JG_CH = [[38, [62, 65, 69]], [38, [62, 65, 69]], [34, [62, 65, 70]], [36, [64, 67, 72]], [38, [62, 65, 69]], [41, [65, 69, 72]], [36, [64, 67, 72]], [33, [61, 64, 69]]];
+const JG_MEL = [[[0, 69, 6], [6, 67, 2], [8, 65, 4], [12, 62, 4]], [[0, 65, 3], [3, 67, 3], [6, 69, 6], [12, 72, 4]], [[0, 70, 6], [6, 69, 2], [8, 67, 4], [12, 65, 4]], [[0, 67, 8], [8, 64, 4], [12, 67, 4]],
+  [[0, 74, 6], [6, 72, 2], [8, 69, 4], [12, 67, 2], [14, 69, 2]], [[0, 72, 6], [6, 69, 2], [8, 65, 8]], [[0, 67, 4], [4, 69, 2], [6, 67, 2], [8, 64, 4], [12, 60, 4]], [[0, 61, 8], [8, 64, 4], [12, 69, 4]]];
+const JG_LOG = ['lo', 0, 0, 'hi', 0, 0, 'lo', 0, 'hi', 0, 0, 'hi', 'lo', 0, 'hi', 0];
+function jungleStep2(t, step, style) {
+  const bar = Math.floor(step / 16) % 8, s16 = step % 16, [root, ch] = JG_CH[bar], d16 = 60 / BPM[style] / 4, sw = s16 % 2 ? d16 * .12 : 0, tt = t + sw;
+  const drive = style === 'multi' || style === 'wizard', up = style === 'wizard' ? 12 : 0, hurry = style === 'hurry';
+  const arp = [0, 1, 2, 1, 0, 2, 1, 2];
+  if (style === 'calm') {   // ruhig: weiche Marimba, Okarina, Kalimba, leise Schlitztrommel
+    if (s16 % 4 === 0) jgMar(ch[arp[(s16 / 4 + bar) % 8]], t, .2, (s16 % 8 ? .3 : -.3));
+    if (s16 === 0) jgMar(root + 12, t, .3);
+    if (s16 === 0 && bar % 2 === 0) jgPlay('log_lo', t, 1, .14);
+    if (s16 === 8 && bar % 4 === 1) jgKal(ch[2] + 12, t, .13);
+    for (const [s, n, l] of JG_MEL[bar]) if (s === s16 && bar >= 4) jgOca(n + 12, t, .1, l * d16 * .95);
+    return;
+  }
+  if (s16 === 0 || s16 === 10) jgPlay('boom', t, 1, s16 ? .3 : .45);
+  const lg = JG_LOG[s16]; if (lg) jgPlay('log_' + lg, tt, 1, lg === 'lo' ? .32 : .24, 0, lg === 'lo' ? -.2 : .2);
+  if (s16 === 4 || s16 === 12) jgPlay('conga_slap', tt, 1, .26, 0, .35);
+  if (s16 === 7 || s16 === 15 || (hurry && s16 === 13)) jgPlay('conga', tt, 1, .26, 0, .35);
+  if (s16 === 14 || (drive && s16 === 2)) jgPlay('tumba', tt, 1, .3, 0, .4);
+  jgPlay(s16 % 2 ? 'shk_u' : 'shk_d', tt, 1, (s16 % 4 === 2 ? .2 : .12) * (drive ? 1.3 : 1), 0, -.45);
+  if (drive && s16 % 2 === 1) jgPlay(s16 % 4 === 1 ? 'bongo_h' : 'bongo_l', tt, 1, .2, 0, -.35);
+  if (s16 === 0 || s16 === 6 || s16 === 10) jgMar(root + 12 + (s16 === 10 ? 7 : 0), t, .42);   // Marimba-Bass
+  if (s16 % 2 === 0) jgMar(ch[arp[(s16 / 2 + bar) % 8]] + up, tt, .22, s16 % 4 ? .35 : -.35);   // Achtel-Begleitung
+  if (s16 === 15 && bar % 2) jgMar(ch[2] + 12 + up, tt, .14, .4);
+  const melOn = drive || hurry || bar >= 4;   // Okarina: in der zweiten Hälfte, bei Multiball immer
+  if (melOn) for (const [s, n, l] of JG_MEL[bar]) if (s === s16) { jgOca(n + 12, t, drive ? .2 : .16, l * d16 * .95); if (drive) jgMar(n + 12 + up, t, .12, .2); }
+  if (!melOn && s16 === 8 && bar % 2 === 1) jgKal(ch[(bar >> 1) % 3] + 12, t, .14);
+}
 function musicTick() {
   if (!ac || !MUS.gain) return;
   const target = soundMode === 0 || musicLevel === 0 ? 0 : (musicLevel === 1 ? .18 : .38) * (S.paused ? .5 : 1);
@@ -1723,6 +1780,7 @@ function musicInit() {
     const mid = ac.createBiquadFilter(); mid.type = 'peaking'; mid.frequency.value = 900; mid.gain.value = 4; mid.Q.value = .8;
     const out = ac.createGain(); out.gain.value = .16; pre.connect(sh).connect(hp).connect(mid).connect(lp).connect(out).connect(MUS.gain); MUS.dist = pre;
   }
+  if (T3) { MUS.jg = sVerb(ac, MUS.gain, 2.4, .28); jgLoad(); }   // Jaguar: Hall für die Instrumente, Aufnahmen nachladen
   MUS.timer = setInterval(musicTick, 30);
 }
 function rolling(speed) {
@@ -4840,15 +4898,15 @@ function floorTexture() {
   label(TNAME.toUpperCase(), 185, 538, T6 ? 16 : 21, 'rgba(243,233,255,.85)');
   for (let i = 1; i <= 5; i++) label('×' + i, 125 + (i - 1) * 30, 511, 10, wall);
   label(T7 ? 'ENTWICKLUNG' : 'MULTIBALL', T7 ? 178 : 185, T7 ? 176 : 395, T7 ? 6 : 11, bump);
-  label(TN || TNF ? '' : T8 ? 'ACHTERBAHN' : T2 ? 'WAL' : T3 ? 'LIANE' : T5 ? 'MINENBAHN' : T4 ? 'DRAHTRAMPE' : 'RAMPE', T2 ? 92 : T8 ? 259 : 62, T2 ? 300 : T8 ? 350 : 312, TK ? 6 : 9, acc);
+  label(TN || TNF ? '' : T8 ? 'ACHTERBAHN' : T2 ? 'WAL' : T3 ? 'LIANE' : T5 ? 'MINENBAHN' : T4 ? 'DRAHTRAMPE' : 'RAMPE', T2 ? 92 : T8 ? 259 : 62, T2 ? 300 : T8 ? 350 : 312, TK ? 6 : T3 ? 12 : 9, acc);
   if (T4) { label('BACKSTAGE', SAUCER.x, SAUCER.y + 26, 6, wall); label('STIMMUNG', 185, 474, 7, '#ffffff'); }
   if (T5) { label('SALOON', SAUCER.x, SAUCER.y - 14, 6, wall); label('GOLDADER', 185, 474, 7, '#ffe9a0'); label('DUELL', 205, 288, 5, bump); label('TNT', TNT.x, TNT.y + 32, 6, '#ff5a3a'); label('DAMPFLOK', 300, TRAIN_Y + 4, 5, acc, -Math.PI / 2); label('EXPRESS', 198, 226, 5, '#ffe9a0'); }
   if (T7) { label('NEST', SAUCER.x, SAUCER.y - 16, 5, wall); label('FANGFIEBER', 185, 474, 7, acc); label('FANGKAPSEL', WILD.orb.x, WILD.orb.y - 38, 5, '#ffe14a'); label('MAGNET', WILD.mag.x, WILD.mag.y + 26, 5, '#ff6a6a'); label('SCHLANGENBAHN', 88, 326, 4, '#7dff6a'); label('VULKAN-ORBIT', 30, 250, 5, '#ffa040', -Math.PI / 2); label('SCHLANGENBAHN', 296, 394, 4, '#7dff6a'); label('LOOPING', LOOP7.x, 330, 5, '#8ae8ff'); label('ARENA', 186, 196, 6, '#ffe14a'); label('VULKAN-ORBIT', 342, 250, 5, '#ffa040', Math.PI / 2); }
   if (T6) { label('BUNKER', SAUCER.x, SAUCER.y + 26, 6, wall); label('ATEMSTRAHL', 185, 474, 7, acc); label('PANZER', 128, TANK_Y + 3, 5, bump); label('WOLKENKRATZER', 252, 170, 5, wall); label('HOCHBAHN', 198, 250, 5, acc); label('BRÜCKE', 134, 246, 5, acc); label('HOCHBAHN', 80, 394, 5, acc); label('BRÜCKE', 306, 394, 5, acc); label('KLAUE', CLAW.x, CLAW.y + 22, 5, bump); label('ORBIT', 34, 250, 6, acc, -Math.PI / 2); label('ORBIT', 330, 200, 6, acc, Math.PI / 2); }
-  if (T3) { label('JAGUAR-MAUL', SAUCER.x, SAUCER.y + 26, 6, wall); label('RELIKTE', 185, 474, 7, acc); label('SCHLANGE', 185, SHIELD.y + 28, 6, '#c8ff8a'); label('TEMPELTOR', 185, 254, 6, wall); }
+  if (T3) { label('JAGUAR-MAUL', SAUCER.x, SAUCER.y + 27, 9, wall); label('RELIKTE', 185, 474, 9, acc); label('SCHLANGE', 185, SHIELD.y + 29, 9, '#c8ff8a'); label('TEMPELTOR', 185, 256, 9, wall); }
   if (!T7) label('LOCK', LOCK_POS[0], LOCK_POS[1] + (T4 ? -11 : 16), 6, acc); label('EXTRA', 125, 368, 6, acc);
   (T4 || T7 ? [] : T8 ? ['FASS', 'BAHN', 'INSEL', 'FLAG'] : T6 ? ['KREB', 'ROCH', 'WURM', 'GOLM'] : T5 ? ['POST', 'MINE', 'GOLD', 'STECK'] : T3 || T2 ? [] : ['BUMP', 'RAMP', 'SPIN', 'F-A-L']).forEach((t, i) => label(t, 146 + i * 26, 352, 5, bump));
-  label('SPINNER', 321, 300, 7, acc);
+  label('SPINNER', 321, 300, T3 ? 10 : 7, acc);
   label(TN ? '' : T8 ? 'INSELBAHN' : T2 ? 'KORKENZIEHER' : T3 ? 'WASSERFALL' : T5 ? 'GOLDMINE' : T4 ? 'KISTE' : 'TRICHTER', T8 ? 60 : 322, T8 ? 300 : 244, T2 || T5 ? 6 : 7, acc);
   label('KICKBACK', 32, 560, 7, acc, -Math.PI / 2); if (T7) label('KICKBACK', 338, 560, 7, acc, Math.PI / 2);
   label('KUGEL-SCHUTZ', 185, 680, 8, acc);
@@ -6113,10 +6171,10 @@ function buildJaguar() {
   planks.castShadow = true; planks.receiveShadow = true; planks.userData.dyn = true; table.add(planks);
   // Hängebrücke: zwei Urwaldbäume am Rand, von ihren Kronen hängen Lianen-Seile zur Brücke
   const trunkMat = new THREE.MeshStandardMaterial({ color: 0x5a3a1e, roughness: .95 }), crownMat = new THREE.MeshStandardMaterial({ color: 0x1f6a2a, roughness: .8, side: THREE.DoubleSide });
-  const trees = [[-14, 205], [414, 215]].map(([x, y]) => { const v = V(x, y), th = 5.6;
+  const trees = [[22, 44], [378, 44]].map(([x, y]) => { const v = V(x, y), th = 3.5;   // Urwaldbäume hinten in den Ecken, ihre Lianen tragen die Brücke
     const tr = add3(new THREE.Mesh(new THREE.CylinderGeometry(.22, .36, th, 10), trunkMat)); tr.position.set(v.x, th / 2, v.z);
     const cg = new THREE.Group(); cg.position.set(v.x, th, v.z); table.add(cg);
-    for (let k = 0; k < 12; k++) { const m = new THREE.Mesh(leafGeo, crownMat); m.rotation.set(-1.9 + rn() * .7, k / 12 * Math.PI * 2, 0); m.scale.setScalar(2.4 + rn() * 1.2); cg.add(m); }
+    for (let k = 0; k < 12; k++) { const m = new THREE.Mesh(leafGeo, crownMat); m.rotation.order = 'YXZ'; m.rotation.set(-1.9 + rn() * .7, k / 12 * Math.PI * 2, 0); m.scale.setScalar(2.4 + rn() * 1.2); cg.add(m); }
     mergeChildren(cg); return V(x, y, th - .3); });
   for (const t of [.16, .36, .62, .84]) {   // nur wenige, dafür kräftige Lianen tragen die Brücke
     const p = rampCurve.getPointAt(t), px = p.x * 20 + 200;
@@ -6140,7 +6198,15 @@ function buildJaguar() {
   const rg = new THREE.DodecahedronGeometry(.5, 1);
   for (let k = 0; k < 8; k++) { const m = new THREE.Mesh(rg, k % 3 ? stone : moss); m.scale.set(.6 + rn() * .5, .4 + rn() * .5, .5 + rn() * .4); m.position.set(c0.x - bw * .5 + rn() * bw * .62, RH - .1 + rn() * .35, c0.z + (rn() - .5) * bd * .8); m.rotation.set(rn() * 3, rn() * 3, 0); m.castShadow = true; rk.add(m); }
   for (const sx of [-1, 1]) { const m = new THREE.Mesh(rg, stone); m.scale.set(.5, .9, .5); m.position.set(c0.x + sx * (bw / 2 + .05), .45, c0.z + bd * .35); rk.add(m); }
+  { const mt = new THREE.Mesh(new THREE.BoxGeometry(bw * 1.02, .08, bd * 1.02), moss); mt.position.set(c0.x, RH + .02, c0.z); rk.add(mt);   // Moosdecke oben
+    for (let k = 0; k < 7; k++) { const m = new THREE.Mesh(rg, moss); m.scale.set(.32 + rn() * .2, .18, .3 + rn() * .2); const sx = k % 2 ? 1 : -1; m.position.set(c0.x + sx * (bw * .32 + rn() * bw * .16), RH * (.25 + rn() * .6), c0.z + bd / 2 + .02); rk.add(m); }   // Moospolster an der Front
+    for (const [sx, sz] of [[-1, .2], [1, .25], [-1, -.3], [1, -.35]]) { const m = new THREE.Mesh(rg, sx > 0 ? stone : moss); m.scale.set(.42, .3, .4); m.position.set(c0.x + sx * (bw / 2 + .18), .15, c0.z + sz * bd); rk.add(m); }   // runde Steine an den Seiten
+  }
   mergeChildren(rk);
+  { const vg = new THREE.Group();   // Ranken hängen vorne links und rechts vom Wasserfall herab
+    for (const sx of [-1, 1]) for (let k = 0; k < 7; k++) { const m = new THREE.Mesh(leafGeo, leafMat); m.position.set(c0.x + sx * (bw * .36 + rn() * .12), RH - .05 - k * .22, c0.z + bd / 2 + .06); m.rotation.set(.2 + rn() * .4, rn() * .6 - .3, Math.PI + (rn() - .5) * .8); m.scale.setScalar(.55 + rn() * .25); vg.add(m); }
+    for (let k = 0; k < 7; k++) { const m = new THREE.Mesh(leafGeo, leafMat); m.position.set(c0.x + (rn() - .5) * bw * .8, RH + .05, c0.z + (rn() - .5) * bd * .7); m.rotation.set(-.6 - rn() * .6, rn() * 6, 0); m.scale.setScalar(.9 + rn() * .5); vg.add(m); }   // Farnbüschel oben
+    mergeChildren(vg); table.add(vg); }
   const wc = document.createElement('canvas'); wc.width = 64; wc.height = 256; const wg = wc.getContext('2d');
   wg.fillStyle = 'rgba(150,220,255,.55)'; wg.fillRect(0, 0, 64, 256);
   for (let k = 0; k < 90; k++) { const x = rn() * 64, y = rn() * 256, l = 20 + rn() * 60; wg.fillStyle = `rgba(255,255,255,${.25 + rn() * .55})`; wg.fillRect(x, y, 1 + rn() * 2, l); }
@@ -6200,6 +6266,13 @@ function buildJaguar() {
   const doorMat = new THREE.MeshStandardMaterial({ color: 0x1a0e04, emissive: 0xffb000, emissiveIntensity: .6, roughness: .5 });
   const door = new THREE.Mesh(new THREE.PlaneGeometry(1.1, .8), doorMat); const dv = V(185, 207.6); door.position.set(dv.x, .42, dv.z); door.userData.dyn = true; table.add(door);
   const lintel = add3(new THREE.Mesh(new THREE.BoxGeometry(1.5, .16, .2), jagGold)); lintel.position.set(dv.x, .88, dv.z);
+  const gateM = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffc040, emissiveIntensity: 1.2, transparent: true, opacity: .95 });
+  const gate = new THREE.Mesh(new THREE.TorusGeometry(.62, .05, 8, 32, Math.PI), gateM); gate.position.set(dv.x, .3, dv.z + .04); gate.userData.dyn = true; table.add(gate);
+  const spillTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(32, 0, 0, 32, 0, 60); gr.addColorStop(0, 'rgba(255,200,90,1)'); gr.addColorStop(1, 'rgba(255,160,40,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+  const spillM = new THREE.MeshBasicMaterial({ map: spillTex, transparent: true, opacity: .5, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+  const spill = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.6), spillM); spill.rotation.x = -Math.PI / 2; spill.position.set(dv.x, .025, dv.z + .8); spill.userData.dyn = true; table.add(spill);
+  const chevG = (() => { const sh = new THREE.Shape(); sh.moveTo(-.5, -.16); sh.lineTo(0, .26); sh.lineTo(.5, -.16); sh.lineTo(.5, .05); sh.lineTo(0, .47); sh.lineTo(-.5, .05); sh.closePath(); return new THREE.ShapeGeometry(sh); })();
+  const gateArrows = [268, 256, 244].map(y => { const m = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffc040, emissiveIntensity: .4, transparent: true, opacity: .9, depthWrite: false }); const c = new THREE.Mesh(chevG, m); c.rotation.x = -Math.PI / 2; c.position.copy(V(185, y + 12, .03)); c.userData.dyn = true; table.add(c); return m; });
   for (const sx2 of [-1, 1]) { const col = add3(new THREE.Mesh(new THREE.BoxGeometry(.16, .8, .2), jagGold)); col.position.set(dv.x + sx2 * .66, .42, dv.z); }
   const idol = new THREE.Group(), iv = V(KERN.x, KERN.y - 4); idol.position.set(iv.x, TH, iv.z); idol.scale.setScalar(1.45); table.add(idol);
   const fig = new THREE.Group(); fig.position.y = 0; idol.add(fig);  const body = new THREE.Mesh(new THREE.CylinderGeometry(.2, .3, .55, 16), jagGold); body.position.y = .28; body.castShadow = true; fig.add(body);
@@ -6225,7 +6298,19 @@ function buildJaguar() {
     const tongue = new THREE.Mesh(new THREE.BoxGeometry(.22, .015, .04), new THREE.MeshStandardMaterial({ color: 0xff2a3a, emissive: 0x801018, emissiveIntensity: .6 })); tongue.position.set(.38, -.03, 0); snHead.add(tongue); snHead.userData.tongue = tongue; }
   // Jaguar-Maul aus Stein hinter dem Loch
   const headEye = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffb000, emissiveIntensity: 1.2 });
-  const stoneHead = jagHead(new THREE.MeshStandardMaterial({ color: 0xc49a52, roughness: .75 }), headEye, 1.45), hv = V(SAUCER.x - 6, SAUCER.y - 22, .72); stoneHead.position.copy(hv); stoneHead.rotation.set(-.12, .3, 0); table.add(stoneHead);
+  const furTex = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 128; const g = c.getContext('2d');
+    const gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, '#c97a22'); gr.addColorStop(.6, '#e3a144'); gr.addColorStop(1, '#f4d9a0'); g.fillStyle = gr; g.fillRect(0, 0, 256, 128);
+    for (let k = 0; k < 46; k++) { const x = rn() * 256, y = 6 + rn() * 92, r0 = 3 + rn() * 3; g.fillStyle = 'rgba(150,80,20,.55)'; g.beginPath(); g.arc(x, y, r0, 0, 7); g.fill();
+      g.fillStyle = '#1e1208'; for (let j = 0; j < 5; j++) { const a = j / 5 * Math.PI * 2 + rn() * .6; g.beginPath(); g.ellipse(x + Math.cos(a) * r0 * 1.25, y + Math.sin(a) * r0 * 1.25, r0 * .5, r0 * .32, a, 0, 7); g.fill(); } }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const stoneHead = jagHead(new THREE.MeshStandardMaterial({ color: 0xffffff, map: furTex, roughness: .6 }), headEye, 1.45), hv = V(SAUCER.x - 6, SAUCER.y - 22, .72); stoneHead.position.copy(hv); stoneHead.rotation.set(-.12, .3, 0); table.add(stoneHead);
+  { const ivory = new THREE.MeshStandardMaterial({ color: 0xfff4dc, roughness: .35 }), dk = new THREE.MeshStandardMaterial({ color: 0x140c06, roughness: .6 });
+    stoneHead.scale.set(1.45, 1.3, 1.62);   // flacher und länger: Katzenkopf statt runder Kugel
+    for (const sx of [-1, 1]) { const f = new THREE.Mesh(new THREE.ConeGeometry(.05, .24, 10), ivory); f.rotation.x = Math.PI; f.position.set(sx * .14, -.32, .55); stoneHead.add(f);   // große Reißzähne
+      const ear = new THREE.Mesh(new THREE.ConeGeometry(.13, .34, 3), stoneHead.children[0].material); ear.position.set(sx * .34, .47, -.04); ear.rotation.set(-.15, 0, -sx * .32); stoneHead.add(ear);
+      const tip = new THREE.Mesh(new THREE.ConeGeometry(.06, .14, 3), dk); tip.position.set(sx * .395, .6, -.05); tip.rotation.set(-.15, 0, -sx * .32); stoneHead.add(tip);
+      for (let w = 0; w < 3; w++) { const wh = new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, .42, 4), ivory); wh.rotation.z = Math.PI / 2 + sx * (.12 * w - .12); wh.position.set(sx * .36, -.1 - w * .03, .52); stoneHead.add(wh); } }
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(.56, .045, 10, 40, Math.PI * 1.3), jagGold); rim.rotation.set(0, 0, -Math.PI * .15 + Math.PI); rim.position.set(0, .05, .05); stoneHead.add(rim); }
   const eyeGlow = new THREE.SpriteMaterial({ map: haloTex, color: 0xffb000, transparent: true, opacity: .4, depthWrite: false, blending: THREE.AdditiveBlending });
   for (const sx of [-1, 1]) { const sp = new THREE.Sprite(eyeGlow); sp.position.set(sx * .21, .12, .5); sp.scale.setScalar(.42); stoneHead.add(sp); }
   // Relikt-Lampen
@@ -6271,7 +6356,7 @@ function buildJaguar() {
     const c2 = new THREE.Mesh(new THREE.ConeGeometry(.08, .28, 8), coreMat); c2.position.y = .14; fl.add(c2); flames.push(fl);
   }
   for (const fl of tFlames) { const o = new THREE.Mesh(new THREE.ConeGeometry(.15, .5, 10), flameMat); o.position.y = .25; fl.add(o); const c2 = new THREE.Mesh(new THREE.ConeGeometry(.08, .28, 8), coreMat); c2.position.y = .14; fl.add(c2); flames.push(fl); }
-  jag3 = { snake, snHead, snMat, snDir: 1, idol, fig, doorMat, idolEye, waterTex, waterMat, foam, poolMat, stoneHead, headEye, jaw: 0, flies, fpos, fbase, fmat, flames, halo, water2Tex, water2Mat, spray, spPos, spBase, spGeo, riverTex, glitTex, glitMat, eyeGlow, mushM, ferns, jFlowers, wv, RH };
+  jag3 = { gateM, spillM, gateArrows, snake, snHead, snMat, snDir: 1, idol, fig, doorMat, idolEye, waterTex, waterMat, foam, poolMat, stoneHead, headEye, jaw: 0, flies, fpos, fbase, fmat, flames, halo, water2Tex, water2Mat, spray, spPos, spBase, spGeo, riverTex, glitTex, glitMat, eyeGlow, mushM, ferns, jFlowers, wv, RH };
   jag3.recolor = () => { const L = LV(); idolEye.emissive.set(L.accent); fmat.color.set(L.accent).lerp(new THREE.Color(0xd8ff6a), .6); };
 }
 // Große Figur oben: goldener Jaguar-Kopf, im Finale fliegt er über den Tisch
@@ -6325,6 +6410,8 @@ function syncJaguar(dt) {
   jag3.riverTex.offset.y = (jag3.riverTex.offset.y - dt * .45) % 1; jag3.glitTex.offset.y = (jag3.glitTex.offset.y - dt * .3) % 1; jag3.glitTex.offset.x = Math.sin(t * .7) * .04; jag3.glitMat.opacity = .35 + .2 * Math.sin(t * 2.6) + JAG.fall * .3;
   jag3.halo.material.opacity = .45 + .15 * Math.sin(t * 2) + KERN.flash * .5 + (dbl ? blink * .3 : 0); jag3.halo.scale.setScalar(1.9 + KERN.flash * .8);
   jag3.mushM.emissiveIntensity = .4 + .2 * Math.sin(t * 1.4);
+  { const g0 = .5 + .5 * Math.sin(t * 2.2); jag3.gateM.emissiveIntensity = 1 + g0 * .8 + KERN.flash * 4 + (dbl ? blink * 2 : 0); jag3.spillM.opacity = .3 + g0 * .2 + KERN.flash * .5 + (dbl ? .25 : 0);
+    jag3.gateArrows.forEach((m, k) => { m.emissiveIntensity = Math.floor(t * (dbl ? 8 : 4)) % 3 === k ? (dbl ? 3 : 2) : .35; }); }
   jag3.ferns.forEach((f, k) => { f.rotation.z = Math.sin(t * 1.1 + k * 2) * .03; f.rotation.x = Math.cos(t * .9 + k) * .03; });
   jag3.jFlowers.forEach(f => { f.pm.emissiveIntensity = .4 + .2 * Math.sin(t * 1.5 + f.ph); f.g.rotation.y = Math.sin(t * .5 + f.ph) * .3; });
   // Jaguar-Maul
