@@ -136,8 +136,10 @@ button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 #loading.out { opacity: 0; pointer-events: none; }
 /* Titelbild als Ladebildschirm: Querformat breit, Hochformat hoch; Tischname und Ladebalken unten */
 #loading::before { content: ''; position: absolute; inset: 0; background: var(--spl) center / contain no-repeat; -webkit-backdrop-filter: blur(22px) brightness(.55); backdrop-filter: blur(22px) brightness(.55); }   /* ganzes Bild vorne, Ränder mit unscharfer Kopie gefüllt */
-@media (orientation: portrait) { #loading { --spl: url(splash-tall.jpg); } #loading::before { background-size: cover; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (orientation: portrait) { #loading { --spl: url(splash-tall.jpg); } }
+@media (orientation: portrait) and (min-aspect-ratio: 3/5) { #loading::before { background-size: cover; -webkit-backdrop-filter: none; backdrop-filter: none; } }   /* nur breitere Hochformate füllen; schmale Handys zeigen das ganze Bild mit unscharfem Rand, damit der Titel nicht abgeschnitten wird */
 @media (max-aspect-ratio: 16/9) and (orientation: landscape) { #loading::before { background-size: cover; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 5/4) { #loading { --spl: url(splash-square.jpg); } #loading::before { background-size: cover; -webkit-backdrop-filter: none; backdrop-filter: none; } }   /* fast quadratisch: eigenes Bild */
 #loading::after { content: ''; position: absolute; inset: auto 0 0; height: 32%; background: linear-gradient(transparent, rgba(0,0,0,.82)); }
 #loading .ld-in { position: absolute; z-index: 1; left: 0; right: 0; bottom: max(28px, 6vh); gap: 6px; }
 #loading .ld-logo { background: linear-gradient(90deg, #ffd25a, #ff7a4a); -webkit-background-clip: text; background-clip: text; font-size: clamp(1.3rem, 4.5vw, 2rem); filter: drop-shadow(0 2px 6px rgba(0,0,0,.8)); }
