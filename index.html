@@ -4894,17 +4894,17 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
   const IW = DW * PXL, IH = DH * PXL, IX = (big.width - IW) / 2, IY = Math.round((big.height - IH) * .47);
   const dots = document.createElement('canvas'); dots.width = IW; dots.height = IH; const dg = dots.getContext('2d');
   // Moderne Anzeige (mit Rahmenbild): scharfe Schrift mit Leuchten statt Punktmatrix; gleiche Koordinaten wie die 192 × 108 Punkte
-  const hd = document.createElement('canvas'); hd.width = IW; hd.height = IH; const lgHd = hd.getContext('2d');
+  const hd = document.createElement('canvas'); hd.width = big.width; hd.height = big.height; const lgHd = hd.getContext('2d');
   // Jeder Tisch: eigene Farben (a = Punkte, b = Text, c = Akzent), Schrift (b = Bungee, n = schmal) und Anordnung
   const TH = {   // a = Punkte, b = Statuszeile, c = Akzent (passend zum Rahmen); r1 = Kopfzeile, dv = Trenner
-    nachtfalter:  { a: '#fbefff', b: '#ead2ff', c: '#ff7ad9', r1: 'lines', dv: 'line' },
-    tiefsee:      { a: '#eafffd', b: '#ffe2a0', c: '#4fe6ff', r1: 'lines', dv: 'wave' },
-    jaguar:       { a: '#fff3c4', b: '#c9ffb0', c: '#ffd34d', r1: 'chip', dv: 'diamond' },
-    buehnenbrand: { a: '#ffffff', b: '#ffe27a', c: '#ff4fd8', r1: 'chip', dv: 'none', eq: true },
-    goldrausch:   { a: '#ffe9b8', b: '#ffd9a0', c: '#ffc24a', r1: 'stars', dv: 'diamond' },
-    behemoth:     { a: '#eafffa', b: '#d7b8ff', c: '#3dffc8', r1: 'hazard', dv: 'line' },
-    wildfang:     { a: '#ffffff', b: '#fff6a8', c: '#b6ff5a', r1: 'chip', dv: 'dots' },
-    piratenbucht: { a: '#fff1d0', b: '#9ff5ec', c: '#ffc45a', r1: 'lines', dv: 'pips' },
+    nachtfalter:  { a: '#fbefff', b: '#ead2ff', c: '#ff7ad9', r1: 'lines', dv: 'line', box: [76, 30, 218, 124] },
+    tiefsee:      { a: '#eafffd', b: '#ffe2a0', c: '#4fe6ff', r1: 'lines', dv: 'wave', box: [104, 24, 236, 140] },
+    jaguar:       { a: '#fff3c4', b: '#c9ffb0', c: '#ffd34d', r1: 'chip', dv: 'diamond', box: [66, 30, 234, 140] },
+    buehnenbrand: { a: '#ffffff', b: '#ffe27a', c: '#ff4fd8', r1: 'chip', dv: 'none', eq: true, box: [70, 24, 250, 136] },
+    goldrausch:   { a: '#ffe9b8', b: '#ffd9a0', c: '#ffc24a', r1: 'stars', dv: 'diamond', box: [68, 28, 242, 140] },
+    behemoth:     { a: '#eafffa', b: '#d7b8ff', c: '#3dffc8', r1: 'hazard', dv: 'line', box: [78, 24, 242, 132] },
+    wildfang:     { a: '#ffffff', b: '#fff6a8', c: '#b6ff5a', r1: 'chip', dv: 'dots', box: [70, 20, 242, 144] },
+    piratenbucht: { a: '#fff1d0', b: '#9ff5ec', c: '#ffc45a', r1: 'lines', dv: 'line', box: [50, 46, 270, 118] },
   }[TABLE_ID];
   const HF = px => `700 ${Math.round(px * 1.3)}px "Barlow Condensed", "Segoe UI", Roboto, Arial, sans-serif`;   // klare, moderne Schrift
   const HS = px => `700 ${px}px "Barlow Condensed", "Segoe UI", Roboto, Arial, sans-serif`;
@@ -5008,7 +5008,11 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
     if (key === lastDmd) return; lastDmd = key;
     const [C1, C2, C0] = PAL;
     const HDm = !!frameImg.ok;
-    if (HDm) { lg = lgHd; lg.setTransform(PXL, 0, 0, PXL, 0, 0); lg.clearRect(0, 0, DW, DH); BIG = HF(30); MID = HF(17); }
+    if (HDm) {   // freier Bereich des Rahmens (TH.box, in 5-px-Einheiten des ganzen Bildes): Inhalt (ca. 160 × 84 Einheiten um 96/48) mittig hineinskaliert
+      lg = lgHd; lg.setTransform(1, 0, 0, 1, 0, 0); lg.clearRect(0, 0, hd.width, hd.height);
+      const [x0, y0, x1, y1] = TH.box, k = 5 * Math.min(1.2, (x1 - x0) / 160, (y1 - y0) / 84);
+      lg.setTransform(k, 0, 0, k, (x0 + x1) / 2 * 5 - 96 * k, (y0 + y1) / 2 * 5 - 48 * k); BIG = HF(30); MID = HF(17);
+    }
     else { lg = lgLo; lg.fillStyle = inv ? C1 : '#000'; lg.fillRect(0, 0, DW, DH); }
     lg.textBaseline = 'middle';
     const A = HDm ? TH.a : inv ? '#000' : C1, B = HDm ? TH.b : inv ? '#000' : C2;
@@ -5042,7 +5046,7 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
     }
     if (frameImg.ok) bg.drawImage(frameImg, 0, 0, big.width, big.height); else { bg.fillStyle = C0; bg.fillRect(0, 0, big.width, big.height); }
     bg.globalCompositeOperation = 'lighter';
-    if (HDm) { bg.globalCompositeOperation = 'source-over'; bg.drawImage(hd, IX, IY); dtex.needsUpdate = true; return; }
+    if (HDm) { bg.globalCompositeOperation = 'source-over'; bg.drawImage(hd, 0, 0); dtex.needsUpdate = true; return; }
     dg.globalCompositeOperation = 'source-over'; dg.imageSmoothingEnabled = false; dg.clearRect(0, 0, IW, IH); dg.drawImage(lo, 0, 0, IW, IH);
     dg.globalCompositeOperation = 'destination-in'; dg.drawImage(mask, 0, 0);
     bg.drawImage(dots, IX, IY);
