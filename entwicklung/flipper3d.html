@@ -109,16 +109,15 @@ button {
 button:hover { border-color: var(--amber); }
 button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 #loading { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; text-align: center; padding: 16px; transition: opacity .35s ease; --spl: url(splash-wide.jpg); background: linear-gradient(#143669, #1a1430 55%, #280e0e); }
-#loading.ok { background: #05060d var(--spl) center / cover no-repeat; }   /* Bild erst zeigen, wenn es geladen ist: kein schwarzer Zwischenschritt */
 html.iosgap #loading { position: absolute; }   /* iOS-Web-App: feste Ebenen schneidet iOS unten ab, deshalb wie die App auf volle Höhe */
 html:has(#loading:not(.out)), html:has(#loading:not(.out)) body { background: linear-gradient(#143669, #280e0e) fixed; }   /* Ränder unter Status- und Adressleiste passend zum Bild */
 #loading.out { opacity: 0; pointer-events: none; }
 /* Titelbild als Ladebildschirm: Querformat breit, Hochformat hoch; Tischname und Ladebalken unten */
-#loading::before { content: ''; position: absolute; inset: 0; background: var(--spl) center / cover no-repeat; -webkit-backdrop-filter: blur(22px) brightness(.55); backdrop-filter: blur(22px) brightness(.55); opacity: 0; transition: opacity .3s ease; }
+#loading::before { content: ''; position: absolute; inset: 0; background: var(--spl) center / cover no-repeat; opacity: 0; transition: opacity .3s ease; }   /* Bild erst zeigen, wenn es geladen ist: kein schwarzer Zwischenschritt */
 #loading.ok::before { opacity: 1; } #loading.now::before { transition: none; }   /* ganzes Bild vorne, Ränder mit unscharfer Kopie gefüllt */
 @media (orientation: portrait) { #loading { --spl: url(splash-tall.jpg); } }
 @media (orientation: portrait) { #loading::before { background-position: 52% 50%; } }   /* Handy hoch: Bild füllt den ganzen Schirm, der Schriftzug bleibt ganz drauf */
-@media (max-aspect-ratio: 11/25) { #loading::before { background-size: 140vw auto; background-position: 52% 0; } }   /* nur extrem schmale Geräte: oben bündig, unten liegt der Ladebalken */
+@media (max-aspect-ratio: 11/25) { #loading::before { background-size: 140vw auto; background-position: 52% 0; } #loading.ok { background: #05060d var(--spl) center / cover no-repeat; } #loading::before { -webkit-backdrop-filter: blur(22px) brightness(.55); backdrop-filter: blur(22px) brightness(.55); } }   /* nur extrem schmale Geräte: oben bündig, unten liegt der Ladebalken */
 @media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 5/4) { #loading { --spl: url(splash-square.jpg); } }   /* fast quadratisch: eigenes Bild */
 #loading::after { content: ''; position: absolute; inset: auto 0 0; height: 32%; background: linear-gradient(transparent, rgba(0,0,0,.82)); }
 #loading .ld-in { position: absolute; z-index: 1; left: 0; right: 0; bottom: max(28px, 6vh); gap: 6px; }
@@ -648,7 +647,9 @@ html.booted .menu:not([hidden]) .menu-card, html.booted .acct:not([hidden]) .acc
   } catch (e) {}
 })();
 // Tisch-Farben sofort setzen, bevor irgendetwas gezeichnet wird (kein Aufblitzen des alten Tischs beim Wechsel)
-(function () { var t = 'piratenbucht'; try { var v = localStorage.getItem('flipper-table'); if (['nachtfalter', 'tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang', 'piratenbucht'].indexOf(v) >= 0) t = v; } catch (e) {} document.documentElement.dataset.table = t; })();
+(function () { var t = 'piratenbucht'; try { var v = localStorage.getItem('flipper-table'); if (['nachtfalter', 'tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang', 'piratenbucht'].indexOf(v) >= 0) t = v; } catch (e) {} document.documentElement.dataset.table = t;
+  try { var b = (location.pathname.indexOf('/entwicklung/') >= 0 ? '../' : '') + 'bilder/'; ['hg', 'anzeige'].forEach(function (k) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = b + k + '-' + t + '.webp'; document.head.appendChild(l); }); } catch (e) {}   // Tischbilder sofort mitladen, nicht erst nach dem Spielcode
+})();
 // iPhone/iPad als App vom Home-Bildschirm: iOS rechnet die Höhe um die Statusleiste zu kurz, unten bleibt ein Streifen frei
 window.__fixH = function () {
   var app = document.getElementById('app'); if (!app) return;
@@ -8093,7 +8094,7 @@ function frame(now) {
   rolling(sp);
   frameNo++; if ((qLevel === 2 && (!touchDevice || frameNo % 2 === 0)) || (qLevel === 1 && frameNo % 3 === 0)) renderer.shadowMap.needsUpdate = true;   // Handy: Schatten jedes zweite Bild, spart einen ganzen Szenen-Durchgang
   fpsTick(raw);
-  if (qLevel < 2) renderer.render(scene, camera); else composer.render();
+  if (window.__flipperReady || VIEW) { if (qLevel < 2) renderer.render(scene, camera); else composer.render(); }   // unter dem Ladebildschirm nichts zeichnen: Laden geht schneller
   requestAnimationFrame(frame);
 }
 // Alles, was sich nie bewegt, pro Material zu einem Objekt zusammenfassen
@@ -8216,7 +8217,7 @@ let autoStart = false; try { if (sessionStorage.getItem('flipper-autostart')) { 
 // Ladebildschirm erst ausblenden, wenn alle 3D-Modelle da sind (höchstens 15 s warten), Shader vorher übersetzen
 const bootDone = () => {
   if (window.__flipperReady) return;
-  try { renderer.compile(scene, camera); } catch (e) {}
+  try { renderer.compile(scene, camera); if (qLevel < 2) renderer.render(scene, camera); else composer.render(); } catch (e) {}   // fertiges Bild steht schon, bevor der Ladebildschirm ausblendet
   if (autoStart && !VIEW && menuState() === 'start' && premiumOk && !BATTLE && $('acct').hidden) newGame();   // gewählter Tisch: gleich spielen, ohne dass das Menü noch einmal aufblitzt
   const l = $('loading'); l.classList.add('out'); setTimeout(() => l.remove(), 400); window.__flipperReady = true;
   try { const m = document.querySelector('meta[name=theme-color]'); if (m && window.__themeC) m.content = window.__themeC; } catch (e) {}
