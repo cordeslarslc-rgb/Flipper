@@ -1723,36 +1723,74 @@ const jgNear = (list, n) => list.reduce((a, b) => Math.abs(b[0] - n) < Math.abs(
 function jgMar(n, t, v, pan = 0) { const [b, k] = jgNear(JG_MAR, n); jgPlay(k, t, Math.pow(2, (n - b) / 12), v, 0, pan); }
 function jgOca(n, t, v, dur) { const [b, k] = jgNear(JG_OCA, n); jgPlay(k, t, Math.pow(2, (n - b) / 12), v, dur, .15); }
 function jgKal(n, t, v) { const [b, k] = jgNear(JG_KAL, n); jgPlay(k, t, Math.pow(2, (n - b) / 12), v, 0, -.3); }
-// 8 Takte: Dm Dm Bb C | Dm F C A
-const JG_CH = [[38, [62, 65, 69]], [38, [62, 65, 69]], [34, [62, 65, 70]], [36, [64, 67, 72]], [38, [62, 65, 69]], [41, [65, 69, 72]], [36, [64, 67, 72]], [33, [61, 64, 69]]];
-const JG_MEL = [[[0, 69, 6], [6, 67, 2], [8, 65, 4], [12, 62, 4]], [[0, 65, 3], [3, 67, 3], [6, 69, 6], [12, 72, 4]], [[0, 70, 6], [6, 69, 2], [8, 67, 4], [12, 65, 4]], [[0, 67, 8], [8, 64, 4], [12, 67, 4]],
+// Song in Teilen statt Dauerschleife: Intro, Strophe, Refrain, ruhiger Zwischenteil, Marimba-Solo, Schluss-Refrain (44 Takte, gut 1,5 Minuten).
+// Jeder Durchlauf wählt Trommel-Muster, Verzierungen und das Solo neu aus, damit sich nichts genau wiederholt.
+const JC = { Dm: [38, [62, 65, 69]], Bb: [34, [62, 65, 70]], C: [36, [64, 67, 72]], F: [41, [65, 69, 72]], A: [33, [61, 64, 69]], Gm: [43, [62, 67, 70]] };
+const JG_MEL_A = [[[0, 69, 6], [6, 67, 2], [8, 65, 4], [12, 62, 4]], [[0, 65, 3], [3, 67, 3], [6, 69, 6], [12, 72, 4]], [[0, 70, 6], [6, 69, 2], [8, 67, 4], [12, 65, 4]], [[0, 67, 8], [8, 64, 4], [12, 67, 4]],
   [[0, 74, 6], [6, 72, 2], [8, 69, 4], [12, 67, 2], [14, 69, 2]], [[0, 72, 6], [6, 69, 2], [8, 65, 8]], [[0, 67, 4], [4, 69, 2], [6, 67, 2], [8, 64, 4], [12, 60, 4]], [[0, 61, 8], [8, 64, 4], [12, 69, 4]]];
-const JG_LOG = ['lo', 0, 0, 'hi', 0, 0, 'lo', 0, 'hi', 0, 0, 'hi', 'lo', 0, 'hi', 0];
+const JG_MEL_B = [[[0, 72, 4], [4, 74, 2], [6, 72, 2], [8, 69, 4], [12, 72, 4]], [[0, 76, 6], [6, 74, 2], [8, 72, 8]], [[0, 74, 4], [4, 72, 2], [6, 69, 2], [8, 65, 4], [12, 69, 4]], [[0, 70, 6], [6, 69, 2], [8, 67, 8]],
+  [[0, 72, 4], [4, 74, 2], [6, 76, 2], [8, 77, 6], [14, 76, 2]], [[0, 76, 4], [4, 74, 4], [8, 72, 4], [12, 67, 4]], [[0, 70, 4], [4, 72, 4], [8, 74, 4], [12, 70, 4]], [[0, 69, 12], [12, 73, 4]]];
+const JG_MEL_B2END = [[[0, 77, 4], [4, 76, 2], [6, 74, 2], [8, 72, 4], [12, 74, 4]], [[0, 76, 6], [6, 72, 2], [8, 67, 8]], [[0, 74, 3], [3, 72, 3], [6, 70, 2], [8, 69, 4], [12, 67, 4]], [[0, 69, 16]]];
+const JG_SONG = [
+  { n: 'intro', ch: ['Dm', 'Dm', 'Bb', 'C', 'Dm', 'F', 'C', 'A'], mel: null },
+  { n: 'strophe', ch: ['Dm', 'Dm', 'Bb', 'C', 'Dm', 'F', 'C', 'A'], mel: JG_MEL_A },
+  { n: 'refrain', ch: ['F', 'C', 'Dm', 'Bb', 'F', 'C', 'Bb', 'A'], mel: JG_MEL_B },
+  { n: 'ruhe', ch: ['Dm', 'Bb', 'Dm', 'A'], mel: null },
+  { n: 'solo', ch: ['Gm', 'Gm', 'Dm', 'Dm', 'Bb', 'C', 'A', 'A'], mel: null },
+  { n: 'finale', ch: ['F', 'C', 'Dm', 'Bb', 'F', 'C', 'Bb', 'A'], mel: JG_MEL_B.slice(0, 4).concat(JG_MEL_B2END) },
+];
+const JG_LEN = JG_SONG.reduce((a, s) => a + s.ch.length, 0);
+const JG_LOGS = [['lo', 0, 0, 'hi', 0, 0, 'lo', 0, 'hi', 0, 0, 'hi', 'lo', 0, 'hi', 0], ['lo', 0, 'hi', 0, 0, 'hi', 'lo', 0, 0, 'hi', 0, 'lo', 0, 'hi', 'hi', 0], ['lo', 0, 0, 0, 'hi', 0, 'lo', 'lo', 0, 0, 'hi', 0, 'lo', 0, 'hi', 'hi']];
+const JG_PENTA = [62, 65, 67, 69, 72, 74, 77, 79, 81];
+const JGV = { pass: -1, logs: 0, solo: [], orn: .25 };
+function jgWhere(step) {
+  let b = Math.floor(step / 16) % JG_LEN; const pass = Math.floor(step / 16 / JG_LEN);
+  for (let i = 0; i < JG_SONG.length; i++) { const L = JG_SONG[i].ch.length; if (b < L) return { sec: JG_SONG[i], si: i, bar: b, last: b === L - 1, pass }; b -= L; }
+}
+function jgNewPass() {   // neue Zufallsvarianten für diesen Durchlauf: Trommel-Muster, Solo-Phrasen, Verzierungen
+  JGV.logs = Math.floor(Math.random() * JG_LOGS.length); JGV.orn = .15 + Math.random() * .25;
+  JGV.solo = [...Array(8)].map(() => { const r = [], rh = [[0, 3, 6, 8, 11, 14], [0, 2, 4, 8, 10, 12, 14], [0, 4, 6, 10, 12], [0, 1, 2, 4, 8, 9, 10, 12]][Math.floor(Math.random() * 4)]; let k = 2 + Math.floor(Math.random() * 4);
+    for (const s of rh) { k = Math.max(0, Math.min(JG_PENTA.length - 1, k + Math.floor(Math.random() * 5) - 2)); r.push([s, JG_PENTA[k]]); } return r; });
+}
 function jungleStep2(t, step, style) {
-  const bar = Math.floor(step / 16) % 8, s16 = step % 16, [root, ch] = JG_CH[bar], d16 = 60 / BPM[style] / 4, sw = s16 % 2 ? d16 * .12 : 0, tt = t + sw;
+  const W = jgWhere(step), s16 = step % 16; if (W.pass !== JGV.pass || (W.si === 0 && W.bar === 0 && s16 === 0)) { JGV.pass = W.pass; jgNewPass(); }
+  const sec = W.sec, [root, ch] = JC[sec.ch[W.bar]], d16 = 60 / BPM[style] / 4, sw = s16 % 2 ? d16 * .12 : 0, tt = t + sw;
   const drive = style === 'multi' || style === 'wizard', up = style === 'wizard' ? 12 : 0, hurry = style === 'hurry';
-  const arp = [0, 1, 2, 1, 0, 2, 1, 2];
-  if (style === 'calm') {   // ruhig: weiche Marimba, Okarina, Kalimba, leise Schlitztrommel
-    if (s16 % 4 === 0) jgMar(ch[arp[(s16 / 4 + bar) % 8]], t, .2, (s16 % 8 ? .3 : -.3));
+  const arp = [0, 1, 2, 1, 0, 2, 1, 2], rest = sec.n === 'ruhe', intro = sec.n === 'intro', solo = sec.n === 'solo';
+  const mel = sec.mel && sec.mel[W.bar];
+  if (style === 'calm') {   // ruhig: weiche Marimba, Okarina, Kalimba, leise Schlitztrommel – läuft trotzdem durch die Song-Teile
+    if (s16 % 4 === 0) jgMar(ch[arp[(s16 / 4 + W.bar) % 8]] + (W.si % 2 ? 12 : 0), t, .2, (s16 % 8 ? .3 : -.3));
     if (s16 === 0) jgMar(root + 12, t, .3);
-    if (s16 === 0 && bar % 2 === 0) jgPlay('log_lo', t, 1, .14);
-    if (s16 === 8 && bar % 4 === 1) jgKal(ch[2] + 12, t, .13);
-    for (const [s, n, l] of JG_MEL[bar]) if (s === s16 && bar >= 4) jgOca(n + 12, t, .1, l * d16 * .95);
+    if (s16 === 0 && W.bar % 2 === 0) jgPlay('log_lo', t, 1, .14);
+    if (s16 % 8 === 4 && Math.random() < .2) jgKal(ch[Math.floor(Math.random() * 3)] + 12, t, .12);
+    if (mel && W.bar % 2) for (const [s, n, l] of mel) if (s === s16) jgOca(n + 12, t, .1, l * d16 * .95);
     return;
   }
-  if (s16 === 0 || s16 === 10) jgPlay('boom', t, 1, s16 ? .3 : .45);
-  const lg = JG_LOG[s16]; if (lg) jgPlay('log_' + lg, tt, 1, lg === 'lo' ? .32 : .24, 0, lg === 'lo' ? -.2 : .2);
-  if (s16 === 4 || s16 === 12) jgPlay('conga_slap', tt, 1, .26, 0, .35);
-  if (s16 === 7 || s16 === 15 || (hurry && s16 === 13)) jgPlay('conga', tt, 1, .26, 0, .35);
-  if (s16 === 14 || (drive && s16 === 2)) jgPlay('tumba', tt, 1, .3, 0, .4);
-  jgPlay(s16 % 2 ? 'shk_u' : 'shk_d', tt, 1, (s16 % 4 === 2 ? .2 : .12) * (drive ? 1.3 : 1), 0, -.45);
-  if (drive && s16 % 2 === 1) jgPlay(s16 % 4 === 1 ? 'bongo_h' : 'bongo_l', tt, 1, .2, 0, -.35);
-  if (s16 === 0 || s16 === 6 || s16 === 10) jgMar(root + 12 + (s16 === 10 ? 7 : 0), t, .42);   // Marimba-Bass
-  if (s16 % 2 === 0) jgMar(ch[arp[(s16 / 2 + bar) % 8]] + up, tt, .22, s16 % 4 ? .35 : -.35);   // Achtel-Begleitung
-  if (s16 === 15 && bar % 2) jgMar(ch[2] + 12 + up, tt, .14, .4);
-  const melOn = drive || hurry || bar >= 4;   // Okarina: in der zweiten Hälfte, bei Multiball immer
-  if (melOn) for (const [s, n, l] of JG_MEL[bar]) if (s === s16) { jgOca(n + 12, t, drive ? .2 : .16, l * d16 * .95); if (drive) jgMar(n + 12 + up, t, .12, .2); }
-  if (!melOn && s16 === 8 && bar % 2 === 1) jgKal(ch[(bar >> 1) % 3] + 12, t, .14);
+  const full = !(intro && W.bar < 4) && !rest;
+  // Trommeln
+  if (full && (s16 === 0 || s16 === 10)) jgPlay('boom', t, 1, s16 ? .3 : .45);
+  if (solo && (s16 === 4 || s16 === 12)) jgPlay('boom', t, 1, .22);
+  const lg = rest ? (s16 % 8 === 0 ? 'lo' : 0) : JG_LOGS[solo ? 2 : (JGV.logs + W.si) % JG_LOGS.length][s16]; if (lg) jgPlay('log_' + lg, tt, 1, lg === 'lo' ? .32 : .24, 0, lg === 'lo' ? -.2 : .2);
+  if (full && (s16 === 4 || s16 === 12)) jgPlay('conga_slap', tt, 1, .26, 0, .35);
+  if (full && (s16 === 7 || s16 === 15 || (hurry && s16 === 13) || (sec.n === 'refrain' && s16 === 9))) jgPlay('conga', tt, 1, .26, 0, .35);
+  if (full && (s16 === 14 || (drive && s16 === 2))) jgPlay('tumba', tt, 1, .3, 0, .4);
+  if (!(intro && W.bar < 2)) jgPlay(s16 % 2 ? 'shk_u' : 'shk_d', tt, 1, (s16 % 4 === 2 ? .2 : .12) * (drive ? 1.3 : 1) * (rest ? .7 : 1), 0, -.45);
+  if ((drive || sec.n === 'finale') && s16 % 2 === 1) jgPlay(s16 % 4 === 1 ? 'bongo_h' : 'bongo_l', tt, 1, drive ? .2 : .14, 0, -.35);
+  if (W.last && s16 >= 12 && !rest) jgPlay(['conga', 'bongo_h', 'conga_slap', 'tumba'][s16 - 12], tt, 1, .3, 0, (s16 - 13.5) * .3);   // Trommelwirbel am Ende eines Teils
+  // Marimba: Bass und Begleitung
+  if (!rest && (s16 === 0 || s16 === 6 || s16 === 10)) jgMar(root + 12 + (s16 === 10 ? 7 : 0), t, .42);
+  if (rest && s16 === 0) jgMar(root + 12, t, .36);
+  if (s16 % 2 === 0) jgMar(ch[arp[(s16 / 2 + W.bar + W.pass) % 8]] + up + (sec.n === 'refrain' && s16 % 4 === 2 ? 12 : 0), tt, rest ? .18 : .22, s16 % 4 ? .35 : -.35);
+  if (s16 === 15 && W.bar % 2) jgMar(ch[2] + 12 + up, tt, .14, .4);
+  // Melodie
+  if (mel) for (const [s, n, l] of mel) if (s === s16) {
+    if (Math.random() < JGV.orn && s16 > 0) jgMar(n + 14, t - d16 * .5, .08, .25);   // kleine Vorschlagsnote
+    jgOca(n + 12, t, drive ? .2 : .16, l * d16 * .95);
+    if (drive || sec.n === 'finale') jgMar(n + 12 + up, t, .12, .2);
+  }
+  if (solo) for (const [s, n] of JGV.solo[W.bar]) if (s === s16) jgMar(n + 12 + up, tt, .26, .15);   // Marimba-Solo
+  if (!mel && !solo && s16 === 8 && (W.bar % 2 === 1 || rest)) jgKal(ch[(W.bar >> 1) % 3] + 12, t, .14);
+  if (rest && s16 % 4 === 2 && Math.random() < .35) jgKal(JG_PENTA[Math.floor(Math.random() * JG_PENTA.length)] + 12, t, .1);
 }
 function musicTick() {
   if (!ac || !MUS.gain) return;
