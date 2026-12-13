@@ -136,18 +136,18 @@ button {
 }
 button:hover { border-color: var(--amber); }
 button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
-#loading { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; text-align: center; padding: 16px; transition: opacity .35s ease; --spl: url(splash-wide.jpg); background: linear-gradient(#143669, #1a1430 55%, #280e0e); }
+#loading { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; text-align: center; padding: 16px; transition: opacity .35s ease; --spl: url(splash-wide.jpg); --lq: url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQsJCAwLCgsODQwOEh4UEhEREiUbHBYeLCcuLisnKyoxN0Y7MTRCNCorPVM+QkhKTk9OLztWXFVMW0ZNTkv/2wBDAQ0ODhIQEiQUFCRLMisyS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0v/wAARCAAXACgDASIAAhEBAxEB/8QAGQABAQEAAwAAAAAAAAAAAAAAAAQDAQIF/8QAJxAAAgEEAAUDBQAAAAAAAAAAAQIDAAQRIQUSExQxBkGRMmFxwdH/xAAXAQADAQAAAAAAAAAAAAAAAAABAgME/8QAIREAAgIBAwUBAAAAAAAAAAAAAQIAETEDIZEEExQyUXH/2gAMAwEAAhEDEQA/AMLLg0KW/eyKYedtb0Qfau13w+KHTQFlJ+oY8VDaXE1zbQ27DMaklnzjFWuylowMDJ1zEnI/tRXVKbXxNbqhWyK/ZmbK05RmLWwB96wlSHs+j01jUNnmxs1bJDG6ByGA6mjnf4xUzQRuJUAXmB8jOh+6qOpK7m8/ZlGkrmhXE8+RLeOEFI/I2fJNK4nieNzG5xrOR7ilV8pxCdFbzILPjPbxupQsW8nO6ui9Rxxw9Ltg0etMTn5FKVCgDtKmm9ppceoopkiHTZQowUHg1jJ6iR4RF24VN6UnPyaUpiS2TF7SDAkd3xrroqiMqVGA2cmlKUAoEYsZ/9k=); background: linear-gradient(#143669, #1a1430 55%, #280e0e); }
 html.iosgap #loading { position: absolute; }   /* iOS-Web-App: feste Ebenen schneidet iOS unten ab, deshalb wie die App auf volle Höhe */
 html:has(#loading:not(.out)), html:has(#loading:not(.out)) body { background: linear-gradient(#143669, #280e0e) fixed; }   /* Ränder unter Status- und Adressleiste passend zum Bild */
 #loading.out { opacity: 0; pointer-events: none; }
 /* Titelbild als Ladebildschirm: Querformat breit, Hochformat hoch; Tischname und Ladebalken unten */
-#loading::before { content: ''; position: absolute; inset: 0; background: var(--spl) center / cover no-repeat; opacity: 0; transition: opacity .3s ease; }   /* Bild erst zeigen, wenn es geladen ist: kein schwarzer Zwischenschritt */
+#loading::before { content: ''; position: absolute; inset: 0; background: var(--spl) center / cover no-repeat, var(--lq) center / cover no-repeat; }   /* unscharfe Mini-Vorschau steckt in der Seite und ist sofort da, das scharfe Bild legt sich darüber: kein dunkler Zwischenschritt */
 #loading.ok::before { opacity: 1; } #loading.now::before { transition: none; }   /* ganzes Bild vorne, Ränder mit unscharfer Kopie gefüllt */
-@media (orientation: portrait) { #loading { --spl: url(splash-tall.jpg); } }
+@media (orientation: portrait) { #loading { --spl: url(splash-tall.jpg); --lq: url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQsJCAwLCgsODQwOEh4UEhEREiUbHBYeLCcuLisnKyoxN0Y7MTRCNCorPVM+QkhKTk9OLztWXFVMW0ZNTkv/2wBDAQ0ODhIQEiQUFCRLMisyS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0v/wAARCAA8ACgDASIAAhEBAxEB/8QAGwAAAgMBAQEAAAAAAAAAAAAAAwQABQYBAgf/xAArEAACAQMCBQMFAAMAAAAAAAABAgMABBESIQUTMUFRFCIyFWFxkfBCobH/xAAZAQACAwEAAAAAAAAAAAAAAAAEBQABAgP/xAAmEQACAgEDAwQDAQAAAAAAAAABAgMRAAQSMRMhIhRBkaEzYYLh/9oADAMBAAIRAxEAPwCgsbGaFnY5V87DzTMnBVaQhyuok5YN3+21aG04TLHYarzOQPlnFKy8KaIh7ckbdDvn71elkv8AEwF82LztPp/GypP6BrKf6HFlUyMHqwbpRbDhNjBcO14rSKoyi52Y06be7RcLJnzt0peWMKdU8mSOy9RTAieu0g+P9wDppdFCP6ysm4YJruXQFSJDuVOR+KlWVwyKpJRo1O4XOWI8k1K6LMtDe3fI0aqaUY7c8RupuERDm8zmMQQp6CloJZ57dlZ5AY1ycb4HbNVlhrkEUaykFj7lPjuelXB1iFDax8yGX2OucEmkSyJH4gd8ZyJI63dDA3PqmtS6xvylOdYbbOOlIXAKpG0gcq6ggkYGatDHLp9L7uWZccvG/SvOljbuLqLRBESqKTkg1UbGAHf75xsalhs9vvKmVsoQwznwOv8AupRLlUgWUuoLLsBnr9xUqM200DeXanlaxjgkYRGkdlwxCLltx5xTck0b3csJhaQr7YhG3x8nbvQJEWCCytVdAAdRYdvI/dOX0KWM8dxZzM+se7qDmsxxh2L33N0Mzq52ROmo7CrOD123pwQH5+rrnfH/AGuJNHHdRwLA0eoYk5jfI9uveiPZ3KWouHGl2bIyd89a7YwpezvcXczJpHtxuc0TLpQi+Z7EfeLdNqn6g2L3v5Hucr+LqpPNWRVXeNyNzt/YqUSKMT217bakP+Yfuf41KHiKpaMeMeeU6iRRz9YSKCy4lcSSPew2xJwsbdv404vDLiOZJYpre6CDAKSDOK+ei7mJyZCT5Ne1vbhTlZCPxRMTmIAAcYDLpVlYsTzm64mbi5kjmgjRJBJoZSxLMcfquQ8IuELPPcW9uHXB1yDNYv6neaNPqH05zjNBa7nb5SE/mp1CbBHOZ9He2zwKzZmKx4dco6X0VyejRr3/AI1KxRu5huJCD5G1ShZ9Os7b2OHaZ/TpsHGf/9k=); } }
 @media (orientation: portrait) { #loading::before { background-position: 52% 50%; } }
-@media (max-aspect-ratio: 3/5) { #loading { --spl: url(splash-phone.jpg); } #loading::before { background-position: 50% 50%; } }   /* Handy hoch: eigenes, oben und unten verlängertes Bild – ganzes Motiv, keine Ränder */
+@media (max-aspect-ratio: 3/5) { #loading { --spl: url(splash-phone.jpg); --lq: url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQsJCAwLCgsODQwOEh4UEhEREiUbHBYeLCcuLisnKyoxN0Y7MTRCNCorPVM+QkhKTk9OLztWXFVMW0ZNTkv/2wBDAQ0ODhIQEiQUFCRLMisyS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0v/wAARCABXACgDASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAAAAMEBQYCAf/EAC8QAAIBAwMDAgQFBQAAAAAAAAECAwAEERITIQUxQVFhBhQiMlJxkbHwIyQ0odH/xAAaAQACAwEBAAAAAAAAAAAAAAADBAABBQIG/8QAJxEAAgICAQQCAAcAAAAAAAAAAQIAAxEhEgQxQVETYRQjMnGBkfD/2gAMAwEAAhEDEQA/AMBtj0o2x6VZW1tHKTnOB5riWzcN9CEjxWlTZXcSFibqyfqkDbHpRtj0qZ8pN+A59PNMt+m3Vy5SKFiR347Uf4xBc/uV+2PSipUlvJHIUKnUPFFTgJYYmaqyskmtzLbxnQw5U12zMkwM1ssfGRhcge1XMnUbGHpeq1jIY5C8dzUJ+owywK2wznyPesKhlcfmL2+8TctQBcqcH9syGtzBlXZcMvIGjjOPz96433EjfLqcOMNgYyOO1PuLmJYgxi1YOMeAKgT3bsoEaaQee2OKbX8I4PHP9mIsLkYcmz/AjHg2ZZXKLut2Cj7f04oqNNPmIiIAccgEnJ96KKvVogC4zKdGLa1O0vRPZQQSxkgNlTjGamwQpbxujtpkkTEaasfrVf0aMyP3wsQzg4OT4/7Vq8OtREyLcGDDOzNg+yisg3MG4COvUhr+Roh47ZrQoYf7wtpznxiky2iyxIImO/EuHGrNTttwom2Ts7mrTrPf0zXKQaEMYRbdpzqQq2T+RquQpUlN+/MBSxvfFvcdv99ymeJmBJ+0DvkgZ9KKf1aMRM6D7ZRq+kZOfI9qKvPPaDUMRYumO46zY2lhbsCuuWQFl08j+CnPEU6iTeI6JJyAOMjxS703HzYWNQ4thgMoyP5ipE92eoywxzOdIAyT3HtRunqL4ONtnfr1EOuv2y8tLjA9+4rX/T+9trX7ZxXqRbnUQbNHdI+SDzgeal9TntbNYrUJCImP3Bst281DsOovabixZXUvBHc01bWgBKjPgiIVGxWXm2AdgxV0z3NjPKHCyRSEqAv1Y8/6oruwac3TpKmn5lcamGB/MUVmPcvTOUbXkT0XTg9TUHLb7Spsviu5sziCTCZzpZAamH4zWb/KsreU/i29J/esWGr3XzTgyvaLFUbuJrW+I7NodDW5K7mvT4/LPemD4yEIAtbO3h99vJ/esdr4o11ACPMoV1jsJprv4rubtszzFlHOlUA5orLlqK5atW2whVsKaWLzRk0UUaAhk0ZooqSQzRRRUkn/2Q==); } #loading::before { background-position: 50% 50%; } }   /* Handy hoch: eigenes, oben und unten verlängertes Bild – ganzes Motiv, keine Ränder */
 @media (max-aspect-ratio: 11/25) { #loading::before { background-size: 100% auto; } }   /* extrem schmal: ganze Breite, oben/unten Farbverlauf */   /* nur extrem schmale Geräte: oben bündig, unten liegt der Ladebalken */
-@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 5/4) { #loading { --spl: url(splash-square.jpg); } }   /* fast quadratisch: eigenes Bild */
+@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 5/4) { #loading { --spl: url(splash-square.jpg); --lq: url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQsJCAwLCgsODQwOEh4UEhEREiUbHBYeLCcuLisnKyoxN0Y7MTRCNCorPVM+QkhKTk9OLztWXFVMW0ZNTkv/2wBDAQ0ODhIQEiQUFCRLMisyS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0v/wAARCAAoACgDASIAAhEBAxEB/8QAGQAAAwEBAQAAAAAAAAAAAAAAAAMEBQEG/8QAKhAAAgEDAgQGAgMAAAAAAAAAAQIDAAQRBRIhIjFxExQyQVFhFSQzUtH/xAAZAQACAwEAAAAAAAAAAAAAAAABAwAEBQL/xAAkEQACAQIFBAMAAAAAAAAAAAABAgADEQQSITGBIlFh8BNBUv/aAAwDAQACEQMRAD8A87ZaZdRTGWMnYrYBHvVk+ixO7ZkUOSSSG9/jpxrbgjt7HR95laXxPTGR0qeSCxIjlt3ZCRnCihQqHMShy97i8fWw6he/NplfgosqpYYIyXz04Uyw0eyjuGN3mTHpQHqfvHtVEhWED9mQKTgj4qeWWKNmYAySD+3tVsVXZSVqg8SmaSggMhF/MhuNLEhaXAiiJO09d3aiqLi5Z4QUYlgMdQcf5RTlxS26t5w9HKbLGWcs89tBbkeJETnJGSKuXEaRtDEGU8pVuoHz2qHTQsFgJwq+LJygA5x9EVqyW0/LOqS5blZccu3uKxB8rmy7e6TRq1KVNSNzYRDRI8Xlyse4v/LgenvSXgSSJ2eEIAcLt6n77VVdp5aKO3MhLNl9u3lx9GuxQTlWuXSYEDaqEcoXuaLUXRTl05+4ijiQXGfXjYTBmRkkeIqSU644dqKrviJLLzJA3qCjjOM9qKIY/mPuSAQ2h29tMzT9Qt4XRnmBXOWUqcGmJqEMcm6K5eME8QjMKKKcDl2imoLUNzeUSapatDGd6mVHJ38d2O9TNfwSNumuGkwcjezGiigrHWA4VPMXqGoQTPIUlG0nIUKcUUUVLRo6BYT/2Q==); } }   /* fast quadratisch: eigenes Bild */
 #loading::after { content: ''; position: absolute; inset: auto 0 0; height: 32%; background: linear-gradient(transparent, rgba(0,0,0,.82)); }
 #loading .ld-in { position: absolute; z-index: 1; left: 0; right: 0; bottom: max(28px, 6vh); gap: 6px; }
 #loading .ld-logo { background: linear-gradient(90deg, #ffd25a, #ff7a4a); -webkit-background-clip: text; background-clip: text; font-size: clamp(1.3rem, 4.5vw, 2rem); filter: drop-shadow(0 2px 6px rgba(0,0,0,.8)); }
@@ -5899,18 +5899,12 @@ function buildTiefseeExtras() {
   bub.forEach((b, i) => { respawn(b); b.y = Math.random() * 6; });
   bubbleFx = { mesh: bubbles, bub, respawn, next: 0 };
 
-  // Mantarochen: gleitet ruhig über dem oberen Spielfeld
-  const mantaM = new THREE.MeshStandardMaterial({ color: 0x4f78a6, roughness: .4, metalness: .1, emissive: 0x123a60, emissiveIntensity: 1, side: THREE.DoubleSide });
-  const spotM = new THREE.MeshStandardMaterial({ color: 0xffd27a, emissive: COL.amber, emissiveIntensity: .9, roughness: .4 });
-  const manta = new THREE.Group(); manta.scale.setScalar(1.9); table.add(manta);
-  const mb = new THREE.Mesh(new THREE.SphereGeometry(.5, 20, 12), mantaM); mb.scale.set(.6, .22, 1.15); mb.castShadow = true; manta.add(mb);
-  const ws = new THREE.Shape(); ws.moveTo(0, .5); ws.quadraticCurveTo(.85, .45, 1.45, -.15); ws.quadraticCurveTo(.7, -.2, 0, -.45); ws.closePath();
-  const wg = new THREE.ShapeGeometry(ws, 10); wg.rotateX(Math.PI / 2);
-  const wings = [1, -1].map(sx => { const w = new THREE.Group(); w.position.x = sx * .22; w.scale.x = sx; manta.add(w); const wm = new THREE.Mesh(wg, mantaM); wm.castShadow = true; w.add(wm);
-    for (const [dx, dz] of [[.35, .12], [.62, 0], [.86, -.1]]) { const d = new THREE.Mesh(new THREE.SphereGeometry(.05, 8, 6), spotM); d.position.set(dx, .03, dz); w.add(d); } return w; });
-  const tl = new THREE.Mesh(new THREE.CylinderGeometry(.012, .045, 1.4, 6), mantaM); tl.rotation.x = Math.PI / 2; tl.position.z = -1.2; manta.add(tl);
-  for (const sx of [1, -1]) { const hf = new THREE.Mesh(new THREE.ConeGeometry(.06, .3, 6), mantaM); hf.rotation.x = Math.PI / 2; hf.position.set(sx * .17, 0, .64); manta.add(hf); }
-  fishFx = { manta, wings, mat: spotM, t: 0, scare: 0 };
+  // Fischschwarm
+  const NF = 12, fb = new THREE.SphereGeometry(.16, 12, 8); fb.scale(1.7, .75, .45); const ft = new THREE.ConeGeometry(.13, .22, 4); ft.rotateZ(-Math.PI / 2); ft.scale(1, 1, .3); ft.translate(-.32, 0, 0);
+  const fishGeo = mergeGeometries([fb.toNonIndexed(), ft.toNonIndexed()]);
+  const fishMat = new THREE.MeshStandardMaterial({ color: 0xffd27a, emissive: COL.amber, emissiveIntensity: .35, roughness: .4 });
+  const fish = new THREE.InstancedMesh(fishGeo, fishMat, NF); fish.userData.dyn = true; table.add(fish);
+  fishFx = { mesh: fish, mat: fishMat, n: NF, t: 0, scare: 0, off: [...Array(NF)].map(() => [Math.random() * .6, (Math.random() - .5) * .8, (Math.random() - .5) * .6]) };
 
   // Leuchtquallen
   for (const [x, y] of [[118, 112], [252, 108]]) {
@@ -5946,11 +5940,16 @@ function syncTiefseeExtras(dt) {
     tmpP.set(b.x + Math.sin(b.ph) * .05, b.y, b.z); tmpS.setScalar(b.s); tmpM.compose(tmpP, tmpQ.identity(), tmpS); bf.mesh.setMatrixAt(i, tmpM);
   }
   bf.mesh.instanceMatrix.needsUpdate = true;
-  // Mantarochen zieht seine Bahn über dem oberen Spielfeld
-  const f = fishFx; f.scare = Math.max(0, f.scare - dt * .6); f.t += dt * (.2 + f.scare * .7);
-  const [cx, cz] = P(190, 205), mp = a => tmpP.set(cx + Math.cos(a) * 5.4, 3.8 + Math.sin(a * 2) * .3, cz - 2 + Math.sin(a) * 3);
-  mp(f.t); f.manta.position.copy(tmpP); mp(f.t + .05); f.manta.lookAt(tmpP); f.manta.rotateZ(-.28);
-  const fl = Math.sin(performance.now() / 1000 * (2 + f.scare * 3)); f.wings.forEach((w, i) => { w.rotation.z = fl * .4 * (i ? -1 : 1); });
+  // Fischschwarm auf einer Bahn über dem oberen Spielfeld
+  const f = fishFx; f.scare = Math.max(0, f.scare - dt * .6); f.t += dt * (.35 + f.scare * 1.2);
+  const [cx, cz] = P(190, 205);
+  for (let i = 0; i < f.n; i++) {
+    const o = f.off[i], a = f.t + o[0] * .5 + i * .06;
+    const x = cx + Math.cos(a) * (5.6 + o[1] * .6), z = cz + Math.sin(a) * (3.2 + o[2] * .6) - 2, y = 3.5 + Math.sin(a * 3 + i) * .2 + o[1] * .2;
+    tmpP.set(x, y, z); tmpE.set(0, -a - Math.PI / 2 + Math.PI, Math.sin(performance.now() / 150 + i) * .2); tmpQ.setFromEuler(tmpE); tmpS.setScalar(1);
+    tmpM.compose(tmpP, tmpQ, tmpS); f.mesh.setMatrixAt(i, tmpM);
+  }
+  f.mesh.instanceMatrix.needsUpdate = true;
   // Quallen pulsieren
   for (const j of jellies) { j.ph += dt; const p = Math.sin(j.ph * 2.2); j.bell.scale.set(1 + p * .12, 1 - p * .18, 1 + p * .12); j.g.position.y = j.base + Math.sin(j.ph * .7) * .35; j.mat.emissiveIntensity = .6 + (p + 1) * .4; }
 }
@@ -8388,6 +8387,7 @@ const bootDone = () => {
   try { renderer.compile(scene, camera); if (qLevel < 2) renderer.render(scene, camera); else composer.render(); } catch (e) {}   // fertiges Bild steht schon, bevor der Ladebildschirm ausblendet
   if (autoStart && !VIEW && menuState() === 'start' && premiumOk && !BATTLE && $('acct').hidden) newGame();   // gewählter Tisch: gleich spielen, ohne dass das Menü noch einmal aufblitzt
   const l = $('loading'); l.classList.add('out'); setTimeout(() => l.remove(), 400); window.__flipperReady = true;
+  try { if ('serviceWorker' in navigator && /\.github\.io$/.test(location.hostname)) setTimeout(() => navigator.serviceWorker.register('sw.js').catch(() => {}), 2000); } catch (e) {}   // Zwischenspeicher: nächster Start ohne Warten aufs Netz
   try { const m = document.querySelector('meta[name=theme-color]'); if (m && window.__themeC) m.content = window.__themeC; } catch (e) {}
 };
 if (PIR_ALL.length) {
