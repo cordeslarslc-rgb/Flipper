@@ -4736,7 +4736,7 @@ function floorTexture() {
   label(TNAME.toUpperCase(), 185, 538, T6 ? 16 : 21, 'rgba(243,233,255,.85)');
   for (let i = 1; i <= 5; i++) label('×' + i, 125 + (i - 1) * 30, 511, 10, wall);
   label(T7 ? 'ENTWICKLUNG' : 'MULTIBALL', T7 ? 178 : 185, T7 ? 176 : 395, T7 ? 6 : 11, bump);
-  label(TN ? '' : T8 ? 'ACHTERBAHN' : T2 ? 'WAL' : T3 ? 'LIANE' : T5 ? 'MINENBAHN' : T4 ? 'DRAHTRAMPE' : 'RAMPE', T2 ? 92 : T8 ? 259 : 62, T2 ? 300 : T8 ? 350 : 312, TK ? 6 : 9, acc);
+  label(TN || TNF ? '' : T8 ? 'ACHTERBAHN' : T2 ? 'WAL' : T3 ? 'LIANE' : T5 ? 'MINENBAHN' : T4 ? 'DRAHTRAMPE' : 'RAMPE', T2 ? 92 : T8 ? 259 : 62, T2 ? 300 : T8 ? 350 : 312, TK ? 6 : 9, acc);
   if (T4) { label('BACKSTAGE', SAUCER.x, SAUCER.y + 26, 6, wall); label('STIMMUNG', 185, 474, 7, '#ffffff'); }
   if (T5) { label('SALOON', SAUCER.x, SAUCER.y - 14, 6, wall); label('GOLDADER', 185, 474, 7, '#ffe9a0'); label('DUELL', 205, 288, 5, bump); label('TNT', TNT.x, TNT.y + 32, 6, '#ff5a3a'); label('DAMPFLOK', 300, TRAIN_Y + 4, 5, acc, -Math.PI / 2); label('EXPRESS', 198, 226, 5, '#ffe9a0'); }
   if (T7) { label('NEST', SAUCER.x, SAUCER.y - 16, 5, wall); label('FANGFIEBER', 185, 474, 7, acc); label('FANGKAPSEL', WILD.orb.x, WILD.orb.y - 38, 5, '#ffe14a'); label('MAGNET', WILD.mag.x, WILD.mag.y + 26, 5, '#ff6a6a'); label('SCHLANGENBAHN', 88, 326, 4, '#7dff6a'); label('VULKAN-ORBIT', 30, 250, 5, '#ffa040', -Math.PI / 2); label('SCHLANGENBAHN', 296, 394, 4, '#7dff6a'); label('LOOPING', LOOP7.x, 330, 5, '#8ae8ff'); label('ARENA', 186, 196, 6, '#ffe14a'); label('VULKAN-ORBIT', 342, 250, 5, '#ffa040', Math.PI / 2); }
@@ -5325,6 +5325,7 @@ const rollLamps = rollovers.map(r => insert(new THREE.CircleGeometry(.34, 32), l
 const bonusLamps = [1, 2, 3, 4, 5].map(i => insert(tri(.45, .42), lampMat(COL.amber), 125 + (i - 1) * 30, 482));
 const mbLamp = insert(new THREE.PlaneGeometry(T7 ? 3.6 : 4.4, .28), lampMat(COL.coral), T7 ? 178 : 185, T7 ? 164 : 380);
 const rampLamp = T2 ? insert(tri(.45, .4), lampMat(COL.teal), 92, 285) : insert(tri(.45, .4), lampMat(COL.teal), 60, 290);
+if (TNF) rampLamp.visible = false;   // Nachtfalter: der große Lichtpfeil zeigt die Rampe
 const saveLamp = insert(new THREE.CircleGeometry(.5, 32), lampMat(COL.teal), 185, 655);
 const modeLamps = [0, 1, 2, 3].map(i => insert(new THREE.CircleGeometry(.3, 24), lampMat(COL.coral), ...(T4 ? MODE_POS(i) : [146 + i * 26, 336])));
 const lockLamp = insert(new THREE.CircleGeometry(.26, 24), lampMat(COL.teal), ...LOCK_POS); if (T7) lockLamp.visible = false;
@@ -5424,8 +5425,8 @@ if (TNF) {
   // D: Pfeile aus drei Winkeln auf dem Boden; sie laufen an, wenn dort gerade etwas zu holen ist
   const chev = (() => { const sh = new THREE.Shape(); sh.moveTo(-.55, -.18); sh.lineTo(0, .3); sh.lineTo(.55, -.18); sh.lineTo(.55, .06); sh.lineTo(0, .54); sh.lineTo(-.55, .06); sh.closePath(); return new THREE.ShapeGeometry(sh); })();
   const arrows = [
-    { x: 74, y: 314, to: [56, 262], on: () => modeIs('ramp') || LV().goal.key === 'ramps', col: 0x4fd6e0 },
-    { x: 288, y: 322, to: [326, 250], on: () => modeIs('spinner') || S.moonN === 1, col: 0xffb347 },
+    { x: 62, y: 320, to: [56, 262], on: () => modeIs('ramp') || LV().goal.key === 'ramps', col: 0x4fd6e0 },
+    { x: 268, y: 332, to: [312, 268], on: () => modeIs('spinner') || S.moonN === 1, col: 0xffb347 },
     { x: 185, y: 300, to: [185, 200], on: () => modeIs('bumper') || LV().goal.key === 'bumps', col: 0xff5d73 },
   ].map(a => {
     const g = new THREE.Group(); const v = V(a.x, a.y, .03); g.position.copy(v); const dx = a.to[0] - a.x, dy = a.to[1] - a.y; g.rotation.y = Math.atan2(-dx, -dy); table.add(g);
