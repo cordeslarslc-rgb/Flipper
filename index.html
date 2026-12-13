@@ -4305,7 +4305,7 @@ const canvas = $('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(1);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.9;   // etwas gedämpfter, damit Tisch und Kugel nicht überstrahlen
+renderer.toneMappingExposure = 0.8;   // etwas gedämpfter, damit Tisch und Kugel nicht überstrahlen
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate = false;
@@ -4436,7 +4436,7 @@ const camera = new THREE.PerspectiveCamera(40, 1, 0.5, 300);   // nahe Ebene nic
 const pmrem = new THREE.PMREMGenerator(renderer);
 const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
-scene.add(new THREE.HemisphereLight(0xb8a8e0, 0x1a1028, 0.6));
+scene.add(new THREE.HemisphereLight(0xb8a8e0, 0x1a1028, 0.5));
 const key = new THREE.DirectionalLight(0xfff1dc, 1.75);
 key.position.set(-8, 30, 8); key.castShadow = true;
 key.shadow.mapSize.set(2048, 2048);
@@ -4725,7 +4725,7 @@ function floorTexture() {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
   return t;
 }
-const floorMat = new THREE.MeshStandardMaterial({ map: floorTexture(), roughness: .32, metalness: .05, envMap: envTex, envMapIntensity: .35 });
+const floorMat = new THREE.MeshStandardMaterial({ map: floorTexture(), roughness: .4, metalness: .05, envMap: envTex, envMapIntensity: .18 });   // weniger Spiegelung, sonst wirkt das Spielfeld von oben milchig
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(20, 36), floorMat);
 floor.rotation.x = -Math.PI / 2; add3(floor, false, true);
 if (document.fonts) document.fonts.ready.then(() => { floorMat.map.dispose(); floorMat.map = floorTexture(); floorMat.needsUpdate = true; });
@@ -4906,8 +4906,8 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
     wildfang:     { a: '#ffffff', b: '#fff6a8', c: '#b6ff5a', r1: 'chip', dv: 'dots', box: [70, 20, 242, 144] },
     piratenbucht: { a: '#fff1d0', b: '#9ff5ec', c: '#ffc45a', r1: 'lines', dv: 'line', box: [50, 46, 270, 118] },
   }[TABLE_ID];
-  const HF = px => `700 ${Math.round(px * 1.12)}px Georgia, "Palatino Linotype", "Times New Roman", serif`;   // klassische Serifenschrift
-  const HS = px => `700 ${px}px Georgia, "Palatino Linotype", "Times New Roman", serif`;
+  const HF = px => `700 ${Math.round(px * 1.12)}px "Times New Roman", Times, "Liberation Serif", serif`;   // klassische Serifenschrift
+  const HS = px => `700 ${px}px "Times New Roman", Times, "Liberation Serif", serif`;
   const glo = (col, b = 16) => { lg.shadowColor = col; lg.shadowBlur = b; }, noGlo = () => { lg.shadowBlur = 0; };
   const rr = (x, y, w, h, r) => { lg.beginPath(); lg.roundRect(x, y, w, h, r); };
   const rgba = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
