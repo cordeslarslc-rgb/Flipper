@@ -1412,7 +1412,7 @@ function musicStyle() {
   if (S.hurry) return 'hurry';
   return 'play';
 }
-const BPM = T8 ? { calm: 88, play: 124, hurry: 132, multi: 140, wizard: 148 } : T7 ? { calm: 100, play: 138, hurry: 146, multi: 152, wizard: 160 } : T6 ? { calm: 72, play: 104, hurry: 112, multi: 120, wizard: 128 } : T5 ? { calm: 76, play: 112, hurry: 120, multi: 128, wizard: 136 } : T4 ? { calm: 96, play: 138, hurry: 146, multi: 152, wizard: 160 } : T3 ? { calm: 84, play: 118, hurry: 126, multi: 132, wizard: 138 } : T2 ? { calm: 70, play: 88, hurry: 96, multi: 100, wizard: 104 } : { calm: 88, play: 112, hurry: 118, multi: 126, wizard: 128 };
+const BPM = T8 ? { calm: 88, play: 124, hurry: 132, multi: 140, wizard: 148 } : T7 ? { calm: 100, play: 138, hurry: 146, multi: 152, wizard: 160 } : T6 ? { calm: 72, play: 104, hurry: 112, multi: 120, wizard: 128 } : T5 ? { calm: 76, play: 112, hurry: 120, multi: 128, wizard: 136 } : T4 ? { calm: 96, play: 148, hurry: 156, multi: 162, wizard: 168 } : T3 ? { calm: 84, play: 118, hurry: 126, multi: 132, wizard: 138 } : T2 ? { calm: 70, play: 88, hurry: 96, multi: 100, wizard: 104 } : { calm: 88, play: 112, hurry: 118, multi: 126, wizard: 128 };
 function mVoice(type, f, t, dur, vol, cutoff, attack = .005) {
   const o = ac.createOscillator(), g = ac.createGain(), lp = ac.createBiquadFilter();
   o.type = type; o.frequency.setValueAtTime(f, t); lp.type = 'lowpass'; lp.frequency.value = cutoff;
@@ -1522,7 +1522,7 @@ function mSnare(t, v = 1) { mNoise(t, .18, .42 * v, 'bandpass', 1800, .6); mNois
 function mCrash(t) { mNoise(t, 1.4, .16, 'highpass', 6000); }
 const rkK = (t, v = 1) => SM.buf ? smDrum('kick', t, .55 * v) : mKick(t, v), rkS = (t, v = 1) => SM.buf ? smDrum('snare', t, .42 * v, .05) : mSnare(t, v);
 const rkH = (t, open) => SM.buf ? smDrum(open ? 'hato' : 'hat', t, .14, .25) : mNoise(t, open ? .1 : .04, .07, 'highpass', 8000), rkC = t => SM.buf ? smDrum('crash', t, .3, -.2) : mCrash(t);
-// Bühnenbrand: richtiger Rock-Song in Teilen (Intro, Strophe mit Riff, Vor-Refrain, Refrain mit Hook, Gitarrensolo, Breakdown, Finale), ca. 2 Minuten
+// Bühnenbrand: harter Rock-Song mit Gitarren-Riff, Vor-Refrain, Refrain mit durchgeschlagenen Powerchords, kurzem Solo und Schlussakkord
 // Echte Aufnahmen (FreePats, CC0): verzerrte E-Gitarre, Lead-Gitarre, E-Bass, dazu das Schlagzeug (VCSL). Bis die Datei geladen ist, spielt eine erzeugte Gitarre.
 function mLead(t, n, dur, vol, slide = 0) {
   if (!MUS.dist) return; const f = mtof(n), g = ac.createGain(), lfo = ac.createOscillator(), lg = ac.createGain();
@@ -1535,29 +1535,31 @@ function mLead(t, n, dur, vol, slide = 0) {
 }
 const RK_PW = { E: 40, G: 43, A: 45, B: 47, C: 48, D: 50 };   // Grundton der Powerchords (tiefe Saiten)
 const rkPow = (t, r, dur, vol) => { if (!SM.buf) return mGtr(t, [r + 12, r + 19, r + 24], dur, vol); smNote('gtr', r, t, vol, dur, -.25); smNote('gtr', r + 7, t + .005, vol * .8, dur, .25); smNote('gtr', r + 12, t + .01, vol * .55, dur, 0); };
-const rkMute = (t, r, vol) => { if (!SM.buf) return mGtr(t, [r + 12, r + 19], .12, vol, true); smNote('gtm', r, t, vol * 1.3, .13, -.25); smNote('gtm', r + 7, t + .004, vol, .13, .25); };
-const rkOne = (t, n, dur, vol) => SM.buf ? smNote('gtr', n, t, vol * 1.3, dur, -.15) : mGtr(t, [n + 12], dur, vol);
-const rkLead = (t, n, dur, vol, slide) => SM.buf ? smNote('lead', n, t, vol * 2.2, dur, .2) : mLead(t, n, dur, vol, slide);
+const rkLead = (t, n, dur, vol, slide) => SM.buf ? smNote('lead', n, t, vol * 1.2, dur, .2) : mLead(t, n, dur, vol, slide);
 const rkBass = (t, r, dur, vol) => SM.buf ? smNote('bass', r - (r - 24 >= 28 ? 24 : 12), t, vol * 2.2, dur) : mVoice('sawtooth', mtof(r), t, dur, vol, 700);
-const RK_SONG = [{ n: 'intro', ch: 'E E E E' }, { n: 'strophe', ch: 'E E C D E E C D', mel: 'A' }, { n: 'vor', ch: 'A C D D', mel: 'V' }, { n: 'refrain', ch: 'E C G D E C D D', mel: 'B' },
-  { n: 'strophe', ch: 'E E C D E E C D', mel: 'A' }, { n: 'vor', ch: 'A C D D', mel: 'V' }, { n: 'refrain', ch: 'E C G D E C D D', mel: 'B' },
-  { n: 'solo', ch: 'A A E E A A B B' }, { n: 'break', ch: 'E E E E' }, { n: 'finale', ch: 'E C G D E C D D', mel: 'B' }];
-const RK_LEN = RK_SONG.reduce((a, s) => a + s.ch.split(' ').length, 0);
-let RK_M = null;
-const rkMel = () => RK_M || (RK_M = {
-  A: smParse('r:8 E4:2 G4:2 A4:4|B4:6 A4:2 G4:4 E4:4|r:8 E4:2 G4:2 C5:4|B4:4 A4:4 F#4:8|r:8 E4:2 G4:2 A4:4|B4:6 A4:2 G4:4 E4:4|r:8 E4:2 G4:2 C5:4|A4:4 B4:4 D5:8'),
-  B: smParse('B4:4 B4:2 A4:2 G4:4 A4:4|G4:2 E4:2 G4:4 r:2 E4:2 G4:2 A4:2|B4:4 D5:4 B4:2 A4:2 G4:4|A4:12 r:4|B4:4 B4:2 A4:2 G4:4 A4:4|G4:2 E4:2 G4:4 r:2 G4:2 A4:2 B4:2|D5:4 E5:4 D5:4 B4:4|A4:8 F#4:8'),
-  V: smParse('C5:16|E5:16|D5:16|F#5:8 A5:8') });
+// Song: Intro – Riff-Strophe – Vor-Refrain – Refrain – Riff-Strophe – Vor-Refrain – Refrain – Solo – Refrain mit Schlussakkord
+// Die Gitarre spielt Riffs und Powerchords; keine Dauer-Melodie, die Lead-Gitarre kommt nur im kurzen Solo
+const RK_A = [[0, 'E', 2], [3, 'E', 2], [6, 'G', 2], [8, 'A', 4], [12, 'G', 2], [14, 'E', 2]], RK_B = [[0, 'E', 2], [3, 'E', 2], [6, 'G', 2], [8, 'A', 3], [11, 'C', 2], [13, 'B', 3]];
+const RK_TURN = [[0, 'C', 8], [8, 'D', 8]], RK_STOP = [[0, 'E', 2], [3, 'E', 2], [6, 'E', 2]];
+const RK_SONG = [
+  { n: 'intro', bars: [RK_A, RK_B, RK_A, RK_B] },
+  { n: 'riff', bars: [RK_A, RK_B, RK_A, RK_B, RK_A, RK_B, RK_TURN, RK_STOP] },
+  { n: 'vor', ch: 'A C D D' },
+  { n: 'refrain', ch: 'E D A C E D C B' },
+  { n: 'riff', bars: [RK_A, RK_B, RK_A, RK_B, RK_A, RK_B, RK_TURN, RK_STOP] },
+  { n: 'vor', ch: 'A C D D' },
+  { n: 'refrain', ch: 'E D A C E D C B' },
+  { n: 'solo', ch: 'E E A A E E B B' },
+  { n: 'finale', ch: 'E D A C E D C E' }];
+const RK_LEN = RK_SONG.reduce((a, s) => a + (s.bars ? s.bars.length : s.ch.split(' ').length), 0);
 function rkWhere(step) {
   let b = Math.floor(step / 16) % RK_LEN; const pass = Math.floor(step / 16 / RK_LEN);
   for (let i = 0; i < RK_SONG.length; i++) {
-    const sec = RK_SONG[i], ch = sec.ch.split(' '), L = ch.length; if (b >= L) { b -= L; continue; }
-    const r = RK_PW[ch[b]], M = sec.mel ? rkMel()[sec.mel] : null;
-    return { n: sec.n, si: i, bar: b, last: b === L - 1, pass, r, tri: [r, r + 7, r + 12], mel: M ? M[b % M.length] : null };
+    const sec = RK_SONG[i], L = sec.bars ? sec.bars.length : sec.ch.split(' ').length; if (b >= L) { b -= L; continue; }
+    const riff = sec.bars ? sec.bars[b] : null, r = RK_PW[riff ? riff[0][1] : sec.ch.split(' ')[b]];
+    return { n: sec.n, si: i, bar: b, last: b === L - 1, pass, r, riff, tri: [r, r + 7, r + 12] };
   }
 }
-const RK_RIFF = { 0: 'P', 2: 'm', 3: 'm', 4: 3, 6: 'm', 7: 5, 8: 'm', 10: 7, 11: 6, 12: 5, 14: 3, 15: 'm' };   // Strophen-Riff über dem Grundton
-const RK_BRK = 'x..x..x.x..x....';
 const rkT = (t, i) => SM.buf ? smDrum('tom', t, .42, (i - 1.5) * .3, [1.35, 1.18, 1, .82][i]) : mVoice('sine', [190, 155, 125, 100][i], t, .22, .35, 2000);
 const RKV = { pass: -1, solo: [] };
 function rkNewSolo() {   // jedes Mal ein neues Solo aus der e-Moll-Pentatonik, am Ende ein schneller Lauf nach oben
@@ -1567,41 +1569,42 @@ function rkNewSolo() {   // jedes Mal ein neues Solo aus der e-Moll-Pentatonik, 
     return rh.map(([s0, l]) => { k = b === 7 ? Math.min(P.length - 1, Math.max(0, k + (Math.random() < .8 ? 1 : -1))) : Math.max(0, Math.min(P.length - 1, k + Math.floor(Math.random() * 5) - 2)); return [s0, P[k], l]; }); });
 }
 function rockStep(t, step, style) {
-  const W = rkWhere(step), s = step % 16, r = W.r, pw = W.tri, d16 = 60 / BPM[style] / 4, n = W.n, ref = n === 'refrain' || n === 'finale';
+  const W = rkWhere(step), s = step % 16, r = W.r, d16 = 60 / BPM[style] / 4, n = W.n, ref = n === 'refrain' || n === 'finale';
   const drive = style === 'multi' || style === 'wizard', up = style === 'wizard' ? 12 : 0;
   if (W.pass !== RKV.pass || (W.si === 0 && W.bar === 0 && s === 0)) { RKV.pass = W.pass; rkNewSolo(); }
   if (style === 'calm') {
-    if (s % 2 === 0) mVoice('triangle', mtof(pw[(s / 2) % 3] + 24), t, d16 * 3, .05, 2400);
+    if (s % 2 === 0) mVoice('triangle', mtof(W.tri[(s / 2) % 3] + 24), t, d16 * 3, .05, 2400);
     if (s === 0) mVoice('triangle', mtof(r), t, d16 * 16, .14, 400, .05);
     if (s === 0 || s === 8) rkK(t, .45);
     return;
   }
+  const endHit = n === 'finale' && W.last;   // Schluss: ein großer Akkord, der ausklingt
   // Schlagzeug
-  const fill = (W.last && s >= 12 && n !== 'intro') || (n === 'intro' && W.bar === 3 && s >= 8);
-  if (fill) { if (n === 'intro') { if (s % 2 === 0) rkT(t, (s - 8) / 2); } else rkT(t, s - 12); if (s === 15) rkK(t, 1); }
-  else if (n === 'intro') { if (W.bar >= 2) { if (s % 4 === 0) rkK(t, .9); if (s % 2 === 0) rkH(t, false); } }
+  const fill = W.last && s >= 12 && n !== 'finale' && !(n === 'riff');
+  if (n === 'intro' && W.bar < 2) { if (W.bar === 1 && s >= 8 && s % 2 === 0) rkT(t, (s - 8) / 2); }
+  else if (endHit) { if (s === 0) { rkK(t, 1.1); rkC(t); rkS(t, .8); } }
+  else if (fill) { rkT(t, s - 12); if (s === 15) rkK(t, 1); }
+  else if (n === 'riff' && W.last) { if (s === 0 || s === 3 || s === 6) { rkK(t, 1); rkC(t); } if (s >= 10 && s % 2 === 0) rkS(t, .5 + (s - 10) * .1); }   // Stopp-Schläge mit Snare-Anlauf
   else {
-    const KP = n === 'break' ? RK_BRK : n === 'vor' ? 'x...x...x...x...' : ref ? 'x.....x.x.x.....' : n === 'solo' ? 'x.x.x.x.x.x.x.x.' : 'x.....x.x.....x.';
+    const KP = n === 'vor' ? 'x...x...x...x...' : ref ? 'x.....x.x.......' : n === 'solo' ? 'x.....x.x.x.....' : 'x.......x.x.....';
     if (KP[s] === 'x' || (drive && s % 2 === 0)) rkK(t, 1);
     const roll = n === 'vor' && W.last && s >= 8;
-    if (roll ? s % 2 === 0 || s >= 12 : n === 'break' ? s === 8 : (s === 4 || s === 12)) rkS(t, roll ? .45 + (s - 8) * .07 : 1);
-    if (n === 'solo' || style === 'hurry') rkH(t, s % 4 === 2); else if (s % 2 === 0) rkH(t, ref ? s % 4 === 2 : n === 'break' && s % 8 === 4);
-    if (s === 0 && (W.bar === 0 || ref || drive || (n === 'solo' && W.bar % 2 === 0) || (n === 'break' && W.bar % 2 === 0))) rkC(t);
+    if (roll || s === 4 || s === 12) rkS(t, roll ? .45 + (s - 8) * .07 : 1);
+    if (s % 2 === 0 && !roll) rkH(t, ref && s % 4 === 2);
+    if (s === 0 && (W.bar === 0 || (ref && W.bar === 4) || drive)) rkC(t);
   }
-  // Bass
-  if (n !== 'intro' || W.bar >= 2) {
-    if (n === 'break') { if (RK_BRK[s] === 'x') rkBass(t, r, d16 * 2.5, .22); }
-    else if (s % 2 === 0) rkBass(t, r + (s === 14 && n !== 'vor' ? 7 : 0), d16 * 1.8, .2);
+  // Gitarre und Bass
+  if (W.riff) {
+    for (const [s0, c, l] of W.riff) if (s0 === s) { const rr = RK_PW[c]; rkPow(t, rr, l * d16 * .92, .2); if (!(n === 'intro' && W.bar < 2)) rkBass(t, rr, l * d16 * .9, .24); }
+  } else if (endHit) { if (s === 0) { rkPow(t, r, d16 * 16, .24); rkBass(t, r, d16 * 16, .26); } }
+  else if (n === 'vor') {
+    if (s === 0 || (W.last && s >= 8 && s % 2 === 0)) rkPow(t, r, s === 0 ? d16 * (W.last ? 7.5 : 15.5) : d16 * 1.8, s === 0 ? .21 : .16);
+    if (s % 4 === 0) rkBass(t, r, d16 * 3.6, .22);
+  } else {   // Refrain und Solo: durchgeschlagene Achtel, Betonung auf der Eins
+    if (s % 2 === 0) rkPow(t, r, d16 * 1.9, s % 8 === 0 ? .22 : n === 'solo' ? .12 : .15);
+    if (s % 2 === 0) rkBass(t, r + (s === 14 && W.bar % 2 ? 7 : 0), d16 * 1.8, .22);
   }
-  // Rhythmus-Gitarre: Riff in Intro und Strophe, klingende Akkorde im Vor-Refrain, Achtel im Refrain, Abgehackt im Breakdown
-  if (n === 'intro' || n === 'strophe') { const x = RK_RIFF[s]; if (x === 'P') rkPow(t, r, d16 * 2, .2); else if (x === 'm') rkMute(t, r, .15); else if (x !== undefined) rkOne(t, r + x + 12, d16 * 1.8, .14); }
-  else if (n === 'vor') { if (s === 0 || s === 8) rkPow(t, r, d16 * 7.5, .19); }
-  else if (ref) { if (s % 2 === 0) rkPow(t, r, d16 * 1.9, s % 8 === 0 ? .2 : .14); }
-  else if (n === 'solo') { if (s === 0 || s === 6 || s === 10) rkPow(t, r, d16 * (s === 10 ? 6 : 3.5), .17); }
-  else if (n === 'break') { if (RK_BRK[s] === 'x') rkMute(t, r, .2); if (W.bar % 2 && s === 12) rkOne(t, r + 13, d16 * 4, .1); }
-  // Lead-Gitarre: Melodie in Strophe, Vor-Refrain und Refrain, eigenes Solo
-  if (W.mel) for (const [s0, nn, l] of W.mel) if (s0 === s) rkLead(t, nn + 12 + up, l * d16 * .95, n === 'strophe' ? .07 : .1, s0 % 4 ? 0 : 1);
-  if (n === 'solo') for (const [s0, nn, l] of RKV.solo[W.bar % 8]) if (s0 === s) rkLead(t, nn + up, l * d16 * .95, .1, l > 2 && Math.random() < .4 ? 2 : 0);
+  if (n === 'solo') for (const [s0, nn, l] of RKV.solo[W.bar % 8]) if (s0 === s) rkLead(t, nn + up, Math.min(l, 4) * d16 * .9, .11, 0);
 }
 // Goldrausch: Western mit Twang-Gitarre, Galopp-Rhythmus, Pfeif-Melodie und Peitsche
 function mPluck(t, n, dur, vol) {
