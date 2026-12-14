@@ -1,7 +1,5 @@
 Musik und Effekt-Geräusche aus echten Instrumenten-Aufnahmen (Ordner musik/):
   dschungel.mp3     (Jaguar)       Marimba, Schlitztrommel, Conga, Bongos, Shaker, Rahmentrommel, Okarina, Kalimba
-  nachtfalter.mp3   (Nachtfalter)  Klavier, Vibraphon, Schlagzeug, Klatschen
-  tiefsee.mp3       (Tiefsee)      Flügel, gestrichenes Vibraphon, Ocean Drum, Windspiel, Klanghölzer, Bass-Trommel
   buehnenbrand.mp3  (Bühnenbrand)  verzerrte E-Gitarre, Lead-Gitarre und E-Bass (FreePats), Schlagzeug mit Becken und Tom (VCSL)
   goldrausch.mp3    (Goldrausch)   Strumstick, Mundharmonika, Cajon, Holzblock, Shaker, Kuhglocke
   monsterstadt.mp3  (Monsterstadt) FM-Klavier und Clavisynth (Yamaha TX81Z), Schlagzeug, Pauke, Amboss
@@ -12,4 +10,4 @@ Lizenz: Creative Commons CC0 1.0 Universal (gemeinfrei, keine Bedingungen).
 Die Aufnahmen wurden gekürzt, in der Lautstärke angeglichen und je Tisch zu einer Datei zusammengefügt.
 Die Stücke selbst (Melodien, Akkorde, Rhythmen) sind eigens für das Spiel geschrieben und werden im Spiel aus den Aufnahmen zusammengesetzt.
 
-wildfang2.mp3 (Wildfang) und piratenbucht2.mp3 (Piratenbucht) enthalten keine fremden Aufnahmen: Bässe, Akkordeon-Synth, Pluck, Fläche, Lead, Schlagzeug und Kanonenschlag sind eigens für das Spiel per Synthese erzeugt.
+nachtfalter2.mp3 (Nachtfalter), tiefsee2.mp3 (Tiefsee), wildfang2.mp3 (Wildfang) und piratenbucht2.mp3 (Piratenbucht) enthalten keine fremden Aufnahmen: Bässe, Brass, E-Piano, Glocken, Akkordeon-Synth, Pluck, Fläche, Lead, Schlagzeug und Effekte sind eigens für das Spiel per Synthese erzeugt.
