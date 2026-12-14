@@ -1171,9 +1171,9 @@ function coilPts(cx, cy, r, a0, turns, h0, h1, n) { const out = []; for (let k =
 const TRACK_A = [[261, 286, 0], [262, 256, .7], [257, 218, 1.5], [236, 192, 1.95], [200, 174, 2.2], [160, 164, 2.45], [118, 150, 2.7], [84, 128, 2.95], [54, 96, 3.15], [38, 62, 3.35], [50, 28, 3.5], [92, 12, 3.6], [185, 8, 3.62], [280, 10, 3.55], [350, 18, 3.45], [370, 50, 3.3], [373, 110, 3.0], [372, 168, 2.65], [371, 198, 2.45], ...loopPts(371, 206, 2.4, 0, 1, .9, 32), [339, 238, 2.25], [340, 280, 2.0], [342, 330, 1.7], [332, 380, 1.4], [322, 420, 1.15], [316, 446, 1.0]];
 // Inselbahn (ohne Looping): links hinauf über die Schatzinsel, oben links im Bogen herum, an der linken Wand zurück, Ende als Loch in der Luft über der linken Inlane
 const TRACK_B = [[60, 262, R / 20], [57, 236, .55], [56, 212, .85], [62, 182, 1.15], [79, 148, 1.45], [112, 132, 1.65], [150, 120, 1.8], [182, 106, 1.9], [192, 80, 1.95], [172, 50, 2.0], [130, 38, 2.0], [86, 44, 1.95], [52, 66, 1.85], [46, 100, 1.75], [45, 140, 1.62], [44, 190, 1.48], [44, 240, 1.35], [42, 282, 1.26], [41, 312, 1.18], [43, 336, 1.08], [50, 358, .96]];   // Bahnende verlängert: bis kurz vor die linke Inlane   // Abstand zur linken Wand: Holzrand nicht abgeschnitten
-const EX3 = 296, EY3 = 290;   // Jaguar: Brücke endet früher, die Abfahrt rechts ist kürzer
-const RAMP = T8 ? TRACK_A.map(p => [p[0], p[1]]) : T7 ? [[88, 300], [86, 256], [80, 210], [72, 164], [68, 124], [72, 98], [110, 84], [160, 92], [210, 84], [258, 94], [298, 108], [322, 140], [326, 184], [318, 226], [322, 268], [314, 310], [304, 342], [298, 368]] : T6 ? [[196, 290], [192, 240], [186, 190], [182, 140], [176, 100], [150, 70], [110, 58], [72, 72], [48, 110], [40, 160], [40, 220], [44, 280], [56, 330], [72, 364]] : T2 ? CORK_PTS.map(p => [p[0], p[1]]) : T3 ? [[60, 262], [44, 226], [58, 196], [44, 162], [64, 130], [104, 113], [134, 138], [128, 185], [150, 228], [190, 242], [235, 240], [262, 250], [282, 268], [EX3, EY3]] : TK ? [[60, 262], [46, 185], [56, 120], [92, 72], [150, 46], [220, 42], [285, 56], [330, 92], [350, 150], [350, 240], [344, 330], [334, 400], [320, 450], [314, 472]] : [[60, 262], [46, 185], [60, 120], [96, 78], [136, 54], [168, 50], [184, 66]];
-const RAMP_H = T8 ? TRACK_A.map(p => p[2]) : T7 ? [0, .8, 1.6, 2.4, 2.9, 3.05, 3.1, 3.1, 3.05, 2.95, 2.8, 2.55, 2.2, 1.8, 1.35, .85, .35, 0] : T6 ? [0, .9, 1.8, 2.5, 2.9, 3.1, 3.1, 3.0, 2.7, 2.2, 1.6, .95, .4, 0] : T2 ? CORK_PTS.map(p => p[2]) : T3 ? [0, .75, 1.5, 2.2, 2.7, 3.0, 3.0, 2.9, 2.75, 2.6, 2.3, 1.55, .7, 0] : TK ? [0, .9, 1.9, 2.6, 3.0, 3.1, 3.1, 3.0, 2.8, 2.4, 1.8, 1.1, .45, 0] : [0, 0.9, 1.8, 2.2, 1.8, 1.0, 0];
+const EX3 = 284, EY3 = 336;   // Jaguar: Brücke biegt hinter dem Tempel nach unten ab, die Kugel rollt gerade nach unten heraus
+const RAMP = T8 ? TRACK_A.map(p => [p[0], p[1]]) : T7 ? [[88, 300], [86, 256], [80, 210], [72, 164], [68, 124], [72, 98], [110, 84], [160, 92], [210, 84], [258, 94], [298, 108], [322, 140], [326, 184], [318, 226], [322, 268], [314, 310], [304, 342], [298, 368]] : T6 ? [[196, 290], [192, 240], [186, 190], [182, 140], [176, 100], [150, 70], [110, 58], [72, 72], [48, 110], [40, 160], [40, 220], [44, 280], [56, 330], [72, 364]] : T2 ? CORK_PTS.map(p => [p[0], p[1]]) : T3 ? [[60, 262], [44, 226], [58, 196], [44, 162], [64, 130], [104, 113], [134, 138], [128, 185], [150, 228], [190, 242], [235, 240], [258, 250], [274, 270], [282, 300], [EX3, EY3]] : TK ? [[60, 262], [46, 185], [56, 120], [92, 72], [150, 46], [220, 42], [285, 56], [330, 92], [350, 150], [350, 240], [344, 330], [334, 400], [320, 450], [314, 472]] : [[60, 262], [46, 185], [60, 120], [96, 78], [136, 54], [168, 50], [184, 66]];
+const RAMP_H = T8 ? TRACK_A.map(p => p[2]) : T7 ? [0, .8, 1.6, 2.4, 2.9, 3.05, 3.1, 3.1, 3.05, 2.95, 2.8, 2.55, 2.2, 1.8, 1.35, .85, .35, 0] : T6 ? [0, .9, 1.8, 2.5, 2.9, 3.1, 3.1, 3.0, 2.7, 2.2, 1.6, .95, .4, 0] : T2 ? CORK_PTS.map(p => p[2]) : T3 ? [0, .75, 1.5, 2.2, 2.7, 3.0, 3.0, 2.9, 2.75, 2.6, 2.3, 1.7, 1.05, .45, 0] : TK ? [0, .9, 1.9, 2.6, 3.0, 3.1, 3.1, 3.0, 2.8, 2.4, 1.8, 1.1, .45, 0] : [0, 0.9, 1.8, 2.2, 1.8, 1.0, 0];
 const RAMP_EXIT = T7 ? [298, 372] : T6 ? [76, 372] : T3 ? [EX3, EY3] : T2 ? [318, 318] : T8 ? [316, 446] : TK ? [314, 474] : [185, 70], RAMP_BACK = T7 ? [88, 318] : T6 ? [196, 306] : T8 ? [259, 340] : T2 ? [330, 224] : [62, 276], FUN_BACK = T2 || T8 ? [62, 276] : [330, 224];
 
 const mkFlip = (px, py, side, len, rest, up) => ({ px, py, side, len, rest, up, a: rest, w: 0, held: false });
@@ -1241,15 +1241,15 @@ const LEVELS = T8 ? [
     bumpers: [[88, 170, 17], [150, 150, 17], [128, 222, 17], [240, 215, 13], [190, 195, 12]], goal: { key: 'ramps', n: 4, text: 'Drahtrampen' }, aurora: true },
 ] : T3 ? [
   { name: 'Lichtung', wall: 0xffd23f, accent: 0x3dff8a, bump: 0xff7a2a, floor: ['#2a7a44', '#17532e', '#082412'], bg: 0x041a0c,
-    bumpers: [[96, 190, 18], [266, 188, 18], [68, 138, 12]], goal: { key: 'ramps', n: 3, text: 'Lianen und Wasserfälle' } },
+    bumpers: [[96, 190, 14], [266, 188, 14], [68, 138, 10]], goal: { key: 'ramps', n: 3, text: 'Lianen und Wasserfälle' } },
   { name: 'Flussufer', wall: 0x7af0ff, accent: 0xffe08a, bump: 0x2fb8ff, floor: ['#1f6a68', '#124446', '#061e20'], bg: 0x04161a,
-    bumpers: [[96, 190, 18], [266, 188, 18], [68, 138, 12]], goal: { key: 'mb', n: 1, text: 'Multiball' } },
+    bumpers: [[96, 190, 14], [266, 188, 14], [68, 138, 10]], goal: { key: 'mb', n: 1, text: 'Multiball' } },
   { name: 'Ruinen', wall: 0xe8c07a, accent: 0x9dff6a, bump: 0xd9643f, floor: ['#5a5a3a', '#3a3c26', '#181a0e'], bg: 0x121408,
-    bumpers: [[96, 190, 19], [266, 188, 19]], goal: { key: 'bumps', n: 25, text: 'Bumper und Schlange' } },
+    bumpers: [[96, 190, 15], [266, 188, 15]], goal: { key: 'bumps', n: 25, text: 'Bumper und Schlange' } },
   { name: 'Regenzeit', wall: 0x8affd0, accent: 0x5cc8ff, bump: 0xb6ff3b, floor: ['#1a5a4a', '#0f3a32', '#051a16'], bg: 0x041410,
-    bumpers: [[96, 190, 17], [266, 188, 17], [68, 138, 12]], goal: { key: 'falter', n: 1, text: 'J-A-G-U-A-R' } },
+    bumpers: [[96, 190, 13], [266, 188, 13], [68, 138, 10]], goal: { key: 'falter', n: 1, text: 'J-A-G-U-A-R' } },
   { name: 'Goldener Tempel', wall: 0xfff06b, accent: 0xff9a2a, bump: 0xffd23f, floor: ['#7a5a1a', '#4a3410', '#1e1406'], bg: 0x1a1004,
-    bumpers: [[96, 190, 17], [266, 188, 17], [68, 138, 13]], goal: { key: 'ramps', n: 6, text: 'Lianen und Wasserfälle' }, aurora: true },
+    bumpers: [[96, 190, 13], [266, 188, 13], [68, 138, 10]], goal: { key: 'ramps', n: 6, text: 'Lianen und Wasserfälle' }, aurora: true },
 ] : T2 ? [
   { name: 'Korallenriff', wall: 0xffa66b, accent: 0x5ff2dc, bump: 0xff6fa5, floor: ['#16708a', '#0d5068', '#062c40'], bg: 0x06323d,
     bumpers: [[120, 178, 20], [250, 176, 20], [185, 140, 18]], goal: { key: 'ramps', n: 2, text: 'Korkenzieher' } },
@@ -8772,9 +8772,16 @@ function syncMoth(dt) {
 // ---------- Kugeln ----------
 const ballMat = new THREE.MeshStandardMaterial({ color: 0xd6d4dc, metalness: 1, roughness: .2, envMap: envTex, envMapIntensity: .72 });   // Stahl, nicht grell
 const ballGeo = new THREE.SphereGeometry(BR, 40, 28);
+// Kugelschatten: weicher Fleck, der in jedem Bild genau unter der Kugel liegt (der Schattenwurf der Lampe wird aus Spargründen
+// nicht jedes Bild neu berechnet – dann hing ein schwarzer Schatten hinter schnellen Kugeln her)
+const blobTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, 'rgba(0,0,0,.62)'); gr.addColorStop(.45, 'rgba(0,0,0,.42)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+const blobMat = new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+const blobGeo = new THREE.PlaneGeometry(BR * 2.9, BR * 2.9); blobGeo.rotateX(-Math.PI / 2);
 const ballPool = [0, 1, 2, 3, 4].map(() => {
-  const m = new THREE.Mesh(ballGeo, ballMat); m.castShadow = true; m.userData.dyn = true; table.add(m);
-  return { m };
+  const m = new THREE.Mesh(ballGeo, ballMat); m.castShadow = false; m.userData.dyn = true; table.add(m);
+  const sh = new THREE.Mesh(blobGeo, blobMat); sh.userData.dyn = true; sh.renderOrder = 1; table.add(sh);
+  return { m, sh };
 });
 
 // ---------- Funken ----------
@@ -9120,17 +9127,20 @@ function sync(dt) {
   ballPool.forEach((bp, i) => {
     const b = balls[i];
     const on = !!b && !S.over;
-    bp.m.visible = on;
+    bp.m.visible = on; bp.sh.visible = false;
     if (!on) return;
-    let x, y, z;
+    let x, y, z, gy = 0;
     if (b.kiste || b.ship) { bp.m.visible = false; return; }
     if (b.wire) { bp.m.position.copy(wire2.curve.getPointAt(Math.min(1, b.wire.d / wire2.len))); bp.m.rotation.x += b.wire.v * dt; return; }
     if (b.fun) { const q = funnelPos(b); x = q.x; y = q.y; z = q.z; }
     else if (b.br && EXP) { const p = EXP.curve.getPointAt(Math.min(1, b.br.d / EXP.len)); x = p.x; y = p.y; z = p.z; }
     else if (b.ramp >= 0) { const p = rampCurve.getPointAt(Math.min(1, b.ramp / rampLen)); x = p.x; y = p.y; z = p.z; }
     else if (b.grab && grabBall) { x = grabBall.x; y = grabBall.y; z = grabBall.z; }
-    else { [x, z] = P(b.x, b.y); y = b.hold ? (b.sz != null ? BR + b.sz : BR * .4) : BR + (b.z || 0); }
+    else { [x, z] = P(b.x, b.y); y = b.hold ? (b.sz != null ? BR + b.sz : BR * .4) : BR + (b.z || 0); gy = b.hold ? y - BR : 0; }
     bp.m.position.set(x, y, z);
+    if (b.fun || b.ramp >= 0 || (b.br && EXP) || (b.grab && grabBall)) gy = y - BR;   // auf Rampe/Bahn: Schatten auf deren Boden
+    { const h = Math.max(0, y - gy - BR), k = 1 / (1 + h * .6);   // springt die Kugel, wird der Schatten kleiner und heller
+      bp.sh.visible = !b.hold || b.sz != null; bp.sh.position.set(x + .08 + h * .27, gy + .015, z - .05 - h * .27); bp.sh.scale.setScalar(k + .15); bp.sh.material.opacity = 1; }
     bp.m.rotation.x += (b.vy || 0) * dt * .05; bp.m.rotation.z -= (b.vx || 0) * dt * .05;
   });
 
