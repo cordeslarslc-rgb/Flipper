@@ -1974,7 +1974,7 @@ SM.def = T8 ? { file: 'piratenbucht', gain: 1.5, swing: .12, kit: KIT_PIRATENBUC
       if (deck && s % 2 === 0 && Math.random() < .65) { const pn = [74, 77, 79, 81, 84, 86]; smNote('fid', pn[Math.floor(Math.random() * pn.length)], t, .16, d16 * 2, .15); }   // Fiedel spielt zum Tanz an Deck
       if (!deck) { M(ch ? 'fid' : ((W.bar >> 1) % 2 ? 'fid' : 'acc'), 0, .2, true); if (ch || drive) M('acc', -12, .08, true, -.25); }   // Ruf (Mundharmonika) und Antwort (Fiedel)
     } }
-  : T7 ? { file: 'wildfang', gain: 1.1, kit: KIT_WILDFANG, run: 'pluck', runO: 12,
+  : T7 ? { file: 'wildfang2', gain: 1.1, kit: KIT_WILDFANG, run: 'pluck', runO: 12,
     form: [{ n: 'intro', ch: 'Am F C G' }, { n: 'vers', ch: 'Am F C G Am F C G', mel: 'V' }, { n: 'build', ch: 'F G Am G' }, { n: 'drop', ch: 'Am F C G Am F C G', mel: 'D' },
       { n: 'break', ch: 'F C G Am F C G G', mel: 'V' }, { n: 'build', ch: 'F G Am G' }, { n: 'drop2', ch: 'Am F C G Am F C G', mel: 'D' }],
     mel: { D: 'E5:3 E5:3 D5:2 C5:2 A4:2 C5:2 D5:2|C5:3 C5:3 A4:2 G4:4 r:4|E5:3 E5:3 D5:2 C5:2 E5:2 G5:2 E5:2|D5:6 B4:2 G4:4 r:4|E5:3 E5:3 D5:2 C5:2 A4:2 C5:2 D5:2|C5:3 C5:3 A4:2 F5:4 E5:4|E5:3 G5:3 E5:2 D5:2 C5:2 D5:2 E5:2|D5:6 B4:2 A4:4 r:4',
