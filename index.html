@@ -1456,8 +1456,10 @@ function mNoise(t, dur, vol, type, freq, q = .8) {
   src.connect(f).connect(g).connect(MUS.gain); src.start(t, Math.random() * .5); src.stop(t + dur + .05);
 }
 function mKick(t, v = .9) { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + .13); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + .32); o.connect(g).connect(MUS.gain); o.start(t); o.stop(t + .35); }
+const musWait = () => { const ld = T3 ? JGS : !T4 && SM.def ? SM : null; if (!ld || ld.buf || (ld.fail || 0) >= 2) return false; ld.w0 = ld.w0 || performance.now(); return performance.now() - ld.w0 < 12000; };
 function musicStep(t, step, style) {
   if (SM.buf && SM.song) { smStep(t, step, style); return; }
+  if (musWait()) return;   // noch keine Datei: kurz Stille statt des alten Stücks
   if (T8) { shantyStep(t, step, style); return; }
   if (T7) { fieldStep(t, step, style); return; }
   if (T4) { rockStep(t, step, style); return; }
@@ -1772,8 +1774,8 @@ function jgLoad() {
   fetch('musik/dschungel.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(ab => new Promise((ok, no) => ac.decodeAudioData(ab, ok, no))).then(buf => {
     const d = buf.getChannelData(0), sr = buf.sampleRate;
     for (const k in JGS.off) { const [s, len] = JGS.off[k]; let i = Math.max(0, Math.floor((s - .01) * sr)); const lim = Math.min(d.length - 1, i + Math.floor(.2 * sr)); while (i < lim && Math.abs(d[i]) < .004) i++; JGS.seg[k] = [Math.max(0, i / sr - .002), len]; }
-    JGS.buf = buf;
-  }).catch(() => { JGS.busy = false; });
+    JGS.buf = buf; MUS.step = 0; MUS.run = null;
+  }).catch(() => { JGS.busy = false; JGS.fail = (JGS.fail || 0) + 1; });
 }
 function jgPlay(k, t, rate, vol, dur = 0, pan = 0) {
   const g = JGS.seg[k]; if (!g || !MUS.jg) return;
@@ -1865,8 +1867,8 @@ const SM = { def: null, buf: null, busy: false, seg: {}, pass: -1, v: {}, mel: n
 function smLoad() {
   if (!SM.def || SM.busy || !ac) return; SM.busy = true;
   fetch('musik/' + SM.def.file + '.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(ab => new Promise((ok, no) => ac.decodeAudioData(ab, ok, no))).then(buf => {
-    SM.seg = smCut(buf, SM.def.kit.off); SM.buf = buf;
-  }).catch(() => { SM.busy = false; });
+    SM.seg = smCut(buf, SM.def.kit.off); SM.buf = buf; MUS.step = 0; MUS.run = null;   // Song beginnt beim Intro
+  }).catch(() => { SM.busy = false; SM.fail = (SM.fail || 0) + 1; });
 }
 // Anfang jedes Tons in der Datei suchen (MP3 verschiebt die Töne ein klein wenig)
 function smCut(buf, off) {
