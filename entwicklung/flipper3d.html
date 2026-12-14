@@ -753,10 +753,15 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
       <dl>
         <dt class="only2">Korkenzieher</dt><dd class="only2">Rechts durch den Spinner nach oben. Die Kugel schraubt sich auf einer Drahtbahn um den Mast nach unten und landet auf dem oberen Flipper. 1.500 Punkte, im Multiball Jackpot. Zu schwache Schüsse rollen zurück.</dd>
         <dt class="only3">Hängebrücke</dt><dd class="only3">Links hoch: Die Kugel saust über die Hängebrücke quer über den Tempel und landet auf dem rechten oberen Flipper. Jede dritte Brücke oder jeder dritte Wasserfall startet ein Hurry-Up.</dd>
-        <dt class="only3">Wasserfall</dt><dd class="only3">Rechts durch den Spinner hoch: Die Kugel verschwindet hinter dem Wasserfall und schießt kurz darauf zurück ins Feld. 5.000 Punkte, im Multiball Jackpot.</dd>
+        <dt class="only3">Wasserfall</dt><dd class="only3">Rechts durch den Spinner hoch: Die Kugel verschwindet hinter dem Wasserfall und schießt kurz darauf zurück ins Feld, mitten durch die Schnapp-Pflanzen. Jeder Wasserfall lädt den Kickback rechts wieder auf. Brücke und Wasserfall abwechselnd innerhalb von 6 Sekunden: Dschungel-Kombo, jedes Mal 10.000 mehr. 5.000 Punkte, im Multiball Jackpot.</dd>
         <dt class="only3">Jaguar-Maul</dt><dd class="only3">Das Loch links. Hier gibt es Lock, Modi, Extra-Kugel, Hurry-Up und nach dem Tempelschatz 30.000 pro Treffer.</dd>
         <dt class="only3">Schlange</dt><dd class="only3">Sie kriecht quer über das Feld. Jeder Treffer zählt, alle 8 Treffer 15.000 extra.</dd>
         <dt class="only3">Tempel</dt><dd class="only3">Die Stufenpyramide mitten im Feld. An ihren Seitenwänden hängen die Buchstaben J-A-G-U-A-R. Schieß ins goldene Tor vorne: Die Kugel verschwindet im Tempel, das Idol dreht sich im Lichtstrahl (5.000), jeder dritte Treffer startet den Tempel-Multiball, im Multiball gibt es 20.000 Tempel-Jackpot. Alle drei Rollover: 20 Sekunden doppelte Idol-Punkte.</dd>
+        <dt class="only3">Jaguar-Jagd</dt><dd class="only3">Jeder Hauptschuss (Brücke, Wasserfall, Maul, Kombo, Tempel doppelt) lockt den Jaguar. Erst lauert er oben links im Gebüsch, dann springt er auf den Tempel, dann jagt er über die Bande: 20 Sekunden zählt alles doppelt, und jeder Treffer ins Tempeltor ist ein Sprung-Jackpot ab 50.000.</dd>
+        <dt class="only3">Flussfahrt</dt><dd class="only3">Jeder zweite Wasserfall: Die Kugel treibt den Fluss hinunter, an vier Steinen vorbei, je 2.500. Die Affen auf der Hängebrücke springen und werfen Früchte, wenn die Kugel vorbeisaust.</dd>
+        <dt class="only3">Monsun</dt><dd class="only3">Viele Spinner-Drehungen rufen den Monsun: 25 Sekunden Regen, Wind treibt die Kugel zur Seite, jeder Wasserfall bringt 15.000 und die Steine im Fluss das Dreifache.</dd>
+        <dt class="only3">Tempel-Flucht</dt><dd class="only3">Nach dem Tempel-Multiball stürzt der Tempel ein. In 30 Sekunden der Reihe nach Brücke, Wasserfall und Tempeltor treffen, jeder Treffer gibt 5 Sekunden mehr. Geschafft: 100.000.</dd>
+        <dt class="only3">Schlangen-Duell</dt><dd class="only3">Nach je 8 Schlangen-Treffern wird sie doppelt so schnell. 5 Treffer in 20 Sekunden verscheuchen sie: 40.000. Im letzten Level wird es Nacht im Dschungel.</dd>
         <dt class="only3">Vier Flipper</dt><dd class="only3">Neben den zwei unteren gibt es oben links und oben rechts je einen Flipper. Die Fallziele stehen als Pfeil.</dd>
         <dt class="only3">Relikte</dt><dd class="only3">Acht Relikte, jedes hat sein eigenes Ziel: Smaragd (25 Spinner-Drehungen), Schlangenauge (6 Schlangen-Treffer), Wasserkrug (2 Wasserfälle), Jaguarzahn (2× Jaguar-Maul), Lianenknoten (2 Hängebrücken), Goldmaske (4 Idol-Treffer), Opferschale (Fallziele komplett), Glyphe (6 Buchstaben). Sie bleiben über alle Kugeln erhalten. Alle acht: TEMPELSCHATZ mit 150.000 Punkten und 4-Kugel-Multiball.</dd>
         <dt class="only5">Weiche und Stadt-Express</dt><dd class="only5">Ganz oben auf der Minenbahn sitzt eine Weiche mit Formsignal. Steht sie auf Grün, biegt die Lore ab und saust über eine Fachwerkbrücke mitten durch die Stadt nach unten, direkt vor Bandit und Dampflok: 5.000 Punkte (im Multiball 15.000) und danach 2 Sekunden Zeit für einen Meisterschuss. Die Weiche stellst du selbst: Flipper-Taste drücken, während die Lore bergauf fährt. Jeder dritte Treffer auf die Dampflok stellt sie ebenfalls auf Express.</dd>
@@ -1193,15 +1198,15 @@ const LEVELS = T8 ? [
     bumpers: [[88, 170, 17], [150, 150, 17], [128, 222, 17], [240, 215, 13], [190, 195, 12]], goal: { key: 'ramps', n: 4, text: 'Drahtrampen' }, aurora: true },
 ] : T3 ? [
   { name: 'Lichtung', wall: 0xffd23f, accent: 0x3dff8a, bump: 0xff7a2a, floor: ['#2a7a44', '#17532e', '#082412'], bg: 0x041a0c,
-    bumpers: [[96, 190, 18], [266, 188, 18], [68, 138, 12]], goal: { key: 'ramps', n: 3, text: 'Lianen und Wasserfälle' } },
+    bumpers: [[246, 152, 13], [284, 186, 13], [262, 230, 13], [68, 138, 12]], goal: { key: 'ramps', n: 3, text: 'Lianen und Wasserfälle' } },
   { name: 'Flussufer', wall: 0x7af0ff, accent: 0xffe08a, bump: 0x2fb8ff, floor: ['#1f6a68', '#124446', '#061e20'], bg: 0x04161a,
-    bumpers: [[96, 190, 18], [266, 188, 18], [68, 138, 12]], goal: { key: 'mb', n: 1, text: 'Multiball' } },
+    bumpers: [[246, 152, 13], [284, 186, 13], [262, 230, 13], [68, 138, 12]], goal: { key: 'mb', n: 1, text: 'Multiball' } },
   { name: 'Ruinen', wall: 0xe8c07a, accent: 0x9dff6a, bump: 0xd9643f, floor: ['#5a5a3a', '#3a3c26', '#181a0e'], bg: 0x121408,
-    bumpers: [[96, 190, 19], [266, 188, 19]], goal: { key: 'bumps', n: 25, text: 'Bumper und Schlange' } },
+    bumpers: [[246, 152, 14], [284, 186, 13, 0, 6, 1.2], [262, 230, 14]], goal: { key: 'bumps', n: 25, text: 'Bumper und Schlange' } },
   { name: 'Regenzeit', wall: 0x8affd0, accent: 0x5cc8ff, bump: 0xb6ff3b, floor: ['#1a5a4a', '#0f3a32', '#051a16'], bg: 0x041410,
-    bumpers: [[96, 190, 17], [266, 188, 17], [68, 138, 12]], goal: { key: 'falter', n: 1, text: 'J-A-G-U-A-R' } },
+    bumpers: [[246, 152, 13], [284, 186, 13], [262, 230, 13], [68, 138, 12]], goal: { key: 'falter', n: 1, text: 'J-A-G-U-A-R' } },
   { name: 'Goldener Tempel', wall: 0xfff06b, accent: 0xff9a2a, bump: 0xffd23f, floor: ['#7a5a1a', '#4a3410', '#1e1406'], bg: 0x1a1004,
-    bumpers: [[96, 190, 17], [266, 188, 17], [68, 138, 13]], goal: { key: 'ramps', n: 6, text: 'Lianen und Wasserfälle' }, aurora: true },
+    bumpers: [[246, 152, 14], [284, 186, 14], [262, 230, 14], [68, 138, 13]], goal: { key: 'ramps', n: 6, text: 'Lianen und Wasserfälle' }, aurora: true },
 ] : T2 ? [
   { name: 'Korallenriff', wall: 0xffa66b, accent: 0x5ff2dc, bump: 0xff6fa5, floor: ['#16708a', '#0d5068', '#062c40'], bg: 0x06323d,
     bumpers: [[120, 178, 20], [250, 176, 20], [185, 140, 18]], goal: { key: 'ramps', n: 2, text: 'Korkenzieher' } },
@@ -2120,7 +2125,7 @@ function say(m, t = 2, small = false) {
 }
 function sayLater(m, delay, t = 1.8, small = true) { setTimeout(() => say(m, t, small), delay); }
 
-function add(p) { if (!S.tilted && !S.over) S.score += p * (S.wizard ? 3 : 1) * ((T6 && S.time < S.beamUntil) || (T7 && S.time < S.feverUntil) || (TNF && S.time < (S.moonUntil || 0)) || (T2 && S.time < (S.rauschUntil || 0)) ? 2 : 1); }
+function add(p) { if (!S.tilted && !S.over) S.score += p * (S.wizard ? 3 : 1) * ((T6 && S.time < S.beamUntil) || (T7 && S.time < S.feverUntil) || (TNF && S.time < (S.moonUntil || 0)) || (T2 && S.time < (S.rauschUntil || 0)) || (T3 && S.jagd) ? 2 : 1); }
 function bonus(p) { if (!S.tilted) S.endBonus += p; }
 function modeIs(k) { return S.mode && MODES[S.mode.i].key === k; }
 function modeScore(p) { if (S.mode) S.mode.total += p * (S.wizard ? 3 : 1); }
@@ -2175,7 +2180,7 @@ function newGame() {
     trainX: 200, trainT: 0, trainV: 0, trainDir: 1, trainHits: 0, trainCool: 0, duel: null, duels: 0, tnt: 0, fuse: 0, blast: 0,
     aim: null, qd: null, nug: [], nugN: 0, nugCD: 3, storm: null, wind: 0, stormNext: S.time + 55, shotUntil: 0, tricks: 0, weiche: 0, expN: 0,
     chase: { x: 186, y: 230, hit: 0, cool: 0, dir: 0, run: 0, wp: null, wpT: 0 }, partner: null, orbHits: 0, orbOpen: false, orbLocks: 0, orbEject: 0, orbBump: 0, wild: null, got: {}, magnet: 0, feverUntil: 0, bush: 0, catches: 0, lastCaught: -1, breath: 0, beamUntil: 0, tw: [4, 4, 4, 4, 4], ruins: 0, ruinMB: false, tankX: 190, tankDir: 1, tankDown: 0, tankHits: 0, tankCool: 0, beams: 0, orbits: 0, floors: 6, clawLit: false, clawCharge: 0, lastRampK: '', lastRampT: 0 });
-  VOLT.pop = 0; VOLT.solo = 0; SHARK.hits = 0; SHIELD.hits = 0; KERN.hits = 0; S.tmplN = 0; S.saveMag = 0; S.gateUntil = 0; S.idolLit = 0;
+  VOLT.pop = 0; VOLT.solo = 0; SHARK.hits = 0; SHIELD.hits = 0; KERN.hits = 0; S.tmplN = 0; S.jk = null; S.hunt = null; S.jagd = null; S.fallN = 0; S.snD = null; S.monsun = null; S.spinN = 0; S.flucht = null; S.tmplMB = false; S.saveMag = 0; S.gateUntil = 0; S.idolLit = 0;
   rollovers.forEach(r => r.lit = false); resetTargets();
   G = newG(); lastGame = null; $('menu').hidden = true; document.documentElement.classList.add('booted'); S.paused = false; hideTip();
   applyLevel(); serve();
@@ -2343,7 +2348,7 @@ function rampDone(b) {
   if (T8) pirLetter(RAMP_EXIT[0], RAMP_EXIT[1]);
   if (T7 && !b.see7) habShot(0, RAMP_EXIT[0], RAMP_EXIT[1]);
   if (T6 || T7) crossCombo(b.see7 ? 'see' : 'hb');
-  if (T3) relic('liane');
+  if (T3) { relic('liane'); jgKombo('liane'); jgHunt(1); fluchtShot('liane'); }
   if (TK || TN) hype(4);
   if (T2) { dive(50); bubbleBurst(RAMP_EXIT[0], RAMP_EXIT[1], 10); }
   FX.ramp(); flash(0); progress('ramps'); stat('ramps'); bonus(2500); combo();
@@ -2431,7 +2436,7 @@ function tempelschatz() {
 }
 // Schlange: kriecht hin und her, wird schneller, wenn man sie trifft
 function snakeStep(h) {
-  SHIELD.t += h * (1 + SHIELD.flash * 1.5); SHIELD.flash = Math.max(0, SHIELD.flash - h * 2); SHIELD.cool = Math.max(0, SHIELD.cool - h);
+  SHIELD.t += h * (1 + SHIELD.flash * 1.5) * (S.snD ? 2.2 : 1); SHIELD.flash = Math.max(0, SHIELD.flash - h * 2); SHIELD.cool = Math.max(0, SHIELD.cool - h);
   const cx = 185 + 58 * Math.sin(SHIELD.t * .8); SHIELD.vx = (cx - SHIELD.cx) / h; SHIELD.cx = cx;
 }
 function collideSnake(b) {
@@ -2446,7 +2451,8 @@ function snakeHit(x) {
   SHIELD.cool = .3; SHIELD.flash = 1; JAG.sn = 1; snakeHiss(); SHIELD.hits++; stat('shields'); progress('bumps'); relic('schlange');
   const p = modeIs('bumper') ? 1000 : 300; add(p); bonus(200); modeScore(p); popup(x, SHIELD.y, '+' + fmt(p * (S.wizard ? 3 : 1)), false, 1.4);
   FX.sparks(x, SHIELD.y, 0x9dff3b, 20); tone(1400, .12, 'sawtooth', .015, 500);
-  if (SHIELD.hits % 8 === 0) { add(15000); say('SCHLANGENBISS 15.000', 1.6); jingle([659, 880, 1175], 70); }
+  if (S.snD) snDuelHit();
+  else if (SHIELD.hits % 8 === 0) { S.snD = { t: 20, n: 0 }; later(1.8, () => { if (S.snD) say('SCHLANGEN-DUELL! 5 TREFFER IN 20 S', 2); }); add(15000); say('SCHLANGENBISS 15.000', 1.6); jingle([659, 880, 1175], 70); }
 }
 // Goldenes Idol oben in der Mitte
 function collideIdol(b) {
@@ -2457,14 +2463,112 @@ function collideIdol(b) {
   if (vn < 0) { b.vx -= 1.5 * vn * nx; b.vy -= 1.5 * vn * ny; b.vx += nx * 120; b.vy += ny * 120; if (-vn > 120 && S.time > KERN.cool) idolHit(); }
 }
 // Tempeltor: Die Kugel verschwindet im Tempel, das Idol dreht sich im Lichtstrahl, danach rollt sie wieder heraus
+// Jaguar-Jagd: Hauptschüsse locken den Jaguar näher – erst lauert er, dann springt er auf den Tempel, dann jagt er
+const JAGC = { pounce: 0 };
+function jgHunt(n) {
+  if (!T3 || S.over || S.jagd) return;
+  const H = S.hunt || (S.hunt = { n: 0, st: 0, need: 12 });
+  H.n += n; const st = H.n >= H.need ? 3 : H.n >= H.need * 2 / 3 ? 2 : H.n >= H.need / 3 ? 1 : 0;
+  if (st <= H.st) return; H.st = st;
+  if (st === 1) { sayLater('DER JAGUAR LAUERT …', 900, 1.8); later(.4, () => tone(70, .6, 'sawtooth', .05, 55)); }
+  if (st === 2) { sayLater('DER JAGUAR SPRINGT AUF DEN TEMPEL!', 900, 2); later(1.2, jagRoar); add(10000); bonus(5000); }
+  if (st === 3) later(1, startJagd);
+}
+function startJagd() {
+  if (S.over || S.jagd) return;
+  S.jagd = { t: 20, n: 0 }; stat('modes'); say('JAGUAR-JAGD! ALLES ×2', 2.4); voice('Jaguar-Jagd!'); jagRoar(); jingle([330, 392, 494, 659, 784], 80); FX.shake(.8); dmdFlash(2); JAG.roar = 1;
+  sayLater('Schieß ins Tempeltor: SPRUNG-JACKPOT', 2600, 1.8);
+}
+function jagdStep(h) {
+  const J = S.jagd; if (!J) return; J.t -= h;
+  if (J.t <= 0) { S.jagd = null; const H = S.hunt; if (H) { H.n = 0; H.st = 0; H.need += 4; } say('DER JAGUAR VERSCHWINDET IM DSCHUNGEL', 1.8, true); }
+}
+function jagdJackpot() {
+  const J = S.jagd; J.n++; const j = 50000 * J.n; add(j); stat('jackpots'); JAGC.pounce = 1; JAG.roar = 1;
+  later(.75, () => { say('SPRUNG-JACKPOT ' + fmt(j * 2 * (S.wizard ? 3 : 1)), 2.2); dmdFlash(2); flash(1); jingle([523, 659, 784, 1047, 1319], 70); });
+}
+// Flussfahrt: jeder zweite Wasserfall – die Kugel treibt sichtbar den Fluss hinunter, an Steinen vorbei
+const RIV_PATH = (() => { let p = [[318, 196], [300, 236], [256, 262], [236, 300], [248, 334]];
+  for (let it = 0; it < 3; it++) { const q = [p[0]]; for (let k = 0; k < p.length - 1; k++) { const [a, b] = [p[k], p[k + 1]]; q.push([a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25], [a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75]); } q.push(p[p.length - 1]); p = q; }
+  let L = 0; const d = [0]; for (let k = 1; k < p.length; k++) { L += Math.hypot(p[k][0] - p[k - 1][0], p[k][1] - p[k - 1][1]); d.push(L); } return { p, d, L }; })();
+const RIV_STONES = [[318, 234], [262, 250], [256, 294], [226, 318]];
+function riverStart(b) {
+  b.riv = { d: 0, got: [], sum: 0 }; b.hold = S.time + 99; b.vx = b.vy = 0; b.z = 0; b.vz = 0;
+  say('FLUSSFAHRT!', 1.6, true); jingle([392, 494, 587], 90); stat('lifts');
+}
+function riverStep(b, h) {
+  const R0 = b.riv; R0.d += h * (S.monsun ? 95 : 62);
+  const P0 = RIV_PATH; let k = 1; while (k < P0.p.length - 1 && P0.d[k] < R0.d) k++;
+  const u = Math.min(1, Math.max(0, (R0.d - P0.d[k - 1]) / (P0.d[k] - P0.d[k - 1] || 1))), a = P0.p[k - 1], c = P0.p[k];
+  b.x = a[0] + (c[0] - a[0]) * u; b.y = a[1] + (c[1] - a[1]) * u; b.vx = (c[0] - a[0]) * 2; b.vy = (c[1] - a[1]) * 2; b.sz = -.18 + Math.sin(S.time * 7) * .05;
+  RIV_STONES.forEach(([x, y], i) => { if (!R0.got[i] && Math.hypot(b.x - x, b.y - y) < 26) { R0.got[i] = 1; const p = S.monsun ? 7500 : 2500; R0.sum += p; add(p); bonus(500); popup(x, y - 10, '+' + fmt(p * (S.wizard ? 3 : 1)), false, 1); FX.sparks(x, y, 0x9fe8ff, 16); bubbleSnd(2); } });
+  if (Math.random() < h * 6) FX.sparks(b.x, b.y, 0x9fe8ff, 3);
+  if (R0.d >= P0.L) { b.riv = null; b.hold = 0; b.sz = null; b.noFall = S.time + 1.5; b.vx = 70 + Math.random() * 40; b.vy = 150; SFX.eject(); FX.sparks(b.x, b.y, 0x9fe8ff, 22);
+    if (R0.sum) say('FLUSSFAHRT ' + fmt((R0.sum + 5000) * (S.wizard ? 3 : 1)), 1.6, true); add(5000); }
+}
+// Schlangen-Duell: nach je 8 Schlangen-Treffern kriecht sie doppelt so schnell – 5 Treffer in 20 s verscheuchen sie
+function snDuelStep(h) {
+  const D = S.snD; if (!D) return; D.t -= h;
+  if (D.t <= 0) { S.snD = null; say('DIE SCHLANGE ENTKOMMT', 1.6, true); }
+}
+function snDuelHit() {
+  const D = S.snD; D.n++;
+  if (D.n >= 5) { S.snD = null; add(40000); bonus(10000); say('SCHLANGE VERSCHEUCHT! 40.000', 2); voice('Schlange verscheucht!'); jingle([523, 659, 784, 1047, 1319], 70); FX.shake(.4); jgHunt(1); }
+  else popup(SHIELD.cx, SHIELD.y - 18, D.n + '/5', true, 1);
+}
+// Monsun: viele Spinner-Drehungen rufen den Regen – Wind treibt die Kugel, Wasserfall und Fluss zählen dreifach
+function monsunStep(h) {
+  const M = S.monsun; if (!M) return; M.t -= h;
+  for (const b of balls) if (onField(b) && !b.z) b.vx += Math.sin(S.time * .7) * 55 * h;
+  if ((M.snd = (M.snd || 0) - h) <= 0) { M.snd = .9; noise(1.1, 2600, .4, .018); }
+  if (Math.random() < h * 1.5) { M.bolt = 1; later(.15 + Math.random() * .3, () => noise(1.4, 120, .7, .07)); }
+  if (M.t <= 0) { S.monsun = null; say('MONSUN VORBEI', 1.5, true); }
+}
+function startMonsun() {
+  if (S.monsun || S.over || S.wizard) return;
+  S.monsun = { t: 25 }; S.spinN = 0; stat('modes'); say('MONSUN! WASSERFALL ×3', 2.2); voice('Monsun!'); jingle([294, 349, 440, 523], 110); FX.shake(.4);
+}
+// Tempel-Flucht: nach dem Tempel-Multiball stürzt der Tempel ein – Brücke, Wasserfall, Tempeltor in 30 s
+const FL_SEQ = ['liane', 'fall', 'tempel'], FL_NAME = ['BRÜCKE', 'WASSERFALL', 'TEMPELTOR'];
+function startFlucht() {
+  if (S.over || S.flucht) return;
+  S.flucht = { i: 0, t: 30, sh: 0 }; stat('modes'); say('TEMPEL-FLUCHT! DER TEMPEL STÜRZT EIN!', 2.4); voice('Lauf!'); jagRoar(); FX.shake(1);
+  sayLater('LAUF: ' + FL_NAME[0] + '!', 2500, 1.8);
+}
+function fluchtShot(k) {
+  const F = S.flucht; if (!F || FL_SEQ[F.i] !== k) return;
+  F.i++; F.t += 5;
+  if (F.i >= 3) { S.flucht = null; add(100000); bonus(20000); stat('jackpots'); later(.8, () => { say('SCHATZ GERETTET! 100.000', 2.6); voice('Schatz gerettet!'); dmdFlash(3); flash(1); jingle([392, 523, 659, 784, 1047, 1319, 1568], 80); }); }
+  else { add(25000 * F.i); later(.8, () => say('WEITER: ' + FL_NAME[F.i] + '! +' + fmt(25000 * F.i * (S.wizard ? 3 : 1)), 1.8)); jingle([659, 784, 988], 70); }
+}
+function fluchtStep(h) {
+  const F = S.flucht; if (!F) return; F.t -= h;
+  if ((F.sh -= h) <= 0) { F.sh = 1.6 + Math.random() * 1.4; FX.shake(.25); noise(.7, 90, .8, .06); FX.sparks(160 + Math.random() * 50, 150 + Math.random() * 50, 0xc8b48a, 10); }
+  if (F.t <= 0) { S.flucht = null; say('DER TEMPEL IST EINGESTÜRZT', 1.8, true); FX.shake(.8); noise(1.6, 70, .8, .1); }
+}
+function jgKombo(k) {
+  const J = S.jk || (S.jk = { last: '', t: -9, n: 0 });
+  if (J.last && J.last !== k && S.time - J.t < 6) { J.n++; const p = 10000 * J.n; add(p); bonus(2500); jgHunt(1); sayLater('DSCHUNGEL-KOMBO ×' + J.n + ' +' + fmt(p * (S.wizard ? 3 : 1)), 1000, 1.8); later(1, () => jingle([659, 880, 1175, 1568].slice(0, 2 + Math.min(2, J.n)), 60)); FX.shake(.3); }
+  else J.n = 0;
+  J.last = k; J.t = S.time;
+}
 function templeIn(b) {
+  if (S.jagd) jagdJackpot(); else jgHunt(2); fluchtShot('tempel');
   b.hold = S.time + 1.8; b.tmpl = 1; b.x = 185; b.y = 186; b.vx = b.vy = 0; b.z = 0; b.vz = 0;
   const dbl = S.time < (S.idolLit || 0) ? 2 : 1, n = S.tmplN = (S.tmplN || 0) + 1;
   idolHit(); KERN.spin = 1.8; SFX.whirl(1.2); FX.shake(.3); combo(); bonus(1500);
   FX.sparks(185, 212, COL.amber, 30); popup(185, 222, 'TEMPEL', true, 1.3);
   if (S.multiball) { const j = (S.wizard ? 40000 : 20000) * dbl; add(j); stat('jackpots'); dmdFlash(2); say('TEMPEL-JACKPOT ' + fmt(j * (S.wizard ? 3 : 1)), 2); voice('Jackpot!'); jingle([523, 784, 1047, 1568, 2093], 70); }
-  else if (n % 3 === 0 && balls.length === 1 && !S.over) { add(10000 * dbl); later(1.4, () => { if (!S.multiball && !S.over) { say('TEMPEL-MULTIBALL!', 2.6); startMultiball(2); } }); say('DAS IDOL ERWACHT!', 1.6); jingle([392, 523, 659, 784, 1047], 90); }
+  else if (n % 3 === 0 && balls.length === 1 && !S.over) { add(10000 * dbl); later(1.4, () => { if (!S.multiball && !S.over) { say('TEMPEL-MULTIBALL!', 2.6); startMultiball(2); S.tmplMB = true; } }); say('DAS IDOL ERWACHT!', 1.6); jingle([392, 523, 659, 784, 1047], 90); }
   else { add(5000 * dbl); say('TEMPEL ' + fmt(5000 * dbl) + (n % 3 === 2 ? ' – NOCH EINMAL ZUM MULTIBALL' : ''), 1.6, true); jingle([523, 659, 784], 70); }
+}
+const TSTEP = [.8, 1.2, 1.6, 1.98, 2.34, 2.68];
+function templeStairs(b) {   // die letzten 0,8 s: die Kugel taucht oben am Idol auf und hüpft Stufe für Stufe hinunter
+  const u = 1 - (b.hold - S.time) / .8; if (u < 0) { b.sz = null; return; }
+  const y = 182 + Math.min(1, u) * 34, k = Math.floor((207 - y) / 5), fr = (207 - y) / 5 - k;
+  b.x = 185; b.y = y; b.vy = 60; b.vx = 0;
+  b.sz = k >= 0 ? TSTEP[Math.min(5, k)] + Math.sin(fr * Math.PI) * .12 : 0;
+  if (k !== b.stp) { b.stp = k; if (k >= 0 && k < 6) tone(520 - k * 40, .04, 'triangle', .02); }
 }
 function idolHit() {
   const dbl = S.time < (S.idolLit || 0) ? 2 : 1;
@@ -2475,18 +2579,22 @@ function idolHit() {
 // Wasserfall: rechts durch den Spinner hoch, die Kugel verschwindet hinter dem Wasser und kommt zurück
 function fallIn(b) {
   b.hold = S.time + 1.2; b.fall = 1; b.x = FALL.x; b.y = FALL.y; b.vx = b.vy = 0; b.z = 0; b.vz = 0;
-  JAG.fall = 1; stat('lifts'); relic('wasserfall'); progress('ramps'); bonus(1500); combo();
+  S.fallN = (S.fallN || 0) + 1; b.rivLit = S.fallN % 2 === 0 && !S.multiball;
+  JAG.fall = 1; stat('lifts'); relic('wasserfall'); progress('ramps'); bonus(1500); combo(); jgKombo('fall'); jgHunt(1); fluchtShot('fall');
+  if (!S.kickR) { S.kickR = true; sayLater('KICKBACK RECHTS AN', 1600, 1.2); }
   FX.sparks(FALL.x, FALL.y + 16, 0x9fe8ff, 30); mNoiseFx(); 
   if (!S.multiball && !S.hurry && ++S.hurryCount >= 3) { S.hurryCount = 0; later(1.5, startHurry); }
   if (S.multiball) { const j = S.wizard ? 20000 : 7500; add(j); stat('jackpots'); dmdFlash(1); say('WASSERFALL-JACKPOT ' + fmt(j * (S.wizard ? 3 : 1)), 1.8); jingle([784, 988, 1175], 70); }
   else if (modeIs('spinner')) { add(15000); modeScore(15000); say('WASSERFALL 15.000', 1.4); jingle([523, 784, 1047]); }
+  else if (S.monsun) { add(15000); say('MONSUN-WASSERFALL 15.000', 1.5, true); jingle([392, 523, 659, 784], 60); }
   else { add(5000); say('WASSERFALL! 5.000', 1.3, true); jingle([523, 659, 784], 60); }
   popup(FALL.x, FALL.y + 30, 'WASSERFALL', true, 1.2);
 }
 function mNoiseFx() { if (!ac) return; try { const src = ac.createBufferSource(); src.buffer = noiseBuf; const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1800; const g = ac.createGain(); const t = ac.currentTime;
   g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.25, t + .08); g.gain.exponentialRampToValueAtTime(.0001, t + 1.1); src.connect(f).connect(g).connect(master); src.start(t); src.stop(t + 1.2); } catch (e) {} }
 function releaseT3(b) {
-  if (b.tmpl) { b.hold = 0; b.tmpl = 0; b.noTmpl = S.time + 1; b.x = 185 + (Math.random() - .5) * 16; b.y = 207 + R + 3; const sd = Math.random() < .5 ? -1 : 1; b.vx = sd * (150 + Math.random() * 90); b.vy = 210 + Math.random() * 60; b.z = 0; b.vz = 0;
+  if (b.fall && b.rivLit) { b.rivLit = 0; b.fall = 0; b.noFall = S.time + 1.5; riverStart(b); return true; }
+  if (b.tmpl) { b.hold = 0; b.tmpl = 0; b.sz = null; b.stp = null; b.noTmpl = S.time + 1; b.x = 185 + (Math.random() - .5) * 6; b.y = 207 + R + 3; const sd = Math.random() < .5 ? -1 : 1; b.vx = sd * (150 + Math.random() * 90); b.vy = 210 + Math.random() * 60; b.z = 0; b.vz = 0;
     SFX.eject(); FX.shake(.2); FX.sparks(185, 214, COL.amber, 18); return true; }
   if (!b.fall) return false;
   b.hold = 0; b.fall = 0; b.noFall = S.time + 1.5; b.x = FALL.x; b.y = FALL.y + 26; b.vx = -260 - Math.random() * 60; b.vy = 300; b.z = 0; b.vz = 0;
@@ -3079,7 +3187,7 @@ function funnelDone() {
 }
 function spinTick() {
   if (T5 && Math.random() < .08) SFX.clink();
-  if (T3) relic('spinner');
+  if (T3) { relic('spinner'); if (!S.monsun && !S.multiball && (S.spinN = (S.spinN || 0) + 1) >= 60) startMonsun(); }
   if (TK || TN) hype(.08);
   const p = modeIs('spinner') ? 500 : 100; add(p); bonus(100); modeScore(p); SFX.spin(); stat('spins');
 }
@@ -3114,7 +3222,7 @@ function startMultiball(total = 3) {
 }
 function saucerCapture(b, viaFunnel = false) {
   b.hold = S.time + 1.3; b.vx = b.vy = 0; b.x = SAUCER.x; b.y = SAUCER.y;
-  if (T3) { relic('maul'); JAG.roar = Math.max(JAG.roar, .6); if (S.time > (S.roarSnd || 0)) { S.roarSnd = S.time + 6; later(.15, jagRoar); }
+  if (T3) { jgHunt(1); relic('maul'); JAG.roar = Math.max(JAG.roar, .6); if (S.time > (S.roarSnd || 0)) { S.roarSnd = S.time + 6; later(.15, jagRoar); }
     if (S.multiball && S.novaMB) { const j = 30000; add(j); stat('jackpots'); FX.moth(1); dmdFlash(1.5); showT = Math.max(showT, 2); say('SCHATZ-JACKPOT! ' + fmt(j * (S.wizard ? 3 : 1)), 2.2); voice('Schatz-Jackpot!'); jingle([523, 659, 784, 1047, 1319], 80); return; }
     if (S.hurry) { const v = Math.round(S.hurry.v / 10) * 10; S.hurry = null; add(v); stat('hurries'); FX.moth(1); showT = Math.max(showT, 2); say('HURRY-UP! ' + fmt(v * (S.wizard ? 3 : 1)), 2.2); voice('Hurry-Up!'); jingle([784, 988, 1175, 1568, 2093], 70); if (S.mult < 5) S.mult++; return; } }
   if (T2) { stat('funnels'); if (whale) whale.puff = 1; bubbleBurst(SAUCER.x, SAUCER.y, 18); dive(60); if (S.time > (S.whaleSnd || 0)) { S.whaleSnd = S.time + 12; later(.3, whaleCall); }
@@ -3175,6 +3283,7 @@ function collideBumper(b, bp) {
     if (T2) { dive(1); if (Math.random() < .3) bubbleBurst(bp.x, bp.y, 5); }
     if (TK || TN) hype(.4);
     if (T7) { bushHit(); fx7('bush', bp.x, bp.y); }
+    if (T3) tone(200, .08, 'square', .03, 80);   // Jaguar: Pflanze schnappt zu
     bp.flash = 1; add(p); bonus(100); modeScore(p); SFX.bumper(); progress('bumps'); stat('bumpers');
     FX.sparks(bp.x + nx * bp.r, bp.y + ny * bp.r, Math.random() < .5 ? COL.amber : COL.coral, 30); FX.shake(0.18);
   }
@@ -3237,12 +3346,14 @@ function step(h) {
   if (T7) wildStep(h);
   if (TNF) nfStep(h);
   if (T2) tsStep(h);
-  if (T3) jgAmb(h);
+  if (T3) { jgAmb(h); jagdStep(h); snDuelStep(h); monsunStep(h); fluchtStep(h); }
   if (T5) { trainStep(h); duelStep(h); if (S.aim) S.aim.t += h; if (S.qd) qdStep(h); nugStep(h); stormStep(h); if (S.fuse > 0) { S.fuse -= h; if (S.fuse <= 0) { S.fuse = 0; explode(); } } S.blast = Math.max(0, S.blast - h * .5); }
   if (S.hurry) { S.hurry.t -= h; S.hurry.v = 15000 + 60000 * Math.max(0, S.hurry.t) / 20; if (S.hurry.t <= 0) { S.hurry = null; say('Hurry-Up verpasst', 1.5, true); } }
 
   for (const b of balls) {
     if (b.hold) {
+      if (T3 && b.tmpl) templeStairs(b);
+      if (T3 && b.riv) { riverStep(b, h); continue; }
       if (S.time >= b.hold && !b.locked) { if (T2 && b.grab) { krakenThrow(b); continue; } if (T8 && b.ship) { shipFire(b); continue; } if (T6 && b.scoop) { scoopOut(b); continue; } if (T6 && b.claw) { if (b.claw === 2) clawEject(b); else clawThrow(b); continue; } if (T7 && b.wild) { wildRelease(b); continue; } if (T3 && releaseT3(b)) continue; if (T5 && !b.kiste && !b.aimed && !S.multiball && !S.tilted) { startAim(b); continue; } if (T5 && b.aimed) { fireAim(b); continue; } if (TK && b.kiste) { b.kiste = 0; b.hold = 0; b.wire = { d: 0, v: 5 }; SFX.eject(); FX.shake(.15); continue; } b.hold = 0; b.noSaucer = S.time + .8; b.x = SAUCER.x - 4; b.y = SAUCER.y + 10; b.vx = -50 + Math.random() * 30; b.vy = 170; SFX.eject(); FX.shake(.15); }
       continue;
     }
@@ -3336,7 +3447,7 @@ function step(h) {
       SPIN.w += -b.vy / 22; SFX.spin();
     }
     if (!TN && !T8 && b.x > 300 && b.x < 352 && b.y > 192 && b.y < 228 && b.vy < -200) { if (TK) { if (S.time > (b.noKiste || 0)) { if (T5) { mineIn(b); trick('GOLDMINE'); } else kisteIn(b); continue; } } else if (T3) { if (S.time > (b.noFall || 0)) { fallIn(b); continue; } } else { if (T2) enterRamp(b); else enterFunnel(b); continue; } }
-    if (T7 && b.x > 326 && b.x < 356 && b.y > 600 && b.y < 665 && S.kickR && !S.tilted) {
+    if ((T7 || T3) && b.x > 326 && b.x < 356 && b.y > 600 && b.y < 665 && S.kickR && !S.tilted) {
       stat('kickbacks'); S.kickR = false; b.vx = -25; b.vy = -1450; b.x = KICK2.x; KICK2.fire = 1; say('KICKBACK RECHTS!', 1.4, true); SFX.kick(); FX.shake(.3); fx7('roll', KICK2.x, 620);
     }
     if (b.x < 44 && b.y > 600 && b.y < 665 && S.kickback && !S.tilted) {
@@ -3385,6 +3496,7 @@ function drain(b) {
     if (balls.length === 1 && S.multiball) {
       S.multiball = false; S.superLit = false; S.krakenMB = false; S.novaMB = false; S.stageMB = false; resetTargets(); if (T6 && S.ruinMB) cityRebuild();
       if (S.wizard) { S.wizard = false; say(WIZ + ' vorbei', 1.8, true); } else say('Multiball vorbei', 1.5, true);
+      if (T3 && S.tmplMB) { S.tmplMB = false; later(1.6, startFlucht); }
     }
     SFX.drain(); return;
   }
@@ -5732,7 +5844,7 @@ function buildBumper(b) {
     const stemM = new THREE.MeshStandardMaterial({ color: 0x2f7a2a, roughness: .7, emissive: 0x0a3a08, emissiveIntensity: .3 });
     const stem = new THREE.Mesh(new THREE.CylinderGeometry(r * .36, r * .6, .62, 18), stemM); stem.position.y = .62; stem.castShadow = true; grp.add(stem);
     const cup = new THREE.Mesh(new THREE.SphereGeometry(r * .5, 18, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), stemM); cup.position.y = 1.02; grp.add(cup);
-    const petM = new THREE.MeshStandardMaterial({ color: new THREE.Color(COL.coral).lerp(new THREE.Color(0xffffff), .2), emissive: COL.coral, emissiveIntensity: .5, roughness: .45, side: THREE.DoubleSide });
+    const petM = new THREE.MeshStandardMaterial({ color: new THREE.Color(COL.coral).lerp(new THREE.Color(0x5a0818), .35), emissive: COL.coral, emissiveIntensity: .5, roughness: .45, side: THREE.DoubleSide });
     const inM = new THREE.MeshStandardMaterial({ color: 0xfff0b8, emissive: 0xffc83a, emissiveIntensity: .6, roughness: .45, side: THREE.DoubleSide });
     const pg = new THREE.SphereGeometry(1, 12, 8); pg.scale(.045, .5, .3 * r); pg.translate(0, .48, 0);
     const NP = 8, NI = 6, petI = new THREE.InstancedMesh(pg, petM, NP), inI = new THREE.InstancedMesh(pg, inM, NI);
@@ -5740,7 +5852,9 @@ function buildBumper(b) {
     const centerM = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffe14a, emissiveIntensity: 1.4 });
     const ctr = new THREE.Mesh(new THREE.SphereGeometry(r * .24, 16, 10), centerM); ctr.scale.y = .6; ctr.position.y = 1.06; grp.add(ctr);
     const base = [...Array(NP + NI)].map((_, k) => { const inner = k >= NP, n = inner ? NI : NP, j = inner ? k - NP : k; return { inner, j, a: j / n * Math.PI * 2 + (inner ? Math.PI / NI : 0), rr: r * (inner ? .16 : .3), tilt: inner ? .5 : 1.12, len: r * (inner ? .7 : 1.02) }; });
-    flower = { petI, inI, base, petM, centerM };
+    const teethI = new THREE.InstancedMesh(new THREE.ConeGeometry(.06, .2, 5), new THREE.MeshStandardMaterial({ color: 0xfff6e0, roughness: .35, emissive: 0x403020, emissiveIntensity: .3 }), NP);
+    teethI.userData.dyn = true; teethI.frustumCulled = false; grp.add(teethI);
+    flower = { petI, inI, base, petM, centerM, teethI };
   }
   let bush = null;
   if (T7) { bush = new THREE.Group(); grp.add(bush); const bm = [0x3a9a3a, 0x4ab84a, 0x2f8a34].map(c => new THREE.MeshStandardMaterial({ color: c, roughness: .8, emissive: 0x0a3a08, emissiveIntensity: .3 }));
@@ -5821,7 +5935,7 @@ const spinFx = (() => {
 })();
 
 // ---------- Kickback ----------
-const kickFx2 = T7 ? (() => { const v = V(KICK2.x, KICK2.y); const m = add3(new THREE.Mesh(new THREE.CylinderGeometry(.22, .22, 1, 16), chrome)); m.rotation.x = Math.PI / 2; m.position.set(v.x, BR, v.z); m.userData.dyn = true; return { m, z: v.z }; })() : null;
+const kickFx2 = T7 || T3 ? (() => { const v = V(KICK2.x, KICK2.y); const m = add3(new THREE.Mesh(new THREE.CylinderGeometry(.22, .22, 1, 16), chrome)); m.rotation.x = Math.PI / 2; m.position.set(v.x, BR, v.z); m.userData.dyn = true; return { m, z: v.z }; })() : null;
 const kickFx = (() => { const v = V(KICK.x, KICK.y); const m = add3(new THREE.Mesh(new THREE.CylinderGeometry(.22, .22, 1, 16), chrome)); m.rotation.x = Math.PI / 2; m.position.set(v.x, BR, v.z); m.userData.dyn = true; return { m, z: v.z }; })();
 
 // ---------- Lampeneinsätze ----------
@@ -5880,7 +5994,7 @@ const ARROW_COL = { ramp: 0xffd23f, kiste: 0xff8a1f, drum: 0xff3b4a, duel: 0xff3
 const arrowLamps = ARROWS4.map(([grp, x, y, rot]) => Object.assign(insert(tri(.42, .5), lampMat(ARROW_COL[grp]), x, y, rot), { grp }));
 const vuLamps = TK || TN ? Array.from({ length: 10 }, (_, i) => insert(new THREE.PlaneGeometry(.44, .3), lampMat(T6 ? (i < 5 ? 0x6dff9e : i < 8 ? 0x3ad7ff : 0xb4f0ff) : T5 ? (i < 5 ? 0xffb347 : i < 8 ? 0xffd23f : 0xfff3a0) : i < 6 ? 0x3dff6a : i < 8 ? 0xffd23f : 0xff2b2b), ...VU_POS(i), -(i - 4.5) * .07)) : [];
 const extraLamp = insert(new THREE.CircleGeometry(.26, 24), lampMat(COL.teal), 125, 352);
-const kickLamp = insert(tri(.4, .45), lampMat(COL.teal), 32, 598), kickLamp2 = T7 ? insert(tri(.4, .45), lampMat(COL.teal), 338, 598) : null;
+const kickLamp = insert(tri(.4, .45), lampMat(COL.teal), 32, 598), kickLamp2 = T7 || T3 ? insert(tri(.4, .45), lampMat(COL.teal), 338, 598) : null;
 const spinLamp = insert(tri(.4, .4), lampMat(COL.teal), 321, 312);
 
 // ---------- Flipper ----------
@@ -6689,7 +6803,125 @@ function buildJaguar() {
   }
   for (const fl of tFlames) { const o = new THREE.Mesh(new THREE.ConeGeometry(.15, .5, 10), flameMat); o.position.y = .25; fl.add(o); const c2 = new THREE.Mesh(new THREE.ConeGeometry(.08, .28, 8), coreMat); c2.position.y = .14; fl.add(c2); flames.push(fl); }
   jag3 = { gateM, spillM, gateArrows, snake, snHead, snMat, snDir: 1, idol, fig, beam, doorMat, idolEye, waterTex, waterMat, foam, poolMat, stoneHead, headEye, jaw: 0, flies, fpos, fbase, fmat, flames, halo, water2Tex, water2Mat, spray, spPos, spBase, spGeo, riverTex, glitTex, glitMat, eyeGlow, mushM, ferns, jFlowers, wv, RH };
+  jag3.x5 = buildJag5();
   jag3.recolor = () => { const L = LV(); idolEye.emissive.set(L.accent); fmat.color.set(L.accent).lerp(new THREE.Color(0xd8ff6a), .6); };
+}
+// Jaguar: lauernder Jaguar am Tischrand, Affen auf der Hängebrücke, Steine im Fluss
+function buildJag5() {
+  const fc = document.createElement('canvas'); fc.width = 256; fc.height = 128; const g = fc.getContext('2d');
+  g.fillStyle = '#e6a234'; g.fillRect(0, 0, 256, 128);
+  for (let k = 0; k < 46; k++) { const x = Math.random() * 256, y = Math.random() * 128, r = 6 + Math.random() * 6;
+    g.fillStyle = '#a8631a'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+    g.strokeStyle = '#1e1206'; g.lineWidth = 4; g.beginPath(); g.arc(x, y, r + 1.5, Math.random() * 2, Math.random() * 2 + 4.2); g.stroke(); }
+  const furTex = new THREE.CanvasTexture(fc); furTex.colorSpace = THREE.SRGBColorSpace; furTex.wrapS = furTex.wrapT = THREE.RepeatWrapping;
+  const fur = new THREE.MeshStandardMaterial({ map: furTex, roughness: .7 }), dark = new THREE.MeshStandardMaterial({ color: 0x1a1008, roughness: .7 });
+  const eyeM = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xc8ff3a, emissiveIntensity: 2 });
+  const cat = new THREE.Group(); cat.userData.dyn = true; table.add(cat);
+  const torso = new THREE.Group(); torso.position.y = .62; cat.add(torso);
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(.27, .95, 6, 14), fur); body.rotation.x = Math.PI / 2; body.scale.set(1, 1, .92); body.castShadow = true; torso.add(body);
+  const head = jagHead(fur, eyeM, .5); head.position.set(0, .2, .78); torso.add(head);
+  const legs = [[.17, .42], [-.17, .42], [.17, -.42], [-.17, -.42]].map(([x, z]) => { const lg = new THREE.Group(); lg.position.set(x, -.02, z); torso.add(lg);
+    const m = new THREE.Mesh(new THREE.CapsuleGeometry(.075, .42, 4, 8), fur); m.position.y = -.28; m.castShadow = true; lg.add(m);
+    const paw = new THREE.Mesh(new THREE.SphereGeometry(.09, 10, 8), fur); paw.scale.set(1, .6, 1.3); paw.position.set(0, -.55, .04); lg.add(paw); return lg; });
+  const tail = []; let par = torso;
+  for (let k = 0; k < 7; k++) { const sg = new THREE.Group(); sg.position.set(0, k ? 0 : .05, k ? -.17 : -.62); par.add(sg);
+    const m = new THREE.Mesh(new THREE.CapsuleGeometry(.06 - k * .004, .13, 3, 6), k === 6 ? dark : fur); m.rotation.x = Math.PI / 2; m.position.z = -.08; sg.add(m); tail.push(sg); par = sg; }
+  const C = { cat, torso, head, legs, tail, eyeM, x: 34, y: 64, h: 1.2, face: 0, ph: 0, jump: null, crouch: 1, roar: 0, vis: 0 };
+  cat.scale.setScalar(.001);
+  // Affen sitzen am Rand der Hängebrücke
+  const mb = new THREE.MeshStandardMaterial({ color: 0x6a4020, roughness: .85 }), mf = new THREE.MeshStandardMaterial({ color: 0xe8c79a, roughness: .7 });
+  const monkeys = [.4, .66].map((u, i) => {
+    const m = new THREE.Group(); m.userData.dyn = true; table.add(m);
+    const bd = new THREE.Mesh(new THREE.SphereGeometry(.2, 14, 10), mb); bd.scale.set(1, 1.2, .9); bd.position.y = .28; bd.castShadow = true; m.add(bd);
+    const belly = new THREE.Mesh(new THREE.SphereGeometry(.13, 12, 8), mf); belly.scale.set(1, 1.2, .5); belly.position.set(0, .26, .12); m.add(belly);
+    const hd = new THREE.Group(); hd.position.y = .58; m.add(hd);
+    hd.add(new THREE.Mesh(new THREE.SphereGeometry(.16, 14, 10), mb));
+    const face = new THREE.Mesh(new THREE.SphereGeometry(.11, 12, 8), mf); face.scale.set(1.1, .9, .55); face.position.set(0, -.02, .11); hd.add(face);
+    for (const sx of [-1, 1]) { const ear = new THREE.Mesh(new THREE.SphereGeometry(.06, 8, 6), mf); ear.scale.z = .5; ear.position.set(sx * .16, .02, 0); hd.add(ear);
+      const ey = new THREE.Mesh(new THREE.SphereGeometry(.022, 6, 5), dark); ey.position.set(sx * .045, .03, .16); hd.add(ey); }
+    const arms = [-1, 1].map(sx => { const a = new THREE.Group(); a.position.set(sx * .17, .4, 0); m.add(a); const am = new THREE.Mesh(new THREE.CapsuleGeometry(.045, .28, 3, 6), mb); am.position.y = -.17; a.add(am);
+      const fr = new THREE.Mesh(new THREE.SphereGeometry(.07, 8, 6), new THREE.MeshStandardMaterial({ color: sx < 0 ? 0xffc21a : 0xff5a1f, emissive: sx < 0 ? 0x553300 : 0x551100, roughness: .5 })); fr.position.y = -.36; fr.visible = false; a.add(fr); a.userData.fruit = fr; return a; });
+    for (const sx of [-1, 1]) { const lg = new THREE.Mesh(new THREE.CapsuleGeometry(.05, .2, 3, 6), mb); lg.rotation.x = Math.PI / 2.4; lg.position.set(sx * .1, .1, .14); m.add(lg); }
+    const tl = new THREE.Mesh(new THREE.TorusGeometry(.2, .03, 6, 14, Math.PI * 1.3), mb); tl.position.set(0, .3, -.22); tl.rotation.y = Math.PI / 2; m.add(tl);
+    const p = rampCurve.getPointAt(u), tg = rampCurve.getTangentAt(u), n = new THREE.Vector3(tg.z, 0, -tg.x).normalize().multiplyScalar(i ? -.78 : .78);
+    m.scale.setScalar(1.5); m.position.set(p.x + n.x * 1.15, p.y - BR - .02, p.z + n.z * 1.15); m.lookAt(p.x, m.position.y, p.z);
+    return { m, hd, arms, u, j: 0, cd: 0, base: m.position.y, ph: i * 2.3 };
+  });
+  // Steine im Fluss, an denen die Kugel bei der Flussfahrt vorbeitreibt
+  const stoneM = new THREE.MeshStandardMaterial({ color: 0x7d7a6a, roughness: .9 }), mossM = new THREE.MeshStandardMaterial({ color: 0x4f8a2a, roughness: .9, emissive: 0x3dff8a, emissiveIntensity: 0 });
+  const stones = RIV_STONES.map(([x, y]) => { const s = new THREE.Group(); const v = V(x, y, 0); s.position.copy(v); table.add(s);
+    const r = new THREE.Mesh(new THREE.DodecahedronGeometry(.32, 0), stoneM); r.scale.set(1.2, .5, 1); r.position.y = .08; r.rotation.y = Math.random() * 3; r.castShadow = true; s.add(r);
+    const mo = new THREE.Mesh(new THREE.SphereGeometry(.2, 8, 6), mossM); mo.scale.set(1.3, .3, 1); mo.position.y = .22; s.add(mo); return s; });
+  return { C, monkeys, stones, mossM };
+}
+// Regen im Monsun, dunkler Dschungel im letzten Level
+function buildRain() {
+  const N = 260, pos = new Float32Array(N * 6), sp = [];
+  for (let k = 0; k < N; k++) sp.push({ x: (Math.random() - .5) * 22, y: Math.random() * 14, z: (Math.random() - .5) * 38, v: 18 + Math.random() * 8 });
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const mat = new THREE.LineBasicMaterial({ color: 0xbfe0ff, transparent: true, opacity: 0, depthWrite: false });
+  const lines = new THREE.LineSegments(geo, mat); lines.frustumCulled = false; lines.userData.dyn = true; table.add(lines);
+  return { lines, geo, pos, sp, mat, a: 0 };
+}
+function syncJag5c(dt, t) {
+  const X = jag3.x5, Rn = X.rain || (X.rain = buildRain());
+  const mon = S.monsun ? 1 : 0; Rn.a += (mon - Rn.a) * Math.min(1, dt * 1.5);
+  Rn.lines.visible = Rn.a > .02; Rn.mat.opacity = Rn.a * .8;
+  if (Rn.lines.visible) { const wind = Math.sin(S.time * .7) * 3, P2 = Rn.pos;
+    Rn.sp.forEach((d, k) => { d.y -= d.v * dt; d.x += wind * dt; if (d.y < 0) { d.y = 12 + Math.random() * 3; d.x = (Math.random() - .5) * 22; d.z = (Math.random() - .5) * 38; }
+      P2[k * 6] = d.x; P2[k * 6 + 1] = d.y; P2[k * 6 + 2] = d.z; P2[k * 6 + 3] = d.x - wind * .04; P2[k * 6 + 4] = d.y + .55; P2[k * 6 + 5] = d.z; });
+    Rn.geo.attributes.position.needsUpdate = true; }
+  // Licht: Nacht im letzten Level, Gewitterdunkel im Monsun, Blitze
+  const L0 = X.light || (X.light = { hemi: scene.children.find(o => o.isHemisphereLight), k: key.intensity, f: fill.intensity, h: 0, d: 0, bolt: 0, kc: key.color.clone(), hc: null, moon: new THREE.Color(0x9db4ff), sky: new THREE.Color(0x26345e) });
+  if (!L0.hc && L0.hemi) L0.hc = L0.hemi.color.clone();
+  if (!L0.h && L0.hemi) L0.h = L0.hemi.intensity;
+  const dark = Math.max(S.level === 4 ? .62 : 0, Rn.a * .4); L0.d += (dark - L0.d) * Math.min(1, dt * 1.2);
+  if (S.monsun && S.monsun.bolt) { S.monsun.bolt = 0; L0.bolt = 1; }
+  L0.bolt = Math.max(0, L0.bolt - dt * 5); const fl = L0.bolt > .5 ? 1.6 : L0.bolt * 1.2;
+  key.intensity = L0.k * (1 - L0.d * .8) + fl; fill.intensity = L0.f * (1 - L0.d * .5) + fl * .3; if (L0.hemi) L0.hemi.intensity = L0.h * (1 - L0.d * .7) + fl * .4;
+  const nt = S.level === 4 ? L0.d : 0; key.color.copy(L0.kc).lerp(L0.moon, nt * .9); if (L0.hemi && L0.hc) L0.hemi.color.copy(L0.hc).lerp(L0.sky, nt * .9);
+  jag3.fmat.size = .16 + L0.d * .22; jag3.fmat.opacity = .8 + L0.d * .2;
+}
+function monkeySnd() { for (let k = 0; k < 6; k++) setTimeout(() => tone(1000 + Math.random() * 700, .045, 'square', .014, 1500 + Math.random() * 500), k * 55); }
+function syncJag5(dt, t) {
+  const X = jag3 && jag3.x5; if (!X) return;
+  const C = X.C, H = S.hunt || { st: 0 }, J = S.jagd;
+  // Ziel des Jaguars: versteckt, lauernd oben links, auf dem Tempeldach oder jagend auf der Bande
+  let tx = 34, ty = 64, th = 1.25, vis = H.st > 0 || J ? 1 : 0, crouch = 1;
+  if (H.st >= 2 && !J) { tx = 185; ty = 168; th = 2.68; crouch = 0; }
+  if (J) { const b = balls[0]; const bx = b ? clamp(b.x, 40, 360) : 200, a = Math.acos(clamp((bx - 200) / 186, -1, 1)); tx = 200 + 186 * Math.cos(a); ty = 200 - 186 * Math.sin(a); th = 1.3; crouch = 0; }
+  C.vis += (vis - C.vis) * Math.min(1, dt * 3); C.cat.scale.setScalar(Math.max(.001, C.vis * 1.8 * (1 - C.crouch * .1)));
+  C.crouch += (crouch - C.crouch) * Math.min(1, dt * 4);
+  if (JAGC.pounce > 0) { JAGC.pounce = 0; C.jump = { fx: C.x, fy: C.y, fh: C.h, tx: 185, ty: 168, th: 2.68, t: 0, d: .7, back: true }; }
+  const far = Math.hypot(tx - C.x, ty - C.y);
+  if (!C.jump && far > 70 && C.vis > .5 && Math.abs(th - C.h) > .5) C.jump = { fx: C.x, fy: C.y, fh: C.h, tx, ty, th, t: 0, d: .8 };
+  let spd = 0;
+  if (C.jump) { const Jm = C.jump; Jm.t += dt; const u = Math.min(1, Jm.t / Jm.d), e = u * u * (3 - 2 * u);
+    const nx = Jm.fx + (Jm.tx - Jm.fx) * e, ny = Jm.fy + (Jm.ty - Jm.fy) * e; spd = Math.hypot(nx - C.x, ny - C.y) / Math.max(dt, 1e-3); C.face = Math.atan2(Jm.tx - Jm.fx, Jm.ty - Jm.fy);
+    C.x = nx; C.y = ny; C.h = Jm.fh + (Jm.th - Jm.fh) * e + Math.sin(u * Math.PI) * 2.2;
+    if (u >= 1) { C.jump = null; if (Jm.back) { C.roar = 1; jagRoar(); FX.shake(.5); } } }
+  else { const d = Math.min(far, (J ? 260 : 120) * dt); if (far > .5) { C.face = Math.atan2(tx - C.x, ty - C.y); C.x += (tx - C.x) / far * d; C.y += (ty - C.y) / far * d; spd = d / Math.max(dt, 1e-3); }
+    else C.face = Math.atan2(185 - C.x, 330 - C.y);
+    C.h += (th - C.h) * Math.min(1, dt * 6); }
+  const v = V(C.x, C.y, C.h); C.cat.position.copy(v);
+  let dy = C.face - C.cat.rotation.y; while (dy > Math.PI) dy -= Math.PI * 2; while (dy < -Math.PI) dy += Math.PI * 2; C.cat.rotation.y += dy * Math.min(1, dt * 8);
+  const run = Math.min(1, spd / 120); C.ph += dt * (4 + run * 14);
+  C.legs.forEach((lg, k) => { lg.rotation.x = Math.sin(C.ph + (k < 2 ? 0 : Math.PI) + (k % 2) * .5) * .8 * run + (C.jump ? (k < 2 ? -.9 : .9) : 0); });
+  C.torso.position.y = .62 - C.crouch * .28 + Math.abs(Math.sin(C.ph)) * .05 * run; C.torso.rotation.x = C.jump ? -.2 : 0;
+  C.tail.forEach((sg, k) => { sg.rotation.x = (k ? .18 : .5) - C.crouch * .1; sg.rotation.y = Math.sin(t * 2.2 - k * .6) * (.2 + C.crouch * .1); });
+  C.roar = Math.max(0, C.roar - dt * .8); if (H.st === 2 && !J && Math.random() < dt * .08) C.roar = 1;
+  C.head.userData.jaw.rotation.x = .1 + C.roar * .6; C.head.rotation.x = -C.roar * .35 + C.crouch * .15;
+  C.eyeM.emissiveIntensity = 1.5 + (J ? 2.5 + Math.sin(t * 20) : C.crouch * (1.5 + Math.sin(t * 3))) + C.roar * 2;
+  // Affen
+  X.monkeys.forEach(M => { M.cd = Math.max(0, M.cd - dt);
+    for (const b of balls) if (b.ramp >= 0 && b.pf != null && b.pf < M.u && b.ramp / rampLen >= M.u && M.cd <= 0) { M.cd = 1; M.j = 1; monkeySnd(); add(1000);
+      const wx = M.m.position.x * 20 + 200, wy = M.m.position.z * 20 + 360; FX.sparks(wx, wy, Math.random() < .5 ? 0xffc21a : 0xff5a1f, 14); }
+    M.j = Math.max(0, M.j - dt * 1.6); const hop = Math.sin(Math.min(1, M.j) * Math.PI);
+    M.m.position.y = M.base + hop * .45 + Math.abs(Math.sin(t * 3 + M.ph)) * .03;
+    M.arms.forEach((a, k) => { a.rotation.z = (k ? 1 : -1) * (.25 + M.j * 2.3 + Math.sin(t * 2 + M.ph + k) * .1); a.userData.fruit.visible = M.j > .2; });
+    M.hd.rotation.z = Math.sin(t * 1.5 + M.ph) * .15 + M.j * Math.sin(t * 30) * .2; M.hd.rotation.y = Math.sin(t * .7 + M.ph) * .4; });
+  for (const b of balls) b.pf = b.ramp >= 0 ? b.ramp / rampLen : null;
+  X.mossM.emissiveIntensity = balls.some(b => b.riv) ? .6 + .4 * Math.sin(t * 8) : 0;
 }
 // Große Figur oben: goldener Jaguar-Kopf, im Finale fliegt er über den Tisch
 function buildJagFigure() {
@@ -6715,7 +6947,7 @@ function buildJagFigure() {
 function syncJaguar(dt) {
   if (!jag3) return;
   const now = performance.now(), blink = Math.floor(now / 200) % 2, t = now / 1000;
-  JAG.roar = Math.max(0, JAG.roar - dt * .7); JAG.fall = Math.max(0, JAG.fall - dt * 1.2);
+  JAG.roar = Math.max(0, JAG.roar - dt * .7); JAG.fall = Math.max(0, JAG.fall - dt * 1.2); syncJag5(dt, t); syncJag5c(dt, t);
   // Schlange
   const [sx, sz] = P(SHIELD.cx, SHIELD.y), dir = SHIELD.vx >= 0 ? 1 : -1, len = (SHIELD.half * 2 + 12) / 20, n = jag3.snake.length;
   jag3.snDir += (dir - jag3.snDir) * Math.min(1, dt * 5);
@@ -6746,7 +6978,7 @@ function syncJaguar(dt) {
   jag3.halo.material.opacity = .45 + .15 * Math.sin(t * 2) + KERN.flash * .5 + (dbl ? blink * .3 : 0); jag3.halo.scale.setScalar(1.9 + KERN.flash * .8);
   jag3.mushM.emissiveIntensity = .4 + .2 * Math.sin(t * 1.4);
   { const g0 = .5 + .5 * Math.sin(t * 2.2); jag3.gateM.emissiveIntensity = 1 + g0 * .8 + KERN.flash * 4 + (dbl ? blink * 2 : 0); jag3.spillM.opacity = .3 + g0 * .2 + KERN.flash * .5 + (dbl ? .25 : 0);
-    jag3.gateArrows.forEach((m, k) => { m.emissiveIntensity = Math.floor(t * (dbl ? 8 : 4)) % 3 === k ? (dbl ? 3 : 2) : .35; }); }
+    { const nl = S.multiball ? -1 : (S.tmplN || 0) % 3; jag3.gateArrows.forEach((m, k) => { m.emissiveIntensity = nl < 0 ? (Math.floor(t * 10) % 3 === k ? 3.2 : .8) : k < nl ? 2.6 : k === nl ? (Math.sin(t * (dbl ? 16 : 9)) > 0 ? 1.9 : .3) : .25; }); } }
   jag3.ferns.forEach((f, k) => { f.rotation.z = Math.sin(t * 1.1 + k * 2) * .03; f.rotation.x = Math.cos(t * .9 + k) * .03; });
   jag3.jFlowers.forEach(f => { f.pm.emissiveIntensity = .4 + .2 * Math.sin(t * 1.5 + f.ph); f.g.rotation.y = Math.sin(t * .5 + f.ph) * .3; });
   // Jaguar-Maul
@@ -8540,9 +8772,10 @@ function sync(dt) {
         const L = .62 * sy; tmpP.x += Math.sin(tl) * Math.cos(B.a) * L; tmpP.y += Math.cos(tl) * L; tmpP.z += Math.sin(tl) * Math.sin(B.a) * L; tmpS.set(1, 1, 1); tmpM.compose(tmpP, tmpQ, tmpS); A.tipI.setMatrixAt(k, tmpM); }
       A.armI.instanceMatrix.needsUpdate = A.tipI.instanceMatrix.needsUpdate = true; }
     if (fx.flower) { const F = fx.flower, c = b.flash; F.petM.emissiveIntensity = .5 + c * 3; F.centerM.emissiveIntensity = 1.4 + c * 4;
-      for (let k = 0; k < F.base.length; k++) { const B = F.base[k], tl = B.tilt * (1 - c * .55) + .06 * Math.sin(now / 800 + B.a * 2 + i), tw = c * Math.sin(now / 25 + k) * .12;
-        tmpE.set(0, -B.a + tw, -tl); tmpQ.setFromEuler(tmpE); tmpP.set(Math.cos(B.a) * B.rr, 1, Math.sin(B.a) * B.rr); tmpS.set(1, B.len, 1); tmpM.compose(tmpP, tmpQ, tmpS); (B.inner ? F.inI : F.petI).setMatrixAt(B.j, tmpM); }
-      F.petI.instanceMatrix.needsUpdate = F.inI.instanceMatrix.needsUpdate = true; }
+      for (let k = 0; k < F.base.length; k++) { const B = F.base[k], tl = B.tilt * (1 - c * .85) + .06 * Math.sin(now / 800 + B.a * 2 + i), tw = c * Math.sin(now / 25 + k) * .12;
+        tmpE.set(0, -B.a + tw, -tl); tmpQ.setFromEuler(tmpE); tmpP.set(Math.cos(B.a) * B.rr, 1, Math.sin(B.a) * B.rr); tmpS.set(1, B.len, 1); tmpM.compose(tmpP, tmpQ, tmpS); (B.inner ? F.inI : F.petI).setMatrixAt(B.j, tmpM);
+        if (!B.inner && F.teethI) { const L = .95 * B.len; tmpP.x += Math.sin(tl) * Math.cos(B.a) * L; tmpP.y += Math.cos(tl) * L; tmpP.z += Math.sin(tl) * Math.sin(B.a) * L; tmpS.set(1, 1, 1); tmpM.compose(tmpP, tmpQ, tmpS); F.teethI.setMatrixAt(B.j, tmpM); } }
+      F.petI.instanceMatrix.needsUpdate = F.inI.instanceMatrix.needsUpdate = true; if (F.teethI) F.teethI.instanceMatrix.needsUpdate = true; }
     if (fx.bush) { fx.bush.rotation.z = Math.sin(now / 30) * b.flash * .18; fx.bush.rotation.x = Math.cos(now / 37) * b.flash * .18; fx.bush.scale.setScalar(1 + b.flash * .12); }
     b.flash = Math.max(0, b.flash - dt * 5);
   });
@@ -8611,7 +8844,7 @@ function sync(dt) {
     else if (b.br && EXP) { const p = EXP.curve.getPointAt(Math.min(1, b.br.d / EXP.len)); x = p.x; y = p.y; z = p.z; }
     else if (b.ramp >= 0) { const p = rampCurve.getPointAt(Math.min(1, b.ramp / rampLen)); x = p.x; y = p.y; z = p.z; }
     else if (b.grab && grabBall) { x = grabBall.x; y = grabBall.y; z = grabBall.z; }
-    else { [x, z] = P(b.x, b.y); y = b.hold ? BR * .4 : BR + (b.z || 0); }
+    else { [x, z] = P(b.x, b.y); y = b.hold ? (b.sz != null ? BR + b.sz : BR * .4) : BR + (b.z || 0); }
     bp.m.position.set(x, y, z);
     bp.m.rotation.x += (b.vy || 0) * dt * .05; bp.m.rotation.z -= (b.vx || 0) * dt * .05;
   });
@@ -8669,7 +8902,7 @@ function hud() {
   const tNow = performance.now(); if (tNow - checkT > 200) { checkT = tNow; checkDaily(); checkAch(); }
   const g = LV().goal, n = goalN(), have = Math.min(n, S.prog[g.key]);
   const ds = dailyState(), dailyTxt = ds.done ? '' : 'Tagesaufgabe <b>' + fmt(Math.min(ds.task.n, dailyValue(ds.task.key))) + '/' + fmt(ds.task.n) + '</b>';
-  const status = [T7 ? 'Fangfieber <b>' + Math.floor(S.hype) + ' %</b>' + (S.time < S.feverUntil ? ' · <b>×2</b>' : '') + (S.wild ? ' · Wild: <b>' + wesenName(S.wild.i, S.wild.st) + ' ' + S.wild.laps + '/3</b>' : '') + ' · Gefangen <b>' + S.catches + '</b> · Sammelbuch <b>' + WESEN.filter((w, i) => DEX[i] >= 1).length + '/12</b>' : '', T6 ? 'Atem <b>' + Math.floor(S.breath) + ' %</b>' + (S.time < S.beamUntil ? ' · <b>Atemstrahl ×2</b>' : '') + ' · Hochhäuser <b>' + S.tw.filter(v => v > 0).length + '/5</b>' + (S.ruinMB ? ' · <b>Trümmer-Multiball</b>' : '') + ' · Panzer <b>' + S.tankHits + '</b>' : '', T5 ? 'Gold <b>' + Math.floor(S.hype) + ' %</b>' + (S.stageMB ? ' · <b>Goldrausch</b>' : '') + (S.duel && S.duel.ph < 2 ? ' · <b>Duell!</b>' : '') + (S.aim ? ' · <b>Zielen!</b>' : '') + (S.qd && S.qd.ph < 2 ? ' · <b>Schnellziehen</b>' : '') + (S.storm ? ' · <b>Staubsturm</b>' : '') + ' · Nuggets <b>' + (S.nugN % 8) + '/8</b>' + (S.weiche ? ' · <b>Weiche: Express</b>' : '') + (S.fuse > 0 ? ' · <b>Lunte brennt</b>' : S.tnt ? ' · Dynamit <b>' + S.tnt + '/3</b>' : '') : '', T4 ? 'Stimmung <b>' + Math.floor(S.hype) + ' %</b>' + (S.stageMB ? ' · <b>Stagediving</b>' : '') : '', T3 ? 'Relikte <b>' + S.planets.filter(Boolean).length + '/8</b>' + (S.novaMB ? ' · <b>Tempelschatz</b>' : '') : '', T3 && S.time < (S.idolLit || 0) ? '<b>Idol ×2</b>' : '', T2 ? 'Tauchtiefe <b>' + (S.depth || 0) + ' m</b>' + (S.krakenMB ? ' · <b>Kraken-Multiball</b>' : '') : '', T2 ? 'Hai <b>' + SHARK.hits + '/5</b>' : '', dailyTxt, S.kickback ? 'Kickback' : '', S.lockLit ? 'Lock leuchtet' : '', S.locks ? 'Gesperrt <b>' + S.locks + '/2</b>' : '',
+  const status = [T7 ? 'Fangfieber <b>' + Math.floor(S.hype) + ' %</b>' + (S.time < S.feverUntil ? ' · <b>×2</b>' : '') + (S.wild ? ' · Wild: <b>' + wesenName(S.wild.i, S.wild.st) + ' ' + S.wild.laps + '/3</b>' : '') + ' · Gefangen <b>' + S.catches + '</b> · Sammelbuch <b>' + WESEN.filter((w, i) => DEX[i] >= 1).length + '/12</b>' : '', T6 ? 'Atem <b>' + Math.floor(S.breath) + ' %</b>' + (S.time < S.beamUntil ? ' · <b>Atemstrahl ×2</b>' : '') + ' · Hochhäuser <b>' + S.tw.filter(v => v > 0).length + '/5</b>' + (S.ruinMB ? ' · <b>Trümmer-Multiball</b>' : '') + ' · Panzer <b>' + S.tankHits + '</b>' : '', T5 ? 'Gold <b>' + Math.floor(S.hype) + ' %</b>' + (S.stageMB ? ' · <b>Goldrausch</b>' : '') + (S.duel && S.duel.ph < 2 ? ' · <b>Duell!</b>' : '') + (S.aim ? ' · <b>Zielen!</b>' : '') + (S.qd && S.qd.ph < 2 ? ' · <b>Schnellziehen</b>' : '') + (S.storm ? ' · <b>Staubsturm</b>' : '') + ' · Nuggets <b>' + (S.nugN % 8) + '/8</b>' + (S.weiche ? ' · <b>Weiche: Express</b>' : '') + (S.fuse > 0 ? ' · <b>Lunte brennt</b>' : S.tnt ? ' · Dynamit <b>' + S.tnt + '/3</b>' : '') : '', T4 ? 'Stimmung <b>' + Math.floor(S.hype) + ' %</b>' + (S.stageMB ? ' · <b>Stagediving</b>' : '') : '', T3 ? 'Relikte <b>' + S.planets.filter(Boolean).length + '/8</b>' + (S.novaMB ? ' · <b>Tempelschatz</b>' : '') : '', T3 && S.time < (S.idolLit || 0) ? '<b>Idol ×2</b>' : '', T3 ? (S.jagd ? 'Jaguar-Jagd <b>' + Math.ceil(S.jagd.t) + ' s · ×2</b>' : 'Jaguar <b>' + Math.min(S.hunt ? S.hunt.n : 0, S.hunt ? S.hunt.need : 12) + '/' + (S.hunt ? S.hunt.need : 12) + '</b>') : '', T3 && S.monsun ? 'Monsun <b>' + Math.ceil(S.monsun.t) + ' s</b>' : '', T3 && S.flucht ? 'Flucht: <b>' + FL_NAME[S.flucht.i] + ' · ' + Math.ceil(S.flucht.t) + ' s</b>' : '', T3 && S.snD ? 'Schlangen-Duell <b>' + S.snD.n + '/5 · ' + Math.ceil(S.snD.t) + ' s</b>' : '', T2 ? 'Tauchtiefe <b>' + (S.depth || 0) + ' m</b>' + (S.krakenMB ? ' · <b>Kraken-Multiball</b>' : '') : '', T2 ? 'Hai <b>' + SHARK.hits + '/5</b>' : '', dailyTxt, S.kickback ? 'Kickback' : '', S.lockLit ? 'Lock leuchtet' : '', S.locks ? 'Gesperrt <b>' + S.locks + '/2</b>' : '',
     S.extraLit ? 'Extra-Kugel leuchtet' : '', S.extraBalls ? 'Extra-Kugeln <b>' + S.extraBalls + '</b>' : '',
     S.superLit ? 'Super-Jackpot leuchtet' : '', S.wizard ? '<b>' + WIZ + ' ×3</b>' : '', 'Buchstaben <b>' + S.falter.map((v, i) => v ? LETTERS[i] : '·').join('') + '</b>']
     .filter(Boolean).map(x => '<span style="white-space:nowrap">' + x + '</span>').join('');
