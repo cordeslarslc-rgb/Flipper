@@ -8911,7 +8911,7 @@ function watchPerf(dt) {
   perfAcc += dt; perfN++;
   if (perfAcc >= 1.5) {
     const fps = perfN / perfAcc; perfAcc = 0; perfN = 0;
-    fpsTop = Math.max(fpsTop * .97, fps, 30);   // ungefähr die höchste erreichbare Bildrate (z. B. 30 im Stromsparmodus)
+    fpsTop = Math.max(fpsTop * .97, fps);   // ungefähr die höchste erreichbare Bildrate (z. B. 30 im Stromsparmodus)
     if (qMode !== 'auto') {   // feste Grafikstufe: nichts umstellen, aber auf „Auto“ hinweisen, wenn es deutlich ruckelt
       slowN = fps < 40 && gq > 0 && !S.over && !menuOpen() ? slowN + 1 : 0;
       if (slowN >= 2 && !slowHinted && playT < 45) { slowHinted = true; gfxPop(); }
@@ -8923,7 +8923,7 @@ function watchPerf(dt) {
       return;
     }
     // Automatisch: runter, wenn es ruckelt – wieder hoch, wenn reichlich Luft ist
-    const cap30 = touchDevice && fpsTop < 34, lo = cap30 ? 24 : touchDevice ? 40 : 50, hi = cap30 ? 28 : touchDevice ? 50 : 57;   // PC: hoch ab 57, runter unter 50 – Handy: hoch ab 50, runter unter 40; Handy im Stromsparmodus schafft nie mehr als 30
+    const cap30 = touchDevice && fpsTop >= 28 && fpsTop < 34, lo = cap30 ? 24 : touchDevice ? 30 : 50, hi = cap30 ? 28 : touchDevice ? 50 : 57;   // PC: hoch ab 57, runter unter 50 – Handy: hoch ab 50, runter unter 30; Handy im Stromsparmodus schafft nie mehr als 30
     if (fps < lo && gq > 0) {
       if (lastUp === gq) { autoCap = gq - 1; capT = capLen; capLen = Math.min(300, capLen * 2); }   // gerade hochgeschaltet und zu viel: diese Stufe eine Weile nicht, bei Wiederholung länger
       lastUp = -1; upN = 0; applyQuality(gq - 1); perfWait = 1.5;
