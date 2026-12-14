@@ -637,14 +637,23 @@ html.booted .menu:not([hidden]) .menu-card, html.booted .acct:not([hidden]) .acc
 #wbar button:hover, #wNudge:hover { background: rgba(40, 24, 70, .8); }
 #wbar svg, #wNudge svg { width: 20px; height: 20px; display: block; }
 #wbar button[aria-pressed="false"] { opacity: .55; }
+#wbar #wFull { opacity: 1; } #wbar #wFull[hidden] { display: none; }
 #wbar button.lbl { width: auto; padding: 0 12px 0 10px; gap: 7px; display: flex; align-items: center; font: 700 14px/1 var(--display, sans-serif); letter-spacing: .06em; }
 #wbar button.lbl svg { width: 18px; height: 18px; }
 #wNudge { position: absolute; z-index: 5; left: 50%; transform: translateX(-50%); bottom: calc(var(--sab, env(safe-area-inset-bottom, 0px)) + 42px); width: 46px; height: 46px; border-radius: 50%; display: none; }
 @media (hover: none) { #wNudge { display: grid; } }
 @media (max-width: 560px) { #wbar { gap: 5px; } #wbar button { width: 36px; height: 36px; } #wbar #wHelp { display: none; } #wbar button.lbl { padding: 0 10px 0 8px; font-size: 13px; } }
 @media (max-width: 380px) { #wbar #wCam { display: none; } }
+@media (max-width: 440px) { #wbar:has(#wFull:not([hidden])) #wCam { display: none; } }
 #whelp { position: absolute; inset: 0; z-index: 8; display: grid; place-items: center; background: rgba(6, 3, 14, .5); transition: opacity .3s; }
 #whelp.out { opacity: 0; pointer-events: none; }
+#whelp.first .hc { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 22px 26px 20px; }
+#whelp h3 { margin: 0; font: 400 24px var(--display, sans-serif); letter-spacing: .06em; text-transform: uppercase; color: #fff; }
+#whelp .tips { margin: 0; padding: 0; list-style: none; max-width: 300px; font-size: 14px; line-height: 1.4; color: rgba(255,255,255,.85); }
+#whelp .tips li + li { margin-top: 6px; }
+#whelp .tips b { color: var(--amber); }
+#whelp .go { min-width: 160px; font-size: 16px; padding: 10px 22px; }
+#whelp .ph small { padding: 0 6px; }
 #whelp .hc { position: relative; background: rgba(16, 10, 34, .94); border: 1px solid rgba(255,255,255,.16); border-radius: 18px; padding: 20px 24px 16px; color: #fff; box-shadow: 0 12px 40px rgba(0,0,0,.5); max-width: calc(100vw - 32px); box-sizing: border-box; }
 #whelp .hx { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; padding: 0; border-radius: 8px; font-size: 16px; }
 #whelp .hrows { display: grid; grid-template-columns: auto auto; gap: 10px 16px; align-items: center; }
@@ -2273,6 +2282,7 @@ function newGame() {
   flushPending();
   TIMERS = [];
   keepAwake(true);
+  try { if (!localStorage.getItem('kb-intro') && window.kbHelp) { localStorage.setItem('kb-intro', '1'); setTimeout(() => window.kbHelp(true), 450); } } catch (e) {}
   if (S.credits > 0) S.credits--;
   Object.assign(S, { score: 0, ballNo: 1, mult: 1, over: false, level: 0, round: 1, prog: { ramps: 0, mb: 0, bumps: 0, lanes: 0, falter: 0, catch: 0 },
     lockLit: false, locks: 0, kickback: true, kickR: true, falter: [0, 0, 0, 0, 0, 0], falterDone: 0, extraLit: false, extraBalls: 0,
@@ -2676,6 +2686,7 @@ function fluchtStep(h) {
 const JAGP = { go: 0 };
 const jtipQ = [];
 function jgTip(k, txt) {
+  return;   // Tipps auf Wunsch wieder entfernt
   let seen = {}; try { seen = JSON.parse(localStorage.getItem('kb-jag-tips') || '{}'); } catch (e) {}
   if (seen[k] || jtipQ.some(q => q[0] === k)) return; jtipQ.push([k, txt]);
 }
@@ -4335,7 +4346,7 @@ function renderHome() {
   } else if (st === 'entry') {
     h = `<div class="hero"><p class="eyebrow">${S.atRank ? 'Alltime-Platz ' + S.atRank : 'Highscore auf diesem Gerät'}</p><h2>Neuer Highscore!</h2></div>
       <div class="bigscore">${fmt(S.score)}</div>
-      <p class="hint" style="text-align:left">Gib deinen Namen ein (bis 12 Zeichen) und tippe auf Eintragen.</p>
+      <p class="hint" style="text-align:left">${playerTag ? 'Gib deinen Namen ein (bis 12 Zeichen) und tippe auf Eintragen.' : 'Dein erster Score! Du heißt gerade <b>' + esc(S.defName || 'Spieler') + '</b> – tipp einfach deinen eigenen Namen ein (bis 12 Zeichen). Später kannst du ihn jederzeit im Profil ändern.'}</p>
       <form class="entry-form" id="entForm"><input id="entName" maxlength="12" autocomplete="nickname" spellcheck="false" enterkeyhint="done" aria-label="Dein Name" placeholder="Dein Name"><button id="entOk" class="btn-primary" type="submit">Eintragen</button></form>`;
   } else {
     const g = lastGame, rank = g.atRank || 0;
@@ -4358,7 +4369,7 @@ function renderHome() {
   if (LIVE_OK && !VIEW) h = '<div class="onlrow"><div class="onl" aria-live="polite"><i></i><span><b class="onl-n">…</b> Spieler online</span></div><button class="bwchip" id="bWaitChip" hidden><i></i><span></span></button></div>' + h;
   const ph = $('paneHome'); if (ph._h !== h) { ph._h = h; ph.innerHTML = h; premiumWire(); bwApply(); ph.querySelectorAll('[data-table]').forEach(b => b.addEventListener('click', () => pickTable(b.dataset.table))); if (PICK !== TABLE_ID) pickTable(PICK, true); if (LIVE_OK) onlineUi(); } renderBattle();
   if (st === 'entry') {
-    const inp = $('entName'); inp.value = playerTag;
+    const inp = $('entName'); inp.value = playerTag || S.defName || 'Spieler';
     inp.addEventListener('keydown', e => e.stopPropagation()); inp.addEventListener('keyup', e => e.stopPropagation());
     inp.addEventListener('input', () => { const v = inp.value.replace(/[^A-Za-zÄÖÜäöüß0-9 ._-]/g, ''); if (v !== inp.value) inp.value = v; });
     $('entForm').onsubmit = e => { e.preventDefault(); entryOk(); };
@@ -4856,6 +4867,8 @@ const AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 ';
 function openEntry() {
   S.entry = { c: [0, 0, 0], pos: 0 }; jingle([523, 659, 784, 1047]);
   if (ACC_OK && ACC.token && ACC.name) { entryOk(ACC.name); openMenu('home'); return; }   // mit Konto: sofort unter dem Kontonamen eintragen
+  if (playerTag) { entryOk(playerTag); openMenu('home'); return; }   // Gast mit Namen: automatisch eintragen (ändern im Profil)
+  S.defName = S.defName || 'Spieler' + (100 + Math.floor(Math.random() * 900));   // erster Score: vorgeschlagener Name, vormarkiert
   openMenu('home');
 }
 function renderEntry() {
@@ -9411,6 +9424,7 @@ applyLevel(); serve(false); resize(); applyQuality(qLevel);
   const bar = document.createElement('div'); bar.id = 'wbar';
   bar.innerHTML = '<button id="wHelp" aria-label="Steuerung" title="Steuerung">' + IC.help + '</button>'
     + '<button id="wCam" aria-label="Kamera (C)" title="Kamera wechseln (C)">' + IC.cam + '</button>'
+    + '<button id="wFull" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>'
     + '<button id="wSnd" aria-label="Ton" title="Ton an/aus"></button>'
     + '<button id="wMenu" class="lbl" aria-label="Menü (P)" title="Menü: Pause, Tisch wählen, Bestenliste (P)">' + IC.menu + '<span>MENÜ</span></button>';
   $('app').appendChild(bar);
@@ -9421,20 +9435,48 @@ applyLevel(); serve(false); resize(); applyQuality(qLevel);
   const sndIcon = () => { const b = $('wSnd'), on = !!soundMode; if (b.dataset.on === String(on)) return; b.dataset.on = String(on); b.innerHTML = on ? IC.on : IC.off; b.setAttribute('aria-pressed', String(on)); };
   click($('wSnd'), () => { if (soundMode) { lastSnd = soundMode; setSound(0); } else setSound(lastSnd); sndIcon(); });
   setInterval(sndIcon, 1000); sndIcon();
+  { // Vollbild
+    const full = $('wFull'), root = document.documentElement;
+    const enter = root.requestFullscreen || root.webkitRequestFullscreen, leave = document.exitFullscreen || document.webkitExitFullscreen;
+    const supported = !!(enter && leave && (document.fullscreenEnabled ?? document.webkitFullscreenEnabled ?? true));
+    const active = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+    const syncFull = () => {
+      const on = active(), label = on ? 'Vollbild beenden' : 'Vollbild';
+      full.hidden = !supported; full.title = label + ' (F)'; full.setAttribute('aria-label', label); full.setAttribute('aria-pressed', String(on));
+      full.querySelector('path').setAttribute('d', on ? 'M4 9h5V4m6 0v5h5M9 20v-5H4m16 0h-5v5' : 'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5');
+    };
+    let pending = false;
+    const toggleFull = async () => {
+      if (!supported || pending) return; pending = true;
+      try { if (active()) await leave.call(document); else await enter.call(root); }
+      catch (e) { if (!menuOpen()) say('Vollbild ist hier nicht verfügbar.', 3); }
+      finally { pending = false; syncFull(); }
+    };
+    for (const ev of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(ev, () => { syncFull(); requestAnimationFrame(resize); });
+    click(full, toggleFull); syncFull();
+    addEventListener('keydown', e => {
+      if (e.code !== 'KeyF' || e.repeat || e.altKey || e.ctrlKey || e.metaKey || S.entry || !$('acct').hidden || e.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+      e.preventDefault(); toggleFull();
+    });
+  }
   // Steuerungs-Übersicht (auf Knopfdruck)
   let hEl = null;
   const hide = () => { if (!hEl) return; const el = hEl; hEl = null; el.classList.add('out'); setTimeout(() => el.remove(), 320); };
-  click($('wHelp'), () => {
-    if (hEl) { hide(); return; }
+  window.kbHelp = first => {
+    if (hEl) { hide(); if (!first) return; }
     const touch = matchMedia('(hover: none)').matches || touchDevice;
-    const el = document.createElement('div'); el.id = 'whelp';
-    el.innerHTML = '<div class="hc"><button class="hx" aria-label="Schließen">✕</button>' + (touch
-      ? '<div class="ph"><div class="zl">' + IC.tap + '<span class="l">Linker Flipper</span></div><div class="zr">' + IC.tap + '<span class="l">Rechter Flipper</span><small>Halten = Abschuss</small></div></div>'
+    const el = document.createElement('div'); el.id = 'whelp'; if (first) el.className = 'first';
+    el.innerHTML = '<div class="hc"><button class="hx" aria-label="Schließen">✕</button>' + (first ? '<h3>So spielst du</h3>' : '') + (touch
+      ? '<div class="ph"><div class="zl">' + IC.tap + '<span class="l">Linker Flipper</span><small>Linke Hälfte tippen</small></div><div class="zr">' + IC.tap + '<span class="l">Rechter Flipper</span><small>Halten + loslassen = Abschuss</small></div></div>'
+        + (first ? '<ul class="tips"><li><b>Kugel abschießen:</b> Finger auf die rechte Seite legen, halten und loslassen – je länger, desto fester.</li><li><b>Schubsen:</b> runder Knopf unten in der Mitte.</li></ul>' : '')
       : '<div class="hrows"><div class="k"><kbd>←</kbd><kbd>→</kbd></div><span class="l">Flipper</span><div class="k"><kbd class="w">Leertaste</kbd></div><span class="l">Halten · Abschuss</span>'
-        + '<div class="k"><kbd>↑</kbd></div><span class="l">Schubsen</span><div class="k"><kbd>C</kbd></div><span class="l">Kamera</span><div class="k"><kbd>P</kbd></div><span class="l">Menü · Pause</span></div>') + '</div>';
+        + '<div class="k"><kbd>↑</kbd></div><span class="l">Schubsen</span><div class="k"><kbd>C</kbd></div><span class="l">Kamera</span><div class="k"><kbd>F</kbd></div><span class="l">Vollbild</span><div class="k"><kbd>P</kbd></div><span class="l">Menü · Pause</span></div>'
+        + (first ? '<ul class="tips"><li><b>Kugel abschießen:</b> Leertaste gedrückt halten und loslassen – je länger, desto fester.</li></ul>' : ''))
+      + (first ? '<button class="go btn-primary">Los geht\'s!</button>' : '') + '</div>';
     $('app').appendChild(el); hEl = el;
     el.addEventListener('pointerdown', e => { e.stopPropagation(); hide(); });
-  });
+  };
+  click($('wHelp'), () => window.kbHelp(false));
   addEventListener('keydown', e => { if (hEl && !e.repeat) hide(); }, true);
 }
 // WEBBAR-ENDE
