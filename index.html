@@ -8923,7 +8923,7 @@ function watchPerf(dt) {
       return;
     }
     // Automatisch: runter, wenn es ruckelt – wieder hoch, wenn reichlich Luft ist
-    const cap30 = touchDevice && fpsTop < 34, lo = cap30 ? 24 : 50, hi = cap30 ? 28 : 57;   // flüssig = ab 57 Bildern; Handy im Stromsparmodus schafft nie mehr als 30
+    const cap30 = touchDevice && fpsTop < 34, lo = cap30 ? 24 : touchDevice ? 40 : 50, hi = cap30 ? 28 : touchDevice ? 50 : 57;   // PC: hoch ab 57, runter unter 50 – Handy: hoch ab 50, runter unter 40; Handy im Stromsparmodus schafft nie mehr als 30
     if (fps < lo && gq > 0) {
       if (lastUp === gq) { autoCap = gq - 1; capT = capLen; capLen = Math.min(300, capLen * 2); }   // gerade hochgeschaltet und zu viel: diese Stufe eine Weile nicht, bei Wiederholung länger
       lastUp = -1; upN = 0; applyQuality(gq - 1); perfWait = 1.5;
