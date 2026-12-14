@@ -790,7 +790,7 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
         <dt class="only3">Jaguar-Jagd</dt><dd class="only3">Jeder Hauptschuss (Brücke, Wasserfall, Maul, Kombo, Tempel doppelt) lockt den Jaguar. Erst lauert er oben links im Gebüsch, dann springt er auf den Tempel, dann jagt er über die Bande: 20 Sekunden zählt alles doppelt, und jeder Treffer ins Tempeltor ist ein Sprung-Jackpot ab 50.000.</dd>
         <dt class="only3">Flussfahrt</dt><dd class="only3">Jeder zweite Wasserfall: Die Kugel treibt den Fluss hinunter, an vier Steinen vorbei, je 2.500. Die Affen auf der Hängebrücke springen und werfen Früchte, wenn die Kugel vorbeisaust.</dd>
         <dt class="only3">Monsun</dt><dd class="only3">Viele Spinner-Drehungen rufen den Monsun: 25 Sekunden Regen, Wind treibt die Kugel zur Seite, jeder Wasserfall bringt 15.000 und die Steine im Fluss das Dreifache.</dd>
-        <dt class="only3">Tempel-Flucht</dt><dd class="only3">Nach dem Tempel-Multiball stürzt der Tempel ein. In 30 Sekunden der Reihe nach Brücke, Wasserfall und Tempeltor treffen, jeder Treffer gibt 5 Sekunden mehr. Geschafft: 100.000.</dd>
+        <dt class="only3">Tempel-Flucht</dt><dd class="only3">Nach jedem Multiball stürzt der Tempel ein. In 30 Sekunden der Reihe nach Brücke, Wasserfall und Tempeltor treffen, jeder Treffer gibt 5 Sekunden mehr. Geschafft: 100.000.</dd>
         <dt class="only3">Schlangen-Duell</dt><dd class="only3">Nach je 8 Schlangen-Treffern wird sie doppelt so schnell. 5 Treffer in 20 Sekunden besiegen sie: 40.000, und eine Minute lang ist das Feld frei, dann kriecht sie aus dem Gebüsch zurück. Im letzten Level wird es Nacht im Dschungel.</dd>
         <dt class="only3">Schatzkammer</dt><dd class="only3">Schaffst du in einem Spiel alle vier Abenteuer – Jaguar-Jagd, Monsun, Tempel-Flucht und Schlange besiegt –, öffnet sich die Schatzkammer: Extra-Kugel. Kommt die Schlange zurück, ist sie 20 Sekunden wütend und rot, jeder Treffer zählt doppelt.</dd>
         <dt class="only3">Treibsand und Papagei</dt><dd class="only3">Ab und zu öffnet sich ein Treibsand-Strudel im Feld. Er bremst die Kugel, wer genau die Mitte trifft, bekommt 10.000. Die Augen des Idols leuchten in der Farbe des nächsten wichtigen Schusses: grün Brücke, blau Wasserfall, gold Tempeltor. Bei großen Momenten fliegt der Papagei über den Tisch.</dd>
@@ -2144,7 +2144,15 @@ function voice(text) {
 const jingle = (fs, gap = 90) => fs.forEach((f, i) => setTimeout(() => tone(f, .12, 'square', .04), i * gap));
 
 const msgEl = $('msg'); let msgTimer = 0;
+let msgBig = 0, msgQ = [], msgQT = 0;
+function sayQueued() {
+  const now = performance.now();
+  while (msgQ.length) { const [m, t, exp] = msgQ.shift(); if (now < exp) { say(m, t, true); if (msgQ.length) { clearTimeout(msgQT); msgQT = setTimeout(sayQueued, Math.min(t, 1.6) * 1000); } return; } }
+}
 function say(m, t = 2, small = false) {
+  const now = performance.now();
+  if (small && now < msgBig) { msgQ.push([m, t, now + 4000]); if (msgQ.length > 2) msgQ.shift(); clearTimeout(msgQT); msgQT = setTimeout(sayQueued, msgBig - now + 60); return; }
+  if (!small) msgBig = now + Math.min(t < 900 ? t : 2.4, 3) * 800;
   msgEl.textContent = m; msgEl.classList.toggle('small', small);
   msgEl.classList.remove('pop'); void msgEl.offsetWidth; msgEl.classList.add('pop');
   clearTimeout(msgTimer); if (t < 900) msgTimer = setTimeout(() => { msgEl.textContent = ''; }, t * 1000);
@@ -2484,7 +2492,7 @@ function snakeHit(x) {
   const p = (modeIs('bumper') ? 1000 : 300) * (S.time < (S.snRage || 0) ? 2 : 1); add(p); bonus(200); modeScore(p); popup(x, SHIELD.y, '+' + fmt(p * (S.wizard ? 3 : 1)), false, 1.4);
   FX.sparks(x, SHIELD.y, 0x9dff3b, 20); tone(1400, .12, 'sawtooth', .015, 500);
   if (S.snD) snDuelHit();
-  else if (SHIELD.hits % 8 === 0) { S.snD = { t: 20, n: 0 }; later(1.8, () => { if (S.snD) say('SCHLANGEN-DUELL! 5 TREFFER IN 20 S', 2); }); add(15000); say('SCHLANGENBISS 15.000', 1.6); jingle([659, 880, 1175], 70); }
+  else if (SHIELD.hits % 8 === 0) { S.snD = { t: 20, n: 0 }; jgTip('snake', 'Schlangen-Duell: Triff die Schlange 5-mal in 20 Sekunden, dann ist sie besiegt.'); later(1.8, () => { if (S.snD) say('SCHLANGEN-DUELL! 5 TREFFER IN 20 S', 2); }); add(15000); say('SCHLANGENBISS 15.000', 1.6); jingle([659, 880, 1175], 70); }
 }
 // Goldenes Idol oben in der Mitte
 function collideIdol(b) {
@@ -2499,7 +2507,8 @@ function collideIdol(b) {
 const JAGC = { pounce: 0, win: 0 };
 function jgHunt(n) {
   if (!T3 || S.over || S.jagd) return;
-  const H = S.hunt || (S.hunt = { n: 0, st: 0, need: 12 });
+  const H = S.hunt || (S.hunt = { n: 0, st: 0, need: 14 });
+  jgTip('hunt', 'Brücke, Wasserfall, Jaguar-Maul und Tempeltor locken den Jaguar an. Bei 14 Treffern beginnt die Jaguar-Jagd: alles doppelt!');
   H.n += n; const st = H.n >= H.need ? 3 : H.n >= H.need * 2 / 3 ? 2 : H.n >= H.need / 3 ? 1 : 0;
   if (st <= H.st) return; H.st = st;
   if (st === 1) { sayLater('DER JAGUAR LAUERT …', 900, 1.8); later(.4, () => tone(70, .6, 'sawtooth', .05, 55)); }
@@ -2513,7 +2522,7 @@ function startJagd() {
 }
 function jagdStep(h) {
   const J = S.jagd; if (!J) return; J.t -= h;
-  if (J.t <= 0) { S.jagd = null; const H = S.hunt; if (H) { H.n = 0; H.st = 0; H.need += 4; } say('DER JAGUAR VERSCHWINDET IM DSCHUNGEL', 1.8, true); }
+  if (J.t <= 0) { S.jagd = null; const H = S.hunt; if (H) { H.n = 0; H.st = 0; H.need += 6; } say('DER JAGUAR VERSCHWINDET IM DSCHUNGEL', 1.8, true); }
 }
 function jagdJackpot() {
   const J = S.jagd; J.n++; JAGP.go = 1; const j = 50000 * J.n; add(j); stat('jackpots'); JAGC.pounce = 1; JAG.roar = 1;
@@ -2525,6 +2534,7 @@ const RIV_PATH = (() => { let p = [[318, 196], [300, 236], [256, 262], [236, 300
   let L = 0; const d = [0]; for (let k = 1; k < p.length; k++) { L += Math.hypot(p[k][0] - p[k - 1][0], p[k][1] - p[k - 1][1]); d.push(L); } return { p, d, L }; })();
 const RIV_STONES = [[318, 234], [262, 250], [256, 294], [226, 318]];
 function riverStart(b) {
+  jgTip('river', 'Flussfahrt: Jeder zweite Wasserfall schickt die Kugel den Fluss hinunter, jeder Stein gibt Punkte.');
   b.riv = { d: 0, got: [], sum: 0 }; b.hold = S.time + 99; b.vx = b.vy = 0; b.z = 0; b.vz = 0;
   say('FLUSSFAHRT!', 1.6, true); jingle([392, 494, 587], 90); stat('lifts');
 }
@@ -2554,7 +2564,7 @@ function monsunStep(h) {
   const M = S.monsun; if (!M) return; M.t -= h;
   for (const b of balls) if (onField(b) && !b.z) b.vx += Math.sin(S.time * .7) * 55 * h;
   if ((M.snd = (M.snd || 0) - h) <= 0) { M.snd = .9; noise(1.1, 2600, .4, .018); }
-  if (Math.random() < h * 1.5) { M.bolt = 1; later(.15 + Math.random() * .3, () => noise(1.4, 120, .7, .07)); }
+  if (Math.random() < h * 1.5) { M.bolt = 1; later(.15 + Math.random() * .3, () => noise(1.4, 120, .7, .05)); }
   if (M.t <= 0) { S.monsun = null; say('MONSUN VORBEI', 1.5, true); }
 }
 function startMonsun() {
@@ -2581,6 +2591,17 @@ function fluchtStep(h) {
 }
 // Schatzkammer: alle vier Dschungel-Abenteuer in einem Spiel – Jagd, Monsun, Tempel-Flucht, Schlange besiegt – geben eine Extra-Kugel
 const JAGP = { go: 0 };
+const jtipQ = [];
+function jgTip(k, txt) {
+  let seen = {}; try { seen = JSON.parse(localStorage.getItem('kb-jag-tips') || '{}'); } catch (e) {}
+  if (seen[k] || jtipQ.some(q => q[0] === k)) return; jtipQ.push([k, txt]);
+}
+function jtipPump() {
+  if (!jtipQ.length || S.over) return; const t = $('toast'); if (!t.hidden) return;
+  const [k, txt] = jtipQ.shift(); let seen = {}; try { seen = JSON.parse(localStorage.getItem('kb-jag-tips') || '{}'); seen[k] = 1; localStorage.setItem('kb-jag-tips', JSON.stringify(seen)); } catch (e) {}
+  t.innerHTML = `<span>💡</span><span><b>Tipp</b><small>${esc(txt)}</small></span>`; t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 6000);
+}
 function jgTreasure(k) {
   const T = S.tk || (S.tk = {}); if (T[k] || S.over) return; T[k] = 1; const n = Object.keys(T).length;
   if (n >= 4) { S.extraBalls++; stat('extraBalls'); later(2.4, () => { say('SCHATZKAMMER OFFEN! EXTRA-KUGEL', 2.6); voice('Extra-Kugel!'); jingle([523, 659, 784, 1047, 1319, 1568], 90); JAGP.go = 1; }); }
@@ -2592,14 +2613,14 @@ function sandStep(h) {
   if (!S.launched || S.over || S.tilted) return;
   const Q = S.sand;
   if (!Q) { S.sandNext = (S.sandNext == null ? 40 : S.sandNext) - h;
-    if (S.sandNext <= 0) { S.sandNext = 40 + Math.random() * 25; if (S.multiball || S.wizard) return; const [x, y] = SAND_SPOTS[Math.floor(Math.random() * SAND_SPOTS.length)]; S.sand = { x, y, t: 12 }; say('TREIBSAND!', 1.3, true); tone(110, .5, 'sawtooth', .03, 70); }
+    if (S.sandNext <= 0) { S.sandNext = 40 + Math.random() * 25; if (S.multiball || S.wizard) return; const [x, y] = SAND_SPOTS[Math.floor(Math.random() * SAND_SPOTS.length)]; S.sand = { x, y, t: 12 }; say('TREIBSAND!', 1.3, true); jgTip('sand', 'Treibsand bremst die Kugel. Triff genau die Mitte des Strudels: 10.000!'); tone(110, .5, 'sawtooth', .02, 70); }
     return; }
   Q.t -= h; if (Q.t <= 0) { S.sand = null; return; }
   for (const b of balls) { if (!onField(b) || b.z) continue; const d = Math.hypot(b.x - Q.x, b.y - Q.y);
     if (d < 24) { const f = Math.min(1, 2.4 * h); b.vx -= b.vx * f; b.vy -= b.vy * f * .6; }
     if (d < 9) { S.sand = null; add(10000); bonus(2500); say('TREIBSAND-BONUS 10.000', 1.6, true); FX.sparks(Q.x, Q.y, 0xd8b070, 26); jingle([392, 523, 659], 70); jgHunt(1); return; } }
 }
-function squawk() { tone(1500, .11, 'sawtooth', .028, 820); setTimeout(() => tone(1250, .16, 'sawtooth', .028, 700), 130); setTimeout(() => tone(1700, .07, 'square', .016, 1200), 330); }
+function squawk() { tone(1500, .11, 'sawtooth', .018, 820); setTimeout(() => tone(1250, .16, 'sawtooth', .018, 700), 130); setTimeout(() => tone(1700, .07, 'square', .011, 1200), 330); }
 function jgKombo(k) {
   const J = S.jk || (S.jk = { last: '', t: -9, n: 0 });
   if (J.last && J.last !== k && S.time - J.t < 6) { J.n++; const p = 10000 * J.n; add(p); bonus(2500); jgHunt(1); sayLater('DSCHUNGEL-KOMBO ×' + J.n + ' +' + fmt(p * (S.wizard ? 3 : 1)), 1000, 1.8); later(1, () => jingle([659, 880, 1175, 1568].slice(0, 2 + Math.min(2, J.n)), 60)); FX.shake(.3); }
@@ -2608,6 +2629,7 @@ function jgKombo(k) {
 }
 function templeIn(b) {
   if (S.jagd) jagdJackpot(); else jgHunt(2); fluchtShot('tempel');
+  jgTip('arrows', 'Die drei Lichtpfeile vor dem Tor zeigen, wie viele Tempel-Treffer noch bis zum Tempel-Multiball fehlen.');
   b.hold = S.time + 1.8; b.tmpl = 1; b.x = 185; b.y = 186; b.vx = b.vy = 0; b.z = 0; b.vz = 0;
   const dbl = S.time < (S.idolLit || 0) ? 2 : 1, n = S.tmplN = (S.tmplN || 0) + 1;
   idolHit(); KERN.spin = 1.8; SFX.whirl(1.2); FX.shake(.3); combo(); bonus(1500);
@@ -3241,7 +3263,7 @@ function funnelDone() {
 }
 function spinTick() {
   if (T5 && Math.random() < .08) SFX.clink();
-  if (T3) { relic('spinner'); if (!S.monsun && !S.multiball && (S.spinN = (S.spinN || 0) + 1) >= 60) startMonsun(); }
+  if (T3) { relic('spinner'); if (!S.monsun && !S.multiball && (S.spinN = (S.spinN || 0) + 1) >= 30) startMonsun(); }
   if (TK || TN) hype(.08);
   const p = modeIs('spinner') ? 500 : 100; add(p); bonus(100); modeScore(p); SFX.spin(); stat('spins');
 }
@@ -3268,7 +3290,7 @@ function startWizard() {
 function startMultiball(total = 3) {
   stat('multiballs');
   if (T5) { S.duel = null; S.qd = null; qdRelease(); WW.revSpin = 2; if (S.storm) { S.storm = null; S.wind = 0; S.stormNext = S.time + 40; } }
-  if (T3) { JAG.roar = 1; jungleDrums(); }
+  if (T3) { JAG.roar = 1; jungleDrums(); S.tmplMB = true; }
   S.multiball = true; S.hurry = null; S.saveUntil = S.time + 12; FX.moth(1); S.lockLit = false; S.locks = 0; resetTargets(); progress('mb');
   if (!S.wizard) { say(T5 && !S.stageMB ? 'SHOWDOWN!' : 'MULTIBALL!', 2.5); dmdFlash(2); voice('Multiball!'); jingle([523, 659, 784, 1047], 110); FX.shake(0.6); }
   const need = total - balls.length;
@@ -3337,7 +3359,7 @@ function collideBumper(b, bp) {
     if (T2) { dive(1); if (Math.random() < .3) bubbleBurst(bp.x, bp.y, 5); }
     if (TK || TN) hype(.4);
     if (T7) { bushHit(); fx7('bush', bp.x, bp.y); }
-    if (T3) tone(200, .08, 'square', .03, 80);   // Jaguar: Pflanze schnappt zu
+    if (T3) tone(200, .08, 'square', .022, 80);   // Jaguar: Pflanze schnappt zu
     bp.flash = 1; add(p); bonus(100); modeScore(p); SFX.bumper(); progress('bumps'); stat('bumpers');
     FX.sparks(bp.x + nx * bp.r, bp.y + ny * bp.r, Math.random() < .5 ? COL.amber : COL.coral, 30); FX.shake(0.18);
   }
@@ -3400,7 +3422,7 @@ function step(h) {
   if (T7) wildStep(h);
   if (TNF) nfStep(h);
   if (T2) tsStep(h);
-  if (T3) { jgAmb(h); jagdStep(h); snDuelStep(h); monsunStep(h); fluchtStep(h); sandStep(h); }
+  if (T3) { jgAmb(h); jagdStep(h); jtipPump(); snDuelStep(h); monsunStep(h); fluchtStep(h); sandStep(h); }
   if (T5) { trainStep(h); duelStep(h); if (S.aim) S.aim.t += h; if (S.qd) qdStep(h); nugStep(h); stormStep(h); if (S.fuse > 0) { S.fuse -= h; if (S.fuse <= 0) { S.fuse = 0; explode(); } } S.blast = Math.max(0, S.blast - h * .5); }
   if (S.hurry) { S.hurry.t -= h; S.hurry.v = 15000 + 60000 * Math.max(0, S.hurry.t) / 20; if (S.hurry.t <= 0) { S.hurry = null; say('Hurry-Up verpasst', 1.5, true); } }
 
@@ -6988,7 +7010,7 @@ function syncJag7(dt, t) {
   else if (S.jagd || (S.tmplN || 0) % 3 === 2) col = 0xffd23f;
   else if (J && S.time - J.t < 6) col = J.last === 'liane' ? 0x5cc8ff : 0x4dff6a;
   else if ((S.fallN || 0) % 2 === 1) col = 0x5cc8ff;
-  jag3.idolEye.emissive.set(col == null ? LV().accent : col);
+  jag3.idolEye.emissive.set(col == null ? LV().accent : col); if (col != null && !S.over) jgTip('eyes', 'Die Augen des Idols zeigen dein nächstes Ziel: grün = Brücke, blau = Wasserfall, gold = Tempeltor.');
   // Wütende Schlange
   const sm = jag3.snMat; if (!sm.userData.e0) sm.userData.e0 = sm.emissive.clone(), sm.userData.c0 = sm.color.clone();
   const rage = S.time < (S.snRage || 0); sm.emissive.copy(rage ? new THREE.Color(0xff2a10) : sm.userData.e0); sm.color.copy(rage ? new THREE.Color(0xb02a18) : sm.userData.c0); if (rage) sm.emissiveIntensity += .5 + .4 * Math.sin(t * 12);
@@ -9016,7 +9038,7 @@ function hud() {
   const tNow = performance.now(); if (tNow - checkT > 200) { checkT = tNow; checkDaily(); checkAch(); }
   const g = LV().goal, n = goalN(), have = Math.min(n, S.prog[g.key]);
   const ds = dailyState(), dailyTxt = ds.done ? '' : 'Tagesaufgabe <b>' + fmt(Math.min(ds.task.n, dailyValue(ds.task.key))) + '/' + fmt(ds.task.n) + '</b>';
-  const status = [T7 ? 'Fangfieber <b>' + Math.floor(S.hype) + ' %</b>' + (S.time < S.feverUntil ? ' · <b>×2</b>' : '') + (S.wild ? ' · Wild: <b>' + wesenName(S.wild.i, S.wild.st) + ' ' + S.wild.laps + '/3</b>' : '') + ' · Gefangen <b>' + S.catches + '</b> · Sammelbuch <b>' + WESEN.filter((w, i) => DEX[i] >= 1).length + '/12</b>' : '', T6 ? 'Atem <b>' + Math.floor(S.breath) + ' %</b>' + (S.time < S.beamUntil ? ' · <b>Atemstrahl ×2</b>' : '') + ' · Hochhäuser <b>' + S.tw.filter(v => v > 0).length + '/5</b>' + (S.ruinMB ? ' · <b>Trümmer-Multiball</b>' : '') + ' · Panzer <b>' + S.tankHits + '</b>' : '', T5 ? 'Gold <b>' + Math.floor(S.hype) + ' %</b>' + (S.stageMB ? ' · <b>Goldrausch</b>' : '') + (S.duel && S.duel.ph < 2 ? ' · <b>Duell!</b>' : '') + (S.aim ? ' · <b>Zielen!</b>' : '') + (S.qd && S.qd.ph < 2 ? ' · <b>Schnellziehen</b>' : '') + (S.storm ? ' · <b>Staubsturm</b>' : '') + ' · Nuggets <b>' + (S.nugN % 8) + '/8</b>' + (S.weiche ? ' · <b>Weiche: Express</b>' : '') + (S.fuse > 0 ? ' · <b>Lunte brennt</b>' : S.tnt ? ' · Dynamit <b>' + S.tnt + '/3</b>' : '') : '', T4 ? 'Stimmung <b>' + Math.floor(S.hype) + ' %</b>' + (S.stageMB ? ' · <b>Stagediving</b>' : '') : '', T3 ? 'Relikte <b>' + S.planets.filter(Boolean).length + '/8</b>' + (S.novaMB ? ' · <b>Tempelschatz</b>' : '') : '', T3 && S.time < (S.idolLit || 0) ? '<b>Idol ×2</b>' : '', T3 ? (S.jagd ? 'Jaguar-Jagd <b>' + Math.ceil(S.jagd.t) + ' s · ×2</b>' : 'Jaguar <b>' + Math.min(S.hunt ? S.hunt.n : 0, S.hunt ? S.hunt.need : 12) + '/' + (S.hunt ? S.hunt.need : 12) + '</b>') : '', T3 && S.monsun ? 'Monsun <b>' + Math.ceil(S.monsun.t) + ' s</b>' : '', T3 && S.flucht ? 'Flucht: <b>' + FL_NAME[S.flucht.i] + ' · ' + Math.ceil(S.flucht.t) + ' s</b>' : '', T3 && S.snD ? 'Schlangen-Duell <b>' + S.snD.n + '/5 · ' + Math.ceil(S.snD.t) + ' s</b>' : '', T3 && S.snDead ? 'Schlange zurück in <b>' + Math.ceil(S.snDead - S.time) + ' s</b>' : '', T3 && S.time < (S.snRage || 0) ? 'Wütende Schlange <b>×2 · ' + Math.ceil(S.snRage - S.time) + ' s</b>' : '', T3 && S.tk ? 'Schatzkammer <b>' + Object.keys(S.tk).length + '/4</b>' : '', T2 ? 'Tauchtiefe <b>' + (S.depth || 0) + ' m</b>' + (S.krakenMB ? ' · <b>Kraken-Multiball</b>' : '') : '', T2 ? 'Hai <b>' + SHARK.hits + '/5</b>' : '', dailyTxt, S.kickback ? 'Kickback' : '', S.lockLit ? 'Lock leuchtet' : '', S.locks ? 'Gesperrt <b>' + S.locks + '/2</b>' : '',
+  const status = [T7 ? 'Fangfieber <b>' + Math.floor(S.hype) + ' %</b>' + (S.time < S.feverUntil ? ' · <b>×2</b>' : '') + (S.wild ? ' · Wild: <b>' + wesenName(S.wild.i, S.wild.st) + ' ' + S.wild.laps + '/3</b>' : '') + ' · Gefangen <b>' + S.catches + '</b> · Sammelbuch <b>' + WESEN.filter((w, i) => DEX[i] >= 1).length + '/12</b>' : '', T6 ? 'Atem <b>' + Math.floor(S.breath) + ' %</b>' + (S.time < S.beamUntil ? ' · <b>Atemstrahl ×2</b>' : '') + ' · Hochhäuser <b>' + S.tw.filter(v => v > 0).length + '/5</b>' + (S.ruinMB ? ' · <b>Trümmer-Multiball</b>' : '') + ' · Panzer <b>' + S.tankHits + '</b>' : '', T5 ? 'Gold <b>' + Math.floor(S.hype) + ' %</b>' + (S.stageMB ? ' · <b>Goldrausch</b>' : '') + (S.duel && S.duel.ph < 2 ? ' · <b>Duell!</b>' : '') + (S.aim ? ' · <b>Zielen!</b>' : '') + (S.qd && S.qd.ph < 2 ? ' · <b>Schnellziehen</b>' : '') + (S.storm ? ' · <b>Staubsturm</b>' : '') + ' · Nuggets <b>' + (S.nugN % 8) + '/8</b>' + (S.weiche ? ' · <b>Weiche: Express</b>' : '') + (S.fuse > 0 ? ' · <b>Lunte brennt</b>' : S.tnt ? ' · Dynamit <b>' + S.tnt + '/3</b>' : '') : '', T4 ? 'Stimmung <b>' + Math.floor(S.hype) + ' %</b>' + (S.stageMB ? ' · <b>Stagediving</b>' : '') : '', T3 ? 'Relikte <b>' + S.planets.filter(Boolean).length + '/8</b>' + (S.novaMB ? ' · <b>Tempelschatz</b>' : '') : '', T3 && S.time < (S.idolLit || 0) ? '<b>Idol ×2</b>' : '', T3 ? (S.jagd ? 'Jaguar-Jagd <b>' + Math.ceil(S.jagd.t) + ' s · ×2</b>' : 'Jaguar <b>' + Math.min(S.hunt ? S.hunt.n : 0, S.hunt ? S.hunt.need : 14) + '/' + (S.hunt ? S.hunt.need : 14) + '</b>') : '', T3 && S.monsun ? 'Monsun <b>' + Math.ceil(S.monsun.t) + ' s</b>' : '', T3 && S.flucht ? 'Flucht: <b>' + FL_NAME[S.flucht.i] + ' · ' + Math.ceil(S.flucht.t) + ' s</b>' : '', T3 && S.snD ? 'Schlangen-Duell <b>' + S.snD.n + '/5 · ' + Math.ceil(S.snD.t) + ' s</b>' : '', T3 && S.snDead ? 'Schlange zurück in <b>' + Math.ceil(S.snDead - S.time) + ' s</b>' : '', T3 && S.time < (S.snRage || 0) ? 'Wütende Schlange <b>×2 · ' + Math.ceil(S.snRage - S.time) + ' s</b>' : '', T3 && S.tk ? 'Schatzkammer <b>' + Object.keys(S.tk).length + '/4</b>' : '', T2 ? 'Tauchtiefe <b>' + (S.depth || 0) + ' m</b>' + (S.krakenMB ? ' · <b>Kraken-Multiball</b>' : '') : '', T2 ? 'Hai <b>' + SHARK.hits + '/5</b>' : '', dailyTxt, S.kickback ? 'Kickback' : '', S.lockLit ? 'Lock leuchtet' : '', S.locks ? 'Gesperrt <b>' + S.locks + '/2</b>' : '',
     S.extraLit ? 'Extra-Kugel leuchtet' : '', S.extraBalls ? 'Extra-Kugeln <b>' + S.extraBalls + '</b>' : '',
     S.superLit ? 'Super-Jackpot leuchtet' : '', S.wizard ? '<b>' + WIZ + ' ×3</b>' : '', 'Buchstaben <b>' + S.falter.map((v, i) => v ? LETTERS[i] : '·').join('') + '</b>']
     .filter(Boolean).map(x => '<span style="white-space:nowrap">' + x + '</span>').join('');
