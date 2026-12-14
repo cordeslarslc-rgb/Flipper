@@ -1354,15 +1354,15 @@ function sBoom(a, out, t, f0, f1, d, v) { const o = a.createOscillator(), g = a.
 function sWhoosh(a, out, t, d, f0, f1, v, q = 1.2) { const s = a.createBufferSource(); s.buffer = noiseBuf; s.loop = true; const f = a.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = q; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + d); const g = a.createGain(); sEnv(g, t, d * .3, v, 0, d * .7); s.connect(f).connect(g).connect(out); s.start(t); s.stop(t + d + .05); }
 let lastClick = 0;
 const SFX = {
-  flip() { buzz(8); noise(.05, 2600, 1.2, .3); thump(170, 55, .09, .4); },
-  bumper() { buzz(14); thump(230, 65, .13, .55); noise(.07, 3200, .8, .25); tone(620 + Math.random() * 300, .07, 'square', .03); },
-  sling() { noise(.05, 1600, 1, .35); thump(260, 90, .08, .35); },
-  target() { noise(.04, 4200, 2, .25); thump(320, 120, .06, .25); },
-  standup() { noise(.035, 5200, 3, .2); thump(400, 200, .04, .15); },
-  kick() { thump(130, 40, .25, .65); noise(.12, 800, .7, .35); },
-  saucer() { thump(95, 38, .3, .55); noise(.08, 600, .8, .2); },
-  drum() { buzz(20); thump(150, 42, .32, .75); noise(.16, 1900, .6, .45); noise(.5, 7000, .5, .08); },
-  eject() { thump(150, 50, .16, .55); noise(.09, 1200, 1, .25); },
+  flip() { buzz(8); fxS('wood', .3, 1.15, 0); noise(.05, 2600, 1.2, .3); thump(170, 55, .09, .4); },
+  bumper() { buzz(14); fxS('tom', .45, .9 + Math.random() * .25); thump(230, 65, .13, .55); noise(.07, 3200, .8, .25); tone(620 + Math.random() * 300, .07, 'square', .03); },
+  sling() { fxS('snare', .26, 1.15); noise(.05, 1600, 1, .35); thump(260, 90, .08, .35); },
+  target() { fxS('clave', .32); noise(.04, 4200, 2, .25); thump(320, 120, .06, .25); },
+  standup() { fxS('clave', .22, 1.25); noise(.035, 5200, 3, .2); thump(400, 200, .04, .15); },
+  kick() { fxS('kick', .6, .9); thump(130, 40, .25, .65); noise(.12, 800, .7, .35); },
+  saucer() { fxS('kick', .5, .72); thump(95, 38, .3, .55); noise(.08, 600, .8, .2); },
+  drum() { buzz(20); fxS('kick', .65); fxS('tom', .3, .7); thump(150, 42, .32, .75); noise(.16, 1900, .6, .45); noise(.5, 7000, .5, .08); },
+  eject() { fxS('tom', .38, .7); thump(150, 50, .16, .55); noise(.09, 1200, 1, .25); },
   drain() { buzz(90); thump(120, 28, .7, .55); },
   gameover() {   // Game Over: fallende Retro-Melodie, dann Akkord mit Schlag
     const a = audio(); if (!a) return; const t = a.currentTime + .03, out = a.createGain(); out.gain.value = .8; out.connect(master);
@@ -1380,7 +1380,7 @@ const SFX = {
   whistle() { const a = audio(); if (!a) return; for (const f of [587, 740, 880]) { const o = a.createOscillator(), g = a.createGain(), l = a.createOscillator(), lg = a.createGain(); o.type = 'triangle'; o.frequency.value = f; l.frequency.value = 6; lg.gain.value = 6; l.connect(lg).connect(o.frequency);
     const t = a.currentTime; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.035, t + .08); g.gain.setValueAtTime(.035, t + .5); g.gain.exponentialRampToValueAtTime(.0001, t + .8); o.connect(g).connect(master); o.start(t); l.start(t); o.stop(t + .85); l.stop(t + .85); } noise(.6, 1800, .4, .05); },
   boom() { buzz([60, 40, 160]); thump(90, 22, 1.2, 1); noise(1.4, 300, .5, .6); noise(.5, 2400, .4, .3); },
-  clang() { tone(1180, .25, 'triangle', .05); tone(1770, .18, 'triangle', .03); thump(220, 90, .1, .4); },
+  clang() { fxS('bell', .22); tone(1180, .25, 'triangle', .05); tone(1770, .18, 'triangle', .03); thump(220, 90, .1, .4); },
   clink() { tone(2093 + Math.random() * 400, .08, 'triangle', .035); setTimeout(() => tone(2637, .1, 'triangle', .025), 60); },
   hiss() { noise(3.4, 5200, .7, .06); },
   whirl(d) {
@@ -1427,6 +1427,7 @@ function mNoise(t, dur, vol, type, freq, q = .8) {
 }
 function mKick(t, v = .9) { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + .13); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + .32); o.connect(g).connect(MUS.gain); o.start(t); o.stop(t + .35); }
 function musicStep(t, step, style) {
+  if (SM.buf && SM.song) { smStep(t, step, style); return; }
   if (T8) { shantyStep(t, step, style); return; }
   if (T7) { fieldStep(t, step, style); return; }
   if (T4) { rockStep(t, step, style); return; }
@@ -1521,21 +1522,24 @@ function mSnare(t, v = 1) { mNoise(t, .18, .42 * v, 'bandpass', 1800, .6); mNois
 function mCrash(t) { mNoise(t, 1.4, .16, 'highpass', 6000); }
 const RIFF = [1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1];
 const LEAD = [64, 67, 69, 71, 74, 76, 74, 71];
+const rkK = (t, v = 1) => SM.buf ? smDrum('kick', t, .55 * v) : mKick(t, v), rkS = (t, v = 1) => SM.buf ? smDrum('snare', t, .42 * v, .05) : mSnare(t, v);
+const rkH = (t, open) => SM.buf ? smDrum(open ? 'hato' : 'hat', t, .14, .25) : mNoise(t, open ? .1 : .04, .07, 'highpass', 8000), rkC = t => SM.buf ? smDrum('crash', t, .3, -.2) : mCrash(t);
 function rockStep(t, step, style) {
   const bar = Math.floor(step / 16) % 4, s16 = step % 16, [root, chord] = CHORDS[bar], d16 = 60 / BPM[style] / 4;
-  const drive = style === 'multi' || style === 'wizard';
+  const drive = style === 'multi' || style === 'wizard', B = Math.floor(step / 16), bd = SM.buf && !drive && B % 32 >= 24 && B % 32 < 28, fill = SM.buf && B % 8 === 7 && s16 >= 12;
   if (style === 'calm') {
     if (s16 % 2 === 0) mVoice('triangle', mtof(chord[(s16 / 2) % 3] + 12), t, d16 * 3, .05, 2400);
     if (s16 === 0) mVoice('triangle', mtof(root), t, d16 * 16, .14, 400, .05);
-    if (s16 === 0 || s16 === 8) mKick(t, .45);
+    if (s16 === 0 || s16 === 8) rkK(t, .45);
     return;
   }
   // Schlagzeug: Bass-Trommel, Snare auf 2 und 4, Hi-Hat in Achteln, Becken am Taktanfang
-  if (drive ? s16 % 2 === 0 : (s16 === 0 || s16 === 6 || s16 === 8 || (s16 === 11 && bar % 2))) mKick(t, 1);
-  if (s16 === 4 || s16 === 12) mSnare(t);
-  if (style === 'hurry' && bar === 3 && s16 >= 12) mSnare(t, .6);
-  if (s16 % 2 === 0) mNoise(t, s16 % 4 === 2 ? .1 : .04, .07, 'highpass', 8000);
-  if (s16 === 0 && (bar === 0 || drive)) mCrash(t);
+  if (fill) smDrum('tom', t, .42, (s16 - 13.5) * .3, [1.35, 1.18, 1, .82][s16 - 12]);
+  else if (bd ? s16 === 0 || s16 === 10 : drive ? s16 % 2 === 0 : (s16 === 0 || s16 === 6 || s16 === 8 || (s16 === 11 && bar % 2))) rkK(t, 1);
+  if (!fill && (bd ? s16 === 8 : (s16 === 4 || s16 === 12))) rkS(t);
+  if (style === 'hurry' && bar === 3 && s16 >= 12 && !fill) rkS(t, .6);
+  if (s16 % 2 === 0 && !fill) rkH(t, bd ? s16 % 8 === 4 : s16 % 4 === 2);
+  if (s16 === 0 && (bar === 0 || drive || (SM.buf && B % 8 === 0))) rkC(t);
   // Bass in Achteln
   if (s16 % 2 === 0) mVoice('sawtooth', mtof(root - 12 + (s16 === 14 ? 7 : 0)), t, d16 * 1.8, .2, 700);
   // Gitarre: gedämpfte Riffs, auf der Eins ein offener Akkord
@@ -1768,14 +1772,224 @@ function jungleStep2(t, step, style) {
   if (!mel && !solo && s16 === 8 && (W.bar % 2 === 1 || rest)) jgKal(ch[(W.bar >> 1) % 3] + 12, t, .14);
   if (rest && s16 % 4 === 2 && Math.random() < .35) jgKal(JG_PENTA[Math.floor(Math.random() * JG_PENTA.length)] + 12, t, .1);
 }
+// ---------- Echte Instrumente (VCSL-Aufnahmen, CC0) für alle Tische: eine Datei pro Tisch, wird erst beim ersten Ton geladen ----------
+// Bis die Datei da ist, spielt das alte, erzeugte Stück. Jeder Tisch hat einen Song in Teilen (Intro, Strophe, Refrain, Ruhe, Solo, Finale).
+// Die Melodien entstehen aus einem festen Motiv pro Tisch (immer gleich, damit man sie wiedererkennt); Verzierungen und Solo wechseln bei jedem Durchlauf.
+const SM = { def: null, buf: null, busy: false, seg: {}, pass: -1, v: {}, mel: null };
+function smLoad() {
+  if (!SM.def || SM.busy || !ac) return; SM.busy = true;
+  fetch('musik/' + SM.def.file + '.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(ab => new Promise((ok, no) => ac.decodeAudioData(ab, ok, no))).then(buf => {
+    SM.seg = smCut(buf, SM.def.kit.off); SM.buf = buf;
+  }).catch(() => { SM.busy = false; });
+}
+// Anfang jedes Tons in der Datei suchen (MP3 verschiebt die Töne ein klein wenig)
+function smCut(buf, off) {
+  const d = buf.getChannelData(0), sr = buf.sampleRate, seg = {};
+  for (const k in off) { const [s, len] = off[k]; let i = Math.max(0, Math.floor((s - .01) * sr)); const lim = Math.min(d.length - 1, i + Math.floor(.2 * sr)); while (i < lim && Math.abs(d[i]) < .004) i++; seg[k] = [Math.max(0, i / sr - .002), len]; }
+  return seg;
+}
+function smPlay(k, t, rate, vol, dur = 0, pan = 0, out) {
+  const g = SM.seg[k]; if (!g || !MUS.sm) return;
+  const src = ac.createBufferSource(); src.buffer = SM.buf; src.playbackRate.value = rate;
+  vol *= SM.def.gain || 1; const gn = ac.createGain(), L = Math.min(g[1] / rate, dur || 99);
+  gn.gain.setValueAtTime(vol, t); if (dur && dur < g[1] / rate) { gn.gain.setValueAtTime(vol, t + Math.max(.02, L - .12)); gn.gain.linearRampToValueAtTime(.0001, t + L); }
+  let node = src.connect(gn); if (pan && ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = pan; node = node.connect(p); }
+  node.connect(out || MUS.sm); src.start(t, g[0], Math.min(g[1], L * rate + .01)); src.stop(t + L + .05);
+}
+// Ton mit Höhe n auf Instrument i: nächstliegende Aufnahme nehmen und umstimmen
+function smNote(i, n, t, vol, dur = 0, pan = 0) {
+  const L = SM.def.kit.inst[i]; if (!L) return; let b = L[0];
+  for (const x of L) if (Math.abs(x[0] - n) < Math.abs(b[0] - n)) b = x;
+  smPlay(b[1], t, Math.pow(2, (n - b[0]) / 12), vol, dur, pan);
+}
+function smDrum(k, t, vol, pan = 0, rate = 1) { smPlay(k, t, rate, vol, 0, pan); }
+// Akkorde aus Namen: Grundton für den Bass (36–47) und Dreiklang um das eingestrichene C
+const SM_PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+function smChord(name) {
+  const m = name.match(/^([A-G])(b|#)?(m)?/); let pc = SM_PC[m[1]] + (m[2] === 'b' ? -1 : m[2] === '#' ? 1 : 0); pc = (pc + 12) % 12;
+  const tri = [0, m[3] ? 3 : 4, 7].map(x => { let n = 60 + (pc + x) % 12; if (n >= 69) n -= 12; if (n < 57) n += 12; return n; }).sort((a, b) => a - b);
+  return { root: 36 + (pc + 12 - 0) % 12, tri, pcs: [0, m[3] ? 3 : 4, 7].map(x => (pc + x) % 12) };
+}
+function smRng(seed) { return () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const SM_RH = [[[0, 4], [4, 2], [6, 2], [8, 4], [12, 4]], [[0, 6], [6, 2], [8, 8]], [[0, 2], [2, 2], [4, 4], [8, 2], [10, 2], [12, 4]], [[0, 3], [3, 3], [6, 2], [8, 6], [14, 2]],
+  [[0, 4], [4, 4], [8, 4], [12, 4]], [[0, 8], [8, 4], [12, 2], [14, 2]], [[2, 2], [4, 4], [8, 2], [10, 6]], [[0, 2], [2, 4], [6, 2], [8, 8]], [[0, 6], [6, 6], [12, 4]]];
+// Melodie für einen Teil: Motiv (2 Takte) – Wiederholung – Abwandlung – Schluss auf dem Grundton
+function smMelody(def, chords, center, seed) {
+  const R = smRng(seed), sc = def.scale.map(x => (x + def.key) % 12), inSc = n => sc.includes(((n % 12) + 12) % 12);
+  const scaleStep = (n, k) => { let x = n; const d = k > 0 ? 1 : -1; for (let i = 0; i < Math.abs(k); i++) { x += d; while (!inSc(x)) x += d; } return x; };
+  const mkMotif = () => ({ rh: SM_RH[Math.floor(R() * SM_RH.length)], cont: [...Array(8)].map(() => [-2, -1, -1, 1, 1, 2, 0, -3, 3][Math.floor(R() * 9)]), st: Math.floor(R() * 3) });
+  const render = (mo, cn, cad) => {
+    const C = smChord(cn), rh = cad ? [[0, 4], [4, 4], [8, 8]] : mo.rh, out = []; let n = C.tri[mo.st] + 12; while (n - center > 6) n -= 12; while (center - n > 6) n += 12;
+    rh.forEach(([s, l], i) => {
+      if (i) { n = scaleStep(n, mo.cont[i]); if (n > center + 9 || n < center - 8) n = scaleStep(n, -2 * mo.cont[i]); }
+      if (s % 8 === 0 && !C.pcs.includes(((n % 12) + 12) % 12)) { let best = n; for (let d = 1; d < 3; d++) { if (C.pcs.includes((((n + d) % 12) + 12) % 12)) { best = n + d; break; } if (C.pcs.includes((((n - d) % 12) + 12) % 12)) { best = n - d; break; } } n = best; }
+      if (cad && i === rh.length - 1) { n = C.tri[0] + 12; while (n - center > 6) n -= 12; while (center - n > 6) n += 12; }
+      out.push([s, n, l]);
+    });
+    return out;
+  };
+  const m1 = mkMotif(), m2 = mkMotif(), m3 = mkMotif(), m4 = mkMotif(), plan = [m1, m2, m1, m3, m1, m2, m4, null];
+  return chords.map((cn, i) => render(plan[i % 8] || m4, cn, plan[i % 8] === null));
+}
+// Song-Aufbau (gleich für alle Tische)
+function smSong(def) {
+  const S2 = def.sec, song = [
+    { n: 'intro', ch: S2.verse, mel: null }, { n: 'strophe', ch: S2.verse, mel: 'A' }, { n: 'refrain', ch: S2.chorus, mel: 'B' },
+    { n: 'ruhe', ch: S2.ruhe, mel: null }, { n: 'solo', ch: S2.bridge, mel: null }, { n: 'finale', ch: S2.chorus, mel: 'B' }];
+  SM.song = song; SM.len = song.reduce((a, s) => a + s.ch.length, 0);
+  SM.mel = { A: smMelody(def, S2.verse, def.lead.c, def.seed), B: smMelody(def, S2.chorus, def.lead.c + 3, def.seed * 7 + 3) };
+  SM.scale = def.scale.map(x => (x + def.key) % 12);
+}
+function smWhere(step) {
+  let b = Math.floor(step / 16) % SM.len; const pass = Math.floor(step / 16 / SM.len);
+  for (let i = 0; i < SM.song.length; i++) { const L = SM.song[i].ch.length; if (b < L) return { sec: SM.song[i], si: i, bar: b, last: b === L - 1, pass }; b -= L; }
+}
+function smNewPass() {
+  const pent = []; for (let n = SM.def.lead.c - 7; n <= SM.def.lead.c + 10; n++) if (SM.scale.includes(n % 12) && [0, 2, 4, 7, 9].includes(((n - SM.def.key - (SM.def.minor ? 3 : 0)) % 12 + 24) % 12)) pent.push(n);
+  SM.v.pent = pent; SM.v.orn = .12 + Math.random() * .25; SM.v.grv = Math.floor(Math.random() * SM.def.groove.length);
+  SM.v.solo = [...Array(8)].map(() => { const r = [], rh = [[0, 3, 6, 8, 11, 14], [0, 2, 4, 8, 10, 12, 14], [0, 4, 6, 10, 12], [0, 1, 2, 4, 8, 9, 10, 12], [0, 6, 8, 12, 14]][Math.floor(Math.random() * 5)]; let k = 2 + Math.floor(Math.random() * Math.max(1, pent.length - 4));
+    for (const s of rh) { k = Math.max(0, Math.min(pent.length - 1, k + Math.floor(Math.random() * 5) - 2)); r.push([s, pent[k]]); } return r; });
+}
+const smHit = (pat, s16) => { const c = pat && pat[s16]; return c === 'x' ? 1 : c === 'o' ? .55 : 0; };
+function smComp(D, C, t, s16, W, d16, vol, up) {
+  const c = D.comp, tri = C.tri.map(n => n + c.o + up);
+  if (c.mode === 'arp') { if (s16 % 2 === 0) { const arp = [0, 1, 2, 1, 0, 2, 1, 2]; smNote(c.i, tri[arp[(s16 / 2 + W.bar) % 8]] + ((s16 / 2) % 4 === 3 ? 12 : 0), t, vol * c.v, 0, s16 % 4 ? .3 : -.3); } }
+  else if (c.mode === 'pad') { if (s16 === 0) tri.forEach((n, j) => smNote(c.i, n, t + j * .01, vol * c.v * .7, d16 * 16 * .98, (j - 1) * .35)); }
+  else if (c.steps.includes(s16)) tri.forEach((n, j) => smNote(c.i, n, t + (c.mode === 'strum' ? j * .014 : 0), vol * c.v * (s16 === c.steps[0] ? 1 : .8), c.len ? c.len * d16 : 0, (j - 1) * .3));
+}
+function smStep(t, step, style) {
+  const D = SM.def, W = smWhere(step), s16 = step % 16;
+  if (W.pass !== SM.pass || (W.si === 0 && W.bar === 0 && s16 === 0)) { SM.pass = W.pass; smNewPass(); }
+  const sec = W.sec, C = smChord(sec.ch[W.bar]), d16 = 60 / BPM[style] / 4, tt = t + (s16 % 2 ? d16 * (D.swing || 0) : 0);
+  const drive = style === 'multi' || style === 'wizard', up = style === 'wizard' ? 12 : 0, rest = sec.n === 'ruhe', intro = sec.n === 'intro', solo = sec.n === 'solo';
+  const mel = sec.mel && SM.mel[sec.mel][W.bar], lead = (D.leadBy && D.leadBy[sec.n]) || D.lead.i;
+  const K = (k, v, at = tt) => { const e = D.kit.drums[k]; if (e) smDrum(e[0], at, e[1] * v, e[2] || 0, e[3] || 1); };
+  if (D.extra) D.extra(t, W, s16, style, d16, K);
+  if (style === 'calm') {   // ruhig: Begleitung, Bass, ab und zu die Melodie, kaum Schlagzeug
+    if (s16 % 4 === 0) { const arp = [0, 1, 2, 1]; smNote(D.comp.i, C.tri[arp[s16 / 4]] + D.comp.o, t, .7 * D.comp.v * (D.calmV || 1), D.comp.mode === 'pad' ? d16 * 6 : 0, s16 % 8 ? .3 : -.3); }
+    if (s16 === 0) smNote(D.bass.i, C.root + D.bass.o, t, D.bass.v * .7);
+    if (mel && W.bar % 2) for (const [s, n, l] of mel) if (s === s16) smNote(lead, n + D.lead.o, t, D.lead.v * .55, l * d16 * .95, .1);
+    if (D.spark && s16 % 8 === 4 && Math.random() < .2) smNote(D.spark.i, C.tri[Math.floor(Math.random() * 3)] + D.spark.o, t, D.spark.v * .6, 0, -.3);
+    if (D.calmKick && s16 === 0 && W.bar % 2 === 0) K('kick', .4, t);
+    return;
+  }
+  // Schlagzeug: Grundmuster (wechselt pro Durchlauf), mehr Druck im Multiball, sparsam im Intro und im ruhigen Teil
+  const full = !(intro && W.bar < 4) && !rest;
+  const grv = D.groove[(SM.v.grv + (sec.n === 'refrain' || sec.n === 'finale' ? 1 : 0)) % D.groove.length];
+  const pats = rest ? D.rest : full ? Object.assign({}, grv, drive ? D.drive : null, style === 'hurry' ? D.hurry : null) : D.intro;
+  if (!(W.last && s16 >= 12 && !rest)) for (const k in pats) { const h = smHit(pats[k], s16); if (h) K(k, h); }
+  else D.fill.forEach((k, j) => { if (j === s16 - 12) K(k, .9 + j * .05); });   // Wirbel am Ende eines Teils
+  if (s16 === 0 && W.bar === 0 && W.si > 0 && D.kit.drums.crash) K('crash', 1, t);
+  // Bass
+  for (const [s, iv, v] of D.bass.pat) if (s === s16 && !(rest && s)) smNote(D.bass.i, C.root + D.bass.o + iv, t, D.bass.v * v * (rest ? .8 : 1), D.bass.len ? D.bass.len * d16 : 0);
+  // Begleitung
+  smComp(D, C, D.comp.mode === 'arp' ? tt : t, s16, W, d16, rest ? .7 : 1, up);
+  // Melodie (Verzierung: kleiner Vorschlag), im Multiball/Finale gedoppelt
+  if (mel) for (const [s, n, l] of mel) if (s === s16) {
+    if (Math.random() < SM.v.orn && s16 > 0 && D.orn) smNote(D.orn, n + D.lead.o + 2, t - d16 * .5, D.lead.v * .35, 0, .25);
+    smNote(lead, n + D.lead.o + (D.lead.sus ? 0 : up), t, D.lead.v * (drive ? 1.15 : 1), D.lead.sus ? l * d16 * .95 : 0, .12);
+    if ((drive || sec.n === 'finale') && D.dbl) smNote(D.dbl.i, n + D.dbl.o + up, t, D.dbl.v, D.dbl.sus ? l * d16 * .9 : 0, -.2);
+  }
+  if (solo) for (const [s, n] of SM.v.solo[W.bar]) if (s === s16) smNote(D.solo.i, n + D.solo.o + up, tt, D.solo.v, D.solo.sus ? d16 * 2.5 : 0, .15);
+  if (D.spark && (rest || (!mel && !solo)) && s16 % 4 === 2 && Math.random() < (rest ? .35 : .15)) smNote(D.spark.i, SM.v.pent[Math.floor(Math.random() * SM.v.pent.length)] + D.spark.o - 12, t, D.spark.v, 0, -.3);
+}
+// Aktueller Akkord (für den Jackpot-Lauf), auch für die erzeugten Stücke
+function musChordNow(step) {
+  if (SM.buf && SM.song) return smChord(SM.song[smWhere(step).si].ch[smWhere(step).bar]).tri;
+  if (T3 && JGS.buf) { const W = jgWhere(step); return JC[W.sec.ch[W.bar]][1]; }
+  return CHORDS[Math.floor(step / 16) % 4][1];
+}
+// Jackpot: ein schneller Lauf im Takt über die Akkordtöne nach oben, dann ein langer Ton
+function musRunNote(n, t, v, d) {
+  if (SM.buf && SM.def.run) smNote(SM.def.run, n + (SM.def.runO || 0), t, v, d, .2);
+  else if (T3 && JGS.buf) jgMar(n, t, v * 1.2, .2);
+  else mVoice('triangle', mtof(n), t, Math.max(.12, d || .12), v * .25, 4000, .004);
+}
+function musJackpot() { if (!ac || !MUS.gain) return; MUS.run = { at: MUS.step + (4 - MUS.step % 4) % 4 + 1, n: 9 }; }
+function musRunTick(t, step, style) {
+  const R = MUS.run; if (!R || step < R.at) return; const i = step - R.at; if (i >= R.n) { MUS.run = null; return; }
+  const tri = musChordNow(step).slice().sort((a, b) => a - b), base = (tri[0] % 12) + 60, notes = [];
+  for (let o = 0; o < 3; o++) for (const x of tri) notes.push(x % 12 + 60 + o * 12 + (x % 12 < base % 12 ? 12 : 0));
+  notes.sort((a, b) => a - b); const d16 = 60 / BPM[style] / 4;
+  musRunNote(notes[Math.min(i, notes.length - 1)], t, i === R.n - 1 ? .34 : .24, i === R.n - 1 ? d16 * 8 : d16 * 1.5);
+}
+// Kugel verloren: Musik bricht kurz ab und beginnt dann wieder mit dem Intro
+function musDrain() { if (!ac || !MUS.gain) return; MUS.cut = ac.currentTime + 1.6; MUS.run = null; }
+// ---------- Echte Aufnahmen unter den Effekt-Geräuschen (Holzblock, Trommeln, Klanghölzer); fehlen sie, bleibt der erzeugte Klang allein ----------
+const FXS = { buf: null, busy: false, seg: {}, off: null };
+function fxLoad() {
+  if (FXS.busy || !ac || !FXS.off) return; FXS.busy = true;
+  fetch('musik/effekte.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(ab => new Promise((ok, no) => ac.decodeAudioData(ab, ok, no))).then(buf => { FXS.seg = smCut(buf, FXS.off); FXS.buf = buf; }).catch(() => { FXS.busy = false; });
+}
+function fxS(k, vol, rate = 1, pan = 0) {
+  if (!FXS.buf || !ac || soundMode === 0) return; const g = FXS.seg[k]; if (!g) return;
+  const src = ac.createBufferSource(); src.buffer = FXS.buf; src.playbackRate.value = rate * (.96 + Math.random() * .08);
+  const gn = ac.createGain(); gn.gain.value = vol; let node = src.connect(gn);
+  if (pan && ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = pan; node = node.connect(p); }
+  node.connect(master); src.start(ac.currentTime, g[0], g[1]);
+}
+const KIT_NACHTFALTER = {"off":{"pno31":[0,2.0],"pno36":[2.25,2.0],"pno43":[4.5,2.0],"pno48":[6.75,2.0],"pno55":[9.0,2.0],"pno60":[11.25,2.0],"pno67":[13.5,2.0],"pno72":[15.75,2.0],"pno79":[18.0,2.0],"vib41":[20.25,2.0],"vib45":[22.5,2.0],"vib52":[24.75,2.0],"vib59":[27.0,2.0],"vib65":[29.25,2.0],"vib69":[31.5,2.0],"vib76":[33.75,2.0],"kick":[36.0,0.5],"snare":[36.75,0.4],"hat":[37.4,0.2],"hato":[37.85,0.5],"clap":[38.6,0.4]},"inst":{"pno":[[42.99,"pno31"],[47.91,"pno36"],[54.96,"pno43"],[60.01,"pno48"],[67.01,"pno55"],[71.97,"pno60"],[78.97,"pno67"],[83.99,"pno72"],[91.02,"pno79"]],"vib":[[53.0,"vib41"],[57.0,"vib45"],[64.0,"vib52"],[71.0,"vib59"],[77.0,"vib65"],[81.0,"vib69"],[88.0,"vib76"]]},"drums":{"kick":["kick",0.5,0],"snare":["snare",0.32,0],"hat":["hat",0.13,0.25],"hato":["hato",0.13,0.25],"clap":["clap",0.24,0.1]}};
+const KIT_TIEFSEE = {"off":{"gp33":[0,2.4],"gp38":[2.65,2.4],"gp44":[5.3,2.4],"gp50":[7.95,2.4],"gp56":[10.6,2.4],"gp62":[13.25,2.4],"gp68":[15.9,2.4],"gp75":[18.55,2.4],"gp81":[21.2,2.4],"pad45":[23.85,3.0],"pad52":[27.1,3.0],"pad62":[30.35,3.0],"pad69":[33.6,3.0],"pad76":[36.85,3.0],"ocean":[40.1,3.0],"kick":[43.35,0.6],"chime":[44.2,2.2],"rim":[46.65,0.25]},"inst":{"gp":[[44.9,"gp33"],[49.93,"gp38"],[55.91,"gp44"],[61.87,"gp50"],[67.97,"gp56"],[73.99,"gp62"],[80.01,"gp68"],[86.96,"gp75"],[92.97,"gp81"]],"pad":[[56.99,"pad45"],[63.99,"pad52"],[73.99,"pad62"],[80.99,"pad69"],[88.0,"pad76"]]},"drums":{"ocean":["ocean",0.2,0],"kick":["kick",0.5,0],"chime":["chime",0.2,0],"rim":["rim",0.2,0.2]}};
+const KIT_BUEHNENBRAND = {"off":{"kick":[0,0.5],"snare":[0.75,0.45],"hat":[1.45,0.2],"hato":[1.9,0.5],"crash":[2.65,1.8],"tom":[4.7,0.6]},"inst":{},"drums":{"kick":["kick",0.5,0],"snare":["snare",0.32,0],"hat":["hat",0.13,0.25],"hato":["hato",0.13,0.25],"crash":["crash",0.28,0],"tom":["tom",0.35,0]}};
+const KIT_GOLDRAUSCH = {"off":{"str38":[0,1.6],"str42":[1.85,1.6],"str45":[3.7,1.6],"str49":[5.55,1.6],"str52":[7.4,1.6],"str55":[9.25,1.6],"str59":[11.1,1.6],"str62":[12.95,1.6],"str66":[14.8,1.6],"str69":[16.65,1.6],"harm52":[18.5,2.2],"harm60":[20.95,2.2],"harm64":[23.4,2.2],"harm72":[25.85,2.2],"harm76":[28.3,2.2],"harm84":[30.75,2.2],"cajlo":[33.2,0.45],"cajhi":[33.9,0.35],"wood":[34.5,0.25],"shk":[35.0,0.25],"bell":[35.5,0.5]},"inst":{"str":[[50.09,"str38"],[54.0,"str42"],[57.07,"str45"],[60.99,"str49"],[63.97,"str52"],[67.01,"str55"],[71.0,"str59"],[73.99,"str62"],[78.0,"str66"],[80.96,"str69"]],"harm":[[63.96,"harm52"],[72.01,"harm60"],[76.02,"harm64"],[84.01,"harm72"],[87.98,"harm76"],[96.0,"harm84"]]},"drums":{"cajlo":["cajlo",0.45,0],"cajhi":["cajhi",0.32,0.15],"wood":["wood",0.2,0.3],"shk":["shk",0.11,-0.4],"bell":["bell",0.25,0]}};
+const KIT_MONSTERSTADT = {"off":{"fm36":[0,1.8],"fm40":[2.05,1.8],"fm44":[4.1,1.8],"fm48":[6.15,1.8],"fm52":[8.2,1.8],"fm56":[10.25,1.8],"fm60":[12.3,1.8],"fm64":[14.35,1.8],"fm68":[16.4,1.8],"fm72":[18.45,1.8],"fm76":[20.5,1.8],"fm80":[22.55,1.8],"fm84":[24.6,1.8],"clav36":[26.65,1.2],"clav40":[28.1,1.2],"clav44":[29.55,1.2],"clav48":[31.0,1.2],"clav52":[32.45,1.2],"clav56":[33.9,1.2],"clav60":[35.35,1.2],"clav64":[36.8,1.2],"clav68":[38.25,1.2],"clav72":[39.7,1.2],"clav76":[41.15,1.2],"clav80":[42.6,1.2],"clav84":[44.05,1.2],"kick":[45.5,0.5],"snare":[46.25,0.4],"hat":[46.9,0.2],"timp":[47.35,1.8],"anvil":[49.4,0.6]},"inst":{"fm":[[36.01,"fm36"],[39.97,"fm40"],[43.99,"fm44"],[47.97,"fm48"],[52.0,"fm52"],[55.99,"fm56"],[59.99,"fm60"],[64.0,"fm64"],[67.99,"fm68"],[71.99,"fm72"],[76.0,"fm76"],[79.99,"fm80"],[83.99,"fm84"]],"clav":[[60.04,"clav36"],[64.04,"clav40"],[68.02,"clav44"],[72.02,"clav48"],[76.02,"clav52"],[80.01,"clav56"],[84.01,"clav60"],[88.02,"clav64"],[92.01,"clav68"],[96.01,"clav72"],[100.01,"clav76"],[104.01,"clav80"],[108.01,"clav84"]]},"drums":{"kick":["kick",0.5,0],"snare":["snare",0.32,0],"hat":["hat",0.13,0.25],"timp":["timp",0.45,0],"anvil":["anvil",0.18,0]}};
+const KIT_WILDFANG = {"off":{"harp38":[0,2.0],"harp42":[2.25,2.0],"harp46":[4.5,2.0],"harp50":[6.75,2.0],"harp54":[9.0,2.0],"harp58":[11.25,2.0],"harp62":[13.5,2.0],"harp66":[15.75,2.0],"harp70":[18.0,2.0],"harp74":[20.25,2.0],"harp78":[22.5,2.0],"rec60":[24.75,2.0],"rec64":[27.0,2.0],"rec68":[29.25,2.0],"rec72":[31.5,2.0],"rec76":[33.75,2.0],"rec79":[36.0,2.0],"rec82":[38.25,2.0],"glock67":[40.5,1.2],"glock72":[41.95,1.2],"glock79":[43.4,1.2],"glock84":[44.85,1.2],"glock91":[46.3,1.2],"glock96":[47.75,1.2],"boom":[49.2,1.0],"tamb":[50.45,0.45],"shk":[51.15,0.25],"clap":[51.65,0.4]},"inst":{"harp":[[50.01,"harp38"],[54.03,"harp42"],[58.01,"harp46"],[62.0,"harp50"],[66.02,"harp54"],[70.01,"harp58"],[73.97,"harp62"],[78.01,"harp66"],[81.99,"harp70"],[86.01,"harp74"],[90.0,"harp78"]],"rec":[[71.98,"rec60"],[76.06,"rec64"],[80.02,"rec68"],[84.01,"rec72"],[88.01,"rec76"],[91.06,"rec79"],[94.11,"rec82"]],"glock":[[79.08,"glock67"],[84.12,"glock72"],[91.12,"glock79"],[96.15,"glock84"],[103.16,"glock91"],[108.24,"glock96"]]},"drums":{"boom":["boom",0.45,0],"tamb":["tamb",0.18,-0.25],"shk":["shk",0.11,-0.4],"clap":["clap",0.24,0.1]}};
+const KIT_PIRATENBUCHT = {"off":{"pno31":[0,1.8],"pno37":[2.05,1.8],"pno43":[4.1,1.8],"pno49":[6.15,1.8],"pno55":[8.2,1.8],"pno61":[10.25,1.8],"pno67":[12.3,1.8],"pno73":[14.35,1.8],"pno79":[16.4,1.8],"acc52":[18.45,2.2],"acc60":[20.9,2.2],"acc64":[23.35,2.2],"acc72":[25.8,2.2],"acc76":[28.25,2.2],"acc84":[30.7,2.2],"fid58":[33.15,2.2],"fid62":[35.6,2.2],"fid66":[38.05,2.2],"fid70":[40.5,2.2],"fid74":[42.95,2.2],"fid78":[45.4,2.2],"kick":[47.85,0.5],"tamb":[48.6,0.45],"clap":[49.3,0.4],"bell":[49.95,1.5]},"inst":{"pno":[[42.9,"pno31"],[49.04,"pno37"],[54.98,"pno43"],[60.99,"pno49"],[67.01,"pno55"],[73.05,"pno61"],[79.04,"pno67"],[85.11,"pno73"],[91.1,"pno79"]],"acc":[[63.96,"acc52"],[72.01,"acc60"],[76.02,"acc64"],[84.01,"acc72"],[87.98,"acc76"],[96.0,"acc84"]],"fid":[[70.0,"fid58"],[73.93,"fid62"],[78.01,"fid66"],[82.0,"fid70"],[86.0,"fid74"],[90.0,"fid78"]]},"drums":{"kick":["kick",0.5,0],"tamb":["tamb",0.18,-0.25],"clap":["clap",0.24,0.1],"bell":["bell",0.25,0]}};
+// Tisch-Songs: Tonart, Akkorde je Teil, wer was spielt, Schlagzeug-Muster (x laut, o leise)
+const MIN = [0, 2, 3, 5, 7, 8, 10], MAJ = [0, 2, 4, 5, 7, 9, 11];
+SM.def = T8 ? { file: 'piratenbucht', gain: 1.5, key: 2, minor: 1, scale: MIN, seed: 808, swing: .18, kit: KIT_PIRATENBUCHT,
+    sec: { verse: ['Dm', 'Dm', 'Gm', 'A', 'Dm', 'F', 'C', 'A'], chorus: ['F', 'C', 'Dm', 'A', 'F', 'C', 'Gm', 'A'], ruhe: ['Dm', 'Gm', 'Dm', 'A'], bridge: ['Gm', 'Dm', 'Gm', 'A', 'Bb', 'F', 'Gm', 'A'] },
+    bass: { i: 'pno', o: 0, v: .42, pat: [[0, 0, 1], [8, 7, .8]] }, comp: { i: 'pno', mode: 'stab', o: 0, v: .2, steps: [4, 12] },
+    lead: { i: 'acc', o: 0, v: .2, c: 74, sus: 1 }, leadBy: { refrain: 'fid', finale: 'fid' }, dbl: { i: 'acc', o: -12, v: .1, sus: 1 }, solo: { i: 'fid', o: 0, v: .2, sus: 1 }, spark: { i: 'pno', o: 12, v: .12 }, orn: 'pno', run: 'pno', runO: 12,
+    groove: [{ kick: 'x.......x.......', tamb: '....x.......x...', clap: '....x.......x...' }, { kick: 'x.....x.x.......', tamb: '..o.x.o...o.x.o.', clap: '....x.......x..o' }],
+    drive: { kick: 'x...x...x...x...', tamb: 'o.o.x.o.o.o.x.o.' }, hurry: { tamb: '..o...o...o...o.' }, rest: { tamb: '....x.......x...' }, intro: { tamb: '....o.......o...' }, fill: ['clap', 'clap', 'kick', 'clap'],
+    extra(t, W, s16) { if (s16 === 0 && W.bar === 0 && (W.si === 0 || W.si === 3)) { smDrum('bell', t, .28, .4); smDrum('bell', t + .45, .22, .4); } } }
+  : T7 ? { file: 'wildfang', key: 7, minor: 0, scale: MAJ, seed: 707, swing: .08, kit: KIT_WILDFANG,
+    sec: { verse: ['G', 'Em', 'C', 'D', 'G', 'Em', 'Am', 'D'], chorus: ['C', 'D', 'G', 'Em', 'C', 'D', 'G', 'G'], ruhe: ['Em', 'C', 'G', 'D'], bridge: ['Am', 'C', 'D', 'D', 'Em', 'C', 'Am', 'D'] },
+    bass: { i: 'harp', o: 12, v: .4, pat: [[0, 0, 1], [6, 7, .55], [10, 0, .6]] }, comp: { i: 'harp', mode: 'arp', o: 0, v: .24 },
+    lead: { i: 'rec', o: 0, v: .17, c: 79, sus: 1 }, dbl: { i: 'glock', o: 12, v: .1 }, solo: { i: 'harp', o: 12, v: .26 }, spark: { i: 'glock', o: 12, v: .12 }, orn: 'harp', run: 'harp', runO: 12,
+    groove: [{ boom: 'x.....x...x.....', tamb: '....x.......x...', shk: 'oxoxoxoxoxoxoxox' }, { boom: 'x..x....x.x.....', tamb: '....x..o....x...', shk: 'oxoxoxoxoxoxoxox', clap: '............x...' }],
+    drive: { clap: '....x.......x...', boom: 'x...x...x...x...' }, hurry: { tamb: '..o...o...o...o.' }, rest: { shk: 'o.o.o.o.o.o.o.o.' }, intro: { shk: 'o.o.o.o.o.o.o.o.' }, fill: ['boom', 'tamb', 'boom', 'clap'] }
+  : T6 ? { file: 'monsterstadt', gain: 1.5, key: 2, minor: 1, scale: MIN, seed: 606, swing: 0, kit: KIT_MONSTERSTADT,
+    sec: { verse: ['Dm', 'Bb', 'Gm', 'A', 'Dm', 'Bb', 'Gm', 'A'], chorus: ['Bb', 'C', 'Am', 'Dm', 'Bb', 'C', 'A', 'A'], ruhe: ['Dm', 'Bb', 'Gm', 'A'], bridge: ['Gm', 'A', 'Dm', 'Bb', 'Gm', 'A', 'Bb', 'A'] },
+    bass: { i: 'fm', o: 0, v: .45, len: 1.7, pat: [[0, 0, 1], [2, 0, .6], [4, 12, .5], [6, 0, .6], [8, 0, .9], [10, 0, .6], [12, 12, .5], [14, 7, .6]] }, comp: { i: 'fm', mode: 'stab', o: 0, v: .16, steps: [0, 6, 10], len: 3 },
+    lead: { i: 'clav', o: 0, v: .2, c: 76 }, dbl: { i: 'fm', o: 12, v: .12 }, solo: { i: 'clav', o: 0, v: .22 }, spark: { i: 'clav', o: 12, v: .1 }, orn: 'clav', run: 'clav', runO: 12, calmKick: 1,
+    groove: [{ kick: 'x.......x.......', snare: '....x.......x...', hat: 'x.x.x.x.x.x.x.x.' }, { kick: 'x.....x.x.......', snare: '....x.......x..o', hat: 'xoxoxoxoxoxoxoxo' }],
+    drive: { kick: 'x...x...x...x...', hat: 'xxxxxxxxxxxxxxxx' }, hurry: { snare: '....x.......x.o.' }, rest: { hat: 'x...x...x...x...' }, intro: { hat: 'x.x.x.x.x.x.x.x.', kick: 'x...............' }, fill: ['snare', 'snare', 'timp', 'anvil'],
+    extra(t, W, s16) { if (s16 === 0 && W.bar % 4 === 0 && (W.sec.n === 'refrain' || W.sec.n === 'finale' || W.sec.n === 'intro')) smDrum('timp', t, .5, 0); } }
+  : T5 ? { file: 'goldrausch', gain: 1.75, key: 9, minor: 1, scale: MIN, seed: 505, swing: .16, kit: KIT_GOLDRAUSCH,
+    sec: { verse: ['Am', 'G', 'F', 'E', 'Am', 'G', 'F', 'E'], chorus: ['C', 'G', 'Am', 'E', 'C', 'G', 'F', 'E'], ruhe: ['Am', 'F', 'Am', 'E'], bridge: ['Dm', 'Am', 'Dm', 'E', 'F', 'C', 'Dm', 'E'] },
+    bass: { i: 'str', o: 12, v: .4, pat: [[0, 0, 1], [8, 7, .8]] }, comp: { i: 'str', mode: 'strum', o: 0, v: .2, steps: [4, 10, 12] },
+    lead: { i: 'harm', o: 0, v: .16, c: 76, sus: 1 }, dbl: { i: 'str', o: 12, v: .14 }, solo: { i: 'str', o: 12, v: .26 }, spark: { i: 'str', o: 12, v: .12 }, orn: 'str', run: 'str', runO: 12,
+    groove: [{ cajlo: 'x.......x.......', cajhi: '....x.......x...', wood: 'x..x..x.x..x..x.', shk: 'o.o.o.o.o.o.o.o.' }, { cajlo: 'x.....x.x.......', cajhi: '....x.......x.o.', wood: 'x..x..x.x..x..x.', shk: 'oooooooooooooooo' }],
+    drive: { cajlo: 'x...x...x...x...', shk: 'xoxoxoxoxoxoxoxo' }, hurry: { wood: 'x.xx.xx.x.xx.xx.' }, rest: { wood: 'x.......x.......' }, intro: { wood: 'x..x..x.x..x..x.' }, fill: ['cajhi', 'cajhi', 'cajlo', 'bell'],
+    extra(t, W, s16) { if (s16 === 0 && W.bar === 0 && W.si > 0) smDrum('bell', t, .25, -.3); } }
+  : T4 ? { file: 'buehnenbrand', drumsOnly: 1, kit: KIT_BUEHNENBRAND }
+  : T2 ? { file: 'tiefsee', gain: 1.2, key: 2, minor: 1, scale: MIN, seed: 202, swing: 0, kit: KIT_TIEFSEE, calmV: 1.2,
+    sec: { verse: ['Dm', 'C', 'Bb', 'C', 'Dm', 'C', 'Bb', 'A'], chorus: ['Bb', 'F', 'C', 'Dm', 'Bb', 'F', 'Gm', 'A'], ruhe: ['Dm', 'Bb', 'Dm', 'A'], bridge: ['Gm', 'Dm', 'Bb', 'A', 'Gm', 'Dm', 'Bb', 'A'] },
+    bass: { i: 'gp', o: 0, v: .4, pat: [[0, 0, 1], [10, 7, .5]] }, comp: { i: 'pad', mode: 'pad', o: 0, v: .22 },
+    lead: { i: 'gp', o: 0, v: .24, c: 74 }, dbl: { i: 'pad', o: 0, v: .1, sus: 1 }, solo: { i: 'gp', o: 0, v: .22 }, spark: { i: 'gp', o: 24, v: .1 }, orn: 'gp', run: 'gp', runO: 12,
+    groove: [{ kick: 'x.........x.....', rim: '........x.......' }, { kick: 'x.....x.........', rim: '....o...x.......' }],
+    drive: { kick: 'x.......x.......', rim: '....x.......x...' }, hurry: { rim: '..o...o...o...o.' }, rest: {}, intro: {}, fill: ['rim', 'rim', 'kick', 'rim'],
+    extra(t, W, s16) { if (s16 === 0 && W.bar % 2 === 0) smDrum('ocean', t, W.sec.n === 'ruhe' ? .3 : .2, (W.bar % 4 ? .4 : -.4)); if (s16 === 0 && W.bar === 0) smDrum('chime', t, .2, .3); } }
+  : { file: 'nachtfalter', gain: 1.1, key: 9, minor: 1, scale: MIN, seed: 101, swing: .12, kit: KIT_NACHTFALTER,
+    sec: { verse: ['Am', 'F', 'C', 'G', 'Am', 'F', 'C', 'E'], chorus: ['F', 'G', 'Em', 'Am', 'F', 'G', 'E', 'E'], ruhe: ['Am', 'F', 'Am', 'E'], bridge: ['Dm', 'Em', 'F', 'G', 'Dm', 'Em', 'F', 'E'] },
+    bass: { i: 'pno', o: 0, v: .45, pat: [[0, 0, 1], [6, 0, .6], [10, 7, .6]] }, comp: { i: 'pno', mode: 'stab', o: 0, v: .16, steps: [2, 6, 10, 14] },
+    lead: { i: 'vib', o: 0, v: .26, c: 74 }, dbl: { i: 'pno', o: 12, v: .12 }, solo: { i: 'vib', o: 0, v: .26 }, spark: { i: 'vib', o: 12, v: .12 }, orn: 'vib', run: 'vib', runO: 0,
+    groove: [{ kick: 'x.....x...x.....', snare: '....x.......x...', hat: 'x.x.x.x.x.x.x.x.', hato: '..............x.' }, { kick: 'x.......x.x.....', snare: '....x.......x...', hat: 'xoxoxoxoxoxoxoxo', clap: '............x...' }],
+    drive: { kick: 'x...x...x...x...', clap: '....x.......x...' }, hurry: { hato: '......x.......x.' }, rest: { hat: 'o...o...o...o...' }, intro: { hat: 'x.x.x.x.x.x.x.x.' }, fill: ['snare', 'snare', 'snare', 'clap'] };
+if (SM.def.sec) smSong(SM.def);
+FXS.off = {"wood":[0,0.3],"tom":[0.55,0.5],"kick":[1.3,0.6],"clave":[2.15,0.25],"snare":[2.65,0.35],"bell":[3.25,0.4]};
 function musicTick() {
   if (!ac || !MUS.gain) return;
   const target = soundMode === 0 || musicLevel === 0 ? 0 : (musicLevel === 1 ? .18 : .38) * (S.paused ? .5 : 1);
-  MUS.gain.gain.setTargetAtTime(target, ac.currentTime, .3);
+  const cut = MUS.cut && ac.currentTime < MUS.cut;   // Kugel verloren: kurz Stille, danach beginnt der Song wieder beim Intro
+  MUS.gain.gain.setTargetAtTime(cut ? 0 : target, ac.currentTime, cut ? .05 : .3);
+  if (cut) { MUS.next = ac.currentTime; MUS.step = 0; MUS.run = null; return; }
   if (target === 0 || ac.state !== 'running') { MUS.next = Math.max(MUS.next, ac.currentTime); return; }
   const style = musicStyle();
   if (MUS.next < ac.currentTime) MUS.next = ac.currentTime + .05;
-  while (MUS.next < ac.currentTime + .3) { musicStep(MUS.next, MUS.step, style); MUS.next += 60 / BPM[style] / 4; MUS.step++; }
+  while (MUS.next < ac.currentTime + .3) { musicStep(MUS.next, MUS.step, style); musRunTick(MUS.next, MUS.step, style); MUS.next += 60 / BPM[style] / 4; MUS.step++; }
 }
 function musicInit() {
   if (!ac || MUS.gain) return;
@@ -1794,7 +2008,13 @@ function musicInit() {
     const mid = ac.createBiquadFilter(); mid.type = 'peaking'; mid.frequency.value = 900; mid.gain.value = 4; mid.Q.value = .8;
     const out = ac.createGain(); out.gain.value = .16; pre.connect(sh).connect(hp).connect(mid).connect(lp).connect(out).connect(MUS.gain); MUS.dist = pre;
   }
-  if (T3) { MUS.jg = sVerb(ac, MUS.gain, 2.4, .28); jgLoad(); }   // Jaguar: Hall für die Instrumente, Aufnahmen nachladen
+  if (T3) { MUS.jg = sVerb(ac, MUS.gain, 2.4, .28); jgLoad(); }
+  else if (SM.def) {   // alle anderen Tische: Hall (Tiefsee zusätzlich Echo) für die Aufnahmen, Datei nachladen
+    const rv = sVerb(ac, MUS.gain, T4 ? 1.2 : 2.0, T4 ? .12 : .22);
+    if (T2 && MUS.echo) { const inp = ac.createGain(), sd = ac.createGain(); sd.gain.value = .35; inp.connect(rv); inp.connect(sd).connect(MUS.echo); MUS.sm = inp; } else MUS.sm = rv;
+    smLoad();
+  }
+  fxLoad();   // Jaguar: Hall für die Instrumente, Aufnahmen nachladen
   MUS.timer = setInterval(musicTick, 30);
 }
 function rolling(speed) {
@@ -2106,7 +2326,11 @@ function dive(m) {
 }
 // ---------- Jaguar: Dschungeltempel, Schlange, goldenes Idol, Wasserfall, acht Relikte ----------
 let showT = 0;   // Lichtshow über alle Lampen
-const JAG = { roar: 0, fall: 0 };
+const JAG = { roar: 0, fall: 0, sn: 0 };
+function snakeHiss() {   // Schlange zischt, wenn sie getroffen wird
+  if (S.time < (S.hissSnd || 0)) return; S.hissSnd = S.time + .6;
+  noise(.5, 6200, .9, .1); noise(.35, 3600, 2.5, .05); setTimeout(() => noise(.25, 7000, 1.2, .05), 140);
+}
 const PL_POS = i => [136 + i * 14, 428 + (i - 3.5) ** 2 * 1.3];
 const PLANETS = [['Smaragd', 'spinner', 0x3dff8a, 25], ['Schlangenauge', 'schlange', 0xb6ff3b, 6], ['Wasserkrug', 'wasserfall', 0x4fd6ff, 2], ['Jaguarzahn', 'maul', 0xfff1c8, 2],
   ['Lianenknoten', 'liane', 0x8adf4a, 2], ['Goldmaske', 'idol', 0xffd23f, 4], ['Opferschale', 'drop', 0xff8a3d, 1], ['Glyphe', 'buchstabe', 0xff5d8f, 6]];
@@ -2141,7 +2365,7 @@ function collideSnake(b) {
   if (vn < 0) { b.vx -= 1.6 * vn * nx; b.vy -= 1.6 * vn * ny; b.vx += nx * 90 + SHIELD.vx * .3; b.vy += ny * 90; if (-vn > 140 && !SHIELD.cool) snakeHit(cx); }
 }
 function snakeHit(x) {
-  SHIELD.cool = .3; SHIELD.flash = 1; SHIELD.hits++; stat('shields'); progress('bumps'); relic('schlange');
+  SHIELD.cool = .3; SHIELD.flash = 1; JAG.sn = 1; snakeHiss(); SHIELD.hits++; stat('shields'); progress('bumps'); relic('schlange');
   const p = modeIs('bumper') ? 1000 : 300; add(p); bonus(200); modeScore(p); popup(x, SHIELD.y, '+' + fmt(p * (S.wizard ? 3 : 1)), false, 1.4);
   FX.sparks(x, SHIELD.y, 0x9dff3b, 20); tone(1400, .12, 'sawtooth', .015, 500);
   if (SHIELD.hits % 8 === 0) { add(15000); say('SCHLANGENBISS 15.000', 1.6); jingle([659, 880, 1175], 70); }
@@ -2158,7 +2382,7 @@ function idolHit() {
   const dbl = S.time < (S.idolLit || 0) ? 2 : 1;
   KERN.cool = S.time + .35; KERN.flash = 1; KERN.hits++; add(2000 * dbl); bonus(1000); stat('kerns'); relic('idol'); FX.sparks(185, 210, COL.amber, 22); tone(880 + KERN.hits % 5 * 110, .1, 'triangle', .04);
   popup(185, 222, '+' + fmt(2000 * dbl * (S.wizard ? 3 : 1)), false, 1.3);
-  if (KERN.hits % 5 === 0) { add(25000 * dbl); showT = Math.max(showT, 1.5); say('IDOL-JACKPOT ' + fmt(25000 * dbl), 1.8); voice('Idol!'); jingle([523, 784, 1047, 1568], 70); }
+  if (KERN.hits % 5 === 0) { add(25000 * dbl); showT = Math.max(showT, 1.5); say('IDOL-JACKPOT ' + fmt(25000 * dbl), 1.8); voice('Idol!'); KERN.spin = 1.8; SFX.whirl(1.2); flash(1); jingle([523, 784, 1047, 1568], 70); }
 }
 // Wasserfall: rechts durch den Spinner hoch, die Kugel verschwindet hinter dem Wasser und kommt zurück
 function fallIn(b) {
@@ -3080,7 +3304,7 @@ function endBall() {
   const last = (S.extraBalls <= 0 || (BATTLE && BATTLE.running)) && S.ballNo >= S.balls;
   const eb = S.tilted ? 0 : S.endBonus * S.mult, ebInfo = S.tilted ? 'BONUS VERFALLEN' : eb > 0 ? 'BONUS ' + fmt(S.endBonus) + ' × ' + S.mult : '';
   S.score += eb; FX.shake(0.3);
-  if (!last) { SFX.drain(); say(ebInfo || 'BONUS 0', 2.4, false); }   // letzte Kugel: nur der Game-Over-Sound, der Bonus steht auf der Game-Over-Tafel
+  if (!last) { SFX.drain(); musDrain(); say(ebInfo || 'BONUS 0', 2.4, false); }   // letzte Kugel: nur der Game-Over-Sound, der Bonus steht auf der Game-Over-Tafel
   S.goBonus = last ? ebInfo : '';
   S.duel = null; S.fuse = 0; S.aim = null; S.qd = null; S.nug = []; if (S.storm) { S.storm = null; S.stormNext = S.time + 60; } S.wind = 0;
   S.mode = null; S.hurry = null; S.krakenMB = false; S.novaMB = false; S.stageMB = false; if (T6 && S.ruinMB) cityRebuild(); S.multiball = false; S.wizard = false; S.superLit = false; S.endBonus = 0; S.mult = 1;
@@ -3553,7 +3777,7 @@ async function cloudInit() {
   } catch (e) { webInit(); }
 }
 try { const st = JSON.parse(localStorage.getItem(KEY + '-stats') || 'null'); if (st && typeof st.games === 'number') LIFE = Object.assign(emptyLife(), st); } catch (e) {}
-function stat(k, n = 1) { if (!S.over) G[k] += n; }
+function stat(k, n = 1) { if (!S.over) G[k] += n; if (k === 'jackpots' || k === 'supers') musJackpot(); }
 // ---------- Erfolge ----------
 const ACHS = [
   ['mb1', 'Erster Multiball', 'Starte einen Multiball', () => G.multiballs >= 1],
@@ -6299,6 +6523,9 @@ function buildJaguar() {
   const gem = new THREE.Mesh(new THREE.OctahedronGeometry(.08), idolEye); gem.position.set(0, .33, .27); fig.add(gem);
   const haloTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,240,170,1)'); gr.addColorStop(.3, 'rgba(255,200,80,.5)'); gr.addColorStop(1, 'rgba(255,160,40,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
   const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex, transparent: true, opacity: .55, depthWrite: false, blending: THREE.AdditiveBlending })); halo.position.y = .65; halo.scale.setScalar(1.9); idol.add(halo);
+  const beamTex = (() => { const c = document.createElement('canvas'); c.width = 4; c.height = 128; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, 'rgba(255,230,150,0)'); gr.addColorStop(.6, 'rgba(255,220,130,.55)'); gr.addColorStop(1, 'rgba(255,250,210,1)'); g.fillStyle = gr; g.fillRect(0, 0, 4, 128); return new THREE.CanvasTexture(c); })();
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(.16, .42, 7, 24, 1, true), new THREE.MeshBasicMaterial({ map: beamTex, color: 0xffe0a0, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }));
+  beam.position.y = 4.1; beam.visible = false; idol.add(beam);   // Lichtstrahl beim Idol-Jackpot
   // Schlange: Körper aus Kugeln, Kopf mit Augen und Zunge
   const snMat = new THREE.MeshStandardMaterial({ color: 0x3a9a2a, roughness: .45, metalness: .1, emissive: 0x1a4a10, emissiveIntensity: .3 });
   const snBand = new THREE.MeshStandardMaterial({ color: 0xffd23f, roughness: .5, emissive: 0x403000, emissiveIntensity: .3 });
@@ -6370,7 +6597,7 @@ function buildJaguar() {
     const c2 = new THREE.Mesh(new THREE.ConeGeometry(.08, .28, 8), coreMat); c2.position.y = .14; fl.add(c2); flames.push(fl);
   }
   for (const fl of tFlames) { const o = new THREE.Mesh(new THREE.ConeGeometry(.15, .5, 10), flameMat); o.position.y = .25; fl.add(o); const c2 = new THREE.Mesh(new THREE.ConeGeometry(.08, .28, 8), coreMat); c2.position.y = .14; fl.add(c2); flames.push(fl); }
-  jag3 = { gateM, spillM, gateArrows, snake, snHead, snMat, snDir: 1, idol, fig, doorMat, idolEye, waterTex, waterMat, foam, poolMat, stoneHead, headEye, jaw: 0, flies, fpos, fbase, fmat, flames, halo, water2Tex, water2Mat, spray, spPos, spBase, spGeo, riverTex, glitTex, glitMat, eyeGlow, mushM, ferns, jFlowers, wv, RH };
+  jag3 = { gateM, spillM, gateArrows, snake, snHead, snMat, snDir: 1, idol, fig, beam, doorMat, idolEye, waterTex, waterMat, foam, poolMat, stoneHead, headEye, jaw: 0, flies, fpos, fbase, fmat, flames, halo, water2Tex, water2Mat, spray, spPos, spBase, spGeo, riverTex, glitTex, glitMat, eyeGlow, mushM, ferns, jFlowers, wv, RH };
   jag3.recolor = () => { const L = LV(); idolEye.emissive.set(L.accent); fmat.color.set(L.accent).lerp(new THREE.Color(0xd8ff6a), .6); };
 }
 // Große Figur oben: goldener Jaguar-Kopf, im Finale fliegt er über den Tisch
@@ -6402,16 +6629,19 @@ function syncJaguar(dt) {
   const [sx, sz] = P(SHIELD.cx, SHIELD.y), dir = SHIELD.vx >= 0 ? 1 : -1, len = (SHIELD.half * 2 + 12) / 20, n = jag3.snake.length;
   jag3.snDir += (dir - jag3.snDir) * Math.min(1, dt * 5);
   const sp = 6 + SHIELD.flash * 10;
-  jag3.snake.forEach((m, k) => { const u = (k + 1) / n, sc = 1 - u * .55; m.position.set(sx + jag3.snDir * (len / 2 - u * len), .19 * sc, sz + Math.sin(t * sp - u * 7) * .15); m.scale.setScalar(sc); });
-  jag3.snHead.position.set(sx + jag3.snDir * (len / 2 + .12), .2, sz + Math.sin(t * sp) * .15);
-  jag3.snHead.rotation.y = jag3.snDir > 0 ? Math.sin(t * sp) * .3 : Math.PI + Math.sin(t * sp) * .3;
+  JAG.sn = Math.max(0, JAG.sn - dt * .8); const rr = Math.sin(Math.min(1, (1 - JAG.sn) * 4) * Math.PI / 2) * Math.min(1, JAG.sn * 2.5);   // aufrichten, kurz halten, wieder ablegen
+  jag3.snake.forEach((m, k) => { const u = (k + 1) / n, sc = 1 - u * .55; m.position.set(sx + jag3.snDir * (len / 2 - u * len - rr * .12 * Math.max(0, 1 - u * 3)), .19 * sc + rr * .5 * Math.pow(Math.max(0, 1 - u * 3), 1.5), sz + Math.sin(t * sp - u * 7) * .15); m.scale.setScalar(sc); });
+  jag3.snHead.position.set(sx + jag3.snDir * (len / 2 + .12 - rr * .14), .2 + rr * .62, sz + Math.sin(t * sp) * .15 * (1 - rr * .7));
+  jag3.snHead.rotation.y = jag3.snDir > 0 ? Math.sin(t * sp) * .3 : Math.PI + Math.sin(t * sp) * .3; jag3.snHead.rotation.z = rr * .55;
   jag3.snHead.userData.tongue.visible = Math.sin(t * 9) > .3 || SHIELD.flash > .2;
   jag3.snMat.emissiveIntensity = .3 + SHIELD.flash * 2.5;
   // Idol
   KERN.flash = Math.max(0, KERN.flash - dt * 3);
   const dbl = S.time < (S.idolLit || 0);
   jag3.idolEye.emissiveIntensity = 1.6 + KERN.flash * 5 + (dbl ? blink * 2.5 : 0) + (S.novaMB ? 1 : 0);
-  jag3.fig.rotation.y = Math.sin(t * 1.2) * .18 + KERN.flash * Math.sin(t * 45) * .25; jag3.fig.position.y = KERN.flash * .12; jag3.doorMat.emissiveIntensity = .6 + KERN.flash * 4 + (dbl ? blink * 1.5 : 0);
+  KERN.spin = Math.max(0, (KERN.spin || 0) - dt); const sp2 = KERN.spin > 0 ? 1 - KERN.spin / 1.8 : 0, ease = sp2 < .5 ? 2 * sp2 * sp2 : 1 - Math.pow(-2 * sp2 + 2, 2) / 2, lift = Math.sin(sp2 * Math.PI);
+  jag3.fig.rotation.y = Math.sin(t * 1.2) * .18 + KERN.flash * Math.sin(t * 45) * .25 + ease * Math.PI * 4; jag3.fig.position.y = KERN.flash * .12 + lift * .3;
+  jag3.beam.visible = KERN.spin > 0; if (KERN.spin > 0) { jag3.beam.material.opacity = Math.min(1, lift * 1.6) * (.75 + .25 * Math.sin(t * 30)); jag3.beam.scale.set(.7 + lift * .6, Math.min(1, sp2 * 5), .7 + lift * .6); jag3.beam.position.y = .4 + 3.5 * Math.min(1, sp2 * 5); jag3.beam.rotation.y = t * 3; } jag3.doorMat.emissiveIntensity = .6 + KERN.flash * 4 + (dbl ? blink * 1.5 : 0);
   jagGold.emissiveIntensity = .4 + KERN.flash * 1.6 + (S.novaMB ? .5 + .4 * Math.sin(t * 8) : 0);
   // Wasserfall
   jag3.waterTex.offset.y = (jag3.waterTex.offset.y + dt * (1.4 + JAG.fall * 2)) % 1;

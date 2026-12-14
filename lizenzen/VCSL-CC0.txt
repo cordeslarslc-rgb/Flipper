@@ -1,6 +1,15 @@
-Musik des Tisches "Jaguar" (musik/dschungel.mp3):
-Einzelne Instrumenten-Aufnahmen (Marimba, Schlitztrommel, Conga, Bongos, Shaker,
-Rahmentrommel, Okarina, Kalimba) aus der Versilian Community Sample Library (VCSL),
+Musik und Effekt-Geräusche aus echten Instrumenten-Aufnahmen (Ordner musik/):
+  dschungel.mp3     (Jaguar)       Marimba, Schlitztrommel, Conga, Bongos, Shaker, Rahmentrommel, Okarina, Kalimba
+  nachtfalter.mp3   (Nachtfalter)  Klavier, Vibraphon, Schlagzeug, Klatschen
+  tiefsee.mp3       (Tiefsee)      Flügel, gestrichenes Vibraphon, Ocean Drum, Windspiel, Klanghölzer, Bass-Trommel
+  buehnenbrand.mp3  (Bühnenbrand)  Schlagzeug mit Becken und Tom
+  goldrausch.mp3    (Goldrausch)   Strumstick, Mundharmonika, Cajon, Holzblock, Shaker, Kuhglocke
+  monsterstadt.mp3  (Monsterstadt) FM-Klavier und Clavisynth (Yamaha TX81Z), Schlagzeug, Pauke, Amboss
+  wildfang.mp3      (Wildfang)     Harfe, Blockflöte, Glockenspiel, Rahmentrommel, Tamburin, Shaker, Klatschen
+  piratenbucht.mp3  (Piratenbucht) Klavier, Mundharmonika, gestrichenes Psalterium, Tamburin, Klatschen, Handglocke
+  effekte.mp3       (alle Tische)  Holzblock, Tom, Bass-Trommel, Klanghölzer, Snare, Agogo
+Alle Aufnahmen stammen aus der Versilian Community Sample Library (VCSL),
 https://github.com/sgossner/VCSL
 Lizenz: Creative Commons CC0 1.0 Universal (gemeinfrei, keine Bedingungen).
-Die Aufnahmen wurden gekürzt, in der Lautstärke angeglichen und zu einer Datei zusammengefügt.
+Die Aufnahmen wurden gekürzt, in der Lautstärke angeglichen und je Tisch zu einer Datei zusammengefügt.
+Die Stücke selbst (Melodien, Akkorde, Rhythmen) entstehen im Spiel.
