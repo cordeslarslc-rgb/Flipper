@@ -1797,8 +1797,7 @@ function jungleStep2(t, step, style) {
   if (rest && s16 % 4 === 2 && Math.random() < .35) jgKal(JG_PENTA[Math.floor(Math.random() * JG_PENTA.length)] + 12, t, .1);
 }
 // ---------- Echte Instrumente (VCSL-Aufnahmen, CC0) für alle Tische: eine Datei pro Tisch, wird erst beim ersten Ton geladen ----------
-// Bis die Datei da ist, spielt das alte, erzeugte Stück. Jeder Tisch hat einen Song in Teilen (Intro, Strophe, Refrain, Ruhe, Solo, Finale).
-// Die Melodien entstehen aus einem festen Motiv pro Tisch (immer gleich, damit man sie wiedererkennt); Verzierungen und Solo wechseln bei jedem Durchlauf.
+// Bis die Datei da ist, spielt das alte, erzeugte Stück. Jeder Tisch hat ein eigenes Stück (Taktart, Form, Melodien, Groove), Verzierungen wechseln pro Durchlauf.
 const SM = { def: null, buf: null, busy: false, seg: {}, pass: -1, v: {}, mel: null };
 function smLoad() {
   if (!SM.def || SM.busy || !ac) return; SM.busy = true;
@@ -1834,92 +1833,41 @@ function smChord(name) {
   const tri = [0, m[3] ? 3 : 4, 7].map(x => { let n = 60 + (pc + x) % 12; if (n >= 69) n -= 12; if (n < 57) n += 12; return n; }).sort((a, b) => a - b);
   return { root: 36 + (pc + 12 - 0) % 12, tri, pcs: [0, m[3] ? 3 : 4, 7].map(x => (pc + x) % 12) };
 }
-function smRng(seed) { return () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-const SM_RH = [[[0, 4], [4, 2], [6, 2], [8, 4], [12, 4]], [[0, 6], [6, 2], [8, 8]], [[0, 2], [2, 2], [4, 4], [8, 2], [10, 2], [12, 4]], [[0, 3], [3, 3], [6, 2], [8, 6], [14, 2]],
-  [[0, 4], [4, 4], [8, 4], [12, 4]], [[0, 8], [8, 4], [12, 2], [14, 2]], [[2, 2], [4, 4], [8, 2], [10, 6]], [[0, 2], [2, 4], [6, 2], [8, 8]], [[0, 6], [6, 6], [12, 4]]];
-// Melodie für einen Teil: Motiv (2 Takte) – Wiederholung – Abwandlung – Schluss auf dem Grundton
-function smMelody(def, chords, center, seed) {
-  const R = smRng(seed), sc = def.scale.map(x => (x + def.key) % 12), inSc = n => sc.includes(((n % 12) + 12) % 12);
-  const scaleStep = (n, k) => { let x = n; const d = k > 0 ? 1 : -1; for (let i = 0; i < Math.abs(k); i++) { x += d; while (!inSc(x)) x += d; } return x; };
-  const mkMotif = () => ({ rh: SM_RH[Math.floor(R() * SM_RH.length)], cont: [...Array(8)].map(() => [-2, -1, -1, 1, 1, 2, 0, -3, 3][Math.floor(R() * 9)]), st: Math.floor(R() * 3) });
-  const render = (mo, cn, cad) => {
-    const C = smChord(cn), rh = cad ? [[0, 4], [4, 4], [8, 8]] : mo.rh, out = []; let n = C.tri[mo.st] + 12; while (n - center > 6) n -= 12; while (center - n > 6) n += 12;
-    rh.forEach(([s, l], i) => {
-      if (i) { n = scaleStep(n, mo.cont[i]); if (n > center + 9 || n < center - 8) n = scaleStep(n, -2 * mo.cont[i]); }
-      if (s % 8 === 0 && !C.pcs.includes(((n % 12) + 12) % 12)) { let best = n; for (let d = 1; d < 3; d++) { if (C.pcs.includes((((n + d) % 12) + 12) % 12)) { best = n + d; break; } if (C.pcs.includes((((n - d) % 12) + 12) % 12)) { best = n - d; break; } } n = best; }
-      if (cad && i === rh.length - 1) { n = C.tri[0] + 12; while (n - center > 6) n -= 12; while (center - n > 6) n += 12; }
-      out.push([s, n, l]);
-    });
-    return out;
-  };
-  const m1 = mkMotif(), m2 = mkMotif(), m3 = mkMotif(), m4 = mkMotif(), plan = [m1, m2, m1, m3, m1, m2, m4, null];
-  return chords.map((cn, i) => render(plan[i % 8] || m4, cn, plan[i % 8] === null));
-}
-// Song-Aufbau (gleich für alle Tische)
+// Noten aus Text: "A4:4 r:2 C5" = Ton A4 vier Sechzehntel, Pause, C5 (ohne Länge: ein Achtel); Takte mit | getrennt
+const smMidi = x => { const m = x.match(/^([A-G])(#|b)?(\d)$/); return 12 * (+m[3] + 1) + SM_PC[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0); };
+function smParse(str) { return str.split('|').map(bar => { let s = 0; const out = []; for (const tok of bar.trim().split(/\s+/)) { const [p, l] = tok.split(':'), L = +(l || 2); if (p !== 'r') out.push([s, smMidi(p), L]); s += L; } return out; }); }
+// Jeder Tisch hat sein eigenes Stück: eigene Taktart, eigene Form, eigene Melodien, eigener Groove (siehe SM.def.play)
 function smSong(def) {
-  const S2 = def.sec, song = [
-    { n: 'intro', ch: S2.verse, mel: null }, { n: 'strophe', ch: S2.verse, mel: 'A' }, { n: 'refrain', ch: S2.chorus, mel: 'B' },
-    { n: 'ruhe', ch: S2.ruhe, mel: null }, { n: 'solo', ch: S2.bridge, mel: null }, { n: 'finale', ch: S2.chorus, mel: 'B' }];
-  SM.song = song; SM.len = song.reduce((a, s) => a + s.ch.length, 0);
-  SM.mel = { A: smMelody(def, S2.verse, def.lead.c, def.seed), B: smMelody(def, S2.chorus, def.lead.c + 3, def.seed * 7 + 3) };
-  SM.scale = def.scale.map(x => (x + def.key) % 12);
+  SM.spb = def.spb || 16; SM.song = def.form.map(f => Object.assign({}, f, { ch: f.ch.split(' ') }));
+  SM.len = SM.song.reduce((a, s) => a + s.ch.length, 0); SM.mel = {}; for (const k in def.mel) SM.mel[k] = smParse(def.mel[k]);
 }
 function smWhere(step) {
-  let b = Math.floor(step / 16) % SM.len; const pass = Math.floor(step / 16 / SM.len);
-  for (let i = 0; i < SM.song.length; i++) { const L = SM.song[i].ch.length; if (b < L) return { sec: SM.song[i], si: i, bar: b, last: b === L - 1, pass }; b -= L; }
-}
-function smNewPass() {
-  const pent = []; for (let n = SM.def.lead.c - 7; n <= SM.def.lead.c + 10; n++) if (SM.scale.includes(n % 12) && [0, 2, 4, 7, 9].includes(((n - SM.def.key - (SM.def.minor ? 3 : 0)) % 12 + 24) % 12)) pent.push(n);
-  SM.v.pent = pent; SM.v.orn = .12 + Math.random() * .25; SM.v.grv = Math.floor(Math.random() * SM.def.groove.length);
-  SM.v.solo = [...Array(8)].map(() => { const r = [], rh = [[0, 3, 6, 8, 11, 14], [0, 2, 4, 8, 10, 12, 14], [0, 4, 6, 10, 12], [0, 1, 2, 4, 8, 9, 10, 12], [0, 6, 8, 12, 14]][Math.floor(Math.random() * 5)]; let k = 2 + Math.floor(Math.random() * Math.max(1, pent.length - 4));
-    for (const s of rh) { k = Math.max(0, Math.min(pent.length - 1, k + Math.floor(Math.random() * 5) - 2)); r.push([s, pent[k]]); } return r; });
-}
-const smHit = (pat, s16) => { const c = pat && pat[s16]; return c === 'x' ? 1 : c === 'o' ? .55 : 0; };
-function smComp(D, C, t, s16, W, d16, vol, up) {
-  const c = D.comp, tri = C.tri.map(n => n + c.o + up);
-  if (c.mode === 'arp') { if (s16 % 2 === 0) { const arp = [0, 1, 2, 1, 0, 2, 1, 2]; smNote(c.i, tri[arp[(s16 / 2 + W.bar) % 8]] + ((s16 / 2) % 4 === 3 ? 12 : 0), t, vol * c.v, 0, s16 % 4 ? .3 : -.3); } }
-  else if (c.mode === 'pad') { if (s16 === 0) tri.forEach((n, j) => smNote(c.i, n, t + j * .01, vol * c.v * .7, d16 * 16 * .98, (j - 1) * .35)); }
-  else if (c.steps.includes(s16)) tri.forEach((n, j) => smNote(c.i, n, t + (c.mode === 'strum' ? j * .014 : 0), vol * c.v * (s16 === c.steps[0] ? 1 : .8), c.len ? c.len * d16 : 0, (j - 1) * .3));
+  let b = Math.floor(step / SM.spb) % SM.len; const pass = Math.floor(step / SM.spb / SM.len);
+  for (let i = 0; i < SM.song.length; i++) {
+    const sec = SM.song[i], L = sec.ch.length; if (b >= L) { b -= L; continue; }
+    const C0 = smChord(sec.ch[b]), tr = sec.tr || 0, C = tr ? { root: C0.root + tr, tri: C0.tri.map(n => n + tr), pcs: C0.pcs.map(p => (p + tr) % 12) } : C0;
+    return { sec, n: sec.n, si: i, bar: b, last: b === L - 1, pass, s: step % SM.spb, C, tr, mel: sec.mel ? SM.mel[sec.mel][b % SM.mel[sec.mel].length] : null };
+  }
 }
 function smStep(t, step, style) {
-  const D = SM.def, W = smWhere(step), s16 = step % 16;
-  if (W.pass !== SM.pass || (W.si === 0 && W.bar === 0 && s16 === 0)) { SM.pass = W.pass; smNewPass(); }
-  const sec = W.sec, C = smChord(sec.ch[W.bar]), d16 = 60 / BPM[style] / 4, tt = t + (s16 % 2 ? d16 * (D.swing || 0) : 0);
-  const drive = style === 'multi' || style === 'wizard', up = style === 'wizard' ? 12 : 0, rest = sec.n === 'ruhe', intro = sec.n === 'intro', solo = sec.n === 'solo';
-  const mel = sec.mel && SM.mel[sec.mel][W.bar], lead = (D.leadBy && D.leadBy[sec.n]) || D.lead.i;
-  const K = (k, v, at = tt) => { const e = D.kit.drums[k]; if (e) smDrum(e[0], at, e[1] * v, e[2] || 0, e[3] || 1); };
-  if (D.extra) D.extra(t, W, s16, style, d16, K);
-  if (style === 'calm') {   // ruhig: Begleitung, Bass, ab und zu die Melodie, kaum Schlagzeug
-    if (s16 % 4 === 0) { const arp = [0, 1, 2, 1]; smNote(D.comp.i, C.tri[arp[s16 / 4]] + D.comp.o, t, .7 * D.comp.v * (D.calmV || 1), D.comp.mode === 'pad' ? d16 * 6 : 0, s16 % 8 ? .3 : -.3); }
-    if (s16 === 0) smNote(D.bass.i, C.root + D.bass.o, t, D.bass.v * .7);
-    if (mel && W.bar % 2) for (const [s, n, l] of mel) if (s === s16) smNote(lead, n + D.lead.o, t, D.lead.v * .55, l * d16 * .95, .1);
-    if (D.spark && s16 % 8 === 4 && Math.random() < .2) smNote(D.spark.i, C.tri[Math.floor(Math.random() * 3)] + D.spark.o, t, D.spark.v * .6, 0, -.3);
-    if (D.calmKick && s16 === 0 && W.bar % 2 === 0) K('kick', .4, t);
+  const D = SM.def, W = smWhere(step), s = W.s;
+  if (W.pass !== SM.pass || (W.si === 0 && W.bar === 0 && s === 0)) { SM.pass = W.pass; SM.v = { orn: .1 + Math.random() * .2, r: Math.random() }; }
+  const d16 = 60 / BPM[style] / 4, sw = s % 2 ? d16 * (D.swing || 0) : 0;
+  const K = (k, v = 1, at = t + sw, rate = 1) => { const e = D.kit.drums[k]; if (e) smDrum(e[0], at, e[1] * v, e[2] || 0, rate); };
+  const P = pats => { for (const k in pats) { const c = pats[k] && pats[k][s]; if (c === 'x') K(k, 1); else if (c === 'o') K(k, .55); } };
+  const M = (i, o, v, sus, pan = .1) => { if (W.mel) for (const [s0, n, l] of W.mel) if (s0 === s) smNote(i, n + o + W.tr, t, v, sus ? l * d16 * .95 : 0, pan); };
+  if (style === 'calm') {   // ruhig (Menü, Spielende): nur Bass, gebrochene Akkorde und ab und zu die Melodie
+    const c = D.calm, q = c.q || 4;
+    if (s % q === 0) smNote(c.comp, W.C.tri[(s / q + W.bar) % 3] + (c.co || 0), t, c.cv || .14, 0, s % (2 * q) ? .3 : -.3);
+    if (s === 0) smNote(c.bass, W.C.root + (c.bo || 12), t, c.bv || .3);
+    if (W.bar % 2) M(c.lead, c.lo || 0, c.lv || .12, c.lsus);
     return;
   }
-  // Schlagzeug: Grundmuster (wechselt pro Durchlauf), mehr Druck im Multiball, sparsam im Intro und im ruhigen Teil
-  const full = !(intro && W.bar < 4) && !rest;
-  const grv = D.groove[(SM.v.grv + (sec.n === 'refrain' || sec.n === 'finale' ? 1 : 0)) % D.groove.length];
-  const pats = rest ? D.rest : full ? Object.assign({}, grv, drive ? D.drive : null, style === 'hurry' ? D.hurry : null) : D.intro;
-  if (!(W.last && s16 >= 12 && !rest)) for (const k in pats) { const h = smHit(pats[k], s16); if (h) K(k, h); }
-  else D.fill.forEach((k, j) => { if (j === s16 - 12) K(k, .9 + j * .05); });   // Wirbel am Ende eines Teils
-  if (s16 === 0 && W.bar === 0 && W.si > 0 && D.kit.drums.crash) K('crash', 1, t);
-  // Bass
-  for (const [s, iv, v] of D.bass.pat) if (s === s16 && !(rest && s)) smNote(D.bass.i, C.root + D.bass.o + iv, t, D.bass.v * v * (rest ? .8 : 1), D.bass.len ? D.bass.len * d16 : 0);
-  // Begleitung
-  smComp(D, C, D.comp.mode === 'arp' ? tt : t, s16, W, d16, rest ? .7 : 1, up);
-  // Melodie (Verzierung: kleiner Vorschlag), im Multiball/Finale gedoppelt
-  if (mel) for (const [s, n, l] of mel) if (s === s16) {
-    if (Math.random() < SM.v.orn && s16 > 0 && D.orn) smNote(D.orn, n + D.lead.o + 2, t - d16 * .5, D.lead.v * .35, 0, .25);
-    smNote(lead, n + D.lead.o + (D.lead.sus ? 0 : up), t, D.lead.v * (drive ? 1.15 : 1), D.lead.sus ? l * d16 * .95 : 0, .12);
-    if ((drive || sec.n === 'finale') && D.dbl) smNote(D.dbl.i, n + D.dbl.o + up, t, D.dbl.v, D.dbl.sus ? l * d16 * .9 : 0, -.2);
-  }
-  if (solo) for (const [s, n] of SM.v.solo[W.bar]) if (s === s16) smNote(D.solo.i, n + D.solo.o + up, tt, D.solo.v, D.solo.sus ? d16 * 2.5 : 0, .15);
-  if (D.spark && (rest || (!mel && !solo)) && s16 % 4 === 2 && Math.random() < (rest ? .35 : .15)) smNote(D.spark.i, SM.v.pent[Math.floor(Math.random() * SM.v.pent.length)] + D.spark.o - 12, t, D.spark.v, 0, -.3);
+  D.play(t, W, style, { d16, sw, K, P, M, drive: style === 'multi' || style === 'wizard', hurry: style === 'hurry' });
 }
 // Aktueller Akkord (für den Jackpot-Lauf), auch für die erzeugten Stücke
 function musChordNow(step) {
-  if (SM.buf && SM.song) return smChord(SM.song[smWhere(step).si].ch[smWhere(step).bar]).tri;
+  if (SM.buf && SM.song) return smWhere(step).C.tri;
   if (T3 && JGS.buf) { const W = jgWhere(step); return JC[W.sec.ch[W.bar]][1]; }
   return CHORDS[Math.floor(step / 16) % 4][1];
 }
@@ -1959,50 +1907,121 @@ const KIT_GOLDRAUSCH = {"off":{"str38":[0,1.6],"str42":[1.85,1.6],"str45":[3.7,1
 const KIT_MONSTERSTADT = {"off":{"fm36":[0,1.8],"fm40":[2.05,1.8],"fm44":[4.1,1.8],"fm48":[6.15,1.8],"fm52":[8.2,1.8],"fm56":[10.25,1.8],"fm60":[12.3,1.8],"fm64":[14.35,1.8],"fm68":[16.4,1.8],"fm72":[18.45,1.8],"fm76":[20.5,1.8],"fm80":[22.55,1.8],"fm84":[24.6,1.8],"clav36":[26.65,1.2],"clav40":[28.1,1.2],"clav44":[29.55,1.2],"clav48":[31.0,1.2],"clav52":[32.45,1.2],"clav56":[33.9,1.2],"clav60":[35.35,1.2],"clav64":[36.8,1.2],"clav68":[38.25,1.2],"clav72":[39.7,1.2],"clav76":[41.15,1.2],"clav80":[42.6,1.2],"clav84":[44.05,1.2],"kick":[45.5,0.5],"snare":[46.25,0.4],"hat":[46.9,0.2],"timp":[47.35,1.8],"anvil":[49.4,0.6]},"inst":{"fm":[[36.01,"fm36"],[39.97,"fm40"],[43.99,"fm44"],[47.97,"fm48"],[52.0,"fm52"],[55.99,"fm56"],[59.99,"fm60"],[64.0,"fm64"],[67.99,"fm68"],[71.99,"fm72"],[76.0,"fm76"],[79.99,"fm80"],[83.99,"fm84"]],"clav":[[60.04,"clav36"],[64.04,"clav40"],[68.02,"clav44"],[72.02,"clav48"],[76.02,"clav52"],[80.01,"clav56"],[84.01,"clav60"],[88.02,"clav64"],[92.01,"clav68"],[96.01,"clav72"],[100.01,"clav76"],[104.01,"clav80"],[108.01,"clav84"]]},"drums":{"kick":["kick",0.5,0],"snare":["snare",0.32,0],"hat":["hat",0.13,0.25],"timp":["timp",0.45,0],"anvil":["anvil",0.18,0]}};
 const KIT_WILDFANG = {"off":{"harp38":[0,2.0],"harp42":[2.25,2.0],"harp46":[4.5,2.0],"harp50":[6.75,2.0],"harp54":[9.0,2.0],"harp58":[11.25,2.0],"harp62":[13.5,2.0],"harp66":[15.75,2.0],"harp70":[18.0,2.0],"harp74":[20.25,2.0],"harp78":[22.5,2.0],"rec60":[24.75,2.0],"rec64":[27.0,2.0],"rec68":[29.25,2.0],"rec72":[31.5,2.0],"rec76":[33.75,2.0],"rec79":[36.0,2.0],"rec82":[38.25,2.0],"glock67":[40.5,1.2],"glock72":[41.95,1.2],"glock79":[43.4,1.2],"glock84":[44.85,1.2],"glock91":[46.3,1.2],"glock96":[47.75,1.2],"boom":[49.2,1.0],"tamb":[50.45,0.45],"shk":[51.15,0.25],"clap":[51.65,0.4]},"inst":{"harp":[[50.01,"harp38"],[54.03,"harp42"],[58.01,"harp46"],[62.0,"harp50"],[66.02,"harp54"],[70.01,"harp58"],[73.97,"harp62"],[78.01,"harp66"],[81.99,"harp70"],[86.01,"harp74"],[90.0,"harp78"]],"rec":[[71.98,"rec60"],[76.06,"rec64"],[80.02,"rec68"],[84.01,"rec72"],[88.01,"rec76"],[91.06,"rec79"],[94.11,"rec82"]],"glock":[[79.08,"glock67"],[84.12,"glock72"],[91.12,"glock79"],[96.15,"glock84"],[103.16,"glock91"],[108.24,"glock96"]]},"drums":{"boom":["boom",0.45,0],"tamb":["tamb",0.18,-0.25],"shk":["shk",0.11,-0.4],"clap":["clap",0.24,0.1]}};
 const KIT_PIRATENBUCHT = {"off":{"pno31":[0,1.8],"pno37":[2.05,1.8],"pno43":[4.1,1.8],"pno49":[6.15,1.8],"pno55":[8.2,1.8],"pno61":[10.25,1.8],"pno67":[12.3,1.8],"pno73":[14.35,1.8],"pno79":[16.4,1.8],"acc52":[18.45,2.2],"acc60":[20.9,2.2],"acc64":[23.35,2.2],"acc72":[25.8,2.2],"acc76":[28.25,2.2],"acc84":[30.7,2.2],"fid58":[33.15,2.2],"fid62":[35.6,2.2],"fid66":[38.05,2.2],"fid70":[40.5,2.2],"fid74":[42.95,2.2],"fid78":[45.4,2.2],"kick":[47.85,0.5],"tamb":[48.6,0.45],"clap":[49.3,0.4],"bell":[49.95,1.5]},"inst":{"pno":[[42.9,"pno31"],[49.04,"pno37"],[54.98,"pno43"],[60.99,"pno49"],[67.01,"pno55"],[73.05,"pno61"],[79.04,"pno67"],[85.11,"pno73"],[91.1,"pno79"]],"acc":[[63.96,"acc52"],[72.01,"acc60"],[76.02,"acc64"],[84.01,"acc72"],[87.98,"acc76"],[96.0,"acc84"]],"fid":[[70.0,"fid58"],[73.93,"fid62"],[78.01,"fid66"],[82.0,"fid70"],[86.0,"fid74"],[90.0,"fid78"]]},"drums":{"kick":["kick",0.5,0],"tamb":["tamb",0.18,-0.25],"clap":["clap",0.24,0.1],"bell":["bell",0.25,0]}};
-// Tisch-Songs: Tonart, Akkorde je Teil, wer was spielt, Schlagzeug-Muster (x laut, o leise)
-const MIN = [0, 2, 3, 5, 7, 8, 10], MAJ = [0, 2, 4, 5, 7, 9, 11];
-SM.def = T8 ? { file: 'piratenbucht', gain: 1.5, key: 2, minor: 1, scale: MIN, seed: 808, swing: .18, kit: KIT_PIRATENBUCHT,
-    sec: { verse: ['Dm', 'Dm', 'Gm', 'A', 'Dm', 'F', 'C', 'A'], chorus: ['F', 'C', 'Dm', 'A', 'F', 'C', 'Gm', 'A'], ruhe: ['Dm', 'Gm', 'Dm', 'A'], bridge: ['Gm', 'Dm', 'Gm', 'A', 'Bb', 'F', 'Gm', 'A'] },
-    bass: { i: 'pno', o: 0, v: .42, pat: [[0, 0, 1], [8, 7, .8]] }, comp: { i: 'pno', mode: 'stab', o: 0, v: .2, steps: [4, 12] },
-    lead: { i: 'acc', o: 0, v: .2, c: 74, sus: 1 }, leadBy: { refrain: 'fid', finale: 'fid' }, dbl: { i: 'acc', o: -12, v: .1, sus: 1 }, solo: { i: 'fid', o: 0, v: .2, sus: 1 }, spark: { i: 'pno', o: 12, v: .12 }, orn: 'pno', run: 'pno', runO: 12,
-    groove: [{ kick: 'x.......x.......', tamb: '....x.......x...', clap: '....x.......x...' }, { kick: 'x.....x.x.......', tamb: '..o.x.o...o.x.o.', clap: '....x.......x..o' }],
-    drive: { kick: 'x...x...x...x...', tamb: 'o.o.x.o.o.o.x.o.' }, hurry: { tamb: '..o...o...o...o.' }, rest: { tamb: '....x.......x...' }, intro: { tamb: '....o.......o...' }, fill: ['clap', 'clap', 'kick', 'clap'],
-    extra(t, W, s16) { if (s16 === 0 && W.bar === 0 && (W.si === 0 || W.si === 3)) { smDrum('bell', t, .28, .4); smDrum('bell', t + .45, .22, .4); } } }
-  : T7 ? { file: 'wildfang', key: 7, minor: 0, scale: MAJ, seed: 707, swing: .08, kit: KIT_WILDFANG,
-    sec: { verse: ['G', 'Em', 'C', 'D', 'G', 'Em', 'Am', 'D'], chorus: ['C', 'D', 'G', 'Em', 'C', 'D', 'G', 'G'], ruhe: ['Em', 'C', 'G', 'D'], bridge: ['Am', 'C', 'D', 'D', 'Em', 'C', 'Am', 'D'] },
-    bass: { i: 'harp', o: 12, v: .4, pat: [[0, 0, 1], [6, 7, .55], [10, 0, .6]] }, comp: { i: 'harp', mode: 'arp', o: 0, v: .24 },
-    lead: { i: 'rec', o: 0, v: .17, c: 79, sus: 1 }, dbl: { i: 'glock', o: 12, v: .1 }, solo: { i: 'harp', o: 12, v: .26 }, spark: { i: 'glock', o: 12, v: .12 }, orn: 'harp', run: 'harp', runO: 12,
-    groove: [{ boom: 'x.....x...x.....', tamb: '....x.......x...', shk: 'oxoxoxoxoxoxoxox' }, { boom: 'x..x....x.x.....', tamb: '....x..o....x...', shk: 'oxoxoxoxoxoxoxox', clap: '............x...' }],
-    drive: { clap: '....x.......x...', boom: 'x...x...x...x...' }, hurry: { tamb: '..o...o...o...o.' }, rest: { shk: 'o.o.o.o.o.o.o.o.' }, intro: { shk: 'o.o.o.o.o.o.o.o.' }, fill: ['boom', 'tamb', 'boom', 'clap'] }
-  : T6 ? { file: 'monsterstadt', gain: 1.5, key: 2, minor: 1, scale: MIN, seed: 606, swing: 0, kit: KIT_MONSTERSTADT,
-    sec: { verse: ['Dm', 'Bb', 'Gm', 'A', 'Dm', 'Bb', 'Gm', 'A'], chorus: ['Bb', 'C', 'Am', 'Dm', 'Bb', 'C', 'A', 'A'], ruhe: ['Dm', 'Bb', 'Gm', 'A'], bridge: ['Gm', 'A', 'Dm', 'Bb', 'Gm', 'A', 'Bb', 'A'] },
-    bass: { i: 'fm', o: 0, v: .45, len: 1.7, pat: [[0, 0, 1], [2, 0, .6], [4, 12, .5], [6, 0, .6], [8, 0, .9], [10, 0, .6], [12, 12, .5], [14, 7, .6]] }, comp: { i: 'fm', mode: 'stab', o: 0, v: .16, steps: [0, 6, 10], len: 3 },
-    lead: { i: 'clav', o: 0, v: .2, c: 76 }, dbl: { i: 'fm', o: 12, v: .12 }, solo: { i: 'clav', o: 0, v: .22 }, spark: { i: 'clav', o: 12, v: .1 }, orn: 'clav', run: 'clav', runO: 12, calmKick: 1,
-    groove: [{ kick: 'x.......x.......', snare: '....x.......x...', hat: 'x.x.x.x.x.x.x.x.' }, { kick: 'x.....x.x.......', snare: '....x.......x..o', hat: 'xoxoxoxoxoxoxoxo' }],
-    drive: { kick: 'x...x...x...x...', hat: 'xxxxxxxxxxxxxxxx' }, hurry: { snare: '....x.......x.o.' }, rest: { hat: 'x...x...x...x...' }, intro: { hat: 'x.x.x.x.x.x.x.x.', kick: 'x...............' }, fill: ['snare', 'snare', 'timp', 'anvil'],
-    extra(t, W, s16) { if (s16 === 0 && W.bar % 4 === 0 && (W.sec.n === 'refrain' || W.sec.n === 'finale' || W.sec.n === 'intro')) smDrum('timp', t, .5, 0); } }
-  : T5 ? { file: 'goldrausch', gain: 1.75, key: 9, minor: 1, scale: MIN, seed: 505, swing: .16, kit: KIT_GOLDRAUSCH,
-    sec: { verse: ['Am', 'G', 'F', 'E', 'Am', 'G', 'F', 'E'], chorus: ['C', 'G', 'Am', 'E', 'C', 'G', 'F', 'E'], ruhe: ['Am', 'F', 'Am', 'E'], bridge: ['Dm', 'Am', 'Dm', 'E', 'F', 'C', 'Dm', 'E'] },
-    bass: { i: 'str', o: 12, v: .4, pat: [[0, 0, 1], [8, 7, .8]] }, comp: { i: 'str', mode: 'strum', o: 0, v: .2, steps: [4, 10, 12] },
-    lead: { i: 'harm', o: 0, v: .16, c: 76, sus: 1 }, dbl: { i: 'str', o: 12, v: .14 }, solo: { i: 'str', o: 12, v: .26 }, spark: { i: 'str', o: 12, v: .12 }, orn: 'str', run: 'str', runO: 12,
-    groove: [{ cajlo: 'x.......x.......', cajhi: '....x.......x...', wood: 'x..x..x.x..x..x.', shk: 'o.o.o.o.o.o.o.o.' }, { cajlo: 'x.....x.x.......', cajhi: '....x.......x.o.', wood: 'x..x..x.x..x..x.', shk: 'oooooooooooooooo' }],
-    drive: { cajlo: 'x...x...x...x...', shk: 'xoxoxoxoxoxoxoxo' }, hurry: { wood: 'x.xx.xx.x.xx.xx.' }, rest: { wood: 'x.......x.......' }, intro: { wood: 'x..x..x.x..x..x.' }, fill: ['cajhi', 'cajhi', 'cajlo', 'bell'],
-    extra(t, W, s16) { if (s16 === 0 && W.bar === 0 && W.si > 0) smDrum('bell', t, .25, -.3); } }
-  : T4 ? { file: 'buehnenbrand', drumsOnly: 1, kit: KIT_BUEHNENBRAND }
-  : T2 ? { file: 'tiefsee', gain: 1.2, key: 2, minor: 1, scale: MIN, seed: 202, swing: 0, kit: KIT_TIEFSEE, calmV: 1.2,
-    sec: { verse: ['Dm', 'C', 'Bb', 'C', 'Dm', 'C', 'Bb', 'A'], chorus: ['Bb', 'F', 'C', 'Dm', 'Bb', 'F', 'Gm', 'A'], ruhe: ['Dm', 'Bb', 'Dm', 'A'], bridge: ['Gm', 'Dm', 'Bb', 'A', 'Gm', 'Dm', 'Bb', 'A'] },
-    bass: { i: 'gp', o: 0, v: .4, pat: [[0, 0, 1], [10, 7, .5]] }, comp: { i: 'pad', mode: 'pad', o: 0, v: .22 },
-    lead: { i: 'gp', o: 0, v: .24, c: 74 }, dbl: { i: 'pad', o: 0, v: .1, sus: 1 }, solo: { i: 'gp', o: 0, v: .22 }, spark: { i: 'gp', o: 24, v: .1 }, orn: 'gp', run: 'gp', runO: 12,
-    groove: [{ kick: 'x.........x.....', rim: '........x.......' }, { kick: 'x.....x.........', rim: '....o...x.......' }],
-    drive: { kick: 'x.......x.......', rim: '....x.......x...' }, hurry: { rim: '..o...o...o...o.' }, rest: {}, intro: {}, fill: ['rim', 'rim', 'kick', 'rim'],
-    extra(t, W, s16) { if (s16 === 0 && W.bar % 2 === 0) smDrum('ocean', t, W.sec.n === 'ruhe' ? .3 : .2, (W.bar % 4 ? .4 : -.4)); if (s16 === 0 && W.bar === 0) smDrum('chime', t, .2, .3); } }
-  : { file: 'nachtfalter', gain: 1.1, key: 9, minor: 1, scale: MIN, seed: 101, swing: .12, kit: KIT_NACHTFALTER,
-    sec: { verse: ['Am', 'F', 'C', 'G', 'Am', 'F', 'C', 'E'], chorus: ['F', 'G', 'Em', 'Am', 'F', 'G', 'E', 'E'], ruhe: ['Am', 'F', 'Am', 'E'], bridge: ['Dm', 'Em', 'F', 'G', 'Dm', 'Em', 'F', 'E'] },
-    bass: { i: 'pno', o: 0, v: .45, pat: [[0, 0, 1], [6, 0, .6], [10, 7, .6]] }, comp: { i: 'pno', mode: 'stab', o: 0, v: .16, steps: [2, 6, 10, 14] },
-    lead: { i: 'vib', o: 0, v: .26, c: 74 }, dbl: { i: 'pno', o: 12, v: .12 }, solo: { i: 'vib', o: 0, v: .26 }, spark: { i: 'vib', o: 12, v: .12 }, orn: 'vib', run: 'vib', runO: 0,
-    groove: [{ kick: 'x.....x...x.....', snare: '....x.......x...', hat: 'x.x.x.x.x.x.x.x.', hato: '..............x.' }, { kick: 'x.......x.x.....', snare: '....x.......x...', hat: 'xoxoxoxoxoxoxoxo', clap: '............x...' }],
-    drive: { kick: 'x...x...x...x...', clap: '....x.......x...' }, hurry: { hato: '......x.......x.' }, rest: { hat: 'o...o...o...o...' }, intro: { hat: 'x.x.x.x.x.x.x.x.' }, fill: ['snare', 'snare', 'snare', 'clap'] };
-if (SM.def.sec) smSong(SM.def);
+// Jeder Tisch hat sein eigenes Stück:
+// Nachtfalter: Disco-Funk (gerade Bass-Trommel, Oktav-Bass, Vibraphon-Melodie, Break, letzter Refrain einen Ganzton höher)
+// Tiefsee: Walzer im Dreivierteltakt (Flügel, gestrichene Klangflächen, Meeresrauschen), Form AABA
+// Goldrausch: Western-Galopp (Holzblock-Hufe, Zupfgitarre, Mundharmonika) mit Duell-Teil aus Stopp-Schlägen
+// Monsterstadt: stampfender Monster-Marsch (chromatisches Bass-Riff, Pauken, Amboss), letzter Refrain einen Halbton höher
+// Wildfang: Jig im Sechsachteltakt (Harfe, Blockflöte, Glockenspiel, Rahmentrommel), Form AABB
+// Piratenbucht: Seemannslied (Saloon-Klavier, Ruf und Antwort zwischen Mundharmonika und Fiedel, Deck-Tanz), Schluss einen Ganzton höher
+// Bühnenbrand behält die Rock-Gitarre und bekommt ein echtes Schlagzeug (in rockStep)
+SM.def = T8 ? { file: 'piratenbucht', gain: 1.5, swing: .12, kit: KIT_PIRATENBUCHT, run: 'pno', runO: 12,
+    form: [{ n: 'intro', ch: 'Dm C A Dm' }, { n: 'strophe', ch: 'Dm C Dm A Dm C A Dm', mel: 'A' }, { n: 'refrain', ch: 'F C Dm A F C A Dm', mel: 'B' }, { n: 'deck', ch: 'Dm Dm A A Dm Dm A Dm' },
+      { n: 'strophe', ch: 'Dm C Dm A Dm C A Dm', mel: 'A' }, { n: 'refrain', ch: 'F C Dm A F C A Dm', mel: 'B' }, { n: 'finale', ch: 'F C Dm A F C A Dm', mel: 'B', tr: 2 }],
+    mel: { A: 'D5:4 A4:2 A4:2 D5:2 E5:2 F5:4|E5:4 C5:2 C5:2 E5:2 F5:2 G5:4|F5:2 E5:2 D5:2 E5:2 F5:4 A5:4|E5:8 r:8|D5:4 A4:2 A4:2 D5:2 E5:2 F5:4|G5:4 E5:2 C5:2 E5:2 G5:2 C6:4|A5:2 G5:2 F5:2 E5:2 C#5:4 E5:4|D5:12 r:4',
+      B: 'C5:2 F5:4 F5:2 F5:2 G5:2 A5:4|G5:2 E5:4 C5:2 C5:2 D5:2 E5:4|F5:4 D5:4 A5:4 F5:4|E5:6 F5:2 E5:4 C#5:4|C5:2 F5:4 F5:2 F5:2 G5:2 A5:4|Bb5:2 A5:2 G5:2 E5:2 C5:4 E5:4|A5:4 G5:2 F5:2 E5:4 C#5:4|D5:8 r:8' },
+    calm: { comp: 'pno', bass: 'pno', lead: 'acc', lsus: 1, lv: .1 },
+    play(t, W, st, X) {
+      const { K, P, M, d16, drive } = X, s = W.s, C = W.C, n = W.n, intro = n === 'intro', deck = n === 'deck', ch = n === 'refrain' || n === 'finale';
+      if (W.last && s >= 12) K(['clap', 'clap', 'kick', 'clap'][s - 12], 1.1);
+      else P(deck ? { kick: 'x...x...x...x...', clap: '....x.......x...' } : Object.assign({ kick: 'x.......x.......', clap: intro ? '' : '....x.......x...', tamb: intro ? '....x.......x...' : 'o.o.x.o.o.o.x.o.' }, drive ? { kick: 'x...x...x...x...' } : null));
+      if (s === 0 && W.bar === 0) { K('bell', 1, t); K('bell', .8, t + d16 * 3); }   // Schiffsglocke zu Beginn jedes Teils
+      if (s === 0) smNote('pno', C.root + 12, t, .4); if (s === 8) smNote('pno', C.root + 19, t, .32);   // Um-pa
+      if (s === 4 || s === 12) C.tri.forEach((x, j) => smNote('pno', x, t, .12, d16 * 2, (j - 1) * .3));
+      if (ch && (s === 0 || s === 8)) C.tri.forEach((x, j) => smNote('acc', x + 12, t, .045, d16 * 7.5, (j - 1) * .4));
+      if (deck && s % 2 === 0 && Math.random() < .65) { const pn = [74, 77, 79, 81, 84, 86]; smNote('fid', pn[Math.floor(Math.random() * pn.length)], t, .16, d16 * 2, .15); }   // Fiedel spielt zum Tanz an Deck
+      if (!deck) { M(ch ? 'fid' : ((W.bar >> 1) % 2 ? 'fid' : 'acc'), 0, .2, true); if (ch || drive) M('acc', -12, .08, true, -.25); }   // Ruf (Mundharmonika) und Antwort (Fiedel)
+    } }
+  : T7 ? { file: 'wildfang', gain: 1.05, spb: 12, kit: KIT_WILDFANG, run: 'harp', runO: 12,
+    form: [{ n: 'intro', ch: 'G C D G' }, { n: 'A', ch: 'G G C D G Em D G', mel: 'A' }, { n: 'A2', ch: 'G G C D G Em D G', mel: 'A' }, { n: 'B', ch: 'C D G Em C D G G', mel: 'B' }, { n: 'B2', ch: 'C D G Em C D G G', mel: 'B' },
+      { n: 'ruhe', ch: 'Em C G D' }, { n: 'A3', ch: 'G G C D G Em D G', mel: 'A' }, { n: 'B3', ch: 'C D G Em C D G G', mel: 'B' }],
+    mel: { A: 'G4 B4 D5 G5 D5 B4|A4 B4 C5 D5 B4 G4|E5 C5 E5 G5 E5 C5|D5 F#5 A5 F#5 D5 A4|G5 F#5 G5 D5 B4 G4|E5 D5 E5 G5 E5 B4|A4 B4 C5 D5 E5 F#5|G5:6 G4:4 r:2',
+      B: 'E5:4 G5:2 E5:4 C5:2|F#5:4 A5:2 F#5:4 D5:2|G5 F#5 E5 D5 B4 G4|E5:4 B4:2 G4:4 B4:2|C5 D5 E5 G5:4 E5|F#5 E5 D5 A5:4 F#5|G5:4 D5 B4 A4 B4|G4:6 r:6' },
+    calm: { q: 6, comp: 'harp', bass: 'harp', lead: 'rec', lo: 12, lsus: 1, lv: .1 },
+    play(t, W, st, X) {
+      const { K, P, M, drive } = X, s = W.s, C = W.C, n = W.n, intro = n === 'intro', ruhe = n === 'ruhe', glk = n === 'A2' || n === 'B2' || n === 'B3' || drive;
+      if (W.last && s >= 6 && !ruhe) { if (s % 2 === 0) K('boom', .8 + s * .03); if (s === 10) K('clap'); }
+      else if (ruhe) P({ shk: 'o.....o.....' });
+      else P(Object.assign({ boom: 'x.....x.....', shk: 'x.o.o.x.o.o.', tamb: n[0] === 'B' ? '......x.....' : '' }, drive ? { boom: 'x..x..x..x..', clap: '......x.....' } : null));
+      if (s === 0) smNote('harp', C.root + 12, t, .4); if (s === 6 && !ruhe) smNote('harp', C.root + 19, t, .3);
+      if (s % 2 === 0 && !(intro && W.bar === 0 && s < 6)) smNote('harp', [C.tri[0], C.tri[1], C.tri[2], C.tri[0] + 12, C.tri[2], C.tri[1]][s / 2], t, ruhe ? .2 : .15, 0, s % 4 ? .3 : -.3);
+      if (!ruhe) { M('rec', 12, drive ? .19 : .16, true); if (glk) M('glock', 24, .085, false, -.3); }
+      if (ruhe && s === 6 && Math.random() < .4) smNote('glock', C.tri[Math.floor(Math.random() * 3)] + 24, t, .08, 0, -.3);
+    } }
+  : T6 ? { file: 'monsterstadt', gain: 1.5, kit: KIT_MONSTERSTADT, run: 'clav', runO: 12,
+    form: [{ n: 'stomp', ch: 'Dm Dm Dm Dm' }, { n: 'strophe', ch: 'Dm Dm Bb A Dm Dm Bb A', mel: 'A' }, { n: 'refrain', ch: 'Gm A Dm Dm Gm A Bb A', mel: 'B' }, { n: 'stomp', ch: 'Dm Dm Dm Dm' },
+      { n: 'strophe', ch: 'Dm Dm Bb A Dm Dm Bb A', mel: 'A' }, { n: 'refrain', ch: 'Gm A Dm Dm Gm A Bb A', mel: 'B' }, { n: 'finale', ch: 'Gm A Dm Dm Gm A Bb A', mel: 'B', tr: 1 }],
+    mel: { A: 'D5:4 r:2 D5:2 F5:4 E5:4|D5:2 C#5:2 D5:4 r:4 A4:4|Bb4:4 r:2 Bb4:2 D5:4 F5:4|E5:8 C#5:8|D5:4 r:2 D5:2 F5:4 E5:4|D5:2 C#5:2 D5:4 r:4 A4:4|F5:4 E5:4 D5:4 Bb4:4|A4:16',
+      B: 'G5:6 F5:2 D5:8|E5:6 F5:2 E5:4 C#5:4|D5:4 F5:4 A5:8|A5:2 G5:2 F5:2 E5:2 D5:8|G5:6 A5:2 Bb5:8|A5:6 G5:2 E5:8|F5:4 D5:4 Bb4:4 D5:4|C#5:8 E5:4 A5:4' },
+    calm: { comp: 'fm', bass: 'fm', lead: 'clav', bo: 0, lv: .1 },
+    play(t, W, st, X) {
+      const { K, P, M, d16, drive } = X, s = W.s, C = W.C, n = W.n, stomp = n === 'stomp', ch = n === 'refrain' || n === 'finale';
+      const R = [0, null, 0, 12, 0, null, 3, 1, 0, null, 0, 12, -2, null, 1, 0][s];   // chromatisches Monster-Riff im Bass
+      if (R !== null) smNote('fm', C.root + R, t, s % 4 === 0 ? .36 : .26, d16 * 1.6);
+      if (stomp) { P({ kick: 'x...x...x...x...', timp: 'x.......x.......', anvil: '............x...' }); if (W.last && s === 14) K('anvil', 1.2); }
+      else if (W.last && s >= 12) K(s === 15 ? 'anvil' : 'snare', .7 + (s - 12) * .12);
+      else P(Object.assign({ kick: 'x.........x.....', snare: '........x.......', hat: 'x.x.x.x.x.x.x.x.' }, drive ? { kick: 'x...x.x...x.x...', snare: '....x.......x...', hat: 'xoxoxoxoxoxoxoxo' } : null));
+      if (ch && s === 0 && W.bar % 2 === 0) K('timp', 1, t);
+      if (ch && (s === 0 || s === 6)) C.tri.forEach((x, j) => smNote('clav', x, t, .06, d16 * 2, (j - 1) * .3));
+      M('clav', 0, drive ? .22 : .2); if (drive || n === 'finale') M('fm', 12, .12, false, -.2);
+    } }
+  : T5 ? { file: 'goldrausch', gain: 1.75, kit: KIT_GOLDRAUSCH, run: 'str', runO: 12,
+    form: [{ n: 'intro', ch: 'Am Am E E' }, { n: 'strophe', ch: 'Am Am G G F F E E', mel: 'A' }, { n: 'refrain', ch: 'Dm Am E Am Dm Am E E', mel: 'B' }, { n: 'duel', ch: 'Am Am E E', mel: 'D' },
+      { n: 'strophe2', ch: 'Am Am G G F F E E', mel: 'A' }, { n: 'refrain', ch: 'Dm Am E Am Dm Am E E', mel: 'B' }],
+    mel: { A: 'A4:4 E5:12|D5:2 C5:2 B4:2 A4:2 E4:8|G4:4 D5:12|C5:2 B4:2 A4:2 G4:2 D4:8|F4:4 C5:8 A4:4|C5:4 D5:4 C5:4 A4:4|G#4:8 B4:8|E5:16',
+      B: 'F5:6 E5:2 D5:8|E5:6 C5:2 A4:8|B4:4 C5:4 D5:4 B4:4|A4:12 r:4|F5:6 G5:2 A5:8|E5:6 C5:2 A4:8|G#4:4 B4:4 E5:4 D5:4|E5:16',
+      D: 'E5:16|A5:16|G#5:8 B5:8|E6:16' },
+    calm: { comp: 'str', bass: 'str', lead: 'harm', lsus: 1, lv: .1 },
+    play(t, W, st, X) {
+      const { K, P, M, drive } = X, s = W.s, C = W.C, n = W.n, intro = n === 'intro';
+      if (n === 'duel') {   // Duell: einzelne Schläge, dazwischen Stille und die lange Mundharmonika
+        if (s === 0) { K('cajlo', 1.2); K('bell', .9); C.tri.forEach((x, j) => smNote('str', x, t + j * .012, .2, 0, (j - 1) * .3)); smNote('str', C.root + 12, t, .4); }
+        if (W.bar % 2 && (s === 10 || s === 12 || s === 14)) K('cajhi', .5 + s * .04);
+        M('harm', 0, .2, true); return;
+      }
+      if (W.last && s >= 12) K(s < 14 ? 'cajhi' : 'cajlo', 1);
+      else P(Object.assign({ wood: 'x.oox.oox.oox.oo', cajlo: intro ? 'x.......' : 'x.......x.......', cajhi: intro ? '' : '....x.......x...' }, drive ? { shk: 'xoxoxoxoxoxoxoxo', cajlo: 'x...x...x...x...' } : null));   // Holzblock = Hufgetrappel
+      if (s === 0 && W.bar === 0 && W.si > 0) K('bell');
+      if (s === 0) smNote('str', C.root + 12, t, .42); if (s === 8) smNote('str', C.root + 19, t, .34);
+      if (!intro && (s === 4 || s === 12 || (drive && s % 4 === 2))) C.tri.forEach((x, j) => smNote('str', x, t + j * .013, s % 4 ? .11 : .15, 0, (j - 1) * .3));
+      M('harm', 0, drive ? .2 : .17, true); if (drive || n === 'strophe2') M('str', 12, .13, false, -.25);
+    } }
+  : T4 ? { file: 'buehnenbrand', kit: KIT_BUEHNENBRAND }
+  : T2 ? { file: 'tiefsee', gain: 1.9, spb: 12, kit: KIT_TIEFSEE, run: 'gp', runO: 12,
+    form: [{ n: 'intro', ch: 'Dm Bb Gm A' }, { n: 'A', ch: 'Dm Dm Bb Bb Gm A Dm Dm', mel: 'A' }, { n: 'A2', ch: 'Dm Dm Bb Bb Gm A Dm Dm', mel: 'A' }, { n: 'B', ch: 'F C Dm Bb Gm Gm A A', mel: 'B' },
+      { n: 'A3', ch: 'Dm Dm Bb Bb Gm A Dm Dm', mel: 'A' }, { n: 'ruhe', ch: 'Dm Bb Gm A' }],
+    mel: { A: 'A4:6 F4:3 E4:3|D4:9 F4:3|D5:6 C5:3 Bb4:3|F4:12|G4:6 Bb4:3 D5:3|C#5:6 E5:3 A4:3|D5:6 E5:3 F5:3|D5:12',
+      B: 'C5:6 A4:3 C5:3|E5:9 G5:3|F5:6 E5:3 D5:3|D5:12|Bb4:6 D5:3 G5:3|F5:6 E5:3 D5:3|C#5:6 B4:3 C#5:3|E5:12' },
+    calm: { q: 4, comp: 'gp', bass: 'gp', lead: 'gp', co: 12, lo: 12 },
+    play(t, W, st, X) {
+      const { K, M, d16, drive } = X, s = W.s, C = W.C, n = W.n, intro = n === 'intro', hi = n === 'A2' || n === 'A3';
+      if (s === 0) { smNote('gp', C.root + 12, t, .36, 0, -.15); if (!intro) K('kick', .8, t); }   // Walzer: Bass auf eins, Akkord auf zwei und drei
+      if ((s === 4 || s === 8) && !intro) C.tri.forEach((x, j) => smNote('gp', x + (s === 8 ? 12 : 0), t + j * .008, .075, 0, .25));
+      if (s === 0 && (intro || n === 'B' || hi || n === 'ruhe')) C.tri.forEach((x, j) => smNote('pad', x, t + j * .01, .08, d16 * 12 * .98, (j - 1) * .4));
+      if (drive && s % 2 === 1) smNote('gp', C.tri[(s >> 1) % 3] + 24, t, .07, 0, .35);
+      if (s === 0 && W.bar % 4 === 0) K('ocean', 1, t);
+      if (s === 0 && W.bar === 0) K('chime', 1, t);
+      if (W.last && s >= 6 && s % 2 === 0) K('rim', .6 + s * .04); else if (drive && s === 8) K('rim', .7);
+      M('gp', hi ? 12 : 0, .26); if (n === 'B' || hi) M('pad', 0, .07, true, -.2);
+    } }
+  : { file: 'nachtfalter', gain: 1.1, kit: KIT_NACHTFALTER, run: 'vib', runO: 0,
+    form: [{ n: 'intro', ch: 'Am Am Dm E' }, { n: 'strophe', ch: 'Am Am Dm E Am Am Dm E', mel: 'A' }, { n: 'refrain', ch: 'F G Em Am F G E E', mel: 'B' }, { n: 'break', ch: 'Dm Dm E E' },
+      { n: 'strophe', ch: 'Am Am Dm E Am Am Dm E', mel: 'A' }, { n: 'refrain', ch: 'F G Em Am F G E E', mel: 'B' }, { n: 'finale', ch: 'F G Em Am F G E E', mel: 'B', tr: 2 }],
+    mel: { A: 'A4:3 C5:3 A4:2 r:8|r:4 E5:2 D5:2 C5:2 B4:2 A4:4|F4:3 A4:3 D5:2 r:4 C5:2 A4:2|G#4:6 B4:2 E5:8|A4:3 C5:3 A4:2 r:8|r:4 E5:2 D5:2 C5:2 B4:2 A4:4|F4:3 A4:3 D5:2 r:4 C5:2 A4:2|E5:2 D5:2 C5:2 B4:2 G#4:4 r:4',
+      B: 'r:2 A4:2 C5:2 E5:4 D5:2 C5:2 r:2|D5:3 B4:3 G4:2 r:2 B4:2 D5:4|E5:2 r:2 E5:2 G5:4 E5:2 D5:2 B4:2|C5:6 A4:2 r:8|r:2 A4:2 C5:2 E5:4 D5:2 C5:2 r:2|D5:3 B4:3 G4:2 r:2 B4:2 D5:4|E5:2 r:2 D5:2 C5:2 B4:4 G#4:4|B4:8 r:8' },
+    calm: { comp: 'vib', bass: 'pno', lead: 'vib', lv: .14 },
+    play(t, W, st, X) {
+      const { K, P, M, d16, drive } = X, s = W.s, C = W.C, n = W.n, brk = n === 'break', intro = n === 'intro';
+      if (W.last && s >= 12 && !brk) { K('snare', .6 + (s - 12) * .15); if (s === 15) K('clap', 1.1); if (s === 12) K('kick'); }
+      else if (brk) P({ hat: 'o...o...o...o...', kick: W.bar >= 2 ? 'x...x...x...x...' : '' });
+      else P(Object.assign({ kick: 'x...x...x...x...', hato: '..x...x...x...x.', hat: intro ? '' : 'o.o.o.o.o.o.o.o.', snare: intro ? '' : '....x.......x...' }, drive ? { clap: '....x.......x...', hat: 'xoxoxoxoxoxoxoxo' } : null));
+      if (!brk && s % 2 === 0) smNote('pno', C.root + (s % 4 === 2 ? 24 : 12), t, s % 4 ? .2 : .3, d16 * 1.6);   // Oktav-Bass
+      if (brk && s === 0) { smNote('pno', C.root + 12, t, .3); C.tri.forEach((x, j) => smNote('pno', x, t + j * .02, .12, 0, (j - 1) * .3)); }
+      if (!intro && !brk && [3, 6, 11, 14].includes(s)) C.tri.forEach((x, j) => smNote('pno', x + 12, t, .085, d16 * 1.5, (j - 1) * .3));
+      if (brk && s % 2 === 0) smNote('vib', C.tri[[0, 1, 2, 1][(s / 2) % 4]] + 12, t, .14, 0, .3);
+      M('vib', 0, drive ? .3 : .26); if (drive || n === 'finale') M('pno', 12, .12, false, -.2);
+    } };
+if (SM.def.form) smSong(SM.def);
 FXS.off = {"wood":[0,0.3],"tom":[0.55,0.5],"kick":[1.3,0.6],"clave":[2.15,0.25],"snare":[2.65,0.35],"bell":[3.25,0.4]};
 function musicTick() {
   if (!ac || !MUS.gain) return;
