@@ -654,8 +654,7 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
 #wNudge { position: absolute; z-index: 5; left: 50%; transform: translateX(-50%); bottom: calc(var(--sab, env(safe-area-inset-bottom, 0px)) + 42px); width: 46px; height: 46px; border-radius: 50%; display: none; }
 @media (hover: none) { #wNudge { display: grid; } }
 @media (max-width: 560px) { #wbar { gap: 5px; } #wbar button { width: 36px; height: 36px; } #wbar #wHelp { display: none; } #wbar button.lbl { padding: 0 10px 0 8px; font-size: 13px; } }
-@media (max-width: 380px) { #wbar #wCam { display: none; } }
-@media (max-width: 440px) { #wbar:has(#wFull:not([hidden])) #wCam { display: none; } }
+@media (max-width: 440px) { #wbar button.lbl span { display: none; } #wbar button.lbl { width: 36px; padding: 0; justify-content: center; } }   /* schmales Handy: Menü nur als Symbol, damit die Kamera Platz hat */
 #whelp { position: absolute; inset: 0; z-index: 8; display: grid; place-items: center; background: rgba(6, 3, 14, .5); transition: opacity .3s; }
 #whelp.out { opacity: 0; pointer-events: none; }
 #whelp.first .hc { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 22px 26px 20px; }
@@ -1361,6 +1360,9 @@ function audio() {
     return ac;
   } catch (e) { return null; }
 }
+// Ton freischalten: Browser erlauben Ton erst nach einer echten Bedienung (Tippen-Loslassen, Klick, Taste). Das Spiel startet ohne Menü-Klick,
+// und Tippen auf die Flipper (touchstart) zählt nicht – deshalb bei jeder solchen Bedienung den Ton (und damit die Musik) wecken
+['pointerup', 'touchend', 'click', 'keydown'].forEach(t => addEventListener(t, () => { if (soundMode && (!ac || ac.state !== 'running')) audio(); }, { capture: true, passive: true }));
 function env(g, v, d) { const t = ac.currentTime; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d); }
 function tone(f, d = 0.08, type = 'square', v = 0.05) {
   const a = audio(); if (!a) return;
