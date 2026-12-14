@@ -756,7 +756,7 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
         <dt class="only3">Wasserfall</dt><dd class="only3">Rechts durch den Spinner hoch: Die Kugel verschwindet hinter dem Wasserfall und schießt kurz darauf zurück ins Feld. 5.000 Punkte, im Multiball Jackpot.</dd>
         <dt class="only3">Jaguar-Maul</dt><dd class="only3">Das Loch links. Hier gibt es Lock, Modi, Extra-Kugel, Hurry-Up und nach dem Tempelschatz 30.000 pro Treffer.</dd>
         <dt class="only3">Schlange</dt><dd class="only3">Sie kriecht quer über das Feld. Jeder Treffer zählt, alle 8 Treffer 15.000 extra.</dd>
-        <dt class="only3">Tempel</dt><dd class="only3">Die Stufenpyramide mitten im Feld. An ihren Seitenwänden hängen die Buchstaben J-A-G-U-A-R. Triffst du das goldene Tor vorne, erwacht das Idol oben: 2.000, jeder fünfte Treffer 25.000. Alle drei Rollover: 20 Sekunden doppelte Idol-Punkte.</dd>
+        <dt class="only3">Tempel</dt><dd class="only3">Die Stufenpyramide mitten im Feld. An ihren Seitenwänden hängen die Buchstaben J-A-G-U-A-R. Schieß ins goldene Tor vorne: Die Kugel verschwindet im Tempel, das Idol dreht sich im Lichtstrahl (5.000), jeder dritte Treffer startet den Tempel-Multiball, im Multiball gibt es 20.000 Tempel-Jackpot. Alle drei Rollover: 20 Sekunden doppelte Idol-Punkte.</dd>
         <dt class="only3">Vier Flipper</dt><dd class="only3">Neben den zwei unteren gibt es oben links und oben rechts je einen Flipper. Die Fallziele stehen als Pfeil.</dd>
         <dt class="only3">Relikte</dt><dd class="only3">Acht Relikte, jedes hat sein eigenes Ziel: Smaragd (25 Spinner-Drehungen), Schlangenauge (6 Schlangen-Treffer), Wasserkrug (2 Wasserfälle), Jaguarzahn (2× Jaguar-Maul), Lianenknoten (2 Hängebrücken), Goldmaske (4 Idol-Treffer), Opferschale (Fallziele komplett), Glyphe (6 Buchstaben). Sie bleiben über alle Kugeln erhalten. Alle acht: TEMPELSCHATZ mit 150.000 Punkten und 4-Kugel-Multiball.</dd>
         <dt class="only5">Weiche und Stadt-Express</dt><dd class="only5">Ganz oben auf der Minenbahn sitzt eine Weiche mit Formsignal. Steht sie auf Grün, biegt die Lore ab und saust über eine Fachwerkbrücke mitten durch die Stadt nach unten, direkt vor Bandit und Dampflok: 5.000 Punkte (im Multiball 15.000) und danach 2 Sekunden Zeit für einen Meisterschuss. Die Weiche stellst du selbst: Flipper-Taste drücken, während die Lore bergauf fährt. Jeder dritte Treffer auf die Dampflok stellt sie ebenfalls auf Express.</dd>
@@ -2175,7 +2175,7 @@ function newGame() {
     trainX: 200, trainT: 0, trainV: 0, trainDir: 1, trainHits: 0, trainCool: 0, duel: null, duels: 0, tnt: 0, fuse: 0, blast: 0,
     aim: null, qd: null, nug: [], nugN: 0, nugCD: 3, storm: null, wind: 0, stormNext: S.time + 55, shotUntil: 0, tricks: 0, weiche: 0, expN: 0,
     chase: { x: 186, y: 230, hit: 0, cool: 0, dir: 0, run: 0, wp: null, wpT: 0 }, partner: null, orbHits: 0, orbOpen: false, orbLocks: 0, orbEject: 0, orbBump: 0, wild: null, got: {}, magnet: 0, feverUntil: 0, bush: 0, catches: 0, lastCaught: -1, breath: 0, beamUntil: 0, tw: [4, 4, 4, 4, 4], ruins: 0, ruinMB: false, tankX: 190, tankDir: 1, tankDown: 0, tankHits: 0, tankCool: 0, beams: 0, orbits: 0, floors: 6, clawLit: false, clawCharge: 0, lastRampK: '', lastRampT: 0 });
-  VOLT.pop = 0; VOLT.solo = 0; SHARK.hits = 0; SHIELD.hits = 0; KERN.hits = 0; S.saveMag = 0; S.gateUntil = 0; S.idolLit = 0;
+  VOLT.pop = 0; VOLT.solo = 0; SHARK.hits = 0; SHIELD.hits = 0; KERN.hits = 0; S.tmplN = 0; S.saveMag = 0; S.gateUntil = 0; S.idolLit = 0;
   rollovers.forEach(r => r.lit = false); resetTargets();
   G = newG(); lastGame = null; $('menu').hidden = true; document.documentElement.classList.add('booted'); S.paused = false; hideTip();
   applyLevel(); serve();
@@ -2456,6 +2456,16 @@ function collideIdol(b) {
   const vn = b.vx * nx + b.vy * ny;
   if (vn < 0) { b.vx -= 1.5 * vn * nx; b.vy -= 1.5 * vn * ny; b.vx += nx * 120; b.vy += ny * 120; if (-vn > 120 && S.time > KERN.cool) idolHit(); }
 }
+// Tempeltor: Die Kugel verschwindet im Tempel, das Idol dreht sich im Lichtstrahl, danach rollt sie wieder heraus
+function templeIn(b) {
+  b.hold = S.time + 1.8; b.tmpl = 1; b.x = 185; b.y = 186; b.vx = b.vy = 0; b.z = 0; b.vz = 0;
+  const dbl = S.time < (S.idolLit || 0) ? 2 : 1, n = S.tmplN = (S.tmplN || 0) + 1;
+  idolHit(); KERN.spin = 1.8; SFX.whirl(1.2); FX.shake(.3); combo(); bonus(1500);
+  FX.sparks(185, 212, COL.amber, 30); popup(185, 222, 'TEMPEL', true, 1.3);
+  if (S.multiball) { const j = (S.wizard ? 40000 : 20000) * dbl; add(j); stat('jackpots'); dmdFlash(2); say('TEMPEL-JACKPOT ' + fmt(j * (S.wizard ? 3 : 1)), 2); voice('Jackpot!'); jingle([523, 784, 1047, 1568, 2093], 70); }
+  else if (n % 3 === 0 && balls.length === 1 && !S.over) { add(10000 * dbl); later(1.4, () => { if (!S.multiball && !S.over) { say('TEMPEL-MULTIBALL!', 2.6); startMultiball(2); } }); say('DAS IDOL ERWACHT!', 1.6); jingle([392, 523, 659, 784, 1047], 90); }
+  else { add(5000 * dbl); say('TEMPEL ' + fmt(5000 * dbl) + (n % 3 === 2 ? ' – NOCH EINMAL ZUM MULTIBALL' : ''), 1.6, true); jingle([523, 659, 784], 70); }
+}
 function idolHit() {
   const dbl = S.time < (S.idolLit || 0) ? 2 : 1;
   KERN.cool = S.time + .35; KERN.flash = 1; KERN.hits++; add(2000 * dbl); bonus(1000); stat('kerns'); relic('idol'); FX.sparks(185, 210, COL.amber, 22); tone(880 + KERN.hits % 5 * 110, .1, 'triangle', .04);
@@ -2476,6 +2486,8 @@ function fallIn(b) {
 function mNoiseFx() { if (!ac) return; try { const src = ac.createBufferSource(); src.buffer = noiseBuf; const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1800; const g = ac.createGain(); const t = ac.currentTime;
   g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.25, t + .08); g.gain.exponentialRampToValueAtTime(.0001, t + 1.1); src.connect(f).connect(g).connect(master); src.start(t); src.stop(t + 1.2); } catch (e) {} }
 function releaseT3(b) {
+  if (b.tmpl) { b.hold = 0; b.tmpl = 0; b.noTmpl = S.time + 1; b.x = 185 + (Math.random() - .5) * 16; b.y = 207 + R + 3; const sd = Math.random() < .5 ? -1 : 1; b.vx = sd * (150 + Math.random() * 90); b.vy = 210 + Math.random() * 60; b.z = 0; b.vz = 0;
+    SFX.eject(); FX.shake(.2); FX.sparks(185, 214, COL.amber, 18); return true; }
   if (!b.fall) return false;
   b.hold = 0; b.fall = 0; b.noFall = S.time + 1.5; b.x = FALL.x; b.y = FALL.y + 26; b.vx = -260 - Math.random() * 60; b.vy = 300; b.z = 0; b.vz = 0;
   JAG.fall = 1; SFX.eject(); FX.shake(.2); FX.sparks(FALL.x, FALL.y + 26, 0x9fe8ff, 22); return true;
@@ -3146,6 +3158,7 @@ function collideSeg(b, s) {
     if (s.kind === 'bandit' && -vn > 60) { const was = S.duel && S.duel.ph === 1; banditHit(cx, cy); if (was) trick('BANDIT'); }
     if (s.kind === 'drum' && -vn > 90 && S.time - (s.last || -9) > .3) { s.last = S.time; drumHit(cx, cy); }
     if (s.kind === 'standup' && -vn > 90 && S.time - (s.last || -9) > .4) { s.last = S.time; s.flash = 1; hitStandup(s, cx, cy); }
+    if (s.kind === 'temple' && -vn > 110 && Math.abs(cx - 185) < 24 && S.time > (b.noTmpl || 0)) { templeIn(b); return; }
     if (s.kind === 'temple' && -vn > 110 && S.time > KERN.cool) idolHit();
   }
 }
