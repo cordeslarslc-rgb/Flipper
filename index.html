@@ -9377,7 +9377,10 @@ function pollPad() {
   }
   Object.assign(padPrev, st);
 }
+let nextDraw = 0;   // höchstens 120 Bilder pro Sekunde (spart Strom und Hitze auf 144/240-Hz-Bildschirmen)
 function frame(now) {
+  if (now < nextDraw - 1.5) { requestAnimationFrame(frame); return; }
+  nextDraw = now - nextDraw > 1000 / 120 ? now + 1000 / 120 : nextDraw + 1000 / 120;
   const raw = (now - last) / 1000, dt = Math.min(0.066, raw); last = now; acc += dt;
   if (VIEW) { acc = 0; liveView(now); } else { while (acc >= H_STEP) { step(H_STEP); acc -= H_STEP; } pollPad(); }
   liveTick(now);
