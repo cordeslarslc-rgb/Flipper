@@ -8957,7 +8957,11 @@ function popup(x, y, text, big = false, h = 1.4) {
 // ---------- Kameras ----------
 const CAMS = ['Tisch', 'Kugel', 'Oben', 'Draufsicht', 'Vogel', 'Oben folgen', 'Flach', 'Tiefflug', 'Seite', 'Kino'];
 let camMode = 0;
-try { const c = +localStorage.getItem('nachtfalter-cam'); if (c > 0 && c < CAMS.length) camMode = c; } catch (e) {}
+try {
+  const s = localStorage.getItem('nachtfalter-cam'), c = +s;
+  if (s !== null && s !== '' && c >= 0 && c < CAMS.length) camMode = c;
+  else if (!touchDevice && !(localStorage.getItem('kb-intro') || localStorage.getItem(KEY + '-hs'))) { camMode = 6; localStorage.setItem('nachtfalter-cam', '6'); }   // neue Spieler: am PC „Flach“, am Handy „Tisch“
+} catch (e) {}
 function camBox() { document.body.classList.toggle('nobox', [1, 2, 3, 5, 9].includes(camMode)); }   // Anzeigetafel nicht im Bild
 camBox();
 const UP_WORLD = new THREE.Vector3(0, 1, 0), UP_TABLE = new THREE.Vector3(0, Math.sin(.12), -Math.cos(.12));
