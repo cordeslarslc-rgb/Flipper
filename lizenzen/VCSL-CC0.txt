@@ -5,7 +5,6 @@ Musik und Effekt-Geräusche aus echten Instrumenten-Aufnahmen (Ordner musik/):
   buehnenbrand.mp3  (Bühnenbrand)  verzerrte E-Gitarre, Lead-Gitarre und E-Bass (FreePats), Schlagzeug mit Becken und Tom (VCSL)
   goldrausch.mp3    (Goldrausch)   Strumstick, Mundharmonika, Cajon, Holzblock, Shaker, Kuhglocke
   monsterstadt.mp3  (Monsterstadt) FM-Klavier und Clavisynth (Yamaha TX81Z), Schlagzeug, Pauke, Amboss
-  piratenbucht.mp3  (Piratenbucht) Klavier, Mundharmonika, gestrichenes Psalterium, Tamburin, Klatschen, Handglocke
   effekte.mp3       (alle Tische)  Holzblock, Tom, Bass-Trommel, Klanghölzer, Snare, Agogo
 Die Aufnahmen stammen aus der Versilian Community Sample Library (VCSL), https://github.com/sgossner/VCSL,
 und für Gitarre und Bass aus FreePats (Electric Guitar FSBS, Electric Bass YR), https://freepats.zenvoid.org/
@@ -13,4 +12,4 @@ Lizenz: Creative Commons CC0 1.0 Universal (gemeinfrei, keine Bedingungen).
 Die Aufnahmen wurden gekürzt, in der Lautstärke angeglichen und je Tisch zu einer Datei zusammengefügt.
 Die Stücke selbst (Melodien, Akkorde, Rhythmen) sind eigens für das Spiel geschrieben und werden im Spiel aus den Aufnahmen zusammengesetzt.
 
-wildfang2.mp3 (Wildfang) enthält keine fremden Aufnahmen: Sub-Bass, Reese-Bass, Pluck, Fläche, Lead und Schlagzeug sind eigens für das Spiel per Synthese erzeugt.
+wildfang2.mp3 (Wildfang) und piratenbucht2.mp3 (Piratenbucht) enthalten keine fremden Aufnahmen: Bässe, Akkordeon-Synth, Pluck, Fläche, Lead, Schlagzeug und Kanonenschlag sind eigens für das Spiel per Synthese erzeugt.
