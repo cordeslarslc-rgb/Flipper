@@ -1419,7 +1419,7 @@ function musicStyle() {
   if (S.hurry) return 'hurry';
   return 'play';
 }
-const BPM = T8 ? { calm: 88, play: 124, hurry: 132, multi: 140, wizard: 148 } : T7 ? { calm: 100, play: 138, hurry: 146, multi: 152, wizard: 160 } : T6 ? { calm: 72, play: 104, hurry: 112, multi: 120, wizard: 128 } : T5 ? { calm: 76, play: 112, hurry: 120, multi: 128, wizard: 136 } : T4 ? { calm: 96, play: 148, hurry: 156, multi: 162, wizard: 168 } : T3 ? { calm: 84, play: 118, hurry: 126, multi: 132, wizard: 138 } : T2 ? { calm: 70, play: 88, hurry: 96, multi: 100, wizard: 104 } : { calm: 88, play: 112, hurry: 118, multi: 126, wizard: 128 };
+const BPM = T8 ? { calm: 88, play: 124, hurry: 132, multi: 140, wizard: 148 } : T7 ? { calm: 100, play: 126, hurry: 132, multi: 136, wizard: 140 } : T6 ? { calm: 72, play: 104, hurry: 112, multi: 120, wizard: 128 } : T5 ? { calm: 76, play: 112, hurry: 120, multi: 128, wizard: 136 } : T4 ? { calm: 96, play: 148, hurry: 156, multi: 162, wizard: 168 } : T3 ? { calm: 84, play: 118, hurry: 126, multi: 132, wizard: 138 } : T2 ? { calm: 70, play: 88, hurry: 96, multi: 100, wizard: 104 } : { calm: 88, play: 112, hurry: 118, multi: 126, wizard: 128 };
 function mVoice(type, f, t, dur, vol, cutoff, attack = .005) {
   const o = ac.createOscillator(), g = ac.createGain(), lp = ac.createBiquadFilter();
   o.type = type; o.frequency.setValueAtTime(f, t); lp.type = 'lowpass'; lp.frequency.value = cutoff;
@@ -1947,14 +1947,14 @@ const KIT_TIEFSEE = {"off":{"gp33":[0,2.4],"gp38":[2.65,2.4],"gp44":[5.3,2.4],"g
 const KIT_BUEHNENBRAND = {"off":{"gtr40":[0,2.4],"gtr45":[2.65,2.4],"gtr48":[5.3,2.4],"gtr50":[7.95,2.4],"gtr52":[10.6,2.4],"gtr55":[13.25,2.4],"gtr59":[15.9,2.4],"gtr61":[18.55,2.4],"gtr64":[21.2,2.4],"gtm40":[23.85,0.45],"gtm45":[24.55,0.45],"gtm48":[25.25,0.45],"gtm50":[25.95,0.45],"gtm52":[26.65,0.45],"gtm55":[27.35,0.45],"lead64":[28.05,2.6],"lead67":[30.9,2.6],"lead71":[33.75,2.6],"lead72":[36.6,2.6],"lead74":[39.45,2.6],"lead77":[42.3,2.6],"lead80":[45.15,2.6],"lead82":[48.0,2.6],"lead85":[50.85,2.6],"bass_E2":[53.7,1.6],"bass_G":[55.55,1.6],"bass_A":[57.4,1.6],"bass_C":[59.25,1.6],"bass_D":[61.1,1.6],"kick":[62.95,0.5],"snare":[63.7,0.45],"hat":[64.4,0.2],"hato":[64.85,0.5],"crash":[65.6,1.8],"tom":[67.65,0.6]},"inst":{"gtr":[[40.02,"gtr40"],[45.06,"gtr45"],[47.94,"gtr48"],[49.99,"gtr50"],[52.02,"gtr52"],[54.92,"gtr55"],[58.99,"gtr59"],[60.99,"gtr61"],[63.96,"gtr64"]],"gtm":[[39.82,"gtm40"],[44.82,"gtm45"],[48.2,"gtm48"],[49.96,"gtm50"],[51.97,"gtm52"],[54.96,"gtm55"]],"lead":[[63.97,"lead64"],[67.03,"lead67"],[70.99,"lead71"],[72.01,"lead72"],[74,"lead74"],[77.01,"lead77"],[80.0,"lead80"],[82.03,"lead82"],[84.98,"lead85"]],"bass":[[31.03,"bass_G"],[32.98,"bass_A"],[36.01,"bass_C"],[37.96,"bass_D"],[39.92,"bass_E2"]]},"drums":{"kick":["kick",0.5,0],"snare":["snare",0.32,0],"hat":["hat",0.13,0.25],"hato":["hato",0.13,0.25],"crash":["crash",0.28,0],"tom":["tom",0.35,0]}};
 const KIT_GOLDRAUSCH = {"off":{"str38":[0,1.6],"str42":[1.85,1.6],"str45":[3.7,1.6],"str49":[5.55,1.6],"str52":[7.4,1.6],"str55":[9.25,1.6],"str59":[11.1,1.6],"str62":[12.95,1.6],"str66":[14.8,1.6],"str69":[16.65,1.6],"harm52":[18.5,2.2],"harm60":[20.95,2.2],"harm64":[23.4,2.2],"harm72":[25.85,2.2],"harm76":[28.3,2.2],"harm84":[30.75,2.2],"cajlo":[33.2,0.45],"cajhi":[33.9,0.35],"wood":[34.5,0.25],"shk":[35.0,0.25],"bell":[35.5,0.5]},"inst":{"str":[[50.09,"str38"],[54.0,"str42"],[57.07,"str45"],[60.99,"str49"],[63.97,"str52"],[67.01,"str55"],[71.0,"str59"],[73.99,"str62"],[78.0,"str66"],[80.96,"str69"]],"harm":[[63.96,"harm52"],[72.01,"harm60"],[76.02,"harm64"],[84.01,"harm72"],[87.98,"harm76"],[96.0,"harm84"]]},"drums":{"cajlo":["cajlo",0.45,0],"cajhi":["cajhi",0.32,0.15],"wood":["wood",0.2,0.3],"shk":["shk",0.11,-0.4],"bell":["bell",0.25,0]}};
 const KIT_MONSTERSTADT = {"off":{"fm36":[0,1.8],"fm40":[2.05,1.8],"fm44":[4.1,1.8],"fm48":[6.15,1.8],"fm52":[8.2,1.8],"fm56":[10.25,1.8],"fm60":[12.3,1.8],"fm64":[14.35,1.8],"fm68":[16.4,1.8],"fm72":[18.45,1.8],"fm76":[20.5,1.8],"fm80":[22.55,1.8],"fm84":[24.6,1.8],"clav36":[26.65,1.2],"clav40":[28.1,1.2],"clav44":[29.55,1.2],"clav48":[31.0,1.2],"clav52":[32.45,1.2],"clav56":[33.9,1.2],"clav60":[35.35,1.2],"clav64":[36.8,1.2],"clav68":[38.25,1.2],"clav72":[39.7,1.2],"clav76":[41.15,1.2],"clav80":[42.6,1.2],"clav84":[44.05,1.2],"kick":[45.5,0.5],"snare":[46.25,0.4],"hat":[46.9,0.2],"timp":[47.35,1.8],"anvil":[49.4,0.6]},"inst":{"fm":[[36.01,"fm36"],[39.97,"fm40"],[43.99,"fm44"],[47.97,"fm48"],[52.0,"fm52"],[55.99,"fm56"],[59.99,"fm60"],[64.0,"fm64"],[67.99,"fm68"],[71.99,"fm72"],[76.0,"fm76"],[79.99,"fm80"],[83.99,"fm84"]],"clav":[[60.04,"clav36"],[64.04,"clav40"],[68.02,"clav44"],[72.02,"clav48"],[76.02,"clav52"],[80.01,"clav56"],[84.01,"clav60"],[88.02,"clav64"],[92.01,"clav68"],[96.01,"clav72"],[100.01,"clav76"],[104.01,"clav80"],[108.01,"clav84"]]},"drums":{"kick":["kick",0.5,0],"snare":["snare",0.32,0],"hat":["hat",0.13,0.25],"timp":["timp",0.45,0],"anvil":["anvil",0.18,0]}};
-const KIT_WILDFANG = {"off":{"harp38":[0,2.0],"harp42":[2.25,2.0],"harp46":[4.5,2.0],"harp50":[6.75,2.0],"harp54":[9.0,2.0],"harp58":[11.25,2.0],"harp62":[13.5,2.0],"harp66":[15.75,2.0],"harp70":[18.0,2.0],"harp74":[20.25,2.0],"harp78":[22.5,2.0],"rec60":[24.75,2.0],"rec64":[27.0,2.0],"rec68":[29.25,2.0],"rec72":[31.5,2.0],"rec76":[33.75,2.0],"rec79":[36.0,2.0],"rec82":[38.25,2.0],"glock67":[40.5,1.2],"glock72":[41.95,1.2],"glock79":[43.4,1.2],"glock84":[44.85,1.2],"glock91":[46.3,1.2],"glock96":[47.75,1.2],"boom":[49.2,1.0],"tamb":[50.45,0.45],"shk":[51.15,0.25],"clap":[51.65,0.4]},"inst":{"harp":[[50.01,"harp38"],[54.03,"harp42"],[58.01,"harp46"],[62.0,"harp50"],[66.02,"harp54"],[70.01,"harp58"],[73.97,"harp62"],[78.01,"harp66"],[81.99,"harp70"],[86.01,"harp74"],[90.0,"harp78"]],"rec":[[71.98,"rec60"],[76.06,"rec64"],[80.02,"rec68"],[84.01,"rec72"],[88.01,"rec76"],[91.06,"rec79"],[94.11,"rec82"]],"glock":[[79.08,"glock67"],[84.12,"glock72"],[91.12,"glock79"],[96.15,"glock84"],[103.16,"glock91"],[108.24,"glock96"]]},"drums":{"boom":["boom",0.45,0],"tamb":["tamb",0.18,-0.25],"shk":["shk",0.11,-0.4],"clap":["clap",0.24,0.1]}};
+const KIT_WILDFANG = {"off":{"sub28":[0.0,1.3],"sub34":[1.55,1.3],"sub40":[3.1,1.3],"sub46":[4.65,1.3],"sub52":[6.2,1.3],"bass28":[7.75,0.7],"bass32":[8.7,0.7],"bass36":[9.65,0.7],"bass40":[10.6,0.7],"bass44":[11.55,0.7],"bass48":[12.5,0.7],"bass52":[13.45,0.7],"bass56":[14.4,0.7],"bass60":[15.35,0.7],"pluck48":[16.3,0.9],"pluck52":[17.45,0.9],"pluck56":[18.6,0.9],"pluck60":[19.75,0.9],"pluck64":[20.9,0.9],"pluck68":[22.05,0.9],"pluck72":[23.2,0.9],"pluck76":[24.35,0.9],"pluck80":[25.5,0.9],"pluck84":[26.65,0.9],"pluck88":[27.8,0.9],"pluck92":[28.95,0.9],"pad48":[30.1,2.2],"pad52":[32.55,2.2],"pad56":[35.0,2.2],"pad60":[37.45,2.2],"pad64":[39.9,2.2],"pad68":[42.35,2.2],"pad72":[44.8,2.2],"pad76":[47.25,2.2],"lead55":[49.7,1.0],"lead59":[50.95,1.0],"lead63":[52.2,1.0],"lead67":[53.45,1.0],"lead71":[54.7,1.0],"lead75":[55.95,1.0],"lead79":[57.2,1.0],"lead83":[58.45,1.0],"lead87":[59.7,1.0],"lead91":[60.95,1.0],"kick":[62.2,0.5],"clap":[62.95,0.45],"snare":[63.65,0.35],"hat":[64.25,0.12],"hato":[64.62,0.4],"crash":[65.27,1.8],"rise":[67.32,1.9]},"inst":{"sub":[[28,"sub28"],[34,"sub34"],[40,"sub40"],[46,"sub46"],[52,"sub52"]],"bass":[[28,"bass28"],[32,"bass32"],[36,"bass36"],[40,"bass40"],[44,"bass44"],[48,"bass48"],[52,"bass52"],[56,"bass56"],[60,"bass60"]],"pluck":[[48,"pluck48"],[52,"pluck52"],[56,"pluck56"],[60,"pluck60"],[64,"pluck64"],[68,"pluck68"],[72,"pluck72"],[76,"pluck76"],[80,"pluck80"],[84,"pluck84"],[88,"pluck88"],[92,"pluck92"]],"pad":[[48,"pad48"],[52,"pad52"],[56,"pad56"],[60,"pad60"],[64,"pad64"],[68,"pad68"],[72,"pad72"],[76,"pad76"]],"lead":[[55,"lead55"],[59,"lead59"],[63,"lead63"],[67,"lead67"],[71,"lead71"],[75,"lead75"],[79,"lead79"],[83,"lead83"],[87,"lead87"],[91,"lead91"]]},"drums":{"kick":["kick",0.52,0],"clap":["clap",0.42,0.05],"snare":["snare",0.32,0],"hat":["hat",0.17,0.25],"hato":["hato",0.18,-0.2],"crash":["crash",0.24,0],"rise":["rise",0.22,0]}};
 const KIT_PIRATENBUCHT = {"off":{"pno31":[0,1.8],"pno37":[2.05,1.8],"pno43":[4.1,1.8],"pno49":[6.15,1.8],"pno55":[8.2,1.8],"pno61":[10.25,1.8],"pno67":[12.3,1.8],"pno73":[14.35,1.8],"pno79":[16.4,1.8],"acc52":[18.45,2.2],"acc60":[20.9,2.2],"acc64":[23.35,2.2],"acc72":[25.8,2.2],"acc76":[28.25,2.2],"acc84":[30.7,2.2],"fid58":[33.15,2.2],"fid62":[35.6,2.2],"fid66":[38.05,2.2],"fid70":[40.5,2.2],"fid74":[42.95,2.2],"fid78":[45.4,2.2],"kick":[47.85,0.5],"tamb":[48.6,0.45],"clap":[49.3,0.4],"bell":[49.95,1.5]},"inst":{"pno":[[42.9,"pno31"],[49.04,"pno37"],[54.98,"pno43"],[60.99,"pno49"],[67.01,"pno55"],[73.05,"pno61"],[79.04,"pno67"],[85.11,"pno73"],[91.1,"pno79"]],"acc":[[63.96,"acc52"],[72.01,"acc60"],[76.02,"acc64"],[84.01,"acc72"],[87.98,"acc76"],[96.0,"acc84"]],"fid":[[70.0,"fid58"],[73.93,"fid62"],[78.01,"fid66"],[82.0,"fid70"],[86.0,"fid74"],[90.0,"fid78"]]},"drums":{"kick":["kick",0.5,0],"tamb":["tamb",0.18,-0.25],"clap":["clap",0.24,0.1],"bell":["bell",0.25,0]}};
 // Jeder Tisch hat sein eigenes Stück:
 // Nachtfalter: Disco-Funk (gerade Bass-Trommel, Oktav-Bass, Vibraphon-Melodie, Break, letzter Refrain einen Ganzton höher)
 // Tiefsee: Walzer im Dreivierteltakt (Flügel, gestrichene Klangflächen, Meeresrauschen), Form AABA
 // Goldrausch: Western-Galopp (Holzblock-Hufe, Zupfgitarre, Mundharmonika) mit Duell-Teil aus Stopp-Schlägen
 // Monsterstadt: stampfender Monster-Marsch (chromatisches Bass-Riff, Pauken, Amboss), letzter Refrain einen Halbton höher
-// Wildfang: Jig im Sechsachteltakt (Harfe, Blockflöte, Glockenspiel, Rahmentrommel), Form AABB
+// Wildfang: moderner Elektro-Track (808-Sub, Reese-Bass, Supersaw-Pluck, Sidechain-Pumpen), Intro, Strophe, Build-up, Drop, Break, zweiter Drop
 // Piratenbucht: Seemannslied (Saloon-Klavier, Ruf und Antwort zwischen Mundharmonika und Fiedel, Deck-Tanz), Schluss einen Ganzton höher
 // Bühnenbrand behält die Rock-Gitarre und bekommt ein echtes Schlagzeug (in rockStep)
 SM.def = T8 ? { file: 'piratenbucht', gain: 1.5, swing: .12, kit: KIT_PIRATENBUCHT, run: 'pno', runO: 12,
@@ -1974,21 +1974,39 @@ SM.def = T8 ? { file: 'piratenbucht', gain: 1.5, swing: .12, kit: KIT_PIRATENBUC
       if (deck && s % 2 === 0 && Math.random() < .65) { const pn = [74, 77, 79, 81, 84, 86]; smNote('fid', pn[Math.floor(Math.random() * pn.length)], t, .16, d16 * 2, .15); }   // Fiedel spielt zum Tanz an Deck
       if (!deck) { M(ch ? 'fid' : ((W.bar >> 1) % 2 ? 'fid' : 'acc'), 0, .2, true); if (ch || drive) M('acc', -12, .08, true, -.25); }   // Ruf (Mundharmonika) und Antwort (Fiedel)
     } }
-  : T7 ? { file: 'wildfang', gain: 1.05, spb: 12, kit: KIT_WILDFANG, run: 'harp', runO: 12,
-    form: [{ n: 'intro', ch: 'G C D G' }, { n: 'A', ch: 'G G C D G Em D G', mel: 'A' }, { n: 'A2', ch: 'G G C D G Em D G', mel: 'A' }, { n: 'B', ch: 'C D G Em C D G G', mel: 'B' }, { n: 'B2', ch: 'C D G Em C D G G', mel: 'B' },
-      { n: 'ruhe', ch: 'Em C G D' }, { n: 'A3', ch: 'G G C D G Em D G', mel: 'A' }, { n: 'B3', ch: 'C D G Em C D G G', mel: 'B' }],
-    mel: { A: 'G4 B4 D5 G5 D5 B4|A4 B4 C5 D5 B4 G4|E5 C5 E5 G5 E5 C5|D5 F#5 A5 F#5 D5 A4|G5 F#5 G5 D5 B4 G4|E5 D5 E5 G5 E5 B4|A4 B4 C5 D5 E5 F#5|G5:6 G4:4 r:2',
-      B: 'E5:4 G5:2 E5:4 C5:2|F#5:4 A5:2 F#5:4 D5:2|G5 F#5 E5 D5 B4 G4|E5:4 B4:2 G4:4 B4:2|C5 D5 E5 G5:4 E5|F#5 E5 D5 A5:4 F#5|G5:4 D5 B4 A4 B4|G4:6 r:6' },
-    calm: { q: 6, comp: 'harp', bass: 'harp', lead: 'rec', lo: 12, lsus: 1, lv: .1 },
+  : T7 ? { file: 'wildfang', gain: 1.1, kit: KIT_WILDFANG, run: 'pluck', runO: 12,
+    form: [{ n: 'intro', ch: 'Am F C G' }, { n: 'vers', ch: 'Am F C G Am F C G', mel: 'V' }, { n: 'build', ch: 'F G Am G' }, { n: 'drop', ch: 'Am F C G Am F C G', mel: 'D' },
+      { n: 'break', ch: 'F C G Am F C G G', mel: 'V' }, { n: 'build', ch: 'F G Am G' }, { n: 'drop2', ch: 'Am F C G Am F C G', mel: 'D' }],
+    mel: { D: 'E5:3 E5:3 D5:2 C5:2 A4:2 C5:2 D5:2|C5:3 C5:3 A4:2 G4:4 r:4|E5:3 E5:3 D5:2 C5:2 E5:2 G5:2 E5:2|D5:6 B4:2 G4:4 r:4|E5:3 E5:3 D5:2 C5:2 A4:2 C5:2 D5:2|C5:3 C5:3 A4:2 F5:4 E5:4|E5:3 G5:3 E5:2 D5:2 C5:2 D5:2 E5:2|D5:6 B4:2 A4:4 r:4',
+      V: 'A4:2 r:2 A4:2 C5:2 r:2 E5:2 r:4|F4:2 r:2 A4:2 C5:2 r:8|E4:2 r:2 G4:2 C5:2 r:2 E5:2 r:4|D5:4 B4:4 G4:4 r:4' },
+    calm: { q: 4, comp: 'pluck', co: 12, cv: .1, bass: 'sub', bo: -12, bv: .32, lead: 'lead', lo: 12, lsus: 1, lv: .07 },
     play(t, W, st, X) {
-      const { K, P, M, drive } = X, s = W.s, C = W.C, n = W.n, intro = n === 'intro', ruhe = n === 'ruhe', glk = n === 'A2' || n === 'B2' || n === 'B3' || drive;
-      if (W.last && s >= 6 && !ruhe) { if (s % 2 === 0) K('boom', .8 + s * .03); if (s === 10) K('clap'); }
-      else if (ruhe) P({ shk: 'o.....o.....' });
-      else P(Object.assign({ boom: 'x.....x.....', shk: 'x.o.o.x.o.o.', tamb: n[0] === 'B' ? '......x.....' : '' }, drive ? { boom: 'x..x..x..x..', clap: '......x.....' } : null));
-      if (s === 0) smNote('harp', C.root + 12, t, .4); if (s === 6 && !ruhe) smNote('harp', C.root + 19, t, .3);
-      if (s % 2 === 0 && !(intro && W.bar === 0 && s < 6)) smNote('harp', [C.tri[0], C.tri[1], C.tri[2], C.tri[0] + 12, C.tri[2], C.tri[1]][s / 2], t, ruhe ? .2 : .15, 0, s % 4 ? .3 : -.3);
-      if (!ruhe) { M('rec', 12, drive ? .19 : .16, true); if (glk) M('glock', 24, .085, false, -.3); }
-      if (ruhe && s === 6 && Math.random() < .4) smNote('glock', C.tri[Math.floor(Math.random() * 3)] + 24, t, .08, 0, -.3);
+      const { d16, drive, hurry } = X, s = W.s, C = W.C, n = W.n, bar = W.bar, drop = n === 'drop' || n === 'drop2', dry = MUS.dry || MUS.sm;
+      const Dr = (k, v = 1, pan, rate = 1) => { const e = SM.def.kit.drums[k]; smPlay(k, t, rate, e[1] * v, 0, pan === undefined ? e[2] : pan, dry); };
+      const pump = (v = .25) => { const g = MUS.duck && MUS.duck.gain; if (g) { g.setValueAtTime(v, t); g.linearRampToValueAtTime(1, t + d16 * 3.2); } };
+      const kickOn = n === 'intro' ? bar >= 2 && s % 4 === 0 : n === 'break' ? s === 0 && bar % 2 === 0 : n === 'build' ? (bar < 2 ? s % 4 === 0 : bar === 2 ? s % 2 === 0 : false) : s % 4 === 0 || (drive && s === 14);
+      if (kickOn) { Dr('kick', n === 'build' ? .8 + bar * .08 : 1); pump(drop || drive ? .18 : .45); }
+      // Snare-Wirbel im Build-up, immer dichter und heller; am Ende Rauschen nach oben
+      if (n === 'build') { const every = [4, 4, 2, 1][bar]; if (s % every === 0) Dr('snare', .45 + (bar * 16 + s) / 64 * .7, 0, 1 + (bar * 16 + s) / 64 * .35); if (bar === 2 && s === 0) Dr('rise', 1); }
+      else if (n !== 'intro' && n !== 'break' && (s === 4 || s === 12)) Dr('clap', drop ? 1.1 : .9);
+      if (W.si && bar === 0 && s === 0 && (drop || n === 'break')) Dr('crash', 1);
+      if (n !== 'build' || bar < 3) {
+        if (s % 4 === 2 && n !== 'intro') Dr('hato', drop ? 1 : .8);
+        if (drop || drive || hurry ? true : s % 2 === 0) if (n !== 'break' && !(n === 'intro' && bar < 1)) Dr('hat', s % 4 === 0 ? 1 : s % 2 ? .55 : .8);
+      }
+      // Bass: 808 auf der Eins, in Strophe Achtel-Offbeats, im Drop rollender Reese mit Oktavsprüngen
+      if (s === 0 && n !== 'intro' && !(n === 'build' && bar === 3)) smNote('sub', C.root - 12, t, drop ? .4 : .32, d16 * (drop ? 6 : 14));
+      if (n === 'vers' && s % 4 === 2) smNote('bass', C.root, t, .3, d16 * 1.6);
+      if ((drop || drive) && s % 4 !== 0) smNote('bass', C.root + (s % 8 === 6 ? 12 : 0), t, s % 2 ? .22 : .3, d16 * .9);
+      if (n === 'build' && bar === 3 && s % 2 === 0) smNote('bass', C.root + s, t, .22, d16 * .9);
+      // Flächen: Intro/Break lang, im Drop gepumpte Offbeat-Stabs
+      if ((n === 'intro' || n === 'break' || n === 'vers') && s === 0) C.tri.forEach((x, k) => smNote('pad', x, t, n === 'vers' ? .09 : .13, d16 * 16, (k - 1) * .4));
+      if (drop && s % 4 === 2) C.tri.forEach((x, k) => smNote('pad', x + 12, t, .09, d16 * 1.6, (k - 1) * .5));
+      // Arpeggio im Intro/Strophe/Build, Melodie: Strophe/Break weich, Drop als Pluck + Lead eine Oktave drüber im zweiten Drop
+      if ((n === 'intro' || n === 'vers' || n === 'build') && s % 2 === 0) smNote('pluck', C.tri[(s / 2) % 3] + 12 + (s % 8 === 6 ? 12 : 0), t, n === 'build' ? .08 + bar * .02 : .09, 0, s % 4 ? .35 : -.35);
+      if (n === 'vers' || n === 'break') X.M('lead', 0, .15, true, -.1);
+      if (drop) { X.M('pluck', 12, .34, false, .1); if (n === 'drop2' || drive) X.M('lead', 0, .16, true, -.2); }
+      if (drive && !drop && s % 2 === 1) smNote('pluck', C.tri[(s >> 1) % 3] + 24, t, .05, 0, .3);
     } }
   : T6 ? { file: 'monsterstadt', gain: 1.5, kit: KIT_MONSTERSTADT, run: 'clav', runO: 12,
     form: [{ n: 'stomp', ch: 'Dm Dm Dm Dm' }, { n: 'strophe', ch: 'Dm Dm Bb A Dm Dm Bb A', mel: 'A' }, { n: 'refrain', ch: 'Gm A Dm Dm Gm A Bb A', mel: 'B' }, { n: 'stomp', ch: 'Dm Dm Dm Dm' },
@@ -2095,8 +2113,9 @@ function musicInit() {
   }
   if (T3) { MUS.jg = sVerb(ac, MUS.gain, 2.4, .28); jgLoad(); }
   else if (SM.def) {   // alle anderen Tische: Hall (Tiefsee zusätzlich Echo) für die Aufnahmen, Datei nachladen
-    const rv = sVerb(ac, MUS.gain, T4 ? 1.2 : 2.0, T4 ? .12 : .22);
-    if (T2 && MUS.echo) { const inp = ac.createGain(), sd = ac.createGain(); sd.gain.value = .35; inp.connect(rv); inp.connect(sd).connect(MUS.echo); MUS.sm = inp; } else MUS.sm = rv;
+    const rv = sVerb(ac, MUS.gain, T4 ? 1.2 : T7 ? 1.4 : 2.0, T4 ? .12 : T7 ? .1 : .22);
+    if (T7) { MUS.duck = ac.createGain(); MUS.duck.connect(rv); MUS.sm = MUS.duck; MUS.dry = MUS.gain; }   // Wildfang: Sidechain-Pumpen, Schlagzeug trocken
+    else if (T2 && MUS.echo) { const inp = ac.createGain(), sd = ac.createGain(); sd.gain.value = .35; inp.connect(rv); inp.connect(sd).connect(MUS.echo); MUS.sm = inp; } else MUS.sm = rv;
     smLoad();
   }
   fxLoad();   // Jaguar: Hall für die Instrumente, Aufnahmen nachladen
