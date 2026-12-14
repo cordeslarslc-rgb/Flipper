@@ -624,9 +624,18 @@ html.booted .menu:not([hidden]) .menu-card, html.booted .acct:not([hidden]) .acc
 .pills { gap: 4px; bottom: calc(var(--sab, env(safe-area-inset-bottom, 0px)) + 10px); }
 .pill { font-size: .72rem; padding: 3px 10px; gap: 7px; background: rgba(10, 6, 22, .62); }
 .pill .meter { width: 46px; }
-@media (min-width: 900px) { .pills { top: calc(env(safe-area-inset-top, 0px) + 8px); left: 8px; } body.nobox .pills { top: calc(env(safe-area-inset-top, 0px) + 58px); } }
-body:not(.nobox) .hud .stats { display: none !important; }   /* Punkte, Kugel, Level stehen schon auf der Anzeigetafel des Automaten */
-body.nobox .stat:not(:has(#score)):not(:has(#ball)) { display: none !important; }   /* Kameras ohne Anzeigetafel im Bild: nur Punkte + Kugel */
+@media (min-width: 900px) { .pills { top: calc(env(safe-area-inset-top, 0px) + 8px); left: 8px; } body:is(.nobox, .lowgfx) .pills { top: calc(env(safe-area-inset-top, 0px) + 58px); } }
+body:not(.nobox):not(.lowgfx) .hud .stats { display: none !important; }   /* Punkte, Kugel, Level stehen schon auf der Anzeigetafel des Automaten */
+body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: none !important; }
+#gfxPop { position: absolute; z-index: 9; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 64px); transform: translate(-50%, -8px); opacity: 0; transition: opacity .25s, transform .25s;
+  display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 14px; border-radius: 14px; background: rgba(16, 10, 34, .95); border: 1px solid rgba(255,255,255,.18); box-shadow: 0 10px 30px rgba(0,0,0,.45); color: #fff; max-width: calc(100vw - 20px); box-sizing: border-box; }
+#gfxPop.on { opacity: 1; transform: translate(-50%, 0); }
+#gfxPop > span:first-child { font-size: 22px; }
+#gfxPop b { font-family: var(--display, sans-serif); font-weight: 400; color: var(--amber); display: block; }
+#gfxPop small { color: rgba(255,255,255,.75); font-size: 12px; }
+#gfxPop .btn-primary { white-space: nowrap; padding: 8px 14px; font-size: 14px; }
+#gfxPop .gx { width: 30px; height: 30px; padding: 0; border-radius: 8px; flex: none; }
+@media (max-width: 560px) { #gfxPop small { display: none; } #gfxPop b { white-space: nowrap; } }   /* Kameras ohne Anzeigetafel im Bild: nur Punkte + Kugel */
 @media (max-width: 560px) {
   .stat:has(#best), .stat:has(#mult) { display: none; }
   .stats { gap: 5px; } .stat { min-width: 38px; padding: 2px 7px 3px; }
@@ -749,7 +758,7 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
   <div id="fps" hidden></div>
   <div class="toast" id="toast" role="status" hidden></div>
   <div class="bar">
-    <span class="keys"><kbd>←</kbd>/<kbd>→</kbd> Flipper · <kbd>Leertaste</kbd> Abschuss · <kbd>↑</kbd> schubsen · <kbd>C</kbd> Kamera · <kbd>P</kbd> Pause</span>
+    <span class="keys"><kbd>←</kbd>/<kbd>→</kbd> Flipper · <kbd>Leertaste</kbd> Abschuss · <kbd>C</kbd> Kamera · <kbd>P</kbd> Pause</span>
     <span class="touch hint-touch">Links/rechts tippen · rechts halten = Abschuss</span>
     <button id="cam">Kamera: Tisch</button>
     <button id="rules">Menü</button>
@@ -861,7 +870,7 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
       <h3 class="sub">Rund ums Spiel</h3>
       <dl>
         <dt>Kickback</dt><dd>Schießt die Kugel aus dem linken Ausgang zurück ins Spiel, solange er leuchtet.</dd>
-        <dt>Bonus</dt><dd>Am Ende jeder Kugel wird der gesammelte Bonus mal Multiplikator gezählt. Bei Tilt verfällt er.</dd>
+        <dt>Bonus</dt><dd>Am Ende jeder Kugel wird der gesammelte Bonus mal Multiplikator gezählt.</dd>
         <dt>Level</dt><dd>Jedes Level hat ein Ziel. Geschafft: neuer Tisch, neue Farben, Level-Bonus.</dd>
         <dt>Match</dt><dd>Nach dem Spiel: stimmt die Zahl mit der Zehnerstelle deiner Punkte überein, gibt es ein Freispiel.</dd>
       </dl>
@@ -874,7 +883,7 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
         <div class="seg" role="group" aria-label="Tisch"><button data-tbl="nachtfalter">Nachtfalter</button><button data-tbl="tiefsee">Tiefsee</button><button data-tbl="jaguar">Jaguar</button><button data-tbl="buehnenbrand">Bühnenbrand</button><button data-tbl="goldrausch">Goldrausch</button><button data-tbl="behemoth">Monsterstadt</button><button data-tbl="wildfang">Wildfang</button><button data-tbl="piratenbucht">Piratenbucht</button></div>
         <span>Grafik</span>
         <div class="seg" role="group" aria-label="Grafik">
-          <button data-gfx="auto" aria-pressed="true">Auto</button><button data-gfx="2">Hoch</button><button data-gfx="1">Mittel</button><button data-gfx="0">Niedrig</button>
+          <button data-gfx="auto" aria-pressed="true">Auto</button><button data-gfx="4">Sehr hoch</button><button data-gfx="3">Hoch</button><button data-gfx="2">Mittel</button><button data-gfx="1">Niedrig</button><button data-gfx="0">Sehr niedrig</button>
         </div>
         <span></span><small id="gfxNow">Automatisch</small>
         <span>FPS</span>
@@ -903,15 +912,13 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
         </div>
       </div>
           <p class="note" id="vinfo" style="opacity:.6"></p>
-          <p class="note">Ruckelt es: Grafik auf Auto oder Niedrig stellen. Auf iPhone und iPad begrenzt der Stromsparmodus Spiele auf 30 Bilder pro Sekunde.</p>
+          <p class="note">Ruckelt es: Grafik auf Auto stellen – dann regelt das Spiel die Stufe selbst hoch und runter. Auf iPhone und iPad begrenzt der Stromsparmodus Spiele auf 30 Bilder pro Sekunde.</p>
           <h3 class="sub">Steuerung</h3>
           <div class="keys-grid">
             <span><kbd>←</kbd> <kbd>A</kbd></span><span>linker Flipper</span>
             <span><kbd>→</kbd> <kbd>D</kbd></span><span>rechte Flipper (unten und oben)</span>
             <span><kbd>Leertaste</kbd></span><span>halten und loslassen: Abschuss</span>
-            <span><kbd>↑</kbd> <kbd>W</kbd></span><span>Tisch schubsen (Vorsicht, Tilt)</span>
-            <span><kbd>Q</kbd> <kbd>E</kbd></span><span>gezielt nach links oder rechts schubsen</span>
-            <span>Gamepad</span><span>Schultertasten Flipper, A Abschuss, Y schubsen, Start Menü</span>
+            <span>Gamepad</span><span>Schultertasten Flipper, A Abschuss, Start Menü</span>
             <span><kbd>C</kbd></span><span>Kamera wechseln</span>
             <span><kbd>P</kbd> <kbd>Esc</kbd></span><span>Pause und Menü</span>
             <span>Touch</span><span>links oder rechts tippen, rechts halten zum Abschießen</span>
@@ -937,7 +944,7 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
 (function () {
   try {
     if (localStorage.getItem('kugelblitz-reset') === '1') return;
-    var keep = ['flipper-table', 'flipper-premium', 'nachtfalter-sound', 'nachtfalter-music', 'nachtfalter-gfx', 'nachtfalter-fps', 'nachtfalter-vib', 'nachtfalter-cam', 'nachtfalter-liveshare', 'nachtfalter-live'];
+    var keep = ['flipper-table', 'flipper-premium', 'nachtfalter-sound', 'nachtfalter-music', 'nachtfalter-gfx', 'kb-gfx', 'nachtfalter-fps', 'nachtfalter-vib', 'nachtfalter-cam', 'nachtfalter-liveshare', 'nachtfalter-live'];
     var del = [];
     for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (keep.indexOf(k) < 0 && /^(nachtfalter|tiefsee|supernova|jaguar|buehnenbrand|goldrausch|behemoth|wildfang|piratenbucht|flipper)(-|$)/.test(k)) del.push(k); }
     del.forEach(function (k) { localStorage.removeItem(k); });
@@ -3735,6 +3742,7 @@ function launch() {
   S.charging = false; S.charge = 0;
 }
 function nudge(d = 0) {
+  return;   // Schubsen gibt es nicht mehr
   if (VIEW) return;
   if (S.over || S.tilted || S.paused) return;
   FX.shake(0.5); thump(90, 40, .15, .5); buzz(30);
@@ -8810,17 +8818,17 @@ const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.2, 0.12, 0.95);
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
 // Pro Grafikstufe ein Budget an Bildpunkten: große, hochauflösende Bildschirme (iPad) rechnen nicht mehr als nötig
-const PIX_BUDGET = [0.65e6, 1.2e6, 2.6e6], DPR_CAP = [1, 1.25, 2];
+const PIX_BUDGET = [0.32e6, 0.65e6, 1.2e6, 2.6e6, 5.5e6], DPR_CAP = [.75, 1, 1.25, 2, 2.75];   // Sehr niedrig … Sehr hoch
 let pixScale = 1; // schwache Geräte: Auflösung stufenweise weiter senken, damit die Flipper ohne Verzögerung reagieren
 function pixelRatioFor(l, w, h) {
-  const dpr = window.devicePixelRatio || 1, want = l === 2 ? Math.max(dpr, 1.25) : dpr;
-  const bud = l === 2 && touchDevice ? (Math.min(w, h) < 520 ? 1.1e6 : 1.7e6) : PIX_BUDGET[l];   // Handy: knapp 1,8-fache Pixeldichte ist auf dem kleinen Schirm genauso scharf, aber viel schneller   // Tablets: „Hoch“ mit etwas weniger Bildpunkten, sonst wird es zäh
-  return Math.max(l === 0 ? .4 : .6, Math.min(want, DPR_CAP[l], Math.sqrt(bud * (l === 0 ? pixScale : 1) / Math.max(1, w * h))));
+  const dpr = window.devicePixelRatio || 1, want = l === 4 ? Math.max(dpr * 1.3, 2) : l === 3 ? Math.max(dpr, 1.25) : dpr;
+  const bud = l >= 3 && touchDevice ? (Math.min(w, h) < 520 ? (l === 4 ? 2e6 : 1.1e6) : (l === 4 ? 3e6 : 1.7e6)) : PIX_BUDGET[l];   // Handy: knapp 1,8-fache Pixeldichte ist auf dem kleinen Schirm genauso scharf, aber viel schneller   // Tablets: „Hoch“ mit etwas weniger Bildpunkten, sonst wird es zäh
+  return Math.max(l === 0 ? .3 : l === 1 ? .4 : .6, Math.min(want, DPR_CAP[l], Math.sqrt(bud * (l === 0 ? pixScale : 1) / Math.max(1, w * h))));
 }
 function resize() {
   const w = canvas.clientWidth, h = canvas.clientHeight;
   document.querySelector('.pills').style.bottom = (document.querySelector('.bar').offsetHeight + 6) + 'px';
-  const pr = pixelRatioFor(qLevel, w, h);
+  const pr = pixelRatioFor(gq, w, h);
   renderer.setPixelRatio(pr); composer.setPixelRatio(pr);
   renderer.setSize(w, h, false); composer.setSize(w, h); bloom.setSize(w * pr, h * pr);
   camera.aspect = w / h; camera.updateProjectionMatrix();
@@ -8829,24 +8837,38 @@ function resize() {
 addEventListener('resize', () => resize());
 
 // ---------- Grafikstufen: automatisch herunterschalten, wenn es ruckelt ----------
-const QUAL = ['Niedrig', 'Mittel', 'Hoch'];
+const QUAL = ['Sehr niedrig', 'Niedrig', 'Mittel', 'Hoch', 'Sehr hoch'];
 const touchDevice = /iPad|iPhone|iPod|Android/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-let qMode = 'auto', qLevel = touchDevice ? 1 : 2;
-try { const q = localStorage.getItem('nachtfalter-gfx'); if (q && q !== 'auto') { qMode = 'fix'; qLevel = +q; } } catch (e) {}
+const GQ_LV = [0, 0, 1, 2, 2];   // 5 Grafikstufen -> Effektstufe (0 ohne Schatten/Glühen, 1 einfache Schatten, 2 alles)
+let qMode = 'fix', gq = 3, qLevel = 2;
+try {
+  let q = localStorage.getItem('kb-gfx');
+  if (q === null) { const o = localStorage.getItem('nachtfalter-gfx'); if (o) q = o === 'auto' ? 'auto' : String(Math.min(4, +o + 1)); }   // alte Stufen 0–2 = Niedrig–Hoch
+  if (q === null && (localStorage.getItem('kb-intro') || localStorage.getItem(KEY + '-hs'))) q = 'auto';   // wer schon gespielt hat, behält „Auto“
+  if (q === 'auto') { qMode = 'auto'; gq = touchDevice ? 2 : 3; } else if (q !== null && q !== '' && +q >= 0 && +q <= 4) gq = +q;   // neue Spieler: „Hoch“
+} catch (e) {}
+qLevel = GQ_LV[gq];
 function applyQuality(l) {
+  l = Math.max(0, Math.min(4, l));
   if (l > 0) pixScale = 1;
-  qLevel = l;
-  key.castShadow = l > 0;
-  flashLight.visible = l === 2 && !touchDevice;   // jedes Punktlicht kostet in jedem Bildpunkt Rechenzeit
-  fill.visible = l > 0;
-  renderer.shadowMap.type = l === 2 && !touchDevice ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
-  const samples = l === 2 && !touchDevice ? 4 : 2;   // Tablet/Handy: hohe Pixeldichte, 2-fach-Glättung reicht
+  gq = l; qLevel = GQ_LV[l]; const ql = qLevel;
+  key.castShadow = ql > 0;
+  flashLight.visible = ql === 2 && !touchDevice;   // jedes Punktlicht kostet in jedem Bildpunkt Rechenzeit
+  fill.visible = ql > 0;
+  renderer.shadowMap.type = ql === 2 && !touchDevice ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
+  const samples = l === 4 && !touchDevice ? 8 : ql === 2 && !touchDevice ? 4 : 2;   // Tablet/Handy: hohe Pixeldichte, 2-fach-Glättung reicht
   for (const rt of [composer.renderTarget1, composer.renderTarget2]) if (rt.samples !== samples) { rt.samples = samples; rt.dispose(); }
-  const size = l === 2 ? 2048 : 1024;
+  const size = l === 4 ? 4096 : ql === 2 ? 2048 : 1024;
   if (key.shadow.mapSize.x !== size) { key.shadow.mapSize.set(size, size); if (key.shadow.map) { key.shadow.map.dispose(); key.shadow.map = null; } }
+  document.body.classList.toggle('lowgfx', l <= 1);   // grobe Auflösung: Punkte zusätzlich scharf als Anzeige oben links
   resize();
   document.querySelectorAll('[data-gfx]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.gfx === (qMode === 'auto' ? 'auto' : String(l)))));
   $('gfxNow').textContent = (qMode === 'auto' ? 'Automatisch, gerade ' : '') + QUAL[l];
+}
+function setGfx(v) {
+  qMode = v === 'auto' ? 'auto' : 'fix';
+  try { localStorage.setItem('kb-gfx', v); } catch (e) {}
+  perfWait = 2; upN = 0; autoCap = 4; gfxPopHide(); applyQuality(v === 'auto' ? Math.min(gq, touchDevice ? 3 : 4) : +v);
 }
 let perfAcc = 0, perfN = 0, perfWait = 3;
 let fpsOn = false; try { fpsOn = localStorage.getItem('nachtfalter-fps') === '1'; } catch (e) {}
@@ -8854,30 +8876,56 @@ let fpsAcc = 0, fpsN = 0;
 function fpsTick(dt) {
   if (!fpsOn) return;
   fpsAcc += dt; fpsN++;
-  if (fpsAcc >= .5) { $('fps').textContent = Math.round(fpsN / fpsAcc) + ' FPS · ' + QUAL[qLevel]; fpsAcc = 0; fpsN = 0; }
+  if (fpsAcc >= .5) { $('fps').textContent = Math.round(fpsN / fpsAcc) + ' FPS · ' + QUAL[gq]; fpsAcc = 0; fpsN = 0; }
 }
 function setFps(on) {
   fpsOn = on; $('fps').hidden = !on; try { localStorage.setItem('nachtfalter-fps', on ? '1' : '0'); } catch (e) {}
   document.querySelectorAll('[data-fps]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.fps === '1') === on)));
 }
-let slowN = 0, slowHinted = false;
+// Hinweis mit Knopf: ruckelt es gleich am Anfang bei fester Grafikstufe, ein paar Sekunden „Auf Auto stellen“ anbieten
+let gfxPopT = 0;
+function gfxPopHide() { const el = $('gfxPop'); if (el) { el.classList.remove('on'); setTimeout(() => el.remove(), 300); } clearTimeout(gfxPopT); }
+function gfxPop() {
+  if ($('gfxPop')) return;
+  const el = document.createElement('div'); el.id = 'gfxPop'; el.setAttribute('role', 'status');
+  el.innerHTML = '<span>🐢</span><span><b>Ruckelt es?</b><small>Dein Gerät schafft „' + QUAL[gq] + '“ nicht flüssig.</small></span><button class="btn-primary">Auf Auto stellen</button><button class="gx" aria-label="Schließen">✕</button>';
+  $('app').appendChild(el); requestAnimationFrame(() => el.classList.add('on'));
+  el.querySelector('.btn-primary').addEventListener('click', e => { e.stopPropagation(); setGfx('auto'); say('Grafik: Automatisch', 1.6, true); });
+  el.querySelector('.gx').addEventListener('click', e => { e.stopPropagation(); gfxPopHide(); });
+  el.addEventListener('pointerdown', e => e.stopPropagation());
+  gfxPopT = setTimeout(gfxPopHide, 9000);
+}
+let slowN = 0, slowHinted = false, playT = 0, upN = 0, autoCap = 4, capT = 0, fpsTop = 0, lastUp = -1;
 function watchPerf(dt) {
   if (document.hidden || S.paused) return;
   if (perfWait > 0) { perfWait -= dt; return; }
+  if (!menuOpen() && !S.over) playT += dt;
+  if (capT > 0 && (capT -= dt) <= 0) autoCap = 4;   // nach einer Weile wieder höher probieren
   perfAcc += dt; perfN++;
   if (perfAcc >= 1.5) {
     const fps = perfN / perfAcc; perfAcc = 0; perfN = 0;
-    if (qMode !== 'auto') {   // feste Grafikstufe: nichts umstellen, aber einmal auf „Auto“ hinweisen, wenn es deutlich ruckelt
-      slowN = fps < 32 && qLevel > 0 && !S.over ? slowN + 1 : 0;
-      if (slowN >= 3 && !slowHinted && $('toast').hidden) {
+    fpsTop = Math.max(fpsTop * .995, fps);   // ungefähr die Bildwiederholrate des Bildschirms
+    if (qMode !== 'auto') {   // feste Grafikstufe: nichts umstellen, aber auf „Auto“ hinweisen, wenn es deutlich ruckelt
+      slowN = fps < 40 && gq > 0 && !S.over && !menuOpen() ? slowN + 1 : 0;
+      if (slowN >= 2 && !slowHinted && playT < 45) { slowHinted = true; gfxPop(); }
+      else if (slowN >= 3 && !slowHinted && $('toast').hidden) {
         slowHinted = true; const t = $('toast');
-        t.innerHTML = '<span>🐢</span><span><b>Ruckelt es?</b><small>Die Grafik steht fest auf „' + QUAL[qLevel] + '“. Unter Einstellungen → Grafik „Auto“ wählen, dann passt sich das Spiel deinem Gerät an.</small></span>';
+        t.innerHTML = '<span>🐢</span><span><b>Ruckelt es?</b><small>Die Grafik steht fest auf „' + QUAL[gq] + '“. Unter Einstellungen → Grafik „Auto“ wählen, dann passt sich das Spiel deinem Gerät an.</small></span>';
         t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 9000);
       }
       return;
     }
-    if (fps < 55 && qLevel > 0) { applyQuality(qLevel - 1); perfWait = 1.5; }
-    else if (fps < 48 && qLevel === 0 && pixScale > .2) { pixScale *= .65; resize(); perfWait = 1.5; }
+    // Automatisch: runter, wenn es ruckelt – wieder hoch, wenn reichlich Luft ist
+    if (fps < 50 && gq > 0) {
+      if (lastUp === gq) { autoCap = gq - 1; capT = 90; }   // gerade erst hochgeschaltet und zu viel: diese Stufe eine Weile nicht mehr
+      lastUp = -1; upN = 0; applyQuality(gq - 1); perfWait = 1.5;
+    }
+    else if (fps < 45 && gq === 0 && pixScale > .2) { pixScale *= .65; resize(); perfWait = 1.5; }
+    else if (fps >= 56 && fps >= fpsTop * .93) {
+      if (gq === 0 && pixScale < 1) { if (++upN >= 3) { upN = 0; pixScale = Math.min(1, pixScale / .65); resize(); perfWait = 1.5; } }
+      else if (gq < Math.min(autoCap, touchDevice ? 3 : 4) && ++upN >= 4) { upN = 0; lastUp = gq + 1; applyQuality(gq + 1); perfWait = 2; }
+    }
+    else upN = 0;
   }
 }
 
@@ -9212,8 +9260,6 @@ addEventListener('keydown', e => {
 
   if (e.code in keyMap) { e.preventDefault(); if (!e.repeat) press(keyMap[e.code], true); }
   else if (plungeKeys.includes(e.code)) { e.preventDefault(); if (!e.repeat) plunger(true); }
-  else if ((e.code === 'ArrowUp' || e.code === 'KeyW') && !e.repeat) { e.preventDefault(); nudge(); }
-  else if ((e.code === 'KeyQ' || e.code === 'KeyE') && !e.repeat) { e.preventDefault(); nudge(e.code === 'KeyQ' ? -1 : 1); }
   else if (e.code === 'KeyC' && !e.repeat) cycleCam();
   else if ((e.code === 'KeyP' || e.code === 'Escape') && !e.repeat && !S.entry) openMenu('home');
 });
@@ -9290,11 +9336,7 @@ function setSound(m, quiet) {
 }
 btn('mute', () => setSound((soundMode + 1) % 3));
 document.querySelectorAll('[data-snd]').forEach(b => b.addEventListener('click', () => setSound(+b.dataset.snd)));
-document.querySelectorAll('[data-gfx]').forEach(b => b.addEventListener('click', () => {
-  const v = b.dataset.gfx; qMode = v === 'auto' ? 'auto' : 'fix';
-  try { localStorage.setItem('nachtfalter-gfx', v); } catch (e) {}
-  perfWait = 2; applyQuality(v === 'auto' ? (touchDevice ? 1 : 2) : +v);
-}));
+document.querySelectorAll('[data-gfx]').forEach(b => b.addEventListener('click', () => setGfx(b.dataset.gfx)));
 setSound(soundMode, true);
 document.querySelectorAll('[data-tbl]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.tbl === TABLE_ID)); b.addEventListener('click', () => switchTable(b.dataset.tbl)); });
 document.querySelectorAll('[data-fps]').forEach(b => b.addEventListener('click', () => setFps(b.dataset.fps === '1')));
@@ -9331,7 +9373,7 @@ function pollPad() {
     if (edge('L')) press(0, true); if (rel('L')) press(0, false);
     if (edge('R')) press(1, true); if (rel('R')) press(1, false);
     if (edge('A')) plunger(true); if (rel('A')) plunger(false);
-    if (edge('N')) nudge(); if (edge('S')) openMenu('home');
+    if (edge('S')) openMenu('home');
   }
   Object.assign(padPrev, st);
 }
@@ -9408,7 +9450,7 @@ if (T4) $('hurryPill').children[2].textContent = 'Kiste!';
 if (T5) $('hurryPill').children[2].textContent = 'Goldmine!';
 if (T2) $('hurryPill').children[2].textContent = 'Wal!';
 if (T3) $('hurryPill').children[2].textContent = 'Maul!';
-applyLevel(); serve(false); resize(); applyQuality(qLevel);
+applyLevel(); serve(false); resize(); applyQuality(gq);
 (function swCheck() { // Grafikbeschleunigung aus -> Hinweis, sonst wundert man sich über träge Flipper
   let name = ''; try { const gl = renderer.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info'); name = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || ''); } catch (e) {}
   if (!/swiftshader|llvmpipe|softpipe|basic render|software/i.test(name)) return;
@@ -9473,9 +9515,9 @@ applyLevel(); serve(false); resize(); applyQuality(qLevel);
     const el = document.createElement('div'); el.id = 'whelp'; if (first) el.className = 'first';
     el.innerHTML = '<div class="hc"><button class="hx" aria-label="Schließen">✕</button>' + (first ? '<h3>So spielst du</h3>' : '') + (touch
       ? '<div class="ph"><div class="zl">' + IC.tap + '<span class="l">Linker Flipper</span><small>Linke Hälfte tippen</small></div><div class="zr">' + IC.tap + '<span class="l">Rechter Flipper</span><small>Halten + loslassen = Abschuss</small></div></div>'
-        + (first ? '<ul class="tips"><li><b>Kugel abschießen:</b> Finger auf die rechte Seite legen, halten und loslassen – je länger, desto fester.</li><li><b>Schubsen:</b> runder Knopf unten in der Mitte.</li></ul>' : '')
+        + (first ? '<ul class="tips"><li><b>Kugel abschießen:</b> Finger auf die rechte Seite legen, halten und loslassen – je länger, desto fester.</li></ul>' : '')
       : '<div class="hrows"><div class="k"><kbd>←</kbd><kbd>→</kbd></div><span class="l">Flipper</span><div class="k"><kbd class="w">Leertaste</kbd></div><span class="l">Halten · Abschuss</span>'
-        + '<div class="k"><kbd>↑</kbd></div><span class="l">Schubsen</span><div class="k"><kbd>C</kbd></div><span class="l">Kamera</span><div class="k"><kbd>F</kbd></div><span class="l">Vollbild</span><div class="k"><kbd>P</kbd></div><span class="l">Menü · Pause</span></div>'
+        + '<div class="k"><kbd>C</kbd></div><span class="l">Kamera</span><div class="k"><kbd>F</kbd></div><span class="l">Vollbild</span><div class="k"><kbd>P</kbd></div><span class="l">Menü · Pause</span></div>'
         + (first ? '<ul class="tips"><li><b>Kugel abschießen:</b> Leertaste gedrückt halten und loslassen – je länger, desto fester.</li></ul>' : ''))
       + (first ? '<button class="go btn-primary">Los geht\'s!</button>' : '') + '</div>';
     $('app').appendChild(el); hEl = el;
