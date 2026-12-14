@@ -2,14 +2,14 @@ Musik und Effekt-Geräusche aus echten Instrumenten-Aufnahmen (Ordner musik/):
   dschungel.mp3     (Jaguar)       Marimba, Schlitztrommel, Conga, Bongos, Shaker, Rahmentrommel, Okarina, Kalimba
   nachtfalter.mp3   (Nachtfalter)  Klavier, Vibraphon, Schlagzeug, Klatschen
   tiefsee.mp3       (Tiefsee)      Flügel, gestrichenes Vibraphon, Ocean Drum, Windspiel, Klanghölzer, Bass-Trommel
-  buehnenbrand.mp3  (Bühnenbrand)  Schlagzeug mit Becken und Tom
+  buehnenbrand.mp3  (Bühnenbrand)  verzerrte E-Gitarre, Lead-Gitarre und E-Bass (FreePats), Schlagzeug mit Becken und Tom (VCSL)
   goldrausch.mp3    (Goldrausch)   Strumstick, Mundharmonika, Cajon, Holzblock, Shaker, Kuhglocke
   monsterstadt.mp3  (Monsterstadt) FM-Klavier und Clavisynth (Yamaha TX81Z), Schlagzeug, Pauke, Amboss
   wildfang.mp3      (Wildfang)     Harfe, Blockflöte, Glockenspiel, Rahmentrommel, Tamburin, Shaker, Klatschen
   piratenbucht.mp3  (Piratenbucht) Klavier, Mundharmonika, gestrichenes Psalterium, Tamburin, Klatschen, Handglocke
   effekte.mp3       (alle Tische)  Holzblock, Tom, Bass-Trommel, Klanghölzer, Snare, Agogo
-Alle Aufnahmen stammen aus der Versilian Community Sample Library (VCSL),
-https://github.com/sgossner/VCSL
+Die Aufnahmen stammen aus der Versilian Community Sample Library (VCSL), https://github.com/sgossner/VCSL,
+und für Gitarre und Bass aus FreePats (Electric Guitar FSBS, Electric Bass YR), https://freepats.zenvoid.org/
 Lizenz: Creative Commons CC0 1.0 Universal (gemeinfrei, keine Bedingungen).
 Die Aufnahmen wurden gekürzt, in der Lautstärke angeglichen und je Tisch zu einer Datei zusammengefügt.
 Die Stücke selbst (Melodien, Akkorde, Rhythmen) sind eigens für das Spiel geschrieben und werden im Spiel aus den Aufnahmen zusammengesetzt.

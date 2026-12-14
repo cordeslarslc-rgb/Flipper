@@ -1547,7 +1547,7 @@ function mCrash(t) { mNoise(t, 1.4, .16, 'highpass', 6000); }
 const rkK = (t, v = 1) => SM.buf ? smDrum('kick', t, .55 * v) : mKick(t, v), rkS = (t, v = 1) => SM.buf ? smDrum('snare', t, .42 * v, .05) : mSnare(t, v);
 const rkH = (t, open) => SM.buf ? smDrum(open ? 'hato' : 'hat', t, .14, .25) : mNoise(t, open ? .1 : .04, .07, 'highpass', 8000), rkC = t => SM.buf ? smDrum('crash', t, .3, -.2) : mCrash(t);
 // Bühnenbrand: richtiger Rock-Song in Teilen (Intro, Strophe mit Riff, Vor-Refrain, Refrain mit Hook, Gitarrensolo, Breakdown, Finale), ca. 2 Minuten
-// Lead-Gitarre mit Vibrato und Hineingleiten in den Ton; Schlagzeug aus echten Aufnahmen, sobald die Datei geladen ist
+// Echte Aufnahmen (FreePats, CC0): verzerrte E-Gitarre, Lead-Gitarre, E-Bass, dazu das Schlagzeug (VCSL). Bis die Datei geladen ist, spielt eine erzeugte Gitarre.
 function mLead(t, n, dur, vol, slide = 0) {
   if (!MUS.dist) return; const f = mtof(n), g = ac.createGain(), lfo = ac.createOscillator(), lg = ac.createGain();
   lfo.frequency.value = 5.6; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(f * .013, t + Math.min(dur, .45)); lfo.connect(lg);
@@ -1557,7 +1557,12 @@ function mLead(t, n, dur, vol, slide = 0) {
     lg.connect(o.frequency); o.connect(g); o.start(t); o.stop(t + dur + .12); }
   g.connect(MUS.dist); lfo.start(t); lfo.stop(t + dur + .12);
 }
-const RK_PW = { E: 52, G: 55, A: 57, B: 47, C: 48, D: 50 };   // Grundton der Powerchords
+const RK_PW = { E: 40, G: 43, A: 45, B: 47, C: 48, D: 50 };   // Grundton der Powerchords (tiefe Saiten)
+const rkPow = (t, r, dur, vol) => { if (!SM.buf) return mGtr(t, [r + 12, r + 19, r + 24], dur, vol); smNote('gtr', r, t, vol, dur, -.25); smNote('gtr', r + 7, t + .005, vol * .8, dur, .25); smNote('gtr', r + 12, t + .01, vol * .55, dur, 0); };
+const rkMute = (t, r, vol) => { if (!SM.buf) return mGtr(t, [r + 12, r + 19], .12, vol, true); smNote('gtm', r, t, vol * 1.3, .13, -.25); smNote('gtm', r + 7, t + .004, vol, .13, .25); };
+const rkOne = (t, n, dur, vol) => SM.buf ? smNote('gtr', n, t, vol * 1.3, dur, -.15) : mGtr(t, [n + 12], dur, vol);
+const rkLead = (t, n, dur, vol, slide) => SM.buf ? smNote('lead', n, t, vol * 2.2, dur, .2) : mLead(t, n, dur, vol, slide);
+const rkBass = (t, r, dur, vol) => SM.buf ? smNote('bass', r - (r - 24 >= 28 ? 24 : 12), t, vol * 2.2, dur) : mVoice('sawtooth', mtof(r), t, dur, vol, 700);
 const RK_SONG = [{ n: 'intro', ch: 'E E E E' }, { n: 'strophe', ch: 'E E C D E E C D', mel: 'A' }, { n: 'vor', ch: 'A C D D', mel: 'V' }, { n: 'refrain', ch: 'E C G D E C D D', mel: 'B' },
   { n: 'strophe', ch: 'E E C D E E C D', mel: 'A' }, { n: 'vor', ch: 'A C D D', mel: 'V' }, { n: 'refrain', ch: 'E C G D E C D D', mel: 'B' },
   { n: 'solo', ch: 'A A E E A A B B' }, { n: 'break', ch: 'E E E E' }, { n: 'finale', ch: 'E C G D E C D D', mel: 'B' }];
@@ -1590,8 +1595,8 @@ function rockStep(t, step, style) {
   const drive = style === 'multi' || style === 'wizard', up = style === 'wizard' ? 12 : 0;
   if (W.pass !== RKV.pass || (W.si === 0 && W.bar === 0 && s === 0)) { RKV.pass = W.pass; rkNewSolo(); }
   if (style === 'calm') {
-    if (s % 2 === 0) mVoice('triangle', mtof(pw[(s / 2) % 3] + 12), t, d16 * 3, .05, 2400);
-    if (s === 0) mVoice('triangle', mtof(r - 12), t, d16 * 16, .14, 400, .05);
+    if (s % 2 === 0) mVoice('triangle', mtof(pw[(s / 2) % 3] + 24), t, d16 * 3, .05, 2400);
+    if (s === 0) mVoice('triangle', mtof(r), t, d16 * 16, .14, 400, .05);
     if (s === 0 || s === 8) rkK(t, .45);
     return;
   }
@@ -1609,18 +1614,18 @@ function rockStep(t, step, style) {
   }
   // Bass
   if (n !== 'intro' || W.bar >= 2) {
-    if (n === 'break') { if (RK_BRK[s] === 'x') mVoice('sawtooth', mtof(r - 12), t, d16 * 2.5, .22, 600); }
-    else if (s % 2 === 0) mVoice('sawtooth', mtof(r - 12 + (s === 14 && n !== 'vor' ? 7 : 0)), t, d16 * 1.8, .2, 700);
+    if (n === 'break') { if (RK_BRK[s] === 'x') rkBass(t, r, d16 * 2.5, .22); }
+    else if (s % 2 === 0) rkBass(t, r + (s === 14 && n !== 'vor' ? 7 : 0), d16 * 1.8, .2);
   }
   // Rhythmus-Gitarre: Riff in Intro und Strophe, klingende Akkorde im Vor-Refrain, Achtel im Refrain, Abgehackt im Breakdown
-  if (n === 'intro' || n === 'strophe') { const x = RK_RIFF[s]; if (x === 'P') mGtr(t, pw, d16 * 2, .2); else if (x === 'm') mGtr(t, pw.slice(0, 2), d16 * 1.1, .15, true); else if (x !== undefined) mGtr(t, [r + x + 12], d16 * 1.8, .14); }
-  else if (n === 'vor') { if (s === 0 || s === 8) mGtr(t, pw, d16 * 7.5, .19); }
-  else if (ref) { if (s % 2 === 0) mGtr(t, pw, d16 * 1.9, s % 8 === 0 ? .2 : .14); }
-  else if (n === 'solo') { if (s === 0 || s === 6 || s === 10) mGtr(t, pw, d16 * (s === 10 ? 6 : 3.5), .17); }
-  else if (n === 'break') { if (RK_BRK[s] === 'x') mGtr(t, pw.slice(0, 2), d16 * 1.6, .2, true); if (W.bar % 2 && s === 12) mGtr(t, [r + 13], d16 * 4, .1); }
+  if (n === 'intro' || n === 'strophe') { const x = RK_RIFF[s]; if (x === 'P') rkPow(t, r, d16 * 2, .2); else if (x === 'm') rkMute(t, r, .15); else if (x !== undefined) rkOne(t, r + x + 12, d16 * 1.8, .14); }
+  else if (n === 'vor') { if (s === 0 || s === 8) rkPow(t, r, d16 * 7.5, .19); }
+  else if (ref) { if (s % 2 === 0) rkPow(t, r, d16 * 1.9, s % 8 === 0 ? .2 : .14); }
+  else if (n === 'solo') { if (s === 0 || s === 6 || s === 10) rkPow(t, r, d16 * (s === 10 ? 6 : 3.5), .17); }
+  else if (n === 'break') { if (RK_BRK[s] === 'x') rkMute(t, r, .2); if (W.bar % 2 && s === 12) rkOne(t, r + 13, d16 * 4, .1); }
   // Lead-Gitarre: Melodie in Strophe, Vor-Refrain und Refrain, eigenes Solo
-  if (W.mel) for (const [s0, nn, l] of W.mel) if (s0 === s) mLead(t, nn + 12 + up, l * d16 * .95, n === 'strophe' ? .07 : .1, s0 % 4 ? 0 : 1);
-  if (n === 'solo') for (const [s0, nn, l] of RKV.solo[W.bar % 8]) if (s0 === s) mLead(t, nn + up, l * d16 * .95, .1, l > 2 && Math.random() < .4 ? 2 : 0);
+  if (W.mel) for (const [s0, nn, l] of W.mel) if (s0 === s) rkLead(t, nn + 12 + up, l * d16 * .95, n === 'strophe' ? .07 : .1, s0 % 4 ? 0 : 1);
+  if (n === 'solo') for (const [s0, nn, l] of RKV.solo[W.bar % 8]) if (s0 === s) rkLead(t, nn + up, l * d16 * .95, .1, l > 2 && Math.random() < .4 ? 2 : 0);
 }
 // Goldrausch: Western mit Twang-Gitarre, Galopp-Rhythmus, Pfeif-Melodie und Peitsche
 function mPluck(t, n, dur, vol) {
@@ -1925,7 +1930,7 @@ function musChordNow(step) {
 function musRunNote(n, t, v, d) {
   if (SM.buf && SM.def.run) smNote(SM.def.run, n + (SM.def.runO || 0), t, v, d, .2);
   else if (T3 && JGS.buf) jgMar(n, t, v * 1.2, .2);
-  else if (T4 && MUS.dist) mLead(n + 12, t, Math.max(.12, d || .12), v * .45);
+  else if (T4 && MUS.dist) rkLead(n + 12, t, Math.max(.12, d || .12), v * .45, 0);
   else mVoice('triangle', mtof(n), t, Math.max(.12, d || .12), v * .25, 4000, .004);
 }
 function musJackpot() { if (!ac || !MUS.gain) return; MUS.run = { at: MUS.step + (4 - MUS.step % 4) % 4 + 1, n: 9 }; }
@@ -1953,7 +1958,7 @@ function fxS(k, vol, rate = 1, pan = 0) {
 }
 const KIT_NACHTFALTER = {"off":{"pno31":[0,2.0],"pno36":[2.25,2.0],"pno43":[4.5,2.0],"pno48":[6.75,2.0],"pno55":[9.0,2.0],"pno60":[11.25,2.0],"pno67":[13.5,2.0],"pno72":[15.75,2.0],"pno79":[18.0,2.0],"vib41":[20.25,2.0],"vib45":[22.5,2.0],"vib52":[24.75,2.0],"vib59":[27.0,2.0],"vib65":[29.25,2.0],"vib69":[31.5,2.0],"vib76":[33.75,2.0],"kick":[36.0,0.5],"snare":[36.75,0.4],"hat":[37.4,0.2],"hato":[37.85,0.5],"clap":[38.6,0.4]},"inst":{"pno":[[42.99,"pno31"],[47.91,"pno36"],[54.96,"pno43"],[60.01,"pno48"],[67.01,"pno55"],[71.97,"pno60"],[78.97,"pno67"],[83.99,"pno72"],[91.02,"pno79"]],"vib":[[53.0,"vib41"],[57.0,"vib45"],[64.0,"vib52"],[71.0,"vib59"],[77.0,"vib65"],[81.0,"vib69"],[88.0,"vib76"]]},"drums":{"kick":["kick",0.5,0],"snare":["snare",0.32,0],"hat":["hat",0.13,0.25],"hato":["hato",0.13,0.25],"clap":["clap",0.24,0.1]}};
 const KIT_TIEFSEE = {"off":{"gp33":[0,2.4],"gp38":[2.65,2.4],"gp44":[5.3,2.4],"gp50":[7.95,2.4],"gp56":[10.6,2.4],"gp62":[13.25,2.4],"gp68":[15.9,2.4],"gp75":[18.55,2.4],"gp81":[21.2,2.4],"pad45":[23.85,3.0],"pad52":[27.1,3.0],"pad62":[30.35,3.0],"pad69":[33.6,3.0],"pad76":[36.85,3.0],"ocean":[40.1,3.0],"kick":[43.35,0.6],"chime":[44.2,2.2],"rim":[46.65,0.25]},"inst":{"gp":[[44.9,"gp33"],[49.93,"gp38"],[55.91,"gp44"],[61.87,"gp50"],[67.97,"gp56"],[73.99,"gp62"],[80.01,"gp68"],[86.96,"gp75"],[92.97,"gp81"]],"pad":[[56.99,"pad45"],[63.99,"pad52"],[73.99,"pad62"],[80.99,"pad69"],[88.0,"pad76"]]},"drums":{"ocean":["ocean",0.2,0],"kick":["kick",0.5,0],"chime":["chime",0.2,0],"rim":["rim",0.2,0.2]}};
-const KIT_BUEHNENBRAND = {"off":{"kick":[0,0.5],"snare":[0.75,0.45],"hat":[1.45,0.2],"hato":[1.9,0.5],"crash":[2.65,1.8],"tom":[4.7,0.6]},"inst":{},"drums":{"kick":["kick",0.5,0],"snare":["snare",0.32,0],"hat":["hat",0.13,0.25],"hato":["hato",0.13,0.25],"crash":["crash",0.28,0],"tom":["tom",0.35,0]}};
+const KIT_BUEHNENBRAND = {"off":{"gtr40":[0,2.4],"gtr45":[2.65,2.4],"gtr48":[5.3,2.4],"gtr50":[7.95,2.4],"gtr52":[10.6,2.4],"gtr55":[13.25,2.4],"gtr59":[15.9,2.4],"gtr61":[18.55,2.4],"gtr64":[21.2,2.4],"gtm40":[23.85,0.45],"gtm45":[24.55,0.45],"gtm48":[25.25,0.45],"gtm50":[25.95,0.45],"gtm52":[26.65,0.45],"gtm55":[27.35,0.45],"lead64":[28.05,2.6],"lead67":[30.9,2.6],"lead71":[33.75,2.6],"lead72":[36.6,2.6],"lead74":[39.45,2.6],"lead77":[42.3,2.6],"lead80":[45.15,2.6],"lead82":[48.0,2.6],"lead85":[50.85,2.6],"bass_E2":[53.7,1.6],"bass_G":[55.55,1.6],"bass_A":[57.4,1.6],"bass_C":[59.25,1.6],"bass_D":[61.1,1.6],"kick":[62.95,0.5],"snare":[63.7,0.45],"hat":[64.4,0.2],"hato":[64.85,0.5],"crash":[65.6,1.8],"tom":[67.65,0.6]},"inst":{"gtr":[[40.02,"gtr40"],[45.06,"gtr45"],[47.94,"gtr48"],[49.99,"gtr50"],[52.02,"gtr52"],[54.92,"gtr55"],[58.99,"gtr59"],[60.99,"gtr61"],[63.96,"gtr64"]],"gtm":[[39.82,"gtm40"],[44.82,"gtm45"],[48.2,"gtm48"],[49.96,"gtm50"],[51.97,"gtm52"],[54.96,"gtm55"]],"lead":[[63.97,"lead64"],[67.03,"lead67"],[70.99,"lead71"],[72.01,"lead72"],[74,"lead74"],[77.01,"lead77"],[80.0,"lead80"],[82.03,"lead82"],[84.98,"lead85"]],"bass":[[31.03,"bass_G"],[32.98,"bass_A"],[36.01,"bass_C"],[37.96,"bass_D"],[39.92,"bass_E2"]]},"drums":{"kick":["kick",0.5,0],"snare":["snare",0.32,0],"hat":["hat",0.13,0.25],"hato":["hato",0.13,0.25],"crash":["crash",0.28,0],"tom":["tom",0.35,0]}};
 const KIT_GOLDRAUSCH = {"off":{"str38":[0,1.6],"str42":[1.85,1.6],"str45":[3.7,1.6],"str49":[5.55,1.6],"str52":[7.4,1.6],"str55":[9.25,1.6],"str59":[11.1,1.6],"str62":[12.95,1.6],"str66":[14.8,1.6],"str69":[16.65,1.6],"harm52":[18.5,2.2],"harm60":[20.95,2.2],"harm64":[23.4,2.2],"harm72":[25.85,2.2],"harm76":[28.3,2.2],"harm84":[30.75,2.2],"cajlo":[33.2,0.45],"cajhi":[33.9,0.35],"wood":[34.5,0.25],"shk":[35.0,0.25],"bell":[35.5,0.5]},"inst":{"str":[[50.09,"str38"],[54.0,"str42"],[57.07,"str45"],[60.99,"str49"],[63.97,"str52"],[67.01,"str55"],[71.0,"str59"],[73.99,"str62"],[78.0,"str66"],[80.96,"str69"]],"harm":[[63.96,"harm52"],[72.01,"harm60"],[76.02,"harm64"],[84.01,"harm72"],[87.98,"harm76"],[96.0,"harm84"]]},"drums":{"cajlo":["cajlo",0.45,0],"cajhi":["cajhi",0.32,0.15],"wood":["wood",0.2,0.3],"shk":["shk",0.11,-0.4],"bell":["bell",0.25,0]}};
 const KIT_MONSTERSTADT = {"off":{"fm36":[0,1.8],"fm40":[2.05,1.8],"fm44":[4.1,1.8],"fm48":[6.15,1.8],"fm52":[8.2,1.8],"fm56":[10.25,1.8],"fm60":[12.3,1.8],"fm64":[14.35,1.8],"fm68":[16.4,1.8],"fm72":[18.45,1.8],"fm76":[20.5,1.8],"fm80":[22.55,1.8],"fm84":[24.6,1.8],"clav36":[26.65,1.2],"clav40":[28.1,1.2],"clav44":[29.55,1.2],"clav48":[31.0,1.2],"clav52":[32.45,1.2],"clav56":[33.9,1.2],"clav60":[35.35,1.2],"clav64":[36.8,1.2],"clav68":[38.25,1.2],"clav72":[39.7,1.2],"clav76":[41.15,1.2],"clav80":[42.6,1.2],"clav84":[44.05,1.2],"kick":[45.5,0.5],"snare":[46.25,0.4],"hat":[46.9,0.2],"timp":[47.35,1.8],"anvil":[49.4,0.6]},"inst":{"fm":[[36.01,"fm36"],[39.97,"fm40"],[43.99,"fm44"],[47.97,"fm48"],[52.0,"fm52"],[55.99,"fm56"],[59.99,"fm60"],[64.0,"fm64"],[67.99,"fm68"],[71.99,"fm72"],[76.0,"fm76"],[79.99,"fm80"],[83.99,"fm84"]],"clav":[[60.04,"clav36"],[64.04,"clav40"],[68.02,"clav44"],[72.02,"clav48"],[76.02,"clav52"],[80.01,"clav56"],[84.01,"clav60"],[88.02,"clav64"],[92.01,"clav68"],[96.01,"clav72"],[100.01,"clav76"],[104.01,"clav80"],[108.01,"clav84"]]},"drums":{"kick":["kick",0.5,0],"snare":["snare",0.32,0],"hat":["hat",0.13,0.25],"timp":["timp",0.45,0],"anvil":["anvil",0.18,0]}};
 const KIT_WILDFANG = {"off":{"harp38":[0,2.0],"harp42":[2.25,2.0],"harp46":[4.5,2.0],"harp50":[6.75,2.0],"harp54":[9.0,2.0],"harp58":[11.25,2.0],"harp62":[13.5,2.0],"harp66":[15.75,2.0],"harp70":[18.0,2.0],"harp74":[20.25,2.0],"harp78":[22.5,2.0],"rec60":[24.75,2.0],"rec64":[27.0,2.0],"rec68":[29.25,2.0],"rec72":[31.5,2.0],"rec76":[33.75,2.0],"rec79":[36.0,2.0],"rec82":[38.25,2.0],"glock67":[40.5,1.2],"glock72":[41.95,1.2],"glock79":[43.4,1.2],"glock84":[44.85,1.2],"glock91":[46.3,1.2],"glock96":[47.75,1.2],"boom":[49.2,1.0],"tamb":[50.45,0.45],"shk":[51.15,0.25],"clap":[51.65,0.4]},"inst":{"harp":[[50.01,"harp38"],[54.03,"harp42"],[58.01,"harp46"],[62.0,"harp50"],[66.02,"harp54"],[70.01,"harp58"],[73.97,"harp62"],[78.01,"harp66"],[81.99,"harp70"],[86.01,"harp74"],[90.0,"harp78"]],"rec":[[71.98,"rec60"],[76.06,"rec64"],[80.02,"rec68"],[84.01,"rec72"],[88.01,"rec76"],[91.06,"rec79"],[94.11,"rec82"]],"glock":[[79.08,"glock67"],[84.12,"glock72"],[91.12,"glock79"],[96.15,"glock84"],[103.16,"glock91"],[108.24,"glock96"]]},"drums":{"boom":["boom",0.45,0],"tamb":["tamb",0.18,-0.25],"shk":["shk",0.11,-0.4],"clap":["clap",0.24,0.1]}};
