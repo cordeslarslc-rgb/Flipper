@@ -826,10 +826,9 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
         <dt class="only5">Goldader</dt><dd class="only5">Die Lampen unter der Bahn zeigen, wie viel Gold du geschürft hast. Mine, Zug, Duell und Dynamit bringen am meisten. Bei 100 % startet der Goldrausch: 3 Kugeln, Goldmine 25.000, Zug 10.000 pro Treffer.</dd>
         <dt class="only4">Drahtrampe</dt><dd class="only4">Eingang links, blinkender Pfeil. Die Kugel fährt auf Drahtschienen quer über den ganzen Tisch und landet in der rechten Inlane. 1.500 Punkte, im Multiball Jackpot. Zu schwache Schüsse rollen zurück.</dd>
         <dt class="only4">Die Kiste</dt><dd class="only4">Rechts durch den Spinner nach oben in die Holzkiste. Der Deckel springt auf und Volt, der Verstärker-Roboter, fährt heraus. Danach rollt die Kugel über die zweite Drahtrampe zurück zum oberen rechten Flipper. 5.000 Punkte, jede dritte Kiste Bonus-Multiplikator +1 und ein Solo. Hier sperrst du Kugeln, holst den Hurry-Up ab und im Multiball 15.000er-Jackpots.</dd>
-        <dt class="only4">Bühne und Trommel</dt><dd class="only4">In der Mitte spielt die Band: Sängerin, Gitarrist und Schlagzeuger, die Scheinwerfer laufen im Takt. Zu schwache Schüsse auf die Bühnen-Rampe treffen die Trommel: 2.500 Punkte, beim Stagediving 20.000 pro Treffer. Beim Stagediving springt die Sängerin ins Publikum.</dd>
-        <dt class="only4">Bühnen-Rampe</dt><dd class="only4">Der Schuss durch die Mitte der Bühnenfront, am besten mit dem linken Flipper. Die Drahtrampe trägt die Kugel vor der Bühne hoch und wirft sie in die Boxen. 5.000 Punkte, im Multiball 10.000er-Jackpots. Drei Rampen: Die Feuerzeug-Ballade startet, danach bringt jede Rampe 2.500 Punkte mehr.</dd>
+        <dt class="only4">Bühne und Trommel</dt><dd class="only4">In der Mitte spielt die Band: Sängerin, Gitarrist und Schlagzeuger, die Scheinwerfer laufen im Takt. Die große Trommel vorne ist ein Ziel: 2.500 Punkte, im Multiball 10.000er-Jackpots, beim Stagediving 20.000 pro Treffer. Drei Treffer starten die Feuerzeug-Ballade, danach bringt jeder Treffer 1.500 Punkte mehr. Beim Stagediving springt die Sängerin ins Publikum.</dd>
         <dt class="only4">Im Takt</dt><dd class="only4">Triff Boxen oder Trommel genau auf den Schlag der Musik: 1.000 Punkte, jeder weitere Treffer im Takt mehr (bis 5.000). Vier hintereinander: GROOVE, 10.000 extra. Die Scheinwerfer blinken im Takt.</dd>
-        <dt class="only4">Fan-Wunsch</dt><dd class="only4">Ab und zu ruft das Publikum nach einem Ziel: Drahtrampe, Bühnen-Rampe, Kiste, Trommel, Backstage oder Plattenteller. Triffst du es in 15 Sekunden: 15.000 Punkte.</dd>
+        <dt class="only4">Fan-Wunsch</dt><dd class="only4">Ab und zu ruft das Publikum nach einem Ziel: Drahtrampe, Kiste, Trommel, Backstage oder Plattenteller. Triffst du es in 15 Sekunden: 15.000 Punkte.</dd>
         <dt class="only4">Plattenteller</dt><dd class="only4">Rechts über der Schleuder dreht sich eine Schallplatte und nimmt die Kugel mit. Punkte, solange sie kreist, und 2.000 für den Scratch.</dd>
         <dt class="only4">Moshpit</dt><dd class="only4">Bei 50 % Stimmung recken sich Hände aus dem Publikum. 12 Sekunden lang schubsen sie die Kugel über der Stimmungs-Anzeige herum, jeder Schubser 750 Punkte.</dd>
         <dt class="only4">Feuerzeug-Ballade</dt><dd class="only4">Das Licht geht runter, die Musik wird ruhig und auf dem Feld leuchten fünf Feuerzeuge. Sammle sie in 20 Sekunden ein: 4.000, 8.000, 12.000 … alle fünf 25.000 extra.</dd>
@@ -1110,16 +1109,14 @@ if (T3) { const c = { kind: 'case', e: .4, h: 1.5 }; seg(ROCK.x1, ROCK.y2, ROCK.
   seg(150, 207, 220, 207, { kind: 'temple', e: .45, h: 1 }); }
 // Bühnenbrand: Bühne mit Bass-Trommel vorn, Flightcase (Kiste) rechts oben
 const STAGE = { x1: 140, x2: 230, top: 246, side: 262, front: 300 }, CASE = { x1: 285, x2: 335, y1: 128, y2: 172, x: 310, y: 150, top: 118 };
-let DRUM = null, wire2 = null, stageR = null;
+let DRUM = null, wire2 = null;
 // zweite Drahtbahn: aus der Kiste rechts hinunter auf den oberen Flipper (Punkte mit Kugelmitten-Höhe)
-// Bühnen-Rampe: Eingang mitten in der Bühnenfront, steigt vor der Bühne nach links und wirft die Kugel in die Bumper
-const STAGE_RAMP = [[185, 334, 0], [184, 316, .5], [174, 308, 1.0], [152, 308, 1.4], [130, 304, 1.6], [113, 292, 1.45], [103, 274, 1.0], [100, 259, .45], [101, 248, 0]];
 const WIRE2 = [[318, 150, .6], [345, 148, 1.6], [366, 168, 2.4], [370, 230, 2.3], [366, 286, 1.6], [354, 312, .9], [346, 322, .5]];
 if (T4) {
   const o = { kind: 'stage', e: .3, h: .55 };
   seg(STAGE.x1, STAGE.front, STAGE.x1, STAGE.side, o); seg(STAGE.x1, STAGE.side, 185, STAGE.top, o); seg(185, STAGE.top, STAGE.x2, STAGE.side, o); seg(STAGE.x2, STAGE.side, STAGE.x2, STAGE.front, o);
-  seg(STAGE.x1, STAGE.front, 170, STAGE.front, o); seg(200, STAGE.front, STAGE.x2, STAGE.front, o); seg(170, STAGE.front, 170, STAGE.front + 22, o); seg(200, STAGE.front, 200, STAGE.front + 22, o);   // Rampeneingang
-  DRUM = seg(170, STAGE.front, 200, STAGE.front, { kind: 'drum', e: .45, h: .55 });
+  seg(STAGE.x1, STAGE.front, 168, STAGE.front, o); seg(202, STAGE.front, STAGE.x2, STAGE.front, o);
+  DRUM = seg(168, STAGE.front, 202, STAGE.front, { kind: 'drum', e: .45, h: .55 });
   const c = { kind: 'case', e: .4, h: 1.5 };
   seg(CASE.x1, CASE.y2, CASE.x2, CASE.y2, c); seg(CASE.x1, CASE.y1, CASE.x1, CASE.y2, c); seg(CASE.x2, CASE.y1, CASE.x2, CASE.y2, c);
   seg(CASE.x1, CASE.y1, CASE.x, CASE.top, c); seg(CASE.x, CASE.top, CASE.x2, CASE.y1, c);
@@ -2849,7 +2846,11 @@ function stageDive() {
 function drumHit(x, y) {
   stat('drums'); stageFx.flash = 1; SFX.drum(); hype(2); FX.sparks(x, y, COL.amber, 24); fanHit('drum'); beatHit(x, y);
   if (S.multiball && S.stageMB) { const j = 20000; add(j); stat('jackpots'); FX.moth(1); dmdFlash(1.5); stageFx.pyro = 1.2; say('TROMMEL-JACKPOT! ' + fmt(j * (S.wizard ? 3 : 1)), 2.2); voice('Jackpot!'); jingle([523, 659, 784, 1047, 1319], 80); return; }
-  add(2500); bonus(1000); popup(x, y, '+2.500', true, 1.4);
+  if (T4 && S.multiball) { const j = S.wizard ? 20000 : 10000; add(j); stat('jackpots'); FX.moth(1); dmdFlash(1.2); say('TROMMEL-JACKPOT! ' + fmt(j * (S.wizard ? 3 : 1)), 2); voice('Jackpot!'); return; }
+  const dp = 2500 + 1500 * (S.drumLvl || 0); add(dp); bonus(1000); popup(x, y, '+' + fmt(dp * (S.wizard ? 3 : 1)), true, 1.4);
+  if (T4) { S.drumN = (S.drumN || 0) + 1;
+    if (S.drumN % 3 === 0 && !S.ballad && S.time > (S.balladCool || 0)) { say('DIE TROMMEL BEBT!', 1.6); later(1.2, startBallad); }
+    else say('TROMMEL ' + ((S.drumN - 1) % 3 + 1) + '/3', 1.2, true); }
 }
 function kisteIn(b) {
   b.hold = S.time + 1.6; b.kiste = 1; b.vx = b.vy = 0; b.x = CASE.x; b.y = CASE.y;
@@ -2868,12 +2869,12 @@ function kisteIn(b) {
   if (S.kisteN % 3 === 0) { if (S.mult < 5) S.mult++; VOLT.solo = 3; say('VOLT SPIELT SOLO! BONUS ×' + S.mult, 2); voice('Volt spielt Solo!'); jingle([659, 784, 988, 1319], 70); }
   else say('KISTE! +5.000', 1.6, true);
 }
-// ---------- Bühnenbrand-Extras: Bühnen-Rampe, Im Takt, Fan-Wunsch, Moshpit, Plattenteller, Feuerzeug-Ballade, Zugabe ----------
+// ---------- Bühnenbrand-Extras: Im Takt, Fan-Wunsch, Moshpit, Plattenteller, Feuerzeug-Ballade, Zugabe ----------
 const VOLT_Y = 400, VOLT_R = 11, TURN = { x: 272, y: 420, r: 18, w: 9, k: 5, g: .6 }, PIT = { x: 185, y: 446, rx: 70, ry: 32 };
 const LIGHTER_SPOTS = [[120, 300], [252, 470], [185, 218], [96, 300], [290, 336], [150, 520], [222, 520], [70, 424]];
-const WISH = { ramp: 'Drahtrampe', kiste: 'Kiste', drum: 'Trommel', saucer: 'Backstage', buehne: 'Bühnen-Rampe', turn: 'Plattenteller' };
+const WISH = { ramp: 'Drahtrampe', kiste: 'Kiste', drum: 'Trommel', saucer: 'Backstage', turn: 'Plattenteller' };
 const B4 = { voltX: 185, voltDir: 1, spin: 0, hitT: 0, beatN: 0, prevE: 0, pulse: 0, diveT: -9, turnFx: 0, dim: 0 };
-function b4Reset() { Object.assign(S, { voltHits: 0, voltCool: 0, wish: null, wishNext: 0, mosh: null, moshCool: 0, ballad: null, encore: false, beatRun: 0, lastHype: 0, srHits: 0, srLvl: 0 }); B4.voltX = 185; B4.voltDir = 1; B4.diveT = -9; }
+function b4Reset() { Object.assign(S, { voltHits: 0, voltCool: 0, wish: null, wishNext: 0, mosh: null, moshCool: 0, ballad: null, encore: false, beatRun: 0, lastHype: 0, drumN: 0, drumLvl: 0 }); B4.voltX = 185; B4.voltDir = 1; B4.diveT = -9; }
 // Taktschlag: Abstand zum nächsten Schlag der laufenden Musik (ohne Musik: eigene Uhr im selben Tempo, die Lichter blinken mit)
 function beatErr() {
   const spb = 60 / BPM[musicStyle()];
@@ -2900,14 +2901,6 @@ function fanHit(k) {
   say('WUNSCH ERFÜLLT! +' + fmt(15000 * (S.wizard ? 3 : 1)), 2); voice('Das Publikum jubelt!'); jingle([659, 784, 988, 1319], 70);
 }
 const voltAway = () => VOLT.pop > 0 || balls.some(b => b.kiste);   // Volt steckt gerade in der Kiste
-function stageRampDone(b) {
-  S.srHits = (S.srHits || 0) + 1; hype(6); fanHit('buehne'); stageFx.flash = 1; stageFx.side = Math.max(stageFx.side, 1); FX.sparks(b.x, b.y, COL.coral, 26); jingle([392, 523, 659], 55);
-  if (S.multiball && S.stageMB) { drumHit(b.x, b.y); return; }
-  if (S.multiball) { const j = S.wizard ? 20000 : 10000; add(j); stat('jackpots'); FX.moth(1); dmdFlash(1.2); say('BÜHNEN-JACKPOT! ' + fmt(j * (S.wizard ? 3 : 1)), 2); voice('Jackpot!'); return; }
-  const p = 5000 + 2500 * (S.srLvl || 0); add(p); bonus(1500); popup(b.x + 8, b.y + 6, '+' + fmt(p * (S.wizard ? 3 : 1)), true, 1.6);
-  if (S.srHits % 3 === 0 && !S.ballad && S.time > (S.balladCool || 0)) { say('BÜHNEN-RAMPE! DIE MENGE TOBT', 1.6); later(1.2, startBallad); }
-  else say('BÜHNEN-RAMPE ' + ((S.srHits - 1) % 3 + 1) + '/3', 1.2, true);
-}
 function turnDone(b) {
   add(2000); bonus(1000); hype(2); B4.turnFx = 1; popup(TURN.x, TURN.y, 'SCRATCH!', true, 1.2); fanHit('turn');
   tone(520, .09, 'sawtooth', .025); setTimeout(() => tone(260, .12, 'sawtooth', .025), 90);
@@ -2920,7 +2913,7 @@ function startMosh() {
 function startBallad() {
   if (!T4 || S.over || S.ballad || S.multiball || S.tilted) return;
   const spots = LIGHTER_SPOTS.slice().sort(() => Math.random() - .5).slice(0, 5);
-  S.ballad = { until: S.time + 20, got: 0, L: spots.map(([x, y]) => ({ x, y, on: true })) }; S.balladCool = S.time + 60; if ((S.srLvl || 0) < 3) { S.srLvl = (S.srLvl || 0) + 1; later(2.6, () => say('BÜHNEN-RAMPE STUFE ' + (S.srLvl + 1) + ' · MEHR PUNKTE', 1.6, true)); }
+  S.ballad = { until: S.time + 20, got: 0, L: spots.map(([x, y]) => ({ x, y, on: true })) }; S.balladCool = S.time + 60; if ((S.drumLvl || 0) < 3) { S.drumLvl = (S.drumLvl || 0) + 1; later(2.6, () => say('TROMMEL STUFE ' + (S.drumLvl + 1) + ' · MEHR PUNKTE', 1.6, true)); }
   say('FEUERZEUG-BALLADE! SAMMLE DIE LICHTER', 2.4); voice('Feuerzeuge hoch!'); jingle([392, 494, 587, 784], 140);
 }
 function b4Step(h) {
@@ -3646,11 +3639,9 @@ function step(h) {
       continue;
     }
     if (b.wire) {
-      const Wd = b.wire, tr = Wd.t ? stageR : wire2; [Wd.d, Wd.v] = trackStep(tr.curve, tr.len, Wd.d, Wd.v, h, Wd.t ? -99 : 4);
-      if (Wd.t && Wd.d <= 0) { b.wire = null; b.x = 185; b.y = STAGE.front + 30; b.vx = (Math.random() - .5) * 60; b.vy = Math.max(150, -Wd.v * 20); b.z = 0; say('Zu schwach!', 1, true); continue; }
-      if (Wd.t && Wd.d >= tr.len) { b.wire = null; const e = STAGE_RAMP[STAGE_RAMP.length - 1], tg = tr.curve.getTangentAt(1), n = Math.hypot(tg.x, tg.z) || 1, sp = Math.min(650, Math.max(260, Wd.v * 20)); b.x = e[0]; b.y = e[1]; b.vx = tg.x / n * sp; b.vy = tg.z / n * sp; b.z = 0; stageRampDone(b); continue; }
+      const Wd = b.wire; [Wd.d, Wd.v] = trackStep(wire2.curve, wire2.len, Wd.d, Wd.v, h, 4);
       if (Wd.d >= wire2.len) { b.wire = null; const e = WIRE2[WIRE2.length - 1]; b.x = e[0]; b.y = e[1]; b.vx = -80; b.vy = 150; b.z = 0; b.noKiste = S.time + 6; continue; }
-      const q = tr.curve.getPointAt(Math.min(1, Math.max(0, Wd.d / tr.len))); b.x = q.x * 20 + 200; b.y = q.z * 20 + 360; continue;
+      const q = wire2.curve.getPointAt(Math.min(1, Wd.d / wire2.len)); b.x = q.x * 20 + 200; b.y = q.z * 20 + 360; continue;
     }
     if (b.br) {
       const E = b.br; [E.d, E.v] = trackStep(EXP.curve, EXP.len, E.d, E.v, h);
@@ -3692,7 +3683,6 @@ function step(h) {
     if (T3) { collideSnake(b); collideJag(b); }
     if (T6) { collideTowers(b); collideTank(b); }
     if (T5) { collideTrain(b); collideTNT(b); collideCactus(b); if (S.nug.length) nugCheck(b); }
-    if (T4 && stageR && b.x > 172 && b.x < 198 && b.y > STAGE.front + 2 && b.y < STAGE.front + 26 && b.vy < -260) { b.wire = { d: 0, v: Math.max(8, -b.vy / 20 * .9), t: 1 }; b.vx = b.vy = 0; b.z = 0; tone(300, .08, 'triangle', .03); continue; }
     for (const f of flips) collideFlip(b, f);
 
     if (T6 && b.x > 168 && b.x < 224 && b.y > 262 && b.y < 300 && b.vy < -120) { enterRamp(b); continue; }
@@ -3983,7 +3973,7 @@ const r1 = v => Math.round((v || 0) * 10) / 10, r3 = v => Math.round((v || 0) * 
 function liveSnap() {
   return {
     t: TABLE_ID, p: playerTag || '', S: Object.assign({}, S, { entry: S.entry ? 1 : null }),
-    b: balls.filter(b => !b.locked).map(b => [r1(b.x), r1(b.y), r3(b.z), r3(b.ramp), b.hold ? 1 : 0, b.kiste ? 1 : 0, b.wire ? r3(b.wire.d + (b.wire.t ? 1000 : 0)) : -1, b.fun ? [b.fun.ph, r3(b.fun.d), r3(b.fun.t)] : 0, b.lvl || 0, b.lift || 0, b.mag ? 1 : 0, r1(b.vx), r1(b.vy)]),
+    b: balls.filter(b => !b.locked).map(b => [r1(b.x), r1(b.y), r3(b.z), r3(b.ramp), b.hold ? 1 : 0, b.kiste ? 1 : 0, b.wire ? r3(b.wire.d) : -1, b.fun ? [b.fun.ph, r3(b.fun.d), r3(b.fun.t)] : 0, b.lvl || 0, b.lift || 0, b.mag ? 1 : 0, r1(b.vx), r1(b.vy)]),
     f: flips.map(f => [r3(f.a), f.held ? 1 : 0]), sp: r3(SPIN.a), sw: r1(SPIN.w),
     tg: targets.map(x => x.up ? 1 : 0), ro: rollovers.map(x => x.lit ? 1 : 0),
     bp: bumpers.map(b => [r1(b.x), r1(b.y), r3(b.flash)]), sf: slingKick.map(s => r3(s.flash)), st: standups.map(s => r3(s.flash)), fl: flashers.map(x => r3(x.f)),
@@ -4151,7 +4141,7 @@ function liveView(now) {
     const o = same ? prev.b[i] : q, sm = same && o[4] === q[4] && o[5] === q[5] && (o[6] < 0) === (q[6] < 0) && !!o[7] === !!q[7] && (o[3] < 0) === (q[3] < 0);
     const k = sm ? L : ((x, y) => y);
     const fun = q[7] ? { ph: q[7][0], d: sm && o[7] && o[7][0] === q[7][0] ? k(o[7][1], q[7][1]) : q[7][1], t: q[7][2], v: 4 } : null;
-    return { x: k(o[0], q[0]), y: k(o[1], q[1]), z: k(o[2], q[2]), ramp: q[3] >= 0 ? k(o[3], q[3]) : -1, hold: q[4], kiste: q[5], wire: q[6] >= 1000 ? { d: k(o[6] >= 1000 ? o[6] - 1000 : q[6] - 1000, q[6] - 1000), v: 4, t: 1 } : q[6] >= 0 ? { d: k(o[6], q[6]), v: 4 } : null, fun, lvl: q[8], lift: q[9], mag: q[10] ? {} : null, vx: q[11], vy: q[12], vz: 0, py: q[1] };
+    return { x: k(o[0], q[0]), y: k(o[1], q[1]), z: k(o[2], q[2]), ramp: q[3] >= 0 ? k(o[3], q[3]) : -1, hold: q[4], kiste: q[5], wire: q[6] >= 0 ? { d: k(o[6], q[6]), v: 4 } : null, fun, lvl: q[8], lift: q[9], mag: q[10] ? {} : null, vx: q[11], vy: q[12], vz: 0, py: q[1] };
   });
   if (cur.f) flips.forEach((f, i) => { const q = cur.f[i], o = (prev.f || cur.f)[i] || q; if (q) { f.a = L(o[0], q[0]); f.held = !!q[1]; } });
   SPIN.a = L(prev.sp || 0, cur.sp || 0);
@@ -4446,8 +4436,8 @@ function renderHome() {
       <p>Du bist das Riesenmonster. Zertrümmere die fünf Hochhäuser in der Mitte für den Trümmer-Multiball, schieß den Panzer ab, der quer über den Tisch rollt, und lade deinen Atemstrahl auf: Bei 100 % zählen alle Punkte 20 Sekunden doppelt. Zwei Rampen kreuzen sich über der Stadt, Orbits laufen auf beiden Seiten um den Tisch, der Wolkenkratzer in der Häuserschlucht stürzt Stockwerk für Stockwerk ein und die Monsterklaue packt die Kugel und wirft sie auf die Brücke. Im Bunker startest du Kämpfe gegen vier Gegner-Monster, danach wartet der Endkampf.</p></div>`
       : T5 ? `<div class="hero"><p class="eyebrow">Tisch Goldrausch · Weiche · Revolver-Schuss · Schnellziehen · Staubsturm</p><h2>Zieh, Cowboy!</h2>
       <p>Hier spielst du anders: Du zielst die Kugel selbst mit dem Revolver, gewinnst Duelle mit deiner Reaktionszeit, jagst Goldnuggets, die überall auftauchen, und kämpfst gegen den Staubsturm, der die Kugel zur Seite drückt. Eine Weiche schickt die Lore entweder außen herum oder über eine Fachwerkbrücke mitten durch die Stadt, dazu ein Kaktusfeld und ein dritter Flipper. Außerdem eine Minenbahn mit echter Lore, eine Goldmine mit Wasch-Rinne, eine Dampflok, die quer über den Tisch fährt, ein Bandit, der zum Duell aus dem Boden steigt, und eine Kiste Dynamit, die alles wegsprengt. Schürf genug Gold für den Goldrausch und überleb den High Noon.</p></div>`
-      : T4 ? `<div class="hero"><p class="eyebrow">Tisch Bühnenbrand · Drei Drahtrampen · Holzkiste · Bühne</p><h2>Bühne frei!</h2>
-      <p>Drei Drahtrampen, eine Live-Band auf der Bühne, ein Plattenteller und Scheinwerfer im Takt. Triff im Takt der Musik, erfüll die Fan-Wünsche und hol dir die Zugabe. Heiz das Publikum an bis zum Stagediving und spiel die Setliste für das Stadion-Finale.</p></div>`
+      : T4 ? `<div class="hero"><p class="eyebrow">Tisch Bühnenbrand · Zwei Drahtrampen · Holzkiste · Bühne</p><h2>Bühne frei!</h2>
+      <p>Zwei Drahtrampen, eine Live-Band auf der Bühne, ein Plattenteller und Scheinwerfer im Takt. Triff im Takt der Musik, erfüll die Fan-Wünsche und hol dir die Zugabe. Heiz das Publikum an bis zum Stagediving und spiel die Setliste für das Stadion-Finale.</p></div>`
       : T3 ? `<div class="hero"><p class="eyebrow">Tisch Jaguar · Tempel in der Mitte · Hängebrücke · Wasserfall</p><h2>Der Tempel ruft!</h2>
       <p>Schieß über die Hängebrücke quer über den Tempel, verschwinde hinter dem Wasserfall, weich der Schlange aus und triff das Tempeltor, um das goldene Idol zu wecken. Finde alle acht Relikte für den Tempelschatz.</p></div>`
       : T2 ? `<div class="hero"><p class="eyebrow">Tisch Tiefsee · 5 Level · Drehscheibe · Korkenzieher · Perlen</p><h2>Ab in die Tiefe!</h2>
@@ -5631,7 +5621,7 @@ function floorTexture() {
   for (let i = 1; i <= 5; i++) label('×' + i, 125 + (i - 1) * 30, 511, 10, wall);
   label(T7 ? 'ENTWICKLUNG' : 'MULTIBALL', T7 ? 178 : 185, T7 ? 176 : 395, T7 ? 6 : 11, bump);
   label(TN || TNF ? '' : T8 ? 'ACHTERBAHN' : T2 ? 'WAL' : T3 ? 'LIANE' : T5 ? 'MINENBAHN' : T4 ? 'DRAHTRAMPE' : 'RAMPE', T2 ? 92 : T8 ? 259 : T3 ? 112 : 62, T2 ? 300 : T8 ? 350 : T3 ? 258 : 312, TK ? 6 : T3 ? 10 : 9, acc);
-  if (T4) { label('BACKSTAGE', SAUCER.x, SAUCER.y + 26, 6, wall); label('STIMMUNG', 185, 474, 7, '#ffffff'); label('BÜHNE', 185, 342, 6, '#ffffff'); }
+  if (T4) { label('BACKSTAGE', SAUCER.x, SAUCER.y + 26, 6, wall); label('STIMMUNG', 185, 474, 7, '#ffffff'); }
   if (T5) { label('SALOON', SAUCER.x, SAUCER.y - 14, 6, wall); label('GOLDADER', 185, 474, 7, '#ffe9a0'); label('DUELL', 205, 288, 5, bump); label('TNT', TNT.x, TNT.y + 32, 6, '#ff5a3a'); label('DAMPFLOK', 300, TRAIN_Y + 4, 5, acc, -Math.PI / 2); label('EXPRESS', 198, 226, 5, '#ffe9a0'); }
   if (T7) { label('NEST', SAUCER.x, SAUCER.y - 16, 5, wall); label('FANGFIEBER', 185, 474, 7, acc); label('FANGKAPSEL', WILD.orb.x, WILD.orb.y - 38, 5, '#ffe14a'); label('MAGNET', WILD.mag.x, WILD.mag.y + 26, 5, '#ff6a6a'); label('SCHLANGENBAHN', 88, 326, 4, '#7dff6a'); label('VULKAN-ORBIT', 30, 250, 5, '#ffa040', -Math.PI / 2); label('SCHLANGENBAHN', 296, 394, 4, '#7dff6a'); label('LOOPING', LOOP7.x, 330, 5, '#8ae8ff'); label('ARENA', 186, 196, 6, '#ffe14a'); label('VULKAN-ORBIT', 342, 250, 5, '#ffa040', Math.PI / 2); }
   if (T6) { label('BUNKER', SAUCER.x, SAUCER.y + 26, 6, wall); label('ATEMSTRAHL', 185, 474, 7, acc); label('PANZER', 128, TANK_Y + 3, 5, bump); label('WOLKENKRATZER', 252, 170, 5, wall); label('HOCHBAHN', 198, 250, 5, acc); label('BRÜCKE', 134, 246, 5, acc); label('HOCHBAHN', 80, 394, 5, acc); label('BRÜCKE', 306, 394, 5, acc); label('KLAUE', CLAW.x, CLAW.y + 22, 5, bump); label('ORBIT', 34, 250, 6, acc, -Math.PI / 2); label('ORBIT', 330, 200, 6, acc, Math.PI / 2); }
@@ -7377,8 +7367,6 @@ function buildBuehne() {
   };
   wireRails(rampCurve, rampLen, 300);
   wire2 = trackCurve(WIRE2); wireRails(wire2.curve, wire2.len, 120);
-  stageR = trackCurve(STAGE_RAMP); wireRails(stageR.curve, stageR.len, 140);
-  for (const t of [.38, .62, .82]) { const p = stageR.curve.getPointAt(t), hy = p.y - BR - .1; add3(tubeAlong([new THREE.Vector3(p.x, 0, p.z), new THREE.Vector3(p.x, hy, p.z)], .05, satin)).castShadow = true; }
   {
     // Haltearme: von der Bahn waagrecht zur nächsten Außenwand, dort eine Säule
     for (const [cv, t] of [[rampCurve, .1], [rampCurve, .2], [rampCurve, .3], [rampCurve, .42], [rampCurve, .54], [rampCurve, .63], [rampCurve, .72], [rampCurve, .8], [rampCurve, .88], [wire2.curve, .35], [wire2.curve, .6]]) {
@@ -7416,7 +7404,7 @@ function buildBuehne() {
     dtex.needsUpdate = true;
   };
   drawDrum(); if (document.fonts) document.fonts.ready.then(drawDrum);
-  const drum = new THREE.Group(), dv = V(185, 291); drum.position.set(dv.x, .555 + .44, dv.z); drum.scale.setScalar(.7); table.add(drum);
+  const drum = new THREE.Group(), dv = V(185, STAGE.front + 1); drum.position.set(dv.x, .62, dv.z - .22); table.add(drum);
   const shellMat = new THREE.MeshStandardMaterial({ color: L0.bump, metalness: .6, roughness: .3, envMap: envTex, emissive: L0.bump, emissiveIntensity: .15 });
   const shell = new THREE.Mesh(new THREE.CylinderGeometry(.62, .62, .44, 40, 1, true), shellMat); shell.rotation.x = Math.PI / 2; shell.castShadow = true; drum.add(shell);
   const headMat = new THREE.MeshStandardMaterial({ map: dtex, emissive: 0xffffff, emissiveMap: dtex, emissiveIntensity: .25, roughness: .5 });
@@ -7431,12 +7419,12 @@ function buildBuehne() {
     const s0 = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 28), tomMat); s0.castShadow = true; d.add(s0);
     const sk = new THREE.Mesh(new THREE.CircleGeometry(r * .96, 28), skin); sk.rotation.x = -Math.PI / 2; sk.position.y = len / 2 + .005; d.add(sk);
     const hp = new THREE.Mesh(new THREE.TorusGeometry(r, .025, 6, 28), chrome); hp.rotation.x = Math.PI / 2; hp.position.y = len / 2; d.add(hp); kit.add(d); return d; };
-  drumAt(177, 289, 1.5, .18, .16, .5); drumAt(193, 289, 1.5, .2, .18, .5);
+  drumAt(172, 292, 1.42, .22, .2, .5); drumAt(198, 292, 1.42, .24, .22, .5);
   drumAt(156, 283, .9, .27, .16, .25); drumAt(214, 282, .86, .3, .5, .1);
   const stand = (x, y, h) => { const v = V(x, y); const m = new THREE.Mesh(new THREE.CylinderGeometry(.022, .03, h, 8), chrome); m.position.set(v.x, .55 + h / 2, v.z); kit.add(m); };
   stand(156, 283, .35);
   const cymMat = new THREE.MeshStandardMaterial({ color: 0xd8a640, metalness: 1, roughness: .25, envMap: envTex, envMapIntensity: 1.2 });
-  const cymbals = [[163, 271, 1.72, .34], [208, 269, 1.85, .38], [147, 284, 1.2, .22]].map(([x, y, h, r]) => { stand(x, y, h - .55); const v = V(x, y, h); const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r * .2, .03, 32), cymMat); m.position.copy(v); m.rotation.x = .25; kit.add(m); return m; });
+  const cymbals = [[163, 271, 1.72, .34], [208, 269, 1.85, .38], [152, 292, 1.2, .22]].map(([x, y, h, r]) => { stand(x, y, h - .55); const v = V(x, y, h); const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r * .2, .03, 32), cymMat); m.position.copy(v); m.rotation.x = .25; kit.add(m); return m; });
   // Verstärker-Türme links und rechts hinten
   const ac2 = document.createElement('canvas'); ac2.width = 128; ac2.height = 192; const ag = ac2.getContext('2d');
   ag.fillStyle = '#16120f'; ag.fillRect(0, 0, 128, 192); ag.strokeStyle = 'rgba(255,255,255,.06)'; for (let k = 0; k < 192; k += 3) { ag.beginPath(); ag.moveTo(0, k); ag.lineTo(128, k + 40); ag.stroke(); }
@@ -7447,7 +7435,7 @@ function buildBuehne() {
   const ampFront = new THREE.MeshStandardMaterial({ map: atex, roughness: .8 }), tolex = new THREE.MeshStandardMaterial({ color: 0x0f0d0c, roughness: .9 });
   for (const x of [156, 214]) { const v = V(x, 266); const m = new THREE.Mesh(new THREE.BoxGeometry(.78, 1.3, .5), [tolex, tolex, tolex, tolex, ampFront, tolex]); m.position.set(v.x, .55 + .65, v.z); m.castShadow = true; table.add(m); }
   // Mikrofonständer
-  { const v = V(160, 299); const m = new THREE.Mesh(new THREE.CylinderGeometry(.02, .02, 1.3, 8), chrome); m.position.set(v.x, .55 + .65, v.z); kit.add(m);
+  { const v = V(170, 296); const m = new THREE.Mesh(new THREE.CylinderGeometry(.02, .02, 1.3, 8), chrome); m.position.set(v.x, .55 + .65, v.z); kit.add(m);
     const mic = new THREE.Mesh(new THREE.SphereGeometry(.07, 12, 8), new THREE.MeshStandardMaterial({ color: 0x777777, metalness: 1, roughness: .4 })); mic.position.set(v.x, 1.9, v.z + .05); kit.add(mic); }
   mergeChildren(kit);
   // Licht-Traverse: zwei Türme auf dem Podest, Querträger oben, vier Scheinwerfer
@@ -7503,7 +7491,7 @@ function buildBuehne() {
       const hn = new THREE.Mesh(new THREE.SphereGeometry(.045, 8, 6), skinM); hn.position.y = -.35; a.add(hn); a.rotation.z = sx * .15; return a; });
     return { root, body, up, headG, arms, hairM, shirtM, home: root.position.clone() };
   };
-  const singer = person(160, 295, 0xff3b6a, 0x2a1408), guitarist = person(205, 293, 0x22d3ee, 0xf2d16b), drummer = person(185, 281, 0xffd23f, 0x111111, true);
+  const singer = person(170, 290, 0xff3b6a, 0x2a1408), guitarist = person(205, 293, 0x22d3ee, 0xf2d16b), drummer = person(185, 281, 0xffd23f, 0x111111, true);
   { const hr2 = new THREE.Mesh(new THREE.CylinderGeometry(.11, .05, .32, 10), singer.hairM); hr2.position.set(0, -.12, -.06); singer.headG.add(hr2); }   // lange Haare
   { const gb = new THREE.Group(); gb.position.set(0, .14, .15); gb.rotation.z = .5; guitarist.up.add(gb);   // Gitarre
     const gbm = new THREE.MeshStandardMaterial({ color: 0xff7a1a, metalness: .3, roughness: .35 }); const body2 = new THREE.Mesh(new THREE.CylinderGeometry(.13, .13, .05, 16), gbm); body2.rotation.x = Math.PI / 2; gb.add(body2);
@@ -8689,7 +8677,7 @@ function syncLeds(now) {
   const heads = { ramp: [], up: [], down: [], arch: [], wire: [] };
   for (const b of balls) {
     if (b.ramp >= 0) heads.ramp.push(b.ramp);
-    if (b.wire && !b.wire.t) heads.wire.push(b.wire.d);
+    if (b.wire) heads.wire.push(b.wire.d);
     if (b.fun) { if (b.fun.ph === 0) heads.up.push(b.fun.d); else if (b.fun.ph === 2) heads.down.push(b.fun.d); else heads.up.push(funA.len); }
   }
   const hurryBlink = S.hurry && Math.floor(now / 120) % 2;
@@ -9352,7 +9340,7 @@ function sync(dt) {
     if (!on) return;
     let x, y, z, gy = 0;
     if (b.kiste || b.ship) { bp.m.visible = false; return; }
-    if (b.wire) { const tr = b.wire.t ? stageR : wire2; bp.m.position.copy(tr.curve.getPointAt(Math.min(1, Math.max(0, b.wire.d / tr.len)))); bp.m.rotation.x += b.wire.v * dt; return; }
+    if (b.wire) { bp.m.position.copy(wire2.curve.getPointAt(Math.min(1, b.wire.d / wire2.len))); bp.m.rotation.x += b.wire.v * dt; return; }
     if (b.fun) { const q = funnelPos(b); x = q.x; y = q.y; z = q.z; }
     else if (b.br && EXP) { const p = EXP.curve.getPointAt(Math.min(1, b.br.d / EXP.len)); x = p.x; y = p.y; z = p.z; }
     else if (b.ramp >= 0) { const p = rampCurve.getPointAt(Math.min(1, b.ramp / rampLen)); x = p.x; y = p.y; z = p.z; }
