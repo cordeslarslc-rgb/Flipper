@@ -856,9 +856,16 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
         <dt class="only5">Goldader</dt><dd class="only5">Die Lampen unter der Bahn zeigen, wie viel Gold du geschürft hast. Mine, Zug, Duell und Dynamit bringen am meisten. Bei 100 % startet der Goldrausch: 3 Kugeln, Goldmine 25.000, Zug 10.000 pro Treffer.</dd>
         <dt class="only4">Drahtrampe</dt><dd class="only4">Eingang links, blinkender Pfeil. Die Kugel fährt auf Drahtschienen quer über den ganzen Tisch und landet in der rechten Inlane. 1.500 Punkte, im Multiball Jackpot. Zu schwache Schüsse rollen zurück.</dd>
         <dt class="only4">Die Kiste</dt><dd class="only4">Rechts durch den Spinner nach oben in die Holzkiste. Der Deckel springt auf und Volt, der Verstärker-Roboter, fährt heraus. Danach rollt die Kugel über die zweite Drahtrampe zurück zum oberen rechten Flipper. 5.000 Punkte, jede dritte Kiste Bonus-Multiplikator +1 und ein Solo. Hier sperrst du Kugeln, holst den Hurry-Up ab und im Multiball 15.000er-Jackpots.</dd>
-        <dt class="only4">Bühne und Trommel</dt><dd class="only4">In der Mitte steht die Bühne mit Schlagzeug, Verstärkern und Scheinwerfern. Die große Trommel vorne ist ein Ziel: 2.500 Punkte, beim Stagediving 20.000 pro Treffer.</dd>
+        <dt class="only4">Bühne und Trommel</dt><dd class="only4">In der Mitte spielt die Band: Sängerin, Gitarrist und Schlagzeuger, die Scheinwerfer laufen im Takt. Die große Trommel vorne ist ein Ziel: 2.500 Punkte, beim Stagediving 20.000 pro Treffer. Beim Stagediving springt die Sängerin ins Publikum.</dd>
+        <dt class="only4">Volt auf Rollen</dt><dd class="only4">Volt fährt vor der Stimmungs-Anzeige hin und her. Jeder Treffer 3.000 Punkte, im Multiball 10.000er-Jackpots. Drei Treffer: Volt dreht auf und startet die Feuerzeug-Ballade. Ist eine Kugel in der Kiste, steckt Volt dort.</dd>
+        <dt class="only4">Im Takt</dt><dd class="only4">Triff Boxen, Trommel oder Volt genau auf den Schlag der Musik: 1.000 Punkte, jeder weitere Treffer im Takt mehr (bis 5.000). Vier hintereinander: GROOVE, 10.000 extra. Die Scheinwerfer blinken im Takt.</dd>
+        <dt class="only4">Fan-Wunsch</dt><dd class="only4">Ab und zu ruft das Publikum nach einem Ziel: Drahtrampe, Kiste, Trommel, Backstage, Volt oder Plattenteller. Triffst du es in 15 Sekunden: 15.000 Punkte.</dd>
+        <dt class="only4">Plattenteller</dt><dd class="only4">Rechts über der Schleuder dreht sich eine Schallplatte und nimmt die Kugel mit. Punkte, solange sie kreist, und 2.000 für den Scratch.</dd>
+        <dt class="only4">Moshpit</dt><dd class="only4">Bei 50 % Stimmung recken sich Hände aus dem Publikum. 12 Sekunden lang schubsen sie die Kugel über der Stimmungs-Anzeige herum, jeder Schubser 750 Punkte.</dd>
+        <dt class="only4">Feuerzeug-Ballade</dt><dd class="only4">Das Licht geht runter, die Musik wird ruhig und auf dem Feld leuchten fünf Feuerzeuge. Sammle sie in 20 Sekunden ein: 4.000, 8.000, 12.000 … alle fünf 25.000 extra.</dd>
+        <dt class="only4">Zugabe</dt><dd class="only4">Verlierst du die letzte Kugel bei über 80 % Stimmung, ruft das Publikum „Zugabe!“ und du bekommst sie einmal pro Spiel zurück.</dd>
         <dt class="only4">Boxen</dt><dd class="only4">Die drei Bumper oben links sind Lautsprecher. Bei jedem Treffer pumpt die Membran.</dd>
-        <dt class="only4">Stimmung</dt><dd class="only4">Das VU-Meter unter der Bühne zeigt, wie das Publikum drauf ist. Jeder Treffer heizt ein, Drahtrampe und Kiste am meisten. Bei 100 % startet Stagediving: 3 Kugeln, Pyrotechnik und Trommel-Jackpots.</dd>
+        <dt class="only4">Stimmung</dt><dd class="only4">Das VU-Meter unter der Bühne zeigt, wie das Publikum drauf ist. Jeder Treffer heizt ein, Drahtrampe und Kiste am meisten. Passiert eine Weile nichts, kühlt die Stimmung langsam ab. Bei 100 % startet Stagediving: 3 Kugeln, Pyrotechnik und Trommel-Jackpots.</dd>
         <dt class="only1">Rampe</dt><dd class="only1">Eingang links oben, blinkender Pfeil. Die Kugel fährt hoch und fällt in die mittlere Rollover-Bahn. 1.500 Punkte, im Multiball Jackpot. Zu schwache Schüsse rollen zurück.</dd>
         <dt>Hurry-Up</dt><dd>Jede dritte Rampe startet einen Countdown ab 75.000 Punkten. Triff <span class="only1">den Trichter</span><span class="only2">das Maul des Wals</span><span class="only3">das Jaguar-Maul</span><span class="only4">die Kiste</span><span class="only5">die Goldmine</span>, bevor der Wert auf 15.000 fällt.</dd>
         <dt class="only2">Wal</dt><dd class="only2">Links oben, ins Maul des Wals schießen. Er verschluckt die Kugel und spuckt sie wieder aus. Hier starten Modi, Lock, Extra-Kugel, Super-Jackpot, und hier holst du den Hurry-Up ab.</dd>
@@ -1475,6 +1482,7 @@ const CHORDS = T8 ? [[38, [50, 53, 57]], [45, [57, 61, 64]], [43, [55, 58, 62]],
 const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
 function musicStyle() {
   if (S.over || S.entry) return 'calm';
+  if (T4 && S.ballad) return 'calm';
   if (S.wizard) return 'wizard';
   if (S.multiball) return 'multi';
   if (S.hurry) return 'hurry';
@@ -2201,7 +2209,7 @@ function musicTick() {
   if (target === 0 || ac.state !== 'running') { MUS.next = Math.max(MUS.next, ac.currentTime); return; }
   const style = musicStyle();
   if (MUS.next < ac.currentTime) MUS.next = ac.currentTime + .05;
-  while (MUS.next < ac.currentTime + .3) { musicStep(MUS.next, MUS.step, style); musRunTick(MUS.next, MUS.step, style); MUS.next += 60 / BPM[style] / 4; MUS.step++; }
+  while (MUS.next < ac.currentTime + .3) { if (MUS.step % 4 === 0) { (MUS.beats || (MUS.beats = [])).push(MUS.next); if (MUS.beats.length > 6) MUS.beats.shift(); } musicStep(MUS.next, MUS.step, style); musRunTick(MUS.next, MUS.step, style); MUS.next += 60 / BPM[style] / 4; MUS.step++; }
 }
 function musicInit() {
   if (!ac || MUS.gain) return;
@@ -2319,7 +2327,7 @@ function newGame() {
     trainX: 200, trainT: 0, trainV: 0, trainDir: 1, trainHits: 0, trainCool: 0, duel: null, duels: 0, tnt: 0, fuse: 0, blast: 0,
     aim: null, qd: null, nug: [], nugN: 0, nugCD: 3, storm: null, wind: 0, stormNext: S.time + 55, shotUntil: 0, tricks: 0, weiche: 0, expN: 0,
     chase: { x: 186, y: 230, hit: 0, cool: 0, dir: 0, run: 0, wp: null, wpT: 0 }, partner: null, orbHits: 0, orbOpen: false, orbLocks: 0, orbEject: 0, orbBump: 0, wild: null, got: {}, magnet: 0, feverUntil: 0, bush: 0, catches: 0, lastCaught: -1, breath: 0, beamUntil: 0, tw: [4, 4, 4, 4, 4], ruins: 0, ruinMB: false, tankX: 190, tankDir: 1, tankDown: 0, tankHits: 0, tankCool: 0, beams: 0, orbits: 0, floors: 6, clawLit: false, clawCharge: 0, lastRampK: '', lastRampT: 0 });
-  VOLT.pop = 0; VOLT.solo = 0; SHARK.hits = 0; SHIELD.hits = 0; KERN.hits = 0; S.tmplN = 0; S.jk = null; S.hunt = null; S.jagd = null; S.fallN = 0; S.snD = null; S.snDead = 0; S.snBack = 0; S.snRage = 0; S.tk = null; S.sand = null; S.sandNext = null; S.monsun = null; S.spinN = 0; S.flucht = null; S.tmplMB = false; S.saveMag = 0; S.gateUntil = 0; S.idolLit = 0;
+  VOLT.pop = 0; VOLT.solo = 0; b4Reset(); SHARK.hits = 0; SHIELD.hits = 0; KERN.hits = 0; S.tmplN = 0; S.jk = null; S.hunt = null; S.jagd = null; S.fallN = 0; S.snD = null; S.snDead = 0; S.snBack = 0; S.snRage = 0; S.tk = null; S.sand = null; S.sandNext = null; S.monsun = null; S.spinN = 0; S.flucht = null; S.tmplMB = false; S.saveMag = 0; S.gateUntil = 0; S.idolLit = 0;
   rollovers.forEach(r => r.lit = false); resetTargets();
   G = newG(); lastGame = null; $('menu').hidden = true; document.documentElement.classList.add('booted'); S.paused = false; hideTip();
   applyLevel(); serve();
@@ -2489,6 +2497,7 @@ function rampDone(b) {
   if (T6 || T7) crossCombo(b.see7 ? 'see' : 'hb');
   if (T3) { relic('liane'); jgKombo('liane'); jgHunt(1); fluchtShot('liane'); }
   if (TK || TN) hype(4);
+  if (T4) fanHit('ramp');
   if (T2) { dive(50); bubbleBurst(RAMP_EXIT[0], RAMP_EXIT[1], 10); }
   FX.ramp(); flash(0); progress('ramps'); stat('ramps'); bonus(2500); combo();
   if (!S.multiball && !S.hurry && ++S.hurryCount >= 3) { S.hurryCount = 0; later(1.5, startHurry); }
@@ -2841,31 +2850,32 @@ function enterFunnel(b) {
 }
 // ---------- Bühnenbrand: Kiste mit Roboter, Bass-Trommel, Stimmung im Publikum ----------
 const VOLT = { pop: 0, solo: 0 };
-let stageFx = { flash: 0, pyro: 0 };
+let stageFx = { flash: 0, pyro: 0, side: 0 };
 function hype(n) {
   if (T6) { breath(n * 1.1); return; }
   if (T7) { fever(n); return; }
   if (!TK || S.over || S.tilted || S.stageMB) return;
-  const before = S.hype; S.hype = Math.min(100, S.hype + n * .5 / (1 + (S.dives || 0) * .5));
+  const before = S.hype; S.hype = Math.min(100, S.hype + n * .5 / (1 + (S.dives || 0) * .5)); if (T4) S.lastHype = S.time;
+  if (T4 && before < 50 && S.hype >= 50) later(1.2, startMosh);
   if (before < 50 && S.hype >= 50) sayLater(T5 ? 'GOLD 50 %' : 'STIMMUNG 50 %', 600, 1.2);
   if (T5 && Math.floor(before / 10) !== Math.floor(S.hype / 10)) SFX.clink();
   if (S.hype >= 100) { S.hype = 0; later(1, T5 ? goldRush : stageDive); }
 }
 function stageDive() {
   if (S.over) return;
-  stat('dives'); S.dives = (S.dives || 0) + 1; stageFx.pyro = 2.5; showT = Math.max(showT, 2.5); FX.shake(1); dmdFlash(2);
+  stat('dives'); S.dives = (S.dives || 0) + 1; stageFx.pyro = 2.5; B4.diveT = 0; stageFx.side = 2.5; showT = Math.max(showT, 2.5); FX.shake(1); dmdFlash(2);
   if (!S.multiball) { S.stageMB = true; say('STAGEDIVING!', 3); voice('Stagediving! Das Publikum tobt!'); sayLater('Trommel = 20.000', 3000, 2); startMultiball(3); }
   else { add(50000); say('PUBLIKUM TOBT! +50.000', 2.5); }
   jingle([523, 659, 784, 1047, 1319, 1568], 80);
 }
 function drumHit(x, y) {
-  stat('drums'); stageFx.flash = 1; SFX.drum(); hype(2); FX.sparks(x, y, COL.amber, 24);
+  stat('drums'); stageFx.flash = 1; SFX.drum(); hype(2); FX.sparks(x, y, COL.amber, 24); fanHit('drum'); beatHit(x, y);
   if (S.multiball && S.stageMB) { const j = 20000; add(j); stat('jackpots'); FX.moth(1); dmdFlash(1.5); stageFx.pyro = 1.2; say('TROMMEL-JACKPOT! ' + fmt(j * (S.wizard ? 3 : 1)), 2.2); voice('Jackpot!'); jingle([523, 659, 784, 1047, 1319], 80); return; }
   add(2500); bonus(1000); popup(x, y, '+2.500', true, 1.4);
 }
 function kisteIn(b) {
   b.hold = S.time + 1.6; b.kiste = 1; b.vx = b.vy = 0; b.x = CASE.x; b.y = CASE.y;
-  VOLT.pop = 1; stat('kisten'); SFX.saucer(); FX.ramp(); flash(1); combo(); hype(5); S.kisteN++;
+  VOLT.pop = 1; stat('kisten'); SFX.saucer(); FX.ramp(); flash(1); combo(); hype(5); S.kisteN++; fanHit('kiste');
   popup(CASE.x, CASE.y + 30, '+5.000', true, 2.2); add(5000); bonus(3000);
   if (S.hurry) { const v = Math.round(S.hurry.v / 10) * 10; S.hurry = null; add(v); stat('hurries'); FX.moth(1); FX.shake(.5); say('HURRY-UP! ' + fmt(v * (S.wizard ? 3 : 1)), 2.2); voice('Hurry-Up!'); jingle([784, 988, 1175, 1568, 2093], 70); if (S.mult < 5) S.mult++; return; }
   if (!S.multiball && S.lockLit) {
@@ -2879,6 +2889,99 @@ function kisteIn(b) {
   if (modeIs('spinner')) { add(15000); modeScore(15000); }
   if (S.kisteN % 3 === 0) { if (S.mult < 5) S.mult++; VOLT.solo = 3; say('VOLT SPIELT SOLO! BONUS ×' + S.mult, 2); voice('Volt spielt Solo!'); jingle([659, 784, 988, 1319], 70); }
   else say('KISTE! +5.000', 1.6, true);
+}
+// ---------- Bühnenbrand-Extras: Volt auf Rollen, Im Takt, Fan-Wunsch, Moshpit, Plattenteller, Feuerzeug-Ballade, Zugabe ----------
+const VOLT_Y = 400, VOLT_R = 11, TURN = { x: 272, y: 420, r: 18, w: 9, k: 5, g: .6 }, PIT = { x: 185, y: 446, rx: 70, ry: 32 };
+const LIGHTER_SPOTS = [[120, 300], [252, 470], [185, 218], [96, 300], [290, 336], [150, 520], [222, 520], [70, 424]];
+const WISH = { ramp: 'Drahtrampe', kiste: 'Kiste', drum: 'Trommel', saucer: 'Backstage', volt: 'Volt', turn: 'Plattenteller' };
+const B4 = { voltX: 185, voltDir: 1, spin: 0, hitT: 0, beatN: 0, prevE: 0, pulse: 0, diveT: -9, turnFx: 0, dim: 0 };
+function b4Reset() { Object.assign(S, { voltHits: 0, voltCool: 0, wish: null, wishNext: 0, mosh: null, moshCool: 0, ballad: null, encore: false, beatRun: 0, lastHype: 0 }); B4.voltX = 185; B4.voltDir = 1; B4.diveT = -9; }
+// Taktschlag: Abstand zum nächsten Schlag der laufenden Musik (ohne Musik: eigene Uhr im selben Tempo, die Lichter blinken mit)
+function beatErr() {
+  const spb = 60 / BPM[musicStyle()];
+  if (ac && MUS.beats && MUS.beats.length && ac.state === 'running' && soundMode && musicLevel && !(MUS.cut && ac.currentTime < MUS.cut)) {
+    const now = ac.currentTime - (ac.outputLatency || 0); let best = 9;
+    for (const t of MUS.beats) if (Math.abs(now - t) < Math.abs(best)) best = now - t;
+    if (Math.abs(best) < spb * .75) return [best, spb];
+  }
+  const ph = (performance.now() / 1000 / spb) % 1; return [ph > .5 ? (ph - 1) * spb : ph * spb, spb];
+}
+function beatHit(x, y) {
+  if (!T4 || S.over || S.tilted) return;
+  const e = Math.abs(beatErr()[0]);
+  if (e < .06) {
+    S.beatRun = (S.beatRun || 0) + 1; const p = 1000 * Math.min(S.beatRun, 5); add(p); bonus(300); hype(1); B4.hitT = 1;
+    popup(x, y - 10, 'IM TAKT! +' + fmt(p * (S.wizard ? 3 : 1)), true, 1.9);
+    if (S.beatRun % 4 === 0) { add(10000); say('GROOVE! ' + S.beatRun + '× IM TAKT · +' + fmt(10000 * (S.wizard ? 3 : 1)), 1.8); jingle([523, 659, 784, 1047], 60); stageFx.flash = 1; }
+  } else if (e > .09) S.beatRun = 0;
+}
+function fanHit(k) {
+  if (!T4 || !S.wish || S.wish.k !== k || S.over) return;
+  S.wish = null; S.wishNext = S.time + 30 + Math.random() * 15;
+  add(15000); bonus(3000); hype(6); stageFx.flash = 1; stageFx.side = 1.2;
+  say('WUNSCH ERFÜLLT! +' + fmt(15000 * (S.wizard ? 3 : 1)), 2); voice('Das Publikum jubelt!'); jingle([659, 784, 988, 1319], 70);
+}
+const voltAway = () => VOLT.pop > 0 || balls.some(b => b.kiste);   // Volt steckt gerade in der Kiste
+function collideVolt(b) {
+  if (voltAway()) return;
+  let nx = b.x - B4.voltX, ny = b.y - VOLT_Y; const d = Math.hypot(nx, ny), m = R + VOLT_R;
+  if (d >= m || d === 0) return;
+  nx /= d; ny /= d; b.x = B4.voltX + nx * m; b.y = VOLT_Y + ny * m;
+  const vn = b.vx * nx + b.vy * ny; if (vn >= 0) return;
+  b.vx -= 1.7 * vn * nx; b.vy -= 1.7 * vn * ny; b.vx += nx * 120; b.vy += ny * 120;
+  if (S.time < (S.voltCool || 0) || -vn < 60) return;
+  S.voltCool = S.time + .4; S.voltHits = (S.voltHits || 0) + 1; B4.spin = 1;
+  FX.sparks(B4.voltX, VOLT_Y, COL.coral, 28); FX.shake(.3); SFX.clang(); hype(3); fanHit('volt'); beatHit(B4.voltX, VOLT_Y - 8);
+  if (S.multiball) { const j = S.wizard ? 20000 : 10000; add(j); stat('jackpots'); FX.moth(1); dmdFlash(1.2); say('VOLT-JACKPOT! ' + fmt(j * (S.wizard ? 3 : 1)), 2); voice('Jackpot!'); return; }
+  add(3000); bonus(1000); popup(B4.voltX, VOLT_Y - 18, '+' + fmt(3000 * (S.wizard ? 3 : 1)), true, 1.6);
+  if (S.voltHits % 3 === 0 && !S.ballad && S.time > (S.balladCool || 0)) { say('VOLT DREHT AUF!', 1.6); later(1.2, startBallad); }
+  else say('VOLT ' + ((S.voltHits - 1) % 3 + 1) + '/3', 1.2, true);
+}
+function turnDone(b) {
+  add(2000); bonus(1000); hype(2); B4.turnFx = 1; popup(TURN.x, TURN.y, 'SCRATCH!', true, 1.2); fanHit('turn');
+  tone(520, .09, 'sawtooth', .025); setTimeout(() => tone(260, .12, 'sawtooth', .025), 90);
+}
+function startMosh() {
+  if (!T4 || S.over || S.mosh || S.time < (S.moshCool || 0)) return;
+  S.mosh = { until: S.time + 12, pts: 0 }; S.moshCool = S.time + 45;
+  say('MOSHPIT! ROLL DURCHS PUBLIKUM', 2); voice('Moshpit!'); stageFx.flash = 1; jingle([330, 392, 494, 659], 70);
+}
+function startBallad() {
+  if (!T4 || S.over || S.ballad || S.multiball || S.tilted) return;
+  const spots = LIGHTER_SPOTS.slice().sort(() => Math.random() - .5).slice(0, 5);
+  S.ballad = { until: S.time + 20, got: 0, L: spots.map(([x, y]) => ({ x, y, on: true })) }; S.balladCool = S.time + 60;
+  say('FEUERZEUG-BALLADE! SAMMLE DIE LICHTER', 2.4); voice('Feuerzeuge hoch!'); jingle([392, 494, 587, 784], 140);
+}
+function b4Step(h) {
+  // Volt rollt vor der Stimmungs-Anzeige hin und her
+  B4.spin = Math.max(0, B4.spin - h * 1.2);
+  if (!voltAway()) { B4.voltX += B4.voltDir * (S.multiball ? 40 : 26) * (B4.spin > 0 ? .2 : 1) * h; if (B4.voltX > 244) { B4.voltX = 244; B4.voltDir = -1; } else if (B4.voltX < 126) { B4.voltX = 126; B4.voltDir = 1; } }
+  if (!S.launched || S.tilted) return;
+  // Stimmung kühlt ab, wenn länger nichts passiert
+  if (!S.stageMB && !S.multiball && S.hype > 0 && S.time - (S.lastHype || 0) > 5) S.hype = Math.max(0, S.hype - 1.5 * h);
+  // Fan-Wunsch: das Publikum ruft nach einem Ziel
+  if (!S.wish) {
+    if (!S.wishNext) S.wishNext = S.time + 25;
+    else if (S.time > S.wishNext && !S.ballad && !S.multiball) { const ks = Object.keys(WISH), k = ks[Math.floor(Math.random() * ks.length)]; S.wish = { k, until: S.time + 15 }; say('FAN-WUNSCH: ' + WISH[k].toUpperCase() + '!', 1.8); voice('Fan-Wunsch!'); tone(880, .12, 'triangle', .04); }
+  } else if (S.time > S.wish.until) { S.wish = null; S.wishNext = S.time + 30 + Math.random() * 15; say('Fan-Wunsch verpasst', 1.2, true); }
+  // Moshpit: Hände aus dem Publikum schubsen die Kugel über der Stimmungs-Anzeige
+  if (S.mosh) {
+    if (S.time > S.mosh.until) { const p = S.mosh.pts; S.mosh = null; say('MOSHPIT VORBEI · ' + fmt(p), 1.6, true); }
+    else for (const b of balls) if (!b.hold && !(b.ramp >= 0) && !b.fun && !b.wire && !b.z && ((b.x - PIT.x) / PIT.rx) ** 2 + ((b.y - PIT.y) / PIT.ry) ** 2 < 1 && S.time > (b.moshT || 0)) {
+      b.moshT = S.time + .25; b.vx += (Math.random() - .5) * 420; b.vy -= 140 + Math.random() * 200; b.vz = 2.4;
+      add(750); S.mosh.pts += 750 * (S.wizard ? 3 : 1); popup(b.x, b.y - 8, '+750', false, 1.2); SFX.bumper(); hype(.5);
+    }
+  }
+  // Feuerzeug-Ballade: fünf Lichter einsammeln
+  if (S.ballad) {
+    const B = S.ballad;
+    if (S.time > B.until) { S.ballad = null; say(B.got ? 'BALLADE VORBEI · ' + B.got + '/5 LICHTER' : 'Ballade vorbei', 1.6, true); }
+    else for (const b of balls) { if (b.hold || b.ramp >= 0 || b.fun || b.wire || !S.ballad) continue;
+      for (const l of B.L) if (l.on && Math.hypot(b.x - l.x, b.y - l.y) < 16) {
+        l.on = false; B.got++; const p = 4000 * B.got; add(p); bonus(1000); hype(3); popup(l.x, l.y, '+' + fmt(p * (S.wizard ? 3 : 1)), true, 1.3); FX.sparks(l.x, l.y, 0xffc040, 20); tone(660 + B.got * 110, .25, 'sine', .04);
+        if (B.got === 5) { add(25000); say('ALLE FEUERZEUGE! +' + fmt(25000 * (S.wizard ? 3 : 1)), 2.2); voice('Gänsehaut!'); jingle([523, 659, 784, 1047, 1319], 110); dmdFlash(1.5); S.ballad = null; break; }
+      } }
+  }
 }
 // ---------- Goldrausch: Goldmine, Dampflok, Duell, Dynamit ----------
 const WW = { mine: 0, train: 0, puff: 0, rev: 0, revSpin: 0, flash: 0 };
@@ -3421,6 +3524,7 @@ function startMultiball(total = 3) {
 }
 function saucerCapture(b, viaFunnel = false) {
   b.hold = S.time + 1.3; b.vx = b.vy = 0; b.x = SAUCER.x; b.y = SAUCER.y;
+  if (T4) fanHit('saucer');
   if (T3) { jgHunt(1); relic('maul'); JAG.roar = Math.max(JAG.roar, .6); if (S.time > (S.roarSnd || 0)) { S.roarSnd = S.time + 6; later(.15, jagRoar); }
     if (S.multiball && S.novaMB) { const j = 30000; add(j); stat('jackpots'); FX.moth(1); dmdFlash(1.5); showT = Math.max(showT, 2); say('SCHATZ-JACKPOT! ' + fmt(j * (S.wizard ? 3 : 1)), 2.2); voice('Schatz-Jackpot!'); jingle([523, 659, 784, 1047, 1319], 80); return; }
     if (S.hurry) { const v = Math.round(S.hurry.v / 10) * 10; S.hurry = null; add(v); stat('hurries'); FX.moth(1); showT = Math.max(showT, 2); say('HURRY-UP! ' + fmt(v * (S.wizard ? 3 : 1)), 2.2); voice('Hurry-Up!'); jingle([784, 988, 1175, 1568, 2093], 70); if (S.mult < 5) S.mult++; return; } }
@@ -3481,6 +3585,7 @@ function collideBumper(b, bp) {
     if (!b.z) b.vz = 2.6 + Math.random();
     if (T2) { dive(1); if (Math.random() < .3) bubbleBurst(bp.x, bp.y, 5); }
     if (TK || TN) hype(.4);
+    if (T4) beatHit(bp.x, bp.y);
     if (T7) { bushHit(); fx7('bush', bp.x, bp.y); }
     if (T3) tone(200, .08, 'square', .022, 80);   // Jaguar: Pflanze schnappt zu
     bp.flash = 1; add(p); bonus(100); modeScore(p); SFX.bumper(); progress('bumps'); stat('bumpers');
@@ -3542,6 +3647,7 @@ function step(h) {
   if (T2) sharkStep(h);
   if (T3) snakeStep(h);
   if (T6) monStep(h);
+  if (T4) b4Step(h);
   if (T7) wildStep(h);
   if (TNF) nfStep(h);
   if (T2) tsStep(h);
@@ -3616,6 +3722,7 @@ function step(h) {
     if (T3) { collideSnake(b); collideJag(b); }
     if (T6) { collideTowers(b); collideTank(b); }
     if (T5) { collideTrain(b); collideTNT(b); collideCactus(b); if (S.nug.length) nugCheck(b); }
+    if (T4) collideVolt(b);
     for (const f of flips) collideFlip(b, f);
 
     if (T6 && b.x > 168 && b.x < 224 && b.y > 262 && b.y < 300 && b.vy < -120) { enterRamp(b); continue; }
@@ -3632,6 +3739,13 @@ function step(h) {
     if (T8 && b.x > 249 && b.x < 273 && b.y > 266 && b.y < 302 && b.vy < -150) { enterRamp(b); continue; }   // Piratenbucht: Achterbahn in der Mitte
     if (T8 && b.x > 24 && b.x < 92 && b.y > 240 && b.y < 285 && b.vy < -150) { enterFunnel(b); continue; }   // Piratenbucht: Inselbahn links
     if (((T1 && !TN && !T8) || TK || T3) && b.x > 24 && b.x < 98 && b.y > 245 && b.y < 285 && b.vy < -150) { enterRamp(b); trick('MINENBAHN'); continue; }
+    if (T4) {   // Plattenteller: dreht die Kugel mit
+      const dx = b.x - TURN.x, dy = b.y - TURN.y, d = Math.hypot(dx, dy);
+      if (d < TURN.r && d > 1 && !b.z) {
+        const tx = -dy / d * TURN.w * d, ty = dx / d * TURN.w * d; b.vx += (tx - b.vx) * TURN.k * h; b.vy += (ty - b.vy) * TURN.k * h - 950 * TURN.g * h; b.turn = (b.turn || 0) + h;
+        if (b.turn - (b.turnPaid || 0) > .25) { b.turnPaid = b.turn; add(200); bonus(100); B4.turnFx = 1; tone(700 + Math.random() * 300, .06, 'sawtooth', .018); }
+      } else if (b.turn) { if (b.turn > .22) turnDone(b); b.turn = 0; b.turnPaid = 0; }
+    }
     if (T2) {   // Drehscheibe: zieht die Kugel mit und schleudert sie herum
       const dx = b.x - DISC.x, dy = b.y - DISC.y, d = Math.hypot(dx, dy);
       if (d < DISC.r && d > 1) {
@@ -3691,6 +3805,10 @@ function drain(b) {
     say('Kugel gerettet!', 1.5, true); voice('Kugel gerettet'); tone(700, .1, 'square', .04); return;
   }
   balls = balls.filter(q => q !== b);
+  if (T4 && !balls.length && !S.encore && !S.tilted && S.hype >= 80 && S.extraBalls <= 0 && S.ballNo >= S.balls && !(BATTLE && BATTLE.running)) {
+    S.encore = true; S.hype = 50; b.x = 368; b.y = 680; b.vx = 0; b.vy = 0; b.z = 0; balls.push(b); S.launched = false; autoPlunge(b);
+    say('ZUGABE! ZUGABE!', 2.6); voice('Zugabe! Zugabe!'); stageFx.pyro = 1.5; stageFx.side = 2; jingle([523, 659, 784, 1047], 90); return;
+  }
   if (balls.length) {
     if (balls.length === 1 && S.multiball) {
       S.multiball = false; S.superLit = false; S.krakenMB = false; S.novaMB = false; S.stageMB = false; resetTargets(); if (T6 && S.ruinMB) cityRebuild();
@@ -4181,7 +4299,7 @@ async function cloudInit() {
   } catch (e) { webInit(); }
 }
 try { const st = JSON.parse(localStorage.getItem(KEY + '-stats') || 'null'); if (st && typeof st.games === 'number') LIFE = Object.assign(emptyLife(), st); } catch (e) {}
-function stat(k, n = 1) { if (!S.over) G[k] += n; if (k === 'jackpots' || k === 'supers') musJackpot(); }
+function stat(k, n = 1) { if (!S.over) G[k] += n; if (k === 'jackpots' || k === 'supers') { musJackpot(); if (T4) stageFx.side = Math.max(stageFx.side, 1.5); } }
 // ---------- Erfolge ----------
 const ACHS = [
   ['mb1', 'Erster Multiball', 'Starte einen Multiball', () => G.multiballs >= 1],
@@ -4359,7 +4477,7 @@ function renderHome() {
       : T5 ? `<div class="hero"><p class="eyebrow">Tisch Goldrausch · Weiche · Revolver-Schuss · Schnellziehen · Staubsturm</p><h2>Zieh, Cowboy!</h2>
       <p>Hier spielst du anders: Du zielst die Kugel selbst mit dem Revolver, gewinnst Duelle mit deiner Reaktionszeit, jagst Goldnuggets, die überall auftauchen, und kämpfst gegen den Staubsturm, der die Kugel zur Seite drückt. Eine Weiche schickt die Lore entweder außen herum oder über eine Fachwerkbrücke mitten durch die Stadt, dazu ein Kaktusfeld und ein dritter Flipper. Außerdem eine Minenbahn mit echter Lore, eine Goldmine mit Wasch-Rinne, eine Dampflok, die quer über den Tisch fährt, ein Bandit, der zum Duell aus dem Boden steigt, und eine Kiste Dynamit, die alles wegsprengt. Schürf genug Gold für den Goldrausch und überleb den High Noon.</p></div>`
       : T4 ? `<div class="hero"><p class="eyebrow">Tisch Bühnenbrand · Zwei Drahtrampen · Holzkiste · Bühne</p><h2>Bühne frei!</h2>
-      <p>Zwei Drahtrampen, eine Holzkiste mit dem Roboter Volt, Stern-Bumper, jede Menge Pfeil-Lampen und eine Bühne mit Schlagzeug und Scheinwerfern. Heiz das Publikum an bis zum Stagediving und spiel die Setliste für das Stadion-Finale.</p></div>`
+      <p>Zwei Drahtrampen, eine Live-Band auf der Bühne, der Roboter Volt auf Rollen, ein Plattenteller und Scheinwerfer im Takt. Triff im Takt der Musik, erfüll die Fan-Wünsche und hol dir die Zugabe. Heiz das Publikum an bis zum Stagediving und spiel die Setliste für das Stadion-Finale.</p></div>`
       : T3 ? `<div class="hero"><p class="eyebrow">Tisch Jaguar · Tempel in der Mitte · Hängebrücke · Wasserfall</p><h2>Der Tempel ruft!</h2>
       <p>Schieß über die Hängebrücke quer über den Tempel, verschwinde hinter dem Wasserfall, weich der Schlange aus und triff das Tempeltor, um das goldene Idol zu wecken. Finde alle acht Relikte für den Tempelschatz.</p></div>`
       : T2 ? `<div class="hero"><p class="eyebrow">Tisch Tiefsee · 5 Level · Drehscheibe · Korkenzieher · Perlen</p><h2>Ab in die Tiefe!</h2>
@@ -5422,11 +5540,13 @@ function floorTexture() {
       for (let x = 20; x <= 360; x += 5) g.lineTo(x, y0 + Math.sin(x / 26 + k * .7) * 7 + Math.sin(x / 61 + k) * 5); g.stroke(); }
     // Sterne
     const star = (x, y, r1, col, rot = 0) => { g.save(); g.translate(x, y); g.rotate(rot); g.beginPath(); for (let k = 0; k < 10; k++) { const rr = k % 2 ? r1 * .45 : r1, a2 = k / 10 * Math.PI * 2 - Math.PI / 2; g.lineTo(Math.cos(a2) * rr, Math.sin(a2) * rr); } g.closePath(); g.fillStyle = col; g.fill(); g.lineWidth = .8; g.strokeStyle = 'rgba(20,10,40,.8)'; g.stroke(); g.restore(); };
-    for (let i = 0; i < 46; i++) star(25 + rnd() * 330, 40 + rnd() * 620, 2 + rnd() * 4.5, rnd() < .5 ? '#ffe14d' : '#ffffff', rnd());
+    for (let i = 0; i < 22; i++) star(25 + rnd() * 330, 40 + rnd() * 620, 2 + rnd() * 4.5, rnd() < .5 ? '#ffe14d' : '#ffffff', rnd());
     // Schallplatten
     const vinyl = (x, y, r1, col) => { g.fillStyle = '#0b0910'; g.beginPath(); g.arc(x, y, r1, 0, 7); g.fill(); g.strokeStyle = 'rgba(255,255,255,.14)'; g.lineWidth = .5; for (let rr = r1 * .45; rr < r1; rr += 1.6) { g.beginPath(); g.arc(x, y, rr, 0, 7); g.stroke(); }
       g.fillStyle = col; g.beginPath(); g.arc(x, y, r1 * .36, 0, 7); g.fill(); g.fillStyle = '#0b0910'; g.beginPath(); g.arc(x, y, 1.4, 0, 7); g.fill(); g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 1; g.beginPath(); g.arc(x, y, r1 * .8, -.9, -.4); g.stroke(); };
-    vinyl(262, 430, 22, '#ff3b4a'); vinyl(96, 448, 16, '#ffd23f'); vinyl(250, 118, 14, '#31e0ff');
+    vinyl(96, 448, 16, '#ffd23f'); vinyl(250, 118, 14, '#31e0ff');
+    g.fillStyle = 'rgba(0,0,0,.45)'; g.beginPath(); g.arc(TURN.x, TURN.y, TURN.r + 5, 0, 7); g.fill(); g.strokeStyle = wall; g.lineWidth = 1.4; g.stroke();   // Teller des Plattenspielers
+    g.strokeStyle = 'rgba(255,255,255,.28)'; g.lineWidth = 1; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(122, VOLT_Y + 13); g.lineTo(248, VOLT_Y + 13); g.stroke(); g.setLineDash([]);   // Volts Fahrspur
     // Würfel
     const die = (x, y, s2, rot, n) => { g.save(); g.translate(x, y); g.rotate(rot); g.fillStyle = '#fbf7ef'; g.strokeStyle = '#1a1030'; g.lineWidth = 1.2; g.beginPath(); g.roundRect(-s2 / 2, -s2 / 2, s2, s2, s2 * .2); g.fill(); g.stroke(); g.fillStyle = '#d41f2a';
       const pp = { 1: [[0, 0]], 3: [[-1, -1], [0, 0], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]] }[n];
@@ -5437,7 +5557,6 @@ function floorTexture() {
     pick(240, 300, .4, '#ff8a1f'); pick(70, 230, -.3, '#3dffb0'); pick(330, 200, .2, '#ff4fd8');
     // Blitze links und rechts
     const bolt = (x, y, s2, col) => { g.save(); g.translate(x, y); g.scale(s2, s2); g.fillStyle = col; g.strokeStyle = '#1a1030'; g.lineWidth = 1.2 / s2; g.beginPath(); [[0, -20], [9, -20], [3, -4], [11, -4], [-6, 22], [-1, 2], [-9, 2]].forEach(([a2, b2], k) => k ? g.lineTo(a2, b2) : g.moveTo(a2, b2)); g.closePath(); g.fill(); g.stroke(); g.restore(); };
-    bolt(78, 410, 1.1, wall); bolt(292, 410, 1.1, wall);
     // kleine Flammen ganz unten
     for (let x = 14; x < 370; x += 12) { const hgt = 22 + rnd() * 26, gr3 = g.createLinearGradient(0, 720 - hgt, 0, 720); gr3.addColorStop(0, 'rgba(255,230,90,.0)'); gr3.addColorStop(.35, 'rgba(255,170,40,.75)'); gr3.addColorStop(1, 'rgba(230,30,20,.9)');
       g.fillStyle = gr3; g.beginPath(); g.moveTo(x - 8, 720); g.quadraticCurveTo(x - 9, 720 - hgt * .5, x + (rnd() - .5) * 8, 720 - hgt); g.quadraticCurveTo(x + 9, 720 - hgt * .5, x + 8, 720); g.fill(); }
@@ -5810,6 +5929,9 @@ function dmdFlash(t) { dmdFlashT = Math.max(dmdFlashT, t); }
     if (T5 && S.storm) return S.storm.ph ? 'STAUBSTURM · ' + Math.ceil(S.storm.t) + ' S' : 'STURM ZIEHT AUF';
     if (T5 && S.duel && S.duel.ph === 1) return 'DUELL · ZIEH! ' + Math.ceil(S.duel.t);
     if (T5 && S.fuse > 0) return 'LUNTE BRENNT · ' + Math.ceil(S.fuse);
+    if (T4 && S.ballad) return 'FEUERZEUG-BALLADE · ' + S.ballad.got + '/5 · ' + Math.max(0, Math.ceil(S.ballad.until - S.time)) + ' S';
+    if (T4 && S.mosh) return 'MOSHPIT · ' + Math.max(0, Math.ceil(S.mosh.until - S.time)) + ' S';
+    if (T4 && S.wish) return 'FAN-WUNSCH: ' + WISH[S.wish.k].toUpperCase() + ' · ' + Math.max(0, Math.ceil(S.wish.until - S.time)) + ' S';
     if (BATTLE && BATTLE.running && Math.floor(performance.now() / 3500) % 2) return '⚔ ' + BATTLE.oname.toUpperCase() + ' ' + (BATTLE.opp.length ? fmt(lastOf(BATTLE.opp)) : '–');
     const L = LV(); const extra = T7 ? 'FIEBER ' + Math.floor(S.hype) + '% · GEFANGEN ' + S.catches : T6 ? 'ATEM ' + Math.floor(S.breath) + '% · HÄUSER ' + S.tw.filter(v => v > 0).length + '/5' : T5 ? 'GOLD ' + Math.floor(S.hype) + '%' : T4 ? 'STIMMUNG ' + Math.floor(S.hype) + '%' : T3 ? 'RELIKTE ' + S.planets.filter(Boolean).length + '/8' : T2 ? 'TIEFE ' + (S.depth || 0) + ' M' : (S.extraBalls ? 'EXTRA-KUGEL' : 'BONUS ×' + S.mult);
     return 'LEVEL ' + lvNum() + ' · ' + L.name.toUpperCase() + ' · ' + extra;
@@ -6192,7 +6314,7 @@ const modeIcons = !T2 && !T3 ? [] : modeLamps.map((m, i) => { m.scale.setScalar(
 const lockLamp = insert(new THREE.CircleGeometry(.26, 24), lampMat(COL.teal), ...LOCK_POS); if (T7) lockLamp.visible = false;
 const ARROWS4 = T5 ? [['ramp', 74, 330, .45], ['ramp', 84, 352, .45], ['ramp', 94, 374, .45], ['kiste', 300, 330, -.35], ['kiste', 292, 352, -.35], ['kiste', 284, 374, -.35],
   ['duel', 186, 280, .2], ['duel', 205, 274, 0], ['duel', 224, 280, -.2], ['lane', 56, 498, 0], ['lane', 56, 522, 0], ['lane', 314, 498, 0], ['lane', 314, 522, 0]] : T4 ? [['ramp', 74, 330, .45], ['ramp', 84, 352, .45], ['ramp', 94, 374, .45], ['kiste', 300, 330, -.35], ['kiste', 292, 352, -.35], ['kiste', 284, 374, -.35],
-  ['drum', 166, 336, .15], ['drum', 185, 330, 0], ['drum', 204, 336, -.15], ['lane', 56, 498, 0], ['lane', 56, 522, 0], ['lane', 314, 498, 0], ['lane', 314, 522, 0]] : [];
+  ['drum', 166, 336, .15], ['drum', 185, 330, 0], ['drum', 204, 336, -.15]] : [];
 const ARROW_COL = { ramp: 0xffd23f, kiste: 0xff8a1f, drum: 0xff3b4a, duel: 0xff3b2a, lane: 0xffffff };
 const arrowLamps = ARROWS4.map(([grp, x, y, rot]) => Object.assign(insert(tri(.42, .5), lampMat(ARROW_COL[grp]), x, y, rot), { grp }));
 const vuLamps = TK || TN ? Array.from({ length: 10 }, (_, i) => insert(new THREE.PlaneGeometry(.44, .3), lampMat(T6 ? (i < 5 ? 0x6dff9e : i < 8 ? 0x3ad7ff : 0xb4f0ff) : T5 ? (i < 5 ? 0xffb347 : i < 8 ? 0xffd23f : 0xfff3a0) : i < 6 ? 0x3dff6a : i < 8 ? 0xffd23f : 0xff2b2b), ...VU_POS(i), -(i - 4.5) * .07)) : [];
@@ -7392,17 +7514,118 @@ function buildBuehne() {
   for (const [x, y] of [[STAGE.x1 + 4, STAGE.front - 4], [STAGE.x2 - 4, STAGE.front - 4]]) { const v = V(x, y, .64);
     for (let k = 0; k < 3; k++) { const m = new THREE.Sprite(flameMat); m.center.set(.5, 0); m.position.copy(v); m.scale.set(.001, .001, 1); m.renderOrder = 6; m.userData.dyn = true; m.userData.k = k; table.add(m); pyro.push(m); }
     const nozzle = add3(new THREE.Mesh(new THREE.CylinderGeometry(.13, .16, .18, 14), darkMetal)); nozzle.position.set(v.x, .64, v.z); }
-  stage4 = { drum, head, headMat, shellMat, neonMat, spots, pyro, flameMat, cymbals, drawDrum };
+  // Band: Sängerin am Mikro, Gitarrist rechts, Schlagzeuger hinter der Trommel (einfache eigene Figuren)
+  const skinM = new THREE.MeshStandardMaterial({ color: 0xd9a77c, roughness: .7 }), jeans = new THREE.MeshStandardMaterial({ color: 0x1c2440, roughness: .8 }), bootM = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: .6 });
+  const person = (x, y, shirt, hair, seated) => {
+    const root = new THREE.Group(), v = V(x, y); root.position.set(v.x, .555, v.z); root.scale.setScalar(1.25); table.add(root);
+    const body = new THREE.Group(); root.add(body);
+    if (!seated) for (const sx of [-.07, .07]) { const leg = new THREE.Mesh(new THREE.CylinderGeometry(.06, .055, .46, 8), jeans); leg.position.set(sx, .23, 0); leg.castShadow = true; body.add(leg); const bt = new THREE.Mesh(new THREE.BoxGeometry(.1, .07, .16), bootM); bt.position.set(sx, .035, .03); body.add(bt); }
+    const up = new THREE.Group(); up.position.y = seated ? .3 : .46; body.add(up);
+    const shirtM = new THREE.MeshStandardMaterial({ color: shirt, roughness: .55, emissive: shirt, emissiveIntensity: .12 });
+    const torso = new THREE.Mesh(new THREE.CylinderGeometry(.15, .12, .4, 10), shirtM); torso.position.y = .2; torso.castShadow = true; up.add(torso);
+    const headG = new THREE.Group(); headG.position.y = .5; up.add(headG);
+    const hd = new THREE.Mesh(new THREE.SphereGeometry(.11, 14, 10), skinM); hd.castShadow = true; headG.add(hd);
+    const hairM = new THREE.MeshStandardMaterial({ color: hair, roughness: .75 });
+    const hr = new THREE.Mesh(new THREE.SphereGeometry(.125, 14, 10, 0, Math.PI * 2, 0, Math.PI * .55), hairM); hr.position.y = .02; hr.rotation.x = -.25; headG.add(hr);
+    const arms = [-1, 1].map(sx => { const a = new THREE.Group(); a.position.set(sx * .19, .36, 0); up.add(a);
+      const ar = new THREE.Mesh(new THREE.CylinderGeometry(.04, .035, .34, 8), shirtM); ar.position.y = -.17; a.add(ar);
+      const hn = new THREE.Mesh(new THREE.SphereGeometry(.045, 8, 6), skinM); hn.position.y = -.35; a.add(hn); a.rotation.z = sx * .15; return a; });
+    return { root, body, up, headG, arms, hairM, shirtM, home: root.position.clone() };
+  };
+  const singer = person(170, 290, 0xff3b6a, 0x2a1408), guitarist = person(205, 293, 0x22d3ee, 0xf2d16b), drummer = person(185, 281, 0xffd23f, 0x111111, true);
+  { const hr2 = new THREE.Mesh(new THREE.CylinderGeometry(.11, .05, .32, 10), singer.hairM); hr2.position.set(0, -.12, -.06); singer.headG.add(hr2); }   // lange Haare
+  { const gb = new THREE.Group(); gb.position.set(0, .14, .15); gb.rotation.z = .5; guitarist.up.add(gb);   // Gitarre
+    const gbm = new THREE.MeshStandardMaterial({ color: 0xff7a1a, metalness: .3, roughness: .35 }); const body2 = new THREE.Mesh(new THREE.CylinderGeometry(.13, .13, .05, 16), gbm); body2.rotation.x = Math.PI / 2; gb.add(body2);
+    const nk = new THREE.Mesh(new THREE.BoxGeometry(.04, .42, .03), new THREE.MeshStandardMaterial({ color: 0x3a2414 })); nk.position.y = .28; gb.add(nk); }
+  for (const a of drummer.arms) { const st = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, .3, 6), new THREE.MeshStandardMaterial({ color: 0xf0e0c0 })); st.position.y = -.48; st.rotation.x = .5; a.add(st); a.rotation.x = -1.1; }
+  // Volt auf Rollen: fährt vor der Stimmungs-Anzeige hin und her (bewegliches Ziel)
+  const roller = new THREE.Group(); table.add(roller);
+  { const red = new THREE.MeshStandardMaterial({ color: 0x8a1a1a, metalness: .55, roughness: .35, envMap: envTex, emissive: 0xff3020, emissiveIntensity: .1 });
+    const bodyR = new THREE.Mesh(new THREE.BoxGeometry(.62, .5, .46), red); bodyR.position.y = .45; bodyR.castShadow = true; roller.add(bodyR);
+    const spk = new THREE.Mesh(new THREE.CylinderGeometry(.17, .07, .05, 20), new THREE.MeshStandardMaterial({ color: 0x151515, roughness: .9 })); spk.rotation.x = Math.PI / 2; spk.position.set(0, .45, .24); roller.add(spk);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.18, .02, 6, 20), chrome); ring.position.set(0, .45, .25); roller.add(ring);
+    const hd = new THREE.Mesh(new THREE.BoxGeometry(.42, .28, .32), red); hd.position.y = .86; hd.castShadow = true; roller.add(hd);
+    const eyeR = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xff3020, emissiveIntensity: 3 });
+    for (const sx of [-.1, .1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(.05, 10, 8), eyeR); e.position.set(sx, .88, .16); roller.add(e); }
+    const ant = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, .22, 6), chrome); ant.position.y = 1.1; roller.add(ant);
+    const tip = new THREE.Mesh(new THREE.SphereGeometry(.05, 8, 6), new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0x31e0ff, emissiveIntensity: 2.5 })); tip.position.y = 1.22; roller.add(tip);
+    for (const sx of [-.33, .33]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(.17, .17, .1, 16), bootM); w.rotation.z = Math.PI / 2; w.position.set(sx, .17, 0); roller.add(w); const hub = new THREE.Mesh(new THREE.CylinderGeometry(.07, .07, .11, 10), chrome); hub.rotation.z = Math.PI / 2; hub.position.set(sx, .17, 0); roller.add(hub); }
+    roller.userData.eye = eyeR; roller.userData.tip = tip; }
+  // Plattenteller rechts über der Schleuder
+  const tc = document.createElement('canvas'); tc.width = tc.height = 256; const tgc = tc.getContext('2d');
+  tgc.fillStyle = '#0b0910'; tgc.beginPath(); tgc.arc(128, 128, 128, 0, 7); tgc.fill(); tgc.strokeStyle = 'rgba(255,255,255,.13)'; tgc.lineWidth = 1; for (let rr = 52; rr < 126; rr += 3) { tgc.beginPath(); tgc.arc(128, 128, rr, 0, 7); tgc.stroke(); }
+  tgc.strokeStyle = 'rgba(255,255,255,.55)'; tgc.lineWidth = 3; tgc.beginPath(); tgc.arc(128, 128, 100, -.9, -.3); tgc.stroke();
+  tgc.fillStyle = '#ff3b4a'; tgc.beginPath(); tgc.arc(128, 128, 46, 0, 7); tgc.fill(); tgc.fillStyle = '#fff'; tgc.font = '15px Bungee, Impact, sans-serif'; tgc.textAlign = 'center'; tgc.fillText('SCRATCH', 128, 122); tgc.font = '10px Bungee, Impact, sans-serif'; tgc.fillText('33 ⅓', 128, 146);
+  const ttx = new THREE.CanvasTexture(tc); ttx.colorSpace = THREE.SRGBColorSpace;
+  const turn = new THREE.Mesh(new THREE.CylinderGeometry(TURN.r / 20, TURN.r / 20, .03, 48), [new THREE.MeshStandardMaterial({ color: 0x0b0910, roughness: .4 }), new THREE.MeshStandardMaterial({ map: ttx, roughness: .3, metalness: .2, emissive: 0xffffff, emissiveMap: ttx, emissiveIntensity: .08 }), new THREE.MeshStandardMaterial({ color: 0x0b0910 })]);
+  { const v = V(TURN.x, TURN.y); turn.position.set(v.x, .015, v.z); turn.receiveShadow = true; table.add(turn); }
+  // Hände aus dem Publikum für den Moshpit
+  const hands = [];
+  for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2, x = PIT.x + Math.cos(a) * (PIT.rx + 6), y = PIT.y + Math.sin(a) * (PIT.ry + 6), v = V(x, y), hg = new THREE.Group(); hg.position.set(v.x, -1.2, v.z); table.add(hg);
+    const tone2 = new THREE.MeshStandardMaterial({ color: [0xd9a77c, 0xb57a52, 0xf0c8a0, 0x7a4a2c][k % 4], roughness: .7 });
+    const arm = new THREE.Mesh(new THREE.CylinderGeometry(.075, .09, .8, 8), tone2); arm.position.y = .4; hg.add(arm);
+    const hn = new THREE.Mesh(new THREE.SphereGeometry(.13, 10, 8), tone2); hn.position.y = .86; hn.scale.set(1, 1.2, .6); hg.add(hn);
+    for (const fx of [-.07, .07]) { const fg2 = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .2, 6), tone2); fg2.position.set(fx, 1.02, 0); fg2.rotation.z = -fx * 2.5; hg.add(fg2); }   // Rock-Hörner
+    if (k % 3 === 0) { const st = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .34, 6), new THREE.MeshBasicMaterial({ color: [0x3dffb0, 0xff4fd8, 0x31e0ff][k % 9 / 3 | 0] })); st.position.set(0, .9, .08); st.rotation.x = .6; hg.add(st); }   // Leuchtstab
+    hg.visible = false; hands.push({ g: hg, ph: Math.random() * 6, base: v }); }
+  // Feuerzeug-Lichter für die Ballade
+  const lighters = Array.from({ length: 5 }, () => { const g2 = new THREE.Group(); g2.visible = false; table.add(g2);
+    const bodyL = new THREE.Mesh(new THREE.BoxGeometry(.16, .3, .08), new THREE.MeshStandardMaterial({ color: 0x3060ff, metalness: .4, roughness: .3 })); bodyL.position.y = .15; g2.add(bodyL);
+    const fl = new THREE.Sprite(flameMat.clone()); fl.center.set(.5, 0); fl.position.y = .32; fl.scale.set(.25, .5, 1); fl.renderOrder = 6; g2.add(fl);
+    const glow = new THREE.Mesh(new THREE.RingGeometry(.35, .55, 28), new THREE.MeshBasicMaterial({ color: 0xffb040, transparent: true, opacity: .6, depthWrite: false, side: THREE.DoubleSide })); glow.rotation.x = -Math.PI / 2; glow.position.y = .03; g2.add(glow);
+    return { g: g2, fl, glow }; });
+  // Pyro-Säulen links und rechts am Rand (Jackpots, Stagediving, Zugabe)
+  const side = [];
+  for (const [x, y] of [[14, 300], [14, 470], [388, 300], [388, 470]]) { const v = V(x, y, 1.5);
+    for (let k = 0; k < 3; k++) { const m = new THREE.Sprite(flameMat); m.center.set(.5, 0); m.position.copy(v); m.scale.set(.001, .001, 1); m.renderOrder = 6; m.userData.dyn = true; m.userData.k = k; table.add(m); side.push(m); }
+    const nz = add3(new THREE.Mesh(new THREE.CylinderGeometry(.16, .2, .22, 14), darkMetal)); nz.position.set(v.x, 1.4, v.z); }
+  stage4 = { drum, head, headMat, shellMat, neonMat, spots, pyro, flameMat, cymbals, drawDrum, singer, guitarist, drummer, roller, turn, hands, lighters, side };
 }
 function syncBuehne(dt) {
   if (!stage4) return;
   const now = performance.now(), t = now / 1000, L = LV(), hot = S.multiball || S.wizard, party = S.stageMB || S.wizard;
   stageFx.flash = Math.max(0, stageFx.flash - dt * 3); stageFx.pyro = Math.max(0, stageFx.pyro - dt);
+  // Takt: Lichter, Band und Volt bewegen sich mit der Musik
+  const [be, spb] = beatErr(); if (B4.prevE < 0 && be >= 0) B4.beatN++; B4.prevE = be;
+  const pulse = Math.max(0, 1 - Math.abs(be) / (spb * .3)); B4.pulse = pulse; B4.hitT = Math.max(0, B4.hitT - dt * 3);
+  const energy = S.over ? .3 : Math.min(1, .35 + S.hype / 140 + (hot ? .4 : 0) + (S.ballad ? -.2 : 0));
+  { const sg = stage4.singer, gt = stage4.guitarist, dr = stage4.drummer;
+    sg.body.position.y = pulse * .05 * energy; sg.headG.rotation.x = pulse * .25 * energy; sg.arms[1].rotation.x = -1.3 - Math.min(1, S.hype / 100) * 1.2 + pulse * .3; sg.arms[0].rotation.x = -.6 - pulse * .3 * energy;
+    gt.up.rotation.z = Math.sin(t * 2) * .08 * energy; gt.headG.rotation.x = pulse * .4 * energy; gt.arms[0].rotation.x = -1.2; gt.arms[1].rotation.x = -.8 + Math.sin(t * 18) * .35 * energy; gt.body.position.y = pulse * .03;
+    dr.arms[0].rotation.x = -1.1 + (B4.beatN % 2 ? pulse : 0) * .7; dr.arms[1].rotation.x = -1.1 + (B4.beatN % 2 ? 0 : pulse) * .7; dr.headG.rotation.x = pulse * .2;
+    // Stagediving: die Sängerin springt ins Publikum, lässt sich tragen und kommt zurück
+    B4.diveT += dt; const u = B4.diveT, H = sg.home;
+    if (u >= 0 && u < 3.2) {
+      if (u < .7) { const k = u / .7; sg.root.position.set(H.x, H.y + Math.sin(k * Math.PI) * .9 + k * .5, H.z + k * 2.6); sg.root.rotation.x = k * 1.4; }
+      else if (u < 2.5) { const k = (u - .7) / 1.8; sg.root.position.set(H.x + Math.sin(k * Math.PI * 2) * .8, H.y + .5 + Math.sin(t * 9) * .05, H.z + 2.6 + Math.sin(k * Math.PI) * 1.2); sg.root.rotation.x = 1.4; sg.arms.forEach(a => a.rotation.x = -2.6); }
+      else { const k = (u - 2.5) / .7; sg.root.position.set(H.x, H.y + Math.sin(k * Math.PI) * .7 + (1 - k) * .5, H.z + (1 - k) * 2.6); sg.root.rotation.x = (1 - k) * 1.4; }
+    } else { sg.root.position.copy(H); sg.root.rotation.x = 0; } }
+  // Volt auf Rollen
+  { const R4 = stage4.roller, away = voltAway(); R4.visible = !away && !S.over;
+    if (R4.visible) { const v = V(B4.voltX, VOLT_Y); R4.position.set(v.x, pulse * .05, v.z); R4.rotation.y = B4.spin > 0 ? R4.rotation.y + dt * 14 * B4.spin : (B4.voltDir > 0 ? .5 : -.5);
+      R4.userData.eye.emissiveIntensity = 2 + pulse * 3 + B4.spin * 4; R4.userData.tip.material.emissiveIntensity = 1.5 + pulse * 3; } }
+  // Plattenteller
+  stage4.turn.rotation.y -= TURN.w * dt; B4.turnFx = Math.max(0, B4.turnFx - dt * 2); stage4.turn.material[1].emissiveIntensity = .08 + B4.turnFx * .6 + pulse * .1;
+  // Moshpit-Hände
+  const moshOn = !!S.mosh || party;
+  stage4.hands.forEach((hd, i) => { const want = moshOn ? 1 : 0; hd.up = (hd.up || 0) + (want - (hd.up || 0)) * Math.min(1, dt * 4); hd.g.visible = hd.up > .02;
+    if (hd.g.visible) { hd.g.position.y = -1.1 + hd.up * (1.1 + Math.max(0, Math.sin(t * 7 + hd.ph)) * .25 + pulse * .1); hd.g.rotation.z = Math.sin(t * 5 + hd.ph) * .3; } });
+  // Feuerzeuge
+  const BL = S.ballad;
+  stage4.lighters.forEach((lt, i) => { const l = BL && BL.L[i]; lt.g.visible = !!(l && l.on);
+    if (lt.g.visible) { const v = V(l.x, l.y); lt.g.position.set(v.x, 0, v.z); lt.g.rotation.y = Math.sin(t * 1.4 + i) * .3; lt.fl.scale.set(.22 + Math.random() * .05, .45 + Math.random() * .12, 1); lt.glow.material.opacity = .35 + .25 * Math.sin(t * 4 + i); } });
+  // Ballade: Licht gedimmt
+  B4.dim += ((BL ? 1 : 0) - B4.dim) * Math.min(1, dt * 2);
+  if (B4.k0 === undefined) { B4.k0 = key.intensity; B4.f0 = fill.intensity; }
+  key.intensity = B4.k0 * (1 - B4.dim * .6); fill.intensity = B4.f0 * (1 - B4.dim * .5);
+  // Pyro-Säulen am Rand
+  stageFx.side = Math.max(0, stageFx.side - dt);
+  { const on = stageFx.side > 0 || stageFx.pyro > 1; stage4.side.forEach(m => { const k = on ? Math.min(1, Math.max(stageFx.side, stageFx.pyro - 1) * 2) * (.7 + Math.random() * .4) * (1 - m.userData.k * .22) : 0; m.scale.set(Math.max(.001, k * (1.2 - m.userData.k * .25)), Math.max(.001, k * (3.6 - m.userData.k * .6)), 1); }); }
   stage4.head.position.z = .221 + stageFx.flash * .05; stage4.headMat.emissiveIntensity = .25 + stageFx.flash * 1.5;
   stage4.shellMat.emissiveIntensity = .15 + stageFx.flash * .8;
   stage4.cymbals.forEach((m, i) => { m.rotation.z = Math.sin(t * 9 + i) * stageFx.flash * .3; });
   stage4.neonMat.emissiveIntensity = 1.8 + (hot ? Math.max(0, Math.sin(now / 90)) * 2 : 0) + stageFx.flash * 2;
-  const level = S.over ? .55 : .25 + S.hype / 100 * .7 + (hot ? .5 : 0) + stageFx.flash * .6 + (showT > 0 ? .6 : 0);
+  const level = (S.over ? .55 : .25 + S.hype / 100 * .7 + (hot ? .5 : 0) + stageFx.flash * .6 + (showT > 0 ? .6 : 0) + pulse * .35) * (1 - B4.dim * .55);
   const cols = [L.wall, L.accent, L.bump, 0xffffff];
   stage4.spots.forEach((sp, i) => {
     const speed = party ? 1.8 : hot ? 1.1 : .45;
@@ -7410,7 +7633,7 @@ function syncBuehne(dt) {
     const tgt = V(tx, ty, .02), dir = tgt.clone().sub(sp.origin), len = dir.length();
     sp.can.lookAt(tgt); sp.beam.lookAt(tgt); sp.beam.scale.set(1, 1, len);
     sp.pool.position.x = tgt.x; sp.pool.position.z = tgt.z;
-    const col = cols[(i + Math.floor(t * (party ? 4 : .5))) % 4];
+    const col = cols[(i + (party ? B4.beatN : Math.floor(B4.beatN / 4))) % 4];
     const strobe = party && Math.floor(now / 70 + i) % 3 === 0 ? 0 : 1;
     sp.beamMat.color.set(col); sp.poolMat.color.set(col); sp.lensMat.emissive.set(col);
     sp.beamMat.opacity = .12 * level * strobe; sp.poolMat.opacity = .45 * level * strobe; sp.lensMat.emissiveIntensity = 1 + 2.5 * level * strobe;
@@ -7486,7 +7709,7 @@ function buildVolt() {
   const K = { grp, home, eyeMat, bodyMat, draw, kick: 0, phase: 0, up: 0 };
   K.update = dt => {
     K.kick = Math.max(0, K.kick - dt * .5); VOLT.pop = Math.max(0, VOLT.pop - dt * .3); VOLT.solo = Math.max(0, VOLT.solo - dt);
-    const want = (VOLT.pop > 0 || VOLT.solo > 0 || S.multiball || S.wizard || balls.some(b => b.kiste)) && !S.over ? 1 : 0;
+    const want = (VOLT.pop > 0 || VOLT.solo > 0 || balls.some(b => b.kiste)) && !S.over ? 1 : 0;   // sonst fährt Volt auf dem Spielfeld herum
     K.up += (want - K.up) * Math.min(1, dt * (want ? 7 : 3));
     const excite = Math.max(K.kick, VOLT.solo > 0 ? 1 : 0, S.multiball ? .7 : 0, S.wizard ? 1 : 0, VOLT.pop);
     K.phase += dt * (2 + excite * 9);
@@ -9129,9 +9352,10 @@ function sync(dt) {
     lit(spinLamp, modeIs('spinner') ? blink : Math.abs(SPIN.w) > 3);
     if (TK) { const ch = (k, fast) => Math.floor(now / (fast ? 70 : 260)) % 3 === k % 3;
       arrowLamps.forEach((m, i) => { const k = ARROWS4[i] && i % 3;
-        if (m.grp === 'ramp') lit(m, S.multiball || modeIs('ramp') ? ch(2 - k, true) : ch(2 - k, false), 2.6);
-        else if (m.grp === 'kiste') lit(m, S.lockLit || S.hurry || S.multiball ? ch(2 - k, true) : ch(2 - k, false), 2.6);
-        else if (m.grp === 'drum') lit(m, S.stageMB ? blink : stageFx.flash > .2 || ch(k, false), 2.6);
+        const wish = T4 && S.wish && S.wish.k === m.grp;
+        if (m.grp === 'ramp') lit(m, wish || S.multiball || modeIs('ramp') ? ch(2 - k, true) : ch(2 - k, false), 2.6);
+        else if (m.grp === 'kiste') lit(m, wish || S.lockLit || S.hurry || S.multiball ? ch(2 - k, true) : ch(2 - k, false), 2.6);
+        else if (m.grp === 'drum') lit(m, S.stageMB || wish ? blink : stageFx.flash > .2 || ch(k, false), 2.6);
         else if (m.grp === 'duel') lit(m, S.duel && S.duel.ph < 2 ? ch(2 - k, true) : false, 2.8);
         else lit(m, (i % 2 ? slow : !slow), 1.6); }); }
     { const hv = T6 ? S.breath : S.hype, act = T6 ? S.time < S.beamUntil : T7 ? S.time < S.feverUntil : S.stageMB; vuLamps.forEach((m, i) => lit(m, act ? Math.floor(now / 90 + i) % 2 : hv >= (i + 1) * 10 || (hv > i * 10 && blink), 2.6)); }
