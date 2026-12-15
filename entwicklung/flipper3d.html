@@ -597,6 +597,14 @@ html.booted .menu:not([hidden]) .menu-card, html.booted .acct:not([hidden]) .acc
 .pill { font-size: .72rem; padding: 3px 10px; gap: 7px; background: rgba(10, 6, 22, .62); }
 .pill .meter { width: 46px; }
 @media (min-width: 900px) { .pills { top: calc(env(safe-area-inset-top, 0px) + 8px); left: 8px; } body:is(.nobox, .lowgfx) .pills { top: calc(env(safe-area-inset-top, 0px) + 58px); } }
+@media (max-height: 520px) and (orientation: landscape) and (pointer: coarse) {   /* Handy quer: wie hochkant, Events oben links */
+  body:not(.nobox) .hud .stats { display: none !important; }
+  #wbar #wFull, #wbar #wSnd { display: none !important; }
+  body:not(.nobox) .pills .pill:first-child, body:not(.nobox) #statusPill { display: none !important; }
+  .pills { bottom: auto !important; top: calc(env(safe-area-inset-top, 0px) + 10px); left: max(8px, env(safe-area-inset-left, 0px)); transform: none; flex-direction: column; align-items: flex-start; gap: 3px; max-width: 30vw; }
+  body.nobox .pills { top: calc(env(safe-area-inset-top, 0px) + 62px); }
+  .pill { font-size: .66rem; padding: 2px 9px; } .pill .meter { width: 30px; }
+}
 @media (max-width: 899px) and (orientation: portrait) {   /* Handy hochkant: Level und Events oben links statt unten über den Flippern */
   .pills { bottom: auto !important; top: calc(env(safe-area-inset-top, 0px) + 58px); left: 8px; transform: none; flex-direction: column; align-items: flex-start; gap: 3px; max-width: calc(100% - 16px); }
   .pill { font-size: .66rem; padding: 2px 9px; } .pill .meter { width: 30px; }
