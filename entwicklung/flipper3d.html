@@ -672,6 +672,83 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
 #whelp .ph small { color: rgba(255,255,255,.7); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
 #app:has(#menu:not([hidden])) :is(#wbar, #wNudge, #whelp), #app:has(#acct:not([hidden])) :is(#wbar, #wNudge), #app:has(#loading:not(.out)) :is(#wbar, #wNudge) { display: none !important; }
 /*WEBBAR-ENDE*/
+
+/* ---------- Hauptmenü mit Tischbild (vor dem Spiel) ---------- */
+.menu .tabs [data-tab="live"] { display: none !important; }
+.mh-bg, .mh-strip, .mh-onl { display: none; }
+.menu.m-home { padding: 0; display: block; background: #04060d; -webkit-backdrop-filter: none; backdrop-filter: none; --mhbar: 62px; --mhtw: clamp(92px, 9.4vw, 176px); --mhstrip: calc(var(--mhtw) * .72 + 34px); }
+.menu.m-home .menu-card { width: 100%; height: 100%; max-width: none; max-height: none; border: 0; border-radius: 0; box-shadow: none; background: transparent; position: relative; overflow: hidden; display: flex; flex-direction: column; animation: none; }
+.menu.m-home .mh-bg { display: block; position: absolute; left: 0; right: 0; top: var(--mhbar); bottom: 0; z-index: 0; overflow: hidden; background: #04060d; }
+.menu.m-home.mh-tab-home .mh-bg { bottom: var(--mhstrip); }
+.mh-bg i { position: absolute; inset: 0; background-size: cover; background-position: 50% 50%; opacity: 0; transition: opacity .5s ease; }
+.mh-bg i.on { opacity: 1; }
+.menu.m-home:not(.mh-tab-home) .mh-bg i { filter: blur(6px) brightness(.55); transform: scale(1.04); }
+.menu.m-home .menu-head { position: relative; z-index: 3; flex: none; height: var(--mhbar); box-sizing: border-box; padding: 0 max(18px, env(safe-area-inset-right, 0px)) 0 max(18px, env(safe-area-inset-left, 0px)); flex-direction: row; align-items: center; gap: 14px; background: linear-gradient(rgba(5,9,24,.94), rgba(5,9,24,.82)); border-bottom: 1px solid rgba(255,255,255,.09); box-shadow: 0 6px 24px rgba(0,0,0,.35); }
+.menu.m-home .brand { display: none; }
+.menu.m-home .tabs { flex: 0 1 auto; background: none; border: 0; padding: 0; gap: 6px; margin: 0 auto; }
+.menu.m-home .tabs button { flex: none; min-height: 42px; padding: 8px 20px; font-size: 1rem; letter-spacing: .06em; }
+.menu.m-home .tabs button:not([aria-selected="true"]) { color: #dfe6ff; }
+.menu.m-home .tabs button:not([aria-selected="true"]):hover { background: rgba(255,255,255,.08); }
+.menu.m-home .mh-onl:not([hidden]) { display: flex; position: absolute; right: max(18px, env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%); align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); font-size: .92rem; color: #dfe6ff; white-space: nowrap; }
+.mh-onl i { width: 10px; height: 10px; border-radius: 50%; background: #3ee66b; box-shadow: 0 0 0 3px rgba(62,230,107,.22), 0 0 10px #3ee66b; animation: mhpulse 2s ease-in-out infinite; }
+.mh-onl b { color: #fff; }
+@keyframes mhpulse { 50% { box-shadow: 0 0 0 6px rgba(62,230,107,0), 0 0 14px #3ee66b; } }
+.menu.m-home .menu-foot { display: none; }
+.menu.m-home .menu-body { position: relative; z-index: 2; flex: 1 1 auto; min-height: 0; }
+.menu.m-home.mh-tab-home .menu-body { padding: 0; background: transparent; overflow: hidden; }
+.menu.m-home.mh-tab-home #paneHome { height: 100%; margin: 0; padding: 0; }
+.menu.m-home:not(.mh-tab-home) .menu-body { width: min(860px, calc(100% - 28px)); margin: 16px auto; box-sizing: border-box; background: rgba(8,12,28,.9); border: 1px solid rgba(255,255,255,.1); border-radius: 18px; box-shadow: 0 20px 60px rgba(0,0,0,.5); padding: 18px 22px 24px; overflow: auto; }
+.menu.m-home.mh-tab-home .mh-strip { display: flex; position: relative; z-index: 3; flex: none; height: var(--mhstrip); box-sizing: border-box; gap: clamp(8px, 1vw, 14px); align-items: center; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); background: linear-gradient(#0c1b52, #061034); border-top: 2px solid rgba(110,150,255,.35); box-shadow: 0 -10px 30px rgba(0,0,0,.45); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.mh-strip::-webkit-scrollbar { display: none; }
+.mh-strip > :first-child { margin-left: auto; } .mh-strip > :last-child { margin-right: auto; }
+.mh-tile { flex: 0 0 auto; position: relative; width: var(--mhtw); aspect-ratio: 172 / 124; height: auto; min-height: 0; padding: 0; border-radius: 12px; overflow: hidden; border: 2px solid rgba(150,175,255,.35); background: #0a1438 center / cover no-repeat; cursor: pointer; transition: transform .18s ease, border-color .18s, box-shadow .18s, filter .18s; text-transform: none; letter-spacing: 0; }
+.mh-tile b { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 4px 5px; font-family: var(--display); font-weight: 400; font-size: clamp(.62rem, .85vw, .86rem); color: #fff; text-align: center; background: linear-gradient(transparent, rgba(0,0,0,.82)); text-shadow: 0 1px 3px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mh-tile:hover:not(.soon) { transform: translateY(-2px); border-color: rgba(200,215,255,.8); }
+.mh-tile.on { border-color: #ffd84d; box-shadow: 0 0 0 2px #ffd84d, 0 0 18px 4px rgba(255,205,60,.6), inset 0 0 18px rgba(255,215,80,.35); transform: translateY(-4px) scale(1.05); }
+.mh-tile.on b { color: #ffe27a; }
+.mh-tile.soon { cursor: default; filter: saturate(.55) brightness(.7); }
+.mh-tile em { position: absolute; top: 6px; right: 6px; font-style: normal; font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: #1a0e2b; background: #ffd84d; padding: 2px 7px; border-radius: 999px; font-weight: 700; }
+.mh { height: 100%; box-sizing: border-box; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding: clamp(14px, 2.2vw, 34px) max(clamp(14px, 2.2vw, 34px), env(safe-area-inset-right, 0px)) clamp(14px, 2.2vw, 30px) max(clamp(14px, 2.2vw, 34px), env(safe-area-inset-left, 0px)); }
+.mh-left { width: min(430px, 40%); max-height: 76%; overflow: auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; padding: 16px 20px 18px; border-radius: 18px; background: linear-gradient(160deg, rgba(6,10,26,.86), rgba(6,10,26,.66)); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 16px 40px rgba(0,0,0,.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); scrollbar-width: thin; }
+.mh-eye { margin: 0; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--amber); font-weight: 700; }
+.mh-name { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(1.6rem, 2.9vw, 2.7rem); line-height: 1.04; overflow-wrap: anywhere; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.35), 0 0 24px color-mix(in srgb, var(--amber) 45%, transparent); text-transform: uppercase; }
+.mh-tag { margin: 2px 0 0; font-family: var(--display); font-size: clamp(1rem, 1.5vw, 1.3rem); color: var(--amber); }
+.mh-desc { margin: 0; color: #c9d2ef; font-size: .95rem; line-height: 1.38; }
+.mh-left .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 4px 0 0; }
+.mh-left .tile { padding: 6px 10px; min-height: 0; } .mh-left .tile b { font-size: 1rem; } .mh-left .tile span { font-size: .62rem; }
+.mh-left .daily { margin: 4px 0 0; font-size: .88rem; }
+.mh-left .cloud { display: none; }
+.mh-go { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
+.mh-start { min-height: 56px; padding: 0 34px; font-size: 1.15rem; letter-spacing: .08em; box-shadow: 0 0 0 1px rgba(255,255,255,.2) inset, 0 8px 26px color-mix(in srgb, var(--amber) 45%, transparent); }
+.mh-go small { color: #a9b3d6; font-size: .85rem; }
+@media (hover: none) { .mh-go small { display: none; } }
+.mh-right { width: clamp(260px, 23vw, 340px); max-height: 100%; overflow: auto; box-sizing: border-box; align-self: flex-start; padding: 16px 16px 18px; border-radius: 18px; background: rgba(6,10,26,.8); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 16px 40px rgba(0,0,0,.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); scrollbar-width: thin; }
+.mh-right:empty { display: none; }
+.mh-right .bcard { padding: 14px; } .mh-right .bcard p { font-size: .88rem; }
+.mh-right .bstats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } .mh-right .bstats .tile { padding: 6px 7px; min-height: 0; } .mh-right .bstats .tile b { font-size: 1rem; } .mh-right .bstats .tile span { font-size: .56rem; letter-spacing: .04em; } .mh-right h3.sub { margin-top: 14px; }
+.mh-right .bwho { font-size: .9rem; }
+.mh-left .bwchip { align-self: flex-start; }
+@media (max-width: 760px), (max-height: 560px) { .menu.m-home .tabs button span { display: none; } .menu.m-home .tabs button { padding: 8px 14px; } }
+@media (max-height: 560px) and (orientation: landscape) {
+  .menu.m-home { --mhbar: 48px; --mhtw: clamp(70px, 10vw, 110px); --mhstrip: calc(var(--mhtw) * .72 + 18px); }
+  .mh-desc, .mh-left .tiles, .mh-left .daily, .mh-tag, .mh-go small { display: none; }
+  .mh-left { padding: 12px 16px; gap: 4px; } .mh-name { font-size: 1.7rem; } .mh-start { min-height: 44px; padding: 0 22px; font-size: 1rem; }
+  .mh { padding: 10px max(12px, env(safe-area-inset-right, 0px)) 10px max(12px, env(safe-area-inset-left, 0px)); }
+  .mh-right { width: min(330px, 42%); padding: 12px; }
+}
+@media (orientation: portrait) {
+  .menu.m-home { --mhbar: 56px; --mhtw: clamp(84px, 24vw, 140px); }
+  .menu.m-home .tabs { margin: 0; }
+  .menu.m-home .mh-onl:not([hidden]) { padding: 6px 11px; font-size: .85rem; }
+  .menu.m-home .mh-onl span { font-size: 0; } .menu.m-home .mh-onl b { font-size: .9rem; }
+  .mh-bg i { background-position: 76% 50%; }
+  .menu.m-home.mh-tab-home .menu-body { overflow: auto; }
+  .menu.m-home.mh-tab-home #paneHome { height: auto; min-height: 100%; }
+  .mh { height: auto; min-height: 100%; flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 14px; padding-top: 34vh; }
+  .mh-left, .mh-right { width: auto; max-height: none; overflow: visible; }
+  .mh-right { align-self: auto; }
+  .mh-left .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 </style>
 <script>
 // Neuer Aufruf der Seite (kein Neuladen durch Tischwechsel/Live/Battle): zufälliger Tisch und sofort spielen, ohne Menü
@@ -772,6 +849,7 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
   </div>
   <div class="menu" id="menu" hidden>
     <div class="menu-card" role="dialog" aria-modal="true" aria-labelledby="menuLogo">
+      <div class="mh-bg" id="mhBg" aria-hidden="true"><i></i><i></i></div>
       <header class="menu-head">
         <div class="brand"><span class="logo" id="menuLogo">Nachtfalter</span><span class="tag">Kugelblitz</span><button class="menu-x" id="menuX" aria-label="Weiterspielen" hidden>✕</button></div>
         <nav class="tabs" role="tablist" aria-label="Menü">
@@ -781,6 +859,7 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
           <button role="tab" data-tab="profile" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0z"/></svg><span>Profil</span></button>
           <button role="tab" data-tab="more" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg><span>Mehr</span></button>
         </nav>
+        <div class="mh-onl" id="mhOnl" hidden><i></i><span><b class="onl-n">…</b> online</span></div>
       </header>
       <div class="menu-body" id="menuBody">
         <div class="subtabs" id="subTabs" role="group" hidden></div>
@@ -921,6 +1000,7 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
         </section>
       </div>
       <footer class="menu-foot"><span class="hint" id="menuHint"></span><div class="actions" id="menuActions"></div></footer>
+      <div class="mh-strip" id="mhStrip" role="group" aria-label="Tisch wählen"></div>
       <div class="tip" id="chartTip" hidden></div>
     </div>
   </div>
@@ -1010,6 +1090,7 @@ function pickTable(id, quiet) {
   document.querySelectorAll('#paneHome [data-table]').forEach(b => { const on = b.dataset.table === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
   document.documentElement.dataset.table = id; $('menuLogo').textContent = TBL_NAME[id] || id;
   const st = document.getElementById('pickStats'); if (st) st.hidden = id !== TABLE_ID;
+  if ($('menu').classList.contains('m-home')) mhApply(id);
   if (!quiet) tone(id === TABLE_ID ? 660 : 880, .06, 'triangle', .02);
 }
 function switchTable(id) {
@@ -4322,7 +4403,7 @@ function checkAch() {
 function renderAch() {
   const n = ACHS.filter(([k]) => ACH[k]).length;
   $('paneAch').innerHTML = `<h2 class="pane-title">Erfolge · ${n} von ${ACHS.length}</h2><div class="ach-grid">${[...ACHS].sort((a, b) => (ACH[b[0]] ? 1 : 0) - (ACH[a[0]] ? 1 : 0)).map(([k, t, d]) =>
-    `<div class="ach${ACH[k] ? ' on' : ''}"><b>${ACH[k] ? '🏆 ' : ''}${esc(t)}</b><span>${esc(d)}</span>${ACH[k] ? `<small>${new Date(ACH[k]).toLocaleDateString('de-DE')}</small>` : ''}</div>`).join('')}</div>`;
+    `<div class="ach${ACH[k] ? ' on' : ''}"><b>${ACH[k] ? '🏆 ' : ''}${esc(t)}</b><span>${esc(d)}</span>${ACH[k] ? `<small>${new Date(ACH[k]).toLocaleDateString('de-DE')}</small>` : ''}</div>`).join('')}</div>` + (T7 ? dexHtml() : '');
 }
 // ---------- Tagesaufgabe ----------
 const DAILY_LIST = [
@@ -4391,8 +4472,8 @@ function closeMenu() {
   $('menu').hidden = true; resetAsk = false; hideTip(); document.documentElement.classList.add('booted');
   if (!S.over) S.paused = false;
 }
-const MENU_GROUPS = { home: ['home'], hs: ['hs'], live: ['live'], profile: ['stats', 'ach'], more: ['settings', 'rules'] };
-const SUB_NAMES = { stats: 'Statistik', ach: 'Erfolge', settings: 'Einstellungen', rules: 'Regeln' };
+const MENU_GROUPS = { home: ['home'], hs: ['hs'], profile: ['stats', 'ach'], more: ['settings', 'rules', 'live'] };
+const SUB_NAMES = { stats: 'Statistik', ach: 'Erfolge', settings: 'Einstellungen', rules: 'Regeln', live: 'Live' };
 const groupLast = { profile: 'stats', more: 'settings' };
 const groupOf = p => Object.keys(MENU_GROUPS).find(g => MENU_GROUPS[g].includes(p)) || 'home';
 function showTab(tab) {
@@ -4403,7 +4484,8 @@ function showTab(tab) {
   menuTab = tab;
   document.querySelectorAll('.tabs [data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === grp)));
   document.querySelectorAll('.pane').forEach(p => p.hidden = p.dataset.pane !== tab);
-  const sub = $('subTabs'), list = MENU_GROUPS[grp];
+  mhMode(tab);
+  const sub = $('subTabs'), list = MENU_GROUPS[grp].filter(p => p !== 'live' || LIVE_OK);
   sub.hidden = list.length < 2;
   sub.innerHTML = list.length < 2 ? '' : list.map(p => `<button data-sub="${p}" aria-pressed="${p === tab}">${SUB_NAMES[p]}</button>`).join('');
   sub.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => showTab(b.dataset.sub));
@@ -4477,8 +4559,9 @@ function renderHome() {
     else if (ACC_OK && !VIEW) h = '<div id="battleBox"></div>' + h;
   }
   if (T7 && st === 'start') h += dexHtml();
-  if (LIVE_OK && !VIEW) h = '<div class="onlrow"><div class="onl" aria-live="polite"><i></i><span><b class="onl-n">…</b> Spieler online</span></div><button class="bwchip" id="bWaitChip" hidden><i></i><span></span></button></div>' + h;
-  const ph = $('paneHome'); if (ph._h !== h) { ph._h = h; ph.innerHTML = h; premiumWire(); bwApply(); ph.querySelectorAll('[data-table]').forEach(b => b.addEventListener('click', () => pickTable(b.dataset.table))); if (PICK !== TABLE_ID) pickTable(PICK, true); if (LIVE_OK) onlineUi(); } renderBattle();
+  if (st === 'start' && $('menu').classList.contains('m-home')) h = mhHome();
+  else if (LIVE_OK && !VIEW) h = '<div class="onlrow"><div class="onl" aria-live="polite"><i></i><span><b class="onl-n">…</b> Spieler online</span></div><button class="bwchip" id="bWaitChip" hidden><i></i><span></span></button></div>' + h;
+  const ph = $('paneHome'); if (ph._h !== h) { ph._h = h; ph.innerHTML = h; premiumWire(); bwApply(); ph.querySelectorAll('[data-table]').forEach(b => b.addEventListener('click', () => pickTable(b.dataset.table))); if (PICK !== TABLE_ID) pickTable(PICK, true); if (LIVE_OK) onlineUi(); const ms = $('mhStart'); if (ms) ms.onclick = e => { e.currentTarget.blur(); menuAct('start'); }; } if (st === 'start' && $('menu').classList.contains('m-home')) mhApply(PICK); renderBattle();
   if (st === 'entry') {
     const inp = $('entName'); inp.value = playerTag || S.defName || 'Spieler';
     inp.addEventListener('keydown', e => e.stopPropagation()); inp.addEventListener('keyup', e => e.stopPropagation());
@@ -4486,6 +4569,60 @@ function renderHome() {
     $('entForm').onsubmit = e => { e.preventDefault(); entryOk(); };
     setTimeout(() => { try { inp.focus(); inp.select(); } catch (e) {} }, 60);
   }
+}
+// ---------- Hauptmenü mit Tischbild: Leiste oben, Tisch links, Battle rechts, Tische unten ----------
+const MH_LANG = 'de';
+const MH_ORDER = ['jaguar', 'wildfang', 'behemoth', 'goldrausch', 'buehnenbrand', 'piratenbucht', 'nachtfalter', 'tiefsee', 'dino'];
+const MH_INFO = {
+  jaguar: ['Tempel · Hängebrücke · Wasserfall', 'Der Tempel ruft!', 'Schieß über die Hängebrücke, verschwinde hinter dem Wasserfall, weich der Schlange aus und weck das goldene Idol. Finde alle acht Relikte für den Tempelschatz.'],
+  wildfang: ['Fangkapsel · Schlangenbahn · Looping', 'Fang sie dir!', 'In den Büschen raschelt es: Fang wilde Wesen mit drei Schüssen, entwickle sie weiter und füll dein Sammelbuch mit allen zwölf.'],
+  behemoth: ['Hochhäuser · Panzer · Atemstrahl', 'Die Stadt bebt!', 'Du bist das Riesenmonster. Zertrümmere die Hochhäuser, schieß den Panzer ab und lade deinen Atemstrahl für doppelte Punkte.'],
+  goldrausch: ['Revolver · Duell · Staubsturm', 'Zieh, Cowboy!', 'Ziel mit dem Revolver, gewinn Duelle mit deiner Reaktion, jag Goldnuggets und schick die Lore über die Weiche mitten durch die Stadt.'],
+  buehnenbrand: ['Live-Band · Drahtrampen · Plattenteller', 'Bühne frei!', 'Triff im Takt der Musik, erfüll die Fan-Wünsche und heiz das Publikum an bis zur Zugabe und zum Stadion-Finale.'],
+  piratenbucht: ['Achterbahn · Inselbahn · Kanonenschiff', 'Leinen los!', 'Schick die Kugel über die Achterbahn mit Looping, über die Inselbahn und ins Kanonenschiff. Kapere alle Buchstaben und segel zur Schatzinsel.'],
+  nachtfalter: ['Trichter · Acryl-Rampe · Mondlicht', 'Bereit für die Nacht?', 'Drei Kugeln, ein Ziel pro Level und ein Trichter, der alles verändert. Fang Glühwürmchen und schaffe alle vier Modi für die Mondnacht.'],
+  tiefsee: ['Wal · Drehscheibe · Korkenzieher', 'Ab in die Tiefe!', 'Ein Wal schluckt deine Kugeln, die Drehscheibe wirbelt sie herum und der Korkenzieher schraubt sie zurück. Weck den Kraken für den Multiball.'],
+};
+function mhOn() { return $('menu').classList.contains('m-home'); }
+function mhMode(tab) {
+  const m = $('menu'), on = !VIEW && menuState() === 'start';
+  m.classList.toggle('m-home', on); m.classList.toggle('mh-tab-home', on && tab === 'home');
+  if (!on) return;
+  const o = $('mhOnl'); o.hidden = !(LIVE_OK || IS_PORTAL); if (!o.hidden) onlineUi();
+  const sp = $('mhStrip');
+  if (!sp.firstChild) {
+    sp.innerHTML = MH_ORDER.map(id => id === 'dino' ? `<button class="mh-tile soon" disabled style="background-image:url(${IMG_BASE}mini-dino.webp)" aria-label="Neuer Tisch, bald verfügbar"><em>Bald</em><b>Neuer Tisch</b></button>`
+      : `<button class="mh-tile" data-pick="${id}" aria-pressed="false" style="background-image:url(${IMG_BASE}mini-${id}.webp)"><b>${esc(TBL_NAME[id])}</b></button>`).join('');
+    sp.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => { if (PICK !== b.dataset.pick) pickTable(b.dataset.pick); }));
+    sp.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && sp.scrollWidth > sp.clientWidth) { sp.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
+  }
+  mhApply(PICK);
+}
+let mhBgUrl = '';
+function mhApply(id) {
+  const sp = $('mhStrip');
+  sp.querySelectorAll('[data-pick]').forEach(b => { const on = b.dataset.pick === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); if (on && sp.scrollWidth > sp.clientWidth) { const x = b.offsetLeft - (sp.clientWidth - b.offsetWidth) / 2; if (Math.abs(sp.scrollLeft - x) > 4) sp.scrollTo({ left: x, behavior: 'smooth' }); } });
+  const url = IMG_BASE + 'menu-' + MH_LANG + '-' + id + '.webp';
+  if (url !== mhBgUrl) {
+    mhBgUrl = url;
+    const L = $('mhBg').children, cur = L[0].classList.contains('on') ? L[0] : L[1], nxt = cur === L[0] ? L[1] : L[0];
+    const show = () => { if (mhBgUrl !== url) return; nxt.style.backgroundImage = 'url(' + url + ')'; nxt.classList.add('on'); cur.classList.remove('on'); };
+    if (!cur.style.backgroundImage) show(); else { const im = new Image(); im.onload = im.onerror = show; im.src = url; }
+  }
+  const inf = MH_INFO[id] || ['', '', ''], set = (k, v) => { const e = $(k); if (e && e.textContent !== v) e.textContent = v; };
+  set('mhEye', inf[0]); set('mhName', TBL_NAME[id] || id); set('mhTag', inf[1]); set('mhDesc', inf[2]);
+  const b = $('mhStart'); if (b) b.hidden = id === TABLE_ID && !premiumOk && !(BATTLE && !BATTLE.running);
+  const ps = $('pickStats'); if (ps) ps.hidden = id !== TABLE_ID;
+}
+function mhHome() {
+  const avg = LIFE.games ? LIFE.total / LIFE.games : 0, bpend = BATTLE && !BATTLE.running;
+  return `<div class="mh"><div class="mh-left">`
+    + (LIVE_OK && !VIEW ? '<button class="bwchip" id="bWaitChip" hidden><i></i><span></span></button>' : '')
+    + (bpend ? `<div class="bcard hot"><h3>⚔ Battle gegen ${esc(BATTLE.oname)}</h3><p>Ausgeloster Tisch: <b>${esc(TBL_NAME[BATTLE.tbl])}</b>. Drei Kugeln, nach jeder siehst du den Zwischenstand.</p></div>` : '')
+    + `<p class="mh-eye" id="mhEye"></p><h2 class="mh-name" id="mhName"></h2><p class="mh-tag" id="mhTag"></p><p class="mh-desc" id="mhDesc"></p>`
+    + `<div id="pickStats">${T4 && !premiumOk ? premiumCard() : ''}<div class="tiles">${tile('Rekord', fmt(Math.max(best(), LIFE.best)))}${tile('Spiele', fmt(LIFE.games))}${tile('Schnitt', LIFE.games ? fmtShort(avg) : '–')}</div>${dailyCard()}</div>`
+    + `<div class="mh-go"><button class="btn-primary mh-start" id="mhStart">${bpend ? 'Battle starten' : 'Spiel starten'}</button><small>Leertaste startet</small></div>`
+    + `</div>${ACC_OK && !VIEW ? '<div id="battleBox" class="mh-right"></div>' : ''}</div>`;
 }
 function renderFoot() {
   const st = menuState(), a = $('menuActions'); let hint = '', html = '';
