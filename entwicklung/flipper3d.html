@@ -1000,6 +1000,48 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
 :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .achtop .achbar { flex: 1; margin: 0; }
 :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body h3.sub { font-family: "Lilita One", var(--display); font-weight: 400; letter-spacing: .1em; color: #9fd4ff; text-shadow: 0 1px 6px rgba(60,160,255,.35); }
 :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank li.top1 { grid-template-columns: 44px 1fr auto; }
+/* Unterseiten: Tischbild nur noch als weicher Farbhintergrund (keine eingebrannten Menü-Reste) */
+.menu.m-home:not(.mh-tab-home) .mh-st { filter: blur(24px) brightness(.5) saturate(1.2); transform: scale(1.1); }
+/* Spielerprofil (aus der Bestenliste) im Menü-Stil */
+.pview { background: rgba(3,6,20,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.pview .pv-card { width: min(720px, 100%); padding: 0 0 22px; border-radius: 22px; border: 1px solid rgba(130,170,255,.35); background: radial-gradient(120% 60% at 0% 0%, rgba(70,100,220,.22), transparent 60%), linear-gradient(160deg, rgba(14,24,66,.97), rgba(6,10,32,.98)); box-shadow: 0 24px 70px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.08); }
+.pview .pv-card > :not(.pv-head):not(.pv-x) { margin-left: 22px; margin-right: 22px; }
+.pview .pv-head { gap: 18px; padding: 22px 64px 22px 22px; border-radius: 22px 22px 0 0; border-bottom: 1px solid rgba(205,170,255,.4); background: radial-gradient(120% 140% at 0% 0%, rgba(150,95,255,.45), transparent 60%), linear-gradient(160deg, rgba(62,28,128,.9), rgba(24,12,62,.9)); }
+.pview .pv-av { width: 76px; height: 76px; font-family: "Lilita One", var(--display); font-size: 2.4rem; color: #2a1800; background: linear-gradient(135deg, #fff1a8, #ffc23d 55%, #e08a00); border: 3px solid rgba(255,255,255,.85); box-shadow: 0 0 0 3px rgba(255,190,60,.35), 0 6px 18px rgba(0,0,0,.45); }
+.pview .pv-head h2 { font-family: "Lilita One", var(--display); font-size: 2rem; line-height: 1.05; letter-spacing: .02em; color: #fff; text-shadow: 0 2px 0 rgba(30,0,60,.7); }
+.pview .pv-seen { color: #d6c6ff; }
+.pview .pv-acc { font-family: "Lilita One", var(--display); letter-spacing: .08em; background: linear-gradient(#7af7f3, #25c6d6); color: #0c2735; }
+.pview .pv-x { top: 16px; right: 16px; color: #fff; border: 1px solid rgba(255,150,170,.55); background: linear-gradient(rgba(150,30,70,.75), rgba(100,14,46,.8)); z-index: 2; }
+.pview .pv-card .tiles { margin-top: 18px; }
+.pview .tile { border-radius: 14px; border: 1px solid rgba(130,170,255,.25); background: linear-gradient(160deg, rgba(50,72,160,.32), rgba(14,22,62,.55)); box-shadow: inset 0 1px 0 rgba(255,255,255,.07); }
+.pview .tile span { color: #9fb4ff; font-weight: 700; }
+.pview .tile b { font-family: "Lilita One", var(--display); font-weight: 400; font-size: 1.5rem; letter-spacing: .02em; color: #fff; }
+.pview .tile small { color: #ffe27a; }
+.pview h3.sec { font-family: "Lilita One", var(--display); font-weight: 400; font-size: 1.1rem; letter-spacing: .1em; color: #9fd4ff; text-shadow: 0 1px 6px rgba(60,160,255,.35); margin-top: 20px; }
+.pview .table-wrap { border-radius: 16px; border: 1px solid rgba(130,170,255,.25); background: rgba(14,22,62,.5); }
+.pview .pv-tbl th { font-family: "Lilita One", var(--display); font-weight: 400; letter-spacing: .06em; color: #9fd4ff; background: rgba(40,60,150,.35); padding: 8px; border-bottom: 0; }
+.pview .pv-tbl td { padding: 9px 8px; color: #dfe6ff; border-bottom: 1px solid rgba(130,170,255,.12); }
+.pview .pv-tbl tbody tr:nth-child(even):not(.pv-bgrow) td { background: rgba(60,90,200,.08); }
+.pview .pv-tbl td:first-child { font-family: "Lilita One", var(--display); font-weight: 400; letter-spacing: .03em; color: #fff; }
+.pview .pv-tbl td.hs, .pview .pv-hsb { font-family: "Lilita One", var(--display); color: #ffe27a; }
+.pview .pv-tbl tr.none td { color: #7f8cc0; }
+.pview .pv-tbl tr.none td:first-child { color: #9aa6d6; }
+.pview .pv-bg { border-radius: 14px; border-color: rgba(255,216,77,.5); background: linear-gradient(160deg, rgba(255,205,60,.14), rgba(40,26,6,.35)); }
+.pview .pv-bgstats b { font-family: "Lilita One", var(--display); color: #fff; }
+.pview .chip { border: 1px solid rgba(130,170,255,.28); background: rgba(40,60,140,.3); color: #c9d6ff; border-radius: 999px; }
+.pview .chip b { color: #8ff3ff; font-family: "Lilita One", var(--display); font-weight: 400; }
+.pview .pv-ach div { border-radius: 14px; border: 1px solid rgba(130,170,255,.2); background: linear-gradient(160deg, rgba(40,56,130,.28), rgba(10,16,48,.5)); opacity: .62; }
+.pview .pv-ach b { font-family: "Lilita One", var(--display); font-weight: 400; letter-spacing: .03em; color: #c9d6ff; }
+.pview .pv-ach div:not(.on) b::before { content: "🔒"; margin-right: 5px; font-size: .85em; filter: grayscale(1); }
+.pview .pv-ach div.on { opacity: 1; border-color: rgba(255,216,77,.75); background: linear-gradient(160deg, rgba(255,205,60,.2), rgba(50,30,6,.45)); box-shadow: 0 0 14px rgba(255,200,60,.2); }
+.pview .pv-ach div.on b { background: linear-gradient(#ffffff 30%, #ffe7a0 70%, #ffbd47); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pview .pv-ach div.on b::before { content: "🏆"; margin-right: 5px; font-size: .85em; -webkit-text-fill-color: initial; }
+.pview .pv-ach div.on small { color: #ffe27a; }
+.pview .pv-ach small { color: #aab8e6; }
+@media (max-width: 600px) { .pview .pv-head { padding: 18px 58px 18px 16px; gap: 12px; } .pview .pv-av { width: 58px; height: 58px; font-size: 1.8rem; } .pview .pv-head h2 { font-size: 1.5rem; } .pview .pv-card > :not(.pv-head):not(.pv-x) { margin-left: 14px; margin-right: 14px; } }
+/* Hauptmenü: Warte-Hinweis steht schon unter Battle, darf nichts verschieben */
+.mh .mh-left > .bwchip { display: none !important; }
+@media (max-width: 600px) { .pview .pv-card .tiles { grid-template-columns: repeat(3, 1fr); gap: 8px; } .pview .tile { padding: 10px; } .pview .tile b { font-size: 1.1rem; } .pview .tile span { font-size: .62rem; } }
 /* Schrift: kräftige Spiele-Schrift für Name, Knöpfe und Überschriften */
 .mh-name { font-family: "Lilita One", var(--display); font-weight: 400; letter-spacing: .01em; font-size: clamp(2.6rem, 4.4cqw, 5rem); line-height: 1.02; padding-bottom: .06em; background: linear-gradient(#ffffff 35%, #ffe7a0 70%, #ffbd47); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 3px 0 rgba(40,14,0,.9)) drop-shadow(0 8px 18px rgba(0,0,0,.65)); }
 .mh-tag { display: inline-block; margin-top: .5em; padding: .3em .8em .32em; font-size: clamp(1rem, 1.25cqw, 1.35rem); letter-spacing: .02em; border-radius: 10px; border-left: 4px solid #ffd84d; background: rgba(6,10,28,.58); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); text-shadow: 0 1px 2px rgba(0,0,0,.6); }
@@ -4916,10 +4958,10 @@ function mhWire() {
   const d = $('mhDlg'); if (d) d.onclick = e => { if (e.target === d) mhDlg(false); };
   mhQueueLbl(); loadBstats();
 }
-function mhQueueLbl() { const q = $('mhQueue'); if (!q) return; const t = BQ.found ? 'Gegner gefunden!' : bWaiting() ? 'Jetzt antreten' : 'Gegner suchen'; if (q.textContent !== t) q.textContent = t; const s = BQ.on && !BQ.found; q.hidden = s; const b = $('mhBs'); if (b) b.hidden = !s; if (s) mhBsTick(); mhBcApply(); }
+function mhQueueLbl() { const q = $('mhQueue'); if (!q) return; const t = BQ.found ? 'Gegner gefunden!' : bWaiting() ? 'Jetzt antreten' : 'Gegner suchen'; if (q.textContent !== t) q.textContent = t; const s = BQ.on && !BQ.found; if (!q.hidden && q.offsetHeight) BQ.qh = q.offsetHeight; q.hidden = s; const b = $('mhBs'); if (b) { b.hidden = !s; b.style.height = b.style.minHeight = s && BQ.qh ? BQ.qh + 'px' : ''; } if (s) mhBsTick(); mhBcApply(); }
 function mhBsTick() { const e = $('mhBsT'); if (!e || !BQ.on) return; const t = Math.floor((Date.now() - BQ.t0) / 1000); e.textContent = Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
 setInterval(mhBsTick, 1000);
-function mhBcApply() { const c = $('mhBc'); if (!c) return; if (!BSTATS || (BQ.on && !BQ.found)) { c.hidden = true; return; } const p = BSTATS.playing | 0, w = BSTATS.searching | 0;   // wie viele gerade im Battle spielen (und warten)
+function mhBcApply() { const c = $('mhBc'); if (!c) return; if (!BSTATS) { c.hidden = false; c.style.visibility = 'hidden'; if (!c.innerHTML) c.innerHTML = '<b>0</b> <span>spielen gerade Battle</span>'; return; } c.style.visibility = BQ.on && !BQ.found ? 'hidden' : ''; const p = BSTATS.playing | 0, w = BSTATS.searching | 0;   // wie viele gerade im Battle spielen (und warten)
   c.innerHTML = '<b>' + p + '</b> <span>' + (p === 1 ? 'spielt gerade Battle' : 'spielen gerade Battle') + '</span>' + (w ? ' · <b>' + w + '</b> <span>' + (w === 1 ? 'wartet' : 'warten') + '</span>' : ''); c.hidden = false; }
 setInterval(() => { if ($('mhBc') && menuOpen() && !document.hidden) loadBstats(); }, 10000);
 addEventListener('keydown', e => { const d = $('mhDlg'); if (e.key === 'Escape' && d && !d.hidden) { d.hidden = true; e.stopPropagation(); e.preventDefault(); } }, true);
