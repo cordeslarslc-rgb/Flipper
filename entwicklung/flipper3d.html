@@ -3,6 +3,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Barlow+Condensed:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
 <style>
 /* Layout: Vollbild-3D-Tisch, Anzeigetafel oben als Overlay, Steuerleiste unten, Tafeln für Regeln und Bestenliste */
 :root {
@@ -780,6 +781,42 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
   .mh-inbox svg { width: 1.6em; height: 1.6em; }
   .mh .mh-stw { margin-top: 12px; }
   .mh-st { -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+}
+/* Querformat/PC: Bild füllt immer den ganzen Bereich (unten bündig), eigenes Logo oben links, Tischauswahl liegt genau auf der Leiste im Bild */
+@media (orientation: landscape) {
+  .mh-st { inset: auto; margin: 0; bottom: 0; width: max(100cqw, 177.7cqh); height: auto; aspect-ratio: 1672 / 941; left: calc((100cqw - max(100cqw, 177.7cqh)) * .8); }
+  .mh { inset: 0; margin: 0; width: auto; height: auto; aspect-ratio: auto; container-type: size; --ws: max(100cqw, 177.7cqh); --ox: calc((100cqw - var(--ws)) * .8); --hs: calc(var(--ws) * .5628); --lt: max(10px, calc(100cqh - var(--hs))); }
+  .mh-left { inset: 0; width: auto; bottom: auto; box-sizing: border-box; pointer-events: none; padding: calc(var(--lt) + var(--ws) * .1017 + 2cqh) 0 0 max(28px, calc(var(--ox) + var(--ws) * .072)); }
+  .mh-left > * { pointer-events: auto; }
+  .mh .mh-logo { display: block; position: absolute; left: max(14px, calc(var(--ox) + var(--ws) * .04785)); top: var(--lt); width: calc(var(--ws) * .2943); height: auto; margin: 0; pointer-events: none; user-select: none; filter: drop-shadow(0 6px 16px rgba(0,0,0,.45)); }
+  .mh-start { width: 320px; height: 64px; font-size: 1.45rem; margin-top: 18px; }
+  .mh-right { top: 13cqh; bottom: auto; right: max(28px, 2.2cqw); width: max(250px, 16cqw); }
+  .mh .mh-stw { top: auto; left: max(12px, calc(var(--ox) + var(--ws) * .012)); right: max(12px, calc(100cqw - var(--ox) - var(--ws) * .99)); bottom: calc(var(--hs) * .049); height: calc(var(--hs) * .192); }
+  .mh .mh-strip { gap: min(.55cqw, 8px); }
+  .mh-tile { width: min(calc(var(--ws) * .1025), 9.6cqw); }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .mh-start { width: 230px; height: 46px; font-size: 1.1rem; margin-top: 8px; }
+  .mh-left { padding-top: calc(var(--lt) + var(--ws) * .072); }
+  .mh .mh-logo { width: calc(var(--ws) * .21); }
+  .mh-name { font-size: 1.7rem; }
+  .mh-left .mh-tag { display: none; }
+  .mh-right { top: 4cqh; width: 210px; }
+}
+/* Schrift: kräftige Spiele-Schrift für Name, Knöpfe und Überschriften */
+.mh-name { font-family: "Lilita One", var(--display); font-weight: 400; letter-spacing: .01em; font-size: clamp(2.6rem, 4.4cqw, 5rem); line-height: 1.02; padding-bottom: .06em; background: linear-gradient(#ffffff 35%, #ffe7a0 70%, #ffbd47); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 3px 0 rgba(40,14,0,.9)) drop-shadow(0 8px 18px rgba(0,0,0,.65)); }
+.mh-tag { display: inline-block; margin-top: .5em; padding: .3em .8em .32em; font-size: clamp(1rem, 1.25cqw, 1.35rem); letter-spacing: .02em; border-radius: 10px; border-left: 4px solid #ffd84d; background: rgba(6,10,28,.58); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+.mh-start, .mh-bq, .mh-inbox, .mh-bth, .mh-sttl, .mh-tile b, .menu.m-home .tabs button { font-family: "Lilita One", var(--display); font-weight: 400; }
+.mh-start { letter-spacing: .07em; text-shadow: 0 1px 0 rgba(255,255,255,.45); }
+.mh-bth { font-size: max(1rem, 1.15cqw); letter-spacing: .03em; }
+.mh-bq, .mh-inbox { letter-spacing: .07em; }
+.mh-sttl { letter-spacing: .08em; font-size: max(.8rem, 1.05cqw); }
+.mh-tile b { font-size: max(.68rem, .95cqw); letter-spacing: .04em; }
+.menu.m-home .tabs button { letter-spacing: .07em; font-size: 1.08rem; }
+@media (orientation: portrait) {
+  .mh-name { font-size: 2.3rem; } .mh-tag { font-size: .95rem; }
+  .mh-logo { width: min(62vw, 320px); margin-top: -56px; }
+  .menu.m-home .tabs button { font-size: .66rem; letter-spacing: .04em; }
 }
 </style>
 <script>
@@ -4636,7 +4673,7 @@ let mhBgUrl = '';
 function mhApply(id) {
   const sp = mhStrip(), slot = document.querySelector('#paneHome .mh'); if (slot && mhStw.parentNode !== slot) slot.appendChild(mhStw);
   sp.querySelectorAll('[data-pick]').forEach(b => { const on = b.dataset.pick === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); if (on && sp.scrollWidth > sp.clientWidth + 2) { const x = b.offsetLeft - (sp.clientWidth - b.offsetWidth) / 2; if (Math.abs(sp.scrollLeft - x) > 4) sp.scrollTo({ left: x, behavior: 'smooth' }); } });
-  const url = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp';
+  const url = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=2';
   if (url !== mhBgUrl) {
     mhBgUrl = url;
     const L = $('mhBg').querySelectorAll('i'), cur = L[0].classList.contains('on') ? L[0] : L[1], nxt = cur === L[0] ? L[1] : L[0];
@@ -4652,7 +4689,7 @@ function mhHome() {
   const bpend = BATTLE && !BATTLE.running;
   return `<div class="mh"><div class="mh-left">`
     + ((LIVE_OK || IS_PORTAL) && !VIEW ? '<button class="bwchip" id="bWaitChip" hidden><i></i><span></span></button>' : '')
-    + `<img class="mh-logo" src="${mhImg()}logo-${MH_LANG}.webp" alt="${MH_LANG === 'en' ? 'Ball Lightning' : 'Kugelblitz'}" draggable="false">`
+    + `<img class="mh-logo" src="${mhImg()}logo-${MH_LANG}.webp?v=2" alt="${MH_LANG === 'en' ? 'Ball Lightning' : 'Kugelblitz'}" draggable="false">`
     + `<h2 class="mh-name" id="mhName"></h2><p class="mh-tag" id="mhTag"></p>`
     + (bpend ? `<p class="mh-bp">⚔ Battle gegen <b>${esc(BATTLE.oname)}</b> · ${esc(TBL_NAME[BATTLE.tbl])}</p>` : '')
     + `<div id="pickStats">${T4 && !premiumOk ? premiumCard() : ''}</div>`

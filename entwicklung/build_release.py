@@ -6,6 +6,7 @@ def r(a,b):
 r('<link rel="artifact-thumbnail" href="thumb.jpg">\n','')
 r('<link rel="preconnect" href="https://fonts.googleapis.com">\n','')
 r('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Barlow+Condensed:wght@500;700&display=swap">\n','')
+r('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">\n','')
 r('<meta name="claude:viewport-fit-sides" content="cover">\n','')
 r('"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",','"three": "./vendor/three/three.module.js",')
 r('"three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"','"three/addons/": "./vendor/three/addons/"')
@@ -19,6 +20,7 @@ assert "import('three" not in s
 r("<style>\n","""<style>
 @font-face { font-family: "Bungee"; font-weight: 400; font-display: block; src: url("fonts/bungee-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: swap; src: url("fonts/barlow-condensed-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Lilita One"; font-weight: 400; font-display: swap; src: url("fonts/lilita-one-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url("fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); }
 *, *::before, *::after { -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; overscroll-behavior: none; }
