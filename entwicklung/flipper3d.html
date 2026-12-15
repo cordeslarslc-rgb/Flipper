@@ -863,6 +863,20 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
 .menu.m-game #menuActions button[data-act="new"], .menu.m-game #menuActions button[data-act="again"] { border-color: rgba(235,215,255,.7); background: linear-gradient(#b07cff, #7a3cf0 55%, #5d22cf); box-shadow: inset 0 2px 0 rgba(255,255,255,.35), 0 8px 22px rgba(130,70,255,.45); }
 .menu.m-game #menuActions .btn-primary { min-height: 56px; padding: 0 28px; font-size: 1.2rem; color: #0c2735; text-shadow: 0 1px 0 rgba(255,255,255,.45); border: 2px solid rgba(255,255,255,.6); background: linear-gradient(#7af7f3, #25c6d6); box-shadow: 0 0 0 1px rgba(0,0,0,.25), 0 10px 30px rgba(50,225,240,.42), inset 0 2px 0 rgba(255,255,255,.55); }
 .menu.m-game #menuActions button:hover { transform: translateY(-1px); filter: brightness(1.08); }
+/* Battle-Karte: Spielerzahl unter dem Knopf, Suche direkt in der Karte mit Ladering und Abbrechen */
+.mh-bc { margin: 9px 0 0; text-align: center; font-family: var(--ui); font-weight: 700; font-size: max(.88rem, .92cqw); letter-spacing: .02em; color: #d6c8ff; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+.mh-bc::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 7px; vertical-align: 1px; border-radius: 50%; background: #3ee66b; box-shadow: 0 0 8px #3ee66b; }
+.mh-bc b { color: #fff; }
+.mh-bc[hidden], .mh-bs[hidden], .mh-bq[hidden] { display: none; }
+.mh-bs { display: flex; align-items: center; gap: 12px; min-height: max(48px, 3.4cqw); box-sizing: border-box; padding: 7px 8px 7px 12px; border-radius: 14px; background: rgba(12,4,34,.5); border: 1px solid rgba(205,170,255,.45); box-shadow: inset 0 0 18px rgba(140,80,255,.25); }
+.mh-ring { flex: none; width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; border: 3px solid rgba(255,255,255,.15); border-top-color: #e2ccff; border-right-color: #9a63ff; box-shadow: 0 0 14px rgba(150,90,255,.55); animation: mhspin .85s linear infinite; }
+@keyframes mhspin { to { transform: rotate(360deg); } }
+.mh-bst { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.15; }
+.mh-bst b { font-family: "Lilita One", var(--display); font-weight: 400; font-size: max(1rem, 1.05cqw); letter-spacing: .03em; color: #fff; white-space: nowrap; }
+.mh-bst small { font-family: var(--ui); font-weight: 700; font-size: .85rem; color: #c9b8ff; font-variant-numeric: tabular-nums; }
+.mh-bx { flex: none; width: 36px; height: 36px; min-height: 0; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255,150,170,.6); background: linear-gradient(rgba(150,30,70,.75), rgba(100,14,46,.8)); color: #fff; font-family: "Lilita One", var(--display); font-weight: 400; font-size: 1rem; line-height: 1; cursor: pointer; box-shadow: 0 0 12px rgba(255,80,120,.35); }
+.mh-bx:hover { filter: brightness(1.15); }
+@media (orientation: portrait) { .mh-bc { font-size: .78rem; margin-top: 6px; } .mh-bs { gap: 8px; padding: 6px; } .mh-ring { width: 24px; height: 24px; } .mh-bst b { font-size: .88rem; } .mh-bst small { font-size: .75rem; } .mh-bx { width: 30px; height: 30px; font-size: .85rem; } }
 /* Schrift: kräftige Spiele-Schrift für Name, Knöpfe und Überschriften */
 .mh-name { font-family: "Lilita One", var(--display); font-weight: 400; letter-spacing: .01em; font-size: clamp(2.6rem, 4.4cqw, 5rem); line-height: 1.02; padding-bottom: .06em; background: linear-gradient(#ffffff 35%, #ffe7a0 70%, #ffbd47); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 3px 0 rgba(40,14,0,.9)) drop-shadow(0 8px 18px rgba(0,0,0,.65)); }
 .mh-tag { display: inline-block; margin-top: .5em; padding: .3em .8em .32em; font-size: clamp(1rem, 1.25cqw, 1.35rem); letter-spacing: .02em; border-radius: 10px; border-left: 4px solid #ffd84d; background: rgba(6,10,28,.58); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); text-shadow: 0 1px 2px rgba(0,0,0,.6); }
@@ -4756,7 +4770,7 @@ function mhHome() {
     + (bpend ? `<p class="mh-bp">⚔ Battle gegen <b>${esc(BATTLE.oname)}</b> · ${esc(TBL_NAME[BATTLE.tbl])}</p>` : '')
     + `<div id="pickStats">${T4 && !premiumOk ? premiumCard() : ''}</div>`
     + `<button class="mh-start" id="mhStart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>${bpend ? 'Battle starten' : 'Spiel starten'}</span></button>`
-    + `</div>` + (ACC_OK && !VIEW ? `<div class="mh-right"><div class="mh-bt"><div class="mh-bth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4 14h6.5L9.5 22 20 9.5h-6.6z"/></svg><span>Battle · 1 gegen 1</span></div><button class="mh-bq" id="mhQueue">Gegner suchen</button></div>`
+    + `</div>` + (ACC_OK && !VIEW ? `<div class="mh-right"><div class="mh-bt"><div class="mh-bth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4 14h6.5L9.5 22 20 9.5h-6.6z"/></svg><span>Battle · 1 gegen 1</span></div><button class="mh-bq" id="mhQueue">Gegner suchen</button><div class="mh-bs" id="mhBs" role="status" hidden><span class="mh-ring" aria-hidden="true"></span><div class="mh-bst"><b>Suche Gegner …</b><small id="mhBsT">0:00</small></div><button class="mh-bx" id="mhBx" aria-label="Suche abbrechen" title="Suche abbrechen">✕</button></div><p class="mh-bc" id="mhBc" hidden></p></div>`
       + `<button class="mh-inbox" id="mhInbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>Spiele-Postfach</span></button></div>`
       + `<div class="mh-dlg" id="mhDlg" hidden><div class="mh-dlgc" role="dialog" aria-modal="true"><button class="mh-x" id="mhDlgX" aria-label="Schließen">✕</button><div id="battleBox"></div></div></div>` : '')
     + `</div>`;
@@ -4765,13 +4779,19 @@ let mhLastFound = null;
 function mhDlg(open) { const d = $('mhDlg'); if (d) d.hidden = !open; }
 function mhWire() {
   const on = (id, fn) => { const b = $(id); if (b) b.onclick = fn; };
-  on('mhQueue', e => { e.currentTarget.blur(); if (!BQ.on && !BQ.found) battleQueueStart(); mhDlg(true); });
+  on('mhQueue', e => { e.currentTarget.blur(); if (BQ.found) mhDlg(true); else if (!BQ.on) battleQueueStart(); });
+  on('mhBx', e => { e.currentTarget.blur(); battleQueueStop(); });
   on('mhInbox', e => { e.currentTarget.blur(); mhDlg(true); });
   on('mhDlgX', () => mhDlg(false));
   const d = $('mhDlg'); if (d) d.onclick = e => { if (e.target === d) mhDlg(false); };
-  mhQueueLbl();
+  mhQueueLbl(); loadBstats();
 }
-function mhQueueLbl() { const q = $('mhQueue'); if (!q) return; const t = BQ.on ? 'Suche läuft …' : BQ.found ? 'Gegner gefunden!' : bWaiting() ? 'Jetzt antreten' : 'Gegner suchen'; if (q.textContent !== t) q.textContent = t; }
+function mhQueueLbl() { const q = $('mhQueue'); if (!q) return; const t = BQ.found ? 'Gegner gefunden!' : bWaiting() ? 'Jetzt antreten' : 'Gegner suchen'; if (q.textContent !== t) q.textContent = t; const s = BQ.on && !BQ.found; q.hidden = s; const b = $('mhBs'); if (b) b.hidden = !s; if (s) mhBsTick(); mhBcApply(); }
+function mhBsTick() { const e = $('mhBsT'); if (!e || !BQ.on) return; const t = Math.floor((Date.now() - BQ.t0) / 1000); e.textContent = Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
+setInterval(mhBsTick, 1000);
+function mhBcApply() { const c = $('mhBc'); if (!c) return; if (!BSTATS || (BQ.on && !BQ.found)) { c.hidden = true; return; } const p = BSTATS.playing | 0, w = BSTATS.searching | 0;   // wie viele gerade im Battle spielen (und warten)
+  c.innerHTML = '<b>' + p + '</b> <span>' + (p === 1 ? 'spielt gerade Battle' : 'spielen gerade Battle') + '</span>' + (w ? ' · <b>' + w + '</b> <span>' + (w === 1 ? 'wartet' : 'warten') + '</span>' : ''); c.hidden = false; }
+setInterval(() => { if ($('mhBc') && menuOpen() && !document.hidden) loadBstats(); }, 10000);
 addEventListener('keydown', e => { const d = $('mhDlg'); if (e.key === 'Escape' && d && !d.hidden) { d.hidden = true; e.stopPropagation(); e.preventDefault(); } }, true);
 function renderFoot() {
   const st = menuState(), a = $('menuActions'); let hint = '', html = '';
@@ -5014,6 +5034,7 @@ async function loadBstats() {
   bwApply();
 }
 function bwApply() {
+  mhBcApply();
   const el = $('bCount'); if (el) el.innerHTML = bstatsText();
   const c = $('bNew'), w = bWaiting();
   const chip = $('bWaitChip'); if (chip) { chip.hidden = !w; if (w) { const n = BSTATS.searching | 0; chip.querySelector('span').innerHTML = '<b>' + n + '</b> ' + (n === 1 ? 'sucht' : 'suchen') + ' einen Battle-Gegner'; } chip.onclick = () => { const t = $('bNew'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' }); }; }
