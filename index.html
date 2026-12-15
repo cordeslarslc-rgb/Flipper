@@ -849,18 +849,18 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
   html.ios .menu.m-home { --mhx: 12px; }
   .menu.m-home.mh-tab-home .menu-body { overflow: hidden; container-type: size; }
   .menu.m-home.mh-tab-home #paneHome { height: 100%; min-height: 0; }
-  .mh-st { --ph: min(77.5vw, max(44vw, calc(100cqh - 480px))); height: var(--ph); }
-  .mh-st i { background-size: auto calc(var(--ph) / .757); background-position: 89% 0; }
-  .mh { --ph: min(77.5vw, max(44vw, calc(100cqh - 480px))); height: 100%; min-height: 0; overflow: hidden; padding-top: calc(var(--ph) + 6px); gap: 9px; }
+  .mh-st { --ph: min(77.5vw, max(44vw, calc(100cqh - 520px))); height: var(--ph); }
+  .mh-st i { background-size: auto max(calc(var(--ph) / .757), 56.3vw); background-position: 89% 0; }
+  .mh { --ph: min(77.5vw, max(44vw, calc(100cqh - 520px))); height: 100%; min-height: 0; overflow: hidden; padding-top: calc(var(--ph) + 6px); gap: 9px; }
   .mh .mh-stw { margin-top: auto; }
   .mh-bt { padding: 9px 10px 10px; border-radius: 16px; } .mh-bth { font-size: .95rem; margin-bottom: 8px; gap: 7px; } .mh-bq { min-height: 42px; font-size: .92rem; }
   .mh-inbox { min-height: 0; padding: 8px 6px; border-radius: 16px; font-size: .85rem; gap: 6px; } .mh-inbox svg { width: 2.1em; height: 2.1em; }
 }
 @media (orientation: portrait) and (max-height: 760px) {
-  .mh-st { --ph: min(77.5vw, max(40vw, calc(100cqh - 420px))); } .mh { --ph: min(77.5vw, max(40vw, calc(100cqh - 420px))); gap: 7px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .mh-st { --ph: min(77.5vw, max(34vw, calc(100cqh - 470px))); } .mh { --ph: min(77.5vw, max(34vw, calc(100cqh - 470px))); gap: 7px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
   .mh-left .mh-tag { display: none; }
-  .mh-logo { width: min(48vw, 260px); margin-top: -44px; }
-  .mh-name { font-size: 1.9rem; }
+  .mh-logo { width: min(42vw, 230px); margin-top: -38px; }
+  .mh-name { font-size: 1.75rem; }
   .mh-start { height: 48px; margin-top: 6px; font-size: 1.05rem; }
   .mh-bq { min-height: 38px; } .mh-bth { margin-bottom: 6px; }
   .mh .mh-stw { margin-top: auto; } .mh .mh-strip { padding: 14px 8px 8px; } .mh-tile { width: 24vw; }
@@ -904,7 +904,7 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
 .mh-bst small { font-family: var(--ui); font-weight: 700; font-size: .85rem; color: #c9b8ff; font-variant-numeric: tabular-nums; }
 .mh-bx { flex: none; width: 36px; height: 36px; min-height: 0; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255,150,170,.6); background: linear-gradient(rgba(150,30,70,.75), rgba(100,14,46,.8)); color: #fff; font-family: "Lilita One", var(--display); font-weight: 400; font-size: 1rem; line-height: 1; cursor: pointer; box-shadow: 0 0 12px rgba(255,80,120,.35); }
 .mh-bx:hover { filter: brightness(1.15); }
-@media (orientation: portrait) { .mh-bc { font-size: .78rem; margin-top: 6px; } .mh-bs { gap: 8px; padding: 6px; } .mh-ring { width: 24px; height: 24px; } .mh-bst b { font-size: .88rem; } .mh-bst small { font-size: .75rem; } .mh-bx { width: 30px; height: 30px; font-size: .85rem; } }
+@media (orientation: portrait) { .mh-bc { font-size: .74rem; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .mh-bc::before { width: 6px; height: 6px; margin-right: 5px; } .mh-bs { gap: 8px; padding: 6px; } .mh-ring { width: 24px; height: 24px; } .mh-bst b { font-size: .88rem; } .mh-bst small { font-size: .75rem; } .mh-bx { width: 30px; height: 30px; font-size: .85rem; } }
 /* Schrift: kräftige Spiele-Schrift für Name, Knöpfe und Überschriften */
 .mh-name { font-family: "Lilita One", var(--display); font-weight: 400; letter-spacing: .01em; font-size: clamp(2.6rem, 4.4cqw, 5rem); line-height: 1.02; padding-bottom: .06em; background: linear-gradient(#ffffff 35%, #ffe7a0 70%, #ffbd47); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 3px 0 rgba(40,14,0,.9)) drop-shadow(0 8px 18px rgba(0,0,0,.65)); }
 .mh-tag { display: inline-block; margin-top: .5em; padding: .3em .8em .32em; font-size: clamp(1rem, 1.25cqw, 1.35rem); letter-spacing: .02em; border-radius: 10px; border-left: 4px solid #ffd84d; background: rgba(6,10,28,.58); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); text-shadow: 0 1px 2px rgba(0,0,0,.6); }
