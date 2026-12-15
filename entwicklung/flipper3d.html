@@ -5201,11 +5201,11 @@ async function profileOpen(pid, name) {
   if (v.hidden) return;
   const devs = list.length, seen = '';   // „Zuletzt online“ / „Gerade online“ wird nicht mehr angezeigt
   const dshort = v => { const t = new Date(typeof v === 'number' ? v : String(v || '')); return !v || isNaN(t) ? '–' : t.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: '2-digit' }); };
-  const nm = cleanName(p.n) || name;
+  const nm = cleanName(d.acc) || cleanName(p.n) || name;   // Konto-Name ist maßgeblich (Gast-Konten werden beim ersten Score umbenannt)
   let G = 0, TT = 0, BEST = 0, BT = ''; const SUM = {};
   for (const tb of BTABLES) { const x = T[tb]; if (!x) continue; G += x.g | 0; TT += x.time || 0; if ((x.hs || 0) > BEST) { BEST = x.hs; BT = tb; } for (const k in (x.sums || {})) SUM[k] = (SUM[k] || 0) + (+x.sums[k] || 0); }
   const achOn = ACHS.filter(([k]) => d.ach && d.ach[k]);
-  let h = head(nm, seen + (d.acc ? `<p class="pv-seen"><span class="pv-acc">Battle-Konto</span> ${esc(d.acc)}</p>` : ''));
+  let h = head(nm, seen + (d.acc ? `<p class="pv-seen"><span class="pv-acc">Battle-Konto</span>${cleanName(d.acc) !== nm ? ' ' + esc(d.acc) : ''}</p>` : ''));
   h += `<div class="tiles">${tile('Spiele gesamt', fmt(G), devs > 1 ? 'auf ' + devs + ' Geräten' : '')}${tile('Bester Score', BEST ? fmt(BEST) : '–', BT ? esc(TBL_NAME[BT]) : '')}${tile('Erfolge', achOn.length + ' / ' + ACHS.length, d.streak > 1 ? d.streak + ' Tage Serie' : '')}</div>`;
   h += `<h3 class="sec">Tische</h3><div class="table-wrap" style="margin-top:0"><table class="pv-tbl"><thead><tr><th>Tisch</th><th>Highscore</th><th>Datum</th><th>Spiele</th><th class="opt">Ø Punkte</th><th class="opt">Level</th></tr></thead><tbody>`
     + BTABLES.map(tb => { const x = T[tb]; if (!x || (!x.g && !x.hs)) return `<tr class="none"><td class="tc-${tb}"><i></i>${esc(TBL_NAME[tb])}</td><td>–</td><td>–</td><td>0</td><td class="opt">–</td><td class="opt">–</td></tr>`;
