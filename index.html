@@ -4821,8 +4821,8 @@ function renderFoot() {
   const st = menuState(), a = $('menuActions'); let hint = '', html = '';
   $('menu').classList.toggle('m-over', st === 'over');
   if (st === 'start' || (st === 'over' && BATTLE && !BATTLE.running)) { html = '<button class="btn-primary" data-act="start">' + (BATTLE && !BATTLE.running ? 'Battle starten' : 'Spiel starten') + '</button>'; hint = 'Leertaste startet'; if (!premiumOk) { html = ''; hint = 'Premium-Tisch: erst freischalten'; } }
-  else if (st === 'pause') { html = '<button data-act="quit">Beenden</button><button data-act="new">Neues Spiel</button><button class="btn-primary" data-act="resume">Weiterspielen</button>'; hint = 'Esc oder Leertaste spielt weiter'; }
-  else if (st === 'over') { html = '<button data-act="home">Hauptmenü</button><button class="btn-primary" data-act="start">Nochmal spielen</button>'; hint = 'Leertaste startet ein neues Spiel'; }
+  else if (st === 'pause') { html = '<button data-act="quit">Tisch wechseln</button><button data-act="new">Neues Spiel</button><button class="btn-primary" data-act="resume">Weiterspielen</button>'; hint = 'Esc oder Leertaste spielt weiter'; }
+  else if (st === 'over') { html = '<button data-act="home">Tisch wechseln</button><button class="btn-primary" data-act="start">Nochmal spielen</button>'; hint = 'Leertaste startet ein neues Spiel'; }
   else hint = 'Namen eingeben';
   $('menuHint').textContent = hint; if (a._h === html) return; a._h = html; a.innerHTML = html;
   a.querySelectorAll('[data-act]').forEach(b => b.onclick = e => { e.currentTarget.blur(); menuAct(b.dataset.act); });
