@@ -4558,7 +4558,7 @@ function renderHome() {
     if (k1 >= 0 && k2 > k1 && k3 > k2) h = h.slice(0, k1) + h.slice(k2, k3).replace('<h3 class="sec">Tisch wählen</h3>', '<h3 class="sec" style="margin-top:0">Tisch wählen</h3>') + (ACC_OK && !VIEW ? '<div id="battleBox" style="margin-top:28px"></div>' : '') + '<div id="pickStats"><div style="margin-top:22px">' + h.slice(k1, k2) + '</div>' + h.slice(k3) + '</div>';
     else if (ACC_OK && !VIEW) h = '<div id="battleBox"></div>' + h;
   }
-  if (T7 && st === 'start') h += dexHtml();
+  if (T7 && st === 'start' && !$('menu').classList.contains('m-home')) h += dexHtml();
   if (st === 'start' && $('menu').classList.contains('m-home')) h = mhHome();
   else if (LIVE_OK && !VIEW) h = '<div class="onlrow"><div class="onl" aria-live="polite"><i></i><span><b class="onl-n">…</b> Spieler online</span></div><button class="bwchip" id="bWaitChip" hidden><i></i><span></span></button></div>' + h;
   const ph = $('paneHome'); if (ph._h !== h) { ph._h = h; ph.innerHTML = h; premiumWire(); bwApply(); ph.querySelectorAll('[data-table]').forEach(b => b.addEventListener('click', () => pickTable(b.dataset.table))); if (PICK !== TABLE_ID) pickTable(PICK, true); if (LIVE_OK) onlineUi(); const ms = $('mhStart'); if (ms) ms.onclick = e => { e.currentTarget.blur(); menuAct('start'); }; } if (st === 'start' && $('menu').classList.contains('m-home')) mhApply(PICK); renderBattle();
@@ -4571,7 +4571,7 @@ function renderHome() {
   }
 }
 // ---------- Hauptmenü mit Tischbild: Leiste oben, Tisch links, Battle rechts, Tische unten ----------
-const MH_LANG = 'de';
+const MH_LANG = window.__LANG === 'en' ? 'en' : 'de', mhImg = () => window.__IMG ? 'bilder/' : IMG_BASE;
 const MH_ORDER = ['jaguar', 'wildfang', 'behemoth', 'goldrausch', 'buehnenbrand', 'piratenbucht', 'nachtfalter', 'tiefsee', 'dino'];
 const MH_INFO = {
   jaguar: ['Tempel · Hängebrücke · Wasserfall', 'Der Tempel ruft!', 'Schieß über die Hängebrücke, verschwinde hinter dem Wasserfall, weich der Schlange aus und weck das goldene Idol. Finde alle acht Relikte für den Tempelschatz.'],
@@ -4591,8 +4591,8 @@ function mhMode(tab) {
   const o = $('mhOnl'); o.hidden = !(LIVE_OK || IS_PORTAL); if (!o.hidden) onlineUi();
   const sp = $('mhStrip');
   if (!sp.firstChild) {
-    sp.innerHTML = MH_ORDER.map(id => id === 'dino' ? `<button class="mh-tile soon" disabled style="background-image:url(${IMG_BASE}mini-dino.webp)" aria-label="Neuer Tisch, bald verfügbar"><em>Bald</em><b>Neuer Tisch</b></button>`
-      : `<button class="mh-tile" data-pick="${id}" aria-pressed="false" style="background-image:url(${IMG_BASE}mini-${id}.webp)"><b>${esc(TBL_NAME[id])}</b></button>`).join('');
+    sp.innerHTML = MH_ORDER.map(id => id === 'dino' ? `<button class="mh-tile soon" disabled style="background-image:url(${mhImg()}mini-dino.webp)" aria-label="Neuer Tisch, bald verfügbar"><em>Bald</em><b>Neuer Tisch</b></button>`
+      : `<button class="mh-tile" data-pick="${id}" aria-pressed="false" style="background-image:url(${mhImg()}mini-${id}.webp)"><b>${esc(TBL_NAME[id])}</b></button>`).join('');
     sp.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => { if (PICK !== b.dataset.pick) pickTable(b.dataset.pick); }));
     sp.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && sp.scrollWidth > sp.clientWidth) { sp.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
   }
@@ -4602,7 +4602,7 @@ let mhBgUrl = '';
 function mhApply(id) {
   const sp = $('mhStrip');
   sp.querySelectorAll('[data-pick]').forEach(b => { const on = b.dataset.pick === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); if (on && sp.scrollWidth > sp.clientWidth) { const x = b.offsetLeft - (sp.clientWidth - b.offsetWidth) / 2; if (Math.abs(sp.scrollLeft - x) > 4) sp.scrollTo({ left: x, behavior: 'smooth' }); } });
-  const url = IMG_BASE + 'menu-' + MH_LANG + '-' + id + '.webp';
+  const url = mhImg() + 'menu-' + MH_LANG + '-' + id + '.webp';
   if (url !== mhBgUrl) {
     mhBgUrl = url;
     const L = $('mhBg').children, cur = L[0].classList.contains('on') ? L[0] : L[1], nxt = cur === L[0] ? L[1] : L[0];
@@ -4617,7 +4617,7 @@ function mhApply(id) {
 function mhHome() {
   const avg = LIFE.games ? LIFE.total / LIFE.games : 0, bpend = BATTLE && !BATTLE.running;
   return `<div class="mh"><div class="mh-left">`
-    + (LIVE_OK && !VIEW ? '<button class="bwchip" id="bWaitChip" hidden><i></i><span></span></button>' : '')
+    + ((LIVE_OK || IS_PORTAL) && !VIEW ? '<button class="bwchip" id="bWaitChip" hidden><i></i><span></span></button>' : '')
     + (bpend ? `<div class="bcard hot"><h3>⚔ Battle gegen ${esc(BATTLE.oname)}</h3><p>Ausgeloster Tisch: <b>${esc(TBL_NAME[BATTLE.tbl])}</b>. Drei Kugeln, nach jeder siehst du den Zwischenstand.</p></div>` : '')
     + `<p class="mh-eye" id="mhEye"></p><h2 class="mh-name" id="mhName"></h2><p class="mh-tag" id="mhTag"></p><p class="mh-desc" id="mhDesc"></p>`
     + `<div id="pickStats">${T4 && !premiumOk ? premiumCard() : ''}<div class="tiles">${tile('Rekord', fmt(Math.max(best(), LIFE.best)))}${tile('Spiele', fmt(LIFE.games))}${tile('Schnitt', LIFE.games ? fmtShort(avg) : '–')}</div>${dailyCard()}</div>`
