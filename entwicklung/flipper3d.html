@@ -932,6 +932,74 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
   :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .tblpick button { font-size: .85rem; letter-spacing: .03em; padding: 8px 10px; }
   :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .pane-title { font-size: 1.6rem; }
 }
+/* Bestenliste, Profil, Erfolge, Einstellungen: neuer Aufbau */
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .hs-head.hsban, .mh-dlgc .hs-head.hsban { position: relative; overflow: hidden; border-radius: 18px; padding: 18px 20px; min-height: 104px; align-items: flex-end; border: 1px solid rgba(255,216,77,.45); background: linear-gradient(90deg, rgba(6,10,32,.92) 0%, rgba(6,10,32,.55) 55%, rgba(6,10,32,.2)), var(--hsimg) center 22% / cover no-repeat; box-shadow: 0 10px 30px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.12); }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .hs-head.hsban .pane-title, .mh-dlgc .hs-head.hsban .pane-title { margin: 0; font-size: 2.1rem; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .hs-head.hsban .subtabs, .mh-dlgc .hs-head.hsban .subtabs { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .tblpick, .mh-dlgc .tblpick { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; margin: 16px 0 14px; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .tblpick button, .mh-dlgc .tblpick button { position: relative; flex-direction: column; justify-content: flex-end; align-items: stretch; gap: 0; padding: 0; min-height: 0; aspect-ratio: 164/117; overflow: hidden; background: var(--mi) center / cover no-repeat, #0a1030; border: 2px solid rgba(130,170,255,.3); box-shadow: 0 4px 12px rgba(0,0,0,.35); }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .tblpick button i, .mh-dlgc .tblpick button i { display: none; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .tblpick button span, .mh-dlgc .tblpick button span { display: block; padding: 14px 6px 5px; font-size: .9rem; text-align: center; color: #fff; background: linear-gradient(transparent, rgba(4,8,28,.92) 55%); text-shadow: 0 1px 3px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .tblpick button:hover, .mh-dlgc .tblpick button:hover { border-color: rgba(190,210,255,.7); transform: translateY(-2px); }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .tblpick button[aria-pressed="true"], .mh-dlgc .tblpick button[aria-pressed="true"] { border-color: #ffd84d; background: var(--mi) center / cover no-repeat, #0a1030; box-shadow: 0 0 0 2px rgba(255,216,77,.55), 0 0 22px rgba(255,205,60,.55); }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .tblpick button[aria-pressed="true"] span, .mh-dlgc .tblpick button[aria-pressed="true"] span { color: #ffe27a; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .tblpick button small, .mh-dlgc .tblpick button small { position: absolute; top: 5px; right: 5px; margin: 0; padding: 2px 7px; border-radius: 999px; font-size: .62rem; color: #062a14; background: linear-gradient(#8dffb0, #2fd06a); box-shadow: 0 2px 6px rgba(0,0,0,.4); }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .pane-lead, .mh-dlgc .pane-lead { color: #c9d6ff; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .pane-lead b, .mh-dlgc .pane-lead b { color: #ffe27a; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank, .mh-dlgc .rank { gap: 8px; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank li, .mh-dlgc .rank li { padding: 10px 14px; border-radius: 14px; border: 1px solid rgba(130,170,255,.2); background: linear-gradient(90deg, rgba(40,58,140,.4), rgba(14,22,62,.5)); }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank .pos, .mh-dlgc .rank .pos { font-family: "Lilita One", var(--display); color: #cfe0ff; background: rgba(120,160,255,.16); border: 1px solid rgba(130,170,255,.3); }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank .who b, .mh-dlgc .rank .who b { font-family: "Lilita One", var(--display); font-weight: 400; letter-spacing: .02em; font-size: 1.12rem; color: #fff; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank .who small, .mh-dlgc .rank .who small { color: #9fb4ff; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank .pts, .mh-dlgc .rank .pts { font-family: "Lilita One", var(--display); font-size: 1.25rem; color: #8ff3ff; text-shadow: 0 0 10px rgba(60,220,255,.35); }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank li.top1, .mh-dlgc .rank li.top1 { padding: 14px 16px; border-color: rgba(255,216,77,.7); background: linear-gradient(90deg, rgba(255,205,60,.34), rgba(70,46,8,.42) 70%); box-shadow: 0 0 22px rgba(255,200,60,.22); }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank li.top2, .mh-dlgc .rank li.top2 { border-color: rgba(220,230,255,.5); background: linear-gradient(90deg, rgba(210,222,255,.24), rgba(30,40,90,.45) 70%); }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank li.top3, .mh-dlgc .rank li.top3 { border-color: rgba(240,160,90,.5); background: linear-gradient(90deg, rgba(235,140,70,.26), rgba(50,26,20,.45) 70%); }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank li.top .pos, .mh-dlgc .rank li.top .pos { width: 36px; height: 36px; font-size: 1.15rem; border: 0; box-shadow: 0 3px 10px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.6); }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank li.top1 .pos, .mh-dlgc .rank li.top1 .pos { width: 42px; height: 42px; font-size: 1.35rem; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank li.top1 .who b, .mh-dlgc .rank li.top1 .who b { font-size: 1.35rem; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank li.top1 .pts, .mh-dlgc .rank li.top1 .pts { font-size: 1.55rem; text-shadow: none; background: linear-gradient(#ffffff 30%, #ffe7a0 70%, #ffbd47); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 0 rgba(40,14,0,.8)); }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank li.me, .mh-dlgc .rank li.me { border-color: #4ff0ff; background: linear-gradient(90deg, rgba(50,220,240,.28), rgba(10,40,70,.5)); box-shadow: 0 0 16px rgba(50,225,240,.3); }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank .who em, .mh-dlgc .rank .who em { font-family: "Lilita One", var(--display); letter-spacing: .08em; background: linear-gradient(#7af7f3, #25c6d6); color: #0c2735; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank li.click:hover, :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank li.click:focus-visible, .mh-dlgc .rank li.click:hover, .mh-dlgc .rank li.click:focus-visible { border-color: #ffd84d; background: linear-gradient(90deg, rgba(255,205,60,.2), rgba(14,22,62,.5)); }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .phead, .mh-dlgc .phead { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 18px 20px; margin: 12px 0 16px; border-radius: 18px; border: 1px solid rgba(205,170,255,.45); background: radial-gradient(120% 120% at 0% 0%, rgba(150,95,255,.38), transparent 60%), linear-gradient(160deg, rgba(62,28,128,.75), rgba(20,12,56,.85)); box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12); }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .pav, .mh-dlgc .pav { flex: none; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; font-family: "Lilita One", var(--display); font-size: 2.3rem; color: #2a1800; background: linear-gradient(135deg, #fff1a8, #ffc23d 55%, #e08a00); border: 3px solid rgba(255,255,255,.85); box-shadow: 0 0 0 3px rgba(255,190,60,.35), 0 6px 18px rgba(0,0,0,.45); text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .pinfo, .mh-dlgc .pinfo { flex: 1 1 160px; min-width: 0; display: grid; gap: 2px; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .pinfo b, .mh-dlgc .pinfo b { font-family: "Lilita One", var(--display); font-weight: 400; font-size: 1.8rem; line-height: 1.05; letter-spacing: .02em; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 2px 0 rgba(30,0,60,.7); }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .pinfo small, .mh-dlgc .pinfo small { color: #d6c6ff; font-size: .9rem; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .pnums, .mh-dlgc .pnums { display: flex; gap: 10px; flex-wrap: wrap; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .pnums span, .mh-dlgc .pnums span { display: grid; justify-items: center; min-width: 84px; padding: 8px 12px; border-radius: 14px; background: rgba(10,6,30,.45); border: 1px solid rgba(205,170,255,.3); }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .pnums b, .mh-dlgc .pnums b { font-family: "Lilita One", var(--display); font-weight: 400; font-size: 1.4rem; line-height: 1.1; color: #ffe27a; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .pnums small, .mh-dlgc .pnums small { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: #d6c6ff; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .chart-card, .mh-dlgc .chart-card { border-radius: 18px; border: 1px solid rgba(130,170,255,.25); background: linear-gradient(160deg, rgba(40,60,150,.25), rgba(10,16,48,.5)); }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .chart-card h3, .mh-dlgc .chart-card h3 { font-family: "Lilita One", var(--display); font-weight: 400; letter-spacing: .03em; color: #fff; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .chart-card p, .mh-dlgc .chart-card p { color: #aab8e6; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .stat-table, .mh-dlgc .stat-table { border-collapse: separate; border-spacing: 0; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .table-wrap, .mh-dlgc .table-wrap { border-radius: 16px; border: 1px solid rgba(130,170,255,.25); background: rgba(14,22,62,.5); overflow: auto; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .stat-table th, .mh-dlgc .stat-table th { font-family: "Lilita One", var(--display); font-weight: 400; letter-spacing: .06em; color: #9fd4ff; background: rgba(40,60,150,.35); }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .stat-table td, .mh-dlgc .stat-table td { border-color: rgba(130,170,255,.14); color: #dfe6ff; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .stat-table tr:nth-child(even) td, .mh-dlgc .stat-table tr:nth-child(even) td { background: rgba(60,90,200,.1); }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .confirm button, .mh-dlgc .confirm button { font-family: "Lilita One", var(--display); font-weight: 400; letter-spacing: .05em; border-radius: 999px; border: 1px solid rgba(255,150,170,.5); background: linear-gradient(rgba(150,30,70,.55), rgba(100,14,46,.65)); color: #fff; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .achbar, .mh-dlgc .achbar { height: 14px; margin: 10px 0 16px; border-radius: 999px; overflow: hidden; background: rgba(10,16,48,.7); border: 1px solid rgba(255,216,77,.4); box-shadow: inset 0 2px 4px rgba(0,0,0,.5); }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .achbar i, .mh-dlgc .achbar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ffbd47, #ffe27a); box-shadow: 0 0 12px rgba(255,205,60,.6); }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .ach:not(.on), .mh-dlgc .ach:not(.on) { opacity: .62; filter: saturate(.6); }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .ach:not(.on) b::before, .mh-dlgc .ach:not(.on) b::before { content: "🔒"; margin-right: 6px; font-size: .85em; filter: grayscale(1); }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .ach.on small, .mh-dlgc .ach.on small { color: #ffe27a; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .setgrp, .mh-dlgc .setgrp { display: grid; gap: 14px; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .setcard, .mh-dlgc .setcard { display: grid; gap: 8px; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .setcard > h3.sec, .mh-dlgc .setcard > h3.sec { margin: 0 0 0 6px; font-size: 1.15rem; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .setcard:has(.settings:empty), .mh-dlgc .setcard:has(.settings:empty) { display: none; }
+@media (min-width: 1180px) { .menu-body .setgrp { grid-template-columns: 1fr 1fr; align-items: start; } .menu-body .setgrp .setcard:first-child { grid-column: 1 / -1; } }
+@media (max-width: 600px) { :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .phead { gap: 12px; padding: 14px; } :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .pav { width: 56px; height: 56px; font-size: 1.8rem; } :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .pinfo b { font-size: 1.45rem; } :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .pnums { width: 100%; } :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .pnums span { flex: 1; min-width: 0; padding: 6px 4px; } :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .pnums b { font-size: 1.15rem; } :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .tblpick { grid-template-columns: repeat(4, 1fr); gap: 6px; } :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .tblpick button span { font-size: .7rem; padding: 10px 2px 3px; } :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .hs-head.hsban { min-height: 0; padding: 14px; } :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .hs-head.hsban .pane-title { font-size: 1.5rem; } :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank li.top1 .who b { font-size: 1.15rem; } :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank li.top1 .pts { font-size: 1.3rem; } }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank li.top1 .pos { background: linear-gradient(135deg, #fff1a8, #ffc23d 55%, #e08a00); color: #2a1800; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank li.top2 .pos { background: linear-gradient(135deg, #ffffff, #b9c2d6); color: #1d2130; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank li.top3 .pos { background: linear-gradient(135deg, #ffd0a8, #c0702e); color: #2b1200; }
+@media (min-width: 700px) { :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .tblpick { grid-template-columns: repeat(8, 1fr); gap: 8px; } :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .tblpick button span { font-size: .74rem; padding: 12px 3px 4px; letter-spacing: .02em; } }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .achtop { display: flex; align-items: center; gap: 14px; margin: 10px 0 16px; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .achtop > b { font-family: "Lilita One", var(--display); font-weight: 400; font-size: 1.5rem; color: #ffe27a; white-space: nowrap; text-shadow: 0 2px 0 rgba(40,14,0,.8); }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .achtop .achbar { flex: 1; margin: 0; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body h3.sub { font-family: "Lilita One", var(--display); font-weight: 400; letter-spacing: .1em; color: #9fd4ff; text-shadow: 0 1px 6px rgba(60,160,255,.35); }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank li.top1 { grid-template-columns: 44px 1fr auto; }
 /* Schrift: kräftige Spiele-Schrift für Name, Knöpfe und Überschriften */
 .mh-name { font-family: "Lilita One", var(--display); font-weight: 400; letter-spacing: .01em; font-size: clamp(2.6rem, 4.4cqw, 5rem); line-height: 1.02; padding-bottom: .06em; background: linear-gradient(#ffffff 35%, #ffe7a0 70%, #ffbd47); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 3px 0 rgba(40,14,0,.9)) drop-shadow(0 8px 18px rgba(0,0,0,.65)); }
 .mh-tag { display: inline-block; margin-top: .5em; padding: .3em .8em .32em; font-size: clamp(1rem, 1.25cqw, 1.35rem); letter-spacing: .02em; border-radius: 10px; border-left: 4px solid #ffd84d; background: rgba(6,10,28,.58); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); text-shadow: 0 1px 2px rgba(0,0,0,.6); }
@@ -1151,9 +1219,15 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
         <section class="pane" data-pane="live" hidden><h2 class="pane-title">Laufende Spiele</h2><p class="pane-lead">Tippe auf ein Spiel, um live zuzuschauen.</p><div id="liveList"></div></section>
         <section class="pane" data-pane="ach" id="paneAch" hidden></section>
         <section class="pane" data-pane="settings" hidden><h2 class="pane-title">Einstellungen</h2>
-      <div class="settings">
+      <div class="setgrp"><div class="setcard"><h3 class="sec">Spiel</h3><div class="settings">
         <span>Tisch</span>
         <div class="seg" role="group" aria-label="Tisch"><button data-tbl="nachtfalter">Nachtfalter</button><button data-tbl="tiefsee">Tiefsee</button><button data-tbl="jaguar">Jaguar</button><button data-tbl="buehnenbrand">Bühnenbrand</button><button data-tbl="goldrausch">Goldrausch</button><button data-tbl="behemoth">Monsterstadt</button><button data-tbl="wildfang">Wildfang</button><button data-tbl="piratenbucht">Piratenbucht</button></div>
+        <span>Kamera</span>
+        <div class="seg" role="group" aria-label="Kamera">
+          <button data-cam="0">Tisch</button><button data-cam="1">Kugel</button><button data-cam="2">Oben</button><button data-cam="3">Draufsicht</button><button data-cam="4">Vogel</button><button data-cam="5">Oben folgen</button><button data-cam="6">Flach</button><button data-cam="7">Tiefflug</button><button data-cam="8">Seite</button><button data-cam="9">Kino</button>
+        </div>
+      </div></div>
+      <div class="setcard"><h3 class="sec">Grafik</h3><div class="settings">
         <span>Grafik</span>
         <div class="seg" role="group" aria-label="Grafik">
           <button data-gfx="auto" aria-pressed="true">Auto</button><button data-gfx="4">Sehr hoch</button><button data-gfx="3">Hoch</button><button data-gfx="2">Mittel</button><button data-gfx="1">Niedrig</button><button data-gfx="0">Sehr niedrig</button>
@@ -1161,6 +1235,10 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
         <span></span><small id="gfxNow">Automatisch</small>
         <span>FPS</span>
         <div class="seg" role="group" aria-label="FPS-Anzeige"><button data-fps="1">Anzeigen</button><button data-fps="0">Aus</button></div>
+        <span id="fillLbl" style="display:none">Unterer Rand</span>
+        <div class="seg" role="group" aria-label="Unterer Rand" id="fillSeg" style="display:none"><button data-fill="1">Ausfüllen</button><button data-fill="0">Normal</button></div>
+      </div></div>
+      <div class="setcard"><h3 class="sec">Ton</h3><div class="settings">
         <span>Ton</span>
         <div class="seg" role="group" aria-label="Ton">
           <button data-snd="0">Aus</button><button data-snd="1">An</button><button data-snd="2">An + Sprecher</button>
@@ -1171,19 +1249,16 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
         </div>
         <span id="vibLabel">Vibration</span>
         <div class="seg" role="group" aria-label="Vibration" id="vibSeg"><button data-vib="1">An</button><button data-vib="0">Aus</button></div>
+      </div></div>
+      <div class="setcard"><h3 class="sec">Profil</h3><div class="settings">
         <span class="liveset">Live-Liste</span>
         <div class="seg liveset" role="group" aria-label="Eigenes Spiel in der Live-Liste zeigen"><button data-lsh="1">Zeigen</button><button data-lsh="0">Nicht zeigen</button></div>
         <span id="accLbl" style="display:none">Konto</span>
         <div class="seg accseg" id="accSeg" style="display:none"><small>Angemeldet als <b id="accNm"></b></small><button id="setLogout">Abmelden</button></div>
         <span id="nameLbl">Name</span>
         <div class="seg" id="nameSeg"><input id="tagInput" maxlength="12" autocomplete="nickname" spellcheck="false" aria-label="Dein Name für Bestenlisten" placeholder="Dein Name"><small>für die Bestenlisten</small></div>
-        <span id="fillLbl" style="display:none">Unterer Rand</span>
-        <div class="seg" role="group" aria-label="Unterer Rand" id="fillSeg" style="display:none"><button data-fill="1">Ausfüllen</button><button data-fill="0">Normal</button></div>
-        <span>Kamera</span>
-        <div class="seg" role="group" aria-label="Kamera">
-          <button data-cam="0">Tisch</button><button data-cam="1">Kugel</button><button data-cam="2">Oben</button><button data-cam="3">Draufsicht</button><button data-cam="4">Vogel</button><button data-cam="5">Oben folgen</button><button data-cam="6">Flach</button><button data-cam="7">Tiefflug</button><button data-cam="8">Seite</button><button data-cam="9">Kino</button>
-        </div>
-      </div>
+        
+      </div></div></div>
           <p class="note" id="vinfo" style="opacity:.6"></p>
           <p class="note">Ruckelt es: Grafik auf Auto stellen – dann regelt das Spiel die Stufe selbst hoch und runter. Auf iPhone und iPad begrenzt der Stromsparmodus Spiele auf 30 Bilder pro Sekunde.</p>
           <h3 class="sub">Steuerung</h3>
@@ -4601,7 +4676,7 @@ function checkAch() {
 }
 function renderAch() {
   const n = ACHS.filter(([k]) => ACH[k]).length;
-  $('paneAch').innerHTML = `<h2 class="pane-title">Erfolge · ${n} von ${ACHS.length}</h2><div class="ach-grid">${[...ACHS].sort((a, b) => (ACH[b[0]] ? 1 : 0) - (ACH[a[0]] ? 1 : 0)).map(([k, t, d]) =>
+  $('paneAch').innerHTML = `<h2 class="pane-title">Erfolge · ${n} von ${ACHS.length}</h2><div class="achtop"><b>${n} / ${ACHS.length}</b><div class="achbar"><i style="width:${Math.round(n / ACHS.length * 100)}%"></i></div></div><div class="ach-grid">${[...ACHS].sort((a, b) => (ACH[b[0]] ? 1 : 0) - (ACH[a[0]] ? 1 : 0)).map(([k, t, d]) =>
     `<div class="ach${ACH[k] ? ' on' : ''}"><b>${ACH[k] ? '🏆 ' : ''}${esc(t)}</b><span>${esc(d)}</span>${ACH[k] ? `<small>${new Date(ACH[k]).toLocaleDateString('de-DE')}</small>` : ''}</div>`).join('')}</div>` + (T7 ? dexHtml() : '');
 }
 // ---------- Tagesaufgabe ----------
@@ -5298,15 +5373,19 @@ function chartSVG(hist, Wc = 620) {
   g += `<text class="axis" x="${padL}" y="${Hc - 6}">älter</text><text class="axis" x="${Wc - padR}" y="${Hc - 6}" text-anchor="end">neuestes Spiel</text>`;
   return `<svg class="chart" viewBox="0 0 ${Wc} ${Hc}" role="img" aria-label="Punkte der letzten ${n} Spiele">${g}${bars}${lbl}${hits}</svg>`;
 }
+function profHead() {
+  const nm = playerTag || (typeof ACC !== 'undefined' && ACC.name) || '', na = ACHS.filter(([k]) => ACH[k]).length;
+  return `<div class="phead"><div class="pav">${esc((nm || '?').charAt(0).toUpperCase())}</div><div class="pinfo"><b>${esc(nm || 'Spieler')}</b><small>${esc(TBL_NAME[TABLE_ID] || TNAME)}</small></div><div class="pnums"><span><b>${fmt(LIFE.games || 0)}</b><small>Spiele</small></span><span><b>${fmt(LIFE.best || 0)}</b><small>Rekord</small></span><span><b>${na}/${ACHS.length}</b><small>Erfolge</small></span></div></div>`;
+}
 function renderStats() {
   const P = $('paneStats');
   if (!LIFE.games) {
-    P.innerHTML = '<h2 class="pane-title">Statistik</h2><div class="empty">Noch keine Spiele gezählt. Nach deinem ersten kompletten Spiel erscheinen hier Punkte, Treffer und dein Verlauf.</div>';
+    P.innerHTML = '<h2 class="pane-title">Statistik</h2>' + profHead() + '<div class="empty">Noch keine Spiele gezählt. Nach deinem ersten kompletten Spiel erscheinen hier Punkte, Treffer und dein Verlauf.</div>';
     return;
   }
   const avg = LIFE.total / LIFE.games, last = LIFE.last || {}, hist = LIFE.hist.slice(-20);
-  let h = `<h2 class="pane-title">Statistik</h2>
-    <div class="tiles">${tile('Spiele', fmt(LIFE.games))}${tile('Rekord', fmt(LIFE.best))}${tile('Durchschnitt', fmt(avg))}${tile('Spielzeit gesamt', fmtTime(LIFE.time), 'Ø ' + fmtTime(LIFE.time / LIFE.games) + ' pro Spiel')}${tile('Höchstes Level', LIFE.levelMax)}${tile('Beste Combo', LIFE.comboMax > 1 ? '×' + LIFE.comboMax : '–')}</div>
+  let h = `<h2 class="pane-title">Statistik</h2>${profHead()}
+    <div class="tiles">${tile('Durchschnitt', fmt(avg))}${tile('Spielzeit gesamt', fmtTime(LIFE.time), 'Ø ' + fmtTime(LIFE.time / LIFE.games) + ' pro Spiel')}${tile('Höchstes Level', LIFE.levelMax)}${tile('Beste Combo', LIFE.comboMax > 1 ? '×' + LIFE.comboMax : '–')}</div>
     <div class="chart-card"><h3>Punkte deiner letzten ${hist.length} Spiele</h3><p>Fahre über einen Balken für Details. Der Rekord ist hervorgehoben.</p>
     <div class="chart-wrap" id="chartWrap">${chartSVG(hist, Math.max(280, Math.min(820, $('menuBody').clientWidth - 76)))}</div>
     <details class="raw"><summary>Als Tabelle anzeigen</summary><div class="table-wrap"><table class="stat-table"><thead><tr><th>Spiel</th><th>Datum</th><th>Level</th><th>Dauer</th><th>Punkte</th></tr></thead><tbody>
@@ -5472,8 +5551,9 @@ function renderHs() {
     body = wErr && !wRows.length ? '<p class="empty">Die Liste konnte gerade nicht geladen werden.</p>' : rankList(wRows, meId, wDone ? 'Diese Woche hat auf ' + esc(tName) + ' noch niemand gespielt.' : 'Lädt …'); }
   else if (hsCur === 'all') body = rankList(aRows, meId, aDone ? 'Noch keine Einträge auf ' + esc(tName) + '.' : 'Lädt …');
   else body = rankList((here ? hiscores : otherDevice(hsTbl)).map(h => Object.assign({}, h, { lv: 0 })), null, 'Noch keine Spiele auf ' + esc(tName) + ' auf diesem Gerät.');
-  const pick = `<div class="tblpick" role="group" aria-label="Tisch wählen">${BTABLES.map(t => `<button data-hst="${t}" class="tc-${t}" aria-pressed="${t === hsTbl}"><i></i>${TBL_NAME[t]}${t === TABLE_ID ? '<small>aktiv</small>' : ''}</button>`).join('')}</div>`;
-  pane.innerHTML = `<div class="hs-head"><h2 class="pane-title">${titles[hsCur]}</h2>${views.length > 1 ? `<div class="subtabs inline" role="group" aria-label="Bestenliste wählen">${views.map(([k, l]) => `<button data-hsv="${k}" aria-pressed="${k === hsCur}">${l}</button>`).join('')}</div>` : ''}</div>
+  let hsI = 'bilder/', hsL = 'de'; try { hsI = mhImg(); hsL = MH_LANG; } catch (e) {}
+  const pick = `<div class="tblpick" role="group" aria-label="Tisch wählen">${BTABLES.map(t => `<button data-hst="${t}" class="tc-${t}" aria-pressed="${t === hsTbl}" style="--mi:url(${hsI}mini-${t}.webp)"><i></i><span>${TBL_NAME[t]}</span>${t === TABLE_ID ? '<small>aktiv</small>' : ''}</button>`).join('')}</div>`;
+  pane.innerHTML = `<div class="hs-head hsban" style="--hsimg:url(${hsI}tisch-${hsL}-${hsTbl}.webp?v=2)"><h2 class="pane-title">${titles[hsCur]}</h2>${views.length > 1 ? `<div class="subtabs inline" role="group" aria-label="Bestenliste wählen">${views.map(([k, l]) => `<button data-hsv="${k}" aria-pressed="${k === hsCur}">${l}</button>`).join('')}</div>` : ''}</div>
     ${pick}<p class="pane-lead">${esc(tName)}${playerTag ? ' · du spielst als <b>' + esc(playerTag) + '</b>' : ' · Namen unter Mehr → Einstellungen festlegen'}</p>${body}<p class="note">${notes[hsCur]}</p>`;
   pane.querySelectorAll('[data-hsv]').forEach(b => b.onclick = () => { hsView = b.dataset.hsv; if (hsView === 'today') { if (hsTbl === TABLE_ID) webLoadDay(true); else loadOther(hsTbl, 'day', true); } if (hsView === 'week') { if (hsTbl === TABLE_ID) webLoadWeek(true); else loadOther(hsTbl, 'week', true); } renderHs(); });
   pane.querySelectorAll('[data-hst]').forEach(b => b.onclick = () => { hsTbl = b.dataset.hst; renderHs(); });
