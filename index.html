@@ -788,6 +788,27 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
   .mh-tile { width: 27vw; border-radius: 10px; } .mh-tile b { font-size: .66rem; } .mh-tile em { font-size: .55rem; }
   .mh-tile.on { transform: none; }
 }
+/* Handy hochkant, Feinschliff: Leiste mit Symbol+Text gleichmäßig, Notch-Abstand, Battle und Postfach nebeneinander */
+@media (orientation: portrait) {
+  .menu.m-home .menu-head { gap: 6px; padding-left: max(8px, env(safe-area-inset-left, 0px)) !important; padding-right: max(10px, env(safe-area-inset-right, 0px)) !important; }
+  .menu.m-home .tabs { flex: 1 1 auto; display: flex; gap: 2px; min-width: 0; }
+  .menu.m-home .tabs button { flex: 1 1 0; min-width: 0; min-height: 48px; padding: 4px 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: .62rem; letter-spacing: .03em; border-radius: 12px; }
+  .menu.m-home .tabs button svg { width: 20px; height: 20px; flex: none; }
+  .menu.m-home .tabs button span { display: block !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .menu.m-home .mh-onl:not([hidden]) { position: static; transform: none; flex: none; gap: 6px; padding: 5px 9px; }
+  .mh-logo { width: min(58vw, 300px); margin: -50px auto 0; }
+  .mh { gap: 10px; padding-top: calc(77.5vw + 8px); }
+  .mh-name { font-size: 2rem; } .mh-tag { font-size: .95rem; margin-top: .25em; }
+  .mh-start { height: 54px; margin-top: 10px; }
+  .mh-right { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; align-items: stretch; }
+  .mh-bt { padding: 9px 10px 10px; display: flex; flex-direction: column; justify-content: space-between; }
+  .mh-bth { font-size: .9rem; margin-bottom: 7px; white-space: nowrap; }
+  .mh-bq { min-height: 44px; font-size: .9rem; letter-spacing: .05em; }
+  .mh-inbox { min-height: 0; flex-direction: column; gap: 6px; padding: 8px 6px; font-size: .82rem; letter-spacing: .04em; line-height: 1.15; text-align: center; }
+  .mh-inbox svg { width: 1.6em; height: 1.6em; }
+  .mh .mh-stw { margin-top: 12px; }
+  .mh-st { -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+}
 </style>
 </head>
 <body>
