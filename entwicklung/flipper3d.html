@@ -827,7 +827,7 @@ addEventListener('resize', function () { window.__fixH(); }); addEventListener('
         <dt class="only4">Drahtrampe</dt><dd class="only4">Eingang links, blinkender Pfeil. Die Kugel fährt auf Drahtschienen quer über den ganzen Tisch und landet in der rechten Inlane. 1.500 Punkte, im Multiball Jackpot. Zu schwache Schüsse rollen zurück.</dd>
         <dt class="only4">Die Kiste</dt><dd class="only4">Rechts durch den Spinner nach oben in die Holzkiste. Der Deckel springt auf und Volt, der Verstärker-Roboter, fährt heraus. Danach rollt die Kugel über die zweite Drahtrampe zurück zum oberen rechten Flipper. 5.000 Punkte, jede dritte Kiste Bonus-Multiplikator +1 und ein Solo. Hier sperrst du Kugeln, holst den Hurry-Up ab und im Multiball 15.000er-Jackpots.</dd>
         <dt class="only4">Bühne und Trommel</dt><dd class="only4">In der Mitte spielt die Band: Sängerin, Gitarrist und Schlagzeuger, die Scheinwerfer laufen im Takt. Die große Trommel vorne ist ein Ziel: 2.500 Punkte, beim Stagediving 20.000 pro Treffer. Beim Stagediving springt die Sängerin ins Publikum.</dd>
-        <dt class="only4">Volt auf Rollen</dt><dd class="only4">Volt fährt vor der Stimmungs-Anzeige hin und her. Jeder Treffer 3.000 Punkte, im Multiball 10.000er-Jackpots. Drei Treffer: Volt dreht auf und startet die Feuerzeug-Ballade. Ist eine Kugel in der Kiste, steckt Volt dort.</dd>
+        <dt class="only4">Volt auf Rollen</dt><dd class="only4">Volt fährt vor der Stimmungs-Anzeige hin und her. Jeder Treffer 3.000 Punkte, im Multiball 10.000er-Jackpots. Drei Treffer: Volt dreht auf und startet die Feuerzeug-Ballade. Nach jeder Ballade fährt Volt schneller und bringt 1.000 Punkte mehr. Ist eine Kugel in der Kiste, steckt Volt dort.</dd>
         <dt class="only4">Im Takt</dt><dd class="only4">Triff Boxen, Trommel oder Volt genau auf den Schlag der Musik: 1.000 Punkte, jeder weitere Treffer im Takt mehr (bis 5.000). Vier hintereinander: GROOVE, 10.000 extra. Die Scheinwerfer blinken im Takt.</dd>
         <dt class="only4">Fan-Wunsch</dt><dd class="only4">Ab und zu ruft das Publikum nach einem Ziel: Drahtrampe, Kiste, Trommel, Backstage, Volt oder Plattenteller. Triffst du es in 15 Sekunden: 15.000 Punkte.</dd>
         <dt class="only4">Plattenteller</dt><dd class="only4">Rechts über der Schleuder dreht sich eine Schallplatte und nimmt die Kugel mit. Punkte, solange sie kreist, und 2.000 für den Scratch.</dd>
@@ -2871,7 +2871,7 @@ const VOLT_Y = 400, VOLT_R = 11, TURN = { x: 272, y: 420, r: 18, w: 9, k: 5, g: 
 const LIGHTER_SPOTS = [[120, 300], [252, 470], [185, 218], [96, 300], [290, 336], [150, 520], [222, 520], [70, 424]];
 const WISH = { ramp: 'Drahtrampe', kiste: 'Kiste', drum: 'Trommel', saucer: 'Backstage', volt: 'Volt', turn: 'Plattenteller' };
 const B4 = { voltX: 185, voltDir: 1, spin: 0, hitT: 0, beatN: 0, prevE: 0, pulse: 0, diveT: -9, turnFx: 0, dim: 0 };
-function b4Reset() { Object.assign(S, { voltHits: 0, voltCool: 0, wish: null, wishNext: 0, mosh: null, moshCool: 0, ballad: null, encore: false, beatRun: 0, lastHype: 0 }); B4.voltX = 185; B4.voltDir = 1; B4.diveT = -9; }
+function b4Reset() { Object.assign(S, { voltHits: 0, voltCool: 0, wish: null, wishNext: 0, mosh: null, moshCool: 0, ballad: null, encore: false, beatRun: 0, lastHype: 0, voltLvl: 0 }); B4.voltX = 185; B4.voltDir = 1; B4.diveT = -9; }
 // Taktschlag: Abstand zum nächsten Schlag der laufenden Musik (ohne Musik: eigene Uhr im selben Tempo, die Lichter blinken mit)
 function beatErr() {
   const spb = 60 / BPM[musicStyle()];
@@ -2909,7 +2909,7 @@ function collideVolt(b) {
   S.voltCool = S.time + .4; S.voltHits = (S.voltHits || 0) + 1; B4.spin = 1;
   FX.sparks(B4.voltX, VOLT_Y, COL.coral, 28); FX.shake(.3); SFX.clang(); hype(3); fanHit('volt'); beatHit(B4.voltX, VOLT_Y - 8);
   if (S.multiball) { const j = S.wizard ? 20000 : 10000; add(j); stat('jackpots'); FX.moth(1); dmdFlash(1.2); say('VOLT-JACKPOT! ' + fmt(j * (S.wizard ? 3 : 1)), 2); voice('Jackpot!'); return; }
-  add(3000); bonus(1000); popup(B4.voltX, VOLT_Y - 18, '+' + fmt(3000 * (S.wizard ? 3 : 1)), true, 1.6);
+  const vp = 3000 + 1000 * (S.voltLvl || 0); add(vp); bonus(1000); popup(B4.voltX, VOLT_Y - 18, '+' + fmt(vp * (S.wizard ? 3 : 1)), true, 1.6);
   if (S.voltHits % 3 === 0 && !S.ballad && S.time > (S.balladCool || 0)) { say('VOLT DREHT AUF!', 1.6); later(1.2, startBallad); }
   else say('VOLT ' + ((S.voltHits - 1) % 3 + 1) + '/3', 1.2, true);
 }
@@ -2925,13 +2925,13 @@ function startMosh() {
 function startBallad() {
   if (!T4 || S.over || S.ballad || S.multiball || S.tilted) return;
   const spots = LIGHTER_SPOTS.slice().sort(() => Math.random() - .5).slice(0, 5);
-  S.ballad = { until: S.time + 20, got: 0, L: spots.map(([x, y]) => ({ x, y, on: true })) }; S.balladCool = S.time + 60;
+  S.ballad = { until: S.time + 20, got: 0, L: spots.map(([x, y]) => ({ x, y, on: true })) }; S.balladCool = S.time + 60; if ((S.voltLvl || 0) < 3) { S.voltLvl = (S.voltLvl || 0) + 1; later(2.6, () => say('VOLT STUFE ' + (S.voltLvl + 1) + ' · SCHNELLER, MEHR PUNKTE', 1.6, true)); }
   say('FEUERZEUG-BALLADE! SAMMLE DIE LICHTER', 2.4); voice('Feuerzeuge hoch!'); jingle([392, 494, 587, 784], 140);
 }
 function b4Step(h) {
   // Volt rollt vor der Stimmungs-Anzeige hin und her
   B4.spin = Math.max(0, B4.spin - h * 1.2);
-  if (!voltAway()) { B4.voltX += B4.voltDir * (S.multiball ? 40 : 26) * (B4.spin > 0 ? .2 : 1) * h; if (B4.voltX > 244) { B4.voltX = 244; B4.voltDir = -1; } else if (B4.voltX < 126) { B4.voltX = 126; B4.voltDir = 1; } }
+  if (!voltAway()) { B4.voltX += B4.voltDir * (S.multiball ? 40 : 26) * (1 + .3 * (S.voltLvl || 0)) * (B4.spin > 0 ? .2 : 1) * h; if (B4.voltX > 244) { B4.voltX = 244; B4.voltDir = -1; } else if (B4.voltX < 126) { B4.voltX = 126; B4.voltDir = 1; } }
   if (!S.launched || S.tilted) return;
   // Stimmung kühlt ab, wenn länger nichts passiert
   if (!S.stageMB && !S.multiball && S.hype > 0 && S.time - (S.lastHype || 0) > 5) S.hype = Math.max(0, S.hype - 1.5 * h);
@@ -2944,7 +2944,7 @@ function b4Step(h) {
   if (S.mosh) {
     if (S.time > S.mosh.until) { const p = S.mosh.pts; S.mosh = null; say('MOSHPIT VORBEI · ' + fmt(p), 1.6, true); }
     else for (const b of balls) if (!b.hold && !(b.ramp >= 0) && !b.fun && !b.wire && !b.z && ((b.x - PIT.x) / PIT.rx) ** 2 + ((b.y - PIT.y) / PIT.ry) ** 2 < 1 && S.time > (b.moshT || 0)) {
-      b.moshT = S.time + .25; b.vx += (Math.random() - .5) * 420; b.vy -= 140 + Math.random() * 200; b.vz = 2.4;
+      b.moshT = S.time + .25; b.vx = b.vx * .5 + (Math.random() - .5) * 420; b.vy = Math.min(b.vy, 0) * .5 - 180 - Math.random() * 200; b.vz = 2.4;
       add(750); S.mosh.pts += 750 * (S.wizard ? 3 : 1); popup(b.x, b.y - 8, '+750', false, 1.2); SFX.bumper(); hype(.5);
     }
   }
