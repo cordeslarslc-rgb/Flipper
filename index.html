@@ -825,6 +825,14 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
   .mh-start { width: 100%; height: 60px; }
   .mh-right { width: auto; align-self: stretch; }
 }
+
+.mh-logo { display: none; }
+@media (orientation: portrait) {
+  .mh-logo { display: block; width: min(64vw, 320px); height: auto; margin: -58px auto 2px; filter: drop-shadow(0 6px 14px rgba(0,0,0,.55)); pointer-events: none; user-select: none; }
+  .mh { gap: 12px; }
+  .mh-name { font-size: 2.2rem; }
+  .mh-start { height: 56px; margin-top: 12px; }
+}
 </style>
 </head>
 <body>
@@ -4690,6 +4698,7 @@ function mhHome() {
   const bpend = BATTLE && !BATTLE.running;
   return `<div class="mh"><div class="mh-left">`
     + ((LIVE_OK || IS_PORTAL) && !VIEW ? '<button class="bwchip" id="bWaitChip" hidden><i></i><span></span></button>' : '')
+    + `<img class="mh-logo" src="${mhImg()}logo-${MH_LANG}.webp" alt="${MH_LANG === 'en' ? 'Ball Lightning' : 'Kugelblitz'}" draggable="false">`
     + `<h2 class="mh-name" id="mhName"></h2><p class="mh-tag" id="mhTag"></p>`
     + (bpend ? `<p class="mh-bp">⚔ Battle gegen <b>${esc(BATTLE.oname)}</b> · ${esc(TBL_NAME[BATTLE.tbl])}</p>` : '')
     + `<div id="pickStats">${T4 && !premiumOk ? premiumCard() : ''}</div>`
