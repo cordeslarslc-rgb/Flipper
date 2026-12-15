@@ -600,7 +600,12 @@ html.booted .menu:not([hidden]) .menu-card, html.booted .acct:not([hidden]) .acc
 @media (max-width: 899px) and (orientation: portrait) {   /* Handy hochkant: Level und Events oben links statt unten über den Flippern */
   .pills { bottom: auto !important; top: calc(env(safe-area-inset-top, 0px) + 58px); left: 8px; transform: none; flex-direction: column; align-items: flex-start; gap: 3px; max-width: calc(100% - 16px); }
   .pill { font-size: .66rem; padding: 2px 9px; } .pill .meter { width: 30px; }
+  body:not(.nobox) .hud .stats { display: none !important; }   /* Punkte und Kugel stehen schon im Display */
+  #wbar #wFull, #wbar #wSnd { display: none !important; }   /* Ton im Menü, Vollbild über den Browser */
+  body:not(.nobox) .pills .pill:first-child, body:not(.nobox) #statusPill { display: none !important; }   /* Level und Ziel zeigt das Display */
+  body:not(.nobox) .pills { top: calc(env(safe-area-inset-top, 0px) + 10px); max-width: calc(100% - 100px); }
   .toast { top: calc(env(safe-area-inset-top, 0px) + 112px); }   /* Erfolgs-Meldung unter den Anzeigen */
+  body:not(.nobox) .toast { top: calc(env(safe-area-inset-top, 0px) + 44px); }   /* nicht über dem Display */
 }
 body:not(.nobox):not(.lowgfx) .hud .stats { display: none !important; }   /* Punkte, Kugel, Level stehen schon auf der Anzeigetafel des Automaten */
 body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: none !important; }
