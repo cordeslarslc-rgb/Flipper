@@ -1042,6 +1042,33 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
 /* Hauptmenü: Warte-Hinweis steht schon unter Battle, darf nichts verschieben */
 .mh .mh-left > .bwchip { display: none !important; }
 @media (max-width: 600px) { .pview .pv-card .tiles { grid-template-columns: repeat(3, 1fr); gap: 8px; } .pview .tile { padding: 10px; } .pview .tile b { font-size: 1.1rem; } .pview .tile span { font-size: .62rem; } }
+/* Bestenliste: Namen und Zeilen sauber formatiert */
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body #hsBody { transition: opacity .2s; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body #hsBody.hsload { opacity: .45; pointer-events: none; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .hs-head.hsban { transition: background .25s; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .tblpick button span { text-transform: none; letter-spacing: .01em; text-overflow: clip; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank .who { display: grid; grid-template-columns: minmax(0, max-content) auto 1fr; align-items: center; column-gap: 8px; row-gap: 2px; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank .who b { min-width: 0; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank .who em { justify-self: start; font-size: .66rem; padding: 2px 8px; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank .who small { grid-column: 1 / -1; font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank .pts { white-space: nowrap; text-align: right; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank li.click .pts::after { margin-left: 6px; font-size: .9em; opacity: .7; }
+@media (max-width: 600px) {
+  :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .tblpick button span { font-size: min(.74rem, 3.1vw); padding: 12px 2px 4px; }
+  :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .hs-head.hsban .pane-title { font-size: 1.45rem; }
+  :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .hs-head.hsban .subtabs { width: 100%; box-sizing: border-box; justify-content: space-between; }
+  :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .hs-head.hsban .subtabs button { padding: 6px 9px; font-size: .78rem; }
+  :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank li, :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank li.top1 { grid-template-columns: 34px 1fr auto; gap: 10px; padding: 10px 12px; }
+  :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank .pos, :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank li.top .pos, :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank li.top1 .pos { width: 32px; height: 32px; font-size: 1rem; }
+  :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank .who b, :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank li.top1 .who b { font-size: 1.05rem; }
+  :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank .who small { font-size: .72rem; }
+  :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank .pts { font-size: 1.08rem; }
+  :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank li.top1 .pts { font-size: 1.22rem; }
+  :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .rank li.top1 { padding: 12px; }
+}
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .hs-head.hsban { flex-direction: column; align-items: flex-start; justify-content: flex-end; flex-wrap: nowrap; }
+:is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .hs-head.hsban .pane-title { white-space: nowrap; }
+@media (max-width: 600px) { :is(.menu.m-home:not(.mh-tab-home), .menu.m-game) .menu-body .tblpick button span { font-size: min(.7rem, 2.85vw); letter-spacing: 0; padding: 12px 1px 4px; } }
 /* Schrift: kräftige Spiele-Schrift für Name, Knöpfe und Überschriften */
 .mh-name { font-family: "Lilita One", var(--display); font-weight: 400; letter-spacing: .01em; font-size: clamp(2.6rem, 4.4cqw, 5rem); line-height: 1.02; padding-bottom: .06em; background: linear-gradient(#ffffff 35%, #ffe7a0 70%, #ffbd47); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 3px 0 rgba(40,14,0,.9)) drop-shadow(0 8px 18px rgba(0,0,0,.65)); }
 .mh-tag { display: inline-block; margin-top: .5em; padding: .3em .8em .32em; font-size: clamp(1rem, 1.25cqw, 1.35rem); letter-spacing: .02em; border-radius: 10px; border-left: 4px solid #ffd84d; background: rgba(6,10,28,.58); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); text-shadow: 0 1px 2px rgba(0,0,0,.6); }
@@ -5564,7 +5591,7 @@ async function webLoadDay(force) {
 function rankList(rows, meId, empty) {
   if (!rows.length) return `<p class="empty">${empty}</p>`;
   const can = CLOUD.web && PROF.ok !== false;
-  return '<ol class="rank">' + rows.map((h, i) => `<li class="${i < 3 ? 'top top' + (i + 1) : ''}${meId && h.id === meId ? ' me' : ''}${h.fresh ? ' me' : ''}${can && /^[0-9a-f-]{36}$/.test(h.id || '') ? ' click" tabindex="0" role="button" data-pid="' + esc(h.id) + '" data-pn="' + esc(h.n) : ''}"><span class="pos">${i + 1}</span><span class="who"><b>${esc(h.n)}</b>${meId && h.id === meId ? '<em>du</em>' : ''}${h.lv || h.at || h.d ? `<small>${[h.lv ? 'Level ' + h.lv : '', whenTxt(h.at || h.d)].filter(Boolean).join(' · ')}</small>` : ''}</span><span class="pts">${h.ab ? '<span class="abx" title="Abgebrochen – nicht zu Ende gespielt">✕</span>' : ''}${fmt(h.s)}</span></li>`).join('') + '</ol>' + (rows.some(h => h.ab) ? '<p class="abnote"><span class="abx">✕</span>Spiel abgebrochen, nicht zu Ende gespielt</p>' : '');
+  return '<ol class="rank">' + rows.map((h, i) => `<li class="${i < 3 ? 'top top' + (i + 1) : ''}${meId && h.id === meId ? ' me' : ''}${h.fresh ? ' me' : ''}${can && /^[0-9a-f-]{36}$/.test(h.id || '') ? ' click" tabindex="0" role="button" data-pid="' + esc(h.id) + '" data-pn="' + esc(h.n) : ''}"><span class="pos">${i + 1}</span><span class="who"><b>${esc(h.n)}</b>${meId && h.id === meId ? '<em>du</em>' : ''}${h.lv || h.at || h.d ? `<small>${[h.lv ? 'Level ' + h.lv : '', whenTxt(h.at || h.d).replace(/ Uhr$/, '')].filter(Boolean).join(' · ')}</small>` : ''}</span><span class="pts">${h.ab ? '<span class="abx" title="Abgebrochen – nicht zu Ende gespielt">✕</span>' : ''}${fmt(h.s)}</span></li>`).join('') + '</ol>' + (rows.some(h => h.ab) ? '<p class="abnote"><span class="abx">✕</span>Spiel abgebrochen, nicht zu Ende gespielt</p>' : '');
 }
 function renderHs() {
   const pane = $('paneHs'); if (!pane) return;
@@ -5595,11 +5622,28 @@ function renderHs() {
   else body = rankList((here ? hiscores : otherDevice(hsTbl)).map(h => Object.assign({}, h, { lv: 0 })), null, 'Noch keine Spiele auf ' + esc(tName) + ' auf diesem Gerät.');
   let hsI = 'bilder/', hsL = 'de'; try { hsI = mhImg(); hsL = MH_LANG; } catch (e) {}
   const pick = `<div class="tblpick" role="group" aria-label="Tisch wählen">${BTABLES.map(t => `<button data-hst="${t}" class="tc-${t}" aria-pressed="${t === hsTbl}" style="--mi:url(${hsI}mini-${t}.webp)"><i></i><span>${TBL_NAME[t]}</span>${t === TABLE_ID ? '<small>aktiv</small>' : ''}</button>`).join('')}</div>`;
-  pane.innerHTML = `<div class="hs-head hsban" style="--hsimg:url(${hsI}tisch-${hsL}-${hsTbl}.webp?v=2)"><h2 class="pane-title">${titles[hsCur]}</h2>${views.length > 1 ? `<div class="subtabs inline" role="group" aria-label="Bestenliste wählen">${views.map(([k, l]) => `<button data-hsv="${k}" aria-pressed="${k === hsCur}">${l}</button>`).join('')}</div>` : ''}</div>
-    ${pick}<p class="pane-lead">${esc(tName)}${playerTag ? ' · du spielst als <b>' + esc(playerTag) + '</b>' : ' · Namen unter Mehr → Einstellungen festlegen'}</p>${body}<p class="note">${notes[hsCur]}</p>`;
-  pane.querySelectorAll('[data-hsv]').forEach(b => b.onclick = () => { hsView = b.dataset.hsv; if (hsView === 'today') { if (hsTbl === TABLE_ID) webLoadDay(true); else loadOther(hsTbl, 'day', true); } if (hsView === 'week') { if (hsTbl === TABLE_ID) webLoadWeek(true); else loadOther(hsTbl, 'week', true); } renderHs(); });
-  pane.querySelectorAll('[data-hst]').forEach(b => b.onclick = () => { hsTbl = b.dataset.hst; renderHs(); });
-  pane.querySelectorAll('[data-pid]').forEach(li => { li.onclick = () => profileOpen(li.dataset.pid, li.dataset.pn); li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); li.click(); } }; });
+  const lead = `${esc(tName)}${playerTag ? ' · du spielst als <b>' + esc(playerTag) + '</b>' : ' · Namen unter Mehr → Einstellungen festlegen'}`;
+  // Gerüst nur einmal bauen, danach nur Inhalte tauschen: kein Flackern, Scrollhöhe bleibt
+  const sk = views.map(v => v[0]).join(',');
+  if (pane.dataset.sk !== sk || !pane.querySelector('#hsBody')) {
+    pane.innerHTML = `<div class="hs-head hsban"><h2 class="pane-title"></h2>${views.length > 1 ? `<div class="subtabs inline" role="group" aria-label="Bestenliste wählen">${views.map(([k, l]) => `<button data-hsv="${k}" aria-pressed="false">${l}</button>`).join('')}</div>` : ''}</div>
+    ${pick}<p class="pane-lead"></p><div id="hsBody"></div><p class="note"></p>`;
+    pane.dataset.sk = sk; pane.dataset.img = ''; pane.dataset.lead = ''; pane.dataset.note = '';
+    pane.querySelectorAll('[data-hsv]').forEach(b => b.onclick = () => { if (hsView === b.dataset.hsv) return; hsView = b.dataset.hsv; if (hsView === 'today') { if (hsTbl === TABLE_ID) webLoadDay(true); else loadOther(hsTbl, 'day', true); } if (hsView === 'week') { if (hsTbl === TABLE_ID) webLoadWeek(true); else loadOther(hsTbl, 'week', true); } renderHs(); });
+    pane.querySelectorAll('[data-hst]').forEach(b => b.onclick = () => { if (hsTbl === b.dataset.hst) return; hsTbl = b.dataset.hst; renderHs(); });
+  }
+  const ttl = pane.querySelector('.hs-head .pane-title'); if (!ttl.textContent) ttl.textContent = 'Bestenliste';   // feste Überschrift: Banner bleibt gleich hoch, die Knöpfe zeigen die Ansicht
+  pane.querySelectorAll('[data-hsv]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hsv === hsCur));
+  pane.querySelectorAll('[data-hst]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hst === hsTbl));
+  const img = `${hsI}tisch-${hsL}-${hsTbl}.webp?v=2`, hd = pane.querySelector('.hs-head');
+  if (pane.dataset.img !== img) { pane.dataset.img = img; const im = new Image(); const set = () => { if (pane.dataset.img === img) hd.style.setProperty('--hsimg', `url(${img})`); }; im.onload = set; im.src = img; if (im.complete) set(); }
+  if (pane.dataset.lead !== lead) { pane.dataset.lead = lead; pane.querySelector('.pane-lead').innerHTML = lead; }
+  if (pane.dataset.note !== notes[hsCur]) { pane.dataset.note = notes[hsCur]; pane.querySelector('.note').textContent = notes[hsCur]; }
+  const hb = pane.querySelector('#hsBody'), loading = body.includes('>Lädt …<');
+  if (loading && hb.querySelector('.rank')) hb.classList.add('hsload');   // alte Liste bleibt gedimmt stehen, bis die neue da ist
+  else if (hb.dataset.h !== body) { hb.dataset.h = body; hb.innerHTML = body; hb.classList.remove('hsload');
+    hb.querySelectorAll('[data-pid]').forEach(li => { li.onclick = () => profileOpen(li.dataset.pid, li.dataset.pn); li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); li.click(); } }; }); }
+  else hb.classList.remove('hsload');
 }
 
 // ---------- Spielerprofile (Supabase-Tabelle "profiles", nur Web-Version) ----------
