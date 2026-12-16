@@ -3078,6 +3078,7 @@ function newGame() {
   keepAwake(true);
   try { if (!localStorage.getItem('kb-intro') && window.kbHelp) { localStorage.setItem('kb-intro', '1'); setTimeout(() => window.kbHelp(true), 450); } } catch (e) {}
   if (S.credits > 0) S.credits--;
+  if (firstUsed) firstDone();   // neues Spiel nach dem allerersten: ab jetzt normaler Kugel-Schutz
   Object.assign(S, { score: 0, ballNo: 1, mult: 1, over: false, level: 0, round: 1, prog: { ramps: 0, mb: 0, bumps: 0, lanes: 0, falter: 0, catch: 0 },
     lockLit: false, locks: 0, kickback: true, kickR: true, falter: [0, 0, 0, 0, 0, 0], falterDone: 0, extraLit: false, extraBalls: 0,
     superLit: false, mode: null, modesDone: [0, 0, 0, 0], combo: { n: 0, t: -9 }, endBonus: 0, multiball: false, wizard: false, saveUntil: 0, hurry: null, hurryCount: 0, depth: 0, diveStage: 0, krakenMB: false, planets: [0, 0, 0, 0, 0, 0, 0, 0], pcount: [], novaMB: false, hype: 0, stageMB: false, kisteN: 0, dives: 0,
@@ -4531,7 +4532,7 @@ function step(h) {
     // auch wenn ständig geflippert wird: nach 10 s ohne Bewegung hilft die Ballsuche
     if (!b.still || Math.hypot(b.x - b.still.x, b.y - b.still.y) > 4 || inLane(b) || b.hold || b.ramp >= 0) b.still = { x: b.x, y: b.y, t: S.time };
     else if (S.time - b.still.t > (flips.some(f => f.held) ? 10 : 5)) { b.vy = -520; b.vx = (b.x < 185 ? 1 : -1) * 160; b.still = null; say('Ballsuche', 1.2, true); FX.shake(.3); thump(120, 50, .2, .4); }
-    if (!S.launched && b.y < 300 && b.x > 300) { S.launched = true; if (!S.saveGiven) { S.saveGiven = true; S.saveUntil = Math.max(S.saveUntil, S.time + 7); } S.skillUntil = S.time + 4; }
+    if (!S.launched && b.y < 300 && b.x > 300) { S.launched = true; if (!S.saveGiven) { S.saveGiven = true; S.saveUntil = Math.max(S.saveUntil, S.time + (FIRST_EVER && !BATTLE ? 30 : 7)); if (FIRST_EVER && !firstUsed) { firstUsed = true; try { localStorage.setItem('kb-g1', '1'); } catch (e) {} } } S.skillUntil = S.time + 4; }
   }
   balls = balls.filter(b => !b.locked);
   for (let i = 0; i < balls.length; i++) for (let j = i + 1; j < balls.length; j++)
@@ -4590,7 +4591,12 @@ function quitGame() {
   try { keepAwake(false); } catch (e) {}
   overView = false; openMenu('home');
 }
+// Allererstes Spiel auf diesem Gerät: jede Kugel bekommt 30 s Kugel-Schutz statt 7 s (nur dieses eine Spiel)
+let FIRST_EVER = false, firstUsed = false;
+try { FIRST_EVER = !localStorage.getItem('kb-g1') && !localStorage.getItem('kb-intro') && !Object.keys(localStorage).some(k => /-hs$/.test(k)); } catch (e) {}
+function firstDone() { if (!FIRST_EVER) return; FIRST_EVER = false; try { localStorage.setItem('kb-g1', '1'); } catch (e) {} }
 function gameOver() {
+  firstDone();
   const prevBest = Math.max(LIFE.best || 0, hiscores[0]?.s || 0);
   S.over = true; balls = [mkBall()]; TIMERS = [];
   S.over = false; try { finishGame(); } catch (e) { console.warn(e); } S.over = true;
