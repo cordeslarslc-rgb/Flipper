@@ -861,7 +861,7 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
   .mh-inbox { min-height: 0; padding: 8px 6px; border-radius: 16px; font-size: .85rem; gap: 6px; } .mh-inbox svg { width: 2.1em; height: 2.1em; }
 }
 @media (orientation: portrait) and (max-height: 760px) {
-  .mh-st { --ph: min(77.5vw, max(34vw, calc(100cqh - 470px))); } .mh { --ph: min(77.5vw, max(34vw, calc(100cqh - 470px))); gap: 7px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .mh-st { --ph: min(77.5vw, max(34vw, calc(100cqh - 485px))); } .mh { --ph: min(77.5vw, max(34vw, calc(100cqh - 485px))); gap: 7px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
   .mh-left .mh-tag { display: none; }
   .mh-logo { width: min(42vw, 230px); margin-top: -38px; }
   .mh-name { font-size: 1.75rem; }
@@ -1271,6 +1271,60 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
   .mh-logo { width: min(62vw, 320px); margin-top: -56px; }
   .menu.m-home .tabs button { font-size: .66rem; letter-spacing: .04em; }
 }
+/* Handy-Menü: Bilanz am Postfach, Rekord im Start-Knopf, Punkte unter der Tischauswahl, Menüleiste unten */
+.onl-n:empty::before { content: '…'; }
+.mh-onl .onl-n:empty { display: none; }
+.menu.m-home .mh-onl:not([hidden]) { z-index: 4; top: calc(var(--mhbar) / 2 + env(safe-area-inset-top, 0px) + var(--mhx, 0px)); }
+.mh-inbox { position: relative; }
+.mh-ibl { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+.mh-ibs { font-family: var(--ui); font-weight: 700; font-size: .74em; letter-spacing: .01em; text-transform: none; color: #cfe6ff; white-space: nowrap; }
+.mh-ibs:empty { display: none; }
+.mh-ibs b { font-weight: 800; color: #fff; } .mh-ibs b.w { color: #7dffa8; } .mh-ibs b.l { color: #ff9a9a; }
+.mh-ibn { position: absolute; top: -7px; right: -7px; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; display: grid; place-items: center; font: 800 .78rem/1 var(--ui); font-style: normal; letter-spacing: 0; color: #fff; background: linear-gradient(#ff5a5a, #d91c2c); border: 2px solid #0b1430; box-shadow: 0 0 12px rgba(255,60,60,.7); animation: ibpop .5s cubic-bezier(.2,1.8,.4,1); }
+.mh-ibn[hidden] { display: none; }
+@keyframes ibpop { from { transform: scale(0); } }
+.mh-stl { display: flex; flex-direction: column; align-items: center; line-height: 1.05; }
+.mh-rec { font-family: var(--ui); font-weight: 800; font-size: .62em; letter-spacing: .02em; text-transform: none; text-shadow: none; color: #0e4a5a; margin-top: 2px; }
+.mh-rec[hidden] { display: none; }
+.mh-dots { display: none; }
+@media (orientation: portrait) {
+  .menu.m-home { --sat: calc(env(safe-area-inset-top, 0px) + var(--mhx, 0px)); --sab: env(safe-area-inset-bottom, 0px); --mhbar: 58px; }
+  /* Menüleiste unten, Daumen-erreichbar; Tischbild beginnt direkt unter der Statusleiste */
+  .menu.m-home .menu-card { padding: var(--sat) 0 0 !important; }
+  .menu.m-home .menu-head { order: 2; height: calc(var(--mhbar) + var(--sab)) !important; padding: 0 max(6px, env(safe-area-inset-right, 0px)) var(--sab) max(6px, env(safe-area-inset-left, 0px)) !important; background: linear-gradient(rgba(10,14,36,.94), rgba(5,8,22,.98)) !important; border-top: 1px solid rgba(140,170,255,.18); box-shadow: 0 -10px 30px rgba(0,0,0,.45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .menu.m-home .menu-body { order: 1; }
+  .menu.m-home .tabs { gap: 4px; }
+  .menu.m-home .tabs button { min-height: 50px; border-radius: 14px; }
+  .menu.m-home .tabs button { position: relative; overflow: visible; }
+  .menu.m-home .tabs button[aria-selected="true"] { background: radial-gradient(70% 80% at 50% 0%, rgba(255,216,77,.2), transparent 75%) !important; box-shadow: none; color: #ffd84d; }
+  .menu.m-home .tabs button[aria-selected="true"]::before { content: ''; position: absolute; top: -4px; left: 32%; right: 32%; height: 3px; border-radius: 0 0 4px 4px; background: #ffd84d; box-shadow: 0 0 10px rgba(255,216,77,.8); }
+  .menu.m-home .mh-bg { top: 0; bottom: calc(var(--mhbar) + var(--sab)); }
+  .menu.m-home .mh-st { top: var(--sat); --ph: min(77.5vw, max(46vw, calc(100cqh - var(--sat) - 485px))); }
+  .menu.m-home .mh { --ph: min(77.5vw, max(46vw, calc(100cqh - 485px))); gap: 12px; padding-bottom: 14px; }
+  .menu.m-home .mh .mh-stw { margin-top: 12px; }
+  .menu.m-home .mh-onl:not([hidden]) { position: absolute; top: calc(var(--sat) + 10px); right: max(10px, env(safe-area-inset-right, 0px)); padding: 7px; background: rgba(4,8,24,.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .menu.m-home .mh-onl:not([hidden]):has(.onl-n:not(:empty)) { padding: 5px 10px 5px 8px; }
+  .menu.m-home:not(.mh-tab-home) .mh-onl { display: none !important; }
+  /* Logo kleiner, damit der Automat mehr Platz hat */
+  .mh-logo { width: min(48vw, 240px); margin-top: -44px; }
+  .mh-start { height: 58px; }
+  .mh-rec { font-size: .66em; }
+  .mh-inbox { gap: 5px; }
+  .mh-ibl { align-items: center; }
+  .mh-ibs { font-size: .76rem; }
+  .mh .mh-dots { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
+  .mh-dots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(170,190,255,.28); transition: width .25s, background .25s; }
+  .mh-dots i.v { background: rgba(200,215,255,.7); }
+  .mh-dots i.on { width: 16px; background: #ffd84d; box-shadow: 0 0 8px rgba(255,216,77,.6); }
+}
+@media (orientation: portrait) and (max-height: 760px) {
+  .menu.m-home .mh-st { --ph: min(77.5vw, max(34vw, calc(100cqh - var(--sat) - 412px))); }
+  .menu.m-home .mh { --ph: min(77.5vw, max(34vw, calc(100cqh - 412px))); gap: 9px; padding-bottom: 10px; }
+  .menu.m-home .mh .mh-stw { margin-top: 10px; }
+  .mh-logo { width: min(40vw, 200px); margin-top: -34px; }
+  .mh-start { height: 52px; }
+  .mh .mh-dots { margin-top: 6px; }
+}
 </style>
 </head>
 <body>
@@ -1384,7 +1438,7 @@ addEventListener('resize', function () { window.__fixH(); }); document.addEventL
           <button role="tab" data-tab="profile" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0z"/></svg><span>Profil</span></button>
           <button role="tab" data-tab="more" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg><span>Mehr</span></button>
         </nav>
-        <div class="mh-onl" id="mhOnl" hidden><i></i><span><b class="onl-n">…</b> online</span></div>
+        <div class="mh-onl" id="mhOnl" hidden><i></i><span><b class="onl-n"></b> online</span></div>
       </header>
       <div class="menu-body" id="menuBody">
         <div class="subtabs" id="subTabs" role="group" hidden></div>
@@ -4627,7 +4681,7 @@ function onlineCount() { if (PRES.ok && PRES.map.size) { const now = performance
 // Spieler online über die Datenbank: zählt Website und CrazyGames gemeinsam
 const IS_PORTAL = typeof PORTAL !== 'undefined' && PORTAL;
 const HERE2 = { n: 0, ok: false };
-function portalOnl() { document.querySelectorAll('.onl-n').forEach(e => { const t = HERE2.ok ? String(Math.max(1, HERE2.n)) : '…'; if (e.textContent !== t) e.textContent = t; }); }
+function portalOnl() { document.querySelectorAll('.onl-n').forEach(e => { const t = HERE2.ok ? String(Math.max(1, HERE2.n)) : ''; if (e.textContent !== t) e.textContent = t; }); }
 function herePing(on) {
   if (!ONLINE.url || !(LIVE_OK || IS_PORTAL) || VIEW) return;
   rpc('here_ping', { p_dev: HERE.id, p_on: on }, !on).then(n => { if (typeof n === 'number') { HERE2.n = n; HERE2.ok = true; onlineUi(); } }).catch(() => {});
@@ -4642,7 +4696,7 @@ if (ONLINE.url && (LIVE_OK || IS_PORTAL) && !VIEW) {
 function onlineUi() {
   if (IS_PORTAL || HERE2.ok) return portalOnl();
   const ready = PRES.ok || (HERE.t0 && performance.now() - HERE.t0 > 2500), n = onlineCount();
-  document.querySelectorAll('.onl-n').forEach(e => { e.textContent = ready ? n : '…'; }); }
+  document.querySelectorAll('.onl-n').forEach(e => { const t = ready ? String(n) : ''; if (e.textContent !== t) e.textContent = t; }); }
 function liveLobbyMsg(ev, p) {
   if (ev === 'here' && typeof p.i === 'string' && p.i !== HERE.id && p.i.length < 20) { HERE.seen.set(p.i, performance.now()); if (p.a) setTimeout(() => { if (performance.now() - HERE.last > 1500) hereSend(false); }, 200 + Math.random() * 1300); onlineUi(); return; }
   if (ev === 'bye' && typeof p.i === 'string') { HERE.seen.delete(p.i); onlineUi(); return; }
@@ -5124,13 +5178,14 @@ const MH_INFO = {
 };
 function mhOn() { return $('menu').classList.contains('m-home'); }
 let mhStw = null;
-function mhStrip() { if (!mhStw) { const sp = $('mhStrip'); mhStw = document.createElement('div'); mhStw.className = 'mh-stw'; mhStw.innerHTML = '<span class="mh-sttl">Tischauswahl</span>'; sp.parentNode.insertBefore(mhStw, sp); mhStw.appendChild(sp); } return mhStw.querySelector('.mh-strip'); }
+function mhStrip() { if (!mhStw) { const sp = $('mhStrip'); mhStw = document.createElement('div'); mhStw.className = 'mh-stw'; mhStw.innerHTML = '<span class="mh-sttl">Tischauswahl</span>'; sp.parentNode.insertBefore(mhStw, sp); mhStw.appendChild(sp); const d = document.createElement('div'); d.className = 'mh-dots'; d.setAttribute('aria-hidden', 'true'); mhStw.appendChild(d); let raf = 0; sp.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; mhDots(); }); }, { passive: true }); addEventListener('resize', mhDots); } return mhStw.querySelector('.mh-strip'); }
+function mhDots() { if (!mhStw) return; const sp = mhStw.querySelector('.mh-strip'), dw = mhStw.querySelector('.mh-dots'), T = sp.querySelectorAll('.mh-tile'); if (!dw) return; if (dw.children.length !== T.length) dw.innerHTML = '<i></i>'.repeat(T.length); const D = dw.children; if (!sp.clientWidth) return; const a = sp.scrollLeft, b = a + sp.clientWidth; T.forEach((t, i) => { const d = D[i]; if (!d) return; const m = t.offsetLeft + t.offsetWidth / 2; d.classList.toggle('v', m >= a && m <= b); d.classList.toggle('on', t.classList.contains('on')); }); }
 function mhMode(tab) {
   const m = $('menu'), on = !VIEW && menuState() === 'start';
   m.classList.toggle('m-game', !VIEW && menuState() !== 'start'); if (!VIEW && menuState() !== 'start') m.style.setProperty('--pzimg', 'url(' + mhImg() + 'tisch-' + MH_LANG + '-' + TABLE_ID + '.webp?v=2)');
   m.classList.toggle('m-home', on); m.classList.toggle('mh-tab-home', on && tab === 'home');
   if (!on) return;
-  const o = $('mhOnl'); o.hidden = !(LIVE_OK || IS_PORTAL); if (!o.hidden) onlineUi();
+  const o = $('mhOnl'); if (o.parentNode.tagName === 'HEADER') o.parentNode.parentNode.insertBefore(o, o.parentNode); o.hidden = !(LIVE_OK || IS_PORTAL); if (!o.hidden) onlineUi();
   const sp = mhStrip();
   if (!sp.firstChild) {
     sp.innerHTML = MH_ORDER.map(id => id === 'dino' ? `<button class="mh-tile soon" disabled style="background-image:url(${mhImg()}mini-dino.webp)" aria-label="Neuer Tisch, bald verfügbar"><em>Bald</em><b>Neuer Tisch</b></button>`
@@ -5143,7 +5198,7 @@ function mhMode(tab) {
 let mhBgUrl = '';
 function mhApply(id) {
   const sp = mhStrip(), slot = document.querySelector('#paneHome .mh'); if (slot && mhStw.parentNode !== slot) slot.appendChild(mhStw);
-  sp.querySelectorAll('[data-pick]').forEach(b => { const on = b.dataset.pick === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); if (on && sp.scrollWidth > sp.clientWidth + 2) { const x = b.offsetLeft - (sp.clientWidth - b.offsetWidth) / 2; if (Math.abs(sp.scrollLeft - x) > 4) sp.scrollTo({ left: x, behavior: 'smooth' }); } });
+  sp.querySelectorAll('[data-pick]').forEach(b => { const on = b.dataset.pick === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); if (on && sp.scrollWidth > sp.clientWidth + 2) { const x = b.offsetLeft - (sp.clientWidth - b.offsetWidth) / 2; if (Math.abs(sp.scrollLeft - x) > 4) sp.scrollTo({ left: x, behavior: 'smooth' }); } }); mhDots();
   const url = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=2';
   if (url !== mhBgUrl) {
     mhBgUrl = url;
@@ -5155,6 +5210,7 @@ function mhApply(id) {
   set('mhName', TBL_NAME[id] || id); set('mhTag', MH_INFO[id] || '');
   const b = $('mhStart'); if (b) b.hidden = id === TABLE_ID && !premiumOk && !(BATTLE && !BATTLE.running);
   const ps = $('pickStats'); if (ps) ps.hidden = id !== TABLE_ID;
+  const r = $('mhRec'); if (r) { const best = Math.max(0, ...otherDevice(id).map(x => x.s)), bp = BATTLE && !BATTLE.running; r.hidden = !best || bp; if (best) set('mhRec', 'Dein Rekord: ' + fmt(best)); }
 }
 function mhHome() {
   const bpend = BATTLE && !BATTLE.running;
@@ -5164,19 +5220,35 @@ function mhHome() {
     + `<h2 class="mh-name" id="mhName"></h2><p class="mh-tag" id="mhTag"></p>`
     + (bpend ? `<p class="mh-bp">⚔ Battle gegen <b>${esc(BATTLE.oname)}</b> · ${esc(TBL_NAME[BATTLE.tbl])}</p>` : '')
     + `<div id="pickStats">${T4 && !premiumOk ? premiumCard() : ''}</div>`
-    + `<button class="mh-start" id="mhStart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>${bpend ? 'Battle starten' : 'Spiel starten'}</span></button>`
+    + `<button class="mh-start" id="mhStart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span class="mh-stl"><span>${bpend ? 'Battle starten' : 'Spiel starten'}</span><small class="mh-rec" id="mhRec" hidden></small></span></button>`
     + `</div>` + (ACC_OK && !VIEW ? `<div class="mh-right"><div class="mh-bt"><div class="mh-bth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4 14h6.5L9.5 22 20 9.5h-6.6z"/></svg><span>Battle · 1 gegen 1</span></div><button class="mh-bq" id="mhQueue">Gegner suchen</button><div class="mh-bs" id="mhBs" role="status" hidden><span class="mh-ring" aria-hidden="true"></span><div class="mh-bst"><b>Suche Gegner …</b><small id="mhBsT">0:00</small></div><button class="mh-bx" id="mhBx" aria-label="Suche abbrechen" title="Suche abbrechen">✕</button></div><p class="mh-bc" id="mhBc" hidden></p></div>`
-      + `<button class="mh-inbox" id="mhInbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>Battle-Postfach</span></button></div>`
+      + `<button class="mh-inbox" id="mhInbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span class="mh-ibl"><span>Battle-Postfach</span><small class="mh-ibs" id="mhIbs"></small></span><em class="mh-ibn" id="mhIbn" hidden></em></button></div>`
       + `<div class="mh-dlg" id="mhDlg" hidden><div class="mh-dlgc" role="dialog" aria-modal="true"><button class="mh-x" id="mhDlgX" aria-label="Schließen">✕</button><div id="battleBox"></div></div></div>` : '')
     + `</div>`;
 }
 let mhLastFound = null;
 function mhDlg(open) { const d = $('mhDlg'); if (d) d.hidden = !open; }
+// Postfach-Kachel: Bilanz (Siege/Niederlagen) und rotes Abzeichen für neue Ergebnisse
+const ibDone = it => !!(it.left || it.oleft || ((it.me || []).length === 3 && (it.opp || []).length === 3));
+function ibSeen() { try { const v = JSON.parse(localStorage.getItem('kb-inbox-seen') || 'null'); return Array.isArray(v) ? v : null; } catch (e) { return null; } }
+function ibSave(a) { try { localStorage.setItem('kb-inbox-seen', JSON.stringify(a.slice(-80))); } catch (e) {} }
+function mhIbApply() {
+  const s = $('mhIbs'), n = $('mhIbn'); if (!s || !n) return;
+  const B = BINBOX; if (!B || B.err) { if (!B) return; s.textContent = ''; n.hidden = true; return; }
+  const st = B.stats || {}, w = st.won | 0, l = st.lost | 0, o = st.open | 0, done = (B.items || []).filter(ibDone).map(it => String(it.id));
+  let seen = ibSeen(); if (!seen) { seen = done; ibSave(seen); }
+  const nw = done.filter(id => !seen.includes(id)).length;
+  const h = w || l ? `<b class="w">${w}</b> ${w === 1 ? 'Sieg' : 'Siege'} · <b class="l">${l}</b> ${l === 1 ? 'Niederlage' : 'Niederlagen'}` : o ? `<b>${o}</b> offen` : 'Noch keine Battles';
+  if (s._h !== h) { s._h = h; s.innerHTML = h; }
+  n.hidden = !nw; n.textContent = nw > 9 ? '9+' : String(nw);
+  const b = $('mhInbox'); if (b) b.setAttribute('aria-label', 'Battle-Postfach' + (nw ? ', ' + nw + ' neu' : ''));
+}
+function mhIbSeen() { const B = BINBOX; if (!B || B.err) return; const seen = ibSeen() || []; (B.items || []).filter(ibDone).forEach(it => { if (!seen.includes(String(it.id))) seen.push(String(it.id)); }); ibSave(seen); mhIbApply(); }
 function mhWire() {
   const on = (id, fn) => { const b = $(id); if (b) b.onclick = fn; };
   on('mhQueue', e => { e.currentTarget.blur(); if (BQ.found) mhDlg(true); else if (!BQ.on) battleQueueStart(); });
   on('mhBx', e => { e.currentTarget.blur(); battleQueueStop(); });
-  on('mhInbox', e => { e.currentTarget.blur(); mhDlg(true); });
+  on('mhInbox', e => { e.currentTarget.blur(); mhDlg(true); mhIbSeen(); });
   on('mhDlgX', () => mhDlg(false));
   const d = $('mhDlg'); if (d) d.onclick = e => { if (e.target === d) mhDlg(false); };
   mhQueueLbl(); loadBstats();
@@ -5494,6 +5566,7 @@ function renderBattle(fromLoad) {
     h += `<div class="tiles bstats">${tile('Gewonnen', fmt(st.won || 0))}${tile('Verloren', fmt(st.lost || 0))}${tile('Unentschieden', fmt(st.draw || 0))}${tile('Offen', fmt(st.open || 0))}</div>`;
     h += (B.items || []).length ? `<h3 class="sub">${B.items.length === 1 ? 'Das letzte Battle' : 'Die letzten ' + B.items.length}</h3><ul class="blist">${B.items.map(battleRow).join('')}</ul>` : '<p class="hint" style="text-align:left">Noch keine Battles. Tippe auf „Gegner suchen“.</p>';
   }
+  mhIbApply(); if ($('mhDlg') && !$('mhDlg').hidden && B && !B.err) mhIbSeen();
   if (el._h === h && el.firstChild) { renderBattleSearch(); if (!fromLoad) { loadInbox(!B); loadBstats(); } return; }
   el._h = h; el.innerHTML = h;
   const on = (id, fn) => { const b = $(id); if (b) b.onclick = fn; };
