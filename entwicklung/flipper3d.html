@@ -9121,7 +9121,7 @@ function buildWild() {
 }
 // ---------- Goldrausch: Sheriffstern über dem Tisch ----------
 function buildStar() {
-  const grp = new THREE.Group(), home = V(185, 48, 3.3); grp.position.copy(home); table.add(grp);
+  const grp = new THREE.Group(), home = V(185, 48, 5.4); grp.position.copy(home); table.add(grp);   // hoch genug über Minenbahn und Express-Gleis
   const sh = new THREE.Shape();
   for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2 + Math.PI / 2, r = k % 2 ? .45 : 1.0; const x = Math.cos(a) * r, y = Math.sin(a) * r; k ? sh.lineTo(x, y) : sh.moveTo(x, y); }
   sh.closePath();
