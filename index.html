@@ -5013,7 +5013,7 @@ function mhHome() {
   const bpend = BATTLE && !BATTLE.running;
   return `<div class="mh"><div class="mh-left">`
     + ((LIVE_OK || IS_PORTAL) && !VIEW ? '<button class="bwchip" id="bWaitChip" hidden><i></i><span></span></button>' : '')
-    + `<img class="mh-logo" src="${mhImg()}logo-${MH_LANG}.webp?v=2" alt="${MH_LANG === 'en' ? 'Ball Lightning' : 'Kugelblitz'}" draggable="false">`
+    + `<img class="mh-logo" src="${mhImg()}logo-${MH_LANG}.webp?v=3" alt="${MH_LANG === 'en' ? 'Ball Lightning' : 'Kugelblitz'}" draggable="false">`
     + `<h2 class="mh-name" id="mhName"></h2><p class="mh-tag" id="mhTag"></p>`
     + (bpend ? `<p class="mh-bp">⚔ Battle gegen <b>${esc(BATTLE.oname)}</b> · ${esc(TBL_NAME[BATTLE.tbl])}</p>` : '')
     + `<div id="pickStats">${T4 && !premiumOk ? premiumCard() : ''}</div>`
