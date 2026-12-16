@@ -1324,6 +1324,41 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
   .menu.m-home .mh-onl span:has(.onl-n:empty) { display: none; }
 }
 .mh-onl span:has(.onl-n:empty) { display: none; }
+/* Tagesaufgabe, Spieler-Plakette, Abstand zum nächsten Platz */
+.mh-up { display: block; font-weight: 700; opacity: .8; }
+.mh-up:empty { display: none; }
+.mh-day { display: flex; align-items: center; gap: 10px; box-sizing: border-box; width: max(200px, 26cqw); margin-top: 10px; padding: 7px 12px 7px 8px; border-radius: 14px; background: linear-gradient(90deg, rgba(255,216,77,.16), rgba(8,12,34,.72) 45%); border: 1px solid rgba(255,216,77,.38); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; font-family: var(--ui); text-align: left; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+.mh-day:empty { display: none; }
+.md-ic { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: #3a2400; background: radial-gradient(circle at 35% 30%, #fff2b0, #ffd84d 55%, #e6a316); box-shadow: 0 0 10px rgba(255,200,60,.55); font-weight: 900; }
+.md-ic svg { width: 20px; height: 20px; fill: currentColor; }
+.md-t { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.15; }
+.md-t small { font-size: .66rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #ffd84d; }
+.md-t b { font-size: .9rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.md-r { flex: none; font-family: "Lilita One", var(--display); font-size: .95rem; color: #ffe27a; letter-spacing: .02em; }
+.mh-day.done { background: linear-gradient(90deg, rgba(62,230,107,.18), rgba(8,12,34,.72) 45%); border-color: rgba(62,230,107,.45); }
+.mh-day.done .md-ic { color: #053a17; background: radial-gradient(circle at 35% 30%, #c8ffd8, #3ee66b 60%, #1fa64a); box-shadow: 0 0 10px rgba(62,230,107,.55); }
+.mh-day.done .md-t small, .mh-day.done .md-r { color: #8dffb0; }
+.mh-me { display: none; }
+.menu.m-home .mh-me:not([hidden]) { display: flex; position: absolute; z-index: 4; left: max(18px, env(safe-area-inset-left, 0px)); top: calc(var(--mhbar) / 2 + env(safe-area-inset-top, 0px) + var(--mhx, 0px)); transform: translateY(-50%); align-items: center; gap: 8px; min-height: 0; padding: 4px 12px 4px 4px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: #fff; font: 700 .9rem/1 var(--ui); letter-spacing: 0; text-transform: none; cursor: pointer; max-width: 40vw; }
+.mh-me .av { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 400 1rem/1 "Lilita One", var(--display); color: #2a1600; background: radial-gradient(circle at 35% 30%, #fff2b0, #ffd84d 55%, #e6a316); }
+.mh-me b { font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.mh-me em { flex: none; font-style: normal; font-weight: 800; color: #ffb35c; }
+.mh-me:hover { background: rgba(255,255,255,.12); }
+@media (orientation: portrait) {
+  .menu.m-home .mh-me:not([hidden]) { top: calc(var(--sat) + 10px); left: max(10px, env(safe-area-inset-left, 0px)); transform: none; padding: 3px 10px 3px 3px; font-size: .82rem; background: rgba(4,8,24,.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); max-width: 52vw; }
+  .mh-me .av { width: 24px; height: 24px; font-size: .9rem; }
+  .menu.m-home:not(.mh-tab-home) .mh-me { display: none !important; }
+  .mh-day { width: 100%; margin-top: 10px; }
+  .menu.m-home.mh-tab-home .mh-st { --ph: min(77.5vw, max(40vw, calc(100cqh - var(--sat) - 537px))); }
+  .menu.m-home.mh-tab-home .mh { --ph: min(77.5vw, max(40vw, calc(100cqh - 537px))); }
+}
+@media (orientation: portrait) and (max-height: 760px) {
+  .menu.m-home.mh-tab-home .mh-st { --ph: min(77.5vw, max(30vw, calc(100cqh - var(--sat) - 456px))); }
+  .menu.m-home.mh-tab-home .mh { --ph: min(77.5vw, max(30vw, calc(100cqh - 456px))); }
+  .mh-day { margin-top: 8px; padding: 5px 10px 5px 6px; } .md-ic { width: 26px; height: 26px; } .md-t b { font-size: .84rem; }
+}
+@media (orientation: landscape) { .mh-day { width: 320px; } .mh-start { height: auto; min-height: 64px; padding-top: 8px; padding-bottom: 8px; } }
+@media (orientation: landscape) and (max-height: 560px) { .mh-day { display: none; } }
 /* Statusleiste (iPhone): ruhige dunkle Fläche statt weichgezeichnetem Bild; Battle-Karte ohne Zähler mittig */
 .mh-bt.bc0 .mh-bc { display: none; }
 .mh-bt.bc0 { justify-content: center; }
@@ -5213,32 +5248,49 @@ function mhStrip() { if (!mhStw) { const sp = $('mhStrip'); mhStw = document.cre
 // Rekord und heutiger Platz in der Tagesbestenliste für den gewählten Tisch
 const MH_RANK = {}; let mhCur = '';
 function mhRank(id) {
-  const hall = HALL_OF[id], key = id + '|' + CLOUD.uid, c = MH_RANK[key], now = Date.now();
+  const hall = HALL_OF[id], loc = Math.max(0, ...otherDevice(id).map(x => x.s)), key = id + '|' + CLOUD.uid + '|' + loc, c = MH_RANK[key], now = Date.now();
   if (!hall || !CLOUD.web || !CLOUD.uid) return null;
   if (!c || (!c.busy && now - c.t > 60000)) {
-    const o = MH_RANK[key] = { t: now, busy: true, r: c ? c.r : null, up: c ? c.up : 0 };
-    const B = ONLINE.url + '/rest/v1/bestenliste?tbl=eq.' + hall;
-    fetch(B + '&select=s&player=eq.' + encodeURIComponent(CLOUD.uid) + '&order=s.desc&limit=1', { headers: webHeaders() }).then(r => r.ok ? r.json() : null).then(async rows => {
-      const me = Array.isArray(rows) && rows[0] ? Math.floor(+rows[0].s || 0) : 0; if (!me) { o.r = null; return; }
-      const r = await fetch(B + '&select=player&s=gt.' + me, { headers: webHeaders({ Prefer: 'count=exact', Range: '0-0' }) });
-      const m = /\/(\d+)/.exec(r.headers.get('content-range') || ''); if (r.ok && m) o.r = +m[1] + 1;
-    }).catch(() => {}).finally(() => { o.busy = false; if (mhCur === id) mhRecApply(id); });
+    const o = MH_RANK[key] = { t: now, busy: true, r: c ? c.r : null, up: c ? c.up : 0, best: c ? c.best : loc };
+    const B = ONLINE.url + '/rest/v1/bestenliste?tbl=eq.' + hall, ids = [...new Set([CLOUD.uid, CLOUD.dev].filter(x => /^[0-9a-f-]{36}$/.test(x || '')))].join(',');
+    fetch(B + '&select=s&player=in.(' + ids + ')&order=s.desc&limit=1', { headers: webHeaders() }).then(r => r.ok ? r.json() : null).then(async rows => {
+      const me = Math.max(loc, Array.isArray(rows) && rows[0] ? Math.floor(+rows[0].s || 0) : 0); o.best = me; if (!me) { o.r = null; return; }
+      const r = await fetch(B + '&select=s&player=not.in.(' + ids + ')&s=gt.' + me + '&order=s.asc&limit=1', { headers: webHeaders({ Prefer: 'count=exact', Range: '0-0' }) });
+      const m = /\/(\d+)/.exec(r.headers.get('content-range') || ''); if (!r.ok || !m) return;
+      const nx = await r.json(); o.r = +m[1] + 1; o.up = Array.isArray(nx) && nx[0] ? Math.max(1, Math.floor(+nx[0].s || 0) - me + 1) : 0;
+    }).catch(() => {}).finally(() => { o.busy = false; mhTiles(); if (mhCur === id) mhRecApply(id); });
   }
   return c && c.r ? c : null;
 }
 function mhRecApply(id) {
-  mhCur = id; menuPrefetch(); const r = $('mhRec'); if (!r) return;
-  const best = Math.max(0, ...otherDevice(id).map(x => x.s)), bp = BATTLE && !BATTLE.running, rk = bp ? null : mhRank(id);
+  mhCur = id; menuPrefetch(); mhDayApply(); mhMeApply(); const r = $('mhRec'); if (!r) return;
+  const bp = BATTLE && !BATTLE.running, rk = bp ? null : mhRank(id), best = Math.max(0, ...otherDevice(id).map(x => x.s), rk && rk.best || 0);
   r.hidden = bp || (!best && !rk);
-  const t = best ? 'Dein Rekord: ' + fmt(best) : '', k = rk ? (best ? ' · ' : '') + 'Alltime Platz ' + rk.r : '';
+  const t = best ? 'Dein Rekord: ' + fmt(best) : '', k = rk ? (best ? ' · ' : '') + 'Alltime Platz ' + rk.r : '', u = rk && rk.r > 1 && rk.up ? 'Noch ' + fmt(rk.up) + ' Punkte bis Platz ' + (rk.r - 1) : '';
   if ($('mhRecT').textContent !== t) $('mhRecT').textContent = t;
   if ($('mhRk').textContent !== k) $('mhRk').textContent = k;
+  const ue = $('mhUp'); if (ue && ue.textContent !== u) ue.textContent = u;
+}
+// Tagesaufgabe im Menü
+function mhDayApply() {
+  const e = $('mhDay'); if (!e) return; const st = dailyState(), rw = 50000 * Math.min(5, (st.done ? st.streak : st.streak + 1) || 1);
+  const h = `<span class="md-ic" aria-hidden="true">${st.done ? '✓' : '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="1.6"/></svg>'}</span>`
+    + `<span class="md-t"><small>${st.done ? 'Tagesaufgabe geschafft' : 'Tagesaufgabe'}</small><b>${esc(st.task.text)}</b></span>`
+    + `<span class="md-r">${st.done ? 'Morgen neu' : '+' + fmtShort(rw)}</span>`;
+  if (e._h !== h) { e._h = h; e.innerHTML = h; } e.classList.toggle('done', !!st.done);
+}
+// Spieler-Plakette oben links: Name und Tagesserie, führt zum Profil
+function mhMeApply() {
+  const e = $('mhMe'); if (!e) return; const n = (ACC_OK && ACC.name) || playerTag || '', st = dailyState();
+  e.hidden = !n; if (!n) return;
+  const h = `<span class="av" aria-hidden="true">${esc(n.trim()[0] || '?').toUpperCase()}</span><b translate="no">${esc(n)}</b>${st.streak ? `<em title="Tage in Folge mit geschaffter Tagesaufgabe">🔥 ${st.streak}</em>` : ''}`;
+  if (e._h !== h) { e._h = h; e.innerHTML = h; }
 }
 // Tischauswahl: Krönchen mit Rekord auf gespielten Tischen, „Neu“ auf noch nie gespielten
 function mhTiles() {
   if (!mhStw) return;
   mhStw.querySelectorAll('.mh-tile[data-pick]').forEach(b => {
-    const best = Math.max(0, ...otherDevice(b.dataset.pick).map(x => x.s));
+    const pre = b.dataset.pick + '|' + CLOUD.uid + '|', best = Math.max(0, ...otherDevice(b.dataset.pick).map(x => x.s), ...Object.keys(MH_RANK).filter(k => k.startsWith(pre)).map(k => MH_RANK[k].best || 0));
     let i = b.querySelector('.mh-tr'); if (!i) { i = document.createElement('i'); i.className = 'mh-tr'; b.appendChild(i); }
     const h = best ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg>' + fmtShort(best) : 'Neu';
     if (i._h !== h) { i._h = h; i.innerHTML = h; i.classList.toggle('new', !best); }
@@ -5266,6 +5318,7 @@ function mhMode(tab) {
   m.classList.toggle('m-home', on); m.classList.toggle('mh-tab-home', on && tab === 'home');
   setTimeout(menuPrefetch, 250);
   if (!on) return;
+  if (!$('mhMe')) { const me = document.createElement('button'); me.className = 'mh-me'; me.id = 'mhMe'; me.hidden = true; me.setAttribute('aria-label', 'Profil öffnen'); me.onclick = () => { const t = document.querySelector('.menu .tabs [data-tab="profile"]'); if (t) t.click(); }; const hd = m.querySelector('.menu-head'); hd.parentNode.insertBefore(me, hd); }
   const o = $('mhOnl'); if (o.parentNode.tagName === 'HEADER') o.parentNode.parentNode.insertBefore(o, o.parentNode); o.hidden = !(LIVE_OK || IS_PORTAL); if (!o.hidden) onlineUi();
   const sp = mhStrip();
   if (!sp.firstChild) {
@@ -5301,8 +5354,8 @@ function mhHome() {
     + `<h2 class="mh-name" id="mhName"></h2><p class="mh-tag" id="mhTag"></p>`
     + (bpend ? `<p class="mh-bp">⚔ Battle gegen <b>${esc(BATTLE.oname)}</b> · ${esc(TBL_NAME[BATTLE.tbl])}</p>` : '')
     + `<div id="pickStats">${T4 && !premiumOk ? premiumCard() : ''}</div>`
-    + `<button class="mh-start" id="mhStart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span class="mh-stl"><span>${bpend ? 'Battle starten' : 'Spiel starten'}</span><small class="mh-rec" id="mhRec" hidden><span id="mhRecT"></span><span class="mh-rk" id="mhRk"></span></small></span></button>`
-    + `</div>` + (ACC_OK && !VIEW ? `<div class="mh-right"><div class="mh-bt"><div class="mh-bth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4 14h6.5L9.5 22 20 9.5h-6.6z"/></svg><span>Battle · 1 gegen 1</span></div><button class="mh-bq" id="mhQueue">Gegner suchen</button><div class="mh-bs" id="mhBs" role="status" hidden><span class="mh-ring" aria-hidden="true"></span><div class="mh-bst"><b>Suche Gegner …</b><small id="mhBsT">0:00</small></div><button class="mh-bx" id="mhBx" aria-label="Suche abbrechen" title="Suche abbrechen">✕</button></div><p class="mh-bc" id="mhBc" hidden></p></div>`
+    + `<button class="mh-start" id="mhStart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span class="mh-stl"><span>${bpend ? 'Battle starten' : 'Spiel starten'}</span><small class="mh-rec" id="mhRec" hidden><span id="mhRecT"></span><span class="mh-rk" id="mhRk"></span><span class="mh-up" id="mhUp"></span></small></span></button>`
+    + `<div class="mh-day" id="mhDay"></div></div>` + (ACC_OK && !VIEW ? `<div class="mh-right"><div class="mh-bt"><div class="mh-bth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4 14h6.5L9.5 22 20 9.5h-6.6z"/></svg><span>Battle · 1 gegen 1</span></div><button class="mh-bq" id="mhQueue">Gegner suchen</button><div class="mh-bs" id="mhBs" role="status" hidden><span class="mh-ring" aria-hidden="true"></span><div class="mh-bst"><b>Suche Gegner …</b><small id="mhBsT">0:00</small></div><button class="mh-bx" id="mhBx" aria-label="Suche abbrechen" title="Suche abbrechen">✕</button></div><p class="mh-bc" id="mhBc" hidden></p></div>`
       + `<button class="mh-inbox" id="mhInbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span class="mh-ibl"><span>Battle-Postfach</span><small class="mh-ibs" id="mhIbs"></small></span><em class="mh-ibn" id="mhIbn" hidden></em></button></div>`
       + `<div class="mh-dlg" id="mhDlg" hidden><div class="mh-dlgc" role="dialog" aria-modal="true"><button class="mh-x" id="mhDlgX" aria-label="Schließen">✕</button><div id="battleBox"></div></div></div>` : '')
     + `</div>`;
