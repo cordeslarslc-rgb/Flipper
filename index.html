@@ -9031,7 +9031,7 @@ function buildWild() {
     const trunk = new THREE.Mesh(new THREE.CapsuleGeometry(.32, 2.6, 6, 12), cactusM); trunk.position.y = 1.6; g.add(trunk);
     for (const [sx, h, l] of [[-1, 1.3, .8], [1, 1.8, .7]]) { const a1 = new THREE.Mesh(new THREE.CapsuleGeometry(.2, .45, 4, 10), cactusM); a1.rotation.z = Math.PI / 2; a1.position.set(sx * .45, h, 0); g.add(a1); const a2 = new THREE.Mesh(new THREE.CapsuleGeometry(.2, l, 4, 10), cactusM); a2.position.set(sx * .72, h + l / 2, 0); g.add(a2); }
     g.traverse(o => { if (o.isMesh) o.castShadow = true; }); };
-  saguaro(-12.6, -17, 1.3); saguaro(12.8, -15.5, 1.05); saguaro(-12.3, 4, .8);
+  // (Kakteen neben dem Gehäuse entfernt: sie ragten durch Seitenwand und Kopfteil)
   // ---- Ziellinie für den Revolver-Schuss
   const aimG = new THREE.Group(); table.add(aimG); aimG.visible = false;
   const aimDots = []; for (let k = 0; k < 16; k++) { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xff3a14, transparent: true, depthWrite: false })); m.renderOrder = 6; aimG.add(m); aimDots.push(m); }
