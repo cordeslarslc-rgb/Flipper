@@ -1390,7 +1390,9 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
     var ss = sessionStorage;
     if (!fresh || ss.getItem('flipper-watch') || ss.getItem('flipper-open-live') || ss.getItem('flipper-autostart') || ss.getItem('flipper-bswitch')) return;
     var all = ['nachtfalter', 'tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang', 'piratenbucht'];
-    localStorage.setItem('flipper-table', all[Math.floor(Math.random() * all.length)]);
+    var neu = !localStorage.getItem('flipper-table') && !localStorage.getItem('kb-seen');   // allererster Besuch: immer Tiefsee
+    localStorage.setItem('flipper-table', neu ? 'tiefsee' : all[Math.floor(Math.random() * all.length)]);
+    localStorage.setItem('kb-seen', '1');
     ss.setItem('flipper-autostart', '1');
   } catch (e) {}
 })();
@@ -5226,7 +5228,7 @@ function renderHome() {
 }
 // ---------- Hauptmenü mit Tischbild: Leiste oben, Tisch links, Battle rechts, Tische unten ----------
 const MH_LANG = window.__LANG === 'en' ? 'en' : 'de', mhImg = () => window.__IMG ? 'bilder/' : IMG_BASE;
-const MH_ORDER = ['jaguar', 'wildfang', 'behemoth', 'goldrausch', 'buehnenbrand', 'piratenbucht', 'nachtfalter', 'tiefsee', 'dino'];
+const MH_ORDER = ['tiefsee', 'jaguar', 'wildfang', 'behemoth', 'goldrausch', 'buehnenbrand', 'piratenbucht', 'nachtfalter', 'dino'];
 const MH_INFO = {
   jaguar: 'Tempel, Hängebrücke und ein goldenes Idol.',
   wildfang: 'Wilde Wesen fangen und entwickeln.',
@@ -5504,7 +5506,7 @@ async function accLogout() {
 }
 
 // ---------- Battle ----------
-const BTABLES = ['piratenbucht', 'nachtfalter', 'tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang'];
+const BTABLES = ['tiefsee', 'piratenbucht', 'nachtfalter', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang'];
 let BATTLE = null, BATTLE_END = null;   // laufendes bzw. gerade beendetes Battle
 const BQ = { on: false, t0: 0, timer: 0, tick: 0, found: null, drawn: false, waiting: 0, busy: false };
 let BINBOX = null, binboxT = 0;
