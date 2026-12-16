@@ -824,6 +824,8 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
   .menu.m-home.mh-tab-home #paneHome { height: 100%; min-height: 0; }
   .mh-st { --ph: min(77.5vw, max(44vw, calc(100cqh - 520px))); height: var(--ph); }
   .mh-st i { background-size: auto max(calc(var(--ph) / .757), 56.3vw); background-position: 89% 0; }
+  /* Tischbild oben mit etwas Luft, damit der Aufsatz des Automaten ganz zu sehen ist */
+  .mh-st i { top: clamp(8px, 3vw, 16px); }
   .mh { --ph: min(77.5vw, max(44vw, calc(100cqh - 520px))); height: 100%; min-height: 0; overflow: hidden; padding-top: calc(var(--ph) + 6px); gap: 9px; }
   .mh .mh-stw { margin-top: auto; }
   .mh-bt { padding: 9px 10px 10px; border-radius: 16px; } .mh-bth { font-size: .95rem; margin-bottom: 8px; gap: 7px; } .mh-bq { min-height: 42px; font-size: .92rem; }
