@@ -2129,6 +2129,7 @@ function audio() {
   try {
     if (!ac) {
       ac = new (window.AudioContext || window.webkitAudioContext)();
+      for (const k of ['resume', 'suspend']) { const o = ac[k].bind(ac); ac[k] = () => { try { const p = o(); return p && p.catch ? p.catch(() => {}) : p; } catch (e) { return Promise.resolve(); } }; }   // abgelehnte Ton-Freigabe (z. B. Safari) nicht als Fehler werfen
       master = ac.createGain(); master.gain.value = .7; master.connect(ac.destination);
       const len = ac.sampleRate; noiseBuf = ac.createBuffer(1, len, ac.sampleRate);
       const d = noiseBuf.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
@@ -4568,7 +4569,7 @@ function endBall() {
   const last = (S.extraBalls <= 0 || (BATTLE && BATTLE.running)) && S.ballNo >= S.balls;
   const eb = S.tilted ? 0 : S.endBonus * S.mult, ebInfo = S.tilted ? 'BONUS VERFALLEN' : eb > 0 ? 'BONUS ' + fmt(S.endBonus) + ' × ' + S.mult : '';
   S.score += eb; FX.shake(0.3);
-  if (!last) { SFX.drain(); musDrain(); say(ebInfo || 'BONUS 0', 2.4, false); }   // letzte Kugel: nur der Game-Over-Sound, der Bonus steht auf der Game-Over-Tafel
+  if (!last) { SFX.drain(); say(ebInfo || 'BONUS 0', 2.4, false); }   // letzte Kugel: nur der Game-Over-Sound, der Bonus steht auf der Game-Over-Tafel
   S.goBonus = last ? ebInfo : '';
   S.duel = null; S.fuse = 0; S.aim = null; S.qd = null; S.nug = []; if (S.storm) { S.storm = null; S.stormNext = S.time + 60; } S.wind = 0;
   S.mode = null; S.hurry = null; S.krakenMB = false; S.novaMB = false; S.stageMB = false; if (T6 && S.ruinMB) cityRebuild(); S.multiball = false; S.wizard = false; S.superLit = false; S.endBonus = 0; S.mult = 1;
@@ -4596,7 +4597,7 @@ let FIRST_EVER = false, firstUsed = false;
 try { FIRST_EVER = !localStorage.getItem('kb-g1') && !localStorage.getItem('kb-intro') && !Object.keys(localStorage).some(k => /-hs$/.test(k)); } catch (e) {}
 function firstDone() { if (!FIRST_EVER) return; FIRST_EVER = false; try { localStorage.setItem('kb-g1', '1'); } catch (e) {} }
 function gameOver() {
-  firstDone();
+  firstDone(); musDrain();   // erst bei Game Over: kurze Stille, nächstes Spiel beginnt beim Intro
   const prevBest = Math.max(LIFE.best || 0, hiscores[0]?.s || 0);
   S.over = true; balls = [mkBall()]; TIMERS = [];
   S.over = false; try { finishGame(); } catch (e) { console.warn(e); } S.over = true;
