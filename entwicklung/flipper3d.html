@@ -1422,6 +1422,13 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
   .menu.m-game #menuActions button { min-height: 42px; font-size: .95rem; padding: 0 16px; }
   .menu.m-game #menuActions .btn-primary { min-height: 46px; font-size: 1.05rem; }
 }
+/* Tablet hochkant: Tischkacheln nicht riesig, mehr Tische sichtbar */
+@media (orientation: portrait) and (min-width: 600px) {
+  .menu .mh .mh-tile { width: min(20vw, 168px); border-radius: 12px; }
+  .menu .mh .mh-tile b { font-size: .8rem; }
+  .menu .mh .mh-strip { gap: 10px; }
+}
+.mh-up:empty { display: none; }
 </style>
 <script>
 // Neuer Aufruf der Seite (kein Neuladen durch Tischwechsel/Live/Battle): zufälliger Tisch und sofort spielen, ohne Menü
@@ -5305,7 +5312,7 @@ function mhRecApply(id) {
   mhCur = id; menuPrefetch(); mhDayApply(); mhMeApply(); const r = $('mhRec'); if (!r) return;
   const bp = BATTLE && !BATTLE.running, rk = bp ? null : mhRank(id), best = Math.max(0, ...otherDevice(id).map(x => x.s), rk && rk.best || 0);
   r.hidden = bp || (!best && !rk);
-  const t = best ? 'Dein Rekord: ' + fmt(best) : '', k = rk ? (best ? ' · ' : '') + 'Alltime Platz ' + rk.r : '', u = rk && rk.r > 1 && rk.up ? 'Noch ' + fmt(rk.up) + ' Punkte bis Platz ' + (rk.r - 1) : '';
+  const t = best ? 'Dein Rekord: ' + fmt(best) : '', k = rk ? (best ? ' · ' : '') + 'Alltime Platz ' + rk.r : '', u = '';   // „Noch X Punkte bis Platz N“ nicht mehr im Start-Knopf
   if ($('mhRecT').textContent !== t) $('mhRecT').textContent = t;
   if ($('mhRk').textContent !== k) $('mhRk').textContent = k;
   const ue = $('mhUp'); if (ue && ue.textContent !== u) ue.textContent = u;
@@ -5363,7 +5370,7 @@ function mhFit() {
   m.style.setProperty('--phfix', '0px');
   const h = hd.getBoundingClientRect(), r = st.getBoundingClientRect();
   if (!r.height || h.top < r.top) return;   // Menüleiste nicht unten (quer/PC)
-  const over = Math.ceil(r.bottom + 8 - h.top);
+  const over = Math.ceil(r.bottom + (innerWidth >= 600 ? 16 : 8) - h.top);
   if (over > 0) m.style.setProperty('--phfix', over + 'px');
 }
 addEventListener('resize', () => setTimeout(mhFit, 60));
