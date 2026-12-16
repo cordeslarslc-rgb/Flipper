@@ -1084,6 +1084,105 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
 /* Pause / Spielende: keine Online-Anzeige */
 .menu.m-game .onl { display: none !important; }
 .menu.m-game .onlrow:not(:has(.bwchip:not([hidden]))) { display: none; }
+/* Battle: Fund, Walzen-Auslosung, Start-Bildschirm, Anzeige im Spiel */
+.bfound { position: relative; overflow: hidden; text-align: center; }
+.bfound::before { content: ''; position: absolute; inset: 0; background: var(--bimg, none) center / cover no-repeat; opacity: 0; transition: opacity .8s ease; filter: blur(2px) brightness(.45) saturate(1.2); z-index: 0; }
+.bfound.drawn::before { opacity: 1; }
+.bfound > * { position: relative; z-index: 1; }
+.bf-k { display: flex; align-items: center; justify-content: center; gap: 12px; font-family: "Lilita One", var(--display); font-size: clamp(1.5rem, 6vw, 2rem); line-height: 1.1; padding-bottom: .05em; margin: 2px 0 10px; background: linear-gradient(#ffffff 30%, #ffe7a0 70%, #ffbd47); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 8px rgba(255,190,60,.35)); }
+.bf-k i { flex: 0 1 50px; height: 2px; background: linear-gradient(90deg, transparent, #ffd84d); }
+.bf-k i:last-child { transform: scaleX(-1); }
+.bfound .bvsrow { margin: 4px 0 14px; }
+.bfound.intro .bvsrow .pl { animation: bfL .6s cubic-bezier(.2,1.4,.4,1) both; }
+.bfound.intro .bvsrow .pl.o { animation-name: bfR; }
+.bfound.intro .bvsrow .vs { animation: bfVs .5s .35s cubic-bezier(.2,1.8,.4,1) both, vsPulse 1.2s 1s ease-in-out infinite; }
+@keyframes bfL { from { transform: translateX(-60px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes bfR { from { transform: translateX(60px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes bfVs { from { transform: scale(3); opacity: 0; } to { transform: none; opacity: 1; } }
+.breel { position: relative; height: 104px; margin: 0 -8px; overflow: hidden; border-radius: 16px; background: rgba(4,8,26,.65); border: 1px solid rgba(130,170,255,.3); box-shadow: inset 0 0 30px rgba(0,0,0,.6); -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
+.br-track { position: absolute; left: 0; top: 9px; display: flex; gap: 10px; will-change: transform; }
+.br-c { flex: none; width: 118px; height: 86px; border-radius: 12px; overflow: hidden; display: flex; align-items: flex-end; background: var(--mi) center / cover no-repeat, #0a1030; border: 1px solid rgba(170,200,255,.35); box-shadow: 0 4px 12px rgba(0,0,0,.45); transition: opacity .4s, transform .4s, filter .4s; }
+.br-c span { width: 100%; padding: 14px 4px 4px; font-family: "Lilita One", var(--display); font-size: .82rem; letter-spacing: .03em; color: #fff; text-align: center; background: linear-gradient(transparent, rgba(4,8,24,.92)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.br-mark { position: absolute; left: 50%; top: 4px; bottom: 4px; width: 128px; transform: translateX(-50%); border-radius: 14px; border: 3px solid #ffd84d; box-shadow: 0 0 22px rgba(255,205,60,.6), inset 0 0 18px rgba(255,205,60,.35); pointer-events: none; }
+.br-mark::before, .br-mark::after { content: ''; position: absolute; left: 50%; transform: translateX(-50%); border: 8px solid transparent; }
+.br-mark::before { top: -3px; border-top-color: #ffd84d; }
+.br-mark::after { bottom: -3px; border-bottom-color: #ffd84d; }
+.breel.done .br-c:not(.win) { opacity: .35; filter: saturate(.4); }
+.breel.done .br-c.win { animation: brWin .7s cubic-bezier(.2,1.6,.4,1) both; }
+.breel.done .br-mark { animation: brMark 1.2s ease-in-out infinite; }
+@keyframes brWin { 0% { transform: scale(1); } 45% { transform: scale(1.14); } 100% { transform: scale(1.06); } }
+@keyframes brMark { 50% { box-shadow: 0 0 36px rgba(255,205,60,.95), inset 0 0 24px rgba(255,205,60,.5); } }
+.bfound .bdraw { padding: 12px 0 2px; font-family: "Lilita One", var(--display); font-size: clamp(1.8rem, 7vw, 2.4rem); line-height: 1.05; color: #ffe27a; text-shadow: 0 0 22px rgba(255,190,60,.55), 0 2px 0 rgba(0,0,0,.4); }
+.bfound .bdraw small { display: block; font-family: var(--ui); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: #c9d6ff; text-shadow: none; }
+.bfound .bdraw:not(.spin) { animation: bfVs .5s cubic-bezier(.2,1.8,.4,1) both; }
+.bfound .bdraw.spin { font-family: var(--ui); font-size: .85rem; letter-spacing: .18em; text-transform: uppercase; color: #c9d6ff; text-shadow: none; animation: bdBlink 1s ease-in-out infinite; }
+@keyframes bdBlink { 50% { opacity: .45; } }
+.bfound .bgo .bgbar { height: 10px; background: rgba(0,0,0,.4); border: 1px solid rgba(255,216,77,.35); }
+.bfound .bgo .bgbar i { background: linear-gradient(90deg, #ffbd47, #ffe27a); box-shadow: 0 0 10px rgba(255,205,60,.6); }
+.bvs { overflow: hidden; background: #04060f; }
+.bvs-bg { position: absolute; inset: -30px; background: var(--bimg, none) center / cover no-repeat; filter: blur(14px) brightness(.38) saturate(1.3); animation: bvsBg 6s ease-out both; }
+.bvs-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, rgba(40,200,230,.32), transparent 42%, transparent 58%, rgba(255,80,110,.32)); }
+@keyframes bvsBg { from { transform: scale(1.15); } to { transform: scale(1); } }
+.bvs-in { position: relative; width: min(620px, 100%); display: grid; justify-items: center; gap: 14px; }
+.bvs-k { font-family: "Lilita One", var(--display); font-size: .95rem; letter-spacing: .2em; text-transform: uppercase; color: #ffe27a; padding: 6px 16px; border-radius: 999px; background: rgba(10,6,30,.55); border: 1px solid rgba(255,216,77,.45); animation: bfVs .5s cubic-bezier(.2,1.6,.4,1) both; }
+.bvs-duel { width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; }
+.bvs-p { display: grid; justify-items: center; gap: 6px; min-width: 0; padding: 18px 8px 14px; border-radius: 20px; animation: bfL .7s .1s cubic-bezier(.2,1.3,.4,1) both; }
+.bvs-p.me { background: linear-gradient(160deg, rgba(60,220,240,.32), rgba(8,30,50,.55)); border: 1px solid rgba(110,240,255,.6); box-shadow: 0 0 40px rgba(50,220,240,.3); }
+.bvs-p.op { animation-name: bfR; background: linear-gradient(200deg, rgba(255,90,120,.32), rgba(50,10,24,.55)); border: 1px solid rgba(255,140,160,.6); box-shadow: 0 0 40px rgba(255,80,110,.3); }
+.bvs-p .av { width: clamp(64px, 18vw, 92px); height: clamp(64px, 18vw, 92px); border-radius: 50%; display: grid; place-items: center; font-family: "Lilita One", var(--display); font-size: clamp(2rem, 8vw, 2.8rem); color: #062a33; background: linear-gradient(135deg, #b5fbff, #25c6d6); border: 3px solid rgba(255,255,255,.75); box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+.bvs-p.op .av { color: #3a0612; background: linear-gradient(135deg, #ffc2cd, #ff5d73); }
+.bvs-p b { max-width: 100%; font-family: "Lilita One", var(--display); font-weight: 400; font-size: clamp(1.15rem, 5vw, 1.6rem); color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 2px 8px rgba(0,0,0,.5); }
+.bvs-p em { font-style: normal; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: #bfefff; }
+.bvs-p.op em { color: #ffc9d3; }
+.bvs-vs { font-family: "Lilita One", var(--display); font-size: clamp(2.6rem, 11vw, 3.8rem); line-height: 1; padding: 0 .05em .06em; background: linear-gradient(#ffffff 25%, #ffe27a 60%, #ff9d2e); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 16px rgba(255,190,60,.7)); animation: bfVs .55s .55s cubic-bezier(.2,1.8,.4,1) both, vsPulse 1.2s 1.3s ease-in-out infinite; }
+.bvs-tbl { display: flex; align-items: center; gap: 14px; padding: 8px 18px 8px 8px; border-radius: 18px; background: rgba(8,12,36,.7); border: 1px solid rgba(255,216,77,.55); box-shadow: 0 0 30px rgba(255,190,60,.25); text-align: left; animation: bfVs .5s .9s cubic-bezier(.2,1.5,.4,1) both; }
+.bvs-tbl i { width: 92px; height: 64px; border-radius: 12px; background: var(--mi) center / cover no-repeat; border: 1px solid rgba(255,255,255,.3); }
+.bvs-tbl small { display: block; font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: #c9d6ff; font-weight: 700; }
+.bvs-tbl b { font-family: "Lilita One", var(--display); font-weight: 400; font-size: clamp(1.5rem, 6vw, 2rem); line-height: 1.1; color: #ffe27a; }
+.bvs-rule { margin: 0; color: #dfe6ff; font-weight: 700; animation: ovIn .4s 1.2s both; }
+.bvs-cd { width: 132px; height: 132px; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle, rgba(20,28,80,.8), rgba(6,10,30,.6)); border: 3px solid rgba(130,170,255,.5); box-shadow: 0 0 40px rgba(90,140,255,.35); }
+.bvs-cd .cd { margin: 0; font-family: "Lilita One", var(--display); font-size: 4.4rem; color: #fff; text-shadow: 0 0 26px rgba(120,180,255,.9); }
+.bvs-cd .cd.go { font-size: 2.6rem; color: #7af7a0; text-shadow: 0 0 26px rgba(60,240,120,.9); }
+.bvs-cd .cd:empty::before { content: '⚡'; font-size: 3rem; }
+.pill.battle { display: grid; grid-template-columns: 1fr minmax(90px, auto) 1fr; align-items: center; gap: 10px; width: min(380px, calc(100vw - 24px)); box-sizing: border-box; padding: 6px 12px; border-radius: 16px; text-transform: none; letter-spacing: 0; white-space: nowrap; background: linear-gradient(90deg, rgba(20,80,100,.82), rgba(14,16,48,.86) 40%, rgba(14,16,48,.86) 60%, rgba(100,20,44,.82)); border: 1px solid rgba(255,216,77,.55); box-shadow: 0 6px 20px rgba(0,0,0,.45); }
+.pill.battle .bh-s { display: grid; min-width: 0; line-height: 1.1; }
+.pill.battle .bh-s.op { text-align: right; }
+.pill.battle .bh-s small { font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: #bfefff; overflow: hidden; text-overflow: ellipsis; }
+.pill.battle .bh-s.op small { color: #ffc9d3; }
+.pill.battle .bh-s b { font-family: "Lilita One", var(--display); font-weight: 400; font-size: 1.15rem; color: #8ff3ff; font-variant-numeric: tabular-nums; }
+.pill.battle .bh-s.op b { color: #ff9db0; }
+.pill.battle .bh-s span { font-size: .62rem; color: #c9d6ff; }
+.pill.battle .bh-m { display: grid; justify-items: center; gap: 3px; }
+.pill.battle .bh-k { font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: #ffe27a; }
+.pill.battle .bh-bar { width: 100%; height: 6px; border-radius: 99px; overflow: hidden; background: #ff5d73; }
+.pill.battle .bh-bar i { display: block; height: 100%; background: linear-gradient(90deg, #25c6d6, #8ff3ff); transition: width .6s ease; }
+.pill.battle em { font-style: normal; font-family: "Lilita One", var(--display); font-size: .82rem; color: #c9d6ff; }
+.pill.battle em.lead { color: #7af7a0; } .pill.battle em.behind { color: #ff9db0; } .pill.battle em.tie { color: #ffe27a; }
+.bpop { min-width: min(380px, 90vw); padding: 14px 18px 16px; border: 2px solid rgba(255,216,77,.75); background: radial-gradient(120% 80% at 50% 0%, rgba(110,70,220,.45), transparent 60%), linear-gradient(160deg, rgba(14,24,66,.97), rgba(6,10,32,.97)); }
+.bpop .bp-k { font-family: "Lilita One", var(--display); font-size: 1.5rem; line-height: 1.1; padding-bottom: .05em; background: linear-gradient(#ffffff 30%, #ffe7a0 70%, #ffbd47); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.bpop .bp-balls { display: flex; justify-content: center; align-items: center; gap: 6px; margin: 4px 0 10px; }
+.bpop .bp-balls i { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3); }
+.bpop .bp-balls i.on { background: radial-gradient(circle at 35% 30%, #fff, #ffd84d 45%, #c77a10); border-color: #ffe27a; box-shadow: 0 0 8px rgba(255,205,60,.7); }
+.bpop .bp-balls span { margin-left: 6px; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: #c9d6ff; font-weight: 700; }
+.bpop .bp-duel { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; }
+.bpop .bp-duel > div { display: grid; min-width: 0; padding: 8px 10px; border-radius: 14px; }
+.bpop .bp-duel .me { background: linear-gradient(160deg, rgba(60,220,240,.28), rgba(8,30,50,.5)); border: 1px solid rgba(110,240,255,.5); }
+.bpop .bp-duel .op { background: linear-gradient(200deg, rgba(255,90,120,.28), rgba(50,10,24,.5)); border: 1px solid rgba(255,140,160,.5); }
+.bpop .bp-duel small { display: block; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: #dfe6ff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bpop .bp-duel b { font-family: "Lilita One", var(--display); font-weight: 400; font-size: 1.55rem; line-height: 1.1; color: #8ff3ff; font-variant-numeric: tabular-nums; }
+.bpop .bp-duel .op b { color: #ff9db0; }
+.bpop .bp-duel em { font-style: normal; font-size: .68rem; color: #c9d6ff; }
+.bpop .bp-vs { font-family: "Lilita One", var(--display); font-size: 1.3rem; color: #ffe27a; text-shadow: 0 0 12px rgba(255,190,60,.7); }
+.bpop .bp-bar { height: 8px; margin: 12px 0 8px; border-radius: 99px; overflow: hidden; background: #ff5d73; }
+.bpop .bp-bar i { display: block; height: 100%; background: linear-gradient(90deg, #25c6d6, #8ff3ff); }
+.bpop .bp-head { font-family: "Lilita One", var(--display); font-size: 1.25rem; margin: 0; color: #ffe27a; }
+.bpop .bp-head.lead { color: #7af7a0; text-shadow: 0 0 14px rgba(60,240,120,.5); } .bpop .bp-head.behind { color: #ff9db0; } .bpop .bp-head.open { font-family: var(--ui); font-size: .9rem; color: #c9d6ff; }
+@media (prefers-reduced-motion: reduce) { .bfound *, .bvs *, .bvs-bg { animation: none !important; } }
+.bf-k { white-space: nowrap; } .bf-k i { min-width: 0; flex: 0 1 44px; }
+.mh-dlg #battleBox:has(.bfound) > :not(.bfound) { display: none !important; }
+@media (min-width: 900px) { .pills .pill.battle { width: min(330px, 30vw); } }
+@media (max-width: 899px) and (orientation: portrait) { .pills .pill.battle { width: min(360px, calc(100vw - 112px)); font-size: .8rem; padding: 5px 10px; gap: 6px; grid-template-columns: 1fr minmax(70px, auto) 1fr; } .pill.battle .bh-s b { font-size: 1.05rem; } }
+@media (max-height: 520px) and (orientation: landscape) and (pointer: coarse) { .pills .pill.battle { width: min(320px, 34vw); font-size: .8rem; padding: 4px 10px; gap: 6px; } .pill.battle .bh-s b { font-size: 1rem; } }
 /* Schrift: kräftige Spiele-Schrift für Name, Knöpfe und Überschriften */
 .mh-name { font-family: "Lilita One", var(--display); font-weight: 400; letter-spacing: .01em; font-size: clamp(2.6rem, 4.4cqw, 5rem); line-height: 1.02; padding-bottom: .06em; background: linear-gradient(#ffffff 35%, #ffe7a0 70%, #ffbd47); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 3px 0 rgba(40,14,0,.9)) drop-shadow(0 8px 18px rgba(0,0,0,.65)); }
 .mh-tag { display: inline-block; margin-top: .5em; padding: .3em .8em .32em; font-size: clamp(1rem, 1.25cqw, 1.35rem); letter-spacing: .02em; border-radius: 10px; border-left: 4px solid #ffd84d; background: rgba(6,10,28,.58); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); text-shadow: 0 1px 2px rgba(0,0,0,.6); }
@@ -1453,6 +1552,7 @@ function pickTable(id, quiet) {
 }
 function switchTable(id) {
   if (id === TABLE_ID) return;
+  try { if (BQ.on && !BSWITCH) battleQueueStop(); } catch (e) {}
   try { localStorage.setItem('flipper-table', id); } catch (e) {}
   try { if (!$('menu').hidden) sessionStorage.setItem('flipper-swmenu', JSON.stringify({ tab: menuTab, y: $('menuBody').scrollTop })); } catch (e) {}
   if (typeof liveTableSwitch === 'function') liveTableSwitch(id);
@@ -2749,6 +2849,7 @@ function newGame() {
   applyLevel(); serve();
   if (BATTLE && BATTLE.running) { bset('flipper-battle-run', null); rpc('battle_forfeit', { p_token: ACC.token, p_id: BATTLE.id }).catch(() => {}); BATTLE = null; battlePill(); say('Battle abgebrochen', 2, true); }
   else if (BATTLE) battleStartRun();
+  else if (BQ.on) battleQueueStop();   // normales Spiel gestartet: raus aus der Battle-Warteschleife
   say(TNAME.toUpperCase(), 2.2, false); jingle([440, 660, 880]);
 }
 const inLane = b => b.x > 356 && b.y > 600;
@@ -4995,7 +5096,7 @@ function mhHome() {
     + `<div id="pickStats">${T4 && !premiumOk ? premiumCard() : ''}</div>`
     + `<button class="mh-start" id="mhStart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>${bpend ? 'Battle starten' : 'Spiel starten'}</span></button>`
     + `</div>` + (ACC_OK && !VIEW ? `<div class="mh-right"><div class="mh-bt"><div class="mh-bth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4 14h6.5L9.5 22 20 9.5h-6.6z"/></svg><span>Battle · 1 gegen 1</span></div><button class="mh-bq" id="mhQueue">Gegner suchen</button><div class="mh-bs" id="mhBs" role="status" hidden><span class="mh-ring" aria-hidden="true"></span><div class="mh-bst"><b>Suche Gegner …</b><small id="mhBsT">0:00</small></div><button class="mh-bx" id="mhBx" aria-label="Suche abbrechen" title="Suche abbrechen">✕</button></div><p class="mh-bc" id="mhBc" hidden></p></div>`
-      + `<button class="mh-inbox" id="mhInbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>Spiele-Postfach</span></button></div>`
+      + `<button class="mh-inbox" id="mhInbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>Battle-Postfach</span></button></div>`
       + `<div class="mh-dlg" id="mhDlg" hidden><div class="mh-dlgc" role="dialog" aria-modal="true"><button class="mh-x" id="mhDlgX" aria-label="Schließen">✕</button><div id="battleBox"></div></div></div>` : '')
     + `</div>`;
 }
@@ -5150,9 +5251,15 @@ async function battleBoot() {
 }
 function battlePill() {
   const p = $('battlePill'); if (!BATTLE) { p.hidden = true; return; }
-  const n = BATTLE.me.length, o = BATTLE.opp.length;
+  const o = BATTLE.opp, n = o.length, my = BATTLE.running ? Math.max(S.score, lastOf(BATTLE.me)) : 0, op = n ? lastOf(o) : 0;
+  const sh = my + op > 0 ? my / (my + op) : .5, df = my - op;
+  const st = BATTLE.oleft ? 'raus' : n === 0 ? 'wartet' : n < 3 ? 'Kugel ' + n : 'fertig';
+  const lc = !n && !BATTLE.oleft ? '' : df > 0 ? 'lead' : df < 0 ? 'behind' : 'tie';
+  const bn = Math.min(3, BATTLE.me.length + 1);
   p.hidden = false;
-  p.innerHTML = '⚔ Du <b>' + fmt(BATTLE.running ? Math.max(S.score, lastOf(BATTLE.me)) : 0) + '</b> · ' + esc(BATTLE.oname) + ' <b>' + (o ? fmt(lastOf(BATTLE.opp)) : '–') + '</b>' + (BATTLE.oleft ? ' <small>(rausgegangen)</small>' : o && o < 3 ? ' <small>(Kugel ' + o + ')</small>' : o === 3 ? ' <small>(fertig)</small>' : '');
+  p.innerHTML = `<div class="bh-s me"><small>Du</small><b>${fmt(my)}</b></div>
+    <div class="bh-m"><span class="bh-k">⚔ Kugel ${bn}/3</span><span class="bh-bar"><i style="width:${(sh * 100).toFixed(1)}%"></i></span><em class="${lc}">${lc ? (df > 0 ? '+' : df < 0 ? '−' : '±') + fmt(Math.abs(df)) : 'Battle'}</em></div>
+    <div class="bh-s op"><small>${esc(BATTLE.oname)}</small><b>${n ? fmt(op) : '–'}</b><span>${st}</span></div>`;
 }
 let bpopT = 0;
 function bpop(html, sec = 4.2) {
@@ -5170,8 +5277,15 @@ async function battleBallDone(n, score) {
   const B = BATTLE; if (!B || !B.running) return;
   B.me.push(score); battlePill();
   const o = B.opp, oTxt = o.length >= n ? fmt(o[n - 1]) : o.length ? fmt(lastOf(o)) : '–', oNote = o.length >= n ? 'nach Kugel ' + n : o.length ? 'nach Kugel ' + o.length : 'noch nicht gespielt';
-  const lead = o.length >= n ? (score > o[n - 1] ? 'Du führst!' : score < o[n - 1] ? esc(B.oname) + ' führt' : 'Gleichstand') : '';
-  if (n < 3) bpop(`<small>Zwischenstand · Kugel ${n} von 3</small><div class="bp-row"><span>Du</span><b>${fmt(score)}</b></div><div class="bp-row opp"><span>${esc(B.oname)} <em>${oNote}</em></span><b>${oTxt}</b></div>${lead ? `<div class="bp-head">${lead}</div>` : ''}`);
+  if (n < 3) {
+    const ov = o.length >= n ? o[n - 1] : null, df = ov === null ? 0 : score - ov, sh = ov === null || score + ov <= 0 ? .5 : score / (score + ov);
+    const lc = ov === null ? 'open' : df > 0 ? 'lead' : df < 0 ? 'behind' : 'tie';
+    const lt = ov === null ? esc(B.oname) + ' ist noch nicht so weit' : df > 0 ? 'Du führst mit ' + fmt(df) + '!' : df < 0 ? esc(B.oname) + ' führt mit ' + fmt(-df) : 'Gleichstand!';
+    bpop(`<div class="bp-k">Zwischenstand</div><div class="bp-balls">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}<span>Kugel ${n} von 3</span></div>
+      <div class="bp-duel"><div class="me"><small>Du</small><b>${fmt(score)}</b></div><span class="bp-vs">VS</span><div class="op"><small>${esc(B.oname)}</small><b>${oTxt}</b><em>${oNote}</em></div></div>
+      <div class="bp-bar"><i style="width:${(sh * 100).toFixed(1)}%"></i></div><div class="bp-head ${lc}">${lt}</div>`, 4.6);
+    if (lc === 'lead') jingle([659, 880], 80);
+  }
   if (n >= 3) { B.running = false; bset('flipper-battle-run', null); BATTLE_END = B; BATTLE = null; BINBOX = null; B.score3 = Math.floor(score); }
   let d = null;
   try { d = await rpc('battle_ball', { p_token: ACC.token, p_id: B.id, p_ball: n, p_score: Math.min(999999999, Math.floor(score)) }); } catch (e) {}
@@ -5294,16 +5408,15 @@ function renderBattle(fromLoad) {
   let h = `<h3 class="sec" style="margin-top:0">⚔ Battle · 1 gegen 1</h3><div class="bwho"><span>Angemeldet als <b>${esc(ACC.name)}</b></span></div>`;
   if (BATTLE && !BATTLE.running) h += `<div class="bcard hot"><h3>Gleich geht's los: ${esc(TBL_NAME[BATTLE.tbl])}</h3><p>Dein Battle gegen <b>${esc(BATTLE.oname)}</b> startet sofort. Drei Kugeln, es zählt die Gesamtpunktzahl.</p><button class="btn-primary" id="bStartNow">Battle starten</button></div>`;
   else if (BQ.found) {
-    const f = BQ.found;
-    const dr = drawState(f);
-    h += `<div class="bcard hot"><h3 style="text-align:center">Gegner gefunden!</h3>${vsRow(ACC.name, f.oname)}
-      <div class="broul${dr.done ? ' done' : ''}" id="bRoul">${BTABLES.map((t, i) => `<div class="tc-${t}${i === dr.i ? ' hi' : ''}">${esc(TBL_NAME[t])}</div>`).join('')}</div>
-      <div class="bdraw${dr.done ? '' : ' spin'}" id="bDraw">${dr.done ? esc(TBL_NAME[f.tbl]) : 'Tisch wird ausgelost …'}</div>
-      <div class="bgo" id="bGoRow"${dr.done ? '' : ' hidden'}><div class="bgbar"><i id="bBar"></i></div><button class="btn-primary" id="bGo">Los geht's</button></div></div>`;
+    const f = BQ.found; drawPlan(f);
+    h += `<div class="bcard hot bfound" id="bFound"><div class="bf-k"><i></i>Gegner gefunden!<i></i></div>${vsRow(ACC.name, f.oname)}
+      <div class="breel" id="bReel"><div class="br-track" id="bTrack">${f.plan.cards.map(t => `<div class="br-c" style="--mi:url(${bImg('mini-' + t)})"><span>${esc(TBL_NAME[t])}</span></div>`).join('')}</div><span class="br-mark" aria-hidden="true"></span></div>
+      <div class="bdraw spin" id="bDraw">Tisch wird ausgelost …</div>
+      <div class="bgo" id="bGoRow" hidden><div class="bgbar"><i id="bBar"></i></div><button class="btn-primary" id="bGo">Los geht's</button></div></div>`;
   } else if (BQ.on) h += `<div class="bcard hot" id="bSearch"><div class="bsearch"><span class="ring" aria-hidden="true"></span><div><h3>Suche Gegner …</h3><p class="bq-t" style="margin:0">Suche läuft</p></div></div><p style="margin:12px 0 0">Lass das Menü offen. Sobald jemand anderes ebenfalls sucht, geht es los.</p><button id="bCancel" style="margin-top:12px">Abbrechen</button></div>`;
   else h += `<div class="bcard${bWaiting() ? ' waiting' : ''}" id="bNew"><div class="bwait" role="status"><span class="bw-ic" aria-hidden="true"></span><span id="bWaitTx">${bWaitText()}</span></div><h3>Neues Battle</h3><p>Ihr spielt denselben ausgelosten Tisch mit je 3 Kugeln, nach jeder Kugel siehst du den Zwischenstand. Wer die App während des Battles verlässt, verliert.</p><div class="bqrow"><button class="btn-primary" id="bQueue">${bWaiting() ? 'Jetzt antreten' : 'Gegner suchen'}</button><span class="bcount" id="bCount">${bstatsText()}</span></div></div>`;
   const B = BINBOX;
-  h += '<h3 class="sub">Spiele-Postfach</h3>';
+  h += '<h3 class="sub">Battle-Postfach</h3>';
   if (!B) h += '<p class="hint" style="text-align:left">Lade …</p>';
   else if (B.err) h += `<p class="hint" style="text-align:left">${esc(B.err)}</p>`;
   else {
@@ -5324,60 +5437,74 @@ function renderBattle(fromLoad) {
 let bcdT = 0;
 const initial = n => esc(((n || '?').trim()[0] || '?').toUpperCase());
 function vsRow(a, b) { return `<div class="bvsrow"><div class="pl"><span class="av">${initial(a)}</span><b>${esc(a || 'Du')}</b></div><span class="vs">VS</span><div class="pl o"><span class="av">${initial(b)}</span><b>${esc(b || 'Gegner')}</b></div></div>`; }
-// Auslosung: feste Abfolge ab dem Fund, damit Neuzeichnen des Menüs nichts kaputt macht
-const DRAW_CD = 10;
+// Auslosung: eine Walze mit Tischbildern rollt aus und bleibt auf dem ausgelosten Tisch stehen.
+// Alles hängt nur an der Zeit seit dem Fund, darum macht Neuzeichnen des Menüs nichts kaputt.
+const DRAW_CD = 8, DRAW_T = 5200;
+const bImg = n => { const u = mhImg() + n + '.webp'; return typeof mhU === 'function' ? mhU(u) : u; };
 function drawPlan(f) {
   if (f.plan) return f.plan;
-  const target = Math.max(0, BTABLES.indexOf(f.tbl)), steps = [];
-  let t = 0, d = 70, k = Math.floor(Math.random() * 4);
-  const total = 4 * 5 + ((target - k + 4 * 5) % 4);   // ein paar Runden, landet genau auf dem Tisch
-  for (let n = 0; n <= total; n++) { steps.push({ t, i: (k + n) % 4 }); t += d; d = Math.min(520, d * 1.105); }
-  f.plan = { t0: Date.now(), steps, end: t };
+  const L = BTABLES.length, target = Math.max(0, BTABLES.indexOf(f.tbl));
+  const s0 = Math.floor(Math.random() * L), F = 4 * L + target, cards = [];
+  for (let j = 0; j < F + 5; j++) cards.push(BTABLES[j % L]);
+  f.plan = { t0: Date.now(), s0, F, cards };
   return f.plan;
 }
 function drawState(f) {
-  const p = drawPlan(f), el = Date.now() - p.t0;
-  let n = 0; while (n + 1 < p.steps.length && p.steps[n + 1].t <= el) n++;
-  const done = n === p.steps.length - 1 && el >= p.steps[n].t + 350;
-  return { i: p.steps[n].i, n, done, el, goAt: p.t0 + p.steps[p.steps.length - 1].t + 350 + DRAW_CD * 1000 };
+  const p = drawPlan(f), el = Date.now() - p.t0, u = Math.min(1, el / DRAW_T);
+  const e = 1 - Math.pow(1 - u, 3.6);
+  const pos = p.s0 + (p.F - p.s0) * e, done = el >= DRAW_T + 250;
+  return { pos, n: Math.round(pos), done, el, goAt: p.t0 + DRAW_T + 250 + DRAW_CD * 1000 };
 }
-let drawLastN = -1;
+let drawLastN = -1, drawLastTone = 0;
 function battleDrawTick() {
   clearTimeout(bcdT);
   const f = BQ.found; if (!f) return;
-  const d = drawState(f), roul = $('bRoul');
-  if (roul) {
-    [...roul.children].forEach((c, i) => c.classList.toggle('hi', i === d.i));
-    if (d.n !== drawLastN) { drawLastN = d.n; if (!d.done) tone(500 + (d.i % 4) * 120, .04, 'square', .025); }
-    if (d.done && !roul.classList.contains('done')) {
-      roul.classList.add('done'); const dr = $('bDraw'); dr.classList.remove('spin'); dr.textContent = TBL_NAME[f.tbl] || f.tbl;
-      $('bGoRow').hidden = false; if (!f.chimed) { f.chimed = true; jingle([523, 784, 1047], 90); }
+  const d = drawState(f), tr = $('bTrack'), reel = $('bReel');
+  if (tr && reel) {
+    const c0 = tr.children[0], pitch = c0 ? c0.offsetWidth + 10 : 128, cw = c0 ? c0.offsetWidth : 118;
+    tr.style.transform = 'translateX(' + (reel.clientWidth / 2 - (d.pos * pitch + cw / 2)).toFixed(1) + 'px)';
+    const card = $('bFound');
+    if (card && d.el < 900 && !card.dataset.in) { card.dataset.in = 1; card.classList.add('intro'); }
+    if (d.n !== drawLastN) { drawLastN = d.n; const now = performance.now(); if (!d.done && now - drawLastTone > 45) { drawLastTone = now; tone(620 + (d.n % 3) * 90, .035, 'square', .022); } }
+    if (d.done && !reel.classList.contains('done')) {
+      reel.classList.add('done'); const w = tr.children[f.plan.F]; if (w) w.classList.add('win');
+      const dr = $('bDraw'); dr.classList.remove('spin'); dr.innerHTML = '<small>Euer Tisch</small>' + esc(TBL_NAME[f.tbl] || f.tbl);
+      if (card) { card.style.setProperty('--bimg', 'url(' + bImg('hg-' + f.tbl) + ')'); card.classList.add('drawn'); }
+      $('bGoRow').hidden = false; if (!f.chimed) { f.chimed = true; jingle([523, 659, 784, 1047], 85); }
     }
     const left = Math.max(0, d.goAt - Date.now()), g = $('bGo'), bar = $('bBar');
     if (d.done && g) g.textContent = "Los geht's (" + Math.ceil(left / 1000) + ')';
     if (d.done && bar) bar.style.transform = 'scaleX(' + (left / (DRAW_CD * 1000)).toFixed(3) + ')';
   }
   if (d.done && Date.now() >= d.goAt) { battleGo(f); return; }
-  bcdT = setTimeout(battleDrawTick, d.done ? 100 : 30);
+  bcdT = setTimeout(battleDrawTick, d.done ? 100 : 16);
 }
-// Großer Start-Bildschirm vor dem Battle: Namen, Tisch, 3-2-1
+// Großer Start-Bildschirm vor dem Battle: beide Spieler fliegen rein, Tisch, 3-2-1
 let bvsT = 0;
 function battleIntro() {
   const B = BATTLE; if (!B || B.running) return;
   clearTimeout(bvsT);
   if (!$('menu').hidden) $('menu').hidden = true;
   const el = $('bvs');
-  el.innerHTML = `<div class="bvs-in"><small>⚔ Battle · 3 Kugeln · Gleich geht's los</small>${vsRow(ACC.name, B.oname)}<small>Tisch</small><div class="tbl">${esc(TBL_NAME[B.tbl] || B.tbl)}</div><div class="cd" id="bvsCd"></div></div>`;
+  el.style.setProperty('--bimg', 'url(' + bImg('hg-' + B.tbl) + ')');
+  el.innerHTML = `<div class="bvs-bg" aria-hidden="true"></div><div class="bvs-in">
+    <div class="bvs-k">⚔ Battle · 1 gegen 1</div>
+    <div class="bvs-duel"><div class="bvs-p me"><span class="av">${initial(ACC.name)}</span><b>${esc(ACC.name || 'Du')}</b><em>Du</em></div>
+      <div class="bvs-vs">VS</div>
+      <div class="bvs-p op"><span class="av">${initial(B.oname)}</span><b>${esc(B.oname || 'Gegner')}</b><em>Gegner</em></div></div>
+    <div class="bvs-tbl" style="--mi:url(${bImg('mini-' + B.tbl)})"><i></i><div><small>Tisch</small><b>${esc(TBL_NAME[B.tbl] || B.tbl)}</b></div></div>
+    <p class="bvs-rule">3 Kugeln · die Gesamtpunkte zählen</p>
+    <div class="bvs-cd"><div class="cd" id="bvsCd"></div></div></div>`;
   el.hidden = false;
-  let n = 5;
+  let n = 3;
   const step = () => {
     const c = $('bvsCd'); if (!c || el.hidden) return;
-    c.textContent = n > 0 ? n : 'LOS!'; c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
-    if (n > 0) { tone(n === 1 ? 660 : 520, .12, 'square', .05); n--; bvsT = setTimeout(step, 1000); }
-    else { jingle([523, 784, 1047], 70); bvsT = setTimeout(() => { el.hidden = true; if (BATTLE && !BATTLE.running && !S.entry) { S.over = true; newGame(); } }, 650); }
+    c.textContent = n > 0 ? n : 'LOS!'; c.classList.toggle('go', n === 0); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
+    if (n > 0) { tone(n === 1 ? 660 : 520, .12, 'square', .05); n--; bvsT = setTimeout(step, 900); }
+    else { jingle([523, 784, 1047], 70); bvsT = setTimeout(() => { el.hidden = true; if (BATTLE && !BATTLE.running && !S.entry) { S.over = true; newGame(); } }, 700); }
   };
-  voice('Battle gegen ' + B.oname + '!');
-  bvsT = setTimeout(step, 2500);
+  voice('Battle gegen ' + B.oname + '!'); tone(180, .35, 'sawtooth', .04);
+  bvsT = setTimeout(step, 2600);
 }
 // Ergebnis-Bildschirm nach dem Battle
 const BRES = { b: null, after: null, poll: 0, said: '' };
@@ -5403,7 +5530,7 @@ function bresRender() {
     ${sub ? `<p class="sub2">${sub}</p>` : `<p class="bres-wait"><span class="ring"></span>${esc(b.oname)} spielt noch${o.length ? ' · Kugel ' + Math.min(3, o.length + 1) + ' von 3' : ''}</p>`}
     <table class="bres-tbl"><thead><tr><th></th><th>Kugel 1</th><th>Kugel 2</th><th>Gesamt</th></tr></thead><tbody>
     ${row('me', ACC.name || 'Du', m, r !== 'wait' && mt > ot)}${row('op', b.oname + (b.oleft ? ' (raus)' : ''), o, r !== 'wait' && ot > mt)}</tbody></table>
-    ${r === 'wait' ? '<p class="sub2" style="font-size:.9rem">Du kannst schon weiter, das Ergebnis landet im Spiele-Postfach.</p>' : ''}
+    ${r === 'wait' ? '<p class="sub2" style="font-size:.9rem">Du kannst schon weiter, das Ergebnis landet im Battle-Postfach.</p>' : ''}
     <div class="bres-btns"><button class="btn-primary" id="bresAgain">Neues Battle</button><button id="bresOk">Weiter</button></div></div>`;
   $('bresOk').onclick = () => bresClose(false);
   $('bresAgain').onclick = () => bresClose(true);
