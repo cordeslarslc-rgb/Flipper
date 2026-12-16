@@ -842,10 +842,12 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
   .mh .mh-stw { margin-top: auto; } .mh .mh-strip { padding: 14px 8px 8px; } .mh-tile { width: 24vw; }
 }
 /* Fast quadratische Bildschirme: rechts ist kein Platz neben dem Flipper, Battle und Postfach links unter Start, nebeneinander */
-@media (orientation: landscape) and (max-aspect-ratio: 8/5) and (min-height: 561px) {
+@media (orientation: landscape) and (min-height: 561px) {   /* Battle und Postfach links unter Start: der Tisch rechts bleibt frei */
   .mh-right { display: grid; grid-template-columns: 1.35fr 1fr; align-items: stretch; right: auto; top: auto; left: max(28px, calc(var(--ox) + var(--ws) * .072)); bottom: calc(var(--hs) * .241 - var(--bo) + 26px); width: min(500px, 40cqw); gap: 12px; }
   .mh-inbox { flex-direction: column; gap: 6px; padding: 10px 8px; line-height: 1.15; text-align: center; }
+  .mh-right .mh-bth { font-size: clamp(1rem, 1.1cqw, 1.2rem); } .mh-right .mh-bq { min-height: 46px; font-size: clamp(.95rem, 1cqw, 1.1rem); } .mh-right .mh-inbox { min-height: 0; font-size: clamp(.9rem, .95cqw, 1.05rem); }
 }
+.mh-left .mh-tag.mh-hid { display: none; }
 /* Menü im Spiel (Pause, Game Over, Highscore): gleicher Stil wie das Hauptmenü */
 .menu.m-game .menu-card { background: radial-gradient(120% 60% at 0% 0%, rgba(70,100,220,.22), transparent 60%), linear-gradient(160deg, rgba(14,24,66,.94), rgba(6,10,32,.96)); border: 1px solid rgba(130,170,255,.35); box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 44px rgba(80,120,255,.2), inset 0 1px 0 rgba(255,255,255,.08); }
 .menu.m-game .logo { font-family: "Lilita One", var(--display); font-size: 1.75rem; letter-spacing: .02em; background: linear-gradient(#ffffff 30%, #ffe7a0 70%, #ffbd47); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 2px 0 rgba(40,14,0,.8)); }
@@ -5309,6 +5311,7 @@ function mhRank(id) {
   return c && c.r ? c : null;
 }
 function mhRecApply(id) {
+  requestAnimationFrame(mhFit);
   mhCur = id; menuPrefetch(); mhDayApply(); mhMeApply(); const r = $('mhRec'); if (!r) return;
   const bp = BATTLE && !BATTLE.running, rk = bp ? null : mhRank(id), best = Math.max(0, ...otherDevice(id).map(x => x.s), rk && rk.best || 0);
   r.hidden = bp || (!best && !rk);
@@ -5366,7 +5369,12 @@ function mhFit() {
   const m = $('menu'), st = m && m.querySelector('.mh-stw'), hd = m && m.querySelector('.menu-head');
   if (!st || !hd || !m.classList.contains('mh-tab-home')) return;
   const dy = $('mhDay'), rr = m.querySelector('.mh-right');   // Tagesaufgabe ausblenden, wenn sie (quer, wenig Höhe) unter der Battle-Zeile läge
-  if (dy && rr) { dy.classList.remove('mh-hid'); const a = dy.getBoundingClientRect(), b = rr.getBoundingClientRect(); if (a.height && b.height && a.bottom > b.top + 2 && a.top < b.bottom && a.right > b.left && a.left < b.right) dy.classList.add('mh-hid'); }
+  if (dy && rr) {
+    const tg = m.querySelector('.mh-left .mh-tag'), hit = () => { const a = dy.getBoundingClientRect(), b = rr.getBoundingClientRect(); return a.height && b.height && a.bottom + 10 > b.top && a.top < b.bottom && a.right > b.left && a.left < b.right; };
+    dy.classList.remove('mh-hid'); if (tg) tg.classList.remove('mh-hid');
+    if (hit() && tg) tg.classList.add('mh-hid');   // zuerst die Beschreibung weglassen,
+    if (hit()) dy.classList.add('mh-hid');          // reicht das nicht, die Tagesaufgabe
+  }
   m.style.setProperty('--phfix', '0px');
   const h = hd.getBoundingClientRect(), r = st.getBoundingClientRect();
   if (!r.height || h.top < r.top) return;   // Menüleiste nicht unten (quer/PC)
@@ -5374,6 +5382,7 @@ function mhFit() {
   if (over > 0) m.style.setProperty('--phfix', over + 'px');
 }
 addEventListener('resize', () => setTimeout(mhFit, 60));
+if (document.fonts) document.fonts.ready.then(() => setTimeout(mhFit, 50));
 function mhMode(tab) {
   const m = $('menu'), on = !VIEW && menuState() === 'start';
   m.classList.toggle('m-game', !VIEW && menuState() !== 'start'); if (!VIEW && menuState() !== 'start') m.style.setProperty('--pzimg', 'url(' + mhImg() + 'tisch-' + MH_LANG + '-' + TABLE_ID + '.webp?v=2)');
