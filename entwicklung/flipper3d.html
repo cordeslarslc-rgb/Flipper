@@ -1574,7 +1574,7 @@ addEventListener('resize', function () { window.__fixH(); }); document.addEventL
         <dt class="only3">Treibsand und Papagei</dt><dd class="only3">Ab und zu öffnet sich ein Treibsand-Strudel im Feld. Er bremst die Kugel, wer genau die Mitte trifft, bekommt 10.000. Die Augen des Idols leuchten in der Farbe des nächsten wichtigen Schusses: grün Brücke, blau Wasserfall, gold Tempeltor. Bei großen Momenten fliegt der Papagei über den Tisch.</dd>
         <dt class="only3">Relikte</dt><dd class="only3">Acht Relikte, jedes hat sein eigenes Ziel: Smaragd (25 Spinner-Drehungen), Schlangenauge (6 Schlangen-Treffer), Wasserkrug (2 Wasserfälle), Jaguarzahn (2× Jaguar-Maul), Lianenknoten (2 Hängebrücken), Goldmaske (4 Idol-Treffer), Opferschale (Fallziele komplett), Glyphe (6 Buchstaben). Sie bleiben über alle Kugeln erhalten. Alle acht: TEMPELSCHATZ mit 150.000 Punkten und 4-Kugel-Multiball.</dd>
         <dt class="only5">Weiche und Stadt-Express</dt><dd class="only5">Ganz oben auf der Minenbahn sitzt eine Weiche mit Formsignal. Steht sie auf Grün, biegt die Lore ab und saust über eine Fachwerkbrücke mitten durch die Stadt nach unten, direkt vor Bandit und Dampflok: 5.000 Punkte (im Multiball 15.000) und danach 2 Sekunden Zeit für einen Meisterschuss. Die Weiche stellst du selbst: Flipper-Taste drücken, während die Lore bergauf fährt. Jeder dritte Treffer auf die Dampflok stellt sie ebenfalls auf Express.</dd>
-        <dt class="only5">Kaktusfeld</dt><dd class="only5">Vier stachelige Kakteen stehen mitten im Feld und lenken die Kugel unberechenbar ab. Jeder Treffer 250 Punkte und zählt als Kaktus-Treffer.</dd>
+        <dt class="only5">Kaktusfeld</dt><dd class="only5">Zwei stachelige Kakteen stehen mitten im Feld und lenken die Kugel unberechenbar ab. Jeder Treffer 250 Punkte und zählt als Kaktus-Treffer.</dd>
         <dt class="only5">Hilfssheriff-Flipper</dt><dd class="only5">Ein dritter Flipper links an der Seite (linke Taste). Von hier aus erreichst du Dampflok, Bandit, Goldmine und die Minenbahn aus nächster Nähe.</dd>
         <dt class="only7">Wilde Wesen</dt><dd class="only7">Nach einigen Treffern in den Wackelbüschen oben rechts oder wenn eine Bahn dich in einen Lebensraum bringt, erscheint ein wildes Wesen über der Fangkapsel. Du hast 30 Sekunden, um es zu fangen.</dd>
         <dt class="only7">Fangen</dt><dd class="only7">Schlangenbahn (Wald), Looping (See), Vulkan-Orbit und Magnet zählen je eine Fang-Stufe, der passende Lebensraum zählt doppelt. Bei 3 von 3 ist es gefangen. Fängst du ein Wesen erneut, entwickelt es sich weiter, bis Stufe 3.</dd>
@@ -1906,7 +1906,7 @@ if (T4) {
 // Goldrausch: Goldmine oben rechts (wie die Kiste), Bandit zum Duell, Dampflok quer übers Feld, Dynamit-Kiste
 let BANDIT = null;
 const TNT = { x: 236, y: 160, r: 10 }, TRAIN_Y = 300;
-const CACTI = T5 ? [[170, 205], [112, 268], [272, 258], [228, 212]].map(([x, y]) => ({ x, y, r: 7, hit: 0, cool: 0 })) : [];
+const CACTI = T5 ? [[112, 268], [272, 258]].map(([x, y]) => ({ x, y, r: 7, hit: 0, cool: 0 })) : [];
 // Behemoth: fünf Hochhäuser (je 4 Treffer) und ein Panzer, der quer übers Feld rollt
 const TOWERS = T6 ? [[214, 168], [212, 214], [304, 132], [298, 184], [298, 236]].map(([x, y], k) => ({ x, y, r: 9, k, hit: 0, cool: 0, fall: 0 })) : [];
 const TANK_Y = T6 ? 316 : 306;
