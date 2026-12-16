@@ -1319,6 +1319,27 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
   .mh-dots i.v { background: rgba(200,215,255,.7); }
   .mh-dots i.on { width: 16px; background: #ffd84d; box-shadow: 0 0 8px rgba(255,216,77,.6); }
 }
+@media (orientation: portrait) {
+  .menu.m-home .mh-onl span { font-size: .8rem; font-weight: 700; color: #cfe0ff; } .menu.m-home .mh-onl b { font-size: .88rem; }
+  .menu.m-home .mh-onl span:has(.onl-n:empty) { display: none; }
+}
+.mh-onl span:has(.onl-n:empty) { display: none; }
+/* Menü-Extras: Rang im Start-Knopf, letztes Battle, Tisch-Plaketten, langsamer Bild-Zoom */
+.mh-rk { white-space: nowrap; }
+.mh-ibs { line-height: 1.35; text-align: center; }
+.mh-ibz { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: top; color: #b9cff5; font-weight: 700; }
+.mh-ibz b { font-weight: 800; }
+.mh-tr { position: absolute; top: 5px; left: 5px; z-index: 1; display: flex; align-items: center; gap: 3px; padding: 2px 7px 2px 5px; border-radius: 999px; font: 800 max(.55rem, .62cqw)/1.2 var(--ui); font-style: normal; letter-spacing: .02em; color: #ffe27a; background: rgba(6,10,30,.78); border: 1px solid rgba(255,216,77,.45); box-shadow: 0 2px 6px rgba(0,0,0,.45); pointer-events: none; }
+.mh-tr svg { width: 1.15em; height: 1.15em; fill: #ffd84d; flex: none; }
+.mh-tr.new { padding: 2px 7px; color: #062a33; background: linear-gradient(#8ff5ff, #36c9e0); border-color: rgba(255,255,255,.6); text-transform: uppercase; letter-spacing: .06em; }
+@media (orientation: portrait) {
+  .mh-tr { font-size: .6rem; top: 4px; left: 4px; }
+  .mh-ibs { font-size: .72rem; }
+  .menu.m-home.mh-tab-home .mh-st i { animation: mhkb 24s ease-in-out infinite alternate; transform-origin: 50% 30%; will-change: transform; }
+  @keyframes mhkb { from { transform: scale(1); } to { transform: scale(1.06) translateY(-.6%); } }
+}
+@media (prefers-reduced-motion: reduce) { .menu.m-home .mh-st i { animation: none !important; } }
+@media (max-width: 560px) { .pv-tbl tr:not(.pv-bgrow) > :nth-child(4) { display: none; } .pview .pv-tbl th, .pview .pv-tbl td { padding-left: 4px; padding-right: 4px; } .pview .pv-tbl { font-size: .8rem; } .pview .pv-tbl th { font-size: .56rem; letter-spacing: .03em; } .pview .pv-tbl td:first-child i { margin-right: 4px; width: 7px; height: 7px; } }
 @media (orientation: portrait) and (max-height: 760px) {
   .menu.m-home .mh-st { --ph: min(77.5vw, max(34vw, calc(100cqh - var(--sat) - 412px))); }
   .menu.m-home .mh { --ph: min(77.5vw, max(34vw, calc(100cqh - 412px))); gap: 9px; padding-bottom: 10px; }
@@ -5047,6 +5068,8 @@ function finishGame(ab) {
   LIFE.last = g; saveLife(); SCORE_AT = g.date; cloudHall(g.score, g.levelMax, !!ab, !!ab); if (ab) hsAddAb(g); liveGameEnd(g);
 }
 const fmtTime = sec => { sec = Math.round(sec); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s2 = sec % 60; return h ? h + ' h ' + m + ' min' : m + ':' + String(s2).padStart(2, '0') + ' min'; };
+const timeLabel = 'Spielzeit';
+const matchTime = t => Number.isFinite(t) && t >= 0 ? fmtTime(t) : '–';
 const fmtShort = n => n >= 1e6 ? (n / 1e6).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' Mio.' : n >= 1e3 ? Math.round(n / 1e3).toLocaleString('de-DE') + ' Tsd.' : String(Math.round(n));
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -5125,7 +5148,7 @@ function renderHome() {
       : `<div class="hero"><p class="eyebrow">Tisch Nachtfalter · 5 Level · 4 Modi · Mondlicht · Glühwürmchen</p><h2>Bereit für die Nacht?</h2>
       <p>Drei Kugeln, ein Ziel pro Level und ein Trichter, der alles verändert. Zweimal in den Trichter bringt Mondlicht: 20 Sekunden doppelte Punkte. Leuchtet ein Glühwürmchen auf dem Feld, fang es mit der Kugel. Schaffe alle vier Modi für die Mondnacht.</p></div>`;
     h += tablesHTML()
-      + `<h3 class="sec">Deine Werte auf diesem Tisch</h3><div class="tiles">${tile('Rekord', fmt(Math.max(best(), LIFE.best)))}${tile('Gespielte Spiele', fmt(LIFE.games))}${tile('Durchschnitt', LIFE.games ? fmt(avg) : '–')}${tile('Spielzeit', LIFE.games ? fmtTime(LIFE.time) : '–')}</div>${dailyCard()}${cloudNote()}`;
+      + `<h3 class="sec">Deine Werte auf diesem Tisch</h3><div class="tiles">${tile('Rekord', fmt(Math.max(best(), LIFE.best)), LIFE.bestGame && LIFE.bestGame.s >= Math.max(best(), LIFE.best) && LIFE.bestGame.t != null ? timeLabel + ' · ' + matchTime(LIFE.bestGame.t) : '')}${tile('Gespielte Spiele', fmt(LIFE.games))}${tile('Durchschnitt', LIFE.games ? fmt(avg) : '–')}${tile('Spielzeit', LIFE.games ? fmtTime(LIFE.time) : '–')}</div>${dailyCard()}${cloudNote()}`;
   } else if (st === 'pause') {
     const mode = S.mode ? MODES[S.mode.i].name + ' · ' + Math.ceil(S.mode.t) + ' s' : S.wizard ? WIZ : S.multiball ? 'Multiball' : 'kein Modus';
     h = `<div class="hero"><p class="eyebrow">Spiel pausiert</p><h2>Pause</h2></div>
@@ -5181,6 +5204,39 @@ const MH_INFO = {
 function mhOn() { return $('menu').classList.contains('m-home'); }
 let mhStw = null;
 function mhStrip() { if (!mhStw) { const sp = $('mhStrip'); mhStw = document.createElement('div'); mhStw.className = 'mh-stw'; mhStw.innerHTML = '<span class="mh-sttl">Tischauswahl</span>'; sp.parentNode.insertBefore(mhStw, sp); mhStw.appendChild(sp); const d = document.createElement('div'); d.className = 'mh-dots'; d.setAttribute('aria-hidden', 'true'); mhStw.appendChild(d); let raf = 0; sp.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; mhDots(); }); }, { passive: true }); addEventListener('resize', mhDots); } return mhStw.querySelector('.mh-strip'); }
+// Rekord und heutiger Platz in der Tagesbestenliste für den gewählten Tisch
+const MH_RANK = {}; let mhCur = '';
+function mhRank(id) {
+  const hall = HALL_OF[id], key = id + '|' + CLOUD.uid, c = MH_RANK[key], now = Date.now();
+  if (!hall || !CLOUD.web || !CLOUD.uid) return null;
+  if (!c || (!c.busy && now - c.t > 60000)) {
+    const o = MH_RANK[key] = { t: now, busy: true, r: c ? c.r : null, up: c ? c.up : 0 };
+    abFetch(() => dayUrl(hall)).then(r => r.ok ? r.json() : null).then(rows => {
+      if (!Array.isArray(rows)) return; const seen = new Set(), sc = []; let rk = null;
+      for (const v of rows) { const k = String(v.player); if (seen.has(k)) continue; seen.add(k); sc.push(+v.s || 0); if (k === String(CLOUD.uid)) { rk = sc.length; break; } }
+      o.r = rk; o.up = rk > 1 ? sc[rk - 2] - sc[rk - 1] : 0;
+    }).catch(() => {}).finally(() => { o.busy = false; if (mhCur === id) mhRecApply(id); });
+  }
+  return c && c.r ? c : null;
+}
+function mhRecApply(id) {
+  mhCur = id; const r = $('mhRec'); if (!r) return;
+  const best = Math.max(0, ...otherDevice(id).map(x => x.s)), bp = BATTLE && !BATTLE.running, rk = bp ? null : mhRank(id);
+  r.hidden = bp || (!best && !rk);
+  const t = best ? 'Dein Rekord: ' + fmt(best) : '', k = rk ? (best ? ' · ' : '') + 'Heute Platz ' + rk.r : '';
+  if ($('mhRecT').textContent !== t) $('mhRecT').textContent = t;
+  if ($('mhRk').textContent !== k) $('mhRk').textContent = k;
+}
+// Tischauswahl: Krönchen mit Rekord auf gespielten Tischen, „Neu“ auf noch nie gespielten
+function mhTiles() {
+  if (!mhStw) return;
+  mhStw.querySelectorAll('.mh-tile[data-pick]').forEach(b => {
+    const best = Math.max(0, ...otherDevice(b.dataset.pick).map(x => x.s));
+    let i = b.querySelector('.mh-tr'); if (!i) { i = document.createElement('i'); i.className = 'mh-tr'; b.appendChild(i); }
+    const h = best ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg>' + fmtShort(best) : 'Neu';
+    if (i._h !== h) { i._h = h; i.innerHTML = h; i.classList.toggle('new', !best); }
+  });
+}
 function mhDots() { if (!mhStw) return; const sp = mhStw.querySelector('.mh-strip'), dw = mhStw.querySelector('.mh-dots'), T = sp.querySelectorAll('.mh-tile'); if (!dw) return; if (dw.children.length !== T.length) dw.innerHTML = '<i></i>'.repeat(T.length); const D = dw.children; if (!sp.clientWidth) return; const a = sp.scrollLeft, b = a + sp.clientWidth; T.forEach((t, i) => { const d = D[i]; if (!d) return; const m = t.offsetLeft + t.offsetWidth / 2; d.classList.toggle('v', m >= a && m <= b); d.classList.toggle('on', t.classList.contains('on')); }); }
 function mhMode(tab) {
   const m = $('menu'), on = !VIEW && menuState() === 'start';
@@ -5212,7 +5268,7 @@ function mhApply(id) {
   set('mhName', TBL_NAME[id] || id); set('mhTag', MH_INFO[id] || '');
   const b = $('mhStart'); if (b) b.hidden = id === TABLE_ID && !premiumOk && !(BATTLE && !BATTLE.running);
   const ps = $('pickStats'); if (ps) ps.hidden = id !== TABLE_ID;
-  const r = $('mhRec'); if (r) { const best = Math.max(0, ...otherDevice(id).map(x => x.s)), bp = BATTLE && !BATTLE.running; r.hidden = !best || bp; if (best) set('mhRec', 'Dein Rekord: ' + fmt(best)); }
+  mhRecApply(id); mhTiles();
 }
 function mhHome() {
   const bpend = BATTLE && !BATTLE.running;
@@ -5222,7 +5278,7 @@ function mhHome() {
     + `<h2 class="mh-name" id="mhName"></h2><p class="mh-tag" id="mhTag"></p>`
     + (bpend ? `<p class="mh-bp">⚔ Battle gegen <b>${esc(BATTLE.oname)}</b> · ${esc(TBL_NAME[BATTLE.tbl])}</p>` : '')
     + `<div id="pickStats">${T4 && !premiumOk ? premiumCard() : ''}</div>`
-    + `<button class="mh-start" id="mhStart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span class="mh-stl"><span>${bpend ? 'Battle starten' : 'Spiel starten'}</span><small class="mh-rec" id="mhRec" hidden></small></span></button>`
+    + `<button class="mh-start" id="mhStart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span class="mh-stl"><span>${bpend ? 'Battle starten' : 'Spiel starten'}</span><small class="mh-rec" id="mhRec" hidden><span id="mhRecT"></span><span class="mh-rk" id="mhRk"></span></small></span></button>`
     + `</div>` + (ACC_OK && !VIEW ? `<div class="mh-right"><div class="mh-bt"><div class="mh-bth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4 14h6.5L9.5 22 20 9.5h-6.6z"/></svg><span>Battle · 1 gegen 1</span></div><button class="mh-bq" id="mhQueue">Gegner suchen</button><div class="mh-bs" id="mhBs" role="status" hidden><span class="mh-ring" aria-hidden="true"></span><div class="mh-bst"><b>Suche Gegner …</b><small id="mhBsT">0:00</small></div><button class="mh-bx" id="mhBx" aria-label="Suche abbrechen" title="Suche abbrechen">✕</button></div><p class="mh-bc" id="mhBc" hidden></p></div>`
       + `<button class="mh-inbox" id="mhInbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span class="mh-ibl"><span>Battle-Postfach</span><small class="mh-ibs" id="mhIbs"></small></span><em class="mh-ibn" id="mhIbn" hidden></em></button></div>`
       + `<div class="mh-dlg" id="mhDlg" hidden><div class="mh-dlgc" role="dialog" aria-modal="true"><button class="mh-x" id="mhDlgX" aria-label="Schließen">✕</button><div id="battleBox"></div></div></div>` : '')
@@ -5241,7 +5297,12 @@ function mhIbApply() {
   let seen = ibSeen(); if (!seen) { seen = done; ibSave(seen); }
   const nw = done.filter(id => !seen.includes(id)).length;
   const h = w || l ? `<b class="w">${w}</b> ${w === 1 ? 'Sieg' : 'Siege'} · <b class="l">${l}</b> ${l === 1 ? 'Niederlage' : 'Niederlagen'}` : o ? `<b>${o}</b> offen` : 'Noch keine Battles';
-  if (s._h !== h) { s._h = h; s.innerHTML = h; }
+  const last = (B.items || []).filter(ibDone)[0];
+  let lh = '';
+  if (last) { const m = lastOf(last.me || []), op = lastOf(last.opp || []), win = last.oleft && !last.left ? 1 : last.left ? -1 : m > op ? 1 : m < op ? -1 : 0;
+    lh = `<br><span class="mh-ibz">Zuletzt: <b class="${win > 0 ? 'w' : win < 0 ? 'l' : ''}">${win > 0 ? 'Sieg' : win < 0 ? 'Niederlage' : 'Unentschieden'}</b> gegen <span translate="no">${esc(last.oname || '???')}</span></span>`; }
+  const hh = h + lh;
+  if (s._h !== hh) { s._h = hh; s.innerHTML = hh; }
   n.hidden = !nw; n.textContent = nw > 9 ? '9+' : String(nw);
   const b = $('mhInbox'); if (b) b.setAttribute('aria-label', 'Battle-Postfach' + (nw ? ', ' + nw + ' neu' : ''));
 }
@@ -5258,7 +5319,7 @@ function mhWire() {
 function mhQueueLbl() { const q = $('mhQueue'); if (!q) return; const t = BQ.found ? 'Gegner gefunden!' : bWaiting() ? 'Jetzt antreten' : 'Gegner suchen'; if (q.textContent !== t) q.textContent = t; const s = BQ.on && !BQ.found; if (!q.hidden && q.offsetHeight) BQ.qh = q.offsetHeight; q.hidden = s; const b = $('mhBs'); if (b) { b.hidden = !s; b.style.height = b.style.minHeight = s && BQ.qh ? BQ.qh + 'px' : ''; } if (s) mhBsTick(); mhBcApply(); }
 function mhBsTick() { const e = $('mhBsT'); if (!e || !BQ.on) return; const t = Math.floor((Date.now() - BQ.t0) / 1000); e.textContent = Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
 setInterval(mhBsTick, 1000);
-function mhBcApply() { const c = $('mhBc'); if (!c) return; if (!BSTATS) { c.hidden = false; c.style.visibility = 'hidden'; if (!c.innerHTML) c.innerHTML = '<b>0</b> <span>spielen gerade Battle</span>'; return; } c.style.visibility = BQ.on && !BQ.found ? 'hidden' : ''; const p = BSTATS.playing | 0, w = BSTATS.searching | 0;   // wie viele gerade im Battle spielen (und warten)
+function mhBcApply() { const c = $('mhBc'); if (!c) return; if (!BSTATS) { c.hidden = false; c.style.visibility = 'hidden'; if (!c.innerHTML) c.innerHTML = '<b>0</b> <span>spielen gerade Battle</span>'; return; } const p = BSTATS.playing | 0, w = BSTATS.searching | 0; c.style.visibility = (BQ.on && !BQ.found) || (!p && !w) ? 'hidden' : '';   // wie viele gerade im Battle spielen (und warten)
   c.innerHTML = '<b>' + p + '</b> <span>' + (p === 1 ? 'spielt gerade Battle' : 'spielen gerade Battle') + '</span>' + (w ? ' · <b>' + w + '</b> <span>' + (w === 1 ? 'wartet' : 'warten') + '</span>' : ''); c.hidden = false; }
 setInterval(() => { if ($('mhBc') && menuOpen() && !document.hidden) loadBstats(); }, 10000);
 addEventListener('keydown', e => { const d = $('mhDlg'); if (e.key === 'Escape' && d && !d.hidden) { d.hidden = true; e.stopPropagation(); e.preventDefault(); } }, true);
@@ -6037,10 +6098,10 @@ async function profileOpen(pid, name) {
   for (const tb of BTABLES) { const x = T[tb]; if (!x) continue; G += x.g | 0; TT += x.time || 0; if ((x.hs || 0) > BEST) { BEST = x.hs; BT = tb; } for (const k in (x.sums || {})) SUM[k] = (SUM[k] || 0) + (+x.sums[k] || 0); }
   const achOn = ACHS.filter(([k]) => d.ach && d.ach[k]);
   let h = head(nm, seen + (d.acc ? `<p class="pv-seen"><span class="pv-acc">Battle-Konto</span>${cleanName(d.acc) !== nm ? ' ' + esc(d.acc) : ''}</p>` : ''));
-  h += `<div class="tiles">${tile('Spiele gesamt', fmt(G), devs > 1 ? 'auf ' + devs + ' Geräten' : '')}${tile('Bester Score', BEST ? fmt(BEST) : '–', BT ? esc(TBL_NAME[BT]) : '')}${tile('Erfolge', achOn.length + ' / ' + ACHS.length, d.streak > 1 ? d.streak + ' Tage Serie' : '')}</div>`;
-  h += `<h3 class="sec">Tische</h3><div class="table-wrap" style="margin-top:0"><table class="pv-tbl"><thead><tr><th>Tisch</th><th>Highscore</th><th>Datum</th><th>Spiele</th><th class="opt">Ø Punkte</th><th class="opt">Level</th></tr></thead><tbody>`
-    + BTABLES.map(tb => { const x = T[tb]; if (!x || (!x.g && !x.hs)) return `<tr class="none"><td class="tc-${tb}"><i></i>${esc(TBL_NAME[tb])}</td><td>–</td><td>–</td><td>0</td><td class="opt">–</td><td class="opt">–</td></tr>`;
-      return `<tr><td class="tc-${tb}"><i></i>${esc(TBL_NAME[tb])}</td><td class="hs">${x.hs ? `<button class="pv-hsb" data-bg="${tb}" aria-expanded="false" title="Rekord-Match anzeigen">${fmt(x.hs)}</button>` : '–'}</td><td>${x.bg && x.bg.s >= x.hs ? dshort(x.bg.d) : '–'}</td><td>${x.g ? fmt(x.g) : x.hs ? '–' : '0'}</td><td class="opt">${x.g ? fmt((x.total || 0) / x.g) : '–'}</td><td class="opt">${x.lv || '–'}</td></tr>`; }).join('') + '</tbody></table></div>';
+  h += `<div class="tiles">${tile('Spiele gesamt', fmt(G), devs > 1 ? 'auf ' + devs + ' Geräten' : '')}${tile('Bester Score', BEST ? fmt(BEST) : '–', BT ? [esc(TBL_NAME[BT]), T[BT].bg?.s === BEST && T[BT].bg.t != null ? matchTime(T[BT].bg.t) : ''].filter(Boolean).join(' · ') : '')}${tile('Erfolge', achOn.length + ' / ' + ACHS.length, d.streak > 1 ? d.streak + ' Tage Serie' : '')}</div>`;
+  h += `<h3 class="sec">Tische</h3><div class="table-wrap" style="margin-top:0"><table class="pv-tbl"><thead><tr><th>Tisch</th><th>Highscore</th><th>Matchdauer</th><th>Datum</th><th>Spiele</th><th>${timeLabel}</th><th class="opt">Ø Punkte</th><th class="opt">Level</th></tr></thead><tbody>`
+    + BTABLES.map(tb => { const x = T[tb]; if (!x || (!x.g && !x.hs)) return `<tr class="none"><td class="tc-${tb}"><i></i>${esc(TBL_NAME[tb])}</td><td>–</td><td>–</td><td>–</td><td>0</td><td>–</td><td class="opt">–</td><td class="opt">–</td></tr>`;
+      return `<tr><td class="tc-${tb}"><i></i>${esc(TBL_NAME[tb])}</td><td class="hs">${x.hs ? `<button class="pv-hsb" data-bg="${tb}" aria-expanded="false" title="Rekord-Match anzeigen">${fmt(x.hs)}</button>` : '–'}</td><td>${matchTime(x.bg?.s === x.hs ? x.bg.t : null)}</td><td>${x.bg && x.bg.s >= x.hs ? dshort(x.bg.d) : '–'}</td><td>${x.g ? fmt(x.g) : x.hs ? '–' : '0'}</td><td>${matchTime(x.g ? x.time : null)}</td><td class="opt">${x.g ? fmt((x.total || 0) / x.g) : '–'}</td><td class="opt">${x.lv || '–'}</td></tr>`; }).join('') + '</tbody></table></div>';
   const hits = STAT_KEYS.filter(([k]) => SUM[k] > 0).sort((a, b) => SUM[b[0]] - SUM[a[0]]);
   if (hits.length) h += `<h3 class="sec">Treffer insgesamt</h3><div class="pv-hits">${hits.map(([k, l]) => `<span class="chip">${esc(l)} <b>${fmt(SUM[k])}</b></span>`).join('')}</div>`;
   h += `<h3 class="sec">Erfolge · ${achOn.length} von ${ACHS.length}</h3><div class="pv-ach">${[...ACHS].sort((a, b) => (d.ach && d.ach[b[0]] ? 1 : 0) - (d.ach && d.ach[a[0]] ? 1 : 0)).map(([k, t, ds]) => { const at = d.ach && d.ach[k]; return `<div class="${at ? 'on' : ''}" title="${esc(ds)}"><b>${esc(t)}</b><small>${at ? new Date(+at).toLocaleDateString('de-DE') : esc(ds)}</small></div>`; }).join('')}</div>`;
@@ -6057,10 +6118,10 @@ async function profileOpen(pid, name) {
     else {
       const hits = STAT_KEYS.filter(([k]) => bg.hits && bg.hits[k] > 0).sort((a, b) => bg.hits[b[0]] - bg.hits[a[0]]);
       inner = `<div class="pv-bg"><div class="pv-bghead"><b>Rekord-Match · ${esc(TBL_NAME[tb])}</b><span>${bg.d ? esc(whenTxt(bg.d)) : ''}</span></div>
-        <div class="pv-bgstats"><span><small>Punkte</small><b>${fmt(bg.s)}</b></span>${bg.lv ? `<span><small>Level</small><b>${bg.lv}</b></span>` : ''}${bg.combo > 1 ? `<span><small>Beste Combo</small><b>×${bg.combo}</b></span>` : ''}</div>
+        <div class="pv-bgstats"><span><small>Punkte</small><b>${fmt(bg.s)}</b></span><span><small>${timeLabel}</small><b>${matchTime(bg.t)}</b></span>${bg.lv ? `<span><small>Level</small><b>${bg.lv}</b></span>` : ''}${bg.combo > 1 ? `<span><small>Beste Combo</small><b>×${bg.combo}</b></span>` : ''}</div>
         ${hits.length ? `<div class="pv-hits">${hits.map(([k, l]) => `<span class="chip">${esc(l)} <b>${fmt(bg.hits[k])}</b></span>`).join('')}</div>` : bg.hits ? '' : '<p class="pv-bgnone" style="margin:0">Einzelne Treffer wurden für dieses ältere Spiel nicht gespeichert.</p>'}</div>`;
     }
-    row.innerHTML = `<td colspan="6">${inner}</td>`; tr.after(row);
+    row.innerHTML = `<td colspan="8">${inner}</td>`; tr.after(row);
   });
 }
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('pview').hidden) { e.stopImmediatePropagation(); $('pview').hidden = true; } }, true);
