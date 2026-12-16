@@ -6304,7 +6304,7 @@ function paintBackdrop(force) {   // Bühnen-/Himmelsbild hinter dem Tisch, pass
   bgCanvas.width = w; bgCanvas.height = h; const g = bgCanvas.getContext('2d'), L = bgLv;
   if (bgImg.ok) {   // Bild füllt den Hintergrund (mittig zugeschnitten), spätere Level etwas dunkler in der Levelfarbe
     const iw = bgImg.naturalWidth, ih = bgImg.naturalHeight, sc = Math.max(w / iw, h / ih);
-    g.drawImage(bgImg, (w - iw * sc) * BG_X, (h - ih * sc) / 2, iw * sc, ih * sc);
+    g.drawImage(bgImg, (w - iw * sc) * (w < h * .8 ? .5 : BG_X), (h - ih * sc) / 2, iw * sc, ih * sc);   // hochkant steht der Tisch davor: mittiger Ausschnitt, keine halb verdeckten Figuren am Rand
     const lv = Math.max(0, LEVELS.indexOf(L)), dim = [0, .14, .32, .42, .08][lv] || 0;
     if (dim) { g.fillStyle = hexCss(L.bg, dim); g.fillRect(0, 0, w, h); }
     const D = Math.max(w, h), vg = g.createRadialGradient(w / 2, h / 2, D * .3, w / 2, h / 2, D * .8); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.35)'); g.fillStyle = vg; g.fillRect(0, 0, w, h);
@@ -10229,34 +10229,34 @@ const camPos = new THREE.Vector3(0, 40, 45), camLook = new THREE.Vector3(0, 0, 0
 const tmp = new THREE.Vector3();
 // Hochformat (Handy/Tablet): Automat so einpassen, dass er zwischen Punkteleiste oben und Level-Anzeige unten liegt
 const fitCam = new THREE.PerspectiveCamera(), fitV = new THREE.Vector3();
-let fitKey = '', fitRes = null, camOff = 0, camOffOn = false;
+let fitKey = '', fitRes = null, camOff = 0, camOffX = 0, camOffOn = false;
 function hudBand(H) {
   let top = 0, bot = 0;
   for (const e of document.querySelectorAll('.hud h1, .hud .stats, #wbar')) { const r = e.getBoundingClientRect(); if (r.height) top = Math.max(top, r.bottom); }
   const pl = document.querySelector('.pills .pill'); if (pl) { const r = pl.getBoundingClientRect(); if (r.height && r.top > H * .5) bot = H - r.top; }
   return [top + 6, bot + 6];
 }
-function camFit(pos, look) {
+function camFit(pos, look, flat) {   // flat: nur Spielfeld einpassen (Ansichten ohne Anzeigetafel)
   const W = canvas.clientWidth, H = canvas.clientHeight;
-  if (!W || !H) return { pos, off: 0 };
+  if (!W || !H) return { pos, off: 0, ox: 0 };
   let [ht, hb] = hudBand(H);
   if (W > H * 1.05) ht = 8;   // Querformat (PC): Anzeigen stehen links/rechts, oben reicht ein schmaler Rand
-  const key = [camMode, W, H, Math.round(ht), Math.round(hb), pos.x.toFixed(2), pos.y.toFixed(2), pos.z.toFixed(2)].join('|');
+  const key = [camMode, flat ? 1 : 0, W, H, Math.round(ht), Math.round(hb), pos.x.toFixed(2), pos.y.toFixed(2), pos.z.toFixed(2)].join('|');
   if (key === fitKey) return fitRes;
   const lo = -1 + 2 * hb / H, hi = 1 - 2 * ht / H;
   // Eckpunkte: Aufsatz oben (vorne und hinten), Glas vorne, Unterkasten unten (Handy nur Aufsatz vorne bis Glas: der Tisch bleibt so groß wie möglich)
-  const big = Math.min(W, H) >= 520, pts = [[-11.3, 15.6, -19.1], [11.3, 15.6, -19.1], [-11.3, 1.9, 20.3], [11.3, 1.9, 20.3]].concat(big ? [[-11.4, 15.5, -22.5], [11.4, 15.5, -22.5], [-11.3, -3.05, 19.3], [11.3, -3.05, 19.3]] : []).map(q => table.localToWorld(new THREE.Vector3(...q)));
+  const big = Math.min(W, H) >= 520, pts = (flat ? [[-11.3, 1.9, -19.3], [11.3, 1.9, -19.3], [-11.3, 1.9, 20.3], [11.3, 1.9, 20.3]] : [[-11.3, 15.6, -19.1], [11.3, 15.6, -19.1], [-11.3, 1.9, 20.3], [11.3, 1.9, 20.3]].concat(big ? [[-11.4, 15.5, -22.5], [11.4, 15.5, -22.5], [-11.3, -3.05, 19.3], [11.3, -3.05, 19.3]] : [])).map(q => table.localToWorld(new THREE.Vector3(...q)));
   fitCam.fov = camera.fov; fitCam.aspect = W / H; fitCam.updateProjectionMatrix();
-  const p = pos.clone(); let off = 0;
+  const p = pos.clone(); let off = 0, ox = 0;
   for (let it = 0; it < 6; it++) {
     fitCam.position.copy(p); fitCam.lookAt(look); fitCam.updateMatrixWorld();
-    let y0 = 9, y1 = -9, x1 = 0;
-    for (const q of pts) { fitV.copy(q).project(fitCam); y0 = Math.min(y0, fitV.y); y1 = Math.max(y1, fitV.y); x1 = Math.max(x1, Math.abs(fitV.x)); }
-    const sc = Math.max((y1 - y0) / (hi - lo) * 1.02, x1 / .97);
-    if (it === 5 || Math.abs(sc - 1) < .005) { off = -((y1 + y0) / 2 - (hi + lo) / 2) * H / 2; break; }
+    let y0 = 9, y1 = -9, x0 = 9, x1 = -9;
+    for (const q of pts) { fitV.copy(q).project(fitCam); y0 = Math.min(y0, fitV.y); y1 = Math.max(y1, fitV.y); x0 = Math.min(x0, fitV.x); x1 = Math.max(x1, fitV.x); }
+    const sc = Math.max((y1 - y0) / (hi - lo) * 1.02, (x1 - x0) / 2 / .97);   // waagerecht wird mittig geschoben, daher zählt die Breite
+    if (it === 5 || Math.abs(sc - 1) < .005) { off = -((y1 + y0) / 2 - (hi + lo) / 2) * H / 2; ox = (x1 + x0) / 2 * W / 2; break; }
     p.sub(look).multiplyScalar(clamp(sc, .8, 1.6)).add(look);
   }
-  fitKey = key; fitRes = { pos: p, off }; return fitRes;
+  fitKey = key; fitRes = { pos: p, off, ox }; return fitRes;
 }
 // Wie weit muss das Bild hoch, damit die Vorderkante des Automaten unten ganz zu sehen ist? (Pixel, 0 = passt)
 function frontFit(pos, look) {
@@ -10289,21 +10289,24 @@ function updateCamera(dt) {
     pos = new THREE.Vector3(Math.sin(a) * 29 * fit * (1 + back * .6), (15 + back * 14) * fit, Math.cos(a) * 34 * fit * (1 + back * 1.4)); look = new THREE.Vector3(0, 3 + back * 2, 0);
   }
   else if (camMode === 5) {   // Oben folgen: dicht über der Kugel
-    const [bx, bz] = lead ? P(lead.x, lead.y) : [0, 0], cx = clamp(bx, -5, 5), cz = clamp(bz, -12, 13);
-    pos = table.localToWorld(new THREE.Vector3(cx, 24 * Math.min(fit, 1.4), cz + 3)); look = new THREE.Vector3(cx, 0, cz - .5);
+    const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), d = Math.max(26, 12.6 / (t * camera.aspect)), hl = d * t * .92, hw = d * t * camera.aspect;   // ganze Breite im Bild
+    const [bx, bz] = lead ? P(lead.x, lead.y) : [0, 0], cx = clamp(bx, -Math.max(0, 12 - hw), Math.max(0, 12 - hw)), cz = hl >= 20 ? 0 : clamp(bz, -20 + hl, 20.5 - hl);
+    pos = table.localToWorld(new THREE.Vector3(cx, d, cz + 3)); look = new THREE.Vector3(cx, 0, cz - .5);
   }
   else {
     const [bx, bz] = lead ? P(lead.x, lead.y) : [0, 0];
-    pos = new THREE.Vector3(bx * .45, 14 * fit, clamp(bz + 16, -2, 28) * Math.min(fit, 1.3) + 2);
-    look = new THREE.Vector3(bx * .8, 0, bz - 2);
+    const lz = Math.min(bz - 2, 5), lx = clamp(bx * .8, -6, 6);   // nie tiefer als die Flipper schauen: sonst füllt das Gehäuse das Bild
+    pos = new THREE.Vector3(lx * .55, 18 * fit, clamp(lz + 18, -2, 29) * Math.min(fit, 1.3) + 2);
+    look = new THREE.Vector3(lx, 0, lz);
   }
   table.localToWorld(look);
   const k = 1 - Math.exp(-dt * (camMode === 1 ? 4 : 6));
   let offT = 0;
-  if (camMode === 0 || camMode === 6) { const r = camFit(pos, look); pos = r.pos; offT = r.off; }
+  let offX = 0;
+  if ([0, 2, 4, 6, 7, 8, 9].includes(camMode)) { const r = camFit(pos, look, camMode === 2 || (camMode === 7 && camera.aspect < 1)); pos = r.pos; offT = r.off; offX = r.ox; }   // alle festen Ansichten: ganzer Tisch im Bild, mittig
   else if (camMode === 1 && lead) offT = frontFit(pos, look) * clamp((lead.y - 380) / 180, 0, 1);   // Kugel unten: Bild hochschieben, damit die Vorderkante nicht abgeschnitten ist
-  camOff += (offT - camOff) * k;
-  if (Math.abs(camOff) > .5) { const W = canvas.clientWidth, H = canvas.clientHeight; camera.setViewOffset(W, H, 0, camOff, W, H); camOffOn = true; }
+  camOff += (offT - camOff) * k; camOffX += (offX - camOffX) * k;
+  if (Math.abs(camOff) > .5 || Math.abs(camOffX) > .5) { const W = canvas.clientWidth, H = canvas.clientHeight; camera.setViewOffset(W, H, camOffX, camOff, W, H); camOffOn = true; }
   else if (camOffOn) { camera.clearViewOffset(); camOffOn = false; }
   camPos.lerp(pos, k); camLook.lerp(look, k);
   camera.position.copy(camPos);
