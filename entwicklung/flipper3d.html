@@ -843,7 +843,12 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
 }
 /* Fast quadratische Bildschirme: rechts ist kein Platz neben dem Flipper, Battle und Postfach links unter Start, nebeneinander */
 @media (orientation: landscape) and (min-height: 561px) {   /* Battle und Postfach links unter Start: der Tisch rechts bleibt frei */
-  .mh-right { display: grid; grid-template-columns: 1.35fr 1fr; align-items: stretch; right: auto; top: auto; left: max(28px, calc(var(--ox) + var(--ws) * .072)); bottom: calc(var(--hs) * .241 - var(--bo) + 26px); width: min(500px, 40cqw); gap: 12px; }
+  .mh { --cw: clamp(380px, 28cqw, 470px); }   /* eine Spalte: Start, Tagesaufgabe und Battle gleich breit */
+  .mh-start, .mh-left .mh-day { width: var(--cw); }
+  .mh-left .mh-day { margin-top: 12px; }
+  .mh-right { display: grid; grid-template-columns: 1.5fr 1fr; align-items: stretch; right: auto; top: var(--rtop, auto); left: max(28px, calc(var(--ox) + var(--ws) * .072)); bottom: auto; width: var(--cw); gap: 12px; }
+  .mh-right .mh-bt, .mh-right .mh-inbox { box-sizing: border-box; border-radius: 14px; }
+  .mh-right .mh-bth span, .mh-right .mh-inbox { white-space: nowrap; } .mh-right .mh-inbox { letter-spacing: .03em; padding: 10px 6px; }
   .mh-inbox { flex-direction: column; gap: 6px; padding: 10px 8px; line-height: 1.15; text-align: center; }
   .mh-right .mh-bth { font-size: clamp(1rem, 1.1cqw, 1.2rem); } .mh-right .mh-bq { min-height: 46px; font-size: clamp(.95rem, 1cqw, 1.1rem); } .mh-right .mh-inbox { min-height: 0; font-size: clamp(.9rem, .95cqw, 1.05rem); }
 }
@@ -5372,8 +5377,17 @@ function mhFit() {
   if (dy && rr) {
     const tg = m.querySelector('.mh-left .mh-tag'), hit = () => { const a = dy.getBoundingClientRect(), b = rr.getBoundingClientRect(); return a.height && b.height && a.bottom + 10 > b.top && a.top < b.bottom && a.right > b.left && a.left < b.right; };
     dy.classList.remove('mh-hid'); if (tg) tg.classList.remove('mh-hid');
-    if (hit() && tg) tg.classList.add('mh-hid');   // zuerst die Beschreibung weglassen,
-    if (hit()) dy.classList.add('mh-hid');          // reicht das nicht, die Tagesaufgabe
+    if (matchMedia('(orientation: landscape) and (min-height: 561px)').matches) {   // Battle direkt unter Start/Tagesaufgabe, mit Abstand zur Tischauswahl
+      const mh = m.querySelector('.mh'), sb = m.querySelector('.mh-start');
+      const place = () => { const a = dy.offsetHeight && !dy.classList.contains('mh-hid') ? dy : sb; m.style.setProperty('--rtop', Math.round(a.getBoundingClientRect().bottom - mh.getBoundingClientRect().top + 12) + 'px'); };
+      const fits = () => rr.getBoundingClientRect().bottom + 34 <= st.getBoundingClientRect().top;
+      place(); if (!fits() && tg) { tg.classList.add('mh-hid'); place(); }   // zuerst die Beschreibung weglassen,
+      if (!fits()) { dy.classList.add('mh-hid'); place(); }                    // reicht das nicht, die Tagesaufgabe
+    } else {
+      m.style.removeProperty('--rtop');
+      if (hit() && tg) tg.classList.add('mh-hid');
+      if (hit()) dy.classList.add('mh-hid');
+    }
   }
   m.style.setProperty('--phfix', '0px');
   const h = hd.getBoundingClientRect(), r = st.getBoundingClientRect();
