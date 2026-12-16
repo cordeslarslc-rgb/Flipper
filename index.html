@@ -5219,7 +5219,7 @@ function mhRank(id) {
   return c && c.r ? c : null;
 }
 function mhRecApply(id) {
-  mhCur = id; const r = $('mhRec'); if (!r) return;
+  mhCur = id; menuPrefetch(); const r = $('mhRec'); if (!r) return;
   const best = Math.max(0, ...otherDevice(id).map(x => x.s)), bp = BATTLE && !BATTLE.running, rk = bp ? null : mhRank(id);
   r.hidden = bp || (!best && !rk);
   const t = best ? 'Dein Rekord: ' + fmt(best) : '', k = rk ? (best ? ' · ' : '') + 'Alltime Platz ' + rk.r : '';
@@ -5236,11 +5236,27 @@ function mhTiles() {
     if (i._h !== h) { i._h = h; i.innerHTML = h; i.classList.toggle('new', !best); }
   });
 }
+// Beim Öffnen des Menüs alles für die anderen Tische im Hintergrund vorladen (Tischbilder, Alltime-Platz, Bestenlisten),
+// damit beim Tischwechsel nichts nachlädt
+let mpT = 0, mpU = ''; const MP_IMG = [];
+function menuPrefetch() {
+  const ids = Object.keys(HALL_OF);
+  if (!MP_IMG.length && typeof mhU !== 'function') ids.forEach(id => { const im = new Image(); im.decoding = 'async'; im.src = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=2'; MP_IMG.push(im); });
+  if (!(CLOUD.web || CLOUD.ready) || (mpU === String(CLOUD.uid) && Date.now() - mpT < 30000)) return; mpT = Date.now(); mpU = String(CLOUD.uid);
+  ids.forEach((t, i) => setTimeout(() => {
+    try {
+      if (t === TABLE_ID) { if (CLOUD.web) { webLoad(); webLoadDay(); } }
+      else { loadOther(t, 'all'); if (CLOUD.web && (hsView === 'today' || hsView === 'week')) loadOther(t, hsView === 'week' ? 'week' : 'day'); }
+      if (mhRank(t) && mhCur === t) mhRecApply(t);
+    } catch (e) {}
+  }, i * 150));
+}
 function mhDots() { if (!mhStw) return; const sp = mhStw.querySelector('.mh-strip'), dw = mhStw.querySelector('.mh-dots'), T = sp.querySelectorAll('.mh-tile'); if (!dw) return; if (dw.children.length !== T.length) dw.innerHTML = '<i></i>'.repeat(T.length); const D = dw.children; if (!sp.clientWidth) return; const a = sp.scrollLeft, b = a + sp.clientWidth; T.forEach((t, i) => { const d = D[i]; if (!d) return; const m = t.offsetLeft + t.offsetWidth / 2; d.classList.toggle('v', m >= a && m <= b); d.classList.toggle('on', t.classList.contains('on')); }); }
 function mhMode(tab) {
   const m = $('menu'), on = !VIEW && menuState() === 'start';
   m.classList.toggle('m-game', !VIEW && menuState() !== 'start'); if (!VIEW && menuState() !== 'start') m.style.setProperty('--pzimg', 'url(' + mhImg() + 'tisch-' + MH_LANG + '-' + TABLE_ID + '.webp?v=2)');
   m.classList.toggle('m-home', on); m.classList.toggle('mh-tab-home', on && tab === 'home');
+  setTimeout(menuPrefetch, 250);
   if (!on) return;
   const o = $('mhOnl'); if (o.parentNode.tagName === 'HEADER') o.parentNode.parentNode.insertBefore(o, o.parentNode); o.hidden = !(LIVE_OK || IS_PORTAL); if (!o.hidden) onlineUi();
   const sp = mhStrip();
