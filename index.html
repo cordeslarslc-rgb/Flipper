@@ -4674,15 +4674,25 @@ function cloudSave() {
     CLOUD.db.doc('data/users/' + CLOUD.uid + '/' + PROFILE_DOC).set({ life: LIFE, hs: hiscores.map(({ n, s }) => ({ n, s })), daily: DAILY, ach: ACH, tag: playerTag, v: 1, at: Date.now() }).catch(() => {});
   }, 400);
 }
+// Ergebnis mit der echten Spielzeit eintragen: kommt ein Spiel erst später an (abgebrochen und beim nächsten Start nachgetragen,
+// oder ohne Namen bis zum Verlassen zurückgehalten), stempelt der Server sonst die Uhrzeit des Eintragens.
+let SCORE_AT = 0;
+async function scorePost(o) {
+  const t = SCORE_AT, now = Date.now(), at = t && t < now - 60000 ? new Date(Math.max(now - 1728e5, t)).toISOString() : '';
+  const post = b => fetch(ONLINE.url + '/rest/v1/scores', { method: 'POST', keepalive: true, headers: webHeaders({ Prefer: 'return=minimal' }), body: JSON.stringify(b) });
+  if (!at) return post(o);
+  const r = await post(Object.assign({}, o, { at }));
+  return r.status >= 400 && r.status < 500 ? post(o) : r;   // Server nimmt keine eigene Zeit an: ohne Zeit nochmal
+}
 function cloudHall(score, lv, now, ab) {
   // Sofort bei Spielende eintragen, sobald ein Name bekannt ist (Konto, CrazyGames-Name oder zuletzt benutzter Name).
   // Nur ganz ohne Namen wartet der Eintrag auf die Namenseingabe – und wird spätestens beim Verlassen der Seite gesendet.
   const known = (ACC_OK && ACC.token && ACC.name) || cleanName(playerTag);
-  if (!now && !known && score > 0 && S.score > (hiscores[4]?.s || 0)) { CLOUD.pending = { score, lv }; return; }
+  if (!now && !known && score > 0 && S.score > (hiscores[4]?.s || 0)) { CLOUD.pending = { score, lv, at: SCORE_AT }; return; }
   if (CLOUD.web && score > 0) {
     const mine = CLOUD.hall.find(h => h.id === CLOUD.uid), myDay = dayLast && !dayErr ? (dayRows.find(h => h.id === CLOUD.uid) || { s: 0 }) : null;
     if (mine && mine.s >= score && myDay && myDay.s >= score) return;
-    const send = n => fetch(ONLINE.url + '/rest/v1/scores', { method: 'POST', keepalive: true, headers: webHeaders({ Prefer: 'return=minimal' }), body: JSON.stringify({ player: CLOUD.uid, tbl: HALL, n, ...(ab && AB_OK ? { ab: true } : {}), s: Math.min(99999999, Math.floor(score)), lv: Math.min(99, Math.max(1, lv | 0)) }) });
+    const send = n => scorePost({ player: CLOUD.uid, tbl: HALL, n, ...(ab && AB_OK ? { ab: true } : {}), s: Math.min(99999999, Math.floor(score)), lv: Math.min(99, Math.max(1, lv | 0)) });
     const full = cleanName(playerTag) || '???', short = full.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3) || '???';
     const sendA = async n => { let r = await send(n); if (ab && AB_OK && await abCol(r)) { AB_OK = false; r = await send(n); } return r; };
     sendA(full).then(r => r.status === 400 && full !== short ? sendA(short) : r).then(() => { webLoad(true); webLoadDay(true); webLoadWeek(true); }).catch(() => {});
@@ -4828,7 +4838,7 @@ function finishGame(ab) {
   LIFE.levelMax = Math.max(LIFE.levelMax, g.levelMax); LIFE.comboMax = Math.max(LIFE.comboMax, g.comboMax);
   STAT_KEYS.forEach(([k]) => LIFE.sums[k] = (LIFE.sums[k] || 0) + g[k]);
   LIFE.hist.push({ s: g.score, d: g.date, lv: g.levelMax, t: Math.round(g.dur) }); if (LIFE.hist.length > 30) LIFE.hist = LIFE.hist.slice(-30);
-  LIFE.last = g; saveLife(); cloudHall(g.score, g.levelMax, !!ab, !!ab); if (ab) hsAddAb(g); liveGameEnd(g);
+  LIFE.last = g; saveLife(); SCORE_AT = g.date; cloudHall(g.score, g.levelMax, !!ab, !!ab); if (ab) hsAddAb(g); liveGameEnd(g);
 }
 const fmtTime = sec => { sec = Math.round(sec); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s2 = sec % 60; return h ? h + ' h ' + m + ' min' : m + ':' + String(s2).padStart(2, '0') + ' min'; };
 const fmtShort = n => n >= 1e6 ? (n / 1e6).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' Mio.' : n >= 1e3 ? Math.round(n / 1e3).toLocaleString('de-DE') + ' Tsd.' : String(Math.round(n));
@@ -5560,13 +5570,13 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) abort
 addEventListener('pagehide', () => { if (!runLive()) return; try { localStorage.removeItem('kb-abort'); } catch (e) {} try { finishGame(true); } catch (e) {} S.over = true; });
 function abortRecover() {
   let a = null; try { a = JSON.parse(localStorage.getItem('kb-abort') || 'null'); localStorage.removeItem('kb-abort'); } catch (e) {}
-  if (!a || !(a.s > 0) || !a.hall || !CLOUD.web || !CLOUD.uid) return;
+  if (!a || !(a.s > 0) || !a.hall || !CLOUD.web || !CLOUD.uid) return; SCORE_AT = a.d || 0;
   const n = cleanName(playerTag) || '???', base = { player: CLOUD.uid, tbl: a.hall, n, s: Math.min(99999999, Math.floor(a.s)), lv: Math.min(99, Math.max(1, a.lv | 0)) };
-  const go = withAb => fetch(ONLINE.url + '/rest/v1/scores', { method: 'POST', keepalive: true, headers: webHeaders({ Prefer: 'return=minimal' }), body: JSON.stringify(withAb ? Object.assign({ ab: true }, base) : base) });
+  const go = withAb => scorePost(withAb ? Object.assign({ ab: true }, base) : base);
   go(AB_OK).then(async r => { if (AB_OK && await abCol(r)) { AB_OK = false; return go(false); } }).then(() => { webLoad(true); webLoadDay(true); webLoadWeek(true); }).catch(() => {});
   if (a.key === KEY) hsAddAb({ score: a.s, date: a.d });
 }
-function flushPending() { if (CLOUD.pending) { const q = CLOUD.pending; CLOUD.pending = null; cloudHall(q.score, q.lv, true); } }
+function flushPending() { if (CLOUD.pending) { const q = CLOUD.pending; CLOUD.pending = null; SCORE_AT = q.at || 0; cloudHall(q.score, q.lv, true); } }
 addEventListener('pagehide', flushPending); document.addEventListener('visibilitychange', () => { if (document.hidden) flushPending(); });
 const HALL_OF = { nachtfalter: 'halloffame', tiefsee: 'halloffame2', jaguar: 'halloffame3', buehnenbrand: 'halloffame4', goldrausch: 'halloffame5', behemoth: 'halloffame6', wildfang: 'halloffame7', piratenbucht: 'halloffame8' };
 let hsTbl = TABLE_ID;
