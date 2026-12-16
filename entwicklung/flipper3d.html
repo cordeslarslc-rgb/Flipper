@@ -1260,7 +1260,7 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
 .mh-rec[hidden] { display: none; }
 .mh-dots { display: none; }
 @media (orientation: portrait) {
-  .menu.m-home { --sat: calc(env(safe-area-inset-top, 0px) + var(--mhx, 0px)); --sab: env(safe-area-inset-bottom, 0px); --mhbar: 58px; }
+  .menu.m-home { --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px); --mhbar: 58px; }
   /* Menüleiste unten, Daumen-erreichbar; Tischbild beginnt direkt unter der Statusleiste */
   .menu.m-home .menu-card { padding: var(--sat) 0 0 !important; }
   .menu.m-home .menu-head { order: 2; height: calc(var(--mhbar) + var(--sab)) !important; padding: 0 max(6px, env(safe-area-inset-right, 0px)) var(--sab) max(6px, env(safe-area-inset-left, 0px)) !important; background: linear-gradient(rgba(10,14,36,.94), rgba(5,8,22,.98)) !important; border-top: 1px solid rgba(140,170,255,.18); box-shadow: 0 -10px 30px rgba(0,0,0,.45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
@@ -1268,8 +1268,10 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
   .menu.m-home .tabs { gap: 4px; }
   .menu.m-home .tabs button { min-height: 50px; border-radius: 14px; }
   .menu.m-home .tabs button { position: relative; overflow: visible; }
-  .menu.m-home .tabs button[aria-selected="true"] { background: radial-gradient(70% 80% at 50% 0%, rgba(255,216,77,.2), transparent 75%) !important; box-shadow: none; color: #ffd84d; }
-  .menu.m-home .tabs button[aria-selected="true"]::before { content: ''; position: absolute; top: -4px; left: 32%; right: 32%; height: 3px; border-radius: 0 0 4px 4px; background: #ffd84d; box-shadow: 0 0 10px rgba(255,216,77,.8); }
+  .menu.m-home .tabs button { background: none !important; box-shadow: none !important; gap: 3px; }
+  .menu.m-home .tabs button svg { box-sizing: content-box; padding: 3px 16px; border-radius: 999px; transition: background .2s; }
+  .menu.m-home .tabs button[aria-selected="true"] { color: #ffd84d; }
+  .menu.m-home .tabs button[aria-selected="true"] svg { background: rgba(255,216,77,.18); box-shadow: inset 0 0 0 1px rgba(255,216,77,.35); }
   .menu.m-home .mh-bg { top: 0; bottom: calc(var(--mhbar) + var(--sab)); }
   .menu.m-home .mh-st { top: var(--sat); --ph: min(77.5vw, max(46vw, calc(100cqh - var(--sat) - 485px))); }
   .menu.m-home .mh { --ph: min(77.5vw, max(46vw, calc(100cqh - 485px))); gap: 12px; padding-bottom: 14px; }
