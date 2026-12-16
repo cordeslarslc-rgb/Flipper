@@ -1364,8 +1364,9 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
 @media (orientation: portrait) {
   .menu.m-home.mh-tab-home .mh-logo { position: absolute; z-index: 3; top: 8px; left: max(8px, env(safe-area-inset-left, 0px)); width: min(36vw, 180px); margin: 0; filter: drop-shadow(0 4px 10px rgba(0,0,0,.7)); }
   .menu.m-home.mh-tab-home .mh-name { margin-top: -28px; position: relative; z-index: 2; }
-  .menu.m-home.mh-tab-home .mh-st { --ph: min(77.5vw, max(40vw, calc(100cqh - var(--sat) - 462px))); }
-  .menu.m-home.mh-tab-home .mh { --ph: min(77.5vw, max(40vw, calc(100cqh - 462px))); }
+  .menu.m-home.mh-tab-home .mh-st { --ph: min(77.5vw, max(40vw, calc(100cqh - var(--sat) - 418px))); }
+  .menu.m-home.mh-tab-home .mh { --ph: min(77.5vw, max(40vw, calc(100cqh - 418px))); }
+  .menu.m-home .mh-left .mh-tag { display: none; }
   .menu.m-home .mh-me { display: none !important; }
   .menu.m-home .tabs [data-tab="profile"]:has(.tab-av:not(:empty)) svg { display: none; }
   .menu.m-home .tab-av:not(:empty) { position: relative; display: grid; font-style: normal; overflow: visible; place-items: center; box-sizing: content-box; width: 22px; height: 22px; margin: 3px 0; border-radius: 50%; font: 400 .85rem/1 "Lilita One", var(--display); color: #2a1600; background: radial-gradient(circle at 35% 30%, #fff2b0, #ffd84d 55%, #e6a316); letter-spacing: 0; }
