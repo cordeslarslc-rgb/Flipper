@@ -1335,8 +1335,6 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
 @media (orientation: portrait) {
   .mh-tr { font-size: .6rem; top: 4px; left: 4px; }
   .mh-ibs { font-size: .72rem; }
-  .menu.m-home.mh-tab-home .mh-st i { animation: mhkb 24s ease-in-out infinite alternate; transform-origin: 50% 30%; will-change: transform; }
-  @keyframes mhkb { from { transform: scale(1); } to { transform: scale(1.06) translateY(-.6%); } }
 }
 @media (prefers-reduced-motion: reduce) { .menu.m-home .mh-st i { animation: none !important; } }
 @media (max-width: 560px) { .pv-tbl tr:not(.pv-bgrow) > :nth-child(4) { display: none; } .pview .pv-tbl th, .pview .pv-tbl td { padding-left: 4px; padding-right: 4px; } .pview .pv-tbl { font-size: .8rem; } .pview .pv-tbl th { font-size: .56rem; letter-spacing: .03em; } .pview .pv-tbl td:first-child i { margin-right: 4px; width: 7px; height: 7px; } }
@@ -5211,10 +5209,11 @@ function mhRank(id) {
   if (!hall || !CLOUD.web || !CLOUD.uid) return null;
   if (!c || (!c.busy && now - c.t > 60000)) {
     const o = MH_RANK[key] = { t: now, busy: true, r: c ? c.r : null, up: c ? c.up : 0 };
-    abFetch(() => dayUrl(hall)).then(r => r.ok ? r.json() : null).then(rows => {
-      if (!Array.isArray(rows)) return; const seen = new Set(), sc = []; let rk = null;
-      for (const v of rows) { const k = String(v.player); if (seen.has(k)) continue; seen.add(k); sc.push(+v.s || 0); if (k === String(CLOUD.uid)) { rk = sc.length; break; } }
-      o.r = rk; o.up = rk > 1 ? sc[rk - 2] - sc[rk - 1] : 0;
+    const B = ONLINE.url + '/rest/v1/bestenliste?tbl=eq.' + hall;
+    fetch(B + '&select=s&player=eq.' + encodeURIComponent(CLOUD.uid) + '&order=s.desc&limit=1', { headers: webHeaders() }).then(r => r.ok ? r.json() : null).then(async rows => {
+      const me = Array.isArray(rows) && rows[0] ? Math.floor(+rows[0].s || 0) : 0; if (!me) { o.r = null; return; }
+      const r = await fetch(B + '&select=player&s=gt.' + me, { headers: webHeaders({ Prefer: 'count=exact', Range: '0-0' }) });
+      const m = /\/(\d+)/.exec(r.headers.get('content-range') || ''); if (r.ok && m) o.r = +m[1] + 1;
     }).catch(() => {}).finally(() => { o.busy = false; if (mhCur === id) mhRecApply(id); });
   }
   return c && c.r ? c : null;
@@ -5223,7 +5222,7 @@ function mhRecApply(id) {
   mhCur = id; const r = $('mhRec'); if (!r) return;
   const best = Math.max(0, ...otherDevice(id).map(x => x.s)), bp = BATTLE && !BATTLE.running, rk = bp ? null : mhRank(id);
   r.hidden = bp || (!best && !rk);
-  const t = best ? 'Dein Rekord: ' + fmt(best) : '', k = rk ? (best ? ' · ' : '') + 'Heute Platz ' + rk.r : '';
+  const t = best ? 'Dein Rekord: ' + fmt(best) : '', k = rk ? (best ? ' · ' : '') + 'Alltime Platz ' + rk.r : '';
   if ($('mhRecT').textContent !== t) $('mhRecT').textContent = t;
   if ($('mhRk').textContent !== k) $('mhRk').textContent = k;
 }
@@ -5300,7 +5299,7 @@ function mhIbApply() {
   const last = (B.items || []).filter(ibDone)[0];
   let lh = '';
   if (last) { const m = lastOf(last.me || []), op = lastOf(last.opp || []), win = last.oleft && !last.left ? 1 : last.left ? -1 : m > op ? 1 : m < op ? -1 : 0;
-    lh = `<br><span class="mh-ibz">Zuletzt: <b class="${win > 0 ? 'w' : win < 0 ? 'l' : ''}">${win > 0 ? 'Sieg' : win < 0 ? 'Niederlage' : 'Unentschieden'}</b> gegen <span translate="no">${esc(last.oname || '???')}</span></span>`; }
+    lh = `<br><span class="mh-ibz">Zuletzt: <b class="${win > 0 ? 'w' : win < 0 ? 'l' : ''}">${last.left ? 'Rausgegangen' : last.oleft ? 'Gegner raus' : win > 0 ? 'Sieg' : win < 0 ? 'Niederlage' : 'Unentschieden'}</b> gegen <span translate="no">${esc(last.oname || '???')}</span></span>`; }
   const hh = h + lh;
   if (s._h !== hh) { s._h = hh; s.innerHTML = hh; }
   n.hidden = !nw; n.textContent = nw > 9 ? '9+' : String(nw);
