@@ -6787,7 +6787,8 @@ for (const sx of [-1, 1]) {
   }
 }
 const apronArt = cabArt(1024, 100, 'apron', 37);
-const apron = add3(new THREE.Mesh(new THREE.BoxGeometry(22.4, 1.4, 2.2), [cabMat, cabMat, artMat(apronArt), cabMat, artMat(apronArt), cabMat])); apron.position.set(0, .7, 18.9);
+const apronFront = cabArt(1024, 100, 'apronb', 41);   // Vorderseite nur Muster: der Name steht schon oben auf der Leiste
+const apron = add3(new THREE.Mesh(new THREE.BoxGeometry(22.4, 1.4, 2.2), [cabMat, cabMat, artMat(apronArt), cabMat, artMat(apronFront), cabMat])); apron.position.set(0, .7, 18.9);
 const lockbar = add3(new THREE.Mesh(new THREE.CylinderGeometry(.35, .35, 22.4, 20), new THREE.MeshStandardMaterial({ color: 0x8c8698, metalness: 1, roughness: .45, envMap: envTex, envMapIntensity: .5 })));
 lockbar.rotation.z = Math.PI / 2; lockbar.position.set(0, 1.6, 19.9);
 
