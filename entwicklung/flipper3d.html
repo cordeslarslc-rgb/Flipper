@@ -1296,6 +1296,14 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
   .menu.m-home .mh-onl span:has(.onl-n:empty) { display: none; }
 }
 .mh-onl span:has(.onl-n:empty) { display: none; }
+/* Statusleiste (iPhone): ruhige dunkle Fläche statt weichgezeichnetem Bild; Battle-Karte ohne Zähler mittig */
+.mh-bt.bc0 .mh-bc { display: none; }
+.mh-bt.bc0 { justify-content: center; }
+@media (orientation: portrait) {
+  .menu.m-home .mh-bg::before { top: var(--sat); }
+  .menu.m-home .menu-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: var(--sat); z-index: 3; pointer-events: none; background: linear-gradient(rgba(5,8,22,.98), rgba(10,14,36,.96)); border-bottom: 1px solid rgba(140,170,255,.14); box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+  .mh-bt.bc0 .mh-bth { margin-bottom: 12px; }
+}
 /* Menü-Extras: Rang im Start-Knopf, letztes Battle, Tisch-Plaketten, langsamer Bild-Zoom */
 .mh-rk { white-space: nowrap; }
 .mh-ibs { line-height: 1.35; text-align: center; }
@@ -5310,7 +5318,7 @@ function mhWire() {
 function mhQueueLbl() { const q = $('mhQueue'); if (!q) return; const t = BQ.found ? 'Gegner gefunden!' : bWaiting() ? 'Jetzt antreten' : 'Gegner suchen'; if (q.textContent !== t) q.textContent = t; const s = BQ.on && !BQ.found; if (!q.hidden && q.offsetHeight) BQ.qh = q.offsetHeight; q.hidden = s; const b = $('mhBs'); if (b) { b.hidden = !s; b.style.height = b.style.minHeight = s && BQ.qh ? BQ.qh + 'px' : ''; } if (s) mhBsTick(); mhBcApply(); }
 function mhBsTick() { const e = $('mhBsT'); if (!e || !BQ.on) return; const t = Math.floor((Date.now() - BQ.t0) / 1000); e.textContent = Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
 setInterval(mhBsTick, 1000);
-function mhBcApply() { const c = $('mhBc'); if (!c) return; if (!BSTATS) { c.hidden = false; c.style.visibility = 'hidden'; if (!c.innerHTML) c.innerHTML = '<b>0</b> <span>spielen gerade Battle</span>'; return; } const p = BSTATS.playing | 0, w = BSTATS.searching | 0; c.style.visibility = (BQ.on && !BQ.found) || (!p && !w) ? 'hidden' : '';   // wie viele gerade im Battle spielen (und warten)
+function mhBcApply() { const c = $('mhBc'); if (!c) return; c.parentNode.classList.toggle('bc0', !BSTATS || !((BSTATS.playing | 0) || (BSTATS.searching | 0))); if (!BSTATS) { c.hidden = false; c.style.visibility = 'hidden'; if (!c.innerHTML) c.innerHTML = '<b>0</b> <span>spielen gerade Battle</span>'; return; } const p = BSTATS.playing | 0, w = BSTATS.searching | 0; c.style.visibility = (BQ.on && !BQ.found) || (!p && !w) ? 'hidden' : '';   // wie viele gerade im Battle spielen (und warten)
   c.innerHTML = '<b>' + p + '</b> <span>' + (p === 1 ? 'spielt gerade Battle' : 'spielen gerade Battle') + '</span>' + (w ? ' · <b>' + w + '</b> <span>' + (w === 1 ? 'wartet' : 'warten') + '</span>' : ''); c.hidden = false; }
 setInterval(() => { if ($('mhBc') && menuOpen() && !document.hidden) loadBstats(); }, 10000);
 addEventListener('keydown', e => { const d = $('mhDlg'); if (e.key === 'Escape' && d && !d.hidden) { d.hidden = true; e.stopPropagation(); e.preventDefault(); } }, true);
