@@ -1300,7 +1300,7 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
 .mh-up { display: block; font-weight: 700; opacity: .8; }
 .mh-up:empty { display: none; }
 .mh-day { display: flex; align-items: center; gap: 10px; box-sizing: border-box; width: max(200px, 26cqw); margin-top: 10px; padding: 7px 12px 7px 8px; border-radius: 14px; background: linear-gradient(90deg, rgba(255,216,77,.16), rgba(8,12,34,.72) 45%); border: 1px solid rgba(255,216,77,.38); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; font-family: var(--ui); text-align: left; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
-.mh-day:empty { display: none; }
+.mh-day:empty, .mh-day.mh-hid { display: none; }
 .md-ic { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: #3a2400; background: radial-gradient(circle at 35% 30%, #fff2b0, #ffd84d 55%, #e6a316); box-shadow: 0 0 10px rgba(255,200,60,.55); font-weight: 900; }
 .md-ic svg { width: 20px; height: 20px; fill: currentColor; }
 .md-t { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.15; }
@@ -1336,8 +1336,8 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
 @media (orientation: portrait) {
   .menu.m-home.mh-tab-home .mh-logo { position: absolute; z-index: 3; top: 8px; left: max(8px, env(safe-area-inset-left, 0px)); width: min(36vw, 180px); margin: 0; filter: drop-shadow(0 4px 10px rgba(0,0,0,.7)); }
   .menu.m-home.mh-tab-home .mh-name { margin-top: -28px; position: relative; z-index: 2; }
-  .menu.m-home.mh-tab-home .mh-st { --ph: min(77.5vw, max(40vw, calc(100cqh - var(--sat) - 418px))); }
-  .menu.m-home.mh-tab-home .mh { --ph: min(77.5vw, max(40vw, calc(100cqh - 418px))); }
+  .menu.m-home.mh-tab-home .mh-st { --ph: min(77.5vw, max(40vw, calc(100cqh - var(--sat) - 418px - var(--phfix, 0px)))); }
+  .menu.m-home.mh-tab-home .mh { --ph: min(77.5vw, max(40vw, calc(100cqh - 418px - var(--phfix, 0px)))); }
   .menu.m-home .mh-left .mh-tag { display: none; }
   .menu.m-home .mh-me { display: none !important; }
   .menu.m-home .tabs [data-tab="profile"]:has(.tab-av:not(:empty)) svg { display: none; }
@@ -1346,8 +1346,8 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
   .menu.m-home .tab-av em { position: absolute; left: 15px; top: -7px; padding: 1px 4px 1px 2px; border-radius: 999px; font: 800 .58rem/1.2 var(--ui); font-style: normal; color: #fff; background: #2a1440; border: 1px solid rgba(255,160,80,.6); white-space: nowrap; }
 }
 @media (orientation: portrait) and (max-height: 760px) {
-  .menu.m-home.mh-tab-home .mh-st { --ph: min(77.5vw, max(30vw, calc(100cqh - var(--sat) - 380px))); }
-  .menu.m-home.mh-tab-home .mh { --ph: min(77.5vw, max(30vw, calc(100cqh - 380px))); }
+  .menu.m-home.mh-tab-home .mh-st { --ph: min(77.5vw, max(30vw, calc(100cqh - var(--sat) - 380px - var(--phfix, 0px)))); }
+  .menu.m-home.mh-tab-home .mh { --ph: min(77.5vw, max(30vw, calc(100cqh - 380px - var(--phfix, 0px)))); }
   .menu.m-home.mh-tab-home .mh-logo { width: min(30vw, 150px); }
 }
 /* Statusleiste (iPhone): ruhige dunkle Fläche statt weichgezeichnetem Bild; Battle-Karte ohne Zähler mittig */
@@ -5316,7 +5316,7 @@ function mhDayApply() {
   const h = `<span class="md-ic" aria-hidden="true">${st.done ? '✓' : '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="1.6"/></svg>'}</span>`
     + `<span class="md-t"><small>${st.done ? 'Tagesaufgabe geschafft' : 'Tagesaufgabe'}</small><b>${esc(st.task.text)}</b></span>`
     + `<span class="md-r">${st.done ? 'Morgen neu' : '+' + fmtShort(rw)}</span>`;
-  if (e._h !== h) { e._h = h; e.innerHTML = h; } e.classList.toggle('done', !!st.done);
+  if (e._h !== h) { e._h = h; e.innerHTML = h; requestAnimationFrame(mhFit); } e.classList.toggle('done', !!st.done);
 }
 // Spieler-Plakette oben links: Name und Tagesserie, führt zum Profil
 function mhMeApply() {
@@ -5354,10 +5354,24 @@ function menuPrefetch() {
   }, i * 150));
 }
 function mhDots() { if (!mhStw) return; const sp = mhStw.querySelector('.mh-strip'), dw = mhStw.querySelector('.mh-dots'), T = sp.querySelectorAll('.mh-tile'); if (!dw) return; if (dw.children.length !== T.length) dw.innerHTML = '<i></i>'.repeat(T.length); const D = dw.children; if (!sp.clientWidth) return; const a = sp.scrollLeft, b = a + sp.clientWidth; T.forEach((t, i) => { const d = D[i]; if (!d) return; const m = t.offsetLeft + t.offsetWidth / 2; d.classList.toggle('v', m >= a && m <= b); d.classList.toggle('on', t.classList.contains('on')); }); }
+// Hochkant (Handy/Tablet): Bild so weit verkleinern, dass die Tischauswahl ganz über der Menüleiste steht (gemessen statt geschätzt)
+function mhFit() {
+  const m = $('menu'), st = m && m.querySelector('.mh-stw'), hd = m && m.querySelector('.menu-head');
+  if (!st || !hd || !m.classList.contains('mh-tab-home')) return;
+  const dy = $('mhDay'), rr = m.querySelector('.mh-right');   // Tagesaufgabe ausblenden, wenn sie (quer, wenig Höhe) unter der Battle-Zeile läge
+  if (dy && rr) { dy.classList.remove('mh-hid'); const a = dy.getBoundingClientRect(), b = rr.getBoundingClientRect(); if (a.height && b.height && a.bottom > b.top + 2 && a.top < b.bottom && a.right > b.left && a.left < b.right) dy.classList.add('mh-hid'); }
+  m.style.setProperty('--phfix', '0px');
+  const h = hd.getBoundingClientRect(), r = st.getBoundingClientRect();
+  if (!r.height || h.top < r.top) return;   // Menüleiste nicht unten (quer/PC)
+  const over = Math.ceil(r.bottom + 8 - h.top);
+  if (over > 0) m.style.setProperty('--phfix', over + 'px');
+}
+addEventListener('resize', () => setTimeout(mhFit, 60));
 function mhMode(tab) {
   const m = $('menu'), on = !VIEW && menuState() === 'start';
   m.classList.toggle('m-game', !VIEW && menuState() !== 'start'); if (!VIEW && menuState() !== 'start') m.style.setProperty('--pzimg', 'url(' + mhImg() + 'tisch-' + MH_LANG + '-' + TABLE_ID + '.webp?v=2)');
   m.classList.toggle('m-home', on); m.classList.toggle('mh-tab-home', on && tab === 'home');
+  if (on && tab === 'home') requestAnimationFrame(mhFit);
   m.classList.toggle('mg-home', !VIEW && menuState() !== 'start' && tab === 'home');   // Pause/Spielende: Karte so hoch wie ihr Inhalt
   setTimeout(menuPrefetch, 250);
   if (!on) return;
