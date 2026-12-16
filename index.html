@@ -1408,6 +1408,48 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
   .mh-start { height: 52px; }
   .mh .mh-dots { margin-top: 6px; }
 }
+/* Menü im Spiel (Pause, Spielende): kompakt, Tisch bleibt dahinter sichtbar */
+@media (hover: hover) and (min-width: 1101px) {
+  .menu.m-game.mg-home .menu-card { height: auto; }
+}
+@media (min-width: 561px) and (min-height: 561px) and (hover: none), (min-width: 561px) and (min-height: 561px) and (max-width: 1100px) {
+  .menu.m-game { padding: 24px; background: rgba(3, 6, 20, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .menu.m-game .menu-card { width: min(760px, 100%); height: min(860px, 100%); border-radius: 22px; border: 1px solid rgba(130,170,255,.35); box-shadow: 0 24px 80px rgba(0,0,0,.55); }
+  .menu.m-game.mg-home .menu-card { height: auto; }
+  .menu.m-game .menu-head { padding-top: 16px; }
+  .menu.m-game .menu-foot { padding-bottom: 14px; }
+}
+@media (max-width: 560px) {
+  .menu.m-game .tabs button { letter-spacing: .02em; font-size: .7rem; min-width: 0; }
+  .menu.m-game .tiles { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .menu.m-game .tile { min-width: 0; }
+  .menu.m-game .tile b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (max-width: 560px) and (max-height: 700px) {
+  .menu.m-game .hero { min-height: 84px; padding: 14px 18px; }
+  .menu.m-game .hero h2 { font-size: 2.2rem; }
+  .menu.m-game .tile { padding-top: 8px; padding-bottom: 8px; }
+  .menu.m-game .tile b { font-size: 1.25rem; }
+  .menu.m-game #menuActions button { min-height: 44px; font-size: .95rem; padding: 0 12px; }
+  .menu.m-game #menuActions .btn-primary { min-height: 48px; font-size: 1.05rem; }
+}
+@media (max-width: 560px) and (max-height: 620px) { .menu.m-game.mg-home .hero { display: none; } }   /* sehr kleine Handys: Werte und Knöpfe ohne Scrollen */
+@media (max-height: 560px) and (orientation: landscape) {   /* Handy quer: alles Wichtige ohne Scrollen */
+  .menu.m-game .menu-head { padding-top: max(8px, env(safe-area-inset-top, 0px)); gap: 6px; }
+  .menu.m-game .menu-head .brand { padding-bottom: 0; }
+  .menu.m-game .logo { font-size: 1.3rem; }
+  .menu.m-game .menu-x { width: 36px; height: 36px; }
+  .menu.m-game .tabs { position: static; padding: 3px; }
+  .menu.m-game .tabs button { min-height: 34px; padding: 4px 8px; font-size: .78rem; flex-direction: row; }
+  .menu.m-game .tabs button svg { width: 14px; height: 14px; }
+  .menu.m-game .menu-card { padding-bottom: 0; }
+  .menu.m-game .menu-body { padding-top: 10px; padding-bottom: 10px; }
+  .menu.m-game.mg-home .hero { display: none; }
+  .menu.m-game .tile b { font-size: 1.2rem; }
+  .menu.m-game .menu-foot { padding-top: 8px; padding-bottom: max(8px, env(safe-area-inset-bottom, 0px)); }
+  .menu.m-game #menuActions button { min-height: 42px; font-size: .95rem; padding: 0 16px; }
+  .menu.m-game #menuActions .btn-primary { min-height: 46px; font-size: 1.05rem; }
+}
 </style>
 </head>
 <body>
@@ -5340,6 +5382,7 @@ function mhMode(tab) {
   const m = $('menu'), on = !VIEW && menuState() === 'start';
   m.classList.toggle('m-game', !VIEW && menuState() !== 'start'); if (!VIEW && menuState() !== 'start') m.style.setProperty('--pzimg', 'url(' + mhImg() + 'tisch-' + MH_LANG + '-' + TABLE_ID + '.webp?v=2)');
   m.classList.toggle('m-home', on); m.classList.toggle('mh-tab-home', on && tab === 'home');
+  m.classList.toggle('mg-home', !VIEW && menuState() !== 'start' && tab === 'home');   // Pause/Spielende: Karte so hoch wie ihr Inhalt
   setTimeout(menuPrefetch, 250);
   if (!on) return;
   if (!$('mhMe')) { const me = document.createElement('button'); me.className = 'mh-me'; me.id = 'mhMe'; me.hidden = true; me.setAttribute('aria-label', 'Profil öffnen'); me.onclick = () => { const t = document.querySelector('.menu .tabs [data-tab="profile"]'); if (t) t.click(); }; const hd = m.querySelector('.menu-head'); hd.parentNode.insertBefore(me, hd); }
@@ -10201,7 +10244,8 @@ function camFit(pos, look) {
   const key = [camMode, W, H, Math.round(ht), Math.round(hb), pos.x.toFixed(2), pos.y.toFixed(2), pos.z.toFixed(2)].join('|');
   if (key === fitKey) return fitRes;
   const lo = -1 + 2 * hb / H, hi = 1 - 2 * ht / H;
-  const pts = [[-11.3, 15.6, -19.1], [11.3, 15.6, -19.1], [-11.3, 1.9, 20.3], [11.3, 1.9, 20.3]].map(q => table.localToWorld(new THREE.Vector3(...q)));
+  // Eckpunkte: Aufsatz oben (vorne und hinten), Glas vorne, Unterkasten unten (Handy nur Aufsatz vorne bis Glas: der Tisch bleibt so groß wie möglich)
+  const big = Math.min(W, H) >= 520, pts = [[-11.3, 15.6, -19.1], [11.3, 15.6, -19.1], [-11.3, 1.9, 20.3], [11.3, 1.9, 20.3]].concat(big ? [[-11.4, 15.5, -22.5], [11.4, 15.5, -22.5], [-11.3, -3.05, 19.3], [11.3, -3.05, 19.3]] : []).map(q => table.localToWorld(new THREE.Vector3(...q)));
   fitCam.fov = camera.fov; fitCam.aspect = W / H; fitCam.updateProjectionMatrix();
   const p = pos.clone(); let off = 0;
   for (let it = 0; it < 6; it++) {
