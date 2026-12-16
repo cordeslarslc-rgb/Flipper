@@ -5296,7 +5296,7 @@ function battlePill() {
   p.hidden = false;
   p.innerHTML = `<div class="bh-s me"><small>Du</small><b>${fmt(my)}</b></div>
     <div class="bh-m"><span class="bh-k">⚔ Kugel ${bn}/3</span><span class="bh-bar"><i style="width:${(sh * 100).toFixed(1)}%"></i></span><em class="${lc}">${lc ? (df > 0 ? '+' : df < 0 ? '−' : '±') + fmt(Math.abs(df)) : 'Battle'}</em></div>
-    <div class="bh-s op"><small>${esc(BATTLE.oname)}</small><b>${n ? fmt(op) : '–'}</b><span>${st}</span></div>`;
+    <div class="bh-s op"><small translate="no">${esc(BATTLE.oname)}</small><b>${n ? fmt(op) : '–'}</b><span>${st}</span></div>`;
 }
 let bpopT = 0;
 function bpop(html, sec = 4.2) {
@@ -5319,7 +5319,7 @@ async function battleBallDone(n, score) {
     const lc = ov === null ? 'open' : df > 0 ? 'lead' : df < 0 ? 'behind' : 'tie';
     const lt = ov === null ? esc(B.oname) + ' ist noch nicht so weit' : df > 0 ? 'Du führst mit ' + fmt(df) + '!' : df < 0 ? esc(B.oname) + ' führt mit ' + fmt(-df) : 'Gleichstand!';
     bpop(`<div class="bp-k">Zwischenstand</div><div class="bp-balls">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}<span>Kugel ${n} von 3</span></div>
-      <div class="bp-duel"><div class="me"><small>Du</small><b>${fmt(score)}</b></div><span class="bp-vs">VS</span><div class="op"><small>${esc(B.oname)}</small><b>${oTxt}</b><em>${oNote}</em></div></div>
+      <div class="bp-duel"><div class="me"><small>Du</small><b>${fmt(score)}</b></div><span class="bp-vs">VS</span><div class="op"><small translate="no">${esc(B.oname)}</small><b>${oTxt}</b><em>${oNote}</em></div></div>
       <div class="bp-bar"><i style="width:${(sh * 100).toFixed(1)}%"></i></div><div class="bp-head ${lc}">${lt}</div>`, 4.6);
     if (lc === 'lead') jingle([659, 880], 80);
   }
@@ -5473,7 +5473,7 @@ function renderBattle(fromLoad) {
 }
 let bcdT = 0;
 const initial = n => esc(((n || '?').trim()[0] || '?').toUpperCase());
-function vsRow(a, b) { return `<div class="bvsrow"><div class="pl"><span class="av">${initial(a)}</span><b>${esc(a || 'Du')}</b></div><span class="vs">VS</span><div class="pl o"><span class="av">${initial(b)}</span><b>${esc(b || 'Gegner')}</b></div></div>`; }
+function vsRow(a, b) { return `<div class="bvsrow"><div class="pl"><span class="av">${initial(a)}</span><b translate="no">${esc(a || 'Du')}</b></div><span class="vs">VS</span><div class="pl o"><span class="av">${initial(b)}</span><b translate="no">${esc(b || 'Gegner')}</b></div></div>`; }
 // Auslosung: eine Walze mit Tischbildern rollt aus und bleibt auf dem ausgelosten Tisch stehen.
 // Alles hängt nur an der Zeit seit dem Fund, darum macht Neuzeichnen des Menüs nichts kaputt.
 const DRAW_CD = 8, DRAW_T = 5200;
@@ -5526,9 +5526,9 @@ function battleIntro() {
   el.style.setProperty('--bimg', 'url(' + bImg('hg-' + B.tbl) + ')');
   el.innerHTML = `<div class="bvs-bg" aria-hidden="true"></div><div class="bvs-in">
     <div class="bvs-k">⚔ Battle · 1 gegen 1</div>
-    <div class="bvs-duel"><div class="bvs-p me"><span class="av">${initial(ACC.name)}</span><b>${esc(ACC.name || 'Du')}</b><em>Du</em></div>
+    <div class="bvs-duel"><div class="bvs-p me"><span class="av">${initial(ACC.name)}</span><b translate="no">${esc(ACC.name || 'Du')}</b><em>Du</em></div>
       <div class="bvs-vs">VS</div>
-      <div class="bvs-p op"><span class="av">${initial(B.oname)}</span><b>${esc(B.oname || 'Gegner')}</b><em>Gegner</em></div></div>
+      <div class="bvs-p op"><span class="av">${initial(B.oname)}</span><b translate="no">${esc(B.oname || 'Gegner')}</b><em>Gegner</em></div></div>
     <div class="bvs-tbl" style="--mi:url(${bImg('mini-' + B.tbl)})"><i></i><div><small>Tisch</small><b>${esc(TBL_NAME[B.tbl] || B.tbl)}</b></div></div>
     <p class="bvs-rule">3 Kugeln · die Gesamtpunkte zählen</p>
     <div class="bvs-cd"><div class="cd" id="bvsCd"></div></div></div>`;
@@ -5562,7 +5562,7 @@ function bresRender() {
     : r === 'draw' ? 'Punktgleich, das gibt es selten.' : '';
   const mt = lastOf(m), ot = lastOf(o), done = r !== 'wait';
   const balls = a => [0, 1, 2].map(k => `<li${a.length > k ? '' : ' class="no"'}><span>Kugel ${k + 1}</span><b>${a.length > k ? (k ? '+' : '') + fmt(a[k] - (k ? a[k - 1] : 0)) : '–'}</b></li>`).join('');
-  const side = (cls, name, a, win, note) => `<div class="br-p ${cls}${win ? ' win' : ''}">${win ? '<i class="br-crown" aria-hidden="true">👑</i>' : ''}<span class="av">${initial(name)}</span><b class="br-n">${esc(name)}</b>${note}
+  const side = (cls, name, a, win, note) => `<div class="br-p ${cls}${win ? ' win' : ''}">${win ? '<i class="br-crown" aria-hidden="true">👑</i>' : ''}<span class="av">${initial(name)}</span><b class="br-n" translate="no">${esc(name)}</b>${note}
       <div class="br-tot">${a.length ? fmt(lastOf(a)) : '–'}</div><ul class="br-balls">${balls(a)}</ul></div>`;
   const oNote = b.oleft ? '<em class="br-st">rausgegangen</em>' : !done ? `<em class="br-st play"><span class="ring"></span>spielt noch${o.length ? ' · Kugel ' + Math.min(3, o.length + 1) : ''}</em>` : '<em class="br-st">Gegner</em>';
   const mNote = b.left ? '<em class="br-st">rausgegangen</em>' : '<em class="br-st">Du</em>';
