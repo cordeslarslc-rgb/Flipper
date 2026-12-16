@@ -2902,7 +2902,6 @@ SM.def = T8 ? { file: 'piratenbucht2', gain: 1.1, kit: KIT_PIRATENBUCHT, run: 'a
       const dry = MUS.dry || MUS.sm, Dr = (k, v = 1, pan, rate = 1, at = t) => { const e = SM.def.kit.drums[k]; smPlay(k, at, rate, e[1] * v, 0, pan === undefined ? e[2] : pan, dry); };
 
       const minor = (C.pcs[1] - C.pcs[0] + 12) % 12 === 3, jazz = C.tri.concat([C.root + 24 + (minor ? 10 : 11)]);   // Akkord mit Septime
-      if (s % 8 === 0) Dr('vinyl', 1);
       // Swingender Boom-Bap (ab Takt 3 im Intro, nicht in der Tiefe)
       if (!tiefe && !(n === 'intro' && bar < 2)) {
         if (s === 0 || s === 10 || (s === 7 && bar % 2 === 0) || (drive && s === 14)) Dr('kick', s === 7 ? .7 : 1, 0, 1, at);
