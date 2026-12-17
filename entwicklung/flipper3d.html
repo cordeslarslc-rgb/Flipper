@@ -5285,6 +5285,7 @@ function renderHome() {
     inp.addEventListener('keydown', e => e.stopPropagation()); inp.addEventListener('keyup', e => e.stopPropagation());
     inp.addEventListener('input', () => { const v = inp.value.replace(/[^A-Za-zÄÖÜäöüß0-9 ._-]/g, ''); if (v !== inp.value) inp.value = v; });
     $('entForm').onsubmit = e => { e.preventDefault(); entryOk(); };
+    { const ok = $('entOk'); if (ok) ok.addEventListener('pointerdown', e => { if (e.button > 0) return; e.preventDefault(); entryOk(); }); }   // schon beim Berühren: sonst springt die Seite beim Schließen der Handy-Tastatur und der Tipp geht daneben
     setTimeout(() => { try { inp.focus(); inp.select(); } catch (e) {} }, 60);
   }
 }
@@ -6033,6 +6034,9 @@ function entryMove(d) { const e = S.entry; if (!e) return; e.c[e.pos] = (e.c[e.p
 function entrySet(ch) { const e = S.entry; const i = AZ.indexOf(ch); if (!e || i < 0) return; e.c[e.pos] = i; entryOk(); }
 function entryOk(fixed) {
   const e = S.entry; if (!e) return;
+  try { entryOk0(fixed); } catch (er) { console.warn(er); if (S.entry) { S.entry = null; try { openMenu('home'); } catch (e2) {} } }   // Eintragen darf nie hängen bleiben
+}
+function entryOk0(fixed) {
   tone(900, .06);
   const name = cleanName(fixed || ($('entName') ? $('entName').value : playerTag)) || '???';
   if ($('entName')) $('entName').blur();
