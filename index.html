@@ -31,6 +31,12 @@
   addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
   window.__errPush = p;
 })();</script>
+<script>window.__ERR = [];(function () {   // Fehler so früh wie möglich mitschreiben; gesendet wird später (Absturz-Meldung)
+  function p(m, s, l, k) { if (__ERR.length < 30) __ERR.push({ m: String(m == null ? '' : m).slice(0, 400), s: String(s || '').slice(0, 300), l: l | 0, k: k, t: Math.round(performance.now()) }); }
+  addEventListener('error', function (e) { var t = e.target; if (t && t !== window && (t.src || t.href)) p('Ladefehler ' + (t.tagName || ''), t.src || t.href, 0, 'res'); else p(e.message, (e.error && e.error.stack) || e.filename, e.lineno, 'err'); }, true);
+  addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
+  window.__errPush = p;
+})();</script>
 <style>
 @font-face { font-family: "Bungee"; font-weight: 400; font-display: block; src: url("fonts/bungee-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: swap; src: url("fonts/barlow-condensed-latin-500-normal.woff2") format("woff2"); }
@@ -686,6 +692,8 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
 @media (max-width: 440px) { #wbar button.lbl span { display: none; } #wbar button.lbl { width: 36px; padding: 0; justify-content: center; } }   /* schmales Handy: Menü nur als Symbol, damit die Kamera Platz hat */
 #whelp { position: absolute; inset: 0; z-index: 8; display: grid; place-items: center; background: rgba(6, 3, 14, .5); transition: opacity .3s; }
 #whelp.out { opacity: 0; pointer-events: none; }
+#whelp.first { pointer-events: none; }
+#whelp.first button { pointer-events: auto; }
 #whelp.first .hc { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 22px 26px 20px; }
 #whelp h3 { margin: 0; font: 400 24px var(--display, sans-serif); letter-spacing: .06em; text-transform: uppercase; color: #fff; }
 #whelp .tips { margin: 0; padding: 0; list-style: none; max-width: 300px; font-size: 14px; line-height: 1.4; color: rgba(255,255,255,.85); }
@@ -10940,8 +10948,10 @@ applyLevel(); serve(false); resize(); applyQuality(gq);
         + (first ? '<ul class="tips"><li><b>Kugel abschießen:</b> Leertaste gedrückt halten und loslassen – je länger, desto fester.</li></ul>' : ''))
       + (first ? '<button class="go btn-primary">Los geht\'s!</button>' : '') + '</div>';
     $('app').appendChild(el); hEl = el;
-    el.addEventListener('pointerdown', e => { e.stopPropagation(); hide(); });
+    if (first) el.querySelectorAll('button').forEach(b => b.addEventListener('pointerdown', e => { e.stopPropagation(); hide(); }));   // erste Erklärung: Tippen auf den Tisch geht durch und spielt gleich mit
+    else el.addEventListener('pointerdown', e => { e.stopPropagation(); hide(); });
   };
+  addEventListener('pointerdown', () => { if (hEl && hEl.classList.contains('first')) hide(); }, true);
   click($('wHelp'), () => window.kbHelp(false));
   addEventListener('keydown', e => { if (hEl && !e.repeat) hide(); }, true);
 }
