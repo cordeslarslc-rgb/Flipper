@@ -5166,7 +5166,7 @@ function finishGame(ab) {
   LIFE.levelMax = Math.max(LIFE.levelMax, g.levelMax); LIFE.comboMax = Math.max(LIFE.comboMax, g.comboMax);
   STAT_KEYS.forEach(([k]) => LIFE.sums[k] = (LIFE.sums[k] || 0) + g[k]);
   LIFE.hist.push({ s: g.score, d: g.date, lv: g.levelMax, t: Math.round(g.dur) }); if (LIFE.hist.length > 30) LIFE.hist = LIFE.hist.slice(-30);
-  LIFE.last = g; saveLife(); SCORE_AT = g.date; cloudHall(g.score, g.levelMax, !!ab, !!ab); if (ab) hsAddAb(g); liveGameEnd(g);
+  LIFE.last = g; saveLife(); SCORE_AT = g.date; if (!(ab && (G.abSent || 0) >= Math.floor(g.score))) cloudHall(g.score, g.levelMax, !!ab, !!ab); if (ab) hsAddAb(g); liveGameEnd(g);
 }
 const fmtTime = sec => { sec = Math.round(sec); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s2 = sec % 60; return h ? h + ' h ' + m + ' min' : m + ':' + String(s2).padStart(2, '0') + ' min'; };
 const timeLabel = 'Spielzeit';
@@ -6056,11 +6056,19 @@ function hsAddAb(g) {
   try { localStorage.setItem(KEY + '-hs', JSON.stringify(hiscores.map(({ n, s, d, ab }) => Object.assign({ n, s, d }, ab ? { ab: 1 } : {})))); } catch (e) {}
   if (menuOpen() && menuTab === 'hs') renderHs();
 }
-function abortMark() { try { if (runLive()) localStorage.setItem('kb-abort', JSON.stringify({ hall: HALL, key: KEY, s: Math.floor(S.score), lv: lvNum(), t: Math.round(S.time - G.t0), d: Date.now() })); else localStorage.removeItem('kb-abort'); } catch (e) {} }
-document.addEventListener('visibilitychange', () => { if (document.hidden) abortMark(); else try { localStorage.removeItem('kb-abort'); } catch (e) {} });
+function abortSend() {   // mitten im Spiel weg (Tab zu, App gewechselt, anderes Spiel): Stand sofort online mit ✕ eintragen – nicht erst beim nächsten Besuch
+  try { if (!runLive() || !CLOUD.web || !CLOUD.uid) return; const sc = Math.floor(S.score); if (!(sc > (G.abSent || 0))) return; G.abSent = sc; SCORE_AT = 0;
+    const n = cleanName(playerTag) || (typeof ACC !== 'undefined' && cleanName(ACC.name)) || '???', base = { player: CLOUD.uid, tbl: HALL, n, s: Math.min(99999999, sc), lv: Math.min(99, Math.max(1, lvNum() | 0)) };
+    const go = withAb => scorePost(withAb ? Object.assign({ ab: true }, base) : base);
+    go(AB_OK).then(async r => { if (AB_OK && await abCol(r)) { AB_OK = false; return go(false); } }).catch(() => {});
+  } catch (e) {}
+}
+function abortMark() { try { if (runLive()) localStorage.setItem('kb-abort', JSON.stringify({ hall: HALL, key: KEY, s: Math.floor(S.score), lv: lvNum(), t: Math.round(S.time - G.t0), d: Date.now(), sent: G.abSent || 0 })); else localStorage.removeItem('kb-abort'); } catch (e) {} }
+document.addEventListener('visibilitychange', () => { if (document.hidden) { abortSend(); abortMark(); } else try { localStorage.removeItem('kb-abort'); } catch (e) {} });
 addEventListener('pagehide', () => { if (!runLive()) return; try { localStorage.removeItem('kb-abort'); } catch (e) {} try { finishGame(true); } catch (e) {} S.over = true; });
 function abortRecover() {
   let a = null; try { a = JSON.parse(localStorage.getItem('kb-abort') || 'null'); localStorage.removeItem('kb-abort'); } catch (e) {}
+  if (a && a.sent >= a.s && a.s > 0) { if (a.key === KEY) hsAddAb({ score: a.s, date: a.d }); return; }   // schon beim Verlassen online eingetragen
   if (!a || !(a.s > 0) || !a.hall || !CLOUD.web || !CLOUD.uid) return; SCORE_AT = a.d || 0;
   const n = cleanName(playerTag) || '???', base = { player: CLOUD.uid, tbl: a.hall, n, s: Math.min(99999999, Math.floor(a.s)), lv: Math.min(99, Math.max(1, a.lv | 0)) };
   const go = withAb => scorePost(withAb ? Object.assign({ ab: true }, base) : base);
@@ -6076,9 +6084,9 @@ function hsOther(t) { return HS_OTHER[t] || (HS_OTHER[t] = { all: [], allOk: fal
 let AB_OK = true;   // Spalte „ab“ (abgebrochen) gibt es erst nach dem SQL-Update
 async function abFetch(u) { let r = await fetch(u(), { headers: webHeaders() }); if (!r.ok && AB_OK && r.status === 400) { AB_OK = false; r = await fetch(u(), { headers: webHeaders() }); } return r; }
 const abCol = async r => r.status >= 400 && /\bab\b/.test(await r.clone().text());
-function dayUrl(hall) { const d0 = new Date(); d0.setHours(0, 0, 0, 0); return ONLINE.url + '/rest/v1/scores?select=player,n,s,lv,at' + (AB_OK ? ',ab' : '') + '&tbl=eq.' + hall + '&at=gte.' + encodeURIComponent(d0.toISOString()) + '&order=s.desc&limit=300'; }
+function dayUrl(hall) { const d0 = new Date(); d0.setHours(0, 0, 0, 0); return ONLINE.url + '/rest/v1/scores?select=player,n,s,lv,at' + (AB_OK ? ',ab' : '') + '&tbl=eq.' + hall + '&at=gte.' + encodeURIComponent(d0.toISOString()) + '&order=s.desc,at.desc&limit=300'; }
 function weekStart() { return new Date(Date.now() - 7 * 864e5); }   // gleitend: die letzten 7 Tage bis jetzt
-function weekUrl(hall) { return ONLINE.url + '/rest/v1/scores?select=player,n,s,lv,at' + (AB_OK ? ',ab' : '') + '&tbl=eq.' + hall + '&at=gte.' + encodeURIComponent(weekStart().toISOString()) + '&order=s.desc&limit=600'; }
+function weekUrl(hall) { return ONLINE.url + '/rest/v1/scores?select=player,n,s,lv,at' + (AB_OK ? ',ab' : '') + '&tbl=eq.' + hall + '&at=gte.' + encodeURIComponent(weekStart().toISOString()) + '&order=s.desc,at.desc&limit=600'; }
 function dayPick(rows, hallRows) { const seen = new Set(), names = new Map(hallRows.map(h => [h.id, h.n])); return cleanHall(rows.filter(v => { const k = String(v.player); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 20)).map(h => Object.assign(h, { n: names.get(h.id) || h.n })); }
 async function loadOther(t, what, force) {
   const o = hsOther(t), hall = HALL_OF[t], key = what === 'day' ? 'tDay' : what === 'week' ? 'tWeek' : 'tAll';
