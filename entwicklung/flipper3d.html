@@ -4,6 +4,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Barlow+Condensed:wght@500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
+<script>window.__ERR = [];(function () {   // Fehler so früh wie möglich mitschreiben; gesendet wird später (Absturz-Meldung)
+  function p(m, s, l, k) { if (__ERR.length < 30) __ERR.push({ m: String(m == null ? '' : m).slice(0, 400), s: String(s || '').slice(0, 300), l: l | 0, k: k, t: Math.round(performance.now()) }); }
+  addEventListener('error', function (e) { var t = e.target; if (t && t !== window && (t.src || t.href)) p('Ladefehler ' + (t.tagName || ''), t.src || t.href, 0, 'res'); else p(e.message, (e.error && e.error.stack) || e.filename, e.lineno, 'err'); }, true);
+  addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
+  window.__errPush = p;
+})();</script>
 <style>
 /* Layout: Vollbild-3D-Tisch, Anzeigetafel oben als Overlay, Steuerleiste unten, Tafeln für Regeln und Bestenliste */
 :root {
@@ -1437,6 +1443,12 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
   .menu .mh .mh-strip { gap: 10px; }
 }
 .mh-up:empty { display: none; }
+.pill.quest .qn { color: var(--amber); font-weight: 700; }
+.menu-foot:has(.nudge:not([hidden])) { flex-wrap: wrap; }
+.menu-foot .nudge { flex: 1 0 100%; order: -1; text-align: center; display: flex; flex-direction: column; gap: 2px; margin-bottom: 6px; }
+.menu-foot .nudge b { color: var(--amber); font-size: 1.05rem; }
+.menu-foot .nudge small { color: var(--muted); font-size: .85rem; }
+.menu-foot .nudge[hidden] { display: none; }
 </style>
 <script>
 // Neuer Aufruf der Seite (kein Neuladen durch Tischwechsel/Live/Battle): zufälliger Tisch und sofort spielen, ohne Menü
@@ -1501,6 +1513,7 @@ addEventListener('resize', function () { window.__fixH(); }); document.addEventL
     <div class="pill mode" id="hurryPill" hidden><span>Hurry-Up</span><b id="hurryVal">75.000</b><span>Trichter!</span><span class="meter"><i id="hurryBar"></i></span></div>
     <div class="pill mode" id="modePill" hidden><span id="modeName">Modus</span><span id="modeTime">30 s</span><span class="meter"><i id="modeBar"></i></span></div>
     <div class="pill status" id="statusPill" hidden></div>
+    <div class="pill quest" id="questPill" hidden></div>
     <div class="pill battle" id="battlePill" hidden></div>
   </div>
   <div class="bpop" id="bpop" hidden></div>
@@ -1697,7 +1710,7 @@ addEventListener('resize', function () { window.__fixH(); }); document.addEventL
           </div>
         </section>
       </div>
-      <footer class="menu-foot"><span class="hint" id="menuHint"></span><div class="actions" id="menuActions"></div></footer>
+      <footer class="menu-foot"><span class="nudge" id="menuNudge" hidden></span><span class="hint" id="menuHint"></span><div class="actions" id="menuActions"></div></footer>
       <div class="mh-strip" id="mhStrip" role="group" aria-label="Tisch wählen"></div>
       <div class="tip" id="chartTip" hidden></div>
     </div>
@@ -4533,7 +4546,7 @@ function step(h) {
     // auch wenn ständig geflippert wird: nach 10 s ohne Bewegung hilft die Ballsuche
     if (!b.still || Math.hypot(b.x - b.still.x, b.y - b.still.y) > 4 || inLane(b) || b.hold || b.ramp >= 0) b.still = { x: b.x, y: b.y, t: S.time };
     else if (S.time - b.still.t > (flips.some(f => f.held) ? 10 : 5)) { b.vy = -520; b.vx = (b.x < 185 ? 1 : -1) * 160; b.still = null; say('Ballsuche', 1.2, true); FX.shake(.3); thump(120, 50, .2, .4); }
-    if (!S.launched && b.y < 300 && b.x > 300) { S.launched = true; if (!S.saveGiven) { S.saveGiven = true; S.saveUntil = Math.max(S.saveUntil, S.time + (FIRST_EVER && !BATTLE ? 30 : 7)); if (FIRST_EVER && !firstUsed) { firstUsed = true; try { localStorage.setItem('kb-g1', '1'); } catch (e) {} } } S.skillUntil = S.time + 4; }
+    if (!S.launched && b.y < 300 && b.x > 300) { S.launched = true; if (!S.saveGiven) { S.saveGiven = true; S.saveUntil = Math.max(S.saveUntil, S.time + (FIRST_EVER && !BATTLE ? 30 : 7)); try { starterGifts(); } catch (e) {} if (FIRST_EVER && !firstUsed) { firstUsed = true; try { localStorage.setItem('kb-g1', '1'); } catch (e) {} } } S.skillUntil = S.time + 4; }
   }
   balls = balls.filter(b => !b.locked);
   for (let i = 0; i < balls.length; i++) for (let j = i + 1; j < balls.length; j++)
@@ -4596,6 +4609,46 @@ function quitGame() {
 let FIRST_EVER = false, firstUsed = false;
 try { FIRST_EVER = !localStorage.getItem('kb-g1') && !localStorage.getItem('kb-intro') && !Object.keys(localStorage).some(k => /-hs$/.test(k)); } catch (e) {}
 function firstDone() { if (!FIRST_EVER) return; FIRST_EVER = false; try { localStorage.setItem('kb-g1', '1'); } catch (e) {} }
+// ---------- Erste Minuten für neue Spieler: Willkommens-Extrakugel, früher Bonus-Multiball, Startaufgaben, Tagesbonus ----------
+const QL = (de, en) => window.__LANG === 'en' ? en : de;
+const QUESTS = [
+  { txt: () => QL('Triff 10 Bumper', 'Hit 10 bumpers'), have: () => G.bumpers | 0, need: 10, prize: 5000 },
+  { txt: () => QL('Erreiche 50.000 Punkte', 'Reach 50,000 points'), have: () => Math.floor(S.score), need: 50000, prize: 10000 },
+  { txt: () => QL('Starte einen Multiball', 'Start a multiball'), have: () => G.multiballs | 0, need: 1, prize: 15000 },
+];
+function questTick() {
+  const el = $('questPill'); if (!el) return;
+  if (BATTLE || (LIFE.games | 0) >= 5 || S.over || S.tilted || menuOpen() || G.qHide) { el.hidden = true; return; }
+  let i = G.qDone | 0;
+  while (i < QUESTS.length && QUESTS[i].have() >= QUESTS[i].need) { const q = QUESTS[i]; add(q.prize); say(QL('AUFGABE GESCHAFFT! +', 'TASK COMPLETE! +') + fmt(q.prize), 2.2); jingle([659, 784, 1047], 90); i++; }
+  G.qDone = i;
+  let html;
+  if (i >= QUESTS.length) { html = '<span>' + QL('Alle Startaufgaben geschafft!', 'All starter tasks done!') + '</span>'; if (!G.qEnd) G.qEnd = S.time + 5; else if (S.time > G.qEnd) { G.qHide = 1; el.hidden = true; return; } }
+  else { const q = QUESTS[i], h = Math.min(q.need, q.have());
+    html = '<span class="qn">' + QL('Aufgabe', 'Task') + ' ' + (i + 1) + '/' + QUESTS.length + '</span><span>' + q.txt() + ' · ' + (q.need >= 1000 ? fmt(h) + '/' + fmt(q.need) : h + '/' + q.need) + '</span><span class="meter"><i style="width:' + Math.round(100 * h / q.need) + '%"></i></span>'; }
+  if (el._h !== html) { el._h = html; el.innerHTML = html; } el.hidden = false;
+}
+setInterval(questTick, 250);
+function streakGet() { try { return JSON.parse(localStorage.getItem('kb-streak') || '{}') || {}; } catch (e) { return {}; } }
+function starterGifts() {   // beim ersten Abschuss eines Spiels
+  if (BATTLE || G.gifts) return; G.gifts = 1;
+  const n = LIFE.games | 0, sk = streakGet(), today = new Date().toDateString(), yest = new Date(Date.now() - 864e5).toDateString();
+  let dayBonus = false;
+  if (sk.d !== today) { sk.n = sk.d === yest ? Math.min(99, (sk.n | 0) + 1) : 1; sk.d = today; dayBonus = n > 0; try { localStorage.setItem('kb-streak', JSON.stringify(sk)); } catch (e) {} }
+  if (n === 0) later(1.5, () => { if (S.over) return; S.extraBalls++; say(QL('WILLKOMMEN! EXTRA-KUGEL GESCHENKT', 'WELCOME! FREE EXTRA BALL'), 2.6); jingle([523, 659, 784, 1047], 90); });
+  else if (dayBonus) later(1.5, () => { if (S.over) return; S.extraBalls++; say((sk.n > 1 ? QL('TAG ' + sk.n + ' IN FOLGE! ', 'DAY ' + sk.n + ' IN A ROW! ') : '') + QL('TAGESBONUS: EXTRA-KUGEL', 'DAILY BONUS: EXTRA BALL'), 2.8); jingle([523, 659, 784, 1047], 90); });
+  if (n < 3) { let tries = 0; const mb = () => { if (S.over || S.multiball || G.multiballs) return; if (!S.launched || S.tilted) { if (++tries < 8) later(5, mb); return; } say(QL('BONUS-MULTIBALL!', 'BONUS MULTIBALL!'), 2.5); startMultiball(2); }; later(n === 0 ? 25 : 35, mb); }
+}
+// Nach dem Spiel: Ansporn für die nächste Runde und Grund, morgen wiederzukommen
+function overNudge() {
+  const g = lastGame; if (!g || BATTLE) return '';
+  const s = Math.floor(g.score || 0), best = Math.floor(LIFE.best || 0), games = LIFE.games | 0, sk = streakGet();
+  let a = games <= 1 ? QL('Erste Runde geschafft! Beim zweiten Versuch geht mehr.', 'First round done! You will score more next time.')
+    : s >= best ? QL('Neuer Rekord! Geht da noch mehr?', 'New record! Can you beat it?')
+    : QL('Nur noch ' + fmt(best - s) + ' Punkte bis zu deinem Rekord!', 'Only ' + fmt(best - s) + ' points to your record!');
+  const b = QL('Morgen wieder da? Dann wartet eine Extra-Kugel' + ((sk.n | 0) >= 1 ? ' (Tag ' + ((sk.n | 0) + 1) + ' in Folge)' : '') + ' und eine neue Tagesaufgabe.', 'Back tomorrow? A free extra ball' + ((sk.n | 0) >= 1 ? ' (day ' + ((sk.n | 0) + 1) + ' in a row)' : '') + ' and a new daily task are waiting.');
+  return '<b>' + esc(a) + '</b><small>' + esc(b) + '</small>';
+}
 function gameOver() {
   firstDone(); musDrain();   // erst bei Game Over: kurze Stille, nächstes Spiel beginnt beim Intro
   const prevBest = Math.max(LIFE.best || 0, hiscores[0]?.s || 0);
@@ -4657,6 +4710,20 @@ const PROFILE_DOC = T8 ? 'profile-piratenbucht' : T7 ? 'profile-wildfang' : T6 ?
 const ONLINE = { url: 'https://wanmigkspajugmobcjev.supabase.co', key: 'sb_publishable_ffjRgzHIeVrZXtLyURJJag_Lc5u1GPk' };   // gemeinsame Datenbank mit der CrazyGames-Version (Bestenliste, Konten, Battles, Spieler online)
 const CLOUD = { db: null, uid: null, ready: false, hall: [], canWrite: true, hallOn: false, web: false };
 function webHeaders(extra) { return Object.assign({ apikey: ONLINE.key, 'Content-Type': 'application/json' }, ONLINE.key.startsWith('sb_') ? {} : { Authorization: 'Bearer ' + ONLINE.key }, extra || {}); }
+
+// ---------- Absturz-Meldung: echte Fehler anonym in Supabase (Tabelle client_errors), höchstens 8 verschiedene pro Besuch ----------
+const ERR_VER = '2026-12-17';
+const errSeen = new Set(); let errN = 0, errI = 0;
+function errFlush() {
+  const q = window.__ERR || [];
+  while (errI < q.length) {
+    const e = q[errI++], key = e.k + '|' + e.m + '|' + e.l; if (errSeen.has(key) || errN >= 8) continue; errSeen.add(key); errN++;
+    let st = ''; try { st = S.over ? 'over' : S.paused ? 'pause' : S.launched ? 'play' : 'start'; if (typeof menuOpen === 'function' && menuOpen()) st += '+menu'; } catch (er) {}
+    const body = { kind: e.k, msg: e.m, src: e.s, line: e.l, ms: e.t, tbl: TABLE_ID, portal: typeof PORTAL !== 'undefined' && !!PORTAL, mobile: matchMedia('(pointer: coarse)').matches, state: st, ua: navigator.userAgent.slice(0, 240), ver: ERR_VER };
+    try { fetch(ONLINE.url + '/rest/v1/client_errors', { method: 'POST', keepalive: true, headers: webHeaders({ Prefer: 'return=minimal' }), body: JSON.stringify(body) }).catch(() => {}); } catch (er) {}
+  }
+}
+setInterval(errFlush, 4000); addEventListener('pagehide', errFlush); document.addEventListener('visibilitychange', () => { if (document.hidden) errFlush(); });
 function cleanHall(rows) { return rows.map(v => ({ id: String(v.player || v.id || ''), n: cleanName(v.n) || '???', s: Math.max(0, Math.floor(+v.s || 0)), lv: Math.max(1, Math.floor(+v.lv || 1)), at: v.at || 0, ab: !!v.ab })); }
 let HALL_AT = true; // Alltime-Ansicht mit Zeitpunkt (braucht das neue SQL); sonst ohne
 async function hallFetch(hall) {
@@ -5501,7 +5568,7 @@ function renderFoot() {
   else if (st === 'pause') { html = '<button data-act="quit">Tisch wechseln</button><button data-act="new">Neues Spiel</button><button class="btn-primary" data-act="resume">Weiterspielen</button>'; hint = 'Esc oder Leertaste spielt weiter'; }
   else if (st === 'over') { html = '<button data-act="home">Tisch wechseln</button><button class="btn-primary" data-act="start">Nochmal spielen</button>'; hint = 'Leertaste startet ein neues Spiel'; }
   else hint = 'Namen eingeben';
-  $('menuHint').textContent = hint; if (a._h === html) return; a._h = html; a.innerHTML = html;
+  $('menuHint').textContent = hint; { const nd = $('menuNudge'); if (nd) { let h = ''; try { h = st === 'over' ? overNudge() : ''; } catch (e) {} if (nd._h !== h) { nd._h = h; nd.innerHTML = h; } nd.hidden = !h; } } if (a._h === html) return; a._h = html; a.innerHTML = html;
   a.querySelectorAll('[data-act]').forEach(b => b.onclick = e => { e.currentTarget.blur(); menuAct(b.dataset.act); });
 }
 function menuAct(act) {
@@ -10155,6 +10222,7 @@ try {
   if (q === null) { const o = localStorage.getItem('nachtfalter-gfx'); if (o) q = o === 'auto' ? 'auto' : String(Math.min(4, +o + 1)); }   // alte Stufen 0–2 = Niedrig–Hoch
   if (q === null && (localStorage.getItem('kb-intro') || localStorage.getItem(KEY + '-hs'))) q = 'auto';   // wer schon gespielt hat, behält „Auto“
   if (q === 'auto') { qMode = 'auto'; gq = touchDevice ? 2 : 3; } else if (q !== null && q !== '' && +q >= 0 && +q <= 4) gq = +q;   // neue Spieler: „Hoch“
+  if (q === null) qMode = 'auto';   // neue Spieler: „Hoch“, aber mit Automatik – ruckelt es, wird die Grafik von selbst leichter
 } catch (e) {}
 qLevel = GQ_LV[gq];
 function applyQuality(l) {
@@ -10593,6 +10661,7 @@ addEventListener('keyup', e => {
   else if (plungeKeys.includes(e.code)) plunger(false);
 });
 const ptr = new Map();
+canvas.addEventListener('webglcontextlost', () => { try { window.__errPush && __errPush('WebGL-Kontext verloren', '', 0, 'gl'); } catch (e) {} });
 canvas.addEventListener('pointerdown', e => {
   e.preventDefault(); canvas.setPointerCapture(e.pointerId);
   if (S.entry || S.paused || menuOpen()) return;
