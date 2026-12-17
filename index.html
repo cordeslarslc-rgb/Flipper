@@ -49,6 +49,12 @@
   addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
   window.__errPush = p;
 })();</script>
+<script>window.__ERR = [];(function () {   // Fehler so früh wie möglich mitschreiben; gesendet wird später (Absturz-Meldung)
+  function p(m, s, l, k) { if (__ERR.length < 30) __ERR.push({ m: String(m == null ? '' : m).slice(0, 400), s: String(s || '').slice(0, 300), l: l | 0, k: k, t: Math.round(performance.now()) }); }
+  addEventListener('error', function (e) { var t = e.target; if (t && t !== window && (t.src || t.href)) p('Ladefehler ' + (t.tagName || ''), t.src || t.href, 0, 'res'); else p(e.message, (e.error && e.error.stack) || e.filename, e.lineno, 'err'); }, true);
+  addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
+  window.__errPush = p;
+})();</script>
 <style>
 @font-face { font-family: "Bungee"; font-weight: 400; font-display: block; src: url("fonts/bungee-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: swap; src: url("fonts/barlow-condensed-latin-500-normal.woff2") format("woff2"); }
@@ -5541,7 +5547,7 @@ let mhPreDone = false; const mhPreKeep = [];
 function mhPre(first) {
   if (mhPreDone) return; mhPreDone = true;
   const ids = MH_ORDER.filter(t => t !== 'dino' && t !== first);
-  const next = () => { const id = ids.shift(); if (!id) return; const im = new Image(); mhPreKeep.push(im); im.decoding = 'async'; im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => setTimeout(next, 60)); }; im.onerror = () => setTimeout(next, 200); im.src = mhU(mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp'); };
+  const next = () => { const id = ids.shift(); if (!id) return; const im = new Image(); mhPreKeep.push(im); im.decoding = 'async'; im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => setTimeout(next, 60)); }; im.onerror = () => setTimeout(next, 200); im.src = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=2'; };
   setTimeout(next, 1200);
 }
 function mhApply(id) {
