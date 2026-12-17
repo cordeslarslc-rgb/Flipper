@@ -5494,7 +5494,16 @@ function mhMode(tab) {
   mhApply(PICK);
 }
 let mhBgUrl = '';
+// Tischbilder fürs Menü nach dem Start im Hintergrund vorladen (nacheinander, fertig entpackt): beim Antippen eines Tisches ist der Hintergrund dann sofort da
+let mhPreDone = false; const mhPreKeep = [];
+function mhPre(first) {
+  if (mhPreDone) return; mhPreDone = true;
+  const ids = MH_ORDER.filter(t => t !== 'dino' && t !== first);
+  const next = () => { const id = ids.shift(); if (!id) return; const im = new Image(); mhPreKeep.push(im); im.decoding = 'async'; im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => setTimeout(next, 60)); }; im.onerror = () => setTimeout(next, 200); im.src = mhU(mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp'); };
+  setTimeout(next, 1200);
+}
 function mhApply(id) {
+  try { mhPre(id); } catch (e) {}
   const sp = mhStrip(), slot = document.querySelector('#paneHome .mh'); if (slot && mhStw.parentNode !== slot) slot.appendChild(mhStw);
   sp.querySelectorAll('[data-pick]').forEach(b => { const on = b.dataset.pick === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); if (on && sp.scrollWidth > sp.clientWidth + 2) { const x = b.offsetLeft - (sp.clientWidth - b.offsetWidth) / 2; if (Math.abs(sp.scrollLeft - x) > 4) sp.scrollTo({ left: x, behavior: 'smooth' }); } }); mhDots();
   const url = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=2';
