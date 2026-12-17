@@ -10227,14 +10227,24 @@ try {
   if (q === null) qMode = 'auto';   // neue Spieler: „Hoch“, aber mit Automatik – ruckelt es, wird die Grafik von selbst leichter
 } catch (e) {}
 qLevel = GQ_LV[gq];
-function applyQuality(l) {
+// Automatik mitten im Ball: Schatten, Lichter und Effektstufe zwingen den Browser, alle Shader neu zu übersetzen (spürbarer Ruckler).
+// Darum dann nur Auflösung/Glättung sofort ändern, den Rest erst, wenn die Kugel im Abschuss liegt, pausiert ist oder das Menü offen ist.
+let gfxPend = false;
+const gfxLive = () => S.launched && !S.over && !S.paused && !menuOpen();
+function applyQuality(l, soft) {
   l = Math.max(0, Math.min(4, l));
   if (l > 0) pixScale = 1;
-  gq = l; qLevel = GQ_LV[l]; const ql = qLevel;
-  key.castShadow = ql > 0;
-  flashLight.visible = ql === 2 && !touchDevice;   // jedes Punktlicht kostet in jedem Bildpunkt Rechenzeit
-  fill.visible = ql > 0;
-  renderer.shadowMap.type = ql === 2 && !touchDevice ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
+  gq = l;
+  const hold = !!soft && GQ_LV[l] !== qLevel && gfxLive();
+  gfxPend = hold;
+  if (!hold) {
+    qLevel = GQ_LV[l]; const ql = qLevel;
+    key.castShadow = ql > 0;
+    flashLight.visible = ql === 2 && !touchDevice;   // jedes Punktlicht kostet in jedem Bildpunkt Rechenzeit
+    fill.visible = ql > 0;
+    renderer.shadowMap.type = ql === 2 && !touchDevice ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
+  }
+  const ql = qLevel;
   const samples = l === 4 && !touchDevice ? 8 : ql === 2 && !touchDevice ? 4 : 2;   // Tablet/Handy: hohe Pixeldichte, 2-fach-Glättung reicht
   for (const rt of [composer.renderTarget1, composer.renderTarget2]) if (rt.samples !== samples) { rt.samples = samples; rt.dispose(); }
   const size = l === 4 ? 4096 : ql === 2 ? 2048 : 1024;
@@ -10276,6 +10286,7 @@ function gfxPop() {
 }
 let slowN = 0, slowHinted = false, playT = 0, upN = 0, autoCap = 4, capT = 0, capLen = 45, fpsTop = 0, lastUp = -1, goodN = 0;
 function watchPerf(dt) {
+  if (gfxPend && !gfxLive()) applyQuality(gq);   // aufgeschobene Grafik-Umstellung jetzt nachholen
   if (document.hidden || S.paused) return;
   if (perfWait > 0) { perfWait -= dt; return; }
   if (!menuOpen() && !S.over) playT += dt;
@@ -10298,13 +10309,13 @@ function watchPerf(dt) {
     const cap30 = touchDevice && fpsTop >= 28 && fpsTop < 34, lo = cap30 ? 24 : touchDevice ? 30 : 50, hi = cap30 ? 28 : touchDevice ? 50 : 57;   // PC: hoch ab 57, runter unter 50 – Handy: hoch ab 50, runter unter 30; Handy im Stromsparmodus schafft nie mehr als 30
     if (fps < lo && gq > 0) {
       if (lastUp === gq) { autoCap = gq - 1; capT = capLen; capLen = Math.min(300, capLen * 2); }   // gerade hochgeschaltet und zu viel: diese Stufe eine Weile nicht, bei Wiederholung länger
-      lastUp = -1; upN = 0; applyQuality(gq - 1); perfWait = 1.5;
+      lastUp = -1; upN = 0; applyQuality(gq - 1, true); perfWait = 1.5;
     }
     else if (fps < lo - 5 && gq === 0 && pixScale > .2) { pixScale *= .65; resize(); perfWait = 1.5; }
     else if (fps >= hi) {
       if (++goodN >= 8) { lastUp = -1; if (goodN >= 40) capLen = 45; }   // läuft die neue Stufe stabil, zählt späteres Ruckeln nicht mehr als Fehlversuch
       if (gq === 0 && pixScale < 1) { if (++upN >= 3) { upN = 0; pixScale = Math.min(1, pixScale / .65); resize(); perfWait = 1.5; } }
-      else if (gq < Math.min(autoCap, touchDevice ? 3 : 4) && ++upN >= 4) { upN = 0; goodN = 0; lastUp = gq + 1; applyQuality(gq + 1); perfWait = 2; }
+      else if (gq < Math.min(autoCap, touchDevice ? 3 : 4) && ++upN >= 4) { upN = 0; goodN = 0; lastUp = gq + 1; applyQuality(gq + 1, true); perfWait = 2; }
     }
     else { upN = 0; goodN = 0; }
   }
