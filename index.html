@@ -55,6 +55,12 @@
   addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
   window.__errPush = p;
 })();</script>
+<script>window.__ERR = [];(function () {   // Fehler so früh wie möglich mitschreiben; gesendet wird später (Absturz-Meldung)
+  function p(m, s, l, k) { if (__ERR.length < 30) __ERR.push({ m: String(m == null ? '' : m).slice(0, 400), s: String(s || '').slice(0, 300), l: l | 0, k: k, t: Math.round(performance.now()) }); }
+  addEventListener('error', function (e) { var t = e.target; if (t && t !== window && (t.src || t.href)) p('Ladefehler ' + (t.tagName || ''), t.src || t.href, 0, 'res'); else p(e.message, (e.error && e.error.stack) || e.filename, e.lineno, 'err'); }, true);
+  addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
+  window.__errPush = p;
+})();</script>
 <style>
 @font-face { font-family: "Bungee"; font-weight: 400; font-display: block; src: url("fonts/bungee-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: swap; src: url("fonts/barlow-condensed-latin-500-normal.woff2") format("woff2"); }
@@ -1503,6 +1509,12 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
 .menu-foot .nudge b { color: var(--amber); font-size: 1.05rem; }
 .menu-foot .nudge small { color: var(--muted); font-size: .85rem; }
 .menu-foot .nudge[hidden] { display: none; }
+.menu-foot .nudge .try-tbl { margin: 6px auto 0; display: inline-flex; align-items: center; gap: 10px; padding: 5px 14px 5px 5px; border-radius: 12px; border: 1px solid rgba(255,255,255,.22); background: rgba(24,46,100,.6); color: #fff; font: inherit; font-size: .92rem; cursor: pointer; touch-action: manipulation; }
+.menu-foot .nudge .try-tbl:hover { background: rgba(40,70,140,.7); }
+.menu-foot .nudge .try-tbl i { width: 62px; height: 38px; border-radius: 8px; background-size: cover; background-position: center; flex: none; }
+.menu-foot .nudge .try-tbl b { color: #5ff2dc; font-size: inherit; }
+.goal-pulse { animation: goalPulse .6s ease-in-out 7 alternate; }
+@keyframes goalPulse { from { box-shadow: 0 0 0 0 rgba(255,210,80,0); transform: scale(1); } to { box-shadow: 0 0 18px 4px rgba(255,210,80,.75); transform: scale(1.06); } }
 </style>
 </head>
 <body>
@@ -3117,7 +3129,8 @@ function serve(skill = true) {
   S.skill = skill ? Math.floor(Math.random() * 3) : -1; S.skillUntil = 0;
 }
 const lvNum = () => S.level + 1 + (S.round - 1) * LEVELS.length;
-function goalN() { const g = LV().goal; return (g.key === 'mb' || g.key === 'falter') ? g.n : g.n + (S.round - 1) * Math.ceil(g.n / 2); }
+function goalN() { const g = LV().goal; if (S.level === 0 && S.round === 1) { if (g.key === 'ramps') return Math.max(1, g.n - 1); if (g.key === 'bumps') return Math.ceil(g.n * .6); }   // Level 1: schneller das erste Erfolgserlebnis
+  return (g.key === 'mb' || g.key === 'falter') ? g.n : g.n + (S.round - 1) * Math.ceil(g.n / 2); }
 function progress(key) {
   if (S.over || S.tilted) return;
   S.prog[key]++;
@@ -4665,8 +4678,18 @@ const QUESTS = [
   { txt: () => QL('Triff 10 Bumper', 'Hit 10 bumpers'), have: () => G.bumpers | 0, need: 10, prize: 5000 },
   { txt: () => QL('Erreiche 50.000 Punkte', 'Reach 50,000 points'), have: () => Math.floor(S.score), need: 50000, prize: 10000 },
   { txt: () => QL('Starte einen Multiball', 'Start a multiball'), have: () => G.multiballs | 0, need: 1, prize: 15000 },
+  { txt: () => QL('Spiele einen 2. Tisch (Menü → Tisch wechseln)', 'Play a 2nd table (Menu → Change table)'), have: () => Math.min(2, tblCount()), need: 2, prize: 20000 },
 ];
+function goalTip() {
+  if (BATTLE || S.over || S.tilted || menuOpen() || !S.launched || S.level !== 0 || S.round !== 1 || G.tipDone) return;
+  if (!G.tipAt) G.tipAt = S.time + 40;
+  if (S.time < G.tipAt) return;
+  G.tipDone = 1; const g = LV().goal; if ((S.prog[g.key] | 0) >= goalN()) return;
+  say(g.key === 'ramps' ? QL('TIPP: Triff die blinkende Rampe – das ist das Level-Ziel!', 'TIP: Hit the blinking ramp – that is the level goal!') : QL('TIPP: Das Level-Ziel steht oben – schaff es für den nächsten Level!', 'TIP: The level goal is shown at the top – reach it to level up!'), 3.5);
+  const gp = $('goalText'), box = gp && (gp.closest('.pill') || gp.parentElement); if (box) { box.classList.add('goal-pulse'); setTimeout(() => box.classList.remove('goal-pulse'), 4500); }
+}
 function questTick() {
+  try { goalTip(); } catch (e) {}
   const el = $('questPill'); if (!el) return;
   if (BATTLE || (LIFE.games | 0) >= 5 || S.over || S.tilted || menuOpen() || G.qHide) { el.hidden = true; return; }
   let i = G.qDone | 0;
@@ -4690,6 +4713,19 @@ function starterGifts() {   // beim ersten Abschuss eines Spiels
   if (n < 3) { let tries = 0; const mb = () => { if (S.over || S.multiball || G.multiballs) return; if (!S.launched || S.tilted) { if (++tries < 8) later(5, mb); return; } say(QL('BONUS-MULTIBALL!', 'BONUS MULTIBALL!'), 2.5); startMultiball(2); }; later(n === 0 ? 25 : 35, mb); }
 }
 // Nach dem Spiel: Ansporn für die nächste Runde und Grund, morgen wiederzukommen
+const TRY_EN = { tiefsee: 'Deep Sea', piratenbucht: 'Pirate Cove', nachtfalter: 'Night Moth', jaguar: 'Jaguar', buehnenbrand: 'Stage Fire', goldrausch: 'Gold Rush', behemoth: 'Monster City', wildfang: 'Wild Catch' };
+const tblPlayed = t => { try { const st = JSON.parse(localStorage.getItem(t + '-stats') || 'null'); return !!(st && st.games > 0); } catch (e) { return false; } };
+const tblCount = () => MH_ORDER.filter(t => t === TABLE_ID || tblPlayed(t)).length;
+function tryTable() {   // nach dem Spiel einen anderen Tisch anbieten – zuerst einen, den man noch nie gespielt hat
+  const list = MH_ORDER.filter(t => t !== 'dino' && t !== TABLE_ID && TBL_NAME[t]); if (!list.length) return '';
+  const fresh = list.filter(t => !tblPlayed(t)), pool = fresh.length ? fresh : list;
+  return pool[(LIFE.games | 0) % pool.length];
+}
+function tryHtml() {
+  const t = tryTable(); if (!t) return '';
+  const u = mhImg() + 'mini-' + t + '.webp', src = typeof mhU === 'function' ? mhU(u) : u;
+  return '<button type="button" class="try-tbl" data-try="' + t + '"><i style="background-image:url(' + src + ')"></i><span>' + (tblPlayed(t) ? QL('Mal was anderes:', 'Try something else:') : QL('Neu für dich:', 'New for you:')) + ' <b>' + esc(QL(TBL_NAME[t], TRY_EN[t] || TBL_NAME[t])) + '</b> ' + QL('spielen', '') + ' ›</span></button>';
+}
 function overNudge() {
   const g = lastGame; if (!g || BATTLE) return '';
   const s = Math.floor(g.score || 0), best = Math.floor(LIFE.best || 0), games = LIFE.games | 0, sk = streakGet();
@@ -4697,7 +4733,8 @@ function overNudge() {
     : s >= best ? QL('Neuer Rekord! Geht da noch mehr?', 'New record! Can you beat it?')
     : QL('Nur noch ' + fmt(best - s) + ' Punkte bis zu deinem Rekord!', 'Only ' + fmt(best - s) + ' points to your record!');
   const b = QL('Morgen wieder da? Dann wartet eine Extra-Kugel' + ((sk.n | 0) >= 1 ? ' (Tag ' + ((sk.n | 0) + 1) + ' in Folge)' : '') + ' und eine neue Tagesaufgabe.', 'Back tomorrow? A free extra ball' + ((sk.n | 0) >= 1 ? ' (day ' + ((sk.n | 0) + 1) + ' in a row)' : '') + ' and a new daily task are waiting.');
-  return '<b>' + esc(a) + '</b><small>' + esc(b) + '</small>';
+  let tt = ''; try { tt = tryHtml(); } catch (e) {}
+  return '<b>' + esc(a) + '</b><small>' + esc(b) + '</small>' + tt;
 }
 function gameOver() {
   firstDone(); musDrain();   // erst bei Game Over: kurze Stille, nächstes Spiel beginnt beim Intro
@@ -5627,7 +5664,7 @@ function renderFoot() {
   else if (st === 'pause') { html = '<button data-act="quit">Tisch wechseln</button><button data-act="new">Neues Spiel</button><button class="btn-primary" data-act="resume">Weiterspielen</button>'; hint = 'Esc oder Leertaste spielt weiter'; }
   else if (st === 'over') { html = '<button data-act="home">Tisch wechseln</button><button class="btn-primary" data-act="start">Nochmal spielen</button>'; hint = 'Leertaste startet ein neues Spiel'; }
   else hint = 'Namen eingeben';
-  $('menuHint').textContent = hint; { const nd = $('menuNudge'); if (nd) { let h = ''; try { h = st === 'over' ? overNudge() : ''; } catch (e) {} if (nd._h !== h) { nd._h = h; nd.innerHTML = h; } nd.hidden = !h; } } if (a._h === html) return; a._h = html; a.innerHTML = html;
+  $('menuHint').textContent = hint; { const nd = $('menuNudge'); if (nd) { let h = ''; try { h = st === 'over' ? overNudge() : ''; } catch (e) {} if (nd._h !== h) { nd._h = h; nd.innerHTML = h; nd.querySelectorAll('[data-try]').forEach(b => b.onclick = e => { e.stopPropagation(); PICK = b.dataset.try; menuAct('start'); }); } nd.hidden = !h; } } if (a._h === html) return; a._h = html; a.innerHTML = html;
   a.querySelectorAll('[data-act]').forEach(b => b.onclick = e => { e.currentTarget.blur(); menuAct(b.dataset.act); });
 }
 function menuAct(act) {
