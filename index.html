@@ -391,6 +391,12 @@
   addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
   window.__errPush = p;
 })();</script>
+<script>window.__ERR = [];(function () {   // Fehler so früh wie möglich mitschreiben; gesendet wird später (Absturz-Meldung)
+  function p(m, s, l, k) { if (__ERR.length < 30) __ERR.push({ m: String(m == null ? '' : m).slice(0, 400), s: String(s || '').slice(0, 300), l: l | 0, k: k, t: Math.round(performance.now()) }); }
+  addEventListener('error', function (e) { var t = e.target; if (t && t !== window && (t.src || t.href)) p('Ladefehler ' + (t.tagName || ''), t.src || t.href, 0, 'res'); else p(e.message, (e.error && e.error.stack) || e.filename, e.lineno, 'err'); }, true);
+  addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
+  window.__errPush = p;
+})();</script>
 <style>
 @font-face { font-family: "Bungee"; font-weight: 400; font-display: block; src: url("fonts/bungee-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: swap; src: url("fonts/barlow-condensed-latin-500-normal.woff2") format("woff2"); }
@@ -2379,6 +2385,10 @@ b.nm-n6.nc-w6, .rank .who b.nm-n6.nc-w6 { text-shadow: none !important; }
 b.nm-w9.ncf { filter: drop-shadow(0 2px 0 rgba(0,0,0,.5)) !important; }
 .ldc .lctabs b { letter-spacing: .01em; }
 @media (min-width: 561px) { .ldc .lctabs b { font-size: .64rem; } .ldc .lctabs button { padding-left: 2px; padding-right: 2px; } }
+.tu-t { background-color: #141a33; background-size: cover; background-position: center 35%; border-color: rgba(255,255,255,.18); box-shadow: inset 0 0 0 1px rgba(0,0,0,.3); min-height: 112px; justify-content: flex-end; }
+.tu-t .tu-tn, .tu-t .tu-tv, .tu-t em { text-shadow: 0 2px 4px rgba(0,0,0,.85); }
+.tu-t .tu-tv { color: #e4ecff; }
+@media (max-width: 560px) { .tu-t { min-height: 96px; } }
 </style>
 </head>
 <body>
@@ -6375,12 +6385,13 @@ function tuRow(h, i, g, P, me) {
   const tv = h.t || {}, isMe = h.id === me;
   return `<li class="${isMe ? 'me' : ''}${i < 3 ? ' top' + (i + 1) : ''}"><span class="pos">${h.rk || i + 1}</span>${typeof rankAv === 'function' ? rankAv(h, me) : ''}<span class="who"><b${typeof rankNm === 'function' ? rankNm(h, me) : ''}>${esc(h.n || '???')}</b><small>${P.t.map(t => `<i>${esc(tuTN(t))}: ${tv[t] != null ? tuFmt(g.id, tv[t]) : '–'}</i>`).join('')}</small></span><span class="pts">${tuFmt(g.id, h.tot)}</span></li>`;
 }
+function tuImg(t) { try { const u = mhImg() + 'mini-' + t + '.webp', src = typeof mhU === 'function' ? mhU(u) : u; return `background-image:linear-gradient(180deg,rgba(8,10,28,.35),rgba(8,10,28,.55) 45%,rgba(8,10,28,.88)),url(${src})`; } catch (e) { return ''; } }
 function tuRender() {
   const B = $('ldBody'); if (!B) return;
   const w = tuWeek(), P = tuPlan(w.idx), g = P.g, mine = tuMine(w.wk), me = tuId();
   if (TU.view === 'claim') return tuClaimView(B);
   let h = `<div class="tu"><div class="tu-goal"><span class="tu-gi">${g.ic}</span><div class="tu-gt"><small>${QL('Ziel dieser Woche', "This week's goal")}</small><b>${QL(g.de, g.en)}</b><p>${QL(g.t[0], g.t[1])}</p></div><div class="tu-end"><small>${QL('Endet in', 'Ends in')}</small><b>${tuLeft(w.left)}</b></div></div>`;
-  h += `<div class="tu-tbls">${P.t.map(t => { const pl = t in mine, v = mine[t]; return `<div class="tu-t tc-${t}"><span class="tu-tn">${esc(tuTN(t))}</span>${pl ? `<span class="tu-tv">${v == null ? QL('läuft …', 'in progress …') : tuFmt(g.id, v)}</span><em>✓ ${QL('gespielt', 'played')}</em>` : `<span class="tu-tv">${QL('1 Spiel', '1 game')}</span><button type="button" class="lbtn pri" data-tu="${t}">${QL('Spielen', 'Play')}</button>`}</div>`; }).join('')}</div>`;
+  h += `<div class="tu-tbls">${P.t.map(t => { const pl = t in mine, v = mine[t]; return `<div class="tu-t tc-${t}" style="${tuImg(t)}"><span class="tu-tn">${esc(tuTN(t))}</span>${pl ? `<span class="tu-tv">${v == null ? QL('läuft …', 'in progress …') : tuFmt(g.id, v)}</span><em>✓ ${QL('gespielt', 'played')}</em>` : `<span class="tu-tv">${QL('1 Spiel', '1 game')}</span><button type="button" class="lbtn pri" data-tu="${t}">${QL('Spielen', 'Play')}</button>`}</div>`; }).join('')}</div>`;
   if (TU.last && TU.last.g === g.id) h += `<p class="tu-last">${QL('Dein Ergebnis auf ', 'Your result on ')}<b>${esc(tuTN(TU.last.tbl))}</b>: <b>${tuFmt(g.id, TU.last.v)}</b>${TU.last.abort ? QL(' (abgebrochen)', ' (aborted)') : ''}</p>`;
   h += `<div class="tu-tabs" role="tablist"><button type="button" data-tuv="tab" aria-pressed="${TU.view === 'tab'}">${QL('Tabelle', 'Standings')}</button><button type="button" data-tuv="hof" aria-pressed="${TU.view === 'hof'}">${QL('Ruhmeshalle', 'Hall of Fame')}</button><button type="button" data-tuv="prize" aria-pressed="${TU.view === 'prize'}">${QL('Preise', 'Prizes')}</button></div><div class="tu-body">`;
   if (TU.off) h += `<p class="lhint">${QL('Das Turnier wird gerade eingerichtet. Schau bald wieder vorbei!', 'The tournament is being set up. Check back soon!')}</p>`;
