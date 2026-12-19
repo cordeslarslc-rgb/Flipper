@@ -337,6 +337,30 @@
   addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
   window.__errPush = p;
 })();</script>
+<script>window.__ERR = [];(function () {   // Fehler so früh wie möglich mitschreiben; gesendet wird später (Absturz-Meldung)
+  function p(m, s, l, k) { if (__ERR.length < 30) __ERR.push({ m: String(m == null ? '' : m).slice(0, 400), s: String(s || '').slice(0, 300), l: l | 0, k: k, t: Math.round(performance.now()) }); }
+  addEventListener('error', function (e) { var t = e.target; if (t && t !== window && (t.src || t.href)) p('Ladefehler ' + (t.tagName || ''), t.src || t.href, 0, 'res'); else p(e.message, (e.error && e.error.stack) || e.filename, e.lineno, 'err'); }, true);
+  addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
+  window.__errPush = p;
+})();</script>
+<script>window.__ERR = [];(function () {   // Fehler so früh wie möglich mitschreiben; gesendet wird später (Absturz-Meldung)
+  function p(m, s, l, k) { if (__ERR.length < 30) __ERR.push({ m: String(m == null ? '' : m).slice(0, 400), s: String(s || '').slice(0, 300), l: l | 0, k: k, t: Math.round(performance.now()) }); }
+  addEventListener('error', function (e) { var t = e.target; if (t && t !== window && (t.src || t.href)) p('Ladefehler ' + (t.tagName || ''), t.src || t.href, 0, 'res'); else p(e.message, (e.error && e.error.stack) || e.filename, e.lineno, 'err'); }, true);
+  addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
+  window.__errPush = p;
+})();</script>
+<script>window.__ERR = [];(function () {   // Fehler so früh wie möglich mitschreiben; gesendet wird später (Absturz-Meldung)
+  function p(m, s, l, k) { if (__ERR.length < 30) __ERR.push({ m: String(m == null ? '' : m).slice(0, 400), s: String(s || '').slice(0, 300), l: l | 0, k: k, t: Math.round(performance.now()) }); }
+  addEventListener('error', function (e) { var t = e.target; if (t && t !== window && (t.src || t.href)) p('Ladefehler ' + (t.tagName || ''), t.src || t.href, 0, 'res'); else p(e.message, (e.error && e.error.stack) || e.filename, e.lineno, 'err'); }, true);
+  addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
+  window.__errPush = p;
+})();</script>
+<script>window.__ERR = [];(function () {   // Fehler so früh wie möglich mitschreiben; gesendet wird später (Absturz-Meldung)
+  function p(m, s, l, k) { if (__ERR.length < 30) __ERR.push({ m: String(m == null ? '' : m).slice(0, 400), s: String(s || '').slice(0, 300), l: l | 0, k: k, t: Math.round(performance.now()) }); }
+  addEventListener('error', function (e) { var t = e.target; if (t && t !== window && (t.src || t.href)) p('Ladefehler ' + (t.tagName || ''), t.src || t.href, 0, 'res'); else p(e.message, (e.error && e.error.stack) || e.filename, e.lineno, 'err'); }, true);
+  addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
+  window.__errPush = p;
+})();</script>
 <style>
 @font-face { font-family: "Bungee"; font-weight: 400; font-display: block; src: url("fonts/bungee-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: swap; src: url("fonts/barlow-condensed-latin-500-normal.woff2") format("woff2"); }
@@ -2298,6 +2322,27 @@ b.nm-n6.nc-w6, .rank .who b.nm-n6.nc-w6 { text-shadow: none !important; }
 .tu-ownb { z-index: 4; position: absolute; top: -1px; left: 50%; transform: translateX(-50%); padding: 1px 9px 2px; border-radius: 0 0 8px 8px; background: #ffd84d; color: #2a1600; font-family: var(--ui); font-size: .62rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
 .tu-pill b { white-space: nowrap; }
 @media (max-width: 560px) { .tu-pill { top: calc(max(8px, env(safe-area-inset-top, 0px)) + 58px); padding: 4px 11px; gap: 8px; } .tu-pill b { font-size: .8rem; } .tu-pill span { font-size: .9rem; } }
+
+/* Turnier-Karte auffälliger: laufender Gold-Pink-Rand, Glanz, pulsierender Pokal */
+.mh-turn { position: relative; overflow: hidden; isolation: isolate; padding: 11px 14px 11px 12px; border: 2px solid transparent; background: radial-gradient(120% 160% at 0% 0%, rgba(255,79,139,.42), transparent 62%) padding-box, linear-gradient(160deg, #4a1446, #1c0a30) padding-box, linear-gradient(90deg, #ffd84d, #ff4f8b, #b45cff, #ff4f8b, #ffd84d) 0 0 / 300% 100% border-box; animation: tuRim 5s linear infinite; box-shadow: 0 8px 26px rgba(255,79,139,.28), 0 0 0 1px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.18); }
+.mh-turn::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.16) 48%, transparent 58%) no-repeat; background-size: 250% 100%; animation: tuShine 4.5s ease-in-out infinite; }
+@keyframes tuRim { to { background-position: 0 0, 0 0, 300% 0; } }
+@keyframes tuShine { 0%, 55% { background-position: 130% 0; } 100% { background-position: -40% 0; } }
+.mh-turn .mt-ic { width: 46px; height: 46px; font-size: 1.55rem; background: radial-gradient(circle at 35% 30%, #fff6c0, #ffd23d 45%, #e48a10); box-shadow: 0 0 0 3px rgba(255,216,77,.25), 0 0 18px rgba(255,200,60,.65); animation: tuCup 2.4s ease-in-out infinite; }
+@keyframes tuCup { 50% { transform: scale(1.08) rotate(-6deg); box-shadow: 0 0 0 5px rgba(255,216,77,.18), 0 0 26px rgba(255,200,60,.85); } }
+.mh-turn .mt-k { display: flex; align-items: center; gap: 6px; font-family: var(--ui); font-weight: 800; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: #ffd84d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mh-turn .mt-k i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #ff4f8b; box-shadow: 0 0 0 0 rgba(255,79,139,.7); animation: tuLive 1.4s ease-out infinite; }
+@keyframes tuLive { 70% { box-shadow: 0 0 0 7px rgba(255,79,139,0); } 100% { box-shadow: 0 0 0 0 rgba(255,79,139,0); } }
+.mh-turn .mt-tx b { font-size: 1.18rem; }
+.mh-turn .mt-go { padding: 9px 14px; font-size: .95rem; box-shadow: 0 0 14px rgba(255,79,139,.55), inset 0 1px 0 rgba(255,255,255,.5); animation: tuGo 1.8s ease-in-out infinite; }
+@keyframes tuGo { 50% { transform: scale(1.06); box-shadow: 0 0 22px rgba(255,79,139,.8), inset 0 1px 0 rgba(255,255,255,.5); } }
+.mh-turn.done { animation: none; background: linear-gradient(160deg, #3a1238, #1c0a30) padding-box, linear-gradient(90deg, rgba(255,120,170,.6), rgba(255,216,77,.6)) border-box; }
+.mh-turn.done .mt-go, .mh-turn.done .mt-ic { animation: none; }
+.mh-turn.win { background: radial-gradient(120% 160% at 0% 0%, rgba(255,216,77,.4), transparent 62%) padding-box, linear-gradient(160deg, #4a2a10, #1c0a30) padding-box, linear-gradient(90deg, #fff1a8, #ffc23d, #ff8a3d, #ffc23d, #fff1a8) 0 0 / 300% 100% border-box; animation: tuRim 3s linear infinite, tuGlow 1.6s ease-in-out infinite; }
+@media (max-width: 560px) { .mh-turn .mt-ic { width: 38px; height: 38px; font-size: 1.25rem; } .mh-turn .mt-tx b { font-size: 1.02rem; } .mh-turn .mt-k { font-size: .62rem; } .mh-turn .mt-go { padding: 7px 10px; font-size: .8rem; } }
+@media (prefers-reduced-motion: reduce) { .mh-turn, .mh-turn::after, .mh-turn .mt-ic, .mh-turn .mt-go, .mh-turn .mt-k i { animation: none !important; } }
+.mh-turn { gap: 10px; } .mh-turn .mt-tx small { font-size: .8rem; letter-spacing: 0; } .mh-turn .mt-go { padding: 8px 12px; }
+@media (max-width: 560px) { .mh-turn .mt-tx small { font-size: .78rem; } .mh-turn .mt-go { padding: 7px 10px; } }
 </style>
 </head>
 <body>
@@ -6278,8 +6323,8 @@ function tuHome() {
   const el = document.getElementById('mhTurn'); if (!el) return;
   const w = tuWeek(), P = tuPlan(w.idx), mine = tuMine(w.wk), n = P.t.filter(t => t in mine).length, win = tuWinPending();
   const rk = tuMyRank(), cnt = TU.tab ? TU.tab.n | 0 : 0;
-  const h = win ? `<span class="mt-ic">🎁</span><span class="mt-tx"><b>${QL('Turnier gewonnen!', 'Tournament won!')}</b><small>${QL('Zieh deinen exklusiven Preis', 'Draw your exclusive prize')}</small></span><em class="mt-go">${QL('Preis ziehen', 'Claim')}</em>`
-    : `<span class="mt-ic">🏆</span><span class="mt-tx"><b>${QL('Turnier', 'Tournament')}: ${QL(P.g.de, P.g.en)}</b><small>${n}/3 ${QL('gespielt', 'played')}${rk ? ' · ' + QL('Platz', 'Rank') + ' ' + rk + (cnt ? '/' + cnt : '') : cnt ? ' · ' + cnt + ' ' + QL('Teilnehmer', 'players') : ''} · ${QL('noch', 'ends in')} ${tuLeft(w.left)}</small></span><em class="mt-go">${n < 3 ? QL('Spielen', 'Play') : QL('Tabelle', 'Standings')}</em>`;
+  const h = win ? `<span class="mt-ic">🎁</span><span class="mt-tx"><span class="mt-k"><i></i>${QL('Wochenturnier', 'Weekly tournament')}</span><b>${QL('Turnier gewonnen!', 'Tournament won!')}</b><small>${QL('Zieh deinen exklusiven Preis', 'Draw your exclusive prize')}</small></span><em class="mt-go">${QL('Preis ziehen', 'Claim')}</em>`
+    : `<span class="mt-ic">🏆</span><span class="mt-tx"><span class="mt-k"><i></i>${QL('Wochenturnier', 'Weekly tournament')}</span><b>${QL(P.g.de, P.g.en)}</b><small>${n}/3 ${QL('gespielt', 'played')}${rk ? ' · ' + QL('Platz', 'Rank') + ' ' + rk + (cnt ? '/' + cnt : '') : cnt ? ' · ' + cnt + ' ' + QL('Teilnehmer', 'players') : ''} · ⏱ ${tuLeft(w.left)}</small></span><em class="mt-go">${n < 3 ? QL('Spielen', 'Play') : QL('Tabelle', 'Standings')}</em>`;
   el.classList.toggle('win', !!win); el.classList.toggle('done', !win && n >= 3);
   if (el._h !== h) { el._h = h; el.innerHTML = h; }
 }
