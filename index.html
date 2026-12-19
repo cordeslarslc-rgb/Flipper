@@ -2042,6 +2042,22 @@ b.nm-w9.ncf { filter: drop-shadow(0 2px 0 rgba(0,0,0,.5)) !important; }
 </head>
 <body>
 <script>
+// Konto-Wechsel: vor allem anderen die lokalen Stände des alten Kontos beiseitelegen und die des neuen holen
+(function () {
+  try {
+    var ls = localStorage, to = ls.getItem('kb-swap-to'); if (!to) return;
+    ls.removeItem('kb-swap-to');
+    var own = ls.getItem('kb-owner') || '', fix = ['kb-loot', 'nachtfalter-ach', 'wildfang-dex', 'nachtfalter-daily', 'kb-streak', 'kb-turn', 'kb-inbox-seen', 'nachtfalter-uid', 'kb-abort'];
+    var keys = []; for (var i = 0; i < ls.length; i++) { var k = ls.key(i); if (fix.indexOf(k) >= 0 || /^(nachtfalter|tiefsee|jaguar|buehnenbrand|goldrausch|behemoth|wildfang|piratenbucht)-(stats|hs)$/.test(k)) keys.push(k); }
+    var snap = {}; keys.forEach(function (k) { snap[k] = ls.getItem(k); });
+    if (own) ls.setItem('kb-snap-' + own, JSON.stringify(snap));
+    keys.forEach(function (k) { ls.removeItem(k); });
+    var nx = null; try { nx = JSON.parse(ls.getItem('kb-snap-' + to) || 'null'); } catch (e) {}
+    if (nx) Object.keys(nx).forEach(function (k) { if (nx[k] != null) ls.setItem(k, nx[k]); });
+    ls.removeItem('kb-snap-' + to); ls.setItem('kb-owner', to);
+    sessionStorage.setItem('flipper-acc-swapped', '1');
+  } catch (e) {}
+})();
 // Neuer Aufruf der Seite (kein Neuladen durch Tischwechsel/Live/Battle): zufälliger Tisch und sofort spielen, ohne Menü
 (function () {
   try {
@@ -7154,6 +7170,7 @@ function accShow(err) {
   setTimeout(() => { try { ($('accName').value ? $('accPw') : $('accName')).focus(); } catch (e) {} }, 50);
 }
 function accReady(d) {
+  try { const id = String(d && d.id || ''), own = localStorage.getItem('kb-owner') || ''; if (id) { if (!own) localStorage.setItem('kb-owner', id); else if (own !== id && !localStorage.getItem('kb-swap-to')) { localStorage.setItem('kb-swap-to', id); location.reload(); return; } } } catch (e) {}
   setTimeout(() => { if (typeof profileSave === 'function') profileSave(true); }, 500); setTimeout(() => { try { ltFromProfile(); } catch (e) {} }, 1500);
   ACC.name = d.name; ACC.id = d.id; $('acct').hidden = true; try { localStorage.setItem('flipper-acc-name', d.name); } catch (e) {}
   playerTag = cleanName(d.name); try { localStorage.setItem('nachtfalter-tag', playerTag); } catch (e) {} if ($('tagInput')) $('tagInput').value = playerTag;
