@@ -1743,6 +1743,17 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
 .ldc.dly .lacts .lbtn.pri { box-shadow: 0 4px 0 #a0600a, 0 0 18px rgba(255,200,60,.45); }
 @media (max-width: 520px) { .ldc.dly .dgrid { gap: 9px; } .ldc.dly .dorb .dv { font-size: 1.05rem; } .ldc.dly .dorb.open .dv { font-size: .9rem; } .dgsum { font-size: 2.2rem; } .dgpick { font-size: .78rem; padding: 7px 13px; } }
 @media (prefers-reduced-motion: reduce) { .ldc.dly .dorb, .ldc.dly .dorb::before { animation: none !important; } }
+
+/* Game Over aufgeräumt */
+.lover .lo-c { display: inline-flex; align-items: center; gap: 2px; } .lover .lo-c .ic { width: .9em; height: .9em; filter: drop-shadow(0 0 6px rgba(255,200,60,.7)); }
+.lover { animation: dpop .5s ease-out; }
+.goscreen > .hint b { color: #ffe27a; }
+.lbar .lb-gift.hot { background: linear-gradient(180deg, rgba(255,111,165,.4), rgba(255,111,165,.12)); box-shadow: inset 0 0 0 1px rgba(255,140,190,.9); animation: lgifth 1.6s ease-in-out infinite; }
+.lbar .lb-gift.hot .ic { color: #fff; filter: drop-shadow(0 0 6px #ff6fa5); }
+@keyframes lgifth { 0%, 100% { box-shadow: inset 0 0 0 1px rgba(255,140,190,.9); } 50% { box-shadow: inset 0 0 0 1px rgba(255,170,210,1), 0 0 16px 3px rgba(255,111,165,.65); } }
+.menu-body:has(.goscreen) { -webkit-mask-image: linear-gradient(#000 calc(100% - 40px), transparent); mask-image: linear-gradient(#000 calc(100% - 40px), transparent); }
+.goscreen { padding-bottom: 36px; }
+@media (max-width: 600px) { .menu .goscreen .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; } .goscreen .tiles .tile { padding: 10px 8px; } .goscreen .tiles .tile b, .goscreen .tiles .tile strong { font-size: 1.15rem; } }
 </style>
 <script>
 // Neuer Aufruf der Seite (kein Neuladen durch Tischwechsel/Live/Battle): zufälliger Tisch und sofort spielen, ohne Menü
@@ -5073,8 +5084,19 @@ function lootFinish(g) {
   if (g.score > 0 || g.dur > 20) { lt().pend = 1; ltSave(); }
 }
 function lootOver(g) {
-  const n = g.coinN | 0, L = lt();
-  return `<div class="lover"><span class="lo-c">⚡ +${n}</span><span class="lo-t"><b>Lightning Coins</b><small>${QL('1 Coin pro 100.000 Punkte · Du hast jetzt ' + L.c, '1 coin per 100,000 points · You now have ' + L.c)}</small></span></div>` + lootBar();
+  const n = g.coinN | 0;
+  return (n > 0 ? `<div class="lover"><span class="lo-c">+${n}${LT_IC.coin}</span><span class="lo-t"><b>Lightning Coins</b><small>${QL('1 Coin pro 100.000 Punkte', '1 coin per 100,000 points')}</small></span></div>` : '') + lootBar();
+}
+// Vergleich unter der Punktzahl: nur Gutes oder ein greifbares Ziel
+function goCmp(g, diff) {
+  if (LIFE.games <= 1) return QL('Dein erstes gewertetes Spiel', 'Your first ranked game');
+  if (diff >= 0) return `<span class="delta up">▲ ${Math.round(diff * 100)} %</span> ` + QL('über deinem Schnitt', 'above your average');
+  try {
+    const H = (typeof CLOUD !== 'undefined' && CLOUD.hall) || [], up = H.filter(h => h.s > g.score && h.id !== CLOUD.uid).sort((a, b) => a.s - b.s)[0];
+    if (up && up.s - g.score <= Math.max(g.score, 50000)) { const pl = H.filter(h => h.s > up.s).length + 1; return QL(`Noch <b>${fmt(up.s - g.score + 1)}</b> Punkte bis Alltime-Platz ${pl}`, `<b>${fmt(up.s - g.score + 1)}</b> more points for all-time rank ${pl}`); }
+  } catch (e) {}
+  const avg = Math.round((LIFE.total - g.score) / Math.max(1, LIFE.games - 1));
+  return QL(`Dein Schnitt: <b>${fmt(avg)}</b> · Knackst du ihn nächste Runde?`, `Your average: <b>${fmt(avg)}</b> · Beat it next round?`);
 }
 
 // ---------- Profilbild ----------
@@ -5437,7 +5459,8 @@ function overNudge() {
   const s = Math.floor(g.score || 0), best = Math.floor(LIFE.best || 0), games = LIFE.games | 0, sk = streakGet();
   let a = games <= 1 ? QL('Erste Runde geschafft! Beim zweiten Versuch geht mehr.', 'First round done! You will score more next time.')
     : s >= best ? QL('Neuer Rekord! Geht da noch mehr?', 'New record! Can you beat it?')
-    : QL('Nur noch ' + fmt(best - s) + ' Punkte bis zu deinem Rekord!', 'Only ' + fmt(best - s) + ' points to your record!');
+    : best - s <= Math.max(s, 50000) ? QL('Nur noch ' + fmt(best - s) + ' Punkte bis zu deinem Rekord!', 'Only ' + fmt(best - s) + ' points to your record!')
+    : (() => { const st = s < 100000 ? 50000 : s < 1000000 ? 250000 : 1000000, t = (Math.floor(s / st) + 1) * st; return QL('Nächstes Ziel: ' + fmt(t) + ' Punkte knacken!', 'Next goal: break ' + fmt(t) + ' points!'); })();
   const b = QL('Morgen wieder da? Dann wartet ein neues Tagesgeschenk mit Lightning Coins, eine Extra-Kugel' + ((sk.n | 0) >= 1 ? ' (Tag ' + ((sk.n | 0) + 1) + ' in Folge)' : '') + ' und eine neue Tagesaufgabe.', 'Back tomorrow? A new daily gift with Lightning Coins, a free extra ball' + ((sk.n | 0) >= 1 ? ' (day ' + ((sk.n | 0) + 1) + ' in a row)' : '') + ' and a new daily task are waiting.');
   let tt = ''; try { tt = tryHtml(); } catch (e) {}
   return '<b>' + esc(a) + '</b><small>' + esc(b) + '</small>' + tt;
@@ -6123,7 +6146,7 @@ function renderHome() {
   } else {
     const g = lastGame, rank = g.atRank || 0;
     const diff = LIFE.games > 1 ? (g.score - (LIFE.total - g.score) / (LIFE.games - 1)) / Math.max(1, (LIFE.total - g.score) / (LIFE.games - 1)) : 0;
-    const cmp = LIFE.games > 1 ? `<span class="delta ${diff >= 0 ? 'up' : 'down'}">${diff >= 0 ? '▲' : '▼'} ${Math.abs(Math.round(diff * 100))} %</span> gegenüber deinem bisherigen Schnitt` : 'Dein erstes gewertetes Spiel';
+    const cmp = goCmp(g, diff);
     h = `<div class="goscreen"><div class="hero"><p class="eyebrow">${esc(TBL_NAME[TABLE_ID] || '')} · ${g.score >= LIFE.best && LIFE.games > 1 ? 'Neuer persönlicher Rekord' : rank ? 'Alltime-Platz ' + rank : 'Spielende'}</p><h2>Game Over</h2></div>
       <div class="bigscore">${fmt(g.score)}</div><p class="hint" style="text-align:left">${cmp}</p>${lootOver(g)}
       <h3 class="sec">Dein Spiel</h3>
