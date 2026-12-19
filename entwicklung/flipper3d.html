@@ -2018,6 +2018,33 @@ b.nm-w9.ncf { filter: drop-shadow(0 2px 0 rgba(0,0,0,.5)) !important; }
 #menuActions .agc .agc-x:hover { background: #e0305e; color: #fff; }
 #menuActions .agc::after { bottom: 3px; }
 @media (max-width: 560px) { #menuActions .agc { padding-bottom: 9px; } #menuActions .agc::after { left: 14px; right: 14px; height: 2.5px; } }
+
+/* Turnier-Tabelle: Spalten pro Tisch mit Tischbild im Kopf */
+ol.rank.tu-tb > li { display: grid !important; grid-template-columns: 30px minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)) minmax(0, 1.05fr) !important; gap: 6px !important; padding: 6px 8px; align-items: center; }
+.tu-tb .who { flex-direction: row; align-items: center; gap: 8px; }
+.tu-tb .who .rav { flex: none; }
+.tu-tb .tv { text-align: center; font-family: var(--ui); font-weight: 700; font-size: .86rem; color: #dfe8ff; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tu-tb .tv.none { color: #6a7598; }
+.tu-tb .tv.best { color: #ffd84d; }
+.tu-tb .pts { text-align: right; font-size: 1.05rem; overflow: hidden; text-overflow: ellipsis; }
+ol.rank.tu-tb > li.tu-hd { box-shadow: none; padding: 0 8px 2px; background: none; border: 0; align-items: end; }
+.tu-tb li.tu-hd .pos, .tu-tb li.tu-hd .who, .tu-tb li.tu-hd .pts { background: none; width: auto; height: auto; font-family: var(--ui); font-weight: 800; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: #8f9cc4; }
+.tu-tb li.tu-hd .pos { display: block; text-align: center; }
+.tu-tb .th { position: relative; height: 40px; border-radius: 9px; background-color: #141a33; background-size: cover; background-position: center 35%; border: 1px solid rgba(255,255,255,.16); display: flex; align-items: flex-end; justify-content: center; padding: 0 3px 3px; overflow: hidden; }
+.tu-tb .th b { font-family: "Lilita One", var(--display); font-weight: 400; font-size: .74rem; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.9); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+@media (max-width: 560px) {
+  ol.rank.tu-tb > li { grid-template-columns: 24px minmax(0, 1fr) repeat(3, minmax(0, .95fr)) auto !important; gap: 4px !important; padding: 6px 7px !important; }
+  ol.rank.tu-tb > li .pos, ol.rank.tu-tb > li.top .pos { width: 24px !important; height: 24px !important; font-size: .78rem !important; }
+  .tu-tb .who .rav { display: none; }
+  .tu-tb .who b { font-size: .86rem; }
+  .tu-tb .tv { font-size: .66rem; letter-spacing: -.01em; }
+  ol.rank.tu-tb > li .pts { font-size: .84rem !important; overflow: visible; }
+  ol.rank.tu-tb > li.tu-hd .pos { align-self: end; }
+  ol.rank.tu-tb > li.tu-hd .pts { font-size: .58rem !important; }
+  .tu-tb .pos { width: 22px; height: 22px; font-size: .75rem; }
+  .tu-tb .th { height: 34px; } .tu-tb .th b { font-size: .62rem; }
+  .tu-tb li.tu-hd .who, .tu-tb li.tu-hd .pts { font-size: .58rem; letter-spacing: .04em; }
+}
 </style>
 <script>
 // Konto-Wechsel: vor allem anderen die lokalen Stände des alten Kontos beiseitelegen und die des neuen holen
@@ -6036,10 +6063,12 @@ function tuHome() {
 setInterval(() => { try { if (menuOpen()) { tuHome(); tuLoad(false); tuLoadHist(false); if (tuSt().q && tuSt().q.length) tuFlush(); } } catch (e) {} }, 1500);
 // ---- Fenster ----
 function tuShow(view) { TU.view = view || TU.view || 'tab'; const d = lootDlg(); d.hidden = false; ltBusy = false; lootBarUpd(); d.querySelector('.ldc').classList.remove('dly'); d.querySelector('.ldc').classList.add('tuw'); $('ldTitle').textContent = QL('Wochenturnier', 'Weekly Tournament'); tuRender(); tuLoad(true); tuLoadHist(true); }
-function tuRow(h, i, g, P, me) {
+function tuRow(h, i, g, P, me, best) {
   const tv = h.t || {}, isMe = h.id === me;
-  return `<li class="${isMe ? 'me' : ''}${i < 3 ? ' top' + (i + 1) : ''}"><span class="pos">${h.rk || i + 1}</span>${typeof rankAv === 'function' ? rankAv(h, me) : ''}<span class="who"><b${typeof rankNm === 'function' ? rankNm(h, me) : ''}>${esc(h.n || '???')}</b><small>${P.t.map(t => `<i>${esc(tuTN(t))}: ${tv[t] != null ? tuFmt(g.id, tv[t]) : '–'}</i>`).join('')}</small></span><span class="pts">${tuFmt(g.id, h.tot)}</span></li>`;
+  return `<li class="${isMe ? 'me' : ''}${i < 3 ? ' top' + (i + 1) : ''}"><span class="pos">${h.rk || i + 1}</span><span class="who">${typeof rankAv === 'function' ? rankAv(h, me) : ''}<b${typeof rankNm === 'function' ? rankNm(h, me) : ''}>${esc(h.n || '???')}</b></span>${P.t.map(t => `<span class="tv${tv[t] == null ? ' none' : best && best[t] === tv[t] ? ' best' : ''}">${tv[t] != null ? tuFmt(g.id, tv[t]) : '–'}</span>`).join('')}<span class="pts">${tuFmt(g.id, h.tot)}</span></li>`;
 }
+function tuHead(P) { return `<li class="tu-hd"><span class="pos">#</span><span class="who">${QL('Spieler', 'Player')}</span>${P.t.map(t => `<span class="th" style="${tuImg(t)}"><b>${esc(tuTN(t))}</b></span>`).join('')}<span class="pts">${QL('Gesamt', 'Total')}</span></li>`; }
+function tuBest(rows, g, P) { const b = {}; P.t.forEach(t => { const v = rows.map(r => (r.t || {})[t]).filter(x => x != null); if (v.length) b[t] = g.d < 0 ? Math.min(...v) : Math.max(...v); }); return b; }
 function tuImg(t) { try { const u = mhImg() + 'mini-' + t + '.webp', src = typeof mhU === 'function' ? mhU(u) : u; return `background-image:linear-gradient(180deg,rgba(8,10,28,.35),rgba(8,10,28,.55) 45%,rgba(8,10,28,.88)),url(${src})`; } catch (e) { return ''; } }
 function tuRender() {
   const B = $('ldBody'); if (!B) return;
@@ -6056,8 +6085,8 @@ function tuRender() {
     if (!t) h += `<p class="lhint small">${QL('Lade Tabelle …', 'Loading standings …')}</p>`;
     else if (!t.top || !t.top.length) h += `<p class="lhint">${QL('Noch niemand hat diese Woche gespielt. Sei der Erste!', 'Nobody has played this week yet. Be the first!')}</p>`;
     else {
-      h += `<ol class="rank tu-rank">${t.top.map((r, i) => tuRow(r, i, g, P, me)).join('')}</ol>`;
-      if (t.me && !t.top.some(r => r.id === t.me.id)) h += `<ol class="rank tu-rank tu-meonly">${tuRow(t.me, (t.me.rk | 0) - 1, g, P, me)}</ol>`;
+      const bst = tuBest(t.top, g, P); h += `<ol class="rank tu-rank tu-tb">${tuHead(P)}${t.top.map((r, i) => tuRow(r, i, g, P, me, bst)).join('')}</ol>`;
+      if (t.me && !t.top.some(r => r.id === t.me.id)) h += `<ol class="rank tu-rank tu-tb tu-meonly">${tuRow(t.me, (t.me.rk | 0) - 1, g, P, me, bst)}</ol>`;
       h += `<p class="lhint small">${(t.n | 0)} ${QL('Teilnehmer', 'players')}${g.d < 0 ? ' · ' + QL('Nicht gespielte Tische zählen als 15 Minuten.', 'Tables not played count as 15 minutes.') : ''}</p>`;
     }
   } else if (TU.view === 'hof') {
