@@ -2068,6 +2068,21 @@ ol.rank.tu-tb > li.tu-hd { box-shadow: none; padding: 0 8px 2px; background: non
 b.nc-c11, .li-nm b.nc-c11 { --ncg: #1de9b6; background: linear-gradient(90deg, #0a7cff, #1de9b6 35%, #b8fff0 50%, #0ac0ff 70%, #0a7cff) !important; background-size: 200% 100% !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; filter: drop-shadow(0 1px 0 rgba(0,0,0,.5)) !important; animation: ncFlow 4s linear infinite !important; }
 b.nm-n6.nc-c11, .rank .who b.nm-n6.nc-c11 { text-shadow: none !important; }
 b.nm-n9.ncf.nc-c11 { filter: drop-shadow(0 2px 0 rgba(0,0,0,.5)) !important; }
+/* Profilkopf: 4 Kästchen (Spiele, Rekord, Erfolge, Sammlung) passen immer nebeneinander */
+.phead .pnums { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px !important; }
+.phead .pnums span { min-width: 0 !important; padding: 6px 3px !important; overflow: hidden; }
+.phead .pnums b { font-size: clamp(.82rem, 3.4vw, 1.15rem) !important; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.phead .pnums small { font-size: clamp(.52rem, 2.2vw, .68rem) !important; letter-spacing: .05em !important; white-space: nowrap; }
+/* Turnier-Tabelle: lange oder breite Namen (Pixel-, Glitch-Schrift …) bleiben in ihrer Spalte */
+ol.rank.tu-tb > li .who { min-width: 0; overflow: hidden; }
+ol.rank.tu-tb > li .who b { display: block; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .9rem; letter-spacing: 0; }
+@media (max-width: 560px) { ol.rank.tu-tb > li .who b { font-size: .78rem !important; } }
+@media (max-width: 560px) {
+  ol.rank.tu-tb > li { grid-template-columns: 24px minmax(0, 1.35fr) repeat(3, minmax(0, .8fr)) auto !important; }
+  ol.rank.tu-tb > li .who b.nmf { font-size: .7rem !important; letter-spacing: -.02em !important; }
+  ol.rank.tu-tb > li .tv { font-size: .62rem !important; }
+}
+ol.rank.tu-tb > li .who b.nmf { letter-spacing: -.01em !important; }
 </style>
 <script>
 // Konto-Wechsel: vor allem anderen die lokalen Stände des alten Kontos beiseitelegen und die des neuen holen
@@ -6145,6 +6160,12 @@ function tuRow(h, i, g, P, me, best) {
 function tuHead(P) { return `<li class="tu-hd"><span class="pos">#</span><span class="who">${QL('Spieler', 'Player')}</span>${P.t.map(t => `<span class="th" style="${tuImg(t)}"><b>${esc(tuTN(t))}</b></span>`).join('')}<span class="pts">${QL('Gesamt', 'Total')}</span></li>`; }
 function tuBest(rows, g, P) { const b = {}; P.t.forEach(t => { const v = rows.map(r => (r.t || {})[t]).filter(x => x != null); if (v.length) b[t] = g.d < 0 ? Math.min(...v) : Math.max(...v); }); return b; }
 function tuImg(t) { try { const u = mhImg() + 'mini-' + t + '.webp', src = typeof mhU === 'function' ? mhU(u) : u; return `background-image:linear-gradient(180deg,rgba(8,10,28,.35),rgba(8,10,28,.55) 45%,rgba(8,10,28,.88)),url(${src})`; } catch (e) { return ''; } }
+function tuFitNames(B) {   // breite Schriftzüge (Pixel, Glitch …) werden kleiner statt abgeschnitten
+  B.querySelectorAll('.tu-tb .who b').forEach(b => {
+    b.style.removeProperty('font-size'); const cw = b.clientWidth, sw = b.scrollWidth; if (!cw || sw <= cw + 1) return;
+    const fs = parseFloat(getComputedStyle(b).fontSize) || 12; b.style.setProperty('font-size', Math.max(7, Math.floor(fs * cw / sw * .96 * 10) / 10) + 'px', 'important');
+  });
+}
 function tuRender() {
   const B = $('ldBody'); if (!B) return;
   const w = tuWeek(), P = tuPlan(w.idx), g = P.g, mine = tuMine(w.wk), me = tuId();
@@ -6184,6 +6205,7 @@ function tuRender() {
   }
   h += `</div></div>`;
   B.innerHTML = h;
+  try { tuFitNames(B); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { try { tuFitNames(B); } catch (e) {} }); } catch (e) {}
   B.querySelectorAll('[data-tu]').forEach(b => b.onclick = () => tuPlay(b.dataset.tu));
   B.querySelectorAll('[data-tuv]').forEach(b => b.onclick = () => { TU.view = b.dataset.tuv; tuRender(); });
 }
