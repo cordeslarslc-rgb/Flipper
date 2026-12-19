@@ -1580,6 +1580,63 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
 @media (max-width: 1559px) { .mh-loot button { padding: 0 11px; } }
 @media (orientation: portrait) { .menu.m-home.mh-tab-home #mhLoot { top: calc(var(--sat, 0px) + 10px); right: max(10px, env(safe-area-inset-right, 0px)); transform: none; gap: 6px; } .mh-loot { padding: 3px; border-radius: 15px; } .mh-loot .lcoins, .mh-loot button { min-height: 30px; } .mh-loot .lcoins { padding: 0 10px 0 7px; } .mh-loot .lcoins b { font-size: 1rem; } .mh-loot button { padding: 0 9px; margin-left: 3px; } .mh-loot button small { display: none; } }
 @media (max-width: 520px) { .lbar:not(.mh-loot) button span { display: none; } }
+/* Sammlung v2 */
+.ldc:has(.lcprog) { width: min(680px, 95vw); }
+.lcprog { position: relative; height: 22px; margin: 2px 0 12px; border-radius: 999px; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.1); overflow: hidden; }
+.lcprog i { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: linear-gradient(90deg, #f0a41a, #ffd84d 70%, #fff3b0); box-shadow: 0 0 12px rgba(255,200,60,.6); }
+.lcprog span { position: relative; display: block; line-height: 20px; font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.8); }
+.ldc .lctabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+.ldc .lctabs button { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; padding: 6px 4px 7px; border-radius: 12px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.04); color: #b8c4e6; font: inherit; cursor: pointer; transition: background .15s, border-color .15s, transform .15s; }
+.ldc .lctabs button:hover { background: rgba(255,255,255,.08); transform: translateY(-1px); }
+.ldc .lctabs button[aria-pressed="true"] { background: linear-gradient(180deg, rgba(255,216,77,.2), rgba(255,216,77,.05)); border-color: rgba(255,216,77,.75); color: #fff; box-shadow: 0 0 14px rgba(255,200,60,.22); }
+.ldc .lctabs b { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .7rem; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; }
+.ldc .lctabs small { font-size: .66rem; opacity: .7; font-weight: 700; }
+.ldc .lctabs em { position: absolute; left: 0; bottom: 0; height: 3px; background: #ffd84d; border-radius: 0 2px 0 0; }
+.ltic { display: grid; place-items: center; width: 34px; height: 28px; flex: none; }
+.ltic > .li-ball { width: 24px; height: 24px; box-shadow: inset -3px -4px 6px rgba(0,0,0,.4); }
+.ltic > .lav { width: 26px; height: 26px; font-size: 14px; }
+.ltic > .li-flip { width: 32px; height: 9px; }
+.ltic > .li-trail { width: 32px; height: 8px; }
+.ltic > .li-snd, .ltic > .li-none { font-size: 1.05rem; font-style: normal; }
+.ldc:has(.lcprog) { padding-bottom: 0; }
+.ldc:has(.lcprog) .lacts { position: sticky; bottom: 0; z-index: 2; margin: 12px -16px 0; padding: 12px 16px 14px; background: linear-gradient(180deg, rgba(11,17,40,0), #0b1128 22px); flex-wrap: nowrap; }
+.lcur-ic .li-flip, .lcur-ic .li-trail { width: 46px; }
+.lcur { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: center; margin-bottom: 10px; padding: 7px 14px; border-radius: 14px; text-align: left; background: linear-gradient(90deg, color-mix(in srgb, var(--rc) 22%, transparent), rgba(255,255,255,.03) 70%); border: 1px solid color-mix(in srgb, var(--rc) 45%, transparent); }
+.lcur-ic { grid-row: 1 / 3; display: grid; place-items: center; width: 58px; height: 50px; border-radius: 12px; background: radial-gradient(circle, color-mix(in srgb, var(--rc) 35%, transparent), transparent 70%); }
+.lcur-t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; min-width: 0; }
+.lcur-t small { width: 100%; font-size: .66rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #9fb0d8; }
+.lcur-t b { font-size: 1.05rem; color: #fff; }
+.lcur-t em { font-style: normal; font-size: .68rem; font-weight: 800; padding: 1px 8px; border-radius: 999px; color: #0b1128; background: var(--rc); }
+.lcur-h { font-size: .76rem; color: #8f9cc0; line-height: 1.35; }
+.ldc .lgrid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.lci { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; min-width: 0; height: 104px; box-sizing: border-box; padding: 8px 5px 8px; border-radius: 14px; cursor: pointer; text-align: center; color: #fff; background: radial-gradient(120% 75% at 50% 32%, color-mix(in srgb, var(--rc) 30%, transparent), transparent 70%), linear-gradient(180deg, #1c2a55, #0f1734); border: 1px solid color-mix(in srgb, var(--rc) 55%, transparent); box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--rc) 80%, transparent), 0 4px 10px rgba(0,0,0,.3); transition: transform .15s, box-shadow .15s; }
+.lci:hover:not(.lock) { transform: translateY(-2px); box-shadow: inset 0 -3px 0 var(--rc), 0 6px 18px color-mix(in srgb, var(--rc) 35%, transparent); }
+.lci .lic { flex: 1; display: grid; place-items: center; min-height: 0; }
+.lci .lic .li-ball, .lci .lic .lav { width: 40px; height: 40px; }
+.lci b { display: block; max-width: 100%; font-size: .74rem; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lci small { font-size: .6rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--rc); }
+.lci.eq { border: 2px solid #ffd84d; box-shadow: 0 0 0 3px rgba(255,216,77,.18), 0 0 20px rgba(255,200,60,.35), inset 0 -3px 0 #ffd84d; }
+.lci-on { position: absolute; top: -1px; left: 50%; transform: translateX(-50%); padding: 1px 9px 2px; border-radius: 0 0 8px 8px; background: #ffd84d; color: #2a1600; font-size: .58rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+.lci.lock { cursor: default; background: linear-gradient(180deg, #161f3e, #0c1228); border-color: rgba(255,255,255,.08); box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--rc) 45%, transparent); }
+.lci.lock .lic { filter: grayscale(1) brightness(.45); opacity: .55; }
+.lci.lock b { color: #7d89ad; }
+.lci.lock small { opacity: .7; }
+.lci-lk { position: absolute; top: 7px; right: 7px; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: rgba(0,0,0,.45); color: #8f9cc0; }
+.lci-lk svg { width: 12px; height: 12px; }
+.lbtn .lorb-s { width: 16px; height: 16px; margin-right: 7px; vertical-align: -3px; }
+@media (max-width: 560px) {
+  .ldc .lctabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .ldc .lctabs button { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 4px; padding: 6px 6px 7px; text-align: left; }
+  .ldc .lctabs .ltic { grid-row: 1 / 3; width: 26px; }
+  .ldc .lctabs b { font-size: .6rem; letter-spacing: 0; } .ldc .lctabs small { font-size: .62rem; }
+  .ltic > .li-ball, .ltic > .lav { width: 22px; height: 22px; font-size: 12px; } .ltic > .li-flip, .ltic > .li-trail { width: 24px; }
+  .lcprog { margin-bottom: 8px; height: 18px; } .lcprog span { line-height: 16px; font-size: .64rem; }
+  .ldc:has(.lcprog) .lacts { margin: 10px -12px 0; padding: 16px 12px 12px; gap: 6px; }
+  .ldc:has(.lcprog) .lacts .lbtn { padding: 10px 12px; font-size: .82rem; white-space: nowrap; }
+  .ldc .lgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lcur { padding: 8px 10px; } .lcur-ic { width: 52px; height: 48px; } .lcur-h { display: none; }
+  .lci { height: 100px; }
+}
 </style>
 <script>
 // Neuer Aufruf der Seite (kein Neuladen durch Tischwechsel/Live/Battle): zufälliger Tisch und sofort spielen, ohne Menü
@@ -4950,7 +5007,7 @@ function lootShow(view) {
   const d = lootDlg(); d.hidden = false; ltBusy = false; lootBarUpd();
   const T = $('ldTitle'), B = $('ldBody');
   if (view === 'daily') { T.textContent = QL('Tagesgeschenk', 'Daily gift'); lootDaily(B); }
-  else if (view === 'coll') { T.textContent = QL('Sammlung', 'Collection') + ' · ' + ltHave() + '/60'; lootColl(B); }
+  else if (view === 'coll') { T.textContent = QL('Sammlung', 'Collection'); lootColl(B); }
   else { T.textContent = view === 'welcome' ? QL('Willkommensgeschenk!', 'Welcome gift!') : QL('Blitzkugel öffnen', 'Open a Lightning Ball'); lootBox(B, view === 'welcome'); }
 }
 function ltIcon(it, big) {
@@ -5046,15 +5103,20 @@ function lootEquip(it) {
 }
 // Sammlung
 function lootColl(B) {
-  const L = lt();
-  let h = '<div class="lctabs">' + LT_ORDER.map(c => { const n = ltColl().filter(it => it.cat === c && L.own[it.id]).length; return `<button type="button" data-cat="${c}" aria-pressed="${c === ltColCat}">${QL(LT_CAT[c][0], LT_CAT[c][1])} <small>${n}/10</small></button>`; }).join('') + '</div>';
-  const list = LT_ITEMS.filter(it => it.cat === ltColCat), cur = (ltEq(ltColCat) || list[0]).id;
-  h += `<p class="lhint small">${ltColCat === 'snd' ? QL('Tippe auf einen Klang zum Anhören und Ausrüsten.', 'Tap a sound to hear and equip it.') : QL('Tippe auf ein Teil, um es auszurüsten. Graue Teile gibt es in der Blitzkugel.', 'Tap an item to equip it. Grey items come from Lightning Balls.')}</p><div class="lgrid">`;
-  list.forEach(it => { const own = ltOwn(it.id); h += own ? ltCard(it, `data-eq="${it.id}" role="button" tabindex="0"`, it.id === cur ? 'eq' : '') : `<div class="lcard lock" style="--rc:${LT_R[it.r].c}"><div class="lic">${ltIcon(it)}</div><b>???</b><small>${QL(LT_R[it.r].de, LT_R[it.r].en)}</small></div>`; });
-  h += `</div><div class="lacts"><button type="button" class="lbtn pri" data-go="box">${QL('Blitzkugel öffnen', 'Open a Lightning Ball')} (${(L.box | 0) > 0 ? QL('gratis', 'free') : LT_COST + ' ⚡'})</button><button type="button" class="lbtn" data-go="close">${QL('Fertig', 'Done')}</button></div>`;
+  const L = lt(), have = ltHave();
+  const lockSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 10V7a5 5 0 0 1 10 0v3h1.2c.9 0 1.6.7 1.6 1.6v8.2c0 .9-.7 1.6-1.6 1.6H5.8c-.9 0-1.6-.7-1.6-1.6v-8.2c0-.9.7-1.6 1.6-1.6zm2.4 0h5.2V7a2.6 2.6 0 0 0-5.2 0z"/></svg>';
+  let h = `<div class="lcprog"><i style="width:${(have / 60 * 100).toFixed(1)}%"></i><span>${have} / 60 ${QL('gesammelt', 'collected')}</span></div>`;
+  h += '<div class="lctabs">' + LT_ORDER.map(c => { const n = ltColl().filter(it => it.cat === c && L.own[it.id]).length, e = ltEq(c) || LT_ITEMS.find(it => it.cat === c); return `<button type="button" data-cat="${c}" aria-pressed="${c === ltColCat}"><span class="ltic">${ltIcon(e)}</span><b>${QL(LT_CAT[c][0], LT_CAT[c][1])}</b><small>${n}/10</small><em style="width:${n * 10}%"></em></button>`; }).join('') + '</div>';
+  const list = LT_ITEMS.filter(it => it.cat === ltColCat), curIt = ltEq(ltColCat) || list[0], cur = curIt.id, cR = LT_R[Math.max(0, curIt.r)];
+  h += `<div class="lcur" style="--rc:${curIt.r < 0 ? '#8a9ab8' : cR.c}"><span class="lcur-ic">${ltIcon(curIt)}</span><span class="lcur-t"><small>${QL('Ausgerüstet', 'Equipped')}</small><b>${esc(ltName(curIt))}</b><em>${curIt.r < 0 ? QL('Standard', 'Default') : QL(cR.de, cR.en)}</em></span><span class="lcur-h">${ltColCat === 'snd' ? QL('Tippe auf einen Klang zum Anhören und Ausrüsten.', 'Tap a sound to hear and equip it.') : QL('Tippe auf ein Teil zum Ausrüsten. Gesperrte Teile gibt es in der Blitzkugel.', 'Tap an item to equip it. Locked items come from Lightning Balls.')}</span></div><div class="lgrid">`;
+  list.forEach(it => {
+    const own = ltOwn(it.id), R = LT_R[Math.max(0, it.r)], rc = it.r < 0 ? '#8a9ab8' : R.c, rn = it.r < 0 ? QL('Standard', 'Default') : QL(R.de, R.en);
+    h += `<div class="lci${own ? '' : ' lock'}${it.id === cur ? ' eq' : ''}" style="--rc:${rc}" ${own ? `data-eq="${it.id}" role="button" tabindex="0"` : ''}>${it.id === cur ? `<span class="lci-on">${QL('Aktiv', 'Active')}</span>` : ''}${own ? '' : `<span class="lci-lk">${lockSvg}</span>`}<div class="lic">${ltIcon(it)}</div><b>${esc(ltName(it))}</b><small>${rn}</small></div>`;
+  });
+  h += `</div><div class="lacts"><button type="button" class="lbtn pri" data-go="box"><span class="lorb-s"></span>${QL('Blitzkugel öffnen', 'Open a Lightning Ball')} · ${(L.box | 0) > 0 ? QL('gratis', 'free') : LT_COST + ' ⚡'}</button><button type="button" class="lbtn" data-go="close">${QL('Fertig', 'Done')}</button></div>`;
   B.innerHTML = h;
   B.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { ltColCat = b.dataset.cat; lootColl(B); });
-  B.querySelectorAll('[data-eq]').forEach(b => b.onclick = () => { const it = LT_BY[b.dataset.eq]; if (it.cat === 'snd' && LT_SND[it.id]) { try { LT_SND[it.id](); } catch (e) {} } else if (it.cat === 'snd') flip0.call(SFX); L.eq[it.cat] = it.id; ltSave(); if (it.cat === 'ball') ballSkin(); else if (it.cat === 'flip') flipSkin(); else if (it.cat === 'av' || it.cat === 'fr') mhMeRe(); lootColl(B); });
+  B.querySelectorAll('[data-eq]').forEach(b => { const go = () => { const it = LT_BY[b.dataset.eq]; if (it.cat === 'snd' && LT_SND[it.id]) { try { LT_SND[it.id](); } catch (e) {} } else if (it.cat === 'snd') flip0.call(SFX); L.eq[it.cat] = it.id; ltSave(); if (it.cat === 'ball') ballSkin(); else if (it.cat === 'flip') flipSkin(); else if (it.cat === 'av' || it.cat === 'fr') mhMeRe(); lootColl(B); }; b.onclick = go; b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; });
   ltWireGo(B);
 }
 
