@@ -157,6 +157,12 @@
   addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
   window.__errPush = p;
 })();</script>
+<script>window.__ERR = [];(function () {   // Fehler so früh wie möglich mitschreiben; gesendet wird später (Absturz-Meldung)
+  function p(m, s, l, k) { if (__ERR.length < 30) __ERR.push({ m: String(m == null ? '' : m).slice(0, 400), s: String(s || '').slice(0, 300), l: l | 0, k: k, t: Math.round(performance.now()) }); }
+  addEventListener('error', function (e) { var t = e.target; if (t && t !== window && (t.src || t.href)) p('Ladefehler ' + (t.tagName || ''), t.src || t.href, 0, 'res'); else p(e.message, (e.error && e.error.stack) || e.filename, e.lineno, 'err'); }, true);
+  addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
+  window.__errPush = p;
+})();</script>
 <style>
 @font-face { font-family: "Bungee"; font-weight: 400; font-display: block; src: url("fonts/bungee-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: swap; src: url("fonts/barlow-condensed-latin-500-normal.woff2") format("woff2"); }
@@ -5406,13 +5412,14 @@ function lootDaily(B) {
     D.p.push(i); b.disabled = true; b.classList.add('crack'); ltBusy = true;
     const dots = B.querySelectorAll('.dgdots i'); if (dots[D.p.length - 1]) dots[D.p.length - 1].classList.add('on');
     setTimeout(() => {
+      if (!b.isConnected) { lootAdd(D.v[i]); if (D.p.length >= 2) L.day = day; ltSave(); ltBusy = false; return; }
       b.classList.remove('crack'); b.classList.add('open', 'pick', 'burst');
       const cb = lootDlg().querySelector('.ldh .lcoins b'), c0 = lt().c | 0; lootAdd(D.v[i]); if (cb) { dgCount(cb, c0, lt().c | 0); cb.parentNode.classList.remove('bump'); void cb.offsetWidth; cb.parentNode.classList.add('bump'); }
       const f = document.createElement('span'); f.className = 'dgfly'; f.textContent = '+' + D.v[i]; b.appendChild(f);
       for (let k = 0; k < 10; k++) { const s = document.createElement('i'); s.className = 'dgsp'; const a = k / 10 * 6.283 + Math.random() * .4, r = 38 + Math.random() * 26; s.style.cssText = `--x:${Math.cos(a) * r}px;--y:${Math.sin(a) * r}px;--s:${.6 + Math.random() * .7}`; b.appendChild(s); }
       jingle(D.p.length >= 2 ? [784, 1047, 1319, 1568] : [784, 1047, 1319], 70);
       ltBusy = false;
-      if (D.p.length >= 2) { L.day = day; ltSave(); B.querySelectorAll('.dorb').forEach(x => x.disabled = true); setTimeout(() => { if (lootOpen()) lootDaily(B); }, 1300); }
+      if (D.p.length >= 2) { L.day = day; ltSave(); B.querySelectorAll('.dorb').forEach(x => x.disabled = true); setTimeout(() => { if (lootOpen() && lootDlg().querySelector('.ldc').classList.contains('dly') && B.querySelector('.dgrid:not(.done)')) lootDaily(B); }, 1300); }
       else ltSave();
     }, 420);
   });
