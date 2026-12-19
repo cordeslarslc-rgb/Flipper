@@ -2045,6 +2045,16 @@ ol.rank.tu-tb > li.tu-hd { box-shadow: none; padding: 0 8px 2px; background: non
   .tu-tb .th { height: 34px; } .tu-tb .th b { font-size: .62rem; }
   .tu-tb li.tu-hd .who, .tu-tb li.tu-hd .pts { font-size: .58rem; letter-spacing: .04em; }
 }
+/* Turnier: Reiter „Spielen“ */
+.tu-tabs button { position: relative; }
+.tu-tabs .tu-n { display: inline-grid; place-items: center; min-width: 18px; height: 18px; margin-left: 6px; padding: 0 5px; border-radius: 9px; background: #ffd84d; color: #3a1a00; font: 800 .7rem/1 var(--ui); font-style: normal; vertical-align: 1px; }
+.tu-body > .tu-tbls { margin-top: 4px; }
+.tu-tabs button { flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: visible; }
+@media (max-width: 560px) {
+  .tu-tabs { gap: 4px; }
+  .tu-tabs button { padding: 8px 2px; font-size: .74rem; letter-spacing: .01em; }
+  .tu-tabs .tu-n { position: absolute; top: -7px; right: -4px; margin: 0; min-width: 16px; height: 16px; font-size: .64rem; box-shadow: 0 2px 6px rgba(0,0,0,.5); }
+}
 </style>
 <script>
 // Konto-Wechsel: vor allem anderen die lokalen Stände des alten Kontos beiseitelegen und die des neuen holen
@@ -5533,7 +5543,7 @@ function mhMeRe() { try { const e = $('mhMe'); if (e) e._h = ''; const a = docum
 addEventListener('keydown', e => { if (!lootOpen()) return; if (e.key === 'Escape' && !ltBusy) lootClose(); e.stopImmediatePropagation(); e.stopPropagation(); if (e.key === ' ' || e.key === 'Enter') e.preventDefault(); }, true);
 addEventListener('keyup', e => { if (lootOpen()) { e.stopImmediatePropagation(); e.stopPropagation(); } }, true);
 function lootShow(view) {
-  if (view === 'turn' || view === 'tclaim') return tuShow(view === 'tclaim' ? 'claim' : (TU.view === 'claim' ? 'tab' : TU.view));
+  if (view === 'turn' || view === 'tclaim') return tuShow(view === 'tclaim' ? 'claim' : tuOpenView());
   const d = lootDlg(); d.hidden = false; ltBusy = false; lootBarUpd();
   d.querySelector('.ldc').classList.remove('dly', 'tuw'); clearInterval(dgTim);
   const T = $('ldTitle'), B = $('ldBody');
@@ -6073,7 +6083,8 @@ function tuHome() {
 }
 setInterval(() => { try { if (menuOpen()) { tuHome(); tuLoad(false); tuLoadHist(false); if (tuSt().q && tuSt().q.length) tuFlush(); } } catch (e) {} }, 1500);
 // ---- Fenster ----
-function tuShow(view) { TU.view = view || TU.view || 'tab'; const d = lootDlg(); d.hidden = false; ltBusy = false; lootBarUpd(); d.querySelector('.ldc').classList.remove('dly'); d.querySelector('.ldc').classList.add('tuw'); $('ldTitle').textContent = QL('Wochenturnier', 'Weekly Tournament'); tuRender(); tuLoad(true); tuLoadHist(true); }
+function tuOpenView() { try { const w = tuWeek(), m = tuMine(w.wk); return tuPlan(w.idx).t.some(t => !(t in m)) ? 'play' : 'tab'; } catch (e) { return 'tab'; } }
+function tuShow(view) { TU.view = view || tuOpenView(); const d = lootDlg(); d.hidden = false; ltBusy = false; lootBarUpd(); d.querySelector('.ldc').classList.remove('dly'); d.querySelector('.ldc').classList.add('tuw'); $('ldTitle').textContent = QL('Wochenturnier', 'Weekly Tournament'); tuRender(); tuLoad(true); tuLoadHist(true); }
 function tuRow(h, i, g, P, me, best) {
   const tv = h.t || {}, isMe = h.id === me;
   return `<li class="${isMe ? 'me' : ''}${i < 3 ? ' top' + (i + 1) : ''}"><span class="pos">${h.rk || i + 1}</span><span class="who">${typeof rankAv === 'function' ? rankAv(h, me) : ''}<b${typeof rankNm === 'function' ? rankNm(h, me) : ''}>${esc(h.n || '???')}</b></span>${P.t.map(t => `<span class="tv${tv[t] == null ? ' none' : best && best[t] === tv[t] ? ' best' : ''}">${tv[t] != null ? tuFmt(g.id, tv[t]) : '–'}</span>`).join('')}<span class="pts">${tuFmt(g.id, h.tot)}</span></li>`;
@@ -6086,11 +6097,15 @@ function tuRender() {
   const w = tuWeek(), P = tuPlan(w.idx), g = P.g, mine = tuMine(w.wk), me = tuId();
   if (TU.view === 'claim') return tuClaimView(B);
   if (TU.view === 'res') return tuResView(B);
+  const open = P.t.filter(t => !(t in mine)).length;
   let h = `<div class="tu"><div class="tu-goal"><span class="tu-gi">${g.ic}</span><div class="tu-gt"><small>${QL('Ziel dieser Woche', "This week's goal")}</small><b>${QL(g.de, g.en)}</b><p>${QL(g.t[0], g.t[1])}</p></div><div class="tu-end"><small>${QL('Endet in', 'Ends in')}</small><b>${tuLeft(w.left)}</b></div></div>`;
-  h += `<div class="tu-tbls">${P.t.map(t => { const pl = t in mine, v = mine[t]; return `<div class="tu-t tc-${t}" style="${tuImg(t)}"><span class="tu-tn">${esc(tuTN(t))}</span>${pl ? `<span class="tu-tv">${v == null ? QL('läuft …', 'in progress …') : tuFmt(g.id, v)}</span><em>✓ ${QL('gespielt', 'played')}</em>` : `<span class="tu-tv">${QL('1 Spiel', '1 game')}</span><button type="button" class="lbtn pri" data-tu="${t}">${QL('Spielen', 'Play')}</button>`}</div>`; }).join('')}</div>`;
-  if (TU.last && TU.last.g === g.id) h += `<p class="tu-last">${QL('Dein Ergebnis auf ', 'Your result on ')}<b>${esc(tuTN(TU.last.tbl))}</b>: <b>${tuFmt(g.id, TU.last.v)}</b>${TU.last.abort ? QL(' (abgebrochen)', ' (aborted)') : ''}</p>`;
-  h += `<div class="tu-tabs" role="tablist"><button type="button" data-tuv="tab" aria-pressed="${TU.view === 'tab'}">${QL('Tabelle', 'Standings')}</button><button type="button" data-tuv="hof" aria-pressed="${TU.view === 'hof'}">${QL('Ruhmeshalle', 'Hall of Fame')}</button><button type="button" data-tuv="prize" aria-pressed="${TU.view === 'prize'}">${QL('Preise', 'Prizes')}</button></div><div class="tu-body">`;
+  h += `<div class="tu-tabs" role="tablist"><button type="button" data-tuv="play" aria-pressed="${TU.view === 'play'}">${QL('Spielen', 'Play')}${open ? `<em class="tu-n">${open}</em>` : ''}</button><button type="button" data-tuv="tab" aria-pressed="${TU.view === 'tab'}">${QL('Tabelle', 'Standings')}</button><button type="button" data-tuv="hof" aria-pressed="${TU.view === 'hof'}">${QL('Ruhmeshalle', 'Hall of Fame')}</button><button type="button" data-tuv="prize" aria-pressed="${TU.view === 'prize'}">${QL('Preise', 'Prizes')}</button></div><div class="tu-body">`;
   if (TU.off) h += `<p class="lhint">${QL('Das Turnier wird gerade eingerichtet. Schau bald wieder vorbei!', 'The tournament is being set up. Check back soon!')}</p>`;
+  else if (TU.view === 'play') {
+    h += `<div class="tu-tbls">${P.t.map(t => { const pl = t in mine, v = mine[t]; return `<div class="tu-t tc-${t}" style="${tuImg(t)}"><span class="tu-tn">${esc(tuTN(t))}</span>${pl ? `<span class="tu-tv">${v == null ? QL('läuft …', 'in progress …') : tuFmt(g.id, v)}</span><em>✓ ${QL('gespielt', 'played')}</em>` : `<span class="tu-tv">${QL('1 Spiel', '1 game')}</span><button type="button" class="lbtn pri" data-tu="${t}">${QL('Spielen', 'Play')}</button>`}</div>`; }).join('')}</div>`;
+    if (TU.last && TU.last.g === g.id) h += `<p class="tu-last">${QL('Dein Ergebnis auf ', 'Your result on ')}<b>${esc(tuTN(TU.last.tbl))}</b>: <b>${tuFmt(g.id, TU.last.v)}</b>${TU.last.abort ? QL(' (abgebrochen)', ' (aborted)') : ''}</p>`;
+    h += `<p class="lhint small">${open ? QL('Du hast auf jedem Tisch genau 1 Spiel. Noch offen: ' + open + ' von 3.', 'You get exactly 1 game per table. Still open: ' + open + ' of 3.') : QL('Alle 3 Tische gespielt! Schau in der Tabelle, wo du stehst.', 'All 3 tables played! Check the standings to see where you are.')}</p>`;
+  }
   else if (TU.view === 'tab') {
     const t = TU.tab;
     if (!t) h += `<p class="lhint small">${QL('Lade Tabelle …', 'Loading standings …')}</p>`;
