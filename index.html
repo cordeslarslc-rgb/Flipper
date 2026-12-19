@@ -2166,6 +2166,10 @@ ol.rank.tu-tb > li > .th, ol.rank.tu-tb > li > .tv { min-width: 0; }
 ol.rank.tu-tb > li .who { overflow: visible !important; }
 ol.rank.tu-tb > li .who .rav { overflow: visible; margin: 5px 3px 5px 5px; }
 .menu.m-home .tabs button .tab-av svg.avs, .menu.m-home .tabs button[aria-selected="true"] .tab-av svg.avs { width: 100% !important; height: 100% !important; }
+/* Profil-Reiter: Rahmen-Zacken nicht unter Abzeichen und Schrift */
+.menu.m-home .tab-av:not(:empty):has(.lav[class*=" fr-"]) { margin: 6px 0 6px !important; }
+.menu.m-home .tab-av:has(.lav[class*=" fr-"]) em { left: 24px !important; top: -11px !important; z-index: 2; }
+.menu.m-home .tab-av:has(.lav[class*=" fr-"]) em { left: 27px !important; top: -5px !important; }
 </style>
 </head>
 <body>
