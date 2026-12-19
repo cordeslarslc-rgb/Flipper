@@ -1789,7 +1789,7 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
 .nm-n3 { font-family: 'LtScript', cursive !important; font-weight: 400 !important; color: #ffd1ec !important; text-shadow: 0 2px 0 #b0306a, 0 0 10px rgba(255,120,190,.6) !important; letter-spacing: .01em; }
 .nm-n4 { font-family: 'LtComic', var(--display) !important; font-weight: 400 !important; letter-spacing: .06em; color: #ffe14a !important; -webkit-text-stroke: 1px #1a0f00; text-shadow: 3px 3px 0 #e0402a !important; }
 .nm-n5 { font-family: 'LtCreep', var(--display) !important; font-weight: 400 !important; letter-spacing: .06em; color: #9dff4a !important; text-shadow: 0 3px 0 #2a5a10, 0 0 10px rgba(140,255,60,.55) !important; }
-.nm-n6 { font-family: 'LtNeon', var(--display) !important; font-weight: 400 !important; color: #ffe6fb !important; text-shadow: 0 0 4px #ff4fd8, 0 0 10px #ff4fd8, 0 0 20px #c020ff !important; animation: nmFlick 4s linear infinite; }
+.nm-n6 { font-family: 'LtNeon', var(--display) !important; font-weight: 400 !important; color: #ffe6fb !important; text-shadow: 0 0 2px #ff4fd8, 0 0 6px rgba(255,79,216,.45), 0 0 12px rgba(192,32,255,.25) !important; animation: nmFlick 4s linear infinite; }
 @keyframes nmFlick { 0%, 18%, 22%, 62%, 64%, 100% { opacity: 1; } 20%, 63% { opacity: .45; } }
 .nm-n7 { font-family: 'LtSci', var(--display) !important; font-weight: 900 !important; letter-spacing: .08em; background: linear-gradient(180deg, #ffffff 0%, #b8d4ff 45%, #3a5a9a 52%, #e6f0ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent !important; -webkit-text-fill-color: transparent; text-shadow: none !important; filter: drop-shadow(0 0 6px rgba(120,190,255,.5)); }
 .nm-n8 { position: relative; font-family: 'LtGlitch', var(--display) !important; font-weight: 400 !important; color: #fff !important; text-shadow: -2px 0 #ff2a6d, 2px 0 #1ae3ff !important; animation: nmGlitch 2.6s steps(1) infinite; }
@@ -1810,7 +1810,7 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
 .pinfo b.nmf, #mhMe b.nmf { text-transform: none; }
 .ldc:has(.lcprog) .lacts { z-index: 5; }
 .rank .who b.nmf { overflow: visible; text-overflow: clip; padding: 0 3px; margin-left: -3px; }
-.rank .who b.nm-n6 { text-shadow: 0 0 3px #ff4fd8, 0 0 7px #ff4fd8 !important; }
+.rank .who b.nm-n6 { text-shadow: 0 0 2px #ff4fd8, 0 0 5px rgba(255,79,216,.4) !important; }
 /* Handy hochkant: Kopfzeile aufgeräumt – Profilbild steckt schon unten im Profil-Tab, „online“ nur als Zahl, Logo bekommt den restlichen Platz */
 @media (orientation: portrait) {
   #mhLoot .mh-dav { display: none !important; }
@@ -1839,17 +1839,22 @@ b.nc-c7, .li-nm b.nc-c7 { background: linear-gradient(90deg,#ffe14a,#ff8a1a 50%,
 b.nc-c8, .li-nm b.nc-c8 { background: linear-gradient(90deg,#ffcf5a,#ff6a7a 50%,#9a4aff) !important; background-size: 200% 100% !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
 b.nc-c9, .li-nm b.nc-c9 { background: linear-gradient(90deg,#5affc8,#3ac0ff 45%,#9a6aff 80%,#5affc8) !important; background-size: 200% 100% !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
 b.nc-c10, .li-nm b.nc-c10 { background: linear-gradient(90deg,#ff4a4a,#ffb02a,#ffe94a,#5aff7a,#3ad0ff,#7a6aff,#ff5ad8,#ff4a4a) !important; background-size: 200% 100% !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
-b.nc-c5, b.nc-c6 { filter: drop-shadow(0 0 5px var(--ncg)); }
+b.nc-c5, b.nc-c6 { filter: drop-shadow(0 0 2px color-mix(in srgb, var(--ncg) 30%, transparent)); }
 b.nc-c9, b.nc-c10 { animation: ncFlow 4s linear infinite !important; }
 @keyframes ncFlow { to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { b.ncf { animation: none !important; } }
 
 b.nc-c1{--ncg:#7fe0ff} b.nc-c2{--ncg:#7dff4a} b.nc-c3{--ncg:#ff3b5c} b.nc-c4{--ncg:#ffe14a} b.nc-c5{--ncg:#ff5fd8} b.nc-c6{--ncg:#b77bff} b.nc-c7{--ncg:#ff7a1a} b.nc-c8{--ncg:#ff6a7a} b.nc-c9{--ncg:#3ac0ff} b.nc-c10{--ncg:#ffb02a}
-b.nc-c7, b.nc-c8, b.nc-c9, b.nc-c10 { text-shadow: none !important; filter: drop-shadow(0 0 4px var(--ncg)) !important; }
-b.nm-n6.nc-c1, b.nm-n6.nc-c2, b.nm-n6.nc-c3, b.nm-n6.nc-c4, b.nm-n6.nc-c5, b.nm-n6.nc-c6 { text-shadow: 0 0 4px var(--ncg), 0 0 10px var(--ncg) !important; }
-b.nm-n2.nc-c1, b.nm-n2.nc-c2, b.nm-n2.nc-c3, b.nm-n2.nc-c4, b.nm-n2.nc-c5, b.nm-n2.nc-c6, b.nm-n5.nc-c1, b.nm-n5.nc-c2, b.nm-n5.nc-c3, b.nm-n5.nc-c4, b.nm-n5.nc-c5, b.nm-n5.nc-c6 { text-shadow: 2px 2px 0 rgba(0,0,0,.55), 0 0 8px var(--ncg) !important; }
+b.nc-c7, b.nc-c8, b.nc-c9, b.nc-c10 { text-shadow: none !important; filter: drop-shadow(0 1px 0 rgba(0,0,0,.5)) !important; }
+b.nm-n6.nc-c1, b.nm-n6.nc-c2, b.nm-n6.nc-c3, b.nm-n6.nc-c4, b.nm-n6.nc-c5, b.nm-n6.nc-c6 { text-shadow: 0 0 3px color-mix(in srgb, var(--ncg) 40%, transparent) !important; }
+b.nm-n2.nc-c1, b.nm-n2.nc-c2, b.nm-n2.nc-c3, b.nm-n2.nc-c4, b.nm-n2.nc-c5, b.nm-n2.nc-c6, b.nm-n5.nc-c1, b.nm-n5.nc-c2, b.nm-n5.nc-c3, b.nm-n5.nc-c4, b.nm-n5.nc-c5, b.nm-n5.nc-c6 { text-shadow: 2px 2px 0 rgba(0,0,0,.55), 0 0 4px color-mix(in srgb, var(--ncg) 35%, transparent) !important; }
 .ldc .lctabs .ltic { overflow: hidden; }
 @media (max-width: 560px) { .ldc .lctabs .ltic .li-nm { font-size: .72rem; } }
+b.nm-n6.nc-c7, b.nm-n6.nc-c8, b.nm-n6.nc-c9, b.nm-n6.nc-c10 { filter: none !important; }
+b.nm-n9.ncf.nc-c1, b.nm-n9.ncf.nc-c2, b.nm-n9.ncf.nc-c3, b.nm-n9.ncf.nc-c4, b.nm-n9.ncf.nc-c5, b.nm-n9.ncf.nc-c6, b.nm-n9.ncf.nc-c7, b.nm-n9.ncf.nc-c8, b.nm-n9.ncf.nc-c9, b.nm-n9.ncf.nc-c10 { filter: drop-shadow(0 2px 0 rgba(0,0,0,.5)) !important; }
+b.nm-n7.ncf[class*="nc-c"] { filter: drop-shadow(0 1px 0 rgba(0,0,0,.5)) !important; }
+.rank .who b.nm-n6.nc-c1, #mhMe b.nm-n6.nc-c1, .pinfo b.nm-n6.nc-c1, .rank .who b.nm-n6.nc-c2, #mhMe b.nm-n6.nc-c2, .pinfo b.nm-n6.nc-c2, .rank .who b.nm-n6.nc-c3, #mhMe b.nm-n6.nc-c3, .pinfo b.nm-n6.nc-c3, .rank .who b.nm-n6.nc-c4, #mhMe b.nm-n6.nc-c4, .pinfo b.nm-n6.nc-c4, .rank .who b.nm-n6.nc-c5, #mhMe b.nm-n6.nc-c5, .pinfo b.nm-n6.nc-c5, .rank .who b.nm-n6.nc-c6, #mhMe b.nm-n6.nc-c6, .pinfo b.nm-n6.nc-c6 { text-shadow: 0 0 3px color-mix(in srgb, var(--ncg) 40%, transparent) !important; }
+.rank .who b.nm-n6.nc-c7, #mhMe b.nm-n6.nc-c7, .pinfo b.nm-n6.nc-c7, b.nm-n6.nc-c7, .rank .who b.nm-n6.nc-c8, #mhMe b.nm-n6.nc-c8, .pinfo b.nm-n6.nc-c8, b.nm-n6.nc-c8, .rank .who b.nm-n6.nc-c9, #mhMe b.nm-n6.nc-c9, .pinfo b.nm-n6.nc-c9, b.nm-n6.nc-c9, .rank .who b.nm-n6.nc-c10, #mhMe b.nm-n6.nc-c10, .pinfo b.nm-n6.nc-c10, b.nm-n6.nc-c10 { text-shadow: none !important; }
 </style>
 <script>
 // Neuer Aufruf der Seite (kein Neuladen durch Tischwechsel/Live/Battle): zufälliger Tisch und sofort spielen, ohne Menü
