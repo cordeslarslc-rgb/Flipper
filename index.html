@@ -2083,6 +2083,9 @@ ol.rank.tu-tb > li.tu-hd { box-shadow: none; padding: 0 8px 2px; background: non
   .tu-tabs button { padding: 8px 2px; font-size: .74rem; letter-spacing: .01em; }
   .tu-tabs .tu-n { position: absolute; top: -7px; right: -4px; margin: 0; min-width: 16px; height: 16px; font-size: .64rem; box-shadow: 0 2px 6px rgba(0,0,0,.5); }
 }
+/* Turnier-Karte: alle 3 Spiele gemacht */
+.mh-turn .mt-ic.mt-ok { background: radial-gradient(circle at 35% 30%, #b8ffcf, #36d27a 55%, #128a48); color: #fff; font: 400 1.5rem/1 "Lilita One", var(--display); text-shadow: 0 1px 2px rgba(0,60,20,.6); box-shadow: 0 0 16px rgba(60,220,120,.45); animation: none !important; }
+.mh-turn.done .mt-tx small { color: #8ff0b4; }
 </style>
 </head>
 <body>
@@ -2829,6 +2832,16 @@ function shipSail() {
   noise(1.3, 380, .6, .12); setTimeout(() => noise(.9, 260, .5, .08), 350);
   for (const d of [80, 260, 520]) setTimeout(() => noise(.12, 900 + Math.random() * 400, 6, .05), d);
 }
+// Echter Flipper: die Spule zieht den Anker hart an (heller Klick), der Metallarm schlägt an (Klonk),
+// das Holzgehäuse dröhnt kurz mit (Wumms). Beim Loslassen fällt der Arm hörbar, aber leiser zurück.
+function flipClack() {
+  noise(.016, 3900, .7, .55);
+  noise(.065, 1150, 4, .3);
+  tone(2350, .035, 'triangle', .02);
+  thump(150, 52, .085, .5);
+  fxS('wood', .2, 1.6, 0);
+}
+function flipRest() { noise(.022, 1900, 1.2, .16); thump(112, 60, .045, .2); }
 function thump(f0, f1, d, v) {
   const a = audio(); if (!a) return;
   const o = a.createOscillator(), g = a.createGain(); o.type = 'sine';
@@ -2847,7 +2860,8 @@ function sBoom(a, out, t, f0, f1, d, v) { const o = a.createOscillator(), g = a.
 function sWhoosh(a, out, t, d, f0, f1, v, q = 1.2) { const s = a.createBufferSource(); s.buffer = noiseBuf; s.loop = true; const f = a.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = q; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + d); const g = a.createGain(); sEnv(g, t, d * .3, v, 0, d * .7); s.connect(f).connect(g).connect(out); s.start(t); s.stop(t + d + .05); }
 let lastClick = 0;
 const SFX = {
-  flip() { buzz(8); fxS('wood', .3, 1.15, 0); noise(.05, 2600, 1.2, .3); thump(170, 55, .09, .4); },
+  flip() { buzz(8); flipClack(); },
+  flipUp() { try { const it = typeof ltEq === 'function' ? ltEq('snd') : null; if (it && typeof LT_SND !== 'undefined' && LT_SND[it.id]) return; } catch (e) {} flipRest(); },
   bumper() { buzz(14); fxS('tom', .45, .9 + Math.random() * .25); thump(230, 65, .13, .55); noise(.07, 3200, .8, .25); tone(620 + Math.random() * 300, .07, 'square', .03); },
   sling() { fxS('snare', .26, 1.15); noise(.05, 1600, 1, .35); thump(260, 90, .08, .35); },
   target() { fxS('clave', .32); noise(.04, 4200, 2, .25); thump(320, 120, .06, .25); },
@@ -6101,7 +6115,7 @@ function tuHome() {
   const w = tuWeek(), P = tuPlan(w.idx), mine = tuMine(w.wk), n = P.t.filter(t => t in mine).length, win = tuWinPending();
   const rk = tuMyRank(), cnt = TU.tab ? TU.tab.n | 0 : 0;
   const h = win ? `<span class="mt-ic">🎁</span><span class="mt-tx"><span class="mt-k"><i></i>${QL('Wochenturnier', 'Weekly tournament')}</span><b>${QL('Turnier gewonnen!', 'Tournament won!')}</b><small>${QL('Zieh deinen exklusiven Preis', 'Draw your exclusive prize')}</small></span><em class="mt-go">${QL('Preis ziehen', 'Claim')}</em>`
-    : `<span class="mt-ic">🏆</span><span class="mt-tx"><span class="mt-k"><i></i>${QL('Wochenturnier', 'Weekly tournament')}</span><b>${QL(P.g.de, P.g.en)}</b><small>${n}/3 ${QL('gespielt', 'played')}${rk ? ' · ' + QL('Platz', 'Rank') + ' ' + rk + (cnt ? '/' + cnt : '') : cnt ? ' · ' + cnt + ' ' + QL('Teilnehmer', 'players') : ''} · ⏱ ${tuLeft(w.left)}</small></span><em class="mt-go">${n < 3 ? QL('Spielen', 'Play') : QL('Tabelle', 'Standings')}</em>`;
+    : `${n >= 3 ? '<span class="mt-ic mt-ok">✓</span>' : '<span class="mt-ic">🏆</span>'}<span class="mt-tx"><span class="mt-k"><i></i>${QL('Wochenturnier', 'Weekly tournament')}</span><b>${QL(P.g.de, P.g.en)}</b><small>${n >= 3 ? '✓ ' + QL('Alle 3 gespielt', 'All 3 played') : n + '/3 ' + QL('gespielt', 'played')}${rk ? ' · ' + QL('Platz', 'Rank') + ' ' + rk + (cnt ? '/' + cnt : '') : cnt ? ' · ' + cnt + ' ' + QL('Teilnehmer', 'players') : ''} · ⏱ ${tuLeft(w.left)}</small></span><em class="mt-go">${n < 3 ? QL('Spielen', 'Play') : QL('Tabelle', 'Standings')}</em>`;
   el.classList.toggle('win', !!win); el.classList.toggle('done', !win && n >= 3);
   if (el._h !== h) { el._h = h; el.innerHTML = h; }
 }
@@ -12258,6 +12272,7 @@ function press(side, down) {
     rollovers.forEach((r, i) => r.lit = l[i]);
     if (S.skill >= 0 && !S.launched) S.skill = (S.skill + (side ? 1 : 2)) % 3;
   }
+  if (!down && fl[0] && fl[0].held && !S.tilted) { try { SFX.flipUp(); } catch (e) {} }
   fl.forEach(f => f.held = down);
 }
 function plunger(down) {
