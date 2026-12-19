@@ -1458,15 +1458,27 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
 .goal-pulse { animation: goalPulse .6s ease-in-out 7 alternate; }
 @keyframes goalPulse { from { box-shadow: 0 0 0 0 rgba(255,210,80,0); transform: scale(1); } to { box-shadow: 0 0 18px 4px rgba(255,210,80,.75); transform: scale(1.06); } }
 /* ---------- Lightning Coins, Tagesgeschenk, Blitzkugel, Sammlung ---------- */
-.lbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 4px; }
-.lbar .lcoins { padding: 6px 11px; border-radius: 999px; background: rgba(0,0,0,.42); border: 1px solid rgba(255,210,80,.45); color: #ffd84d; font-weight: 700; white-space: nowrap; }
-.lbar .lcoins b { color: #fff; font-variant-numeric: tabular-nums; }
-.lbar button { position: relative; display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); background: rgba(20,32,70,.72); color: #fff; font: inherit; font-size: .86rem; cursor: pointer; touch-action: manipulation; white-space: nowrap; }
-.lbar button:hover { background: rgba(40,60,120,.8); }
-.lbar button.hot { border-color: rgba(255,210,80,.7); box-shadow: 0 0 10px rgba(255,200,60,.35); }
-.lbar button small { opacity: .75; font-size: .76rem; }
-.lbar button em { position: absolute; top: -2px; right: -2px; width: 10px; height: 10px; border-radius: 50%; background: #ff3b5c; box-shadow: 0 0 0 2px rgba(10,16,40,.9); }
-.lorb-s { display: inline-block; width: 15px; height: 15px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #8fe0ff 35%, #2a6aff 75%, #0a1a50); box-shadow: 0 0 6px #4ab0ff; }
+.lbar { display: inline-flex; align-items: stretch; gap: 0; margin: 10px 0 4px; padding: 4px; border-radius: 18px; background: linear-gradient(180deg, rgba(34,46,98,.92), rgba(12,16,44,.94)); border: 1px solid rgba(255,216,77,.38); box-shadow: 0 8px 24px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.14), 0 0 22px rgba(255,190,60,.12); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-family: var(--ui, inherit); }
+.lbar .ic { width: 18px; height: 18px; flex: none; }
+.lbar .lcoins { display: inline-flex; align-items: center; gap: 4px; padding: 0 13px 0 9px; min-height: 34px; border-radius: 14px; background: linear-gradient(180deg, #ffe680, #f6b21e 60%, #e0900c); color: #3a1f00; box-shadow: inset 0 -2px 0 rgba(120,60,0,.35), inset 0 1px 0 rgba(255,255,255,.6), 0 0 14px rgba(255,196,50,.45); white-space: nowrap; }
+.lbar .lcoins b { font-family: "Lilita One", var(--display); font-weight: 400; font-size: 1.12rem; letter-spacing: .02em; font-variant-numeric: tabular-nums; color: #3a1f00; }
+.lbar button { position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 13px; margin-left: 4px; border: 0; border-radius: 14px; background: transparent; color: #eef3ff; font: inherit; font-weight: 800; font-size: .8rem; letter-spacing: .07em; text-transform: uppercase; cursor: pointer; touch-action: manipulation; white-space: nowrap; transition: background .15s, transform .15s; }
+.lbar button::before { content: ''; position: absolute; left: -3px; top: 8px; bottom: 8px; width: 1px; background: rgba(255,255,255,.14); }
+.lbar button:hover { background: rgba(255,255,255,.09); }
+.lbar button:active { transform: scale(.96); }
+.lbar .lb-gift .ic { color: #ff6fa5; filter: drop-shadow(0 0 4px rgba(255,111,165,.55)); }
+.lbar .lb-coll .ic { color: #5ff2dc; filter: drop-shadow(0 0 4px rgba(95,242,220,.45)); }
+.lbar .lb-gift.hot .ic { animation: lgift 1.6s ease-in-out infinite; }
+@keyframes lgift { 0%, 70%, 100% { transform: rotate(0); } 78% { transform: rotate(-14deg) scale(1.1); } 86% { transform: rotate(12deg) scale(1.1); } 94% { transform: rotate(-6deg); } }
+.lbar .lb-box.hot { background: radial-gradient(120% 140% at 20% 50%, rgba(80,170,255,.28), transparent 70%); }
+.lbar button small { font-weight: 700; letter-spacing: 0; opacity: .6; font-size: .74rem; }
+.lbar button em { position: absolute; top: 3px; right: 4px; width: 9px; height: 9px; border-radius: 50%; background: #ff3b5c; box-shadow: 0 0 0 2px #121a40, 0 0 8px #ff3b5c; }
+.lbar button em.n { width: auto; height: auto; min-width: 16px; padding: 0 4px; top: -4px; right: -2px; border-radius: 9px; font-style: normal; font-size: .66rem; line-height: 16px; color: #fff; text-align: center; }
+.lorb-s { display: inline-block; flex: none; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #8fe0ff 35%, #2a6aff 75%, #0a1a50); box-shadow: 0 0 8px #4ab0ff; }
+.lb-box.hot .lorb-s { animation: lorbp 1.4s ease-in-out infinite; }
+@keyframes lorbp { 50% { box-shadow: 0 0 14px 3px #6ac4ff; transform: scale(1.12); } }
+.ldh .lcoins { display: inline-flex; align-items: center; gap: 3px; }
+.ldh .lcoins .ic { width: 16px; height: 16px; }
 .lover { display: flex; align-items: center; gap: 12px; margin: 10px 0 0; padding: 10px 14px; border-radius: 14px; background: linear-gradient(90deg, rgba(255,200,60,.18), rgba(255,200,60,.04)); border: 1px solid rgba(255,210,80,.35); }
 .lover .lo-c { font-family: var(--display); font-size: 1.5rem; color: #ffd84d; white-space: nowrap; }
 .lover .lo-t { display: flex; flex-direction: column; text-align: left; }
@@ -1557,13 +1569,17 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
 @keyframes lspin { to { transform: rotate(360deg); } }
 #menuActions [data-act="start"].agc { animation: agpulse 1s ease-in-out infinite; }
 @keyframes agpulse { 50% { box-shadow: 0 0 0 4px rgba(255,216,77,.35), 0 0 20px rgba(255,216,77,.5); } }
-@media (max-width: 520px) { .ldc { padding: 12px 12px 14px; } .lreel { height: 140px; } .lstrip { top: 8px; } .dgrid { gap: 7px; } .dorb .dq { font-size: 1.1rem; } .dorb .dv { font-size: .95rem; } .lbar button { font-size: .8rem; padding: 6px 9px; } .lgrid { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); } }
-.mh-loot { display: none !important; }
-.menu.m-home.mh-tab-home .mh-loot { display: flex !important; flex-wrap: nowrap; position: absolute; z-index: 4; margin: 0; right: max(18px, env(safe-area-inset-right, 0px)); top: calc(var(--mhbar) / 2 + env(safe-area-inset-top, 0px) + var(--mhx, 0px)); transform: translateY(-50%); }
-.mh-loot .lcoins, .mh-loot button { background: rgba(6,12,34,.7); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+@media (max-width: 520px) { .ldc { padding: 12px 12px 14px; } .lreel { height: 140px; } .lstrip { top: 8px; } .dgrid { gap: 7px; } .dorb .dq { font-size: 1.1rem; } .dorb .dv { font-size: .95rem; } .lgrid { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); } }
+#mhLoot { display: none; }
+.menu.m-home.mh-tab-home #mhLoot { display: flex; align-items: center; gap: 10px; position: absolute; z-index: 4; right: max(18px, env(safe-area-inset-right, 0px)); top: calc(var(--mhbar) / 2 + env(safe-area-inset-top, 0px) + var(--mhx, 0px)); transform: translateY(-50%); }
+#mhLoot .mh-onl:not([hidden]) { position: static !important; transform: none !important; inset: auto !important; display: flex; }
+#mhLoot .mh-onl[hidden] { display: none !important; }
+#mhLoot .lbar { margin: 0; }
 .mh-loot button span { display: none; }
-@media (min-width: 1480px) { .mh-loot button span { display: inline; } }
-@media (orientation: portrait) { .menu.m-home.mh-tab-home .mh-loot { top: calc(var(--sat, 0px) + 10px); right: max(10px, env(safe-area-inset-right, 0px)); transform: none; gap: 5px; } .mh-loot .lcoins, .mh-loot button { padding: 5px 9px; font-size: .8rem; } .mh-loot button small { display: none; } }
+@media (min-width: 1560px) { .mh-loot button span { display: inline; } }
+@media (max-width: 1559px) { .mh-loot button { padding: 0 11px; } }
+@media (orientation: portrait) { .menu.m-home.mh-tab-home #mhLoot { top: calc(var(--sat, 0px) + 10px); right: max(10px, env(safe-area-inset-right, 0px)); transform: none; gap: 6px; } .mh-loot { padding: 3px; border-radius: 15px; } .mh-loot .lcoins, .mh-loot button { min-height: 30px; } .mh-loot .lcoins { padding: 0 10px 0 7px; } .mh-loot .lcoins b { font-size: 1rem; } .mh-loot button { padding: 0 9px; margin-left: 3px; } .mh-loot button small { display: none; } }
+@media (max-width: 520px) { .lbar:not(.mh-loot) button span { display: none; } }
 </style>
 <script>
 // Neuer Aufruf der Seite (kein Neuladen durch Tischwechsel/Live/Battle): zufälliger Tisch und sofort spielen, ohne Menü
@@ -4736,7 +4752,30 @@ function lt() {
   if (!LTS) { let v = null; try { v = JSON.parse(localStorage.getItem(LT_KEY) || 'null'); } catch (e) {} LTS = Object.assign({ c: 0, own: {}, eq: {}, day: '', dshow: '', dv: null, box: 0, nx: {}, w: 0, pend: 0, opened: 0 }, v && typeof v === 'object' ? v : {}); if (!LTS.own || typeof LTS.own !== 'object') LTS.own = {}; if (!LTS.eq || typeof LTS.eq !== 'object') LTS.eq = {}; if (!LTS.nx || typeof LTS.nx !== 'object') LTS.nx = {}; }
   return LTS;
 }
-function ltSave() { try { localStorage.setItem(LT_KEY, JSON.stringify(lt())); } catch (e) {} }
+function ltSave() { const L = lt(); L.t = Date.now(); const j = JSON.stringify(L); try { localStorage.setItem(LT_KEY, j); } catch (e) {} const d = ltCG(); if (d) { try { d.setItem(LT_KEY, j); } catch (e) {} } try { if (typeof profileSave === 'function') profileSave(); } catch (e) {} }
+// CrazyGames: Datenmodul des SDK (bei angemeldeten Spielern im CrazyGames-Konto, auf allen Geräten gleich)
+const ltCG = () => { try { const c = window.CG; return c && c.sdk && c.sdk.data ? c.sdk.data : null; } catch (e) { return null; } };
+const ltPub = () => { const L = lt(); return { c: L.c | 0, own: Object.keys(L.own || {}), eq: L.eq, t: L.t || 0, day: L.day, dv: L.dv, w: L.w | 0, box: L.box | 0, nx: L.nx, opened: L.opened | 0 }; };
+function ltMerge(arr) {   // Stand von anderen Geräten übernehmen: Sammlung zusammenlegen, Coins und Ausrüstung vom neuesten Stand
+  const L = lt(); let best = null, ch = false;
+  for (const r of arr) {
+    if (!r || typeof r !== 'object') continue;
+    for (const k of (Array.isArray(r.own) ? r.own : Object.keys(r.own || {}))) if (LT_BY[k] && !L.own[k]) { L.own[k] = 1; ch = true; }
+    if ((+r.t || 0) > (L.t || 0) && (!best || +r.t > +best.t)) best = r;
+  }
+  if (best) { L.c = Math.max(0, best.c | 0); if (best.eq && typeof best.eq === 'object') L.eq = Object.assign({}, best.eq); if (best.day) L.day = best.day; if (best.dv) L.dv = best.dv; L.w = L.w || best.w | 0; L.box = best.box | 0; if (best.nx && typeof best.nx === 'object') L.nx = best.nx; L.opened = Math.max(L.opened | 0, best.opened | 0); L.t = +best.t; ch = true; }
+  if (!ch) return;
+  const j = JSON.stringify(L); try { localStorage.setItem(LT_KEY, j); } catch (e) {} const d = ltCG(); if (d) { try { d.setItem(LT_KEY, j); } catch (e) {} }
+  lootBarUpd(); try { ballSkin(); flipSkin(); } catch (e) {} try { mhMeRe(); } catch (e) {}
+}
+{ let n = 0; const tm = setInterval(() => { const d = ltCG(); if (!d) { if (++n > 60) clearInterval(tm); return; } clearInterval(tm);
+  let v = null; try { v = JSON.parse(d.getItem(LT_KEY) || 'null'); } catch (e) {} if (v) ltMerge([v]); else if (lt().t) { try { d.setItem(LT_KEY, JSON.stringify(lt())); } catch (e) {} } }, 500); }
+async function ltFromProfile() {   // Website mit Konto: Stand von den anderen Geräten dieses Kontos holen
+  if (!CLOUD.web || !(CLOUD.dev || CLOUD.uid)) return;
+  let p = null; try { p = await rpc('profile_get', { p_player: CLOUD.dev || CLOUD.uid }); } catch (e) { return; }
+  const list = p && Array.isArray(p.all) && p.all.length ? p.all : p ? [{ d: p.d }] : [];
+  ltMerge(list.map(x => x && x.d && x.d.lt).filter(Boolean));
+}
 function lootAdd(n) { const L = lt(); L.c = Math.max(0, (L.c | 0) + (n | 0)); ltSave(); lootBarUpd(); }
 const ltDay = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
 const LT_R = [
@@ -4870,18 +4909,24 @@ function lootAvTxt(n) { const a = ltEq('av'); return a && a.e ? a.e : esc((n || 
 
 // ---------- Leiste im Menü ----------
 function lootDailyOpen() { return lt().day !== ltDay(); }
+const LT_IC = {
+  coin: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.6 2.5 5.5 13.6h5.3L9.9 21.5l8.6-11.6h-5.4z"/></svg>',
+  gift: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="9" width="17" height="4" rx="1" fill="currentColor"/><rect x="5" y="13" width="14" height="8" rx="1.2" fill="currentColor" opacity=".85"/><rect x="11" y="9" width="2" height="12" fill="#fff" opacity=".9"/><path d="M12 9C10.5 5 6.5 4.5 6.5 7S10 9 12 9c2 0 5.5 0 5.5-2S13.5 5 12 9z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+  coll: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.2" fill="currentColor"/><rect x="13" y="3" width="8" height="8" rx="2.2" fill="currentColor" opacity=".55"/><rect x="3" y="13" width="8" height="8" rx="2.2" fill="currentColor" opacity=".55"/><rect x="13" y="13" width="8" height="8" rx="2.2" fill="currentColor"/></svg>',
+};
 function lootBar(home) {
-  const L = lt(), free = L.box | 0;
-  return `<div class="lbar${home ? ' mh-loot' : ''}"><span class="lcoins" title="Lightning Coins">⚡ <b>${L.c | 0}</b></span>`
-    + `<button type="button" data-loot="daily" title="${QL('Tagesgeschenk', 'Daily gift')}" class="${lootDailyOpen() ? 'hot' : ''}">🎁 <span>${QL('Tagesgeschenk', 'Daily gift')}</span>${lootDailyOpen() ? '<em></em>' : ''}</button>`
-    + `<button type="button" data-loot="box" title="${QL('Blitzkugel öffnen', 'Open a Lightning Ball')}" class="${free || L.c >= LT_COST ? 'hot' : ''}"><i class="lorb-s"></i> <span>${free ? QL('Gratis öffnen', 'Open free') : QL('Blitzkugel', 'Open ball')}</span><small>${free ? '×' + free : LT_COST + ' ⚡'}</small></button>`
-    + `<button type="button" data-loot="coll" title="${QL('Sammlung', 'Collection')}">🎨 <span>${QL('Sammlung', 'Collection')}</span><small>${ltHave()}/60</small></button></div>`;
+  const L = lt(), free = L.box | 0, dOpen = lootDailyOpen(), can = free > 0 || (L.c | 0) >= LT_COST;
+  return `<div class="lbar${home ? ' mh-loot' : ''}"><span class="lcoins" title="Lightning Coins">${LT_IC.coin}<b>${L.c | 0}</b></span>`
+    + `<button type="button" data-loot="daily" class="lb-gift${dOpen ? ' hot' : ''}" title="${QL('Tagesgeschenk', 'Daily gift')}">${LT_IC.gift}<span>${QL('Geschenk', 'Gift')}</span>${dOpen ? '<em></em>' : ''}</button>`
+    + `<button type="button" data-loot="box" class="lb-box${can ? ' hot' : ''}" title="${QL('Blitzkugel öffnen', 'Open a Lightning Ball')}"><i class="lorb-s"></i><span>${QL('Öffnen', 'Open')}</span>${free ? `<em class="n">${free}</em>` : ''}</button>`
+    + `<button type="button" data-loot="coll" class="lb-coll" title="${QL('Sammlung', 'Collection')}">${LT_IC.coll}<span>${QL('Sammlung', 'Collection')}</span><small>${ltHave()}/60</small></button></div>`;
 }
-function lootBarUpd() { const L = lt(); document.querySelectorAll('.lcoins b').forEach(b => b.textContent = String(L.c | 0)); try { lootDock(); } catch (e) {} }
+function lootBarUpd() { const L = lt(); document.querySelectorAll('.ldh .lcoins b, .lbar:not(.mh-loot) .lcoins b').forEach(b => b.textContent = String(L.c | 0)); try { lootDock(); } catch (e) {} }
 function lootDock() {   // Startmenü: Coins, Geschenk, Blitzkugel, Sammlung oben rechts in der Kopfzeile
   const m = $('menu'); if (!m) return; let d = $('mhLoot');
-  if (!d) { const hd = m.querySelector('.menu-head'); if (!hd) return; d = document.createElement('div'); d.id = 'mhLoot'; hd.parentNode.insertBefore(d, hd); }
-  const h = lootBar(true); if (d._h !== h) { d._h = h; d.innerHTML = h; }
+  if (!d) { const hd = m.querySelector('.menu-head'); if (!hd) return; d = document.createElement('div'); d.id = 'mhLoot'; d.innerHTML = '<div id="mhLootIn"></div>'; hd.parentNode.insertBefore(d, hd); }
+  const o = $('mhOnl'); if (o && o.parentNode !== d) d.insertBefore(o, d.firstChild);   // „Spieler online“ steht mit in der Leiste
+  const inn = $('mhLootIn'), h = lootBar(true); if (inn._h !== h) { inn._h = h; inn.innerHTML = h; }
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-loot]'); if (!b) return; e.preventDefault(); e.stopPropagation(); AG.off = true; lootShow(b.dataset.loot); }, true);
 
@@ -4891,7 +4936,7 @@ const lootOpen = () => !!(LD && !LD.hidden);
 function lootDlg() {
   if (LD) return LD;
   LD = document.createElement('div'); LD.className = 'ldlg'; LD.hidden = true;
-  LD.innerHTML = '<div class="ldc" role="dialog" aria-modal="true"><div class="ldh"><b id="ldTitle"></b><span class="lcoins">⚡ <b>0</b></span><button type="button" class="ldx" aria-label="Schließen">✕</button></div><div id="ldBody"></div></div>';
+  LD.innerHTML = '<div class="ldc" role="dialog" aria-modal="true"><div class="ldh"><b id="ldTitle"></b><span class="lcoins">' + LT_IC.coin + '<b>0</b></span><button type="button" class="ldx" aria-label="Schließen">✕</button></div><div id="ldBody"></div></div>';
   document.body.appendChild(LD);
   LD.addEventListener('pointerdown', e => { if (e.target === LD && !ltBusy) lootClose(); });
   LD.querySelector('.ldx').onclick = () => { if (!ltBusy) lootClose(); };
@@ -6072,7 +6117,7 @@ function accShow(err) {
   setTimeout(() => { try { ($('accName').value ? $('accPw') : $('accName')).focus(); } catch (e) {} }, 50);
 }
 function accReady(d) {
-  setTimeout(() => { if (typeof profileSave === 'function') profileSave(true); }, 500);
+  setTimeout(() => { if (typeof profileSave === 'function') profileSave(true); }, 500); setTimeout(() => { try { ltFromProfile(); } catch (e) {} }, 1500);
   ACC.name = d.name; ACC.id = d.id; $('acct').hidden = true; try { localStorage.setItem('flipper-acc-name', d.name); } catch (e) {}
   playerTag = cleanName(d.name); try { localStorage.setItem('nachtfalter-tag', playerTag); } catch (e) {} if ($('tagInput')) $('tagInput').value = playerTag;
   if (/^[0-9a-f-]{36}$/.test(d.id)) CLOUD.uid = d.id;
@@ -6739,7 +6784,8 @@ function profileData() {
     if (!bg) { const e = hs.find(x => x.s === best && x.d); if (e) bg = { s: e.s, d: e.d }; }
     t[tb] = { g: L.games | 0, time: Math.round(L.time || 0), total: Math.round(L.total || 0), hs: best, lv: L.levelMax | 0, combo: L.comboMax | 0, last: L.last && L.last.d || 0, sums, bg };
   }
-  return { v: 1, t, ach: ACH, acc: ACC.name || '', streak: DAILY.streak | 0 };
+  let lx = null; try { lx = ltPub(); } catch (e) {}
+  return { v: 1, t, ach: ACH, acc: ACC.name || '', streak: DAILY.streak | 0, lt: lx };
 }
 function profileSave(soon) {
   if (!CLOUD.web || !CLOUD.uid || !PROF.key || PROF.ok === false) return;
@@ -6779,13 +6825,15 @@ async function profileOpen(pid, name) {
   const close = () => { v.hidden = true; v.innerHTML = ''; };
   v.onclick = e => { if (e.target === v) close(); };
   const shell = inner => { v.innerHTML = `<div class="pv-card" role="dialog" aria-modal="true" aria-label="Profil"><button class="pv-x" id="pvX" aria-label="Schließen">✕</button>${inner}</div>`; $('pvX').onclick = close; };
-  const head = (n, seenHtml) => `<div class="pv-head"><div class="pv-av" aria-hidden="true">${esc((n || '?').slice(0, 1).toUpperCase())}</div><div><h2>${esc(n || '???')}</h2>${seenHtml}</div></div>`;
+  let pvA = null;
+  const head = (n, seenHtml) => `<div class="pv-head">${pvA || `<div class="pv-av" aria-hidden="true">${esc((n || '?').slice(0, 1).toUpperCase())}</div>`}<div><h2>${esc(n || '???')}</h2>${seenHtml}</div></div>`;
   shell(head(name, '<p class="pv-seen">Lädt …</p>'));
   let p = null;
   try { p = await rpc('profile_get', { p_player: pid }); } catch (e) { if (e.code === 'NO_SQL') PROF.ok = false; }
   if (v.hidden) return;
   const noProf = !p; if (!p) p = { d: {}, all: [{ seen: null, d: {} }] };   // ohne Profil: Highscores trotzdem aus der Bestenliste
   const list = Array.isArray(p.all) && p.all.length ? p.all : [{ seen: p.seen, d: p.d }];
+  try { const lx = list.map(x => x && x.d && x.d.lt).filter(Boolean).sort((a, b) => (b.t || 0) - (a.t || 0))[0]; if (lx && lx.eq) { const a = LT_BY[lx.eq.av], f = LT_BY[lx.eq.fr], fr = f && f.cat === 'fr' && f.r >= 0 ? ' fr-' + f.id : ''; if ((a && a.e) || fr) pvA = `<div class="pv-av lav${fr}" aria-hidden="true"${a && a.e ? ` style="background:${a.css}"` : ''}>${a && a.e ? a.e : esc((name || '?').slice(0, 1).toUpperCase())}</div>`; } } catch (e) {}   // Profilbild und Rahmen aus der Sammlung
   const T = {}, d = { ach: {}, streak: 0, acc: p.acc || (p.d && p.d.acc) || '' }; let seenMax = 0;
   for (const it of list) {
     const x = it.d || {}, ts = new Date(it.seen).getTime() || 0; if (ts > seenMax) seenMax = ts;
