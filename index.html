@@ -229,6 +229,12 @@
   addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
   window.__errPush = p;
 })();</script>
+<script>window.__ERR = [];(function () {   // Fehler so früh wie möglich mitschreiben; gesendet wird später (Absturz-Meldung)
+  function p(m, s, l, k) { if (__ERR.length < 30) __ERR.push({ m: String(m == null ? '' : m).slice(0, 400), s: String(s || '').slice(0, 300), l: l | 0, k: k, t: Math.round(performance.now()) }); }
+  addEventListener('error', function (e) { var t = e.target; if (t && t !== window && (t.src || t.href)) p('Ladefehler ' + (t.tagName || ''), t.src || t.href, 0, 'res'); else p(e.message, (e.error && e.error.stack) || e.filename, e.lineno, 'err'); }, true);
+  addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
+  window.__errPush = p;
+})();</script>
 <style>
 @font-face { font-family: "Bungee"; font-weight: 400; font-display: block; src: url("fonts/bungee-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: swap; src: url("fonts/barlow-condensed-latin-500-normal.woff2") format("woff2"); }
@@ -5709,33 +5715,44 @@ setInterval(() => { try { againTick(); } catch (e) {} }, 1000);
 const agStop = e => { if (!menuOpen() || menuState() !== 'over') return; if (e.target && e.target.closest && e.target.closest('#menuActions [data-act="start"], .ldlg, #agBar')) return; AG.off = true; };
 document.addEventListener('pointerdown', agStop, true); document.addEventListener('wheel', agStop, { capture: true, passive: true }); document.addEventListener('keydown', e => { if (e.key !== ' ' && e.key !== 'Enter') agStop(e); }, true);
 
-// ---------- Hauptmenü-Song „Kugelblitz“: eigenes Stück, komplett erzeugt (kein Sample), läuft nur im Startmenü ----------
-const KBM = { g: null, echo: null, next: 0, step: 0, tm: 0, on: false, lvl: 0 };
-const KBM_BPM = 124, KBM_CH = [[45, [57, 60, 64]], [41, [57, 60, 65]], [48, [60, 64, 67]], [43, [59, 62, 67]]];   // Am – F – C – G
-const KBM_MEL = [
-  [[0, 76, 2], [2, 76, 1], [3, 74, 1], [4, 76, 2], [6, 79, 2], [8, 81, 6], [14, 79, 2]],
-  [[0, 77, 2], [2, 76, 2], [4, 74, 2], [6, 72, 2], [8, 74, 4], [12, 72, 2], [14, 69, 2]],
-  [[0, 72, 2], [2, 72, 1], [3, 74, 1], [4, 76, 2], [6, 79, 2], [8, 84, 4], [12, 83, 2], [14, 79, 2]],
-  [[0, 79, 3], [3, 81, 1], [4, 79, 2], [6, 76, 2], [8, 74, 6], [14, 71, 2]],
-  [[0, 79, 2], [2, 81, 2], [4, 83, 2], [6, 84, 2], [8, 81, 8]]];
+// ---------- Hauptmenü-Songs: drei eigene Stücke, komplett erzeugt (kein Sample), laufen nur im Startmenü ----------
+// Bei jedem Öffnen des Startmenüs kommt das nächste Stück; nach zwei Durchläufen wechselt es ebenfalls.
+const KBM_SONGS = [
+  { name: 'Kugelblitz', style: 'synth', bpm: 124, ch: [[45, [57, 60, 64]], [41, [57, 60, 65]], [48, [60, 64, 67]], [43, [59, 62, 67]]],
+    mel: [[[0, 76, 2], [2, 76, 1], [3, 74, 1], [4, 76, 2], [6, 79, 2], [8, 81, 6], [14, 79, 2]], [[0, 77, 2], [2, 76, 2], [4, 74, 2], [6, 72, 2], [8, 74, 4], [12, 72, 2], [14, 69, 2]],
+      [[0, 72, 2], [2, 72, 1], [3, 74, 1], [4, 76, 2], [6, 79, 2], [8, 84, 4], [12, 83, 2], [14, 79, 2]], [[0, 79, 3], [3, 81, 1], [4, 79, 2], [6, 76, 2], [8, 74, 6], [14, 71, 2]],
+      [[0, 79, 2], [2, 81, 2], [4, 83, 2], [6, 84, 2], [8, 81, 8]]] },
+  { name: 'Neon Drift', style: 'house', bpm: 112, ch: [[38, [62, 65, 69]], [34, [58, 62, 65]], [43, [62, 67, 70]], [45, [61, 64, 69]]],
+    mel: [[[0, 74, 3], [3, 72, 1], [4, 74, 2], [6, 77, 2], [8, 76, 4], [12, 74, 2], [14, 72, 2]], [[0, 70, 3], [3, 72, 1], [4, 74, 2], [6, 72, 2], [8, 70, 6], [14, 69, 2]],
+      [[0, 67, 2], [2, 70, 2], [4, 74, 4], [8, 72, 2], [10, 70, 2], [12, 72, 4]], [[0, 73, 4], [4, 76, 4], [8, 79, 4], [12, 76, 2], [14, 73, 2]],
+      [[0, 73, 2], [2, 74, 2], [4, 76, 2], [6, 77, 2], [8, 81, 8]]] },
+  { name: 'Turbo Arcade', style: 'chip', bpm: 140, ch: [[40, [64, 67, 71]], [36, [60, 64, 67]], [43, [62, 67, 71]], [38, [62, 66, 69]]],
+    mel: [[[0, 76, 2], [2, 79, 2], [4, 83, 2], [6, 79, 2], [8, 81, 3], [11, 79, 1], [12, 78, 2], [14, 76, 2]], [[0, 76, 2], [2, 72, 2], [4, 76, 2], [6, 79, 2], [8, 84, 4], [12, 83, 2], [14, 81, 2]],
+      [[0, 79, 2], [2, 83, 2], [4, 86, 2], [6, 83, 2], [8, 81, 2], [10, 79, 2], [12, 78, 4]], [[0, 78, 3], [3, 79, 1], [4, 81, 2], [6, 78, 2], [8, 74, 6], [14, 78, 2]],
+      [[0, 78, 2], [2, 81, 2], [4, 83, 2], [6, 86, 2], [8, 88, 8]]] }];
+const KBM = { g: null, echo: null, next: 0, step: 0, tm: 0, on: false, lvl: 0, si: 0, loops: 0 };
+try { KBM.si = (+localStorage.getItem('kb-msong') || 0) % KBM_SONGS.length; } catch (e) {}
 // Form (Takte): Intro 4 · Strophe 8 · Refrain 8 · Pause 4 · Refrain hoch 8
 const KBM_FORM = [['intro', 4], ['verse', 8], ['hook', 8], ['brk', 4], ['hook2', 8]], KBM_LEN = KBM_FORM.reduce((a, f) => a + f[1], 0);
+const kbmSong = () => KBM_SONGS[KBM.si];
 function kbmOn() { try { return !!(typeof menuOpen === 'function' && menuOpen() && menuState() === 'start' && soundMode && musicLevel); } catch (e) { return false; } }
+function kbmNextSong() { KBM.si = (KBM.si + 1) % KBM_SONGS.length; KBM.loops = 0; try { localStorage.setItem('kb-msong', String(KBM.si)); } catch (e) {} }
 function kbmInit() {
   if (KBM.g || !ac || !master) return false;
   KBM.g = ac.createGain(); KBM.g.gain.value = 0;
   const comp = ac.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 3.5; KBM.g.connect(comp).connect(master);
   KBM.pump = ac.createGain(); KBM.pump.connect(KBM.g);
   const dl = ac.createDelay(1), fb = ac.createGain(), lp = ac.createBiquadFilter(), out = ac.createGain();
-  dl.delayTime.value = 60 / KBM_BPM * .75; fb.gain.value = .32; lp.type = 'lowpass'; lp.frequency.value = 2600; out.gain.value = .35;
+  fb.gain.value = .32; lp.type = 'lowpass'; lp.frequency.value = 2600; out.gain.value = .35;
   dl.connect(lp).connect(fb).connect(dl); lp.connect(out).connect(KBM.g); KBM.echo = dl;
   KBM.tm = setInterval(kbmTick, 30); return true;
 }
 const kbmF = n => 440 * Math.pow(2, (n - 69) / 12);
 function kbmNoise(t, dur, type, f, q, v, out) { if (!noiseBuf) return; const s = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = noiseBuf; fl.type = type; fl.frequency.value = f; fl.Q.value = q; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + dur); s.connect(fl).connect(g).connect(out || KBM.g); s.start(t, Math.random() * .4); s.stop(t + dur + .02); }
-function kbmKick(t, v = 1) { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(44, t + .14); g.gain.setValueAtTime(.9 * v, t); g.gain.exponentialRampToValueAtTime(.001, t + .32); o.connect(g).connect(KBM.g); o.start(t); o.stop(t + .34);
+function kbmKick(t, v = 1, top = 160, len = .32) { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(top, t); o.frequency.exponentialRampToValueAtTime(44, t + len * .45); g.gain.setValueAtTime(.9 * v, t); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g).connect(KBM.g); o.start(t); o.stop(t + len + .02);
   const p = KBM.pump.gain; p.cancelScheduledValues(t); p.setValueAtTime(.35, t); p.linearRampToValueAtTime(1, t + .2); }
 function kbmSnare(t, v = 1) { kbmNoise(t, .18, 'bandpass', 1900, .7, .34 * v); const o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(230, t); o.frequency.exponentialRampToValueAtTime(150, t + .08); g.gain.setValueAtTime(.22 * v, t); g.gain.exponentialRampToValueAtTime(.001, t + .1); o.connect(g).connect(KBM.g); o.start(t); o.stop(t + .12); }
+function kbmClap(t, v = 1) { for (const d of [0, .012, .026]) kbmNoise(t + d, d ? .05 : .2, 'bandpass', 1400, 1.2, .3 * v); }
 function kbmVoice(n, t, dur, v, type, cut, det, out, att = .005, send = 0) {
   const g = ac.createGain(), lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(cut, t); lp.Q.value = 2;
   g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + att); g.gain.setTargetAtTime(v * .55, t + att, dur * .4); g.gain.setTargetAtTime(0, t + dur, .06);
@@ -5743,7 +5760,18 @@ function kbmVoice(n, t, dur, v, type, cut, det, out, att = .005, send = 0) {
   lp.connect(g).connect(out || KBM.g); if (send && KBM.echo) { const s = ac.createGain(); s.gain.value = send; g.connect(s).connect(KBM.echo); }
   return lp;
 }
-function kbmLead(n, t, dur, v) {
+function kbmLead(n, t, dur, v, style) {
+  if (style === 'chip') {   // Rechteck-Lead mit kurzem Vibrato, wie aus einem Spielautomaten
+    const o = ac.createOscillator(), g = ac.createGain(), vib = ac.createOscillator(), vg = ac.createGain(); o.type = 'square'; o.frequency.value = kbmF(n);
+    vib.frequency.value = 6; vg.gain.value = 0; vg.gain.setValueAtTime(0, t); vg.gain.linearRampToValueAtTime(kbmF(n) * .012, t + Math.min(.25, dur)); vib.connect(vg).connect(o.frequency);
+    g.gain.setValueAtTime(v * .55, t); g.gain.setTargetAtTime(v * .4, t + .03, .1); g.gain.setTargetAtTime(0, t + dur, .03); o.connect(g).connect(KBM.g);
+    if (KBM.echo) { const sg = ac.createGain(); sg.gain.value = .25; g.connect(sg).connect(KBM.echo); }
+    o.start(t); vib.start(t); o.stop(t + dur + .2); vib.stop(t + dur + .2); return;
+  }
+  if (style === 'house') {   // weiche Glocken-Melodie
+    kbmVoice(n, t, dur, v * 1.1, 'triangle', 4000, [0], KBM.g, .004, .4);
+    const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = kbmF(n + 19); g.gain.setValueAtTime(v * .25, t); g.gain.exponentialRampToValueAtTime(.001, t + .5); o.connect(g).connect(KBM.g); o.start(t); o.stop(t + .52); return;
+  }
   const lp = kbmVoice(n, t, dur, v, 'sawtooth', 3200, [-9, 9], KBM.g, .01, .3); lp.frequency.setValueAtTime(5200, t); lp.frequency.exponentialRampToValueAtTime(2400, t + .25);
   const o = ac.createOscillator(), g = ac.createGain(); o.type = 'square'; o.frequency.value = kbmF(n + 12); g.gain.setValueAtTime(v * .18, t); g.gain.setTargetAtTime(0, t + dur, .05); o.connect(g).connect(KBM.g); o.start(t); o.stop(t + dur + .3);
 }
@@ -5752,39 +5780,63 @@ function kbmZap(t) {   // kleiner Blitz-Effekt am Anfang eines Teils
   const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(2400, t); o.frequency.exponentialRampToValueAtTime(90, t + .35); g.gain.setValueAtTime(.06, t); g.gain.exponentialRampToValueAtTime(.001, t + .4); o.connect(g).connect(KBM.g); o.start(t); o.stop(t + .42);
 }
 function kbmStep(t, step) {
-  const d16 = 60 / KBM_BPM / 4, s16 = step % 16; let bar = Math.floor(step / 16) % KBM_LEN, sec = '';
+  const S0 = kbmSong(), st = S0.style, d16 = 60 / S0.bpm / 4, s16 = step % 16; let bar = Math.floor(step / 16) % KBM_LEN, sec = '';
   for (const [n, L] of KBM_FORM) { if (bar < L) { sec = n; break; } bar -= L; }
-  const ci = bar % 4, [root, ch] = KBM_CH[ci], hook = sec === 'hook' || sec === 'hook2', full = sec === 'verse' || hook, last = sec === 'hook2' && bar === 7 || sec === 'hook' && bar === 7;
+  const ci = bar % 4, [root, ch] = S0.ch[ci], hook = sec === 'hook' || sec === 'hook2', full = sec === 'verse' || hook, last = (sec === 'hook2' || sec === 'hook') && bar === 7;
   if (s16 === 0 && bar === 0 && sec !== 'intro') kbmZap(t);
-  // Schlagzeug
-  if (full && s16 % 4 === 0) kbmKick(t, s16 ? .85 : 1);
-  if (sec === 'intro' && bar >= 2 && s16 % 4 === 0) kbmKick(t, .5);
-  if (full && (s16 === 4 || s16 === 12)) kbmSnare(t);
-  if (full && last && s16 >= 12) kbmSnare(t, .5 + (s16 - 12) * .15);
-  if ((full || sec === 'brk') && s16 % 2 === 0) kbmNoise(t + (s16 % 4 === 2 ? 0 : 0), s16 % 4 === 2 ? .09 : .04, 'highpass', 8000, .3, s16 % 4 === 2 ? .12 : .06);
-  if (hook && s16 % 4 === 2) kbmNoise(t, .14, 'highpass', 6500, .4, .07);
-  // Bass (Achtel, Oktave springt)
-  if ((full || (sec === 'intro' && bar >= 2)) && s16 % 2 === 0) kbmVoice(root + (s16 % 4 === 2 ? 12 : 0), t, d16 * 1.7, .2, 'sawtooth', hook ? 900 : 650, [0], KBM.pump);
-  if (sec === 'brk' && s16 === 0) kbmVoice(root, t, d16 * 14, .16, 'sawtooth', 500, [0], KBM.pump, .1);
-  // Fläche
-  if (s16 === 0) for (const n of ch) kbmVoice(n, t, d16 * 15.5, hook ? .055 : .07, 'sawtooth', sec === 'intro' ? 700 + bar * 400 : 1500, [-12, 12], KBM.pump, .15);
-  // Arpeggio mit Echo
-  if (sec !== 'brk' || s16 % 4 === 0) { const ar = [0, 1, 2, 1, 2, 0, 2, 1]; kbmVoice(ch[ar[(s16 + bar) % 8]] + 12 + (s16 % 8 === 6 ? 12 : 0), t, d16 * .8, sec === 'intro' ? .06 + bar * .015 : .07, 'square', sec === 'intro' ? 1200 + bar * 600 : 2600, [0], KBM.g, .003, .45); }
-  // Melodie (Refrain), im zweiten Refrain eine Oktave höher dazu
-  if (hook || sec === 'brk') { const m = KBM_MEL[ci === 3 && bar >= 4 ? 4 : ci]; for (const [s, n, l] of m) if (s === s16) { kbmLead(n, t, l * d16 * .92, sec === 'brk' ? .07 : .12); if (sec === 'hook2') kbmLead(n + 12, t, l * d16 * .92, .05); } }
+  if (st === 'house') {
+    // Four-to-the-floor, Clap, offene Hi-Hat auf dem Offbeat, Offbeat-Bass, Akkord-Stabs mit Echo
+    if ((full || sec === 'brk' && bar < 2) && s16 % 4 === 0) kbmKick(t, s16 ? .8 : .95, 130, .36);
+    if (sec === 'intro' && bar >= 1 && s16 % 4 === 0) kbmKick(t, .45, 130, .3);
+    if (full && (s16 === 4 || s16 === 12)) kbmClap(t, hook ? 1 : .8);
+    if ((full || sec === 'intro' && bar >= 2) && s16 % 4 === 2) kbmNoise(t, .16, 'highpass', 7000, .4, .1);
+    if (full && s16 % 2 === 1) kbmNoise(t, .03, 'highpass', 9000, .3, .04);
+    if ((full || sec === 'intro' && bar >= 2) && s16 % 4 === 2) kbmVoice(root + 12, t, d16 * 1.6, .24, 'sawtooth', hook ? 1100 : 800, [0, 7], KBM.pump);
+    if (sec !== 'brk' && [2, 6, 10, 13].includes(s16)) for (const n of ch) kbmVoice(n + 12, t, d16 * .9, .045, 'sawtooth', sec === 'intro' ? 900 + bar * 500 : 2800, [-6, 6], KBM.pump, .003, .35);
+    if (s16 === 0) for (const n of ch) kbmVoice(n, t, d16 * 15.5, sec === 'brk' ? .08 : .045, 'triangle', 1800, [-10, 10], KBM.pump, .25);
+  } else if (st === 'chip') {
+    // Spielautomaten-Sound: kurzer Kick, Rausch-Snare, schnelles Arpeggio über zwei Oktaven, Dreieck-Bass
+    if (full && (s16 === 0 || s16 === 8 || s16 === 10 && hook)) kbmKick(t, .8, 220, .16);
+    if (full && (s16 === 4 || s16 === 12)) kbmNoise(t, .12, 'highpass', 1500, .6, .28);
+    if ((full || sec === 'brk') && s16 % 2 === 0) kbmNoise(t, .025, 'highpass', 9500, .3, s16 % 4 === 2 ? .08 : .045);
+    if (last && s16 >= 8 && s16 % 2 === 0) kbmNoise(t, .08, 'highpass', 1500, .6, .12 + (s16 - 8) * .02);
+    if (sec !== 'brk' || s16 % 4 === 0) { const ar = [0, 1, 2, 3, 2, 1]; const nn = ch[ar[s16 % 6] % 3] + (ar[s16 % 6] === 3 ? 24 : 12); kbmVoice(nn, t, d16 * .7, sec === 'intro' ? .03 + bar * .012 : .05, 'square', 6000, [0], KBM.g, .002); }
+    if ((full || sec === 'intro' && bar >= 2) && s16 % 2 === 0) kbmVoice(root + (s16 % 8 === 4 ? 12 : 0) + 12, t, d16 * 1.6, .3, 'triangle', 3000, [0], KBM.pump);
+    if (sec === 'brk' && s16 === 0) kbmVoice(root + 12, t, d16 * 14, .22, 'triangle', 2000, [0], KBM.pump, .05);
+  } else {
+    // Synthwave: Kick/Snare, Achtel-Bass mit Oktave, breite Flächen, Arpeggio mit Echo
+    if (full && s16 % 4 === 0) kbmKick(t, s16 ? .85 : 1);
+    if (sec === 'intro' && bar >= 2 && s16 % 4 === 0) kbmKick(t, .5);
+    if (full && (s16 === 4 || s16 === 12)) kbmSnare(t);
+    if (full && last && s16 >= 12) kbmSnare(t, .5 + (s16 - 12) * .15);
+    if ((full || sec === 'brk') && s16 % 2 === 0) kbmNoise(t, s16 % 4 === 2 ? .09 : .04, 'highpass', 8000, .3, s16 % 4 === 2 ? .12 : .06);
+    if (hook && s16 % 4 === 2) kbmNoise(t, .14, 'highpass', 6500, .4, .07);
+    if ((full || (sec === 'intro' && bar >= 2)) && s16 % 2 === 0) kbmVoice(root + (s16 % 4 === 2 ? 12 : 0), t, d16 * 1.7, .2, 'sawtooth', hook ? 900 : 650, [0], KBM.pump);
+    if (sec === 'brk' && s16 === 0) kbmVoice(root, t, d16 * 14, .16, 'sawtooth', 500, [0], KBM.pump, .1);
+    if (s16 === 0) for (const n of ch) kbmVoice(n, t, d16 * 15.5, hook ? .055 : .07, 'sawtooth', sec === 'intro' ? 700 + bar * 400 : 1500, [-12, 12], KBM.pump, .15);
+    if (sec !== 'brk' || s16 % 4 === 0) { const ar = [0, 1, 2, 1, 2, 0, 2, 1]; kbmVoice(ch[ar[(s16 + bar) % 8]] + 12 + (s16 % 8 === 6 ? 12 : 0), t, d16 * .8, sec === 'intro' ? .06 + bar * .015 : .07, 'square', sec === 'intro' ? 1200 + bar * 600 : 2600, [0], KBM.g, .003, .45); }
+  }
+  // Melodie (Refrain und Pause), im zweiten Refrain eine Oktave höher dazu
+  if (hook || sec === 'brk') { const m = S0.mel[ci === 3 && bar >= 4 ? 4 : ci]; for (const [s, n, l] of m) if (s === s16) { kbmLead(n, t, l * d16 * .92, sec === 'brk' ? .07 : .12, st); if (sec === 'hook2') kbmLead(n + 12, t, l * d16 * .92, .05, st); } }
   if (sec === 'brk' && bar === 3 && s16 % 2 === 0) kbmNoise(t, .2, 'bandpass', 800 + s16 * 400, 2, .04 + s16 * .006);   // Anlauf vor dem Refrain
 }
 function kbmTick() {
   if (!ac || !KBM.g) return;
   const on = kbmOn() && ac.state === 'running', target = on ? (musicLevel === 1 ? .2 : .4) : 0;
-  if (on !== KBM.on) { KBM.on = on; KBM.g.gain.setTargetAtTime(target, ac.currentTime, on ? .6 : .25); if (on) { KBM.step = 0; KBM.next = ac.currentTime + .08; } }
-  else if (on && Math.abs(KBM.lvl - target) > .001) KBM.g.gain.setTargetAtTime(target, ac.currentTime, .3);
+  if (on !== KBM.on) {
+    KBM.on = on; KBM.g.gain.setTargetAtTime(target, ac.currentTime, on ? .6 : .25);
+    if (on) { if (KBM.played) kbmNextSong(); KBM.played = true; KBM.step = 0; KBM.next = ac.currentTime + .08; if (KBM.echo) KBM.echo.delayTime.setValueAtTime(60 / kbmSong().bpm * .75, ac.currentTime); }
+  } else if (on && Math.abs(KBM.lvl - target) > .001) KBM.g.gain.setTargetAtTime(target, ac.currentTime, .3);
   KBM.lvl = target; if (!on) return;
   if (KBM.next < ac.currentTime) KBM.next = ac.currentTime + .05;
-  while (KBM.next < ac.currentTime + .3) { kbmStep(KBM.next, KBM.step); KBM.next += 60 / KBM_BPM / 4; KBM.step++; }
+  while (KBM.next < ac.currentTime + .3) {
+    if (KBM.step > 0 && KBM.step % (KBM_LEN * 16) === 0 && ++KBM.loops >= 2) { kbmNextSong(); KBM.step = 0; if (KBM.echo) KBM.echo.delayTime.setValueAtTime(60 / kbmSong().bpm * .75, KBM.next); }
+    kbmStep(KBM.next, KBM.step); KBM.next += 60 / kbmSong().bpm / 4; KBM.step++;
+  }
 }
-// startet, sobald es einen Audio-Kontext gibt (nach dem ersten Tippen)
+// startet, sobald es einen Audio-Kontext gibt (nach dem ersten Tippen); beim nächsten Besuch kommt das nächste Stück
 setInterval(() => { if (!KBM.g && ac && master) kbmInit(); }, 400);
+try { localStorage.setItem('kb-msong', String((KBM.si + 1) % KBM_SONGS.length)); } catch (e) {}
 
 const QUESTS = [
   { txt: () => QL('Triff 10 Bumper', 'Hit 10 bumpers'), have: () => G.bumpers | 0, need: 10, prize: 5000 },
