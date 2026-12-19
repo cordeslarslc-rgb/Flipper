@@ -2038,6 +2038,14 @@ b.nm-w9.ncf { filter: drop-shadow(0 2px 0 rgba(0,0,0,.5)) !important; }
 .tu-rp span.ok i { color: #7dff9a; }
 .tu-rp span.now { border-color: #ffd84d; box-shadow: 0 0 0 1px #ffd84d, 0 0 16px rgba(255,216,77,.3); }
 .tu-res .lacts { flex-wrap: wrap; }
+
+/* „Nochmal spielen“ mit Countdown direkt im Knopf */
+#menuActions .agc { position: relative; overflow: visible; }
+#menuActions .agc::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 5px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, rgba(6,40,58,.55) var(--agp, 100%), rgba(6,40,58,.12) var(--agp, 100%)); transition: background .9s linear; pointer-events: none; }
+#menuActions .agc .agc-x { position: absolute; top: -9px; right: -9px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: #1a2450; border: 1px solid rgba(255,255,255,.35); color: #dfe8ff; font: 700 .72rem/1 var(--ui, sans-serif); letter-spacing: 0; text-shadow: none; box-shadow: 0 2px 8px rgba(0,0,0,.4); cursor: pointer; z-index: 2; }
+#menuActions .agc .agc-x:hover { background: #e0305e; color: #fff; }
+#menuActions .agc::after { bottom: 3px; }
+@media (max-width: 560px) { #menuActions .agc { padding-bottom: 9px; } #menuActions .agc::after { left: 14px; right: 14px; height: 2.5px; } }
 </style>
 </head>
 <body>
@@ -5744,6 +5752,9 @@ function agBar(n) {   // gut sichtbare Leiste unten: „Nächstes Spiel in 17 s�
   b.hidden = false; b.querySelector('.agb-ring b').textContent = Math.max(0, n); b.querySelector('.agb-t').innerHTML = QL('Nächstes Spiel startet gleich', 'Next game starts soon') + '<small>' + QL('Tippen = sofort spielen', 'Tap = play now') + '</small>';
   b.querySelector('.agb-p').style.strokeDashoffset = (97.4 * (1 - Math.max(0, n) / AG_N)).toFixed(1);
 }
+function agSeen(btn) {   // „Nochmal“-Knopf gut sichtbar? Dann reicht der Countdown im Knopf, keine Extra-Leiste
+  try { const r = btn.getBoundingClientRect(); if (!r.width || r.top < 0 || r.bottom > innerHeight - 8) return false; const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!(el && (el === btn || btn.contains(el))); } catch (e) { return false; }
+}
 function againTick() {
   const L = lt();
   const calm = menuOpen() && S.over && !S.entry && !VIEW && !(BATTLE && !BATTLE.running) && !lootOpen() && !document.hidden;
@@ -5761,7 +5772,10 @@ function againTick() {
   const lbl = QL('Nochmal spielen', 'Play again');
   if (AG.off || BATTLE || PICK !== TABLE_ID) { if (btn.textContent !== lbl) btn.textContent = lbl; btn.classList.remove('agc'); agBar(null); return; }
   if (!calm) { agBar(null); return; }
-  AG.n--; btn.classList.add('agc'); btn.textContent = lbl + ' (' + Math.max(0, AG.n) + ')'; agBar(AG.n);
+  AG.n--; btn.classList.add('agc'); btn.textContent = lbl + ' (' + Math.max(0, AG.n) + ')'; btn.style.setProperty('--agp', (Math.max(0, AG.n) / AG_N * 100).toFixed(1) + '%');
+  { const x = document.createElement('span'); x.className = 'agc-x'; x.setAttribute('role', 'button'); x.title = QL('Automatischen Start stoppen', 'Stop auto start'); x.textContent = '✕';
+    x.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); AG.off = true; btn.textContent = lbl; btn.classList.remove('agc'); agBar(null); }); btn.appendChild(x); }
+  agBar(agSeen(btn) ? null : AG.n);
   if (AG.n <= 0) { AG.off = true; btn.textContent = lbl; agBar(null); menuAct('start'); }
 }
 setInterval(() => { try { againTick(); } catch (e) {} }, 1000);
