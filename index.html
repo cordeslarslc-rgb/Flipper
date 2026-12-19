@@ -223,6 +223,12 @@
   addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
   window.__errPush = p;
 })();</script>
+<script>window.__ERR = [];(function () {   // Fehler so früh wie möglich mitschreiben; gesendet wird später (Absturz-Meldung)
+  function p(m, s, l, k) { if (__ERR.length < 30) __ERR.push({ m: String(m == null ? '' : m).slice(0, 400), s: String(s || '').slice(0, 300), l: l | 0, k: k, t: Math.round(performance.now()) }); }
+  addEventListener('error', function (e) { var t = e.target; if (t && t !== window && (t.src || t.href)) p('Ladefehler ' + (t.tagName || ''), t.src || t.href, 0, 'res'); else p(e.message, (e.error && e.error.stack) || e.filename, e.lineno, 'err'); }, true);
+  addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
+  window.__errPush = p;
+})();</script>
 <style>
 @font-face { font-family: "Bungee"; font-weight: 400; font-display: block; src: url("fonts/bungee-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: swap; src: url("fonts/barlow-condensed-latin-500-normal.woff2") format("woff2"); }
@@ -2031,6 +2037,17 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
 .ldc:has(.lcprog) .lacts { z-index: 5; }
 .rank .who b.nmf { overflow: visible; text-overflow: clip; padding: 0 3px; margin-left: -3px; }
 .rank .who b.nm-n6 { text-shadow: 0 0 3px #ff4fd8, 0 0 7px #ff4fd8 !important; }
+/* Handy hochkant: Kopfzeile aufgeräumt – Profilbild steckt schon unten im Profil-Tab, „online“ nur als Zahl, Logo bekommt den restlichen Platz */
+@media (orientation: portrait) {
+  #mhLoot .mh-dav { display: none !important; }
+  #mhLoot .mh-onl span { font-size: 0; }
+  #mhLoot .mh-onl span .onl-n { font-size: .9rem; }
+  .menu.m-home.mh-tab-home .mh-logo { width: min(36vw, 180px, calc(100vw - 262px)); }
+}
+@media (orientation: portrait) and (max-width: 359px) {
+  .menu.m-home.mh-tab-home .mh-logo { width: calc(100vw - 236px); }
+  .mh-loot button { padding: 0 7px !important; }
+}
 </style>
 </head>
 <body>
