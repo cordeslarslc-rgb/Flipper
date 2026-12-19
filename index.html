@@ -2096,16 +2096,6 @@ ol.rank.tu-tb > li.tu-hd { box-shadow: none; padding: 0 8px 2px; background: non
 b.nc-c11, .li-nm b.nc-c11 { --ncg: #1de9b6; background: linear-gradient(90deg, #0a7cff, #1de9b6 35%, #b8fff0 50%, #0ac0ff 70%, #0a7cff) !important; background-size: 200% 100% !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; filter: drop-shadow(0 1px 0 rgba(0,0,0,.5)) !important; animation: ncFlow 4s linear infinite !important; }
 b.nm-n6.nc-c11, .rank .who b.nm-n6.nc-c11 { text-shadow: none !important; }
 b.nm-n9.ncf.nc-c11 { filter: drop-shadow(0 2px 0 rgba(0,0,0,.5)) !important; }
-/* Turnier erledigt: schmal und grün wie die geschaffte Tagesaufgabe */
-.mh-turn.done { padding: 7px 12px 7px 8px !important; gap: 10px !important; border: 1px solid rgba(62,230,107,.45) !important; background: linear-gradient(90deg, rgba(62,230,107,.18), rgba(8,12,34,.72) 45%) !important; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 6px 18px rgba(0,0,0,.35) !important; animation: none !important; }
-.mh-turn.done::after, .mh-turn.done::before { display: none !important; }
-.mh-turn.done .mt-ic.mt-ok { width: 30px !important; height: 30px !important; font: 900 1rem/1 var(--ui) !important; color: #053a17 !important; background: radial-gradient(circle at 35% 30%, #c8ffd8, #3ee66b 60%, #1fa64a) !important; box-shadow: 0 0 10px rgba(62,230,107,.55) !important; }
-.mh-turn.done .mt-tx { gap: 0; line-height: 1.15; }
-.mh-turn.done .mt-k { font-size: .66rem !important; letter-spacing: .1em; color: #8dffb0 !important; }
-.mh-turn.done .mt-k i { display: none; }
-.mh-turn.done .mt-tx b { font: 700 .9rem/1.15 var(--ui) !important; letter-spacing: 0; }
-.mh-turn.done .mt-go { padding: 0 !important; background: none !important; box-shadow: none !important; animation: none !important; color: #8dffb0 !important; font-size: .85rem !important; letter-spacing: .02em; text-transform: none; }
-@media (max-width: 560px) { .mh-turn.done { padding: 5px 10px 5px 6px !important; } .mh-turn.done .mt-ic.mt-ok { width: 26px !important; height: 26px !important; } .mh-turn.done .mt-tx b { font-size: .84rem !important; } }
 </style>
 </head>
 <body>
@@ -6164,7 +6154,6 @@ function tuHome() {
   const w = tuWeek(), P = tuPlan(w.idx), mine = tuMine(w.wk), n = P.t.filter(t => t in mine).length, win = tuWinPending();
   const rk = tuMyRank(), cnt = TU.tab ? TU.tab.n | 0 : 0;
   const h = win ? `<span class="mt-ic">🎁</span><span class="mt-tx"><span class="mt-k"><i></i>${QL('Wochenturnier', 'Weekly tournament')}</span><b>${QL('Turnier gewonnen!', 'Tournament won!')}</b><small>${QL('Zieh deinen exklusiven Preis', 'Draw your exclusive prize')}</small></span><em class="mt-go">${QL('Preis ziehen', 'Claim')}</em>`
-    : !win && n >= 3 ? `<span class="mt-ic mt-ok">✓</span><span class="mt-tx"><span class="mt-k">${QL('Wochenturnier geschafft', 'Weekly tournament done')}</span><b>${QL(P.g.de, P.g.en)}</b></span><em class="mt-go">${rk ? QL('Platz', 'Rank') + ' ' + rk + (cnt ? '/' + cnt : '') : QL('Tabelle', 'Standings')}</em>`
     : `${n >= 3 ? '<span class="mt-ic mt-ok">✓</span>' : '<span class="mt-ic">🏆</span>'}<span class="mt-tx"><span class="mt-k"><i></i>${QL('Wochenturnier', 'Weekly tournament')}</span><b>${QL(P.g.de, P.g.en)}</b><small>${n >= 3 ? '✓ ' + QL('Alle 3 gespielt', 'All 3 played') : n + '/3 ' + QL('gespielt', 'played')}${rk ? ' · ' + QL('Platz', 'Rank') + ' ' + rk + (cnt ? '/' + cnt : '') : cnt ? ' · ' + cnt + ' ' + QL('Teilnehmer', 'players') : ''} · ⏱ ${tuLeft(w.left)}</small></span><em class="mt-go">${n < 3 ? QL('Spielen', 'Play') : QL('Tabelle', 'Standings')}</em>`;
   el.classList.toggle('win', !!win); el.classList.toggle('done', !win && n >= 3);
   if (el._h !== h) { el._h = h; el.innerHTML = h; }
