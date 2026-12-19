@@ -2125,8 +2125,9 @@ b.nm-n9.ncf.nc-c11 { filter: drop-shadow(0 2px 0 rgba(0,0,0,.5)) !important; }
     if (!fresh || ss.getItem('flipper-watch') || ss.getItem('flipper-open-live') || ss.getItem('flipper-autostart') || ss.getItem('flipper-bswitch')) return;
     var all = ['nachtfalter', 'tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang', 'piratenbucht'];
     var neu = !localStorage.getItem('flipper-table') && !localStorage.getItem('kb-seen');   // allererster Besuch: immer Tiefsee
-    localStorage.setItem('flipper-table', all[Math.floor(Math.random() * all.length)]);
     localStorage.setItem('kb-seen', '1');
+    if (!neu) return;   // wiederkehrend: Hauptmenü, zuletzt gespielter Tisch bleibt gewählt
+    localStorage.setItem('flipper-table', all[Math.floor(Math.random() * all.length)]);
     ss.setItem('flipper-autostart', '1');
   } catch (e) {}
 })();
@@ -7727,7 +7728,7 @@ function chartSVG(hist, Wc = 620) {
 }
 function profHead() {
   const nm = playerTag || (typeof ACC !== 'undefined' && ACC.name) || '', na = ACHS.filter(([k]) => ACH[k]).length;
-  return `<div class="phead">${ltAvOf(lt().eq, nm, 'pav')}<div class="pinfo"><b${ltNmAttr(lt().eq, nm || 'Spieler')}>${esc(nm || 'Spieler')}</b><small>${esc(TBL_NAME[TABLE_ID] || TNAME)}</small></div><div class="pnums"><span><b>${fmt(LIFE.games || 0)}</b><small>Spiele</small></span><span><b>${fmt(LIFE.best || 0)}</b><small>Rekord</small></span><span><b>${na}/${ACHS.length}</b><small>Erfolge</small></span></div></div>`;
+  return `<div class="phead">${ltAvOf(lt().eq, nm, 'pav')}<div class="pinfo"><b${ltNmAttr(lt().eq, nm || 'Spieler')}>${esc(nm || 'Spieler')}</b><small>${esc(TBL_NAME[TABLE_ID] || TNAME)}</small></div><div class="pnums"><span><b>${fmt(LIFE.games || 0)}</b><small>Spiele</small></span><span><b>${fmt(LIFE.best || 0)}</b><small>Rekord</small></span><span><b>${na}/${ACHS.length}</b><small>Erfolge</small></span>${(() => { try { return `<span><b>${ltHave()}/${ltColl().length}</b><small>${QL('Sammlung', 'Collection')}</small></span>`; } catch (e) { return ''; } })()}</div></div>`;
 }
 function renderStats() {
   const P = $('paneStats');
@@ -8032,7 +8033,7 @@ async function profileOpen(pid, name) {
   for (const tb of BTABLES) { const x = T[tb]; if (!x) continue; G += x.g | 0; TT += x.time || 0; if ((x.hs || 0) > BEST) { BEST = x.hs; BT = tb; } for (const k in (x.sums || {})) SUM[k] = (SUM[k] || 0) + (+x.sums[k] || 0); }
   const achOn = ACHS.filter(([k]) => d.ach && d.ach[k]);
   let h = head(nm, seen + (d.acc ? `<p class="pv-seen"><span class="pv-acc">Battle-Konto</span>${cleanName(d.acc) !== nm ? ' ' + esc(d.acc) : ''}</p>` : ''));
-  h += `<div class="tiles">${tile('Spiele gesamt', fmt(G), devs > 1 ? 'auf ' + devs + ' Geräten' : '')}${tile('Bester Score', BEST ? fmt(BEST) : '–', BT ? [esc(TBL_NAME[BT]), T[BT].bg?.s === BEST && T[BT].bg.t != null ? matchTime(T[BT].bg.t) : ''].filter(Boolean).join(' · ') : '')}${tile('Erfolge', achOn.length + ' / ' + ACHS.length, d.streak > 1 ? d.streak + ' Tage Serie' : '')}</div>`;
+  h += `<div class="tiles">${tile('Spiele gesamt', fmt(G), devs > 1 ? 'auf ' + devs + ' Geräten' : '')}${(() => { try { const own = new Set(); list.forEach(x => { const o = x && x.d && x.d.lt && x.d.lt.own; if (Array.isArray(o)) o.forEach(i => own.add(i)); }); const C = ltColl(), n = C.filter(it => own.has(it.id)).length; return own.size ? tile(QL('Sammlung', 'Collection'), n + ' / ' + C.length, QL('Teile freigeschaltet', 'items unlocked')) : ''; } catch (e) { return ''; } })()}${tile('Bester Score', BEST ? fmt(BEST) : '–', BT ? [esc(TBL_NAME[BT]), T[BT].bg?.s === BEST && T[BT].bg.t != null ? matchTime(T[BT].bg.t) : ''].filter(Boolean).join(' · ') : '')}${tile('Erfolge', achOn.length + ' / ' + ACHS.length, d.streak > 1 ? d.streak + ' Tage Serie' : '')}</div>`;
   h += `<h3 class="sec">Tische</h3><div class="table-wrap" style="margin-top:0"><table class="pv-tbl"><thead><tr><th>Tisch</th><th>Highscore</th><th>Matchdauer</th><th>Datum</th><th>Spiele</th><th>${timeLabel}</th><th class="opt">Ø Punkte</th><th class="opt">Level</th></tr></thead><tbody>`
     + BTABLES.map(tb => { const x = T[tb]; if (!x || (!x.g && !x.hs)) return `<tr class="none"><td class="tc-${tb}"><i></i>${esc(TBL_NAME[tb])}</td><td>–</td><td>–</td><td>–</td><td>0</td><td>–</td><td class="opt">–</td><td class="opt">–</td></tr>`;
       return `<tr><td class="tc-${tb}"><i></i>${esc(TBL_NAME[tb])}</td><td class="hs">${x.hs ? `<button class="pv-hsb" data-bg="${tb}" aria-expanded="false" title="Rekord-Match anzeigen">${fmt(x.hs)}</button>` : '–'}</td><td>${matchTime(x.bg?.s === x.hs ? x.bg.t : null)}</td><td>${x.bg && x.bg.s >= x.hs ? dshort(x.bg.d) : '–'}</td><td>${x.g ? fmt(x.g) : x.hs ? '–' : '0'}</td><td>${matchTime(x.g ? x.time : null)}</td><td class="opt">${x.g ? fmt((x.total || 0) / x.g) : '–'}</td><td class="opt">${x.lv || '–'}</td></tr>`; }).join('') + '</tbody></table></div>';
