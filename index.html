@@ -181,6 +181,18 @@
   addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
   window.__errPush = p;
 })();</script>
+<script>window.__ERR = [];(function () {   // Fehler so früh wie möglich mitschreiben; gesendet wird später (Absturz-Meldung)
+  function p(m, s, l, k) { if (__ERR.length < 30) __ERR.push({ m: String(m == null ? '' : m).slice(0, 400), s: String(s || '').slice(0, 300), l: l | 0, k: k, t: Math.round(performance.now()) }); }
+  addEventListener('error', function (e) { var t = e.target; if (t && t !== window && (t.src || t.href)) p('Ladefehler ' + (t.tagName || ''), t.src || t.href, 0, 'res'); else p(e.message, (e.error && e.error.stack) || e.filename, e.lineno, 'err'); }, true);
+  addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
+  window.__errPush = p;
+})();</script>
+<script>window.__ERR = [];(function () {   // Fehler so früh wie möglich mitschreiben; gesendet wird später (Absturz-Meldung)
+  function p(m, s, l, k) { if (__ERR.length < 30) __ERR.push({ m: String(m == null ? '' : m).slice(0, 400), s: String(s || '').slice(0, 300), l: l | 0, k: k, t: Math.round(performance.now()) }); }
+  addEventListener('error', function (e) { var t = e.target; if (t && t !== window && (t.src || t.href)) p('Ladefehler ' + (t.tagName || ''), t.src || t.href, 0, 'res'); else p(e.message, (e.error && e.error.stack) || e.filename, e.lineno, 'err'); }, true);
+  addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
+  window.__errPush = p;
+})();</script>
 <style>
 @font-face { font-family: "Bungee"; font-weight: 400; font-display: block; src: url("fonts/bungee-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: swap; src: url("fonts/barlow-condensed-latin-500-normal.woff2") format("woff2"); }
@@ -1932,6 +1944,24 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
 .menu-body:has(.goscreen) { -webkit-mask-image: linear-gradient(#000 calc(100% - 40px), transparent); mask-image: linear-gradient(#000 calc(100% - 40px), transparent); }
 .goscreen { padding-bottom: 36px; }
 @media (max-width: 600px) { .menu .goscreen .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; } .goscreen .tiles .tile { padding: 10px 8px; } .goscreen .tiles .tile b, .goscreen .tiles .tile strong { font-size: 1.15rem; } }
+
+/* Tischkachel: Alltime-Platz */
+.mh-tr .mh-trk { display: inline-flex; align-items: center; gap: 2px; margin-left: 4px; padding-left: 5px; border-left: 1px solid rgba(255,216,77,.35); color: #8ff5ff; }
+.mh-tr .mh-trk svg { width: 1.05em; height: 1.05em; fill: none; color: #8ff5ff; }
+/* Start-Knopf: auffälliger */
+.menu.m-home .mh-start { position: relative; overflow: hidden; isolation: isolate; border: 0; background: linear-gradient(180deg, #b6fff9 0%, #5ff0ec 38%, #1fc3d8 70%, #12a0c4 100%); color: #06283a; box-shadow: 0 0 0 2px rgba(255,255,255,.75), 0 6px 0 #0b6f8e, 0 10px 24px rgba(0,0,0,.4), 0 0 32px rgba(70,235,245,.55); animation: mhsGlow 2.4s ease-in-out infinite; transition: transform .15s, box-shadow .15s, filter .15s; }
+.menu.m-home .mh-start::before { content: ''; position: absolute; inset: 0 0 50% 0; z-index: -1; background: linear-gradient(rgba(255,255,255,.55), rgba(255,255,255,0)); border-radius: inherit; pointer-events: none; }
+.menu.m-home .mh-start::after { content: ''; position: absolute; top: -20%; bottom: -20%; left: -40%; width: 28%; z-index: 1; background: linear-gradient(100deg, transparent, rgba(255,255,255,.85), transparent); transform: skewX(-18deg); animation: mhsShine 3.2s ease-in-out infinite; pointer-events: none; }
+.menu.m-home .mh-start > svg { box-sizing: content-box; width: .8em; height: .8em; padding: .32em .3em .32em .4em; border-radius: 50%; background: #06283a; fill: #7df7f2; box-shadow: 0 0 0 2px rgba(255,255,255,.6), 0 0 12px rgba(0,60,90,.5); animation: mhsPlay 1.2s ease-in-out infinite; }
+.menu.m-home .mh-start .mh-stl > span:first-child { font-size: 1.12em; letter-spacing: .09em; }
+.menu.m-home .mh-start:hover { transform: translateY(-2px) scale(1.02); filter: brightness(1.08); }
+.menu.m-home .mh-start:active { transform: translateY(4px); box-shadow: 0 0 0 2px rgba(255,255,255,.75), 0 2px 0 #0b6f8e, 0 4px 12px rgba(0,0,0,.4), 0 0 24px rgba(70,235,245,.5); }
+@keyframes mhsGlow { 50% { box-shadow: 0 0 0 2px rgba(255,255,255,.9), 0 6px 0 #0b6f8e, 0 10px 24px rgba(0,0,0,.4), 0 0 48px 6px rgba(90,245,250,.75); } }
+@keyframes mhsShine { 0%, 55% { left: -40%; } 85%, 100% { left: 130%; } }
+@keyframes mhsPlay { 50% { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .menu.m-home .mh-start, .menu.m-home .mh-start::after, .menu.m-home .mh-start > svg { animation: none; } }
+.mh-tr { white-space: nowrap; }
+@media (max-width: 600px) { .mh-tr { font-size: .52rem; padding: 2px 5px 2px 4px; gap: 2px; max-width: calc(100% - 8px); } .mh-tr .mh-trk { margin-left: 2px; padding-left: 3px; } }
 </style>
 </head>
 <body>
@@ -6384,7 +6414,7 @@ function mhRecApply(id) {
   requestAnimationFrame(mhFit);
   mhCur = id; menuPrefetch(); mhDayApply(); mhMeApply(); try { lootDock(); } catch (e) {} const r = $('mhRec'); if (!r) return;
   const bp = BATTLE && !BATTLE.running, rk = bp ? null : mhRank(id), best = Math.max(0, ...otherDevice(id).map(x => x.s), rk && rk.best || 0);
-  r.hidden = bp || (!best && !rk);
+  r.hidden = true;
   const t = best ? 'Dein Rekord: ' + fmt(best) : '', k = rk ? (best ? ' · ' : '') + 'Alltime Platz ' + rk.r : '', u = '';   // „Noch X Punkte bis Platz N“ nicht mehr im Start-Knopf
   if ($('mhRecT').textContent !== t) $('mhRecT').textContent = t;
   if ($('mhRk').textContent !== k) $('mhRk').textContent = k;
@@ -6415,7 +6445,7 @@ function mhTiles() {
   mhStw.querySelectorAll('.mh-tile[data-pick]').forEach(b => {
     const pre = b.dataset.pick + '|' + CLOUD.uid + '|', best = Math.max(0, ...otherDevice(b.dataset.pick).map(x => x.s), ...Object.keys(MH_RANK).filter(k => k.startsWith(pre)).map(k => MH_RANK[k].best || 0));
     let i = b.querySelector('.mh-tr'); if (!i) { i = document.createElement('i'); i.className = 'mh-tr'; b.appendChild(i); }
-    const h = best ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg>' + fmtShort(best) : 'Neu';
+    const rkE = Object.keys(MH_RANK).filter(k => k.startsWith(pre)).map(k => MH_RANK[k]).find(x => x && x.r), h = best ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg>' + fmtShort(best) + (rkE ? '<span class="mh-trk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="2"/></svg>#' + rkE.r + '</span>' : '') : 'Neu';
     if (i._h !== h) { i._h = h; i.innerHTML = h; i.classList.toggle('new', !best); }
   });
 }
