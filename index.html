@@ -295,6 +295,42 @@
   addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
   window.__errPush = p;
 })();</script>
+<script>window.__ERR = [];(function () {   // Fehler so früh wie möglich mitschreiben; gesendet wird später (Absturz-Meldung)
+  function p(m, s, l, k) { if (__ERR.length < 30) __ERR.push({ m: String(m == null ? '' : m).slice(0, 400), s: String(s || '').slice(0, 300), l: l | 0, k: k, t: Math.round(performance.now()) }); }
+  addEventListener('error', function (e) { var t = e.target; if (t && t !== window && (t.src || t.href)) p('Ladefehler ' + (t.tagName || ''), t.src || t.href, 0, 'res'); else p(e.message, (e.error && e.error.stack) || e.filename, e.lineno, 'err'); }, true);
+  addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
+  window.__errPush = p;
+})();</script>
+<script>window.__ERR = [];(function () {   // Fehler so früh wie möglich mitschreiben; gesendet wird später (Absturz-Meldung)
+  function p(m, s, l, k) { if (__ERR.length < 30) __ERR.push({ m: String(m == null ? '' : m).slice(0, 400), s: String(s || '').slice(0, 300), l: l | 0, k: k, t: Math.round(performance.now()) }); }
+  addEventListener('error', function (e) { var t = e.target; if (t && t !== window && (t.src || t.href)) p('Ladefehler ' + (t.tagName || ''), t.src || t.href, 0, 'res'); else p(e.message, (e.error && e.error.stack) || e.filename, e.lineno, 'err'); }, true);
+  addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
+  window.__errPush = p;
+})();</script>
+<script>window.__ERR = [];(function () {   // Fehler so früh wie möglich mitschreiben; gesendet wird später (Absturz-Meldung)
+  function p(m, s, l, k) { if (__ERR.length < 30) __ERR.push({ m: String(m == null ? '' : m).slice(0, 400), s: String(s || '').slice(0, 300), l: l | 0, k: k, t: Math.round(performance.now()) }); }
+  addEventListener('error', function (e) { var t = e.target; if (t && t !== window && (t.src || t.href)) p('Ladefehler ' + (t.tagName || ''), t.src || t.href, 0, 'res'); else p(e.message, (e.error && e.error.stack) || e.filename, e.lineno, 'err'); }, true);
+  addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
+  window.__errPush = p;
+})();</script>
+<script>window.__ERR = [];(function () {   // Fehler so früh wie möglich mitschreiben; gesendet wird später (Absturz-Meldung)
+  function p(m, s, l, k) { if (__ERR.length < 30) __ERR.push({ m: String(m == null ? '' : m).slice(0, 400), s: String(s || '').slice(0, 300), l: l | 0, k: k, t: Math.round(performance.now()) }); }
+  addEventListener('error', function (e) { var t = e.target; if (t && t !== window && (t.src || t.href)) p('Ladefehler ' + (t.tagName || ''), t.src || t.href, 0, 'res'); else p(e.message, (e.error && e.error.stack) || e.filename, e.lineno, 'err'); }, true);
+  addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
+  window.__errPush = p;
+})();</script>
+<script>window.__ERR = [];(function () {   // Fehler so früh wie möglich mitschreiben; gesendet wird später (Absturz-Meldung)
+  function p(m, s, l, k) { if (__ERR.length < 30) __ERR.push({ m: String(m == null ? '' : m).slice(0, 400), s: String(s || '').slice(0, 300), l: l | 0, k: k, t: Math.round(performance.now()) }); }
+  addEventListener('error', function (e) { var t = e.target; if (t && t !== window && (t.src || t.href)) p('Ladefehler ' + (t.tagName || ''), t.src || t.href, 0, 'res'); else p(e.message, (e.error && e.error.stack) || e.filename, e.lineno, 'err'); }, true);
+  addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
+  window.__errPush = p;
+})();</script>
+<script>window.__ERR = [];(function () {   // Fehler so früh wie möglich mitschreiben; gesendet wird später (Absturz-Meldung)
+  function p(m, s, l, k) { if (__ERR.length < 30) __ERR.push({ m: String(m == null ? '' : m).slice(0, 400), s: String(s || '').slice(0, 300), l: l | 0, k: k, t: Math.round(performance.now()) }); }
+  addEventListener('error', function (e) { var t = e.target; if (t && t !== window && (t.src || t.href)) p('Ladefehler ' + (t.tagName || ''), t.src || t.href, 0, 'res'); else p(e.message, (e.error && e.error.stack) || e.filename, e.lineno, 'err'); }, true);
+  addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
+  window.__errPush = p;
+})();</script>
 <style>
 @font-face { font-family: "Bungee"; font-weight: 400; font-display: block; src: url("fonts/bungee-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: swap; src: url("fonts/barlow-condensed-latin-500-normal.woff2") format("woff2"); }
@@ -2166,6 +2202,96 @@ b.nm-n7.ncf[class*="nc-c"] { filter: drop-shadow(0 1px 0 rgba(0,0,0,.5)) !import
 .li-nm b { font-family: var(--lf); font-weight: 400; }
 .dly .ldh > b, .ldc.dly .ldh > b { font-size: 1.75rem; text-shadow: none; }
 .ldc .lcur-h { font-family: var(--ui); font-weight: 600; font-size: .95rem; color: #c3d0f0; }
+
+/* ===== Wochenturnier ===== */
+.mh-turn { grid-column: 1 / -1; box-sizing: border-box; display: flex; align-items: center; gap: 12px; width: 100%; margin: 0; padding: 10px 14px; border-radius: 14px; border: 1px solid rgba(255,120,170,.5); background: radial-gradient(120% 140% at 0% 0%, rgba(255,79,139,.28), transparent 60%), linear-gradient(160deg, rgba(60,18,58,.92), rgba(24,10,40,.94)); color: #fff; text-align: left; cursor: pointer; box-shadow: 0 8px 22px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.15); font: inherit; transition: transform .15s, filter .15s; }
+.mh-turn:empty { display: none; }
+.mh-turn .mt-tx b, .mh-turn .mt-tx small { text-transform: none; }
+.mh-turn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+.mh-turn .mt-ic { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; font-size: 1.35rem; background: linear-gradient(#ffe27a, #f0a41a); box-shadow: 0 0 14px rgba(255,200,60,.5); }
+.mh-turn .mt-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.mh-turn .mt-tx b { font-family: "Lilita One", var(--display); font-weight: 400; font-size: 1.05rem; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mh-turn .mt-tx small { font-family: var(--ui); font-size: .85rem; color: #f1c8dc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mh-turn .mt-go { flex: none; font-style: normal; font-family: "Lilita One", var(--display); font-size: .9rem; letter-spacing: .06em; text-transform: uppercase; padding: 7px 12px; border-radius: 10px; color: #3a0a22; background: linear-gradient(#ffb0cf, #ff4f8b); box-shadow: inset 0 1px 0 rgba(255,255,255,.5); }
+.mh-turn.done .mt-go { color: #fff; background: rgba(255,255,255,.12); box-shadow: none; }
+.mh-turn.win { border-color: #ffd84d; animation: tuGlow 1.6s ease-in-out infinite; }
+.mh-turn.win .mt-go { color: #2a1600; background: linear-gradient(#fff1a8, #ffc23d); }
+@keyframes tuGlow { 50% { box-shadow: 0 0 26px rgba(255,210,80,.55), inset 0 1px 0 rgba(255,255,255,.15); } }
+.tu-pill { position: absolute; top: max(8px, env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); z-index: 6; display: flex; align-items: center; gap: 10px; padding: 6px 14px; border-radius: 999px; background: rgba(40,10,40,.82); border: 1px solid rgba(255,120,170,.6); color: #fff; pointer-events: none; font-family: "Lilita One", var(--display); letter-spacing: .03em; box-shadow: 0 6px 18px rgba(0,0,0,.4); }
+.tu-pill[hidden] { display: none; }
+.tu-pill b { font-weight: 400; font-size: .95rem; }
+.tu-pill span { font-size: 1.05rem; color: #ffe27a; font-variant-numeric: tabular-nums; }
+.tu-pill.warn span { color: #ff6a6a; animation: tuBlink .5s steps(1) infinite; }
+@keyframes tuBlink { 50% { opacity: .35; } }
+.ldc.tuw { width: min(680px, 94vw); }
+.tu { text-align: left; }
+.tu-goal { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 14px; background: radial-gradient(120% 140% at 0% 0%, rgba(255,79,139,.25), transparent 60%), rgba(255,255,255,.05); border: 1px solid rgba(255,120,170,.35); }
+.tu-gi { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; font-size: 1.7rem; background: linear-gradient(#ffe27a, #f0a41a); color: #3a1a00; font-family: "Lilita One", var(--display); box-shadow: 0 0 16px rgba(255,200,60,.45); }
+.tu-gt { flex: 1; min-width: 0; }
+.tu-gt small, .tu-end small { display: block; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: #f1c8dc; font-weight: 700; }
+.tu-gt b { display: block; font-family: "Lilita One", var(--display); font-weight: 400; font-size: 1.45rem; line-height: 1.1; color: #fff; }
+.tu-gt p { margin: 3px 0 0; font-size: .92rem; color: #dbe0f5; line-height: 1.3; }
+.tu-end { flex: none; text-align: right; }
+.tu-end b { font-family: "Lilita One", var(--display); font-weight: 400; font-size: 1.15rem; color: #ffe27a; white-space: nowrap; }
+.tu-tbls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0 6px; }
+.tu-t { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 8px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); text-align: center; overflow: hidden; }
+.tu-t::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--tc, linear-gradient(#4fd6e0, #2a8a9a)); }
+.tu-tn { font-family: "Lilita One", var(--display); font-size: 1.1rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.tu-tv { font-size: .9rem; color: #c3d0f0; font-weight: 600; }
+.tu-t em { font-style: normal; font-family: "Lilita One", var(--display); font-size: .85rem; color: #7dff9a; letter-spacing: .04em; }
+.tu-t .lbtn { min-height: 38px; padding: 0 16px; font-size: .9rem; }
+.tu-last { margin: 6px 2px; font-size: .95rem; color: #ffe27a; }
+.tu-tabs { display: flex; gap: 6px; margin: 12px 0 8px; }
+.tu-tabs button { flex: 1; padding: 8px 6px; border-radius: 10px; border: 1px solid rgba(130,170,255,.25); background: rgba(255,255,255,.05); color: #c9d6ff; font-family: "Lilita One", var(--display); font-weight: 400; font-size: .95rem; letter-spacing: .05em; cursor: pointer; }
+.tu-tabs button[aria-pressed="true"] { background: linear-gradient(180deg, rgba(255,79,139,.35), rgba(255,79,139,.12)); border-color: rgba(255,120,170,.7); color: #fff; }
+.tu-body { min-height: 120px; }
+.tu-rank { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.tu-rank li { display: grid; grid-template-columns: 34px 34px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid rgba(130,170,255,.14); }
+.tu-rank li.me { border-color: rgba(255,216,77,.7); background: rgba(255,216,77,.1); }
+.tu-rank li.top1 .pos { background: linear-gradient(#fff1a8, #ffc23d); color: #3a1a00; } .tu-rank li.top2 .pos { background: linear-gradient(#f4f6ff, #aab4c8); color: #1a2030; } .tu-rank li.top3 .pos { background: linear-gradient(#ffd2a8, #c8783a); color: #2a1000; }
+.tu-rank .pos { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; font-family: "Lilita One", var(--display); color: #cfe0ff; background: rgba(120,160,255,.16); }
+.tu-rank .rav .av { width: 32px; height: 32px; font-size: 16px; }
+.tu-rank .who { min-width: 0; display: flex; flex-direction: column; }
+.tu-rank .who b { font-family: "Lilita One", var(--display); font-weight: 400; font-size: 1.05rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tu-rank .who small { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: .74rem; color: #a9b8e0; }
+.tu-rank .who small i { font-style: normal; white-space: nowrap; }
+.tu-rank .pts { font-family: "Lilita One", var(--display); font-size: 1.1rem; color: #8ff3ff; white-space: nowrap; }
+.tu-meonly { margin-top: 8px; }
+.tu-h { margin: 12px 2px 6px; font-family: "Lilita One", var(--display); font-weight: 400; font-size: 1rem; letter-spacing: .08em; color: #9fd4ff; text-transform: uppercase; }
+.tu-hist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.tu-hist li { display: grid; grid-template-columns: 58px minmax(0, 1fr) minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px 10px; border-radius: 10px; background: rgba(255,255,255,.04); font-size: .9rem; }
+.tu-hist li.me { background: rgba(255,216,77,.1); }
+.tu-hist .tu-wk { font-family: "Lilita One", var(--display); color: #ffe27a; }
+.tu-hist .tu-hg { color: #c3d0f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tu-hist b { font-family: "Lilita One", var(--display); font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tu-hist .tu-hv { color: #8ff3ff; white-space: nowrap; }
+.tu-prz { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.tu-claim { text-align: center; }
+.tu-cup { font-size: 4.2rem; line-height: 1; margin: 6px 0 10px; filter: drop-shadow(0 0 18px rgba(255,200,60,.7)); animation: tuCup 1.4s ease-in-out infinite; }
+@keyframes tuCup { 50% { transform: translateY(-6px) rotate(-4deg); } }
+@media (max-width: 560px) {
+  .tu-goal { flex-wrap: wrap; gap: 10px; padding: 10px 12px; } .tu-gi { width: 42px; height: 42px; font-size: 1.35rem; }
+  .tu-gt b { font-size: 1.2rem; } .tu-end { width: 100%; text-align: left; display: flex; gap: 6px; align-items: baseline; } .tu-end small { display: inline; }
+  .tu-tbls { gap: 6px; } .tu-t { padding: 8px 4px; } .tu-tn { font-size: .95rem; } .tu-tv { font-size: .78rem; } .tu-t .lbtn { padding: 0 10px; font-size: .8rem; min-height: 34px; }
+  .tu-rank li { grid-template-columns: 28px 30px minmax(0, 1fr) auto; gap: 6px; padding: 5px 8px; } .tu-rank .pos { width: 26px; height: 26px; font-size: .85rem; }
+  .tu-hist li { grid-template-columns: 46px minmax(0, 1fr) auto; } .tu-hist .tu-hg { display: none; }
+  .mh-turn { padding: 9px 11px; gap: 10px; } .mh-turn .mt-ic { width: 34px; height: 34px; font-size: 1.1rem; } .mh-turn .mt-tx b { font-size: .95rem; } .mh-turn .mt-tx small { font-size: .78rem; } .mh-turn .mt-go { padding: 6px 9px; font-size: .78rem; }
+}
+/* Turnier-Preise: Rahmen und Schriftfarbe */
+.fr-w5 { position: relative; overflow: visible !important; }
+.fr-w5::before, .fr-w5::after { content: ""; position: absolute; pointer-events: none; z-index: 1; }
+.fr-w5::before { inset: -10%; border-radius: 50%; background: conic-gradient(#ffd84a, #ff4f8b, #fff1a8, #ffb02a, #ff4f8b, #ffd84a); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 14%), #000 calc(100% - 13%)); mask: radial-gradient(farthest-side, transparent calc(100% - 14%), #000 calc(100% - 13%)); animation: lspin 3s linear infinite; filter: drop-shadow(0 0 4px rgba(255,180,60,.8)); }
+.fr-w5::after { inset: -30% -30% auto; height: 40%; background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 24'%3E%3Cpath d='M6 20 10 6l9 8 11-12 11 12 9-8 4 14z' fill='%23ffcf3a' stroke='%23a86a00' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='30' cy='13' r='3' fill='%23ff4f8b'/%3E%3Ccircle cx='17' cy='15' r='2' fill='%236ad8ff'/%3E%3Ccircle cx='43' cy='15' r='2' fill='%236ad8ff'/%3E%3C/svg%3E"); transform: translateY(-30%); }
+b.nc-w6, .li-nm b.nc-w6 { --ncg: #ffc83a; background: linear-gradient(90deg, #ffe27a, #ff4f8b 30%, #fff1a8 50%, #ffb02a 70%, #ffe27a) !important; background-size: 200% 100% !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; filter: drop-shadow(0 1px 0 rgba(0,0,0,.5)) !important; animation: ncFlow 3s linear infinite !important; }
+b.nm-n6.nc-w6, .rank .who b.nm-n6.nc-w6 { text-shadow: none !important; }
+.mh-turn.solo { width: max(200px, 26cqw); margin-top: 10px; }
+@media (max-width: 560px) { .mh-turn.solo { width: 100%; } }
+
+.tu-prz .lci { position: relative; }
+.tu-prz .lci.tu-own { border-color: #ffd84d; box-shadow: 0 0 0 1px #ffd84d, 0 0 16px rgba(255,216,77,.3); }
+.tu-ownb { z-index: 4; position: absolute; top: -1px; left: 50%; transform: translateX(-50%); padding: 1px 9px 2px; border-radius: 0 0 8px 8px; background: #ffd84d; color: #2a1600; font-family: var(--ui); font-size: .62rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.tu-pill b { white-space: nowrap; }
+@media (max-width: 560px) { .tu-pill { top: calc(max(8px, env(safe-area-inset-top, 0px)) + 58px); padding: 4px 11px; gap: 8px; } .tu-pill b { font-size: .8rem; } .tu-pill span { font-size: .9rem; } }
 </style>
 </head>
 <body>
@@ -3819,7 +3945,8 @@ function newGame() {
   applyLevel(); serve();
   if (BATTLE && BATTLE.running) { bset('flipper-battle-run', null); rpc('battle_forfeit', { p_token: ACC.token, p_id: BATTLE.id }).catch(() => {}); BATTLE = null; battlePill(); say('Battle abgebrochen', 2, true); }
   else if (BATTLE) battleStartRun();
-  else if (BQ.on) battleQueueStop();   // normales Spiel gestartet: raus aus der Battle-Warteschleife
+  else if (BQ.on) battleQueueStop();
+  try { turnBegin(); } catch (e) { console.warn(e); }   // normales Spiel gestartet: raus aus der Battle-Warteschleife
   say(TNAME.toUpperCase(), 2.2, false); jingle([440, 660, 880]);
 }
 const inLane = b => b.x > 356 && b.y > 600;
@@ -5271,13 +5398,13 @@ function step(h) {
 }
 
 function drain(b) {
-  if ((S.time < S.saveUntil || (FIRST_EVER && !BATTLE && balls.length === 1 && S.time - G.t0 < 90)) && !S.tilted) {   // allererstes Spiel: in den ersten 90 s geht keine Kugel verloren
+  if ((S.time < S.saveUntil || (FIRST_EVER && !BATTLE && balls.length === 1 && S.time - G.t0 < 90)) && !S.tilted && !(TURN_RUN && TURN_RUN.g === 'hard')) {   // allererstes Spiel: in den ersten 90 s geht keine Kugel verloren
     if (balls.length > 1) { b.x = 368; b.y = 640; b.vx = 0; b.vy = -1300; }
     else { b.x = 368; b.y = 680; b.vx = 0; b.vy = 0; S.launched = false; autoPlunge(b); }
     say('Kugel gerettet!', 1.5, true); voice('Kugel gerettet'); tone(700, .1, 'square', .04); return;
   }
   balls = balls.filter(q => q !== b);
-  if (T4 && !balls.length && !S.encore && !S.tilted && S.hype >= 80 && S.extraBalls <= 0 && S.ballNo >= S.balls && !(BATTLE && BATTLE.running)) {
+  if (T4 && !balls.length && !S.encore && !S.tilted && S.hype >= 80 && S.extraBalls <= 0 && S.ballNo >= S.balls && !(BATTLE && BATTLE.running) && !TURN_RUN) {
     S.encore = true; S.hype = 50; b.x = 368; b.y = 680; b.vx = 0; b.vy = 0; b.z = 0; balls.push(b); S.launched = false; autoPlunge(b);
     say('ZUGABE! ZUGABE!', 2.6); voice('Zugabe! Zugabe!'); stageFx.pyro = 1.5; stageFx.side = 2; jingle([523, 659, 784, 1047], 90); return;
   }
@@ -5293,7 +5420,7 @@ function drain(b) {
 }
 function endBall() {
   if (S.over || balls.length) return;
-  const last = (S.extraBalls <= 0 || (BATTLE && BATTLE.running)) && S.ballNo >= S.balls;
+  const last = (S.extraBalls <= 0 || (BATTLE && BATTLE.running) || TURN_RUN) && S.ballNo >= S.balls;
   const eb = S.tilted ? 0 : S.endBonus * S.mult, ebInfo = S.tilted ? 'BONUS VERFALLEN' : eb > 0 ? 'BONUS ' + fmt(S.endBonus) + ' × ' + S.mult : '';
   S.score += eb; FX.shake(0.3);
   if (!last) { SFX.drain(); say(ebInfo || 'BONUS 0', 2.4, false); }   // letzte Kugel: nur der Game-Over-Sound, der Bonus steht auf der Game-Over-Tafel
@@ -5301,6 +5428,7 @@ function endBall() {
   S.duel = null; S.fuse = 0; S.aim = null; S.qd = null; S.nug = []; if (S.storm) { S.storm = null; S.stormNext = S.time + 60; } S.wind = 0;
   S.mode = null; S.hurry = null; S.krakenMB = false; S.novaMB = false; S.stageMB = false; if (T6 && S.ruinMB) cityRebuild(); S.multiball = false; S.wizard = false; S.superLit = false; S.endBonus = 0; S.mult = 1;
   if (BATTLE && BATTLE.running) { S.extraBalls = 0; battleBallDone(S.ballNo, S.score); }
+  if (TURN_RUN) S.extraBalls = 0;
   if (S.extraBalls > 0) { S.extraBalls--; serve(); ballCall('NOCHMAL SCHIESSEN!'); return; }
   if (S.ballNo >= S.balls) { gameOver(); return; }
   S.ballNo++; serve(); ballCall('KUGEL ' + S.ballNo);
@@ -5312,6 +5440,7 @@ let overTok = 0;
 function quitGame() {
   if (S.over) { openMenu('home'); return; }
   overTok++;
+  try { turnOver(true); } catch (e) { console.warn(e); }
   if (BATTLE && BATTLE.running) { bset('flipper-battle-run', null); rpc('battle_forfeit', { p_token: ACC.token, p_id: BATTLE.id }).catch(() => {}); BATTLE = null; battlePill(); }
   S.paused = false; balls = [mkBall()]; TIMERS = [];
   if (S.score > 0) { try { finishGame(true); } catch (e) { console.warn(e); } }
@@ -5365,6 +5494,7 @@ const LT_R = [
   { de: 'Selten', en: 'Rare', c: '#4da3ff', w: 27, dup: 4 },
   { de: 'Episch', en: 'Epic', c: '#c06bff', w: 10, dup: 10 },
   { de: 'Legendär', en: 'Legendary', c: '#ffc83d', w: 3, dup: 25 },
+  { de: 'Turnier', en: 'Tournament', c: '#ff4f8b', w: 0, dup: 50 },
 ];
 const LT_CAT = { ball: ['Kugel', 'Ball'], flip: ['Flipper-Farbe', 'Flipper color'], sl: ['Schleudern', 'Slingshots'], trail: ['Kugel-Spur', 'Ball trail'], snd: ['Flipper-Klang', 'Flipper sound'], av: ['Profilbild', 'Avatar'], fr: ['Profil-Rahmen', 'Avatar frame'], nm: ['Schriftzug', 'Name style'], nc: ['Schriftfarbe', 'Name color'], bon: ['Bonus', 'Bonus'] };
 const LT_ORDER = ['ball', 'flip', 'sl', 'trail', 'snd', 'av', 'fr', 'nm', 'nc'];
@@ -5386,6 +5516,7 @@ const AVI = {
   a7: AVS('<path d="M5 24Q24 5 43 24Q24 43 5 24Z" fill="#ff6a1a"/><path d="M5 24Q24 9 43 24" stroke="#2a0a00" stroke-width="2.4" fill="none"/><circle cx="24" cy="25" r="9" fill="#ffd23a"/><circle cx="24" cy="25" r="9" fill="none" stroke="#ff9a1a" stroke-width="1.5"/><ellipse cx="24" cy="25" rx="2.2" ry="8" fill="#1a0500"/><circle cx="20.5" cy="21.5" r="1.6" fill="#fff"/>', '#ff7a20'),
   a8: AVS('<g stroke="#9fe0ff" stroke-width="1.8" stroke-linecap="round" opacity=".8"><path d="M4 30h5M5 36h5M3 24h5"/></g>' + AVB(24, 16, 7.5) + AVB(16, 31, 7.5) + AVB(32, 31, 7.5), '#9fe0ff'),
   a9: AVS('<g stroke="#ffe27a" stroke-width="1.8" stroke-linecap="round"><path d="M24 2.5v4M24 41.5v4M2.5 24h4M41.5 24h4M8.8 8.8l2.8 2.8M36.4 36.4l2.8 2.8M8.8 39.2l2.8-2.8M36.4 11.6l2.8-2.8"/></g><circle cx="24" cy="24" r="15" fill="#ffcc33" stroke="#b37400" stroke-width="2"/><circle cx="24" cy="24" r="11" fill="none" stroke="#fff2a0" stroke-width="1.2"/><path d="M25.7 13 17.5 25h5.4l-1.3 10 8.7-12.5h-5.5z" fill="#8a4a00"/>', '#ffd040'),
+  w4: AVS('<path d="M14 8h20v9c0 7-4.5 12-10 12S14 24 14 17Z" fill="#ffcf3a"/><path d="M14 11H8q0 9 8 10M34 11h6q0 9-8 10" stroke="#ffcf3a" stroke-width="2.6" fill="none"/><path d="M18 10v6q0 6 4 8" stroke="#fff6c0" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="21" y="28" width="6" height="6" fill="#e0a018"/><rect x="15" y="34" width="18" height="6" rx="1.5" fill="#ffcf3a"/><path d="m24 12 1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#ff4f8b"/>', '#ffcf3a', ' zap'),
   a10: AVS('<g stroke="#8fe0ff" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l5 3-2 4 5 2"/><path d="M42 12l-5 4 3 3-5 3"/><path d="M8 38l5-3 1 4 4-3"/><path d="M41 36l-5-2-1 4-4-2"/></g><circle cx="24" cy="24" r="12" fill="#2a8cff"/><circle cx="22.5" cy="22.5" r="9" fill="#bfe8ff"/><polygon points="26,13 18.5,25 23.5,25 21.5,35 30,22 25,22 27.5,13" fill="#fff" stroke="#1a5aff" stroke-width=".8"/>', '#6ad0ff', ' zap'),
 };
 const LT_ITEMS = [
@@ -5400,6 +5531,7 @@ const LT_ITEMS = [
   { id: 'b7', cat: 'ball', de: 'Planet Erde', en: 'Planet Earth', r: 1, col: 0xffffff, met: .1, ro: .5, tex: 'earth', em: 0x0a1a40, emI: .4 },
   { id: 'b8', cat: 'ball', de: 'Lava', en: 'Lava', r: 2, col: 0xffffff, met: .2, ro: .6, tex: 'lava', em: 0xffffff, emI: 1.3, pulseL: 1 },
   { id: 'b9', cat: 'ball', de: 'Galaxie', en: 'Galaxy', r: 2, col: 0xffffff, met: .3, ro: .3, tex: 'galaxy', em: 0xffffff, emI: .8 },
+  { id: 'w1', cat: 'ball', de: 'Pokalgold', en: 'Trophy Gold', r: 4, col: 0xffffff, met: .85, ro: .16, tex: 'trophy', em: 0xffffff, emI: .3 },
   { id: 'b10', cat: 'ball', de: 'Kugelblitz', en: 'Ball Lightning', r: 3, col: 0xffffff, met: .4, ro: .15, tex: 'bolt', em: 0xffffff, emI: 1.4, pulse: 1 },
   // Flipper-Farben
   { id: 'f0', cat: 'flip', de: 'Standard', en: 'Standard', r: -1, css: '#e4e0ea' },
@@ -5412,6 +5544,7 @@ const LT_ITEMS = [
   { id: 'f7', cat: 'flip', de: 'Chrom', en: 'Chrome', r: 1, col: 0xf4f6ff, met: 1, ro: .06, css: 'linear-gradient(180deg,#fff 0%,#c8ccd8 30%,#5a6070 52%,#e8ecf4 70%,#8a90a0 100%)' },
   { id: 'f8', cat: 'flip', de: 'Lava', en: 'Lava', r: 2, col: 0xffffff, ro: .7, tex: 'lavaF', em: 0xffffff, emI: 1, emT: 1, scroll: .05, pulse: 1 },
   { id: 'f9', cat: 'flip', de: 'Schaltkreis', en: 'Circuit', r: 2, col: 0xffffff, met: .3, ro: .3, tex: 'circuit', em: 0xffffff, emI: 1.1, emT: 1, pulse: 1 },
+  { id: 'w2', cat: 'flip', de: 'Champion', en: 'Champion', r: 4, col: 0xffffff, met: .5, ro: .25, tex: 'champF', em: 0xffffff, emI: .5, emT: 1, scroll: .08 },
   { id: 'f10', cat: 'flip', de: 'Regenbogen', en: 'Rainbow', r: 3, col: 0xffffff, ro: .2, tex: 'rainbow', em: 0xffffff, emI: .55, emT: 1, scroll: .25, rainbow: 1 },
   // Schleudern (die Dreiecke über den Flippern)
   { id: 'g0', cat: 'sl', de: 'Standard', en: 'Standard', r: -1, css: 'linear-gradient(160deg,rgba(255,255,255,.85),rgba(110,220,220,.55))' },
@@ -5436,6 +5569,7 @@ const LT_ITEMS = [
   { id: 't7', cat: 'trail', de: 'Schneeflocken', en: 'Snowflakes', r: 1 },
   { id: 't8', cat: 'trail', de: 'Feuerschweif', en: 'Fire Tail', r: 2 },
   { id: 't9', cat: 'trail', de: 'Blitzschlag', en: 'Lightning Strike', r: 2 },
+  { id: 'w3', cat: 'trail', de: 'Siegerfeuerwerk', en: 'Victory Fireworks', r: 4 },
   { id: 't10', cat: 'trail', de: 'Regenbogen-Komet', en: 'Rainbow Comet', r: 3 },
   // Flipper-Klänge
   { id: 's0', cat: 'snd', de: 'Standard', en: 'Standard', r: -1 },
@@ -5464,6 +5598,7 @@ const LT_ITEMS = [
   { id: 'a7', cat: 'av', de: 'Behemoth-Auge', en: 'Behemoth eye', r: 1, e: AVI.a7, css: 'radial-gradient(circle at 50% 50%,#3a0a2a,#0e020a)' },
   { id: 'a8', cat: 'av', de: 'Multiball', en: 'Multiball', r: 2, e: AVI.a8, css: 'radial-gradient(circle at 50% 40%,#1a3a6a,#050f25)' },
   { id: 'a9', cat: 'av', de: 'Jackpot', en: 'Jackpot', r: 2, e: AVI.a9, css: 'radial-gradient(circle at 50% 40%,#5a3a08,#1a0e00)' },
+  { id: 'w4', cat: 'av', de: 'Pokal', en: 'Trophy', r: 4, e: AVI.w4, css: 'radial-gradient(circle at 50% 40%,#5a1a3a,#1a0512)' },
   { id: 'a10', cat: 'av', de: 'Kugelblitz', en: 'Ball lightning', r: 3, e: AVI.a10, css: 'radial-gradient(circle at 50% 45%,#1a3aa0,#040a30)' },
   // Profil-Rahmen
   // Schriftzüge für den Spielernamen
@@ -5488,6 +5623,7 @@ const LT_ITEMS = [
   { id: 'c7', cat: 'nc', de: 'Feuerverlauf', en: 'Fire Fade', r: 1 },
   { id: 'c8', cat: 'nc', de: 'Sonnenuntergang', en: 'Sunset', r: 2 },
   { id: 'c9', cat: 'nc', de: 'Polarlicht', en: 'Aurora', r: 2 },
+  { id: 'w6', cat: 'nc', de: 'Siegergold', en: 'Victory Gold', r: 4 },
   { id: 'c10', cat: 'nc', de: 'Regenbogen', en: 'Rainbow', r: 3 },
   { id: 'r0', cat: 'fr', de: 'Kein Rahmen', en: 'No frame', r: -1 },
   { id: 'r1', cat: 'fr', de: 'Seil', en: 'Rope', r: 0 },
@@ -5499,6 +5635,7 @@ const LT_ITEMS = [
   { id: 'r7', cat: 'fr', de: 'Hörner', en: 'Horns', r: 1 },
   { id: 'r8', cat: 'fr', de: 'Flammen', en: 'Flames', r: 2 },
   { id: 'r9', cat: 'fr', de: 'Eiskristall', en: 'Ice Crystal', r: 2 },
+  { id: 'w5', cat: 'fr', de: 'Champion-Kranz', en: 'Champion Wreath', r: 4 },
   { id: 'r10', cat: 'fr', de: 'Blitz-Aura', en: 'Lightning Aura', r: 3 },
   // Boni (kein Sammelstück)
   { id: 'x1', cat: 'bon', de: '+3 Lightning Coins', en: '+3 Lightning Coins', r: 0, coins: 3, w: 3 },
@@ -5619,8 +5756,9 @@ function mhMeRe() { try { const e = $('mhMe'); if (e) e._h = ''; const a = docum
 addEventListener('keydown', e => { if (!lootOpen()) return; if (e.key === 'Escape' && !ltBusy) lootClose(); e.stopImmediatePropagation(); e.stopPropagation(); if (e.key === ' ' || e.key === 'Enter') e.preventDefault(); }, true);
 addEventListener('keyup', e => { if (lootOpen()) { e.stopImmediatePropagation(); e.stopPropagation(); } }, true);
 function lootShow(view) {
+  if (view === 'turn' || view === 'tclaim') return tuShow(view === 'tclaim' ? 'claim' : (TU.view === 'claim' ? 'tab' : TU.view));
   const d = lootDlg(); d.hidden = false; ltBusy = false; lootBarUpd();
-  d.querySelector('.ldc').classList.remove('dly'); clearInterval(dgTim);
+  d.querySelector('.ldc').classList.remove('dly', 'tuw'); clearInterval(dgTim);
   const T = $('ldTitle'), B = $('ldBody');
   if (view === 'daily') { T.textContent = QL('Tagesgeschenk', 'Daily gift'); lootDaily(B); }
   else if (view === 'coll') { T.textContent = QL('Sammlung', 'Collection'); lootColl(B); }
@@ -5630,7 +5768,7 @@ function lootShow(view) {
 const LT_CV = {}, LT_URL = {};
 function ltPaint(kind) {
   if (LT_CV[kind]) return LT_CV[kind];
-  const fl = /F$|^(carbon|camo|racing|flames|lavaF|circuit|rainbow)$/.test(kind), W = 256, H = fl ? 64 : 128;
+  const fl = /F$|^(champ|carbon|camo|racing|flames|lavaF|circuit|rainbow)$/.test(kind), W = 256, H = fl ? 64 : 128;
   const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
   let sd = 0; for (const ch of kind) sd = (sd * 31 + ch.charCodeAt(0)) >>> 0; sd = sd % 2147483646 + 1;
   const R = () => (sd = sd * 16807 % 2147483647) / 2147483647;
@@ -5655,6 +5793,11 @@ function ltPaint(kind) {
     for (let k = 0; k < 220; k++) { g.fillStyle = R() < .3 ? '#ffe8a0' : '#fff'; g.globalAlpha = .4 + R() * .6; const s = R() < .1 ? 2.5 : 1.3; g.fillRect(R() * W, R() * H, s, s); } g.globalAlpha = 1; }
   else if (kind === 'bolt') { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#0a2a8a'); gr.addColorStop(.5, '#2a7aff'); gr.addColorStop(1, '#0a2a8a'); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.strokeStyle = '#fff'; g.shadowColor = '#9fe8ff'; g.shadowBlur = 8; g.lineJoin = 'round';
     for (let k = 0; k < 8; k++) { let x = k * 32 + R() * 10, y = 0; g.lineWidth = 1.5 + R() * 2.5; g.beginPath(); g.moveTo(x, y); while (y < H) { x += (R() - .5) * 34; y += 10 + R() * 12; g.lineTo(x, y); } g.stroke(); } g.shadowBlur = 0; }
+  else if (kind === 'trophy') { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#fff3b0'); gr.addColorStop(.35, '#ffc83a'); gr.addColorStop(.5, '#b8780a'); gr.addColorStop(.65, '#ffc83a'); gr.addColorStop(1, '#fff3b0'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#ff4f8b'; g.fillRect(0, 58, W, 12); g.fillStyle = '#fff'; for (let i = 0; i < 8; i++) { const x = 16 + i * 32; g.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? 2.6 : 6; g.lineTo(x + Math.cos(a) * r, 64 + Math.sin(a) * r); } g.fill(); }
+    g.strokeStyle = 'rgba(120,70,0,.55)'; g.lineWidth = 1.2; for (const y of [30, 98]) { g.beginPath(); for (let x = 0; x <= W; x += 4) g.lineTo(x, y + Math.sin(x / 8) * 4); g.stroke(); } }
+  else if (kind === 'champF') { g.fillStyle = '#14101c'; g.fillRect(0, 0, W, H); for (let i = -2; i < 18; i++) { const x = i * 18; g.fillStyle = i % 2 ? '#ffc83a' : '#ff4f8b'; g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 9, 0); g.lineTo(x + 27, H / 2); g.lineTo(x + 9, H); g.lineTo(x, H); g.lineTo(x + 18, H / 2); g.fill(); }
+    g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(0, 6, W, 3); g.fillRect(0, H - 9, W, 3); }
   else if (kind === 'carbon') { g.fillStyle = '#121216'; g.fillRect(0, 0, W, H); const s = 8; for (let y = 0; y < H; y += s) for (let x = 0; x < W; x += s) { const hz = ((x + y) / s) % 2 < 1, gr = hz ? g.createLinearGradient(x, y, x + s, y) : g.createLinearGradient(x, y, x, y + s); gr.addColorStop(0, '#2a2a32'); gr.addColorStop(.5, '#5a5a66'); gr.addColorStop(1, '#1a1a20'); g.fillStyle = gr; g.fillRect(x + .5, y + .5, s - 1, s - 1); } }
   else if (kind === 'camo') { g.fillStyle = '#6b7346'; g.fillRect(0, 0, W, H); for (const col of ['#4a5230', '#8f8a5c', '#2c2a1c', '#5c6a3a']) for (let i = 0; i < 14; i++) { const x = R() * W, y = R() * H, rx = 10 + R() * 18, ry = 5 + R() * 9, a = R() * 3; wrap(() => { g.fillStyle = col; g.beginPath(); g.ellipse(x, y, rx, ry, a, 0, 7); g.ellipse(x + rx * .6, y + ry * .4, rx * .6, ry * .7, a + 1, 0, 7); g.fill(); }); } }
   else if (kind === 'flames') { g.fillStyle = '#160505'; g.fillRect(0, 0, W, H); for (let rep = 0; rep < 2; rep++) for (let i = 0; i < 7; i++) { const y = 6 + i * 8.5 + R() * 3, len = 60 + R() * 60, x0 = rep * 128 - 10, w = 5 + R() * 4;
@@ -5681,7 +5824,7 @@ function ltSprite(kind) {
   return (LT_SPR[kind] = c);
 }
 const LT_TRV = { t1: ['glow', ['#cfe8ff', '#ffffff']], t2: ['ring', ['#a8dcff', '#ffc8f0', '#c8ffe8']], t3: ['square', ['#ff4a9a', '#4affe0', '#fff04a', '#8a8aff']], t4: ['square', ['#ff4a4a', '#ffd84a', '#4ad8ff', '#7aff4a', '#ff7aff']],
-  t5: ['heart', ['#ff4a8a', '#ff8ab8']], t6: ['star', ['#ffe680', '#ffffff']], t7: ['flake', ['#e8f8ff', '#a8e0ff']], t8: ['glow', ['#ffe070', '#ff8a10', '#ff3a00']], t9: ['glow', ['#bff4ff', '#6ac8ff']], t10: ['glow', ['#ff3a3a', '#ffaa00', '#eeee00', '#33dd33', '#00ccff', '#5555ff', '#cc33ff']] };
+  t5: ['heart', ['#ff4a8a', '#ff8ab8']], t6: ['star', ['#ffe680', '#ffffff']], t7: ['flake', ['#e8f8ff', '#a8e0ff']], t8: ['glow', ['#ffe070', '#ff8a10', '#ff3a00']], t9: ['glow', ['#bff4ff', '#6ac8ff']], w3: ['star', ['#ffd84a', '#ff4f8b', '#6ad8ff', '#ffffff']], t10: ['glow', ['#ff3a3a', '#ffaa00', '#eeee00', '#33dd33', '#00ccff', '#5555ff', '#cc33ff']] };
 function ltTrailPrev(id) {
   const k = 'trl_' + id; if (LT_CV[k]) return LT_CV[k];
   const c = document.createElement('canvas'); c.width = 160; c.height = 56; const g = c.getContext('2d'), [sp, cols] = LT_TRV[id], im = ltSprite(sp);
@@ -5767,15 +5910,15 @@ function lootBox(B, welcome) {
   const L = lt(), can = (L.box | 0) > 0 || (L.c | 0) >= LT_COST;
   B.innerHTML = `<div class="lboxv"><div class="bigorb"><i></i></div>`
     + `<p class="lhint">${welcome ? QL('Danke fürs Spielen! Hier ist eine <b>Blitzkugel gratis</b>. Darin steckt eine Kugel, eine Flipper-Farbe, eine Spur, ein Flipper-Klang, ein Profilbild, ein Rahmen oder ein Bonus.', 'Thanks for playing! Here is a <b>free Lightning Ball</b>. Inside: a ball, flipper color, trail, flipper sound, avatar, frame or a bonus.') : QL('Jede Blitzkugel enthält einen zufälligen Gewinn: Kugeln, Flipper-Farben, Spuren, Flipper-Klänge, Profilbilder, Rahmen, Coins oder Boni fürs nächste Spiel. Schon vorhanden? Dann gibt es Coins zurück.', 'Each Lightning Ball holds a random prize: balls, flipper colors, trails, flipper sounds, avatars, frames, coins or bonuses for your next game. Already owned? You get coins back.')}</p>`
-    + `<div class="lodds">${LT_R.map(r => `<span style="--rc:${r.c}"><i></i>${QL(r.de, r.en)} ${r.w} %</span>`).join('')}</div>`
+    + `<div class="lodds">${LT_R.filter(r => r.w > 0).map(r => `<span style="--rc:${r.c}"><i></i>${QL(r.de, r.en)} ${r.w} %</span>`).join('')}</div>`
     + `<div class="lacts"><button type="button" class="lbtn pri" id="ltOpen" ${can ? '' : 'disabled'}>${(L.box | 0) > 0 ? QL('Gratis öffnen', 'Open for free') + ((L.box | 0) > 1 ? ' (' + L.box + ')' : '') : QL('Öffnen für ' + LT_COST + ' ⚡', 'Open for ' + LT_COST + ' ⚡')}</button><button type="button" class="lbtn" data-go="coll">${QL('Sammlung', 'Collection')}</button></div>`
     + (can ? '' : `<p class="lhint small">${QL('Dir fehlen noch ' + (LT_COST - (L.c | 0)) + ' Coins. Du bekommst 1 Coin pro 100.000 Punkte, Coins aus dem Tagesgeschenk und 5 Coins für die Tagesaufgabe.', 'You need ' + (LT_COST - (L.c | 0)) + ' more coins. You get 1 coin per 100,000 points, coins from the daily gift and 5 coins for the daily task.')}</p>`) + '</div>';
   const ob = $('ltOpen'); if (ob) ob.onclick = () => { const r = ltOpenOne(); if (!r) return; lootBarUpd(); lootReel(B, r); };
   ltWireGo(B);
 }
-function lootReel(B, res) {
+function lootReel(B, res, fill) {
   ltBusy = true; const N = 44, WIN = 38, STEP = 104;
-  const cards = []; for (let i = 0; i < N; i++) cards.push(i === WIN ? res.it : ltRoll());
+  const cards = []; for (let i = 0; i < N; i++) cards.push(i === WIN ? res.it : (fill || ltRoll)());
   B.innerHTML = `<div class="lreel"><div class="lstrip">${cards.map(it => ltCard(it)).join('')}</div><i class="lmark"></i></div><div class="lres" id="ltRes"></div>`;
   const reel = B.querySelector('.lreel'), strip = B.querySelector('.lstrip'), W = reel.clientWidth || 320;
   const end = WIN * STEP + 48 - W / 2 + (Math.random() - .5) * 60, dur = 5200, t0 = performance.now(); let lastI = -1;
@@ -5982,6 +6125,230 @@ function kbmTick() {
 setInterval(() => { if (!KBM.g && ac && master) kbmInit(); }, 400);
 try { localStorage.setItem('kb-msong', String((KBM.si + 1) % KBM_SONGS.length)); } catch (e) {}
 
+// =====================================================================
+// WOCHENTURNIER: Montag bis Sonntag (Berliner Zeit), 3 Tische, je 1 Spiel, Ziel wechselt jede Woche.
+// Server: Tabelle turnier (eine Zeile pro Spieler, Woche und Tisch) + turnier_tab / turnier_hist.
+// =====================================================================
+const TU_TBL = ['nachtfalter', 'tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang'];
+const TU_GOALS = [
+  { id: 'pts', d: 1, ic: '🏆', de: 'Punktejagd', en: 'Score Hunt', t: ['Ein Spiel pro Tisch. Die Punkte aller drei Tische werden zusammengezählt.', 'One game per table. Points from all three tables are added up.'] },
+  { id: 'one', d: 1, ic: '①', de: 'Nur eine Kugel', en: 'One Ball Only', t: ['Pro Tisch hast du nur eine einzige Kugel. Keine Extrakugeln.', 'You get one single ball per table. No extra balls.'] },
+  { id: 'mio', d: -1, ic: '⏱', de: 'Million-Sprint', en: 'Million Sprint', t: ['Knacke so schnell wie möglich 1.000.000 Punkte. Die Zeiten der drei Tische werden addiert, die kleinste Summe gewinnt.', 'Hit 1,000,000 points as fast as you can. Times from all three tables are added, the lowest total wins.'] },
+  { id: 'blitz', d: 1, ic: '⚡', de: '3-Minuten-Blitz', en: '3-Minute Blitz', t: ['Nach 3 Minuten Spielzeit ist Schluss. Hol in der Zeit so viele Punkte wie möglich.', 'The game ends after 3 minutes. Score as much as you can.'] },
+  { id: 'bump', d: 1, ic: '💥', de: 'Bumper-Sturm', en: 'Bumper Storm', t: ['Es zählen nur die Bumper-Treffer, nicht die Punkte.', 'Only bumper hits count, not points.'] },
+  { id: 'hard', d: 1, ic: '🎯', de: 'Ohne Netz', en: 'No Safety Net', t: ['Kein Kugel-Retter, keine Extrakugeln, keine Zugabe. Nur Können zählt.', 'No ball saver, no extra balls, no encore. Pure skill.'] },
+];
+const TU_PEN = 9000;   // Million-Sprint nicht geschafft: zählt wie 15 Minuten
+const TU = { wk: '', tab: null, at: 0, hist: null, histAt: 0, off: false, view: 'tab', last: null, claimShown: '' };
+let TURN_RUN = null;
+function tuB(t) {
+  try { const p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(t)).forEach(x => p[x.type] = x.value); return { y: +p.year, m: +p.month, d: +p.day, h: (+p.hour) % 24, mi: +p.minute, s: +p.second }; }
+  catch (e) { const d = new Date(t); return { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate(), h: d.getHours(), mi: d.getMinutes(), s: d.getSeconds() }; }
+}
+const tuW1 = y => { const j4 = Date.UTC(y, 0, 4) / 864e5; return j4 - ((new Date(j4 * 864e5).getUTCDay() + 6) % 7); };   // Montag der ISO-Woche 1
+function tuWeek(t) {
+  t = t || Date.now(); const b = tuB(t), day = Date.UTC(b.y, b.m - 1, b.d) / 864e5, dow = (new Date(day * 864e5).getUTCDay() + 6) % 7, mon = day - dow;
+  let y = new Date((mon + 3) * 864e5).getUTCFullYear(); const wn = 1 + Math.floor((mon - tuW1(y)) / 7);
+  return { wk: y + '-W' + String(wn).padStart(2, '0'), idx: Math.floor((mon - 4) / 7), left: ((7 - dow) * 86400 - (b.h * 3600 + b.mi * 60 + b.s)) * 1000 };
+}
+function tuIdx(wk) { const m = /^(\d{4})-W(\d{2})$/.exec(wk || ''); if (!m) return 0; return Math.floor((tuW1(+m[1]) + (+m[2] - 1) * 7 - 4) / 7); }
+function tuPlan(idx) {
+  let sd = ((idx * 7919 + 12345) % 2147483646 + 2147483646) % 2147483646 + 1; const R = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+  for (let i = 0; i < 5; i++) R();
+  const a = TU_TBL.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  const P = { t: a.slice(0, 3), g: TU_GOALS[((idx % TU_GOALS.length) + TU_GOALS.length) % TU_GOALS.length] };
+  if (window.__TUT && idx === tuWeek().idx) { P.t = window.__TUT.t || P.t; P.g = TU_GOALS.find(g => g.id === window.__TUT.g) || P.g; }   // nur für Tests
+  return P;
+}
+const tuGoal = wk => tuPlan(tuIdx(wk)).g;
+function tuSt() { try { return JSON.parse(localStorage.getItem('kb-turn') || '{}') || {}; } catch (e) { return {}; } }
+function tuSet(o) { try { localStorage.setItem('kb-turn', JSON.stringify(o)); } catch (e) {} }
+function tuMine(wk) { const s = tuSt(); return (s.p && s.p[wk]) || {}; }
+const tuPlayed = (wk, tbl) => tbl in tuMine(wk);
+function tuMark(wk, tbl, v) { const s = tuSt(); s.p = s.p || {}; for (const k of Object.keys(s.p)) if (k < wk && Object.keys(s.p).length > 6) delete s.p[k]; (s.p[wk] = s.p[wk] || {})[tbl] = v; tuSet(s); }
+const tuId = () => { try { return CLOUD.uid || CLOUD.dev || ''; } catch (e) { return ''; } };
+const tuName = () => { try { return (ACC_OK && ACC.token && ACC.name) || (typeof cleanName === 'function' ? cleanName(playerTag) : playerTag) || ''; } catch (e) { return ''; } };
+const tuTN = id => { try { return (TBL_NAME && TBL_NAME[id]) || id; } catch (e) { return id; } };
+function tuFmt(g, v) {
+  if (v == null) return '–';
+  if (g === 'mio') { if (v >= TU_PEN) return QL('nicht geschafft', 'not reached'); const s = v / 10; return s >= 60 ? Math.floor(s / 60) + ':' + (s % 60).toFixed(1).padStart(4, '0') + ' min' : s.toFixed(1) + ' s'; }
+  if (g === 'bump') return fmt(v) + ' ' + QL('Treffer', 'hits');
+  return fmt(v);
+}
+function tuLeft(ms) { const m = Math.max(0, Math.floor(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), mi = m % 60; return d ? d + QL(' T ', 'd ') + h + QL(' Std', 'h') : h ? h + QL(' Std ', 'h ') + mi + ' min' : mi + ' min'; }
+// ---- Server ----
+async function tuLoad(force) {
+  const w = tuWeek(); if (!force && TU.wk === w.wk && Date.now() - TU.at < 45000) return;
+  TU.wk = w.wk; TU.at = Date.now();
+  try { const d = await rpc('turnier_tab', { p_wk: w.wk, p_me: tuId() }); TU.tab = d && typeof d === 'object' ? d : { n: 0, top: [], me: null }; TU.off = false; }
+  catch (e) { if (e && e.code === 'NO_SQL') TU.off = true; }
+  tuHome(); if (lootOpen() && LD.querySelector('.tu')) tuRender();
+}
+async function tuLoadHist(force) {
+  if (!force && TU.hist && Date.now() - TU.histAt < 300000) return;
+  TU.histAt = Date.now();
+  try { const d = await rpc('turnier_hist', {}); TU.hist = Array.isArray(d) ? d : []; } catch (e) { if (!TU.hist) TU.hist = []; }
+  tuHome(); tuClaimCheck(); if (lootOpen() && LD.querySelector('.tu')) tuRender();
+}
+function tuSend(e) {
+  const s = tuSt(); s.q = (s.q || []).filter(x => !(x.wk === e.wk && x.tbl === e.tbl)); s.q.push(e); tuSet(s); tuFlush();
+}
+async function tuFlush() {
+  const s = tuSt(), q = s.q || []; if (!q.length || !tuId()) return;
+  for (const e of q.slice()) {
+    let ok = false;
+    try {
+      const r = await fetch(ONLINE.url + '/rest/v1/turnier', { method: 'POST', keepalive: true, headers: webHeaders({ Prefer: 'return=minimal' }), body: JSON.stringify({ wk: e.wk, player: tuId(), tbl: e.tbl, n: (tuName() || '???').slice(0, 16), v: Math.max(0, Math.min(2e9, Math.round(e.v))), s: Math.max(0, Math.min(2e9, Math.round(e.s))), d: e.d }) });
+      ok = r.ok || r.status === 409 || (r.status >= 400 && r.status < 500 && r.status !== 401 && r.status !== 429);
+    } catch (x) {}
+    if (ok) { const s2 = tuSt(); s2.q = (s2.q || []).filter(x => !(x.wk === e.wk && x.tbl === e.tbl)); tuSet(s2); }
+  }
+  tuLoad(true);
+}
+// ---- Spiel ----
+function tuPlay(tbl) {
+  const w = tuWeek(), P = tuPlan(w.idx); if (!P.t.includes(tbl) || tuPlayed(w.wk, tbl)) return;
+  try { sessionStorage.setItem('kb-turn-go', JSON.stringify({ wk: w.wk, tbl, t: Date.now() })); } catch (e) {}
+  lootClose(); AG.off = true;
+  try { pickTable(tbl, true); } catch (e) {}
+  menuAct('start');
+}
+function turnBegin() {
+  let go = null; try { go = JSON.parse(sessionStorage.getItem('kb-turn-go') || 'null'); sessionStorage.removeItem('kb-turn-go'); } catch (e) {}
+  TURN_RUN = null; S.balls = 3;
+  const w = tuWeek();
+  if (go && go.tbl === TABLE_ID && go.wk === w.wk && Date.now() - go.t < 15 * 60000 && !BATTLE && !tuPlayed(w.wk, TABLE_ID)) {
+    const g = tuPlan(w.idx).g;
+    TURN_RUN = { wk: w.wk, tbl: TABLE_ID, g: g.id, d: g.d, t0: S.time, tm: 0, b0: G.bumpers | 0 };
+    tuMark(w.wk, TABLE_ID, null);   // der Versuch zählt ab jetzt
+    if (g.id === 'one') S.balls = 1;
+    if (g.id === 'hard') S.saveUntil = 0;
+    sayLater(QL('TURNIER: ', 'TOURNAMENT: ') + QL(g.de, g.en).toUpperCase(), 900, 2.6, false);
+  }
+  tuPill();
+}
+function tuStop(msg) {
+  if (!TURN_RUN || S.over) return;
+  say(msg, 2.6, false); jingle([784, 988, 1175, 1568], 90);
+  balls = []; S.extraBalls = 0; S.ballNo = S.balls; S.saveUntil = 0; S.multiball = false; S.encore = true;
+  endBall();
+}
+function turnOver(abort) {
+  const R = TURN_RUN; if (!R) return; TURN_RUN = null; S.balls = 3;
+  const sc = Math.floor(S.score), v = R.g === 'mio' ? (R.tm ? Math.round(R.tm * 10) : TU_PEN) : R.g === 'bump' ? Math.max(0, (G.bumpers | 0) - R.b0) : sc;
+  tuMark(R.wk, R.tbl, v); tuSend({ wk: R.wk, tbl: R.tbl, v, s: sc, d: R.d });
+  TU.last = { tbl: R.tbl, v, g: R.g, abort: !!abort };
+  tuPill();
+}
+let tuPillEl = null;
+function tuPill() {
+  const R = TURN_RUN, on = !!R && !S.over && !menuOpen();
+  if (!on) { if (tuPillEl) tuPillEl.hidden = true; return; }
+  if (!tuPillEl) { tuPillEl = document.createElement('div'); tuPillEl.className = 'tu-pill'; (document.getElementById('app') || document.body).appendChild(tuPillEl); }
+  const g = TU_GOALS.find(x => x.id === R.g), el = Math.max(0, S.time - R.t0);
+  let v = '';
+  if (R.g === 'blitz') { const r = Math.max(0, 180 - el); v = Math.floor(r / 60) + ':' + String(Math.floor(r % 60)).padStart(2, '0'); }
+  else if (R.g === 'mio') v = el.toFixed(1) + ' s · ' + Math.min(100, Math.floor(S.score / 1e4)) + ' %';
+  else if (R.g === 'bump') v = ((G.bumpers | 0) - R.b0) + ' ' + QL('Treffer', 'hits');
+  const h = `<b>🏆 ${QL(g.de, g.en)}</b>${v ? `<span>${v}</span>` : ''}`;
+  if (tuPillEl._h !== h) { tuPillEl._h = h; tuPillEl.innerHTML = h; }
+  tuPillEl.classList.toggle('warn', R.g === 'blitz' && el > 160);
+  tuPillEl.hidden = false;
+}
+setInterval(() => {
+  try {
+    const R = TURN_RUN;
+    if (R && !S.over && !S.paused) {
+      const el = S.time - R.t0;
+      if (R.g === 'blitz' && el >= 180) tuStop(QL('ZEIT UM!', "TIME'S UP!"));
+      else if (R.g === 'mio' && S.score >= 1e6 && !R.tm) { R.tm = el; tuStop('1.000.000! ' + el.toFixed(1) + ' s'); }
+    }
+    tuPill();
+  } catch (e) {}
+}, 200);
+// ---- Startmenü-Karte ----
+function tuMyRank() { const t = TU.tab; return t && t.me ? t.me.rk : 0; }
+function tuHome() {
+  const el = document.getElementById('mhTurn'); if (!el) return;
+  const w = tuWeek(), P = tuPlan(w.idx), mine = tuMine(w.wk), n = P.t.filter(t => t in mine).length, win = tuWinPending();
+  const rk = tuMyRank(), cnt = TU.tab ? TU.tab.n | 0 : 0;
+  const h = win ? `<span class="mt-ic">🎁</span><span class="mt-tx"><b>${QL('Turnier gewonnen!', 'Tournament won!')}</b><small>${QL('Zieh deinen exklusiven Preis', 'Draw your exclusive prize')}</small></span><em class="mt-go">${QL('Preis ziehen', 'Claim')}</em>`
+    : `<span class="mt-ic">🏆</span><span class="mt-tx"><b>${QL('Turnier', 'Tournament')}: ${QL(P.g.de, P.g.en)}</b><small>${n}/3 ${QL('gespielt', 'played')}${rk ? ' · ' + QL('Platz', 'Rank') + ' ' + rk + (cnt ? '/' + cnt : '') : cnt ? ' · ' + cnt + ' ' + QL('Teilnehmer', 'players') : ''} · ${QL('noch', 'ends in')} ${tuLeft(w.left)}</small></span><em class="mt-go">${n < 3 ? QL('Spielen', 'Play') : QL('Tabelle', 'Standings')}</em>`;
+  el.classList.toggle('win', !!win); el.classList.toggle('done', !win && n >= 3);
+  if (el._h !== h) { el._h = h; el.innerHTML = h; }
+}
+setInterval(() => { try { if (menuOpen()) { tuHome(); tuLoad(false); tuLoadHist(false); if (tuSt().q && tuSt().q.length) tuFlush(); } } catch (e) {} }, 1500);
+// ---- Fenster ----
+function tuShow(view) { TU.view = view || TU.view || 'tab'; const d = lootDlg(); d.hidden = false; ltBusy = false; lootBarUpd(); d.querySelector('.ldc').classList.remove('dly'); d.querySelector('.ldc').classList.add('tuw'); $('ldTitle').textContent = QL('Wochenturnier', 'Weekly Tournament'); tuRender(); tuLoad(true); tuLoadHist(true); }
+function tuRow(h, i, g, P, me) {
+  const tv = h.t || {}, isMe = h.id === me;
+  return `<li class="${isMe ? 'me' : ''}${i < 3 ? ' top' + (i + 1) : ''}"><span class="pos">${h.rk || i + 1}</span>${typeof rankAv === 'function' ? rankAv(h, me) : ''}<span class="who"><b${typeof rankNm === 'function' ? rankNm(h, me) : ''}>${esc(h.n || '???')}</b><small>${P.t.map(t => `<i>${esc(tuTN(t))}: ${tv[t] != null ? tuFmt(g.id, tv[t]) : '–'}</i>`).join('')}</small></span><span class="pts">${tuFmt(g.id, h.tot)}</span></li>`;
+}
+function tuRender() {
+  const B = $('ldBody'); if (!B) return;
+  const w = tuWeek(), P = tuPlan(w.idx), g = P.g, mine = tuMine(w.wk), me = tuId();
+  if (TU.view === 'claim') return tuClaimView(B);
+  let h = `<div class="tu"><div class="tu-goal"><span class="tu-gi">${g.ic}</span><div class="tu-gt"><small>${QL('Ziel dieser Woche', "This week's goal")}</small><b>${QL(g.de, g.en)}</b><p>${QL(g.t[0], g.t[1])}</p></div><div class="tu-end"><small>${QL('Endet in', 'Ends in')}</small><b>${tuLeft(w.left)}</b></div></div>`;
+  h += `<div class="tu-tbls">${P.t.map(t => { const pl = t in mine, v = mine[t]; return `<div class="tu-t tc-${t}"><span class="tu-tn">${esc(tuTN(t))}</span>${pl ? `<span class="tu-tv">${v == null ? QL('läuft …', 'in progress …') : tuFmt(g.id, v)}</span><em>✓ ${QL('gespielt', 'played')}</em>` : `<span class="tu-tv">${QL('1 Spiel', '1 game')}</span><button type="button" class="lbtn pri" data-tu="${t}">${QL('Spielen', 'Play')}</button>`}</div>`; }).join('')}</div>`;
+  if (TU.last && TU.last.g === g.id) h += `<p class="tu-last">${QL('Dein Ergebnis auf ', 'Your result on ')}<b>${esc(tuTN(TU.last.tbl))}</b>: <b>${tuFmt(g.id, TU.last.v)}</b>${TU.last.abort ? QL(' (abgebrochen)', ' (aborted)') : ''}</p>`;
+  h += `<div class="tu-tabs" role="tablist"><button type="button" data-tuv="tab" aria-pressed="${TU.view === 'tab'}">${QL('Tabelle', 'Standings')}</button><button type="button" data-tuv="hof" aria-pressed="${TU.view === 'hof'}">${QL('Ruhmeshalle', 'Hall of Fame')}</button><button type="button" data-tuv="prize" aria-pressed="${TU.view === 'prize'}">${QL('Preise', 'Prizes')}</button></div><div class="tu-body">`;
+  if (TU.off) h += `<p class="lhint">${QL('Das Turnier wird gerade eingerichtet. Schau bald wieder vorbei!', 'The tournament is being set up. Check back soon!')}</p>`;
+  else if (TU.view === 'tab') {
+    const t = TU.tab;
+    if (!t) h += `<p class="lhint small">${QL('Lade Tabelle …', 'Loading standings …')}</p>`;
+    else if (!t.top || !t.top.length) h += `<p class="lhint">${QL('Noch niemand hat diese Woche gespielt. Sei der Erste!', 'Nobody has played this week yet. Be the first!')}</p>`;
+    else {
+      h += `<ol class="rank tu-rank">${t.top.map((r, i) => tuRow(r, i, g, P, me)).join('')}</ol>`;
+      if (t.me && !t.top.some(r => r.id === t.me.id)) h += `<ol class="rank tu-rank tu-meonly">${tuRow(t.me, (t.me.rk | 0) - 1, g, P, me)}</ol>`;
+      h += `<p class="lhint small">${(t.n | 0)} ${QL('Teilnehmer', 'players')}${g.d < 0 ? ' · ' + QL('Nicht gespielte Tische zählen als 15 Minuten.', 'Tables not played count as 15 minutes.') : ''}</p>`;
+    }
+  } else if (TU.view === 'hof') {
+    const H = TU.hist;
+    if (!H) h += `<p class="lhint small">${QL('Lade …', 'Loading …')}</p>`;
+    else if (!H.length) h += `<p class="lhint">${QL('Noch keine Sieger. Der erste Wochensieger steht am Montag fest!', 'No winners yet. The first weekly winner is decided on Monday!')}</p>`;
+    else {
+      const cnt = {}; H.forEach(x => { const c = cnt[x.id] = cnt[x.id] || { id: x.id, n: x.n, w: 0 }; c.w++; });
+      const best = Object.values(cnt).sort((a, b) => b.w - a.w).slice(0, 10);
+      h += `<h4 class="tu-h">${QL('Meiste Turniersiege', 'Most tournament wins')}</h4><ol class="rank tu-rank">${best.map((x, i) => `<li class="${x.id === me ? 'me' : ''}${i < 3 ? ' top' + (i + 1) : ''}"><span class="pos">${i + 1}</span>${typeof rankAv === 'function' ? rankAv(x, me) : ''}<span class="who"><b${typeof rankNm === 'function' ? rankNm(x, me) : ''}>${esc(x.n || '???')}</b></span><span class="pts">${x.w}× 🏆</span></li>`).join('')}</ol>`;
+      h += `<h4 class="tu-h">${QL('Letzte Wochensieger', 'Recent weekly winners')}</h4><ul class="tu-hist">${H.slice(0, 12).map(x => { const gg = tuGoal(x.wk); return `<li class="${x.id === me ? 'me' : ''}"><span class="tu-wk">${QL('KW', 'Wk')} ${+x.wk.slice(6)}</span><span class="tu-hg">${gg.ic} ${QL(gg.de, gg.en)}</span><b>${esc(x.n || '???')}</b><span class="tu-hv">${tuFmt(gg.id, x.tot)}</span></li>`; }).join('')}</ul>`;
+    }
+  } else {
+    const pr = LT_ITEMS.filter(it => it.r === 4);
+    h += `<p class="lhint">${QL('Der Wochensieger darf beim nächsten Besuch <b>einen</b> dieser exklusiven Preise ziehen. Sie gibt es <b>nur</b> für einen Turniersieg, nie in der Blitzkugel.', 'The weekly winner draws <b>one</b> of these exclusive prizes on their next visit. You can <b>only</b> get them by winning a tournament, never from a Lightning Ball.')}</p><div class="lgrid tu-prz">${pr.map(it => `<div class="lci${ltOwn(it.id) ? ' tu-own' : ''}" style="--rc:#ff4f8b">${ltOwn(it.id) ? `<span class="tu-ownb">✓ ${QL('Deins', 'Yours')}</span>` : ''}<span class="lic">${ltIcon(it)}</span><b>${esc(ltName(it))}</b><small>${esc(QL(LT_CAT[it.cat][0], LT_CAT[it.cat][1]))}</small></div>`).join('')}</div>`;
+  }
+  h += `</div></div>`;
+  B.innerHTML = h;
+  B.querySelectorAll('[data-tu]').forEach(b => b.onclick = () => tuPlay(b.dataset.tu));
+  B.querySelectorAll('[data-tuv]').forEach(b => b.onclick = () => { TU.view = b.dataset.tuv; tuRender(); });
+}
+// ---- Preis für den Wochensieger ----
+function tuPrevWk() { return tuWeek(Date.now() - 7 * 864e5).wk; }
+function tuWinPending() {
+  const H = TU.hist, me = tuId(); if (!H || !me) return null;
+  const cl = tuSt().cl || {};
+  return H.find(x => x.id === me && !cl[x.wk] && x.wk >= tuWeek(Date.now() - 28 * 864e5).wk) || null;
+}
+function tuClaimCheck() {
+  const w = tuWinPending(); if (!w || TU.claimShown === w.wk) return;
+  try { if (!menuOpen() || lootOpen() || menuState() === 'pause' || menuState() === 'entry' || !$('mhTurn')) return; } catch (e) { return; }
+  TU.claimShown = w.wk; tuShow('claim');
+}
+function tuClaimView(B) {
+  const w = tuWinPending();
+  if (!w) { TU.view = 'tab'; return tuRender(); }
+  const gg = tuGoal(w.wk);
+  $('ldTitle').textContent = QL('Turniersieg!', 'Tournament win!');
+  B.innerHTML = `<div class="tu tu-claim"><div class="tu-cup">🏆</div><p class="lhint">${QL('Glückwunsch! Du hast das Wochenturnier', 'Congratulations! You won the weekly tournament')} <b>${QL('KW', 'week')} ${+w.wk.slice(6)} · ${QL(gg.de, gg.en)}</b> ${QL('gewonnen.', '.')}<br>${QL('Zieh jetzt deinen exklusiven Preis!', 'Draw your exclusive prize now!')}</p><div class="lacts"><button type="button" class="lbtn pri" id="tuDraw">${QL('Preis ziehen', 'Draw prize')}</button></div></div>`;
+  $('tuDraw').onclick = () => {
+    const s = tuSt(); s.cl = s.cl || {}; if (s.cl[w.wk]) return; s.cl[w.wk] = 1; tuSet(s);
+    const L = lt(), pool = LT_ITEMS.filter(it => it.r === 4), left = pool.filter(it => !L.own[it.id]);
+    if (!left.length) { lootAdd(100); B.innerHTML = `<div class="tu tu-claim"><div class="tu-cup">🏆</div><p class="lhint">${QL('Du hast schon alle Turnier-Preise! Dafür gibt es <b>+100 ⚡</b>.', 'You already own every tournament prize! You get <b>+100 ⚡</b> instead.')}</p><div class="lacts"><button type="button" class="lbtn pri" data-loot="coll">${QL('Zur Sammlung', 'Collection')}</button></div></div>`; tuHome(); return; }
+    const it = left[Math.floor(Math.random() * left.length)];
+    L.own[it.id] = 1; ltSave(); tuHome();
+    lootReel(B, { it, dup: 0, isNew: true }, () => pool[Math.floor(Math.random() * pool.length)]);
+  };
+}
+
 const QUESTS = [
   { txt: () => QL('Triff 10 Bumper', 'Hit 10 bumpers'), have: () => G.bumpers | 0, need: 10, prize: 5000 },
   { txt: () => QL('Erreiche 50.000 Punkte', 'Reach 50,000 points'), have: () => Math.floor(S.score), need: 50000, prize: 10000 },
@@ -6046,6 +6413,7 @@ function overNudge() {
   return '<b>' + esc(a) + '</b><small>' + esc(b) + '</small>' + tt;
 }
 function gameOver() {
+  try { turnOver(false); } catch (e) { console.warn(e); }
   firstDone(); musDrain();   // erst bei Game Over: kurze Stille, nächstes Spiel beginnt beim Intro
   const prevBest = Math.max(LIFE.best || 0, hiscores[0]?.s || 0);
   S.over = true; balls = [mkBall()]; TIMERS = [];
@@ -6788,7 +7156,7 @@ function mhRank(id) {
 }
 function mhRecApply(id) {
   requestAnimationFrame(mhFit);
-  mhCur = id; menuPrefetch(); mhDayApply(); mhMeApply(); try { lootDock(); } catch (e) {} const r = $('mhRec'); if (!r) return;
+  mhCur = id; menuPrefetch(); mhDayApply(); mhMeApply(); try { lootDock(); } catch (e) {} try { tuHome(); } catch (e) {} const r = $('mhRec'); if (!r) return;
   const bp = BATTLE && !BATTLE.running, rk = bp ? null : mhRank(id), best = Math.max(0, ...otherDevice(id).map(x => x.s), rk && rk.best || 0);
   r.hidden = true;
   const t = best ? 'Dein Rekord: ' + fmt(best) : '', k = rk ? (best ? ' · ' : '') + 'Alltime Platz ' + rk.r : '', u = '';   // „Noch X Punkte bis Platz N“ nicht mehr im Start-Knopf
@@ -6923,7 +7291,7 @@ function mhHome() {
     + (bpend ? `<p class="mh-bp">⚔ Battle gegen <b>${esc(BATTLE.oname)}</b> · ${esc(TBL_NAME[BATTLE.tbl])}</p>` : '')
     + `<div id="pickStats">${T4 && !premiumOk ? premiumCard() : ''}</div>`
     + `<button class="mh-start" id="mhStart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span class="mh-stl"><span>${bpend ? 'Battle starten' : 'Spiel starten'}</span><small class="mh-rec" id="mhRec" hidden><span id="mhRecT"></span><span class="mh-rk" id="mhRk"></span><span class="mh-up" id="mhUp"></span></small></span></button>`
-    + `<div class="mh-day" id="mhDay"></div></div>` + (ACC_OK && !VIEW ? `<div class="mh-right"><div class="mh-bt"><div class="mh-bth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4 14h6.5L9.5 22 20 9.5h-6.6z"/></svg><span>Battle · 1 gegen 1</span></div><button class="mh-bq" id="mhQueue">Gegner suchen</button><div class="mh-bs" id="mhBs" role="status" hidden><span class="mh-ring" aria-hidden="true"></span><div class="mh-bst"><b>Suche Gegner …</b><small id="mhBsT">0:00</small></div><button class="mh-bx" id="mhBx" aria-label="Suche abbrechen" title="Suche abbrechen">✕</button></div><p class="mh-bc" id="mhBc" hidden></p></div>`
+    + (ACC_OK && !VIEW ? '' : '<button type="button" class="mh-turn solo" id="mhTurn" data-loot="turn"></button>') + `<div class="mh-day" id="mhDay"></div></div>` + (ACC_OK && !VIEW ? `<div class="mh-right"><button type="button" class="mh-turn" id="mhTurn" data-loot="turn"></button><div class="mh-bt"><div class="mh-bth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4 14h6.5L9.5 22 20 9.5h-6.6z"/></svg><span>Battle · 1 gegen 1</span></div><button class="mh-bq" id="mhQueue">Gegner suchen</button><div class="mh-bs" id="mhBs" role="status" hidden><span class="mh-ring" aria-hidden="true"></span><div class="mh-bst"><b>Suche Gegner …</b><small id="mhBsT">0:00</small></div><button class="mh-bx" id="mhBx" aria-label="Suche abbrechen" title="Suche abbrechen">✕</button></div><p class="mh-bc" id="mhBc" hidden></p></div>`
       + `<button class="mh-inbox" id="mhInbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span class="mh-ibl"><span>Battle-Postfach</span><small class="mh-ibs" id="mhIbs"></small></span><em class="mh-ibn" id="mhIbn" hidden></em></button></div>`
       + `<div class="mh-dlg" id="mhDlg" hidden><div class="mh-dlgc" role="dialog" aria-modal="true"><button class="mh-x" id="mhDlgX" aria-label="Schließen">✕</button><div id="battleBox"></div></div></div>` : '')
     + `</div>`;
@@ -12450,6 +12818,7 @@ const TRS = {
   t8: { spr: 'glow', life: .55, size: 1.7, c: () => [1, .28 + .5 * Math.random(), .03], vy: 2.8, sp: .9, step: .3 },
   t9: { spr: 'glow', life: .35, size: .7, c: () => Math.random() < .5 ? [.75, .95, 1] : [.4, .7, 1], sp: 2.4, tw: 1, step: .5, bolt: 1 },
   t10: { spr: 'glow', life: .85, size: 1.5, c: () => hsl3(trHue), step: .25 },
+  w3: { spr: 'star', life: 1.1, size: 1, c: () => pick3([[1, .85, .3], [1, .31, .55], [.42, .85, 1], [1, 1, 1]]), sp: 3, vy: 2, g: -4, tw: 1, step: .3 },
 };
 // Blitzschlag: zuckende Linie hinter der Kugel
 const BL_N = 18, blPos = new Float32Array(BL_N * 2 * 3), blHist = [];
