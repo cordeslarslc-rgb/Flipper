@@ -5606,7 +5606,7 @@ function rankAv(h, meId) {
 }
 async function avFetch() {
   const ids = [...avQ].slice(0, 60); avQ = new Set(); if (!ids.length) return; ids.forEach(i => AVC[i] = null);
-  try { const m = await rpc('profile_avatars', { p_ids: ids }); if (m && typeof m === 'object') { let ch = false; for (const i of ids) if (m[i]) { AVC[i] = m[i]; ch = true; } if (ch && menuOpen() && menuTab === 'hs') renderHs(); try { const d = LD; if (ch && TU.view === 'tab' && d && !d.hidden && d.querySelector('.tuw')) tuRender(); } catch (e) {} } }
+  try { const m = await rpc('profile_avatars', { p_ids: ids }); if (m && typeof m === 'object') { let ch = false; for (const i of ids) if (m[i]) { AVC[i] = m[i]; ch = true; } if (ch && menuOpen() && menuTab === 'hs') renderHs(); try { const d = LD; if (ch && (TU.view === 'tab' || TU.view === 'hof') && d && !d.hidden && d.querySelector('.tuw')) tuRender(); } catch (e) {} } }
   catch (e) { if (e && e.code === 'NO_SQL') avOff = true; }
 }
 function lootAvTxt(n) { const a = ltEq('av'); return a && a.e ? a.e : esc((n || '?').trim()[0] || '?').toUpperCase(); }
