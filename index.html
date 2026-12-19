@@ -2159,6 +2159,8 @@ ol.rank.tu-tb > li > .th, ol.rank.tu-tb > li > .tv { min-width: 0; }
 @media (max-width: 560px) { ol.rank.tu-tb > li.tu-hd { padding: 0 9px 2px !important; border: 1px solid transparent !important; } ol.rank.tu-tb > li > .who { padding: 2px 0; } }
 .tu-tb .th { box-sizing: border-box; }
 @media (max-width: 560px) { .tu-tb .th { padding: 0 1px 3px; } .tu-tb .th b { font-size: .6rem !important; letter-spacing: -.01em; } }
+.phead .pnums { grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr) minmax(0, .9fr) minmax(0, 1fr) !important; }
+.phead .pnums b { text-overflow: clip; }
 </style>
 </head>
 <body>
@@ -6251,6 +6253,10 @@ function tuRow(h, i, g, P, me, best) {
 function tuHead(P) { return `<li class="tu-hd"><span class="pos">#</span><span class="who">${QL('Spieler', 'Player')}</span>${P.t.map(t => `<span class="th" style="${tuImg(t)}"><b>${esc(tuTN(t))}</b></span>`).join('')}<span class="pts">${QL('Gesamt', 'Total')}</span></li>`; }
 function tuBest(rows, g, P) { const b = {}; P.t.forEach(t => { const v = rows.map(r => (r.t || {})[t]).filter(x => x != null); if (v.length) b[t] = g.d < 0 ? Math.min(...v) : Math.max(...v); }); return b; }
 function tuImg(t) { try { const u = mhImg() + 'mini-' + t + '.webp', src = typeof mhU === 'function' ? mhU(u) : u; return `background-image:linear-gradient(180deg,rgba(8,10,28,.35),rgba(8,10,28,.55) 45%,rgba(8,10,28,.88)),url(${src})`; } catch (e) { return ''; } }
+function pnFit() {   // Profilkopf: lange Zahlen werden kleiner statt abgeschnitten
+  document.querySelectorAll('.phead .pnums b').forEach(b => { b.style.removeProperty('font-size'); const cw = b.clientWidth, sw = b.scrollWidth; if (!cw || sw <= cw + 1) return; const fs = parseFloat(getComputedStyle(b).fontSize) || 14; b.style.setProperty('font-size', Math.max(9, Math.floor(fs * cw / sw * .97 * 10) / 10) + 'px', 'important'); });
+}
+try { new MutationObserver(() => { if (typeof menuOpen === 'function' && !menuOpen()) return; if (document.querySelector('.phead .pnums b:not([data-f])')) { document.querySelectorAll('.phead .pnums b').forEach(b => b.dataset.f = 1); pnFit(); } }).observe(document.body || document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 function tuFitNames(B) {   // breite Schriftzüge (Pixel, Glitch …) werden kleiner statt abgeschnitten
   B.querySelectorAll('.tu-tb .who b').forEach(b => {
     b.style.removeProperty('font-size'); const cw = b.clientWidth, sw = b.scrollWidth; if (!cw || sw <= cw + 1) return;
