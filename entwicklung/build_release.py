@@ -29,6 +29,8 @@ body { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 title='<title>Kugelblitz – 3D-Flipper</title>\n'
 assert s.startswith(title)
 head=open('../index.html').read().split('<style>')[0]
+import re
+head=re.sub(r'<script>window\.__ERR = \[\];.*?</script>\n?', '', head, flags=re.S)   # Fehler-Mitschreiber kommt aus der Quelle, nicht doppelt übernehmen
 s=s[len(title):]
 sty=s.index('</style>')+len('</style>\n')
 s=head+s[:sty]+'</head>\n<body>\n'+s[sty:]+'</body>\n</html>\n'
