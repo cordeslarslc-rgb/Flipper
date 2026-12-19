@@ -1573,7 +1573,7 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
 .lcprog { position: relative; height: 22px; margin: 2px 0 12px; border-radius: 999px; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.1); overflow: hidden; }
 .lcprog i { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: linear-gradient(90deg, #f0a41a, #ffd84d 70%, #fff3b0); box-shadow: 0 0 12px rgba(255,200,60,.6); }
 .lcprog span { position: relative; display: block; line-height: 20px; font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.8); }
-.ldc .lctabs { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+.ldc .lctabs { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
 .ldc .lctabs button { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; padding: 6px 4px 7px; border-radius: 12px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.04); color: #b8c4e6; font: inherit; cursor: pointer; transition: background .15s, border-color .15s, transform .15s; }
 .ldc .lctabs button:hover { background: rgba(255,255,255,.08); transform: translateY(-1px); }
 .ldc .lctabs button[aria-pressed="true"] { background: linear-gradient(180deg, rgba(255,216,77,.2), rgba(255,216,77,.05)); border-color: rgba(255,216,77,.75); color: #fff; box-shadow: 0 0 14px rgba(255,200,60,.22); }
@@ -1613,7 +1613,7 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
 .lci-lk svg { width: 12px; height: 12px; }
 .lbtn .lorb-s { width: 16px; height: 16px; margin-right: 7px; vertical-align: -3px; }
 @media (max-width: 560px) {
-  .ldc .lctabs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+  .ldc .lctabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
   .ldc .lctabs button { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 4px; padding: 6px 6px 7px; text-align: left; }
   .ldc .lctabs .ltic { grid-row: 1 / 3; width: 26px; }
   .ldc .lctabs b { font-size: .6rem; letter-spacing: 0; } .ldc .lctabs small { font-size: .62rem; }
@@ -1827,6 +1827,29 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
 .lav.emo { font-size: 0 !important; }
 .lav > svg.avs.zap { animation: avZap 2.4s ease-in-out infinite; }
 @keyframes avZap { 0%,100% { filter: drop-shadow(0 0 2.5px #6ad0ff); } 45% { filter: drop-shadow(0 0 2.5px #6ad0ff); } 50% { filter: drop-shadow(0 0 6px #bfe8ff) brightness(1.35); } 55% { filter: drop-shadow(0 0 3px #6ad0ff); } 60% { filter: drop-shadow(0 0 7px #fff) brightness(1.5); } }
+
+/* Schriftfarbe: überschreibt die Farbe des Schriftzugs */
+b.nc-c1, .li-nm b.nc-c1 { background: none !important; color: #7fe0ff !important; -webkit-text-fill-color: #7fe0ff !important; }
+b.nc-c2, .li-nm b.nc-c2 { background: none !important; color: #7dff4a !important; -webkit-text-fill-color: #7dff4a !important; }
+b.nc-c3, .li-nm b.nc-c3 { background: none !important; color: #ff3b5c !important; -webkit-text-fill-color: #ff3b5c !important; }
+b.nc-c4, .li-nm b.nc-c4 { background: none !important; color: #ffe14a !important; -webkit-text-fill-color: #ffe14a !important; }
+b.nc-c5, .li-nm b.nc-c5 { background: none !important; color: #ff5fd8 !important; -webkit-text-fill-color: #ff5fd8 !important; }
+b.nc-c6, .li-nm b.nc-c6 { background: none !important; color: #b77bff !important; -webkit-text-fill-color: #b77bff !important; }
+b.nc-c7, .li-nm b.nc-c7 { background: linear-gradient(90deg,#ffe14a,#ff8a1a 50%,#ff2a2a) !important; background-size: 200% 100% !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
+b.nc-c8, .li-nm b.nc-c8 { background: linear-gradient(90deg,#ffcf5a,#ff6a7a 50%,#9a4aff) !important; background-size: 200% 100% !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
+b.nc-c9, .li-nm b.nc-c9 { background: linear-gradient(90deg,#5affc8,#3ac0ff 45%,#9a6aff 80%,#5affc8) !important; background-size: 200% 100% !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
+b.nc-c10, .li-nm b.nc-c10 { background: linear-gradient(90deg,#ff4a4a,#ffb02a,#ffe94a,#5aff7a,#3ad0ff,#7a6aff,#ff5ad8,#ff4a4a) !important; background-size: 200% 100% !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
+b.nc-c5, b.nc-c6 { filter: drop-shadow(0 0 5px var(--ncg)); }
+b.nc-c9, b.nc-c10 { animation: ncFlow 4s linear infinite !important; }
+@keyframes ncFlow { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { b.ncf { animation: none !important; } }
+
+b.nc-c1{--ncg:#7fe0ff} b.nc-c2{--ncg:#7dff4a} b.nc-c3{--ncg:#ff3b5c} b.nc-c4{--ncg:#ffe14a} b.nc-c5{--ncg:#ff5fd8} b.nc-c6{--ncg:#b77bff} b.nc-c7{--ncg:#ff7a1a} b.nc-c8{--ncg:#ff6a7a} b.nc-c9{--ncg:#3ac0ff} b.nc-c10{--ncg:#ffb02a}
+b.nc-c7, b.nc-c8, b.nc-c9, b.nc-c10 { text-shadow: none !important; filter: drop-shadow(0 0 4px var(--ncg)) !important; }
+b.nm-n6.nc-c1, b.nm-n6.nc-c2, b.nm-n6.nc-c3, b.nm-n6.nc-c4, b.nm-n6.nc-c5, b.nm-n6.nc-c6 { text-shadow: 0 0 4px var(--ncg), 0 0 10px var(--ncg) !important; }
+b.nm-n2.nc-c1, b.nm-n2.nc-c2, b.nm-n2.nc-c3, b.nm-n2.nc-c4, b.nm-n2.nc-c5, b.nm-n2.nc-c6, b.nm-n5.nc-c1, b.nm-n5.nc-c2, b.nm-n5.nc-c3, b.nm-n5.nc-c4, b.nm-n5.nc-c5, b.nm-n5.nc-c6 { text-shadow: 2px 2px 0 rgba(0,0,0,.55), 0 0 8px var(--ncg) !important; }
+.ldc .lctabs .ltic { overflow: hidden; }
+@media (max-width: 560px) { .ldc .lctabs .ltic .li-nm { font-size: .72rem; } }
 </style>
 <script>
 // Neuer Aufruf der Seite (kein Neuladen durch Tischwechsel/Live/Battle): zufälliger Tisch und sofort spielen, ohne Menü
@@ -5031,8 +5054,8 @@ const LT_R = [
   { de: 'Episch', en: 'Epic', c: '#c06bff', w: 10, dup: 10 },
   { de: 'Legendär', en: 'Legendary', c: '#ffc83d', w: 3, dup: 25 },
 ];
-const LT_CAT = { ball: ['Kugel', 'Ball'], flip: ['Flipper-Farbe', 'Flipper color'], sl: ['Schleudern', 'Slingshots'], trail: ['Kugel-Spur', 'Ball trail'], snd: ['Flipper-Klang', 'Flipper sound'], av: ['Profilbild', 'Avatar'], fr: ['Profil-Rahmen', 'Avatar frame'], nm: ['Schriftzug', 'Name style'], bon: ['Bonus', 'Bonus'] };
-const LT_ORDER = ['ball', 'flip', 'sl', 'trail', 'snd', 'av', 'fr', 'nm'];
+const LT_CAT = { ball: ['Kugel', 'Ball'], flip: ['Flipper-Farbe', 'Flipper color'], sl: ['Schleudern', 'Slingshots'], trail: ['Kugel-Spur', 'Ball trail'], snd: ['Flipper-Klang', 'Flipper sound'], av: ['Profilbild', 'Avatar'], fr: ['Profil-Rahmen', 'Avatar frame'], nm: ['Schriftzug', 'Name style'], nc: ['Schriftfarbe', 'Name color'], bon: ['Bonus', 'Bonus'] };
+const LT_ORDER = ['ball', 'flip', 'sl', 'trail', 'snd', 'av', 'fr', 'nm', 'nc'];
 const ltBg = (a, b, c) => `radial-gradient(circle at 35% 30%,${a},${b} 40%,${c})`;
 // Profilbilder: eigene Neon-Motive aus der Flipper-Welt (SVG statt Emoji)
 const AVS = (b, g, c = '') => `<svg class="avs${c}" viewBox="0 0 48 48" aria-hidden="true" style="filter:drop-shadow(0 0 2.5px ${g})">${b}</svg>`;
@@ -5143,6 +5166,17 @@ const LT_ITEMS = [
   { id: 'n8', cat: 'nm', de: 'Glitch', en: 'Glitch', r: 2 },
   { id: 'n9', cat: 'nm', de: 'Königsgold', en: 'Royal Gold', r: 2 },
   { id: 'n10', cat: 'nm', de: 'Blitzschrift', en: 'Lightning Script', r: 3 },
+  { id: 'c0', cat: 'nc', de: 'Standard', en: 'Standard', r: -1 },
+  { id: 'c1', cat: 'nc', de: 'Eisblau', en: 'Ice Blue', r: 0 },
+  { id: 'c2', cat: 'nc', de: 'Giftgrün', en: 'Toxic Green', r: 0 },
+  { id: 'c3', cat: 'nc', de: 'Kirschrot', en: 'Cherry Red', r: 0 },
+  { id: 'c4', cat: 'nc', de: 'Sonnengelb', en: 'Sun Yellow', r: 0 },
+  { id: 'c5', cat: 'nc', de: 'Neonpink', en: 'Neon Pink', r: 1 },
+  { id: 'c6', cat: 'nc', de: 'Lila Glut', en: 'Violet Glow', r: 1 },
+  { id: 'c7', cat: 'nc', de: 'Feuerverlauf', en: 'Fire Fade', r: 1 },
+  { id: 'c8', cat: 'nc', de: 'Sonnenuntergang', en: 'Sunset', r: 2 },
+  { id: 'c9', cat: 'nc', de: 'Polarlicht', en: 'Aurora', r: 2 },
+  { id: 'c10', cat: 'nc', de: 'Regenbogen', en: 'Rainbow', r: 3 },
   { id: 'r0', cat: 'fr', de: 'Kein Rahmen', en: 'No frame', r: -1 },
   { id: 'r1', cat: 'fr', de: 'Seil', en: 'Rope', r: 0 },
   { id: 'r2', cat: 'fr', de: 'Stahlnieten', en: 'Steel Rivets', r: 0 },
@@ -5215,7 +5249,8 @@ function ltAvOf(eq, n, cls = 'av') {
 const AVC = {}; let avQ = new Set(), avT = 0, avOff = false;
 // Schriftzug: Klasse für den Namen (eq = {nm} eines Spielers)
 function ltNmCls(id) { const it = id && LT_BY[id]; return it && it.cat === 'nm' && it.r >= 0 ? 'nmf nm-' + it.id : ''; }
-function ltNmAttr(eq, txt) { const id = eq && eq.nm; if (!id || (eq === lt().eq && !ltOwn(id))) return ''; const c = ltNmCls(id); return c ? ` class="${c}" data-t="${esc(txt || '')}"` : ''; }
+function ltNcCls(id) { const it = id && LT_BY[id]; return it && it.cat === 'nc' && it.r >= 0 ? 'ncf nc-' + it.id : ''; }
+function ltNmAttr(eq, txt) { if (!eq) return ''; const me = eq === lt().eq, ok = id => id && (!me || ltOwn(id)) ? id : ''; const c = [ltNmCls(ok(eq.nm)), ltNcCls(ok(eq.nc))].filter(Boolean).join(' '); return c ? ` class="${c}${ltNmCls(ok(eq.nm)) ? '' : ' nmf'}" data-t="${esc(txt || '')}"` : ''; }
 function rankNm(h, meId) { return ((meId && h.id === meId) || h.fresh) ? ltNmAttr(lt().eq, h.n) : ltNmAttr(AVC[h.id || ''] || null, h.n); }
 function rankAv(h, meId) {
   if ((meId && h.id === meId) || h.fresh) return `<span class="rav">${ltAvOf(lt().eq, h.n)}</span>`;
@@ -5357,6 +5392,7 @@ function ltIcon(it, big) {
   if (c === 'snd') return `<i class="li-snd">${it.r < 0 ? '🔈' : it.r >= 2 ? '🔊' : '🔉'}</i>`;
   if (c === 'av') return `<i class="lav" style="background:${it.css}">${it.e || esc(((ACC_OK && ACC.name) || playerTag || '?').trim()[0] || '?').toUpperCase()}</i>`;
   if (c === 'nm') return `<i class="li-nm"><b class="${ltNmCls(it.id)}" data-t="Aa">Aa</b></i>`;
+  if (c === 'nc') { const f = lt().eq.nm && ltOwn(lt().eq.nm) ? ltNmCls(lt().eq.nm) : ''; return `<i class="li-nm"><b class="${f} ${ltNcCls(it.id)}" data-t="Aa">Aa</b></i>`; }
   if (c === 'fr') return `<i class="lav fr-${it.id}" style="background:linear-gradient(135deg,#2b3a7a,#101a40)">🙂</i>`;
   if (it.coins) return `<i class="li-coin">⚡<em>+${it.coins}</em></i>`;
   if (it.eb) return `<i class="li-coin">🎱<em>+1</em></i>`;
@@ -5455,7 +5491,7 @@ function lootWin(B, res) {
 }
 function lootEquip(it) {
   const L = lt(); L.eq[it.cat] = it.id; ltSave();
-  if (it.cat === 'ball') ballSkin(); else if (it.cat === 'flip') flipSkin(); else if (it.cat === 'sl') slSkin(); else if (it.cat === 'trail') trSkin(); else if (it.cat === 'snd') SFX.flip(); else if (it.cat === 'av' || it.cat === 'fr' || it.cat === 'nm') mhMeRe();
+  if (it.cat === 'ball') ballSkin(); else if (it.cat === 'flip') flipSkin(); else if (it.cat === 'sl') slSkin(); else if (it.cat === 'trail') trSkin(); else if (it.cat === 'snd') SFX.flip(); else if (it.cat === 'av' || it.cat === 'fr' || it.cat === 'nm' || it.cat === 'nc') mhMeRe();
 }
 // Sammlung
 function lootColl(B) {
@@ -5473,7 +5509,7 @@ function lootColl(B) {
   h += `</div><div class="lacts"><button type="button" class="lbtn pri" data-go="box"><span class="lorb-s"></span>${QL('Blitzkugel öffnen', 'Open a Lightning Ball')} · ${(L.box | 0) > 0 ? QL('gratis', 'free') : LT_COST + ' ⚡'}</button><button type="button" class="lbtn" data-go="close">${QL('Fertig', 'Done')}</button></div>`;
   B.innerHTML = h;
   B.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { ltColCat = b.dataset.cat; lootColl(B); });
-  B.querySelectorAll('[data-eq]').forEach(b => { const go = () => { const it = LT_BY[b.dataset.eq]; if (it.cat === 'snd' && LT_SND[it.id]) { try { LT_SND[it.id](); } catch (e) {} } else if (it.cat === 'snd') flip0.call(SFX); L.eq[it.cat] = it.id; ltSave(); if (it.cat === 'ball') ballSkin(); else if (it.cat === 'sl') slSkin(); else if (it.cat === 'trail') trSkin(); else if (it.cat === 'flip') flipSkin(); else if (it.cat === 'av' || it.cat === 'fr' || it.cat === 'nm') mhMeRe(); lootColl(B); }; b.onclick = go; b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; });
+  B.querySelectorAll('[data-eq]').forEach(b => { const go = () => { const it = LT_BY[b.dataset.eq]; if (it.cat === 'snd' && LT_SND[it.id]) { try { LT_SND[it.id](); } catch (e) {} } else if (it.cat === 'snd') flip0.call(SFX); L.eq[it.cat] = it.id; ltSave(); if (it.cat === 'ball') ballSkin(); else if (it.cat === 'sl') slSkin(); else if (it.cat === 'trail') trSkin(); else if (it.cat === 'flip') flipSkin(); else if (it.cat === 'av' || it.cat === 'fr' || it.cat === 'nm' || it.cat === 'nc') mhMeRe(); lootColl(B); }; b.onclick = go; b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; });
   ltWireGo(B);
 }
 
