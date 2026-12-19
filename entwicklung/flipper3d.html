@@ -1985,6 +1985,12 @@ b.nm-n6.nc-w6, .rank .who b.nm-n6.nc-w6 { text-shadow: none !important; }
 @media (prefers-reduced-motion: reduce) { .mh-turn, .mh-turn::after, .mh-turn .mt-ic, .mh-turn .mt-go, .mh-turn .mt-k i { animation: none !important; } }
 .mh-turn { gap: 10px; } .mh-turn .mt-tx small { font-size: .8rem; letter-spacing: 0; } .mh-turn .mt-go { padding: 8px 12px; }
 @media (max-width: 560px) { .mh-turn .mt-tx small { font-size: .78rem; } .mh-turn .mt-go { padding: 7px 10px; } }
+
+/* Turnierpreis Schriftzug „Champion“ */
+.nm-w9 { font-family: 'LtRoyal', serif !important; font-weight: 900 !important; letter-spacing: .04em; background: linear-gradient(100deg, #ff4f8b 0%, #ffe27a 22%, #fff6cf 34%, #ffb02a 50%, #ff4f8b 68%, #ffe27a 86%, #ff4f8b 100%); background-size: 240% 100%; -webkit-background-clip: text; background-clip: text; color: transparent !important; -webkit-text-fill-color: transparent; text-shadow: none !important; filter: drop-shadow(0 2px 0 rgba(70,0,30,.75)) drop-shadow(0 0 7px rgba(255,79,139,.45)); animation: nmShine 3s linear infinite; }
+b.nm-w9.ncf { filter: drop-shadow(0 2px 0 rgba(0,0,0,.5)) !important; }
+.ldc .lctabs b { letter-spacing: .01em; }
+@media (min-width: 561px) { .ldc .lctabs b { font-size: .64rem; } .ldc .lctabs button { padding-left: 2px; padding-right: 2px; } }
 </style>
 <script>
 // Neuer Aufruf der Seite (kein Neuladen durch Tischwechsel/Live/Battle): zufälliger Tisch und sofort spielen, ohne Menü
@@ -5194,6 +5200,7 @@ const LT_R = [
   { de: 'Turnier', en: 'Tournament', c: '#ff4f8b', w: 0, dup: 50 },
 ];
 const LT_CAT = { ball: ['Kugel', 'Ball'], flip: ['Flipper-Farbe', 'Flipper color'], sl: ['Schleudern', 'Slingshots'], trail: ['Kugel-Spur', 'Ball trail'], snd: ['Flipper-Klang', 'Flipper sound'], av: ['Profilbild', 'Avatar'], fr: ['Profil-Rahmen', 'Avatar frame'], nm: ['Schriftzug', 'Name style'], nc: ['Schriftfarbe', 'Name color'], bon: ['Bonus', 'Bonus'] };
+const LT_TAB = { ball: ['Kugel', 'Ball'], flip: ['Flipper', 'Flipper'], sl: ['Schleuder', 'Sling'], trail: ['Spur', 'Trail'], snd: ['Klang', 'Sound'], av: ['Bild', 'Avatar'], fr: ['Rahmen', 'Frame'], nm: ['Schrift', 'Font'], nc: ['Farbe', 'Color'] };
 const LT_ORDER = ['ball', 'flip', 'sl', 'trail', 'snd', 'av', 'fr', 'nm', 'nc'];
 const ltBg = (a, b, c) => `radial-gradient(circle at 35% 30%,${a},${b} 40%,${c})`;
 // Profilbilder: eigene Neon-Motive aus der Flipper-Welt (SVG statt Emoji)
@@ -5254,6 +5261,7 @@ const LT_ITEMS = [
   { id: 'g7', cat: 'sl', de: 'Flammen', en: 'Flames', r: 1, col: 0xffffff, ro: .3, tex: 'flames', em: 0xffffff, emI: .45, emT: 1, scroll: .12 },
   { id: 'g8', cat: 'sl', de: 'Lava', en: 'Lava', r: 2, col: 0xffffff, ro: .7, tex: 'lavaF', em: 0xffffff, emI: 1, emT: 1, scroll: .05, pulse: 1 },
   { id: 'g9', cat: 'sl', de: 'Galaxie', en: 'Galaxy', r: 2, col: 0xffffff, met: .3, ro: .3, tex: 'galaxy', em: 0xffffff, emI: .9, emT: 1, scroll: .02 },
+  { id: 'w7', cat: 'sl', de: 'Champion', en: 'Champion', r: 4, col: 0xffffff, met: .5, ro: .25, tex: 'champF', em: 0xffffff, emI: .5, emT: 1, scroll: .08 },
   { id: 'g10', cat: 'sl', de: 'Blitzfeld', en: 'Lightning Field', r: 3, col: 0xffffff, ro: .2, tex: 'bolt', em: 0xffffff, emI: 1.3, emT: 1, scroll: .3, pulse: 2 },
   // Kugel-Spuren
   { id: 't0', cat: 'trail', de: 'Keine', en: 'None', r: -1, css: 'transparent' },
@@ -5279,6 +5287,7 @@ const LT_ITEMS = [
   { id: 's7', cat: 'snd', de: 'Glocke', en: 'Bell', r: 1 },
   { id: 's8', cat: 'snd', de: 'Blitz', en: 'Zap', r: 2 },
   { id: 's9', cat: 'snd', de: 'Münze', en: 'Coin', r: 2 },
+  { id: 'w8', cat: 'snd', de: 'Siegerfanfare', en: 'Victory Fanfare', r: 4 },
   { id: 's10', cat: 'snd', de: 'Donner', en: 'Thunder', r: 3 },
   // Profilbilder (die ersten fünf hat jeder)
   { id: 'a0', cat: 'av', de: 'Anfangsbuchstabe', en: 'Initial', r: -1, e: '', css: 'radial-gradient(circle at 35% 30%,#fff2b0,#ffd84d 55%,#e6a316)' },
@@ -5310,6 +5319,7 @@ const LT_ITEMS = [
   { id: 'n8', cat: 'nm', de: 'Glitch', en: 'Glitch', r: 2 },
   { id: 'n9', cat: 'nm', de: 'Königsgold', en: 'Royal Gold', r: 2 },
   { id: 'n10', cat: 'nm', de: 'Blitzschrift', en: 'Lightning Script', r: 3 },
+  { id: 'w9', cat: 'nm', de: 'Champion', en: 'Champion', r: 4 },
   { id: 'c0', cat: 'nc', de: 'Standard', en: 'Standard', r: -1 },
   { id: 'c1', cat: 'nc', de: 'Eisblau', en: 'Ice Blue', r: 0 },
   { id: 'c2', cat: 'nc', de: 'Giftgrün', en: 'Toxic Green', r: 0 },
@@ -5650,7 +5660,7 @@ function lootColl(B) {
   const L = lt(), have = ltHave();
   const lockSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 10V7a5 5 0 0 1 10 0v3h1.2c.9 0 1.6.7 1.6 1.6v8.2c0 .9-.7 1.6-1.6 1.6H5.8c-.9 0-1.6-.7-1.6-1.6v-8.2c0-.9.7-1.6 1.6-1.6zm2.4 0h5.2V7a2.6 2.6 0 0 0-5.2 0z"/></svg>';
   let h = `<div class="lcprog"><i style="width:${(have / ltColl().length * 100).toFixed(1)}%"></i><span>${have} / ${ltColl().length} ${QL('gesammelt', 'collected')}</span></div>`;
-  h += '<div class="lctabs">' + LT_ORDER.map(c => { const n = ltColl().filter(it => it.cat === c && L.own[it.id]).length, e = ltEq(c) || LT_ITEMS.find(it => it.cat === c); return `<button type="button" data-cat="${c}" aria-pressed="${c === ltColCat}"><span class="ltic">${ltIcon(e)}</span><b>${QL(LT_CAT[c][0], LT_CAT[c][1])}</b><small>${n}/10</small><em style="width:${n * 10}%"></em></button>`; }).join('') + '</div>';
+  h += '<div class="lctabs">' + LT_ORDER.map(c => { const all = ltColl().filter(it => it.cat === c), n = all.filter(it => L.own[it.id]).length, e = ltEq(c) || LT_ITEMS.find(it => it.cat === c), ic = c === 'nc' && e.r < 0 ? '<i class="li-nm"><b class="nc-c10 ncf" data-t="Aa">Aa</b></i>' : ltIcon(e); return `<button type="button" data-cat="${c}" aria-pressed="${c === ltColCat}" title="${esc(QL(LT_CAT[c][0], LT_CAT[c][1]))}"><span class="ltic">${ic}</span><b>${QL(LT_TAB[c][0], LT_TAB[c][1])}</b><small>${n}/${all.length}</small><em style="width:${(n / Math.max(1, all.length) * 100).toFixed(1)}%"></em></button>`; }).join('') + '</div>';
   const list = LT_ITEMS.filter(it => it.cat === ltColCat), curIt = ltEq(ltColCat) || list[0], cur = curIt.id, cR = LT_R[Math.max(0, curIt.r)];
   h += `<div class="lcur" style="--rc:${curIt.r < 0 ? '#8a9ab8' : cR.c}"><span class="lcur-ic">${ltIcon(curIt)}</span><span class="lcur-t"><small>${QL('Ausgerüstet', 'Equipped')}</small><b>${esc(ltName(curIt))}</b><em>${curIt.r < 0 ? QL('Standard', 'Default') : QL(cR.de, cR.en)}</em></span><span class="lcur-h">${ltColCat === 'snd' ? QL('Tippe auf einen Klang zum Anhören und Ausrüsten.', 'Tap a sound to hear and equip it.') : QL('Tippe auf ein Teil zum Ausrüsten. Was sich hinter den ? versteckt, findest du nur in der Blitzkugel.', 'Tap an item to equip it. What hides behind the ? can only be found in Lightning Balls.')}</span></div><div class="lgrid">`;
   list.forEach(it => {
@@ -12490,6 +12500,7 @@ const LT_SND = {
   s7: () => { fxS('bell', .22, 1.4); tone(1568, .18, 'triangle', .03); },
   s8: () => { ltSweep(2400, 600, .09, 'sawtooth', .03); noise(.08, 6000, 1.5, .25); thump(180, 60, .06, .3); },
   s9: () => { tone(988, .06, 'square', .035); setTimeout(() => tone(1319, .12, 'square', .03), 60); },
+  w8: () => { tone(784, .05, 'sawtooth', .03); thump(200, 80, .05, .25); setTimeout(() => { tone(1047, .1, 'sawtooth', .028); tone(1568, .08, 'triangle', .02); }, 55); },
   s10: () => { thump(95, 30, .35, .75); noise(.45, 380, .5, .35); setTimeout(() => noise(.07, 4200, 2, .2), 40); },
 };
 const flip0 = SFX.flip;
