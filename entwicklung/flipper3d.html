@@ -2159,6 +2159,24 @@ ol.rank.tu-tb > li .who .rav { overflow: visible; margin: 5px 3px 5px 5px; }
   .menu.m-home .mh-start { margin-top: 10px !important; }
   .menu.m-home .mh-bth { margin-bottom: 6px !important; }
 }
+/* Handy quer: rechte Spalte kompakt, damit nichts unter der Tischauswahl liegt und der Turniername lesbar bleibt */
+@media (orientation: landscape) and (max-height: 500px) {
+  .menu.m-home .mh-right { gap: 6px !important; }
+  .menu.m-home .mh-turn { padding: 6px 8px !important; min-height: 0 !important; gap: 6px !important; }
+  .menu.m-home .mh-turn .mt-ic { display: none !important; }
+  .menu.m-home .mh-turn .mt-tx b { font-size: .9rem !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .menu.m-home .mh-turn .mt-tx small { font-size: .62rem !important; }
+  .menu.m-home .mh-turn .mt-k { font-size: .55rem !important; }
+  .menu.m-home .mh-turn .mt-go { padding: 5px 9px !important; font-size: .72rem !important; flex: none; }
+  .menu.m-home .mh-bt { padding: 7px 10px !important; min-height: 0 !important; }
+  .menu.m-home .mh-bth { margin-bottom: 5px !important; }
+  .menu.m-home .mh-bt .mh-bq { min-height: 0 !important; height: 34px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+  .menu.m-home .mh-inbox { min-height: 0 !important; height: 38px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+}
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 760px) {
+  .lbar.mh-loot .lb-coll small { display: none !important; }
+  .lbar.mh-loot { gap: 2px !important; }
+}
 </style>
 <script>
 // Konto-Wechsel: vor allem anderen die lokalen Stände des alten Kontos beiseitelegen und die des neuen holen
