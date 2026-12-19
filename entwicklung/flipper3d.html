@@ -2058,6 +2058,16 @@ ol.rank.tu-tb > li.tu-hd { box-shadow: none; padding: 0 8px 2px; background: non
 /* Turnier-Karte: alle 3 Spiele gemacht */
 .mh-turn .mt-ic.mt-ok { background: radial-gradient(circle at 35% 30%, #b8ffcf, #36d27a 55%, #128a48); color: #fff; font: 400 1.5rem/1 "Lilita One", var(--display); text-shadow: 0 1px 2px rgba(0,60,20,.6); box-shadow: 0 0 16px rgba(60,220,120,.45); animation: none !important; }
 .mh-turn.done .mt-tx small { color: #8ff0b4; }
+
+/* Turnier-Haken wie bei der Tagesaufgabe: schwarz auf grün */
+.mh-turn .mt-ic.mt-ok { color: #06210f !important; text-shadow: none !important; }
+/* Neue Sammlungs-Items (je Kategorie 12 + Standard) */
+.fr-r11 { position: relative; overflow: visible !important; }
+.fr-r11::before { content: ""; position: absolute; pointer-events: none; z-index: 1; inset: -10%; border-radius: 50%; background: conic-gradient(#3affb0, #5ac8ff, #b06aff, #3affb0, #5ac8ff, #b06aff, #3affb0); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 13%), #000 calc(100% - 12%)); mask: radial-gradient(farthest-side, transparent calc(100% - 13%), #000 calc(100% - 12%)); animation: lspin 6s linear infinite; filter: drop-shadow(0 0 5px rgba(90,220,255,.85)); }
+.nm-n11 { font-family: "Lilita One", var(--display) !important; font-weight: 400 !important; letter-spacing: .04em; color: #fff !important; text-shadow: 1px 1px 0 #ff4f8b, 2px 2px 0 #ff4f8b, 3px 3px 0 #7a2aff, 4px 4px 0 #3a1a8a !important; }
+b.nc-c11, .li-nm b.nc-c11 { --ncg: #1de9b6; background: linear-gradient(90deg, #0a7cff, #1de9b6 35%, #b8fff0 50%, #0ac0ff 70%, #0a7cff) !important; background-size: 200% 100% !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; filter: drop-shadow(0 1px 0 rgba(0,0,0,.5)) !important; animation: ncFlow 4s linear infinite !important; }
+b.nm-n6.nc-c11, .rank .who b.nm-n6.nc-c11 { text-shadow: none !important; }
+b.nm-n9.ncf.nc-c11 { filter: drop-shadow(0 2px 0 rgba(0,0,0,.5)) !important; }
 </style>
 <script>
 // Konto-Wechsel: vor allem anderen die lokalen Stände des alten Kontos beiseitelegen und die des neuen holen
@@ -5314,6 +5324,7 @@ const AVI = {
   a7: AVS('<path d="M5 24Q24 5 43 24Q24 43 5 24Z" fill="#ff6a1a"/><path d="M5 24Q24 9 43 24" stroke="#2a0a00" stroke-width="2.4" fill="none"/><circle cx="24" cy="25" r="9" fill="#ffd23a"/><circle cx="24" cy="25" r="9" fill="none" stroke="#ff9a1a" stroke-width="1.5"/><ellipse cx="24" cy="25" rx="2.2" ry="8" fill="#1a0500"/><circle cx="20.5" cy="21.5" r="1.6" fill="#fff"/>', '#ff7a20'),
   a8: AVS('<g stroke="#9fe0ff" stroke-width="1.8" stroke-linecap="round" opacity=".8"><path d="M4 30h5M5 36h5M3 24h5"/></g>' + AVB(24, 16, 7.5) + AVB(16, 31, 7.5) + AVB(32, 31, 7.5), '#9fe0ff'),
   a9: AVS('<g stroke="#ffe27a" stroke-width="1.8" stroke-linecap="round"><path d="M24 2.5v4M24 41.5v4M2.5 24h4M41.5 24h4M8.8 8.8l2.8 2.8M36.4 36.4l2.8 2.8M8.8 39.2l2.8-2.8M36.4 11.6l2.8-2.8"/></g><circle cx="24" cy="24" r="15" fill="#ffcc33" stroke="#b37400" stroke-width="2"/><circle cx="24" cy="24" r="11" fill="none" stroke="#fff2a0" stroke-width="1.2"/><path d="M25.7 13 17.5 25h5.4l-1.3 10 8.7-12.5h-5.5z" fill="#8a4a00"/>', '#ffd040'),
+  a11: AVS('<path d="M14 9h20l9 11-19 21L5 20Z" fill="#6ac8ff"/><path d="M5 20h38M14 9l4 11 6 21 6-21 4-11M18 20l6-11 6 11" stroke="#e8fbff" stroke-width="1.4" fill="none" stroke-linejoin="round"/><path d="M14 9h20l9 11H5Z" fill="#bfeaff" opacity=".55"/><path d="M38 4l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1Z" fill="#fff"/>', '#7fd6ff'),
   w4: AVS('<path d="M14 8h20v9c0 7-4.5 12-10 12S14 24 14 17Z" fill="#ffcf3a"/><path d="M14 11H8q0 9 8 10M34 11h6q0 9-8 10" stroke="#ffcf3a" stroke-width="2.6" fill="none"/><path d="M18 10v6q0 6 4 8" stroke="#fff6c0" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="21" y="28" width="6" height="6" fill="#e0a018"/><rect x="15" y="34" width="18" height="6" rx="1.5" fill="#ffcf3a"/><path d="m24 12 1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#ff4f8b"/>', '#ffcf3a', ' zap'),
   a10: AVS('<g stroke="#8fe0ff" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l5 3-2 4 5 2"/><path d="M42 12l-5 4 3 3-5 3"/><path d="M8 38l5-3 1 4 4-3"/><path d="M41 36l-5-2-1 4-4-2"/></g><circle cx="24" cy="24" r="12" fill="#2a8cff"/><circle cx="22.5" cy="22.5" r="9" fill="#bfe8ff"/><polygon points="26,13 18.5,25 23.5,25 21.5,35 30,22 25,22 27.5,13" fill="#fff" stroke="#1a5aff" stroke-width=".8"/>', '#6ad0ff', ' zap'),
 };
@@ -5329,6 +5340,7 @@ const LT_ITEMS = [
   { id: 'b7', cat: 'ball', de: 'Planet Erde', en: 'Planet Earth', r: 1, col: 0xffffff, met: .1, ro: .5, tex: 'earth', em: 0x0a1a40, emI: .4 },
   { id: 'b8', cat: 'ball', de: 'Lava', en: 'Lava', r: 2, col: 0xffffff, met: .2, ro: .6, tex: 'lava', em: 0xffffff, emI: 1.3, pulseL: 1 },
   { id: 'b9', cat: 'ball', de: 'Galaxie', en: 'Galaxy', r: 2, col: 0xffffff, met: .3, ro: .3, tex: 'galaxy', em: 0xffffff, emI: .8 },
+  { id: 'b11', cat: 'ball', de: 'Kristall', en: 'Crystal', r: 2, col: 0xffffff, met: .55, ro: .12, tex: 'crystal', em: 0xffffff, emI: .45 },
   { id: 'w1', cat: 'ball', de: 'Pokalgold', en: 'Trophy Gold', r: 4, col: 0xffffff, met: .85, ro: .16, tex: 'trophy', em: 0xffffff, emI: .3 },
   { id: 'b10', cat: 'ball', de: 'Kugelblitz', en: 'Ball Lightning', r: 3, col: 0xffffff, met: .4, ro: .15, tex: 'bolt', em: 0xffffff, emI: 1.4, pulse: 1 },
   // Flipper-Farben
@@ -5342,6 +5354,7 @@ const LT_ITEMS = [
   { id: 'f7', cat: 'flip', de: 'Chrom', en: 'Chrome', r: 1, col: 0xf4f6ff, met: 1, ro: .06, css: 'linear-gradient(180deg,#fff 0%,#c8ccd8 30%,#5a6070 52%,#e8ecf4 70%,#8a90a0 100%)' },
   { id: 'f8', cat: 'flip', de: 'Lava', en: 'Lava', r: 2, col: 0xffffff, ro: .7, tex: 'lavaF', em: 0xffffff, emI: 1, emT: 1, scroll: .05, pulse: 1 },
   { id: 'f9', cat: 'flip', de: 'Schaltkreis', en: 'Circuit', r: 2, col: 0xffffff, met: .3, ro: .3, tex: 'circuit', em: 0xffffff, emI: 1.1, emT: 1, pulse: 1 },
+  { id: 'f11', cat: 'flip', de: 'Polarlicht', en: 'Aurora', r: 2, col: 0xffffff, met: .2, ro: .35, tex: 'auroraF', em: 0xffffff, emI: .95, emT: 1 },
   { id: 'w2', cat: 'flip', de: 'Champion', en: 'Champion', r: 4, col: 0xffffff, met: .5, ro: .25, tex: 'champF', em: 0xffffff, emI: .5, emT: 1, scroll: .08 },
   { id: 'f10', cat: 'flip', de: 'Regenbogen', en: 'Rainbow', r: 3, col: 0xffffff, ro: .2, tex: 'rainbow', em: 0xffffff, emI: .55, emT: 1, scroll: .25, rainbow: 1 },
   // Schleudern (die Dreiecke über den Flippern)
@@ -5355,6 +5368,7 @@ const LT_ITEMS = [
   { id: 'g7', cat: 'sl', de: 'Flammen', en: 'Flames', r: 1, col: 0xffffff, ro: .3, tex: 'flames', em: 0xffffff, emI: .45, emT: 1, scroll: .12 },
   { id: 'g8', cat: 'sl', de: 'Lava', en: 'Lava', r: 2, col: 0xffffff, ro: .7, tex: 'lavaF', em: 0xffffff, emI: 1, emT: 1, scroll: .05, pulse: 1 },
   { id: 'g9', cat: 'sl', de: 'Galaxie', en: 'Galaxy', r: 2, col: 0xffffff, met: .3, ro: .3, tex: 'galaxy', em: 0xffffff, emI: .9, emT: 1, scroll: .02 },
+  { id: 'g11', cat: 'sl', de: 'Kristall', en: 'Crystal', r: 2, col: 0xffffff, met: .5, ro: .15, tex: 'crystal', em: 0xffffff, emI: .6, emT: 1 },
   { id: 'w7', cat: 'sl', de: 'Champion', en: 'Champion', r: 4, col: 0xffffff, met: .5, ro: .25, tex: 'champF', em: 0xffffff, emI: .5, emT: 1, scroll: .08 },
   { id: 'g10', cat: 'sl', de: 'Blitzfeld', en: 'Lightning Field', r: 3, col: 0xffffff, ro: .2, tex: 'bolt', em: 0xffffff, emI: 1.3, emT: 1, scroll: .3, pulse: 2 },
   // Kugel-Spuren
@@ -5368,6 +5382,7 @@ const LT_ITEMS = [
   { id: 't7', cat: 'trail', de: 'Schneeflocken', en: 'Snowflakes', r: 1 },
   { id: 't8', cat: 'trail', de: 'Feuerschweif', en: 'Fire Tail', r: 2 },
   { id: 't9', cat: 'trail', de: 'Blitzschlag', en: 'Lightning Strike', r: 2 },
+  { id: 't11', cat: 'trail', de: 'Polarlicht', en: 'Aurora', r: 2 },
   { id: 'w3', cat: 'trail', de: 'Siegerfeuerwerk', en: 'Victory Fireworks', r: 4 },
   { id: 't10', cat: 'trail', de: 'Regenbogen-Komet', en: 'Rainbow Comet', r: 3 },
   // Flipper-Klänge
@@ -5381,6 +5396,7 @@ const LT_ITEMS = [
   { id: 's7', cat: 'snd', de: 'Glocke', en: 'Bell', r: 1 },
   { id: 's8', cat: 'snd', de: 'Blitz', en: 'Zap', r: 2 },
   { id: 's9', cat: 'snd', de: 'Münze', en: 'Coin', r: 2 },
+  { id: 's11', cat: 'snd', de: 'Kristall', en: 'Crystal', r: 2 },
   { id: 'w8', cat: 'snd', de: 'Siegerfanfare', en: 'Victory Fanfare', r: 4 },
   { id: 's10', cat: 'snd', de: 'Donner', en: 'Thunder', r: 3 },
   // Profilbilder (die ersten fünf hat jeder)
@@ -5398,6 +5414,7 @@ const LT_ITEMS = [
   { id: 'a7', cat: 'av', de: 'Behemoth-Auge', en: 'Behemoth eye', r: 1, e: AVI.a7, css: 'radial-gradient(circle at 50% 50%,#3a0a2a,#0e020a)' },
   { id: 'a8', cat: 'av', de: 'Multiball', en: 'Multiball', r: 2, e: AVI.a8, css: 'radial-gradient(circle at 50% 40%,#1a3a6a,#050f25)' },
   { id: 'a9', cat: 'av', de: 'Jackpot', en: 'Jackpot', r: 2, e: AVI.a9, css: 'radial-gradient(circle at 50% 40%,#5a3a08,#1a0e00)' },
+  { id: 'a11', cat: 'av', de: 'Kristall', en: 'Crystal', r: 2, e: AVI.a11, css: 'radial-gradient(circle at 50% 40%,#123a6a,#050d24)' },
   { id: 'w4', cat: 'av', de: 'Pokal', en: 'Trophy', r: 4, e: AVI.w4, css: 'radial-gradient(circle at 50% 40%,#5a1a3a,#1a0512)' },
   { id: 'a10', cat: 'av', de: 'Kugelblitz', en: 'Ball lightning', r: 3, e: AVI.a10, css: 'radial-gradient(circle at 50% 45%,#1a3aa0,#040a30)' },
   // Profil-Rahmen
@@ -5412,6 +5429,7 @@ const LT_ITEMS = [
   { id: 'n7', cat: 'nm', de: 'Sci-Fi Chrom', en: 'Sci-Fi Chrome', r: 1 },
   { id: 'n8', cat: 'nm', de: 'Glitch', en: 'Glitch', r: 2 },
   { id: 'n9', cat: 'nm', de: 'Königsgold', en: 'Royal Gold', r: 2 },
+  { id: 'n11', cat: 'nm', de: 'Retro 3D', en: 'Retro 3D', r: 2 },
   { id: 'n10', cat: 'nm', de: 'Blitzschrift', en: 'Lightning Script', r: 3 },
   { id: 'w9', cat: 'nm', de: 'Champion', en: 'Champion', r: 4 },
   { id: 'c0', cat: 'nc', de: 'Standard', en: 'Standard', r: -1 },
@@ -5424,6 +5442,7 @@ const LT_ITEMS = [
   { id: 'c7', cat: 'nc', de: 'Feuerverlauf', en: 'Fire Fade', r: 1 },
   { id: 'c8', cat: 'nc', de: 'Sonnenuntergang', en: 'Sunset', r: 2 },
   { id: 'c9', cat: 'nc', de: 'Polarlicht', en: 'Aurora', r: 2 },
+  { id: 'c11', cat: 'nc', de: 'Ozean', en: 'Ocean', r: 2 },
   { id: 'w6', cat: 'nc', de: 'Siegergold', en: 'Victory Gold', r: 4 },
   { id: 'c10', cat: 'nc', de: 'Regenbogen', en: 'Rainbow', r: 3 },
   { id: 'r0', cat: 'fr', de: 'Kein Rahmen', en: 'No frame', r: -1 },
@@ -5436,6 +5455,7 @@ const LT_ITEMS = [
   { id: 'r7', cat: 'fr', de: 'Hörner', en: 'Horns', r: 1 },
   { id: 'r8', cat: 'fr', de: 'Flammen', en: 'Flames', r: 2 },
   { id: 'r9', cat: 'fr', de: 'Eiskristall', en: 'Ice Crystal', r: 2 },
+  { id: 'r11', cat: 'fr', de: 'Polarlicht-Ring', en: 'Aurora Ring', r: 2 },
   { id: 'w5', cat: 'fr', de: 'Champion-Kranz', en: 'Champion Wreath', r: 4 },
   { id: 'r10', cat: 'fr', de: 'Blitz-Aura', en: 'Lightning Aura', r: 3 },
   // Boni (kein Sammelstück)
@@ -5589,6 +5609,24 @@ function ltPaint(kind) {
   else if (kind === 'lava' || kind === 'lavaF') { g.fillStyle = '#1a0603'; g.fillRect(0, 0, W, H); g.lineCap = 'round'; g.lineJoin = 'round';
     for (let pass = 0; pass < 2; pass++) for (let k = 0; k < (fl ? 16 : 26); k++) { let x = R() * W, y = R() * H; const pts = [[x, y]]; for (let j = 0; j < 6; j++) { x += (R() - .5) * 46; y += (R() - .5) * (fl ? 22 : 30); pts.push([x, y]); } const lw = 1 + R() * 3;
       wrap(() => { g.strokeStyle = pass ? '#ffe070' : '#ff5a10'; g.lineWidth = pass ? lw * .5 : lw * 2.2; g.shadowColor = '#ff6a00'; g.shadowBlur = pass ? 0 : 8; g.beginPath(); pts.forEach(([a, b], i) => i ? g.lineTo(a, b) : g.moveTo(a, b)); g.stroke(); }); } g.shadowBlur = 0; }
+  else if (kind === 'crystal') {   // Kristall: Facetten aus hellen Eis-Dreiecken
+    g.fillStyle = '#0a2a5a'; g.fillRect(0, 0, W, H); const nx = 10, ny = 5, P = [];
+    for (let i = 0; i <= nx; i++) { P[i] = []; for (let j = 0; j <= ny; j++) P[i][j] = i === nx ? [P[0][j][0] + W, P[0][j][1]] : [i * W / nx + (j % ny && i ? (R() - .5) * 14 : 0), j * H / ny + (j % ny ? (R() - .5) * 12 : 0)]; }
+    const cols = ['#bfeaff', '#7fc8ff', '#e8f8ff', '#4a9ae0', '#9fdcff', '#d6f2ff'];
+    const tri = (a, b, c) => { g.fillStyle = cols[Math.floor(R() * cols.length)]; g.globalAlpha = .65 + R() * .35; g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.lineTo(...c); g.closePath(); g.fill(); g.globalAlpha = .7; g.strokeStyle = '#ffffff'; g.lineWidth = .8; g.stroke(); };
+    for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const A = P[i][j], B = P[i + 1][j], C = P[i + 1][j + 1], D = P[i][j + 1]; if ((i + j) % 2) { tri(A, B, C); tri(A, C, D); } else { tri(A, B, D); tri(B, C, D); } }
+    g.globalAlpha = 1; for (let k = 0; k < 14; k++) { const x = R() * W, y = R() * H, r = 1.5 + R() * 2.5; g.fillStyle = '#fff'; g.beginPath(); g.moveTo(x, y - r * 2); g.lineTo(x + r * .5, y); g.lineTo(x, y + r * 2); g.lineTo(x - r * .5, y); g.fill(); g.beginPath(); g.moveTo(x - r * 2, y); g.lineTo(x, y - r * .5); g.lineTo(x + r * 2, y); g.lineTo(x, y + r * .5); g.fill(); }
+  }
+  else if (kind === 'aurora' || kind === 'auroraF') {   // Polarlicht: weiche grüne, blaue und violette Lichtwellen auf Nachthimmel
+    const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#020a1a'); gr.addColorStop(1, '#0a0630'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    for (let k = 0; k < 30; k++) { g.fillStyle = 'rgba(255,255,255,' + (.3 + R() * .6) + ')'; g.fillRect(R() * W, R() * H, 1.2, 1.2); }
+    g.globalCompositeOperation = 'lighter';
+    [['58,255,176', .5, 2, .0], ['90,200,255', .35, 3, 1.7], ['176,106,255', .65, 2, 3.1], ['58,255,176', .8, 4, 4.4]].forEach(([c, yb, f, ph]) => {
+      const y0 = H * yb, a = H * .16;
+      for (let x = 0; x <= W; x += 2) { const y = y0 + Math.sin(x / W * Math.PI * 2 * f + ph) * a, lg = g.createLinearGradient(0, y - H * .3, 0, y + H * .06); lg.addColorStop(0, 'rgba(' + c + ',0)'); lg.addColorStop(.8, 'rgba(' + c + ',.55)'); lg.addColorStop(1, 'rgba(' + c + ',0)'); g.fillStyle = lg; g.fillRect(x, y - H * .3, 2, H * .36); }
+    });
+    g.globalCompositeOperation = 'source-over';
+  }
   else if (kind === 'galaxy') { const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#120632'); gr.addColorStop(.5, '#4a1a8a'); gr.addColorStop(1, '#081448'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
     for (let k = 0; k < 7; k++) { const x = R() * W, y = R() * H, r = 18 + R() * 30, rg = g.createRadialGradient(x, y, 0, x, y, r); const cc = ['255,90,200', '90,160,255', '160,90,255'][k % 3]; rg.addColorStop(0, `rgba(${cc},.55)`); rg.addColorStop(1, `rgba(${cc},0)`); g.fillStyle = rg; g.fillRect(0, 0, W, H); }
     for (let k = 0; k < 220; k++) { g.fillStyle = R() < .3 ? '#ffe8a0' : '#fff'; g.globalAlpha = .4 + R() * .6; const s = R() < .1 ? 2.5 : 1.3; g.fillRect(R() * W, R() * H, s, s); } g.globalAlpha = 1; }
@@ -5625,7 +5663,7 @@ function ltSprite(kind) {
   return (LT_SPR[kind] = c);
 }
 const LT_TRV = { t1: ['glow', ['#cfe8ff', '#ffffff']], t2: ['ring', ['#a8dcff', '#ffc8f0', '#c8ffe8']], t3: ['square', ['#ff4a9a', '#4affe0', '#fff04a', '#8a8aff']], t4: ['square', ['#ff4a4a', '#ffd84a', '#4ad8ff', '#7aff4a', '#ff7aff']],
-  t5: ['heart', ['#ff4a8a', '#ff8ab8']], t6: ['star', ['#ffe680', '#ffffff']], t7: ['flake', ['#e8f8ff', '#a8e0ff']], t8: ['glow', ['#ffe070', '#ff8a10', '#ff3a00']], t9: ['glow', ['#bff4ff', '#6ac8ff']], w3: ['star', ['#ffd84a', '#ff4f8b', '#6ad8ff', '#ffffff']], t10: ['glow', ['#ff3a3a', '#ffaa00', '#eeee00', '#33dd33', '#00ccff', '#5555ff', '#cc33ff']] };
+  t5: ['heart', ['#ff4a8a', '#ff8ab8']], t6: ['star', ['#ffe680', '#ffffff']], t7: ['flake', ['#e8f8ff', '#a8e0ff']], t8: ['glow', ['#ffe070', '#ff8a10', '#ff3a00']], t11: ['glow', ['#3affb0', '#5ac8ff', '#b06aff']], t9: ['glow', ['#bff4ff', '#6ac8ff']], w3: ['star', ['#ffd84a', '#ff4f8b', '#6ad8ff', '#ffffff']], t10: ['glow', ['#ff3a3a', '#ffaa00', '#eeee00', '#33dd33', '#00ccff', '#5555ff', '#cc33ff']] };
 function ltTrailPrev(id) {
   const k = 'trl_' + id; if (LT_CV[k]) return LT_CV[k];
   const c = document.createElement('canvas'); c.width = 160; c.height = 56; const g = c.getContext('2d'), [sp, cols] = LT_TRV[id], im = ltSprite(sp);
@@ -12641,6 +12679,7 @@ const LT_SND = {
   s8: () => { ltSweep(2400, 600, .09, 'sawtooth', .03); noise(.08, 6000, 1.5, .25); thump(180, 60, .06, .3); },
   s9: () => { tone(988, .06, 'square', .035); setTimeout(() => tone(1319, .12, 'square', .03), 60); },
   w8: () => { tone(784, .05, 'sawtooth', .03); thump(200, 80, .05, .25); setTimeout(() => { tone(1047, .1, 'sawtooth', .028); tone(1568, .08, 'triangle', .02); }, 55); },
+  s11: () => { tone(2093, .22, 'sine', .05); tone(3136, .14, 'sine', .028); tone(4186, .07, 'triangle', .012); thump(210, 90, .05, .3); noise(.012, 5200, 1, .18); },
   s10: () => { thump(95, 30, .35, .75); noise(.45, 380, .5, .35); setTimeout(() => noise(.07, 4200, 2, .2), 40); },
 };
 const flip0 = SFX.flip;
@@ -12665,6 +12704,7 @@ const TRS = {
   t7: { spr: 'flake', life: 1.4, size: .95, add: 0, c: () => Math.random() < .5 ? [.92, .98, 1] : [.66, .88, 1], sp: .9, vy: .5, g: -.6, step: .8 },
   t8: { spr: 'glow', life: .55, size: 1.7, c: () => [1, .28 + .5 * Math.random(), .03], vy: 2.8, sp: .9, step: .3 },
   t9: { spr: 'glow', life: .35, size: .7, c: () => Math.random() < .5 ? [.75, .95, 1] : [.4, .7, 1], sp: 2.4, tw: 1, step: .5, bolt: 1 },
+  t11: { spr: 'glow', life: 1.2, size: 1.35, c: () => pick3([[.23, 1, .69], [.35, .78, 1], [.69, .42, 1]]), sp: .35, vy: .9, g: .4, step: .35 },
   t10: { spr: 'glow', life: .85, size: 1.5, c: () => hsl3(trHue), step: .25 },
   w3: { spr: 'star', life: 1.1, size: 1, c: () => pick3([[1, .85, .3], [1, .31, .55], [.42, .85, 1], [1, 1, 1]]), sp: 3, vy: 2, g: -4, tw: 1, step: .3 },
 };
