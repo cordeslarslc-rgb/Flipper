@@ -151,6 +151,12 @@
   addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
   window.__errPush = p;
 })();</script>
+<script>window.__ERR = [];(function () {   // Fehler so früh wie möglich mitschreiben; gesendet wird später (Absturz-Meldung)
+  function p(m, s, l, k) { if (__ERR.length < 30) __ERR.push({ m: String(m == null ? '' : m).slice(0, 400), s: String(s || '').slice(0, 300), l: l | 0, k: k, t: Math.round(performance.now()) }); }
+  addEventListener('error', function (e) { var t = e.target; if (t && t !== window && (t.src || t.href)) p('Ladefehler ' + (t.tagName || ''), t.src || t.href, 0, 'res'); else p(e.message, (e.error && e.error.stack) || e.filename, e.lineno, 'err'); }, true);
+  addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
+  window.__errPush = p;
+})();</script>
 <style>
 @font-face { font-family: "Bungee"; font-weight: 400; font-display: block; src: url("fonts/bungee-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: swap; src: url("fonts/barlow-condensed-latin-500-normal.woff2") format("woff2"); }
@@ -1844,6 +1850,53 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
 .agb-t small { font-weight: 600; font-size: .74rem; color: #9fdcf0; }
 .agb-x { flex: none; width: 44px; border: 0; border-left: 1px solid rgba(255,255,255,.12); border-radius: 0 999px 999px 0; background: none; color: #c8d4f0; font-size: 1rem; cursor: pointer; }
 .agb-x:hover { color: #fff; background: rgba(255,255,255,.06); }
+
+/* Tagesgeschenk v2 */
+.ldc.dly { width: min(520px, 94vw); position: relative; overflow: hidden; background: radial-gradient(120% 70% at 50% -10%, rgba(255,200,60,.22), transparent 60%), radial-gradient(80% 60% at 50% 110%, rgba(60,120,255,.25), transparent 70%), linear-gradient(180deg, #1a2452, #0a1028); border-color: rgba(255,216,77,.35); box-shadow: 0 24px 70px rgba(0,0,0,.65), 0 0 40px rgba(255,190,50,.15); animation: dgin .45s cubic-bezier(.2,1.4,.4,1); }
+@keyframes dgin { from { transform: scale(.82) translateY(14px); opacity: 0; } }
+.ldc.dly .ldh > b { font-size: 1.45rem; letter-spacing: .02em; text-shadow: 0 2px 0 #8a4a00, 0 0 18px rgba(255,200,60,.5); }
+.ldc.dly .ldh .lcoins { padding: 5px 12px 5px 9px; background: linear-gradient(180deg, #ffe680, #f6b21e 60%, #e0900c); border: 0; color: #3a1f00; box-shadow: inset 0 -2px 0 rgba(120,60,0,.35), 0 0 14px rgba(255,196,50,.45); }
+.ldc.dly .ldh .lcoins b { color: #3a1f00; font-family: "Lilita One", var(--display); font-weight: 400; font-size: 1.1rem; min-width: 1.2em; font-variant-numeric: tabular-nums; }
+.ldh .lcoins.bump { animation: dgbump .5s ease-out; }
+@keyframes dgbump { 30% { transform: scale(1.25); filter: brightness(1.3); } }
+.dghd { min-height: 46px; display: grid; place-items: center; margin: 2px 0 14px; }
+.dgpick { display: inline-flex; align-items: center; gap: 12px; padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); font-weight: 800; letter-spacing: .04em; text-transform: uppercase; font-size: .85rem; color: #dfe8ff; }
+.dgdots { display: inline-flex; gap: 6px; } .dgdots i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid rgba(255,216,77,.7); transition: background .25s, box-shadow .25s; } .dgdots i.on { background: #ffd84d; box-shadow: 0 0 10px #ffc23d; }
+.dgsum { display: inline-flex; align-items: center; gap: 4px; font-family: "Lilita One", var(--display); font-size: 2.6rem; line-height: 1; color: #ffe27a; text-shadow: 0 3px 0 #8a4a00, 0 0 24px rgba(255,200,60,.6); animation: dpop .5s ease-out; }
+.dgsum .ic { width: 38px; height: 38px; color: #ffd84d; filter: drop-shadow(0 0 10px rgba(255,200,60,.8)); }
+.dgnext { display: inline-flex; align-items: center; gap: 7px; margin-top: 8px; font-size: .9rem; color: #b8c4e6; }
+.dgnext b { color: #fff; } .dgnext i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #8fb0ff; position: relative; } .dgnext i::after { content: ''; position: absolute; left: 50%; top: 2px; width: 2px; height: 5px; background: #8fb0ff; transform-origin: 50% 100%; animation: dgclk 4s linear infinite; }
+@keyframes dgclk { to { transform: rotate(360deg); } }
+.ldc.dly .dgrid { gap: 12px; max-width: 440px; }
+.ldc.dly .dorb { overflow: visible; background: radial-gradient(circle at 34% 28%, #fff 0 6%, #b8f0ff 14%, #3e8cff 48%, #1a2fa8 78%, #0a1040); box-shadow: 0 0 0 2px rgba(150,210,255,.35), 0 0 18px rgba(80,170,255,.55), inset -5px -8px 12px rgba(0,0,0,.4), inset 3px 4px 8px rgba(255,255,255,.25); animation: dgfade .4s var(--d) backwards, dbob 2.4s ease-in-out infinite; transition: transform .2s, box-shadow .2s, opacity .3s, filter .3s; }
+@keyframes dgfade { from { opacity: 0; transform: scale(.4); } }
+.ldc.dly .dorb::before { content: ''; position: absolute; inset: -3px; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 70%, rgba(180,230,255,.9) 82%, transparent 92%); -webkit-mask: radial-gradient(circle, transparent 62%, #000 64%); mask: radial-gradient(circle, transparent 62%, #000 64%); animation: dgspin 3s linear infinite; opacity: .7; pointer-events: none; }
+@keyframes dgspin { to { transform: rotate(360deg); } }
+.ldc.dly .dorb .dq { position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M13.5 2 4 14h6.5L9.5 22 20 9.5h-6.6z'/%3E%3C/svg%3E") center/44% no-repeat; filter: drop-shadow(0 0 5px #9fe0ff); opacity: .92; }
+.ldc.dly .dorb:not([disabled]):hover { transform: scale(1.1) translateY(-3px); box-shadow: 0 0 0 2px rgba(200,235,255,.7), 0 0 28px rgba(110,190,255,.9), inset -5px -8px 12px rgba(0,0,0,.4); }
+.ldc.dly .dorb:not([disabled]):active { transform: scale(.94); }
+.ldc.dly .dorb.crack { animation: dgshake .42s linear; filter: brightness(1.6); }
+@keyframes dgshake { 0%,100% { transform: none; } 20% { transform: rotate(-10deg) scale(1.08); } 40% { transform: rotate(9deg) scale(1.12); } 60% { transform: rotate(-7deg) scale(1.16); } 80% { transform: rotate(5deg) scale(1.2); } }
+.ldc.dly .dorb .dv { display: none; align-items: center; gap: 1px; font-family: "Lilita One", var(--display); font-weight: 400; font-size: 1.3rem; color: #3a1f00; }
+.ldc.dly .dorb .dv .ic { width: .8em; height: .8em; }
+.ldc.dly .dorb.open::before, .ldc.dly .dorb.open .dq { display: none; }
+.ldc.dly .dorb.open .dv { display: inline-flex; }
+.ldc.dly .dorb.open { animation: none; opacity: 1; background: radial-gradient(circle at 34% 28%, #fff, #c4cbe0 40%, #606a88); box-shadow: inset -4px -6px 10px rgba(0,0,0,.3); filter: saturate(.3) brightness(.7); transform: scale(.86); }
+.ldc.dly .dorb.open .dv { color: #1c2238; font-size: 1.05rem; }
+.ldc.dly .dorb.pick { filter: none; transform: none; background: radial-gradient(circle at 34% 28%, #fffbe6 0 8%, #ffe27a 30%, #f6b21e 62%, #b86a00); box-shadow: 0 0 0 3px rgba(255,236,150,.85), 0 0 26px 4px rgba(255,200,60,.75), inset -5px -8px 12px rgba(120,50,0,.35); }
+.ldc.dly .dorb.pick .dv { color: #3a1f00; font-size: 1.3rem; }
+.ldc.dly .dorb.burst { animation: dgpop .55s cubic-bezier(.2,1.6,.4,1); }
+@keyframes dgpop { 0% { transform: scale(1.35); filter: brightness(2.2); } 100% { transform: none; } }
+.ldc.dly .dorb.burst::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 3px solid #ffe27a; animation: dgring .6s ease-out forwards; pointer-events: none; }
+@keyframes dgring { from { transform: scale(.7); opacity: 1; } to { transform: scale(1.9); opacity: 0; } }
+.dgsp { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: radial-gradient(circle, #fff, #ffd84d 60%, transparent); pointer-events: none; animation: dgsp .7s ease-out forwards; }
+@keyframes dgsp { from { transform: translate(0,0) scale(var(--s)); opacity: 1; } to { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; } }
+.dgfly { position: absolute; left: 50%; top: 0; transform: translateX(-50%); font-family: "Lilita One", var(--display); font-size: 1.5rem; color: #ffe27a; text-shadow: 0 2px 0 #8a4a00, 0 0 12px rgba(255,200,60,.8); pointer-events: none; animation: dgfly 1s ease-out forwards; white-space: nowrap; z-index: 3; }
+@keyframes dgfly { 0% { transform: translate(-50%, 10px) scale(.6); opacity: 0; } 25% { opacity: 1; transform: translate(-50%, -18px) scale(1.15); } 100% { transform: translate(-50%, -54px) scale(1); opacity: 0; } }
+.ldc.dly .lacts .lbtn { min-width: 150px; padding: 12px 26px; border-radius: 14px; font-size: 1rem; letter-spacing: .04em; text-transform: uppercase; }
+.ldc.dly .lacts .lbtn.pri { box-shadow: 0 4px 0 #a0600a, 0 0 18px rgba(255,200,60,.45); }
+@media (max-width: 520px) { .ldc.dly .dgrid { gap: 9px; } .ldc.dly .dorb .dv { font-size: 1.05rem; } .ldc.dly .dorb.open .dv { font-size: .9rem; } .dgsum { font-size: 2.2rem; } .dgpick { font-size: .78rem; padding: 7px 13px; } }
+@media (prefers-reduced-motion: reduce) { .ldc.dly .dorb, .ldc.dly .dorb::before { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -5240,6 +5293,7 @@ addEventListener('keydown', e => { if (!lootOpen()) return; if (e.key === 'Escap
 addEventListener('keyup', e => { if (lootOpen()) { e.stopImmediatePropagation(); e.stopPropagation(); } }, true);
 function lootShow(view) {
   const d = lootDlg(); d.hidden = false; ltBusy = false; lootBarUpd();
+  d.querySelector('.ldc').classList.remove('dly'); clearInterval(dgTim);
   const T = $('ldTitle'), B = $('ldBody');
   if (view === 'daily') { T.textContent = QL('Tagesgeschenk', 'Daily gift'); lootDaily(B); }
   else if (view === 'coll') { T.textContent = QL('Sammlung', 'Collection'); lootColl(B); }
@@ -5332,20 +5386,35 @@ function ltCard(it, extra = '', cls = '') {
   return `<div class="lcard ${cls}" style="--rc:${it.r < 0 ? '#5a6a80' : R.c}" ${extra}><div class="lic">${ltIcon(it)}</div><b>${esc(ltName(it))}</b><small>${QL(LT_CAT[it.cat][0], LT_CAT[it.cat][1])}</small></div>`;
 }
 // Tagesgeschenk: 10 Kugeln, 2 aussuchen
+let dgTim = 0;
+function dgLeft() { const n = new Date(), m = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1), s = Math.max(0, Math.floor((m - n) / 1000)), h = Math.floor(s / 3600), mi = Math.floor(s % 3600 / 60); return h ? QL(h + ' Std ' + mi + ' Min', h + 'h ' + mi + 'm') : mi ? QL(mi + ' Min', mi + 'm') : QL('gleich', 'soon'); }
+function dgCount(el, from, to) { const t0 = performance.now(), d = 650; const st = t => { const k = Math.min(1, (t - t0) / d); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); }
 function lootDaily(B) {
   const L = lt(), day = ltDay();
   if (!L.dv || L.dv.day !== day) { const v = [1, 2, 2, 3, 3, 4, 5, 6, 8, 15]; for (let i = v.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [v[i], v[j]] = [v[j], v[i]]; } L.dv = { day, v, p: [] }; ltSave(); }
-  const D = L.dv, done = D.p.length >= 2;
-  const sum = D.p.reduce((a, i) => a + D.v[i], 0);
-  let h = `<p class="lhint">${done ? QL('Heute eingesammelt: <b>+' + sum + ' ⚡</b>. Morgen wartet ein neues Geschenk!', 'Collected today: <b>+' + sum + ' ⚡</b>. A new gift is waiting tomorrow!') : QL('Wähle <b>2 von 10 Kugeln</b>. In jeder stecken Lightning Coins!', 'Pick <b>2 of 10 balls</b>. Each one hides Lightning Coins!')}</p><div class="dgrid">`;
-  D.v.forEach((v, i) => { const pk = D.p.includes(i); h += `<button type="button" class="dorb${pk ? ' open pick' : done ? ' open' : ''}" data-i="${i}" ${done || pk ? 'disabled' : ''}><span class="dq">?</span><span class="dv">+${v}<small>⚡</small></span></button>`; });
-  h += '</div><div class="lacts">' + (done ? `<button type="button" class="lbtn pri" data-go="box">${QL('Blitzkugel öffnen', 'Open a Lightning Ball')} (${L.box ? QL('gratis', 'free') : LT_COST + ' ⚡'})</button>` : '') + `<button type="button" class="lbtn" data-go="close">${done ? QL('Weiter', 'Continue') : QL('Später', 'Later')}</button></div>`;
+  const D = L.dv, done = D.p.length >= 2, sum = D.p.reduce((a, i) => a + D.v[i], 0);
+  clearInterval(dgTim); lootDlg().querySelector('.ldc').classList.add('dly');
+  let h = `<div class="dghd">` + (done
+    ? `<div class="dgsum"><span class="dgplus">+<b>${sum}</b></span>${LT_IC.coin}</div><div class="dgnext"><i></i>${QL('Nächstes Geschenk in', 'Next gift in')} <b id="dgLeft">${dgLeft()}</b></div>`
+    : `<div class="dgpick">${QL('Tippe 2 Kugeln an', 'Tap 2 orbs')}<span class="dgdots">${[0, 1].map(k => `<i class="${k < D.p.length ? 'on' : ''}"></i>`).join('')}</span></div>`) + `</div><div class="dgrid${done ? ' done' : ''}">`;
+  D.v.forEach((v, i) => { const pk = D.p.includes(i); h += `<button type="button" class="dorb${pk ? ' open pick' : done ? ' open' : ''}" data-i="${i}" style="--d:${i * 60}ms" ${done || pk ? 'disabled' : ''} aria-label="${pk || done ? '+' + v : QL('Kugel', 'Orb') + ' ' + (i + 1)}"><span class="dq"></span><span class="dv">+${v}${LT_IC.coin}</span></button>`; });
+  h += `</div><div class="lacts"><button type="button" class="lbtn${done ? ' pri' : ''}" data-go="close">${done ? QL('Super!', 'Awesome!') : QL('Später', 'Later')}</button></div>`;
   B.innerHTML = h;
+  if (done) dgTim = setInterval(() => { const e = $('dgLeft'); if (!e || !lootOpen()) { clearInterval(dgTim); return; } e.textContent = dgLeft(); }, 20000);
   B.querySelectorAll('.dorb:not([disabled])').forEach(b => b.onclick = () => {
-    const i = +b.dataset.i; if (D.p.length >= 2 || D.p.includes(i)) return;
-    D.p.push(i); lootAdd(D.v[i]); b.classList.add('open', 'pick'); b.disabled = true; jingle([784, 1047, 1319], 70);
-    if (D.p.length >= 2) { L.day = day; ltSave(); B.querySelectorAll('.dorb').forEach(x => x.disabled = true); setTimeout(() => { if (lootOpen()) lootDaily(B); }, 900); }
-    else ltSave();
+    const i = +b.dataset.i; if (D.p.length >= 2 || D.p.includes(i) || b.classList.contains('crack')) return;
+    D.p.push(i); b.disabled = true; b.classList.add('crack'); ltBusy = true;
+    const dots = B.querySelectorAll('.dgdots i'); if (dots[D.p.length - 1]) dots[D.p.length - 1].classList.add('on');
+    setTimeout(() => {
+      b.classList.remove('crack'); b.classList.add('open', 'pick', 'burst');
+      const cb = lootDlg().querySelector('.ldh .lcoins b'), c0 = lt().c | 0; lootAdd(D.v[i]); if (cb) { dgCount(cb, c0, lt().c | 0); cb.parentNode.classList.remove('bump'); void cb.offsetWidth; cb.parentNode.classList.add('bump'); }
+      const f = document.createElement('span'); f.className = 'dgfly'; f.textContent = '+' + D.v[i]; b.appendChild(f);
+      for (let k = 0; k < 10; k++) { const s = document.createElement('i'); s.className = 'dgsp'; const a = k / 10 * 6.283 + Math.random() * .4, r = 38 + Math.random() * 26; s.style.cssText = `--x:${Math.cos(a) * r}px;--y:${Math.sin(a) * r}px;--s:${.6 + Math.random() * .7}`; b.appendChild(s); }
+      jingle(D.p.length >= 2 ? [784, 1047, 1319, 1568] : [784, 1047, 1319], 70);
+      ltBusy = false;
+      if (D.p.length >= 2) { L.day = day; ltSave(); B.querySelectorAll('.dorb').forEach(x => x.disabled = true); setTimeout(() => { if (lootOpen()) lootDaily(B); }, 1300); }
+      else ltSave();
+    }, 420);
   });
   ltWireGo(B);
 }
