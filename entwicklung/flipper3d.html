@@ -1940,7 +1940,7 @@ b.nm-n7.ncf[class*="nc-c"] { filter: drop-shadow(0 1px 0 rgba(0,0,0,.5)) !import
 .tu-prz { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 .tu-claim { text-align: center; }
 .tu-cup { font-size: 4.2rem; line-height: 1; margin: 6px 0 10px; filter: drop-shadow(0 0 18px rgba(255,200,60,.7)); animation: tuCup 1.4s ease-in-out infinite; }
-@keyframes tuCup { 50% { transform: translateY(-6px) rotate(-4deg); } }
+@keyframes tuCup { 50% { transform: translateY(-4px); } }
 @media (max-width: 560px) {
   .tu-goal { flex-wrap: wrap; gap: 10px; padding: 10px 12px; } .tu-gi { width: 42px; height: 42px; font-size: 1.35rem; }
   .tu-gt b { font-size: 1.2rem; } .tu-end { width: 100%; text-align: left; display: flex; gap: 6px; align-items: baseline; } .tu-end small { display: inline; }
@@ -1970,8 +1970,8 @@ b.nm-n6.nc-w6, .rank .who b.nm-n6.nc-w6 { text-shadow: none !important; }
 .mh-turn::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.16) 48%, transparent 58%) no-repeat; background-size: 250% 100%; animation: tuShine 4.5s ease-in-out infinite; }
 @keyframes tuRim { to { background-position: 0 0, 0 0, 300% 0; } }
 @keyframes tuShine { 0%, 55% { background-position: 130% 0; } 100% { background-position: -40% 0; } }
-.mh-turn .mt-ic { width: 46px; height: 46px; font-size: 1.55rem; background: radial-gradient(circle at 35% 30%, #fff6c0, #ffd23d 45%, #e48a10); box-shadow: 0 0 0 3px rgba(255,216,77,.25), 0 0 18px rgba(255,200,60,.65); animation: tuCup 3s ease-in-out infinite; }
-@keyframes tuCup { 50% { box-shadow: 0 0 0 3px rgba(255,216,77,.3), 0 0 22px rgba(255,200,60,.75); } }
+.mh-turn .mt-ic { width: 46px; height: 46px; font-size: 1.55rem; background: radial-gradient(circle at 35% 30%, #fff6c0, #ffd23d 45%, #e48a10); box-shadow: 0 0 0 3px rgba(255,216,77,.25), 0 0 18px rgba(255,200,60,.65); animation: tuCupGlow 3s ease-in-out infinite; }
+@keyframes tuCupGlow { 50% { box-shadow: 0 0 0 3px rgba(255,216,77,.3), 0 0 22px rgba(255,200,60,.75); } }
 .mh-turn .mt-k { display: flex; align-items: center; gap: 6px; font-family: var(--ui); font-weight: 800; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: #ffd84d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mh-turn .mt-k i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #ff4f8b; box-shadow: 0 0 0 0 rgba(255,79,139,.7); animation: tuLive 1.4s ease-out infinite; }
 @keyframes tuLive { 70% { box-shadow: 0 0 0 7px rgba(255,79,139,0); } 100% { box-shadow: 0 0 0 0 rgba(255,79,139,0); } }
@@ -1995,6 +1995,21 @@ b.nm-w9.ncf { filter: drop-shadow(0 2px 0 rgba(0,0,0,.5)) !important; }
 .tu-t .tu-tn, .tu-t .tu-tv, .tu-t em { text-shadow: 0 2px 4px rgba(0,0,0,.85); }
 .tu-t .tu-tv { color: #e4ecff; }
 @media (max-width: 560px) { .tu-t { min-height: 96px; } }
+
+/* Turnier-Ergebnis nach dem Spiel */
+.tu-res { text-align: center; }
+.tu-res .tu-cup { font-size: 3.4rem; margin: 2px 0 6px; }
+.tu-rh { margin: 0 0 6px; font-family: "Lilita One", var(--display); font-weight: 400; font-size: 1.6rem; color: #fff; }
+.tu-rv { margin: 0 0 12px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-family: var(--ui); font-weight: 600; color: #f1c8dc; }
+.tu-rv b { font-family: "Lilita One", var(--display); font-weight: 400; font-size: 2rem; color: #ffd84d; text-shadow: 0 0 14px rgba(255,200,60,.45); }
+.tu-rp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 10px; }
+.tu-rp span { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 22px 6px 8px; border-radius: 12px; border: 1px solid rgba(255,255,255,.14); background-color: #141a33; background-size: cover; background-position: center 35%; font-family: "Lilita One", var(--display); color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,.85); opacity: .7; }
+.tu-rp span small { font-family: var(--ui); font-weight: 600; font-size: .78rem; color: #dfe8ff; }
+.tu-rp span i { position: absolute; top: 5px; right: 7px; font-style: normal; font-size: .85rem; color: #9aa6c8; }
+.tu-rp span.ok { opacity: 1; border-color: rgba(125,255,154,.5); }
+.tu-rp span.ok i { color: #7dff9a; }
+.tu-rp span.now { border-color: #ffd84d; box-shadow: 0 0 0 1px #ffd84d, 0 0 16px rgba(255,216,77,.3); }
+.tu-res .lacts { flex-wrap: wrap; }
 </style>
 <script>
 // Neuer Aufruf der Seite (kein Neuladen durch Tischwechsel/Live/Battle): zufälliger Tisch und sofort spielen, ohne Menü
@@ -5153,7 +5168,7 @@ function quitGame() {
   if (S.score > 0) { try { finishGame(true); } catch (e) { console.warn(e); } }
   S.over = true; S.go = null; msgEl.textContent = '';
   try { keepAwake(false); } catch (e) {}
-  overView = false; openMenu('home');
+  overView = false; openMenu('home'); if (TU_END) { try { tuShow('res'); } catch (e) {} }
 }
 // Allererstes Spiel auf diesem Gerät: jede Kugel bekommt 30 s Kugel-Schutz statt 7 s (nur dieses eine Spiel)
 let FIRST_EVER = false, firstUsed = false;
@@ -5851,7 +5866,7 @@ const TU_GOALS = [
 ];
 const TU_PEN = 9000;   // Million-Sprint nicht geschafft: zählt wie 15 Minuten
 const TU = { wk: '', tab: null, at: 0, hist: null, histAt: 0, off: false, view: 'tab', last: null, claimShown: '' };
-let TURN_RUN = null;
+let TURN_RUN = null, TU_END = null;   // TU_END: das gerade beendete Spiel war ein Turnierspiel (nicht in die normale Bestenliste)
 function tuB(t) {
   try { const p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(t)).forEach(x => p[x.type] = x.value); return { y: +p.year, m: +p.month, d: +p.day, h: (+p.hour) % 24, mi: +p.minute, s: +p.second }; }
   catch (e) { const d = new Date(t); return { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate(), h: d.getHours(), mi: d.getMinutes(), s: d.getSeconds() }; }
@@ -5926,7 +5941,7 @@ function tuPlay(tbl) {
 }
 function turnBegin() {
   let go = null; try { go = JSON.parse(sessionStorage.getItem('kb-turn-go') || 'null'); sessionStorage.removeItem('kb-turn-go'); } catch (e) {}
-  TURN_RUN = null; S.balls = 3;
+  TURN_RUN = null; TU_END = null; S.balls = 3;
   const w = tuWeek();
   if (go && go.tbl === TABLE_ID && go.wk === w.wk && Date.now() - go.t < 15 * 60000 && !BATTLE && !tuPlayed(w.wk, TABLE_ID)) {
     const g = tuPlan(w.idx).g;
@@ -5948,7 +5963,7 @@ function turnOver(abort) {
   const R = TURN_RUN; if (!R) return; TURN_RUN = null; S.balls = 3;
   const sc = Math.floor(S.score), v = R.g === 'mio' ? (R.tm ? Math.round(R.tm * 10) : TU_PEN) : R.g === 'bump' ? Math.max(0, (G.bumpers | 0) - R.b0) : sc;
   tuMark(R.wk, R.tbl, v); tuSend({ wk: R.wk, tbl: R.tbl, v, s: sc, d: R.d });
-  TU.last = { tbl: R.tbl, v, g: R.g, abort: !!abort };
+  TU.last = { tbl: R.tbl, v, g: R.g, abort: !!abort }; TU_END = TU.last;
   tuPill();
 }
 let tuPillEl = null;
@@ -6000,6 +6015,7 @@ function tuRender() {
   const B = $('ldBody'); if (!B) return;
   const w = tuWeek(), P = tuPlan(w.idx), g = P.g, mine = tuMine(w.wk), me = tuId();
   if (TU.view === 'claim') return tuClaimView(B);
+  if (TU.view === 'res') return tuResView(B);
   let h = `<div class="tu"><div class="tu-goal"><span class="tu-gi">${g.ic}</span><div class="tu-gt"><small>${QL('Ziel dieser Woche', "This week's goal")}</small><b>${QL(g.de, g.en)}</b><p>${QL(g.t[0], g.t[1])}</p></div><div class="tu-end"><small>${QL('Endet in', 'Ends in')}</small><b>${tuLeft(w.left)}</b></div></div>`;
   h += `<div class="tu-tbls">${P.t.map(t => { const pl = t in mine, v = mine[t]; return `<div class="tu-t tc-${t}" style="${tuImg(t)}"><span class="tu-tn">${esc(tuTN(t))}</span>${pl ? `<span class="tu-tv">${v == null ? QL('läuft …', 'in progress …') : tuFmt(g.id, v)}</span><em>✓ ${QL('gespielt', 'played')}</em>` : `<span class="tu-tv">${QL('1 Spiel', '1 game')}</span><button type="button" class="lbtn pri" data-tu="${t}">${QL('Spielen', 'Play')}</button>`}</div>`; }).join('')}</div>`;
   if (TU.last && TU.last.g === g.id) h += `<p class="tu-last">${QL('Dein Ergebnis auf ', 'Your result on ')}<b>${esc(tuTN(TU.last.tbl))}</b>: <b>${tuFmt(g.id, TU.last.v)}</b>${TU.last.abort ? QL(' (abgebrochen)', ' (aborted)') : ''}</p>`;
@@ -6059,6 +6075,23 @@ function tuClaimView(B) {
     L.own[it.id] = 1; ltSave(); tuHome();
     lootReel(B, { it, dup: 0, isNew: true }, () => pool[Math.floor(Math.random() * pool.length)]);
   };
+}
+
+// ---- Ergebnis nach einem Turnierspiel (statt Game-Over-Menü mit „Nochmal“) ----
+function tuAfterGame() { overView = false; openMenu('home'); try { tuShow('res'); } catch (e) { console.warn(e); } }
+function tuResView(B) {
+  const w = tuWeek(), P = tuPlan(w.idx), g = P.g, mine = tuMine(w.wk), L = TU.last, open = P.t.filter(t => !(t in mine)), me = TU.tab && TU.tab.me;
+  $('ldTitle').textContent = QL('Wochenturnier', 'Weekly Tournament');
+  let h = `<div class="tu tu-res"><div class="tu-cup">${L && L.abort ? '🏳️' : open.length ? '🏆' : '🎉'}</div>`;
+  h += `<h3 class="tu-rh">${!L ? QL('Turnier', 'Tournament') : L.abort ? QL('Spiel abgebrochen', 'Game aborted') : open.length ? QL('Tisch geschafft!', 'Table done!') : QL('Alle 3 Tische gespielt!', 'All 3 tables played!')}</h3>`;
+  if (L) h += `<p class="tu-rv">${esc(tuTN(L.tbl))} · ${QL(g.de, g.en)}<b>${tuFmt(g.id, L.v)}</b></p>`;
+  h += `<div class="tu-rp">${P.t.map(t => `<span class="${t in mine ? 'ok' : ''}${L && t === L.tbl ? ' now' : ''}" style="${tuImg(t)}"><i>${t in mine ? '✓' : '·'}</i>${esc(tuTN(t))}<small>${t in mine ? tuFmt(g.id, mine[t]) : QL('offen', 'open')}</small></span>`).join('')}</div>`;
+  h += `<p class="lhint">${L && L.abort ? QL('Der Stand bis zum Abbruch zählt als dein Ergebnis. ', 'Your score up to the abort counts as your result. ') : ''}${open.length ? QL(`Noch ${open.length === 1 ? 'ein Tisch' : open.length + ' Tische'} offen. In die Wertung kommst du mit allen drei Ergebnissen zusammen.`, `${open.length} table${open.length > 1 ? 's' : ''} left. All three results are added up for the standings.`) : me && me.rk ? QL(`Du stehst gerade auf <b>Platz ${me.rk}</b>. Abgerechnet wird Sonntagnacht.`, `You are currently <b>#${me.rk}</b>. Results are final Sunday at midnight.`) : QL('Deine drei Ergebnisse sind eingetragen. Abgerechnet wird Sonntagnacht.', 'Your three results are in. Results are final Sunday at midnight.')}</p>`;
+  h += `<div class="lacts">${open.length ? `<button type="button" class="lbtn pri" data-tu="${open[0]}">${QL('Weiter', 'Next')}: ${esc(tuTN(open[0]))}</button>` : ''}<button type="button" class="lbtn${open.length ? '' : ' pri'}" data-tuv="tab">${QL('Tabelle', 'Standings')}</button><button type="button" class="lbtn" data-go="close">${QL('Hauptmenü', 'Main menu')}</button></div></div>`;
+  B.innerHTML = h;
+  B.querySelectorAll('[data-tu]').forEach(b => b.onclick = () => tuPlay(b.dataset.tu));
+  B.querySelectorAll('[data-tuv]').forEach(b => b.onclick = () => { TU.view = b.dataset.tuv; tuRender(); });
+  ltWireGo(B);
 }
 
 const QUESTS = [
@@ -6135,16 +6168,17 @@ function gameOver() {
   const at = (ms, fn) => setTimeout(() => { if (tok === overTok && S.over && !S.entry) fn(); }, ms);   // nichts mehr, wenn schon ein neues Spiel läuft
   // erst „GAME OVER“ mit Endstand oben im Display, dann Match, dann das Menü
   // Game-Over-Tafel sofort: GAME OVER zerbröselt, Endstand (mit Bonus), Platz/Rekord, Match – dazu nur der Game-Over-Sound
-  msgEl.textContent = ''; S.go = { t0: performance.now(), score: S.score, bonus: S.goBonus || '', rank: 0, rec: S.score > prevBest && S.score > 0, lv: G.levelMax || 1, combo: G.comboMax || 0 }; SFX.gameover();
+  msgEl.textContent = ''; S.go = { t0: performance.now(), score: S.score, bonus: S.goBonus || '', rank: 0, rec: S.score > prevBest && S.score > 0 && !TU_END, lv: G.levelMax || 1, combo: G.comboMax || 0 }; SFX.gameover();
   if (T3 && S.go.rec) { JAGC.win = performance.now(); setTimeout(() => { JAGP.go = 1; jagRoar(); }, 900); }
-  S.atRank = 0; if (S.score > 0) { const goRef = S.go; allTimeRank(S.score).then(r => { if (!r) return; S.atRank = r; if (lastGame) lastGame.atRank = r; if (S.go === goRef) S.go.rank = r; if (menuOpen() && menuTab === 'home' && !S.entry) renderHome(); }).catch(() => {}); }   // Platz in der Alltime-Bestenliste
+  S.atRank = 0; if (S.score > 0 && !TU_END) { const goRef = S.go; allTimeRank(S.score).then(r => { if (!r) return; S.atRank = r; if (lastGame) lastGame.atRank = r; if (S.go === goRef) S.go.rank = r; if (menuOpen() && menuTab === 'home' && !S.entry) renderHome(); }).catch(() => {}); }   // Platz in der Alltime-Bestenliste
   const hit = m === mine;
   at(4800, () => { if (S.go) S.go.match = 'MATCH ' + String(m).padStart(2, '0'); });
   if (hit) { S.credits++; at(6000, () => { if (S.go) S.go.match = 'MATCH! FREISPIEL'; }); }
   const fin = () => {
     if (tok !== overTok || !S.over) return;
     msgEl.textContent = ''; S.go = null;
-    if (S.score > (hiscores[4]?.s || 0)) openEntry();
+    if (TU_END) tuAfterGame();
+    else if (S.score > (hiscores[4]?.s || 0)) openEntry();
     else { if (BRES.again) overView = false; openMenu('home'); BATTLE_END = null; if (BRES.again) { BRES.again = false; battleQueueStart(); } }
   };
   if (BATTLE_END) { const B = BATTLE_END; setTimeout(() => { BRES.after = fin; bresShow(B); }, 4600); }
@@ -6709,7 +6743,7 @@ function finishGame(ab) {
   LIFE.levelMax = Math.max(LIFE.levelMax, g.levelMax); LIFE.comboMax = Math.max(LIFE.comboMax, g.comboMax);
   STAT_KEYS.forEach(([k]) => LIFE.sums[k] = (LIFE.sums[k] || 0) + g[k]);
   LIFE.hist.push({ s: g.score, d: g.date, lv: g.levelMax, t: Math.round(g.dur) }); if (LIFE.hist.length > 30) LIFE.hist = LIFE.hist.slice(-30);
-  LIFE.last = g; saveLife(); SCORE_AT = g.date; if (!(ab && (G.abSent || 0) >= Math.floor(g.score))) cloudHall(g.score, g.levelMax, !!ab, !!ab); if (ab) hsAddAb(g); liveGameEnd(g); try { lootFinish(g); } catch (e) {}
+  LIFE.last = g; saveLife(); SCORE_AT = g.date; if (!TU_END && !(ab && (G.abSent || 0) >= Math.floor(g.score))) cloudHall(g.score, g.levelMax, !!ab, !!ab); if (ab && !TU_END) hsAddAb(g); liveGameEnd(g); try { lootFinish(g); } catch (e) {}
 }
 const fmtTime = sec => { sec = Math.round(sec); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s2 = sec % 60; return h ? h + ' h ' + m + ' min' : m + ':' + String(s2).padStart(2, '0') + ' min'; };
 const timeLabel = 'Spielzeit';
@@ -7609,16 +7643,16 @@ function hsAddAb(g) {
   try { localStorage.setItem(KEY + '-hs', JSON.stringify(hiscores.map(({ n, s, d, ab }) => Object.assign({ n, s, d }, ab ? { ab: 1 } : {})))); } catch (e) {}
   if (menuOpen() && menuTab === 'hs') renderHs();
 }
-function abortSend() {   // mitten im Spiel weg (Tab zu, App gewechselt, anderes Spiel): Stand sofort online mit ✕ eintragen – nicht erst beim nächsten Besuch
+function abortSend() { if (TURN_RUN) return;   // mitten im Spiel weg (Tab zu, App gewechselt, anderes Spiel): Stand sofort online mit ✕ eintragen – nicht erst beim nächsten Besuch
   try { if (!runLive() || !CLOUD.web || !CLOUD.uid) return; const sc = Math.floor(S.score); if (!(sc > (G.abSent || 0))) return; G.abSent = sc; SCORE_AT = 0;
     const n = cleanName(playerTag) || (typeof ACC !== 'undefined' && cleanName(ACC.name)) || '???', base = { player: CLOUD.uid, tbl: HALL, n, s: Math.min(99999999, sc), lv: Math.min(99, Math.max(1, lvNum() | 0)) };
     const go = withAb => scorePost(withAb ? Object.assign({ ab: true }, base) : base);
     go(AB_OK).then(async r => { if (AB_OK && await abCol(r)) { AB_OK = false; return go(false); } }).catch(() => {});
   } catch (e) {}
 }
-function abortMark() { try { if (runLive()) localStorage.setItem('kb-abort', JSON.stringify({ hall: HALL, key: KEY, s: Math.floor(S.score), lv: lvNum(), t: Math.round(S.time - G.t0), d: Date.now(), sent: G.abSent || 0 })); else localStorage.removeItem('kb-abort'); } catch (e) {} }
+function abortMark() { try { if (runLive() && !TURN_RUN) localStorage.setItem('kb-abort', JSON.stringify({ hall: HALL, key: KEY, s: Math.floor(S.score), lv: lvNum(), t: Math.round(S.time - G.t0), d: Date.now(), sent: G.abSent || 0 })); else localStorage.removeItem('kb-abort'); } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (document.hidden) { abortSend(); abortMark(); } else try { localStorage.removeItem('kb-abort'); } catch (e) {} });
-addEventListener('pagehide', () => { if (!runLive()) return; try { localStorage.removeItem('kb-abort'); } catch (e) {} try { finishGame(true); } catch (e) {} S.over = true; });
+addEventListener('pagehide', () => { if (!runLive()) return; try { turnOver(true); } catch (e) {} try { localStorage.removeItem('kb-abort'); } catch (e) {} try { finishGame(true); } catch (e) {} S.over = true; });
 function abortRecover() {
   let a = null; try { a = JSON.parse(localStorage.getItem('kb-abort') || 'null'); localStorage.removeItem('kb-abort'); } catch (e) {}
   if (a && a.sent >= a.s && a.s > 0) { if (a.key === KEY) hsAddAb({ score: a.s, date: a.d }); return; }   // schon beim Verlassen online eingetragen
