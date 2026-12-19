@@ -2117,6 +2117,48 @@ ol.rank.tu-tb > li .who b.nmf { letter-spacing: -.01em !important; }
 .menu.m-home .tab-av > .lav.emo { font-size: 0 !important; }
 .menu.m-home .tab-av > .lav[class*=" fr-"] { box-shadow: none; }
 .menu.m-home .tabs [data-tab="profile"] .tab-av svg.avs { display: block !important; width: 80%; height: 80%; }
+/* Turnier-Tabelle: Profilbilder, kurze Zahlen am Handy */
+.tu-tb .tv i { font-style: normal; } .tu-tb .tv .vs { display: none; }
+ol.rank.tu-tb > li .who .rav .lav { width: 30px; height: 30px; font-size: 15px; }
+@media (max-width: 560px) {
+  .tu-tb .tv .vf { display: none; } .tu-tb .tv .vs { display: inline; }
+  ol.rank.tu-tb > li { grid-template-columns: 24px minmax(0, 1.9fr) repeat(3, minmax(0, .78fr)) minmax(0, 1fr) !important; gap: 5px !important; }
+  .tu-tb .who { gap: 6px; }
+  .tu-tb .who .rav { display: block !important; flex: none; }
+  ol.rank.tu-tb > li .who .rav .lav { width: 26px; height: 26px; font-size: 13px; }
+  ol.rank.tu-tb > li .tv { font-size: .8rem !important; letter-spacing: 0 !important; }
+  ol.rank.tu-tb > li .pts { font-size: .9rem !important; text-align: right; }
+  .tu-tb .th b { font-size: .6rem; }
+}
+ol.rank.tu-tb > li .who { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center; }
+ol.rank.tu-tb > li .who b { flex: 1 1 auto; }
+@media (max-width: 560px) {
+  ol.rank.tu-tb > li { grid-template-columns: 24px minmax(0, 1fr) repeat(3, 2.9em) auto !important; }
+  ol.rank.tu-tb > li .pts { font-size: .82rem !important; overflow: visible; }
+  ol.rank.tu-tb > li.tu-hd .th { width: 100%; }
+}
+/* Handy: zwei Zeilen pro Spieler – oben Bild, Name, Gesamt; darunter die drei Tische unter ihren Bildern */
+@media (max-width: 560px) {
+  ol.rank.tu-tb > li { grid-template-columns: 24px repeat(3, minmax(0, 1fr)) 84px !important; grid-template-rows: auto auto; row-gap: 3px !important; column-gap: 5px !important; padding: 7px 8px !important; }
+  ol.rank.tu-tb > li > .pos { grid-column: 1; grid-row: 1 / 3; align-self: center; }
+  ol.rank.tu-tb > li > .who { grid-column: 2 / 5; grid-row: 1; }
+  ol.rank.tu-tb > li > .pts { grid-column: 5; grid-row: 1 / 3; align-self: center; text-align: right; font-size: .9rem !important; }
+  ol.rank.tu-tb > li > :nth-child(3) { grid-column: 2; grid-row: 2; }
+  ol.rank.tu-tb > li > :nth-child(4) { grid-column: 3; grid-row: 2; }
+  ol.rank.tu-tb > li > :nth-child(5) { grid-column: 4; grid-row: 2; }
+  ol.rank.tu-tb > li .tv { font-size: .74rem !important; padding: 2px 0; border-radius: 6px; background: rgba(255,255,255,.05); }
+  .tu-tb .tv .vf { display: inline; } .tu-tb .tv .vs { display: none; }
+  ol.rank.tu-tb > li .who b { font-size: .95rem !important; }
+  ol.rank.tu-tb > li.tu-hd { grid-template-rows: auto; padding: 0 8px 2px !important; }
+  ol.rank.tu-tb > li.tu-hd > .who { display: none !important; }
+  ol.rank.tu-tb > li.tu-hd > .pos, ol.rank.tu-tb > li.tu-hd > .pts { grid-row: 1; }
+  ol.rank.tu-tb > li.tu-hd > :nth-child(3), ol.rank.tu-tb > li.tu-hd > :nth-child(4), ol.rank.tu-tb > li.tu-hd > :nth-child(5) { grid-row: 1; }
+  .tu-tb .th { height: 38px; } .tu-tb .th b { font-size: .66rem; }
+}
+ol.rank.tu-tb > li > .th, ol.rank.tu-tb > li > .tv { min-width: 0; }
+@media (max-width: 560px) { ol.rank.tu-tb > li.tu-hd { padding: 0 9px 2px !important; border: 1px solid transparent !important; } ol.rank.tu-tb > li > .who { padding: 2px 0; } }
+.tu-tb .th { box-sizing: border-box; }
+@media (max-width: 560px) { .tu-tb .th { padding: 0 1px 3px; } .tu-tb .th b { font-size: .6rem !important; letter-spacing: -.01em; } }
 </style>
 </head>
 <body>
@@ -5586,7 +5628,7 @@ function rankAv(h, meId) {
 }
 async function avFetch() {
   const ids = [...avQ].slice(0, 60); avQ = new Set(); if (!ids.length) return; ids.forEach(i => AVC[i] = null);
-  try { const m = await rpc('profile_avatars', { p_ids: ids }); if (m && typeof m === 'object') { let ch = false; for (const i of ids) if (m[i]) { AVC[i] = m[i]; ch = true; } if (ch && menuOpen() && menuTab === 'hs') renderHs(); } }
+  try { const m = await rpc('profile_avatars', { p_ids: ids }); if (m && typeof m === 'object') { let ch = false; for (const i of ids) if (m[i]) { AVC[i] = m[i]; ch = true; } if (ch && menuOpen() && menuTab === 'hs') renderHs(); try { const d = LD; if (ch && TU.view === 'tab' && d && !d.hidden && d.querySelector('.tuw')) tuRender(); } catch (e) {} } }
   catch (e) { if (e && e.code === 'NO_SQL') avOff = true; }
 }
 function lootAvTxt(n) { const a = ltEq('av'); return a && a.e ? a.e : esc((n || '?').trim()[0] || '?').toUpperCase(); }
@@ -6076,7 +6118,16 @@ function tuFmt(g, v) {
   if (g === 'bump') return fmt(v) + ' ' + QL('Treffer', 'hits');
   return fmt(v);
 }
-function tuLeft(ms) { const m = Math.max(0, Math.floor(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), mi = m % 60; return d ? d + QL(' T ', 'd ') + h + QL(' Std', 'h') : h ? h + QL(' Std ', 'h ') + mi + ' min' : mi + ' min'; }
+function tuShort(g, v) {   // kurze Zahl fürs Handy: 1,04M / 589k
+  if (v == null) return '–';
+  if (g === 'mio' && v >= TU_PEN) return '✗';
+  if (g === 'mio' || g === 'bump') return g === 'bump' ? fmt(v) : tuFmt(g, v).replace(' min', '').replace(' s', 's');
+  const c = QL(',', '.');
+  if (v >= 1e6) return (v / 1e6).toFixed(v >= 1e7 ? 1 : 2).replace('.', c) + 'M';
+  if (v >= 1e4) return Math.round(v / 1e3) + 'k';
+  return fmt(v);
+}
+function tuLeft(ms) { const m = Math.max(0, Math.floor(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), mi = m % 60; return d ? d + QL(d === 1 ? ' Tag' : ' Tage', 'd') + (h ? ' ' + h + QL(' Std', 'h') : '') : h ? h + QL(' Std ', 'h ') + mi + ' min' : mi + ' min'; }
 // ---- Server ----
 async function tuLoad(force) {
   const w = tuWeek(); if (!force && TU.wk === w.wk && Date.now() - TU.at < 45000) return;
@@ -6195,7 +6246,7 @@ function tuOpenView() { try { const w = tuWeek(), m = tuMine(w.wk); return tuPla
 function tuShow(view) { TU.view = view || tuOpenView(); const d = lootDlg(); d.hidden = false; ltBusy = false; lootBarUpd(); d.querySelector('.ldc').classList.remove('dly'); d.querySelector('.ldc').classList.add('tuw'); $('ldTitle').textContent = QL('Wochenturnier', 'Weekly Tournament'); tuRender(); tuLoad(true); tuLoadHist(true); }
 function tuRow(h, i, g, P, me, best) {
   const tv = h.t || {}, isMe = h.id === me;
-  return `<li class="${isMe ? 'me' : ''}${i < 3 ? ' top' + (i + 1) : ''}"><span class="pos">${h.rk || i + 1}</span><span class="who">${typeof rankAv === 'function' ? rankAv(h, me) : ''}<b${typeof rankNm === 'function' ? rankNm(h, me) : ''}>${esc(h.n || '???')}</b></span>${P.t.map(t => `<span class="tv${tv[t] == null ? ' none' : best && best[t] === tv[t] ? ' best' : ''}">${tv[t] != null ? tuFmt(g.id, tv[t]) : '–'}</span>`).join('')}<span class="pts">${tuFmt(g.id, h.tot)}</span></li>`;
+  return `<li class="${isMe ? 'me' : ''}${i < 3 ? ' top' + (i + 1) : ''}"><span class="pos">${h.rk || i + 1}</span><span class="who">${typeof rankAv === 'function' ? rankAv(h, me) : ''}<b${typeof rankNm === 'function' ? rankNm(h, me) : ''}>${esc(h.n || '???')}</b></span>${P.t.map(t => `<span class="tv${tv[t] == null ? ' none' : best && best[t] === tv[t] ? ' best' : ''}">${tv[t] != null ? `<i class="vf">${tuFmt(g.id, tv[t])}</i><i class="vs">${tuShort(g.id, tv[t])}</i>` : '–'}</span>`).join('')}<span class="pts">${tuFmt(g.id, h.tot)}</span></li>`;
 }
 function tuHead(P) { return `<li class="tu-hd"><span class="pos">#</span><span class="who">${QL('Spieler', 'Player')}</span>${P.t.map(t => `<span class="th" style="${tuImg(t)}"><b>${esc(tuTN(t))}</b></span>`).join('')}<span class="pts">${QL('Gesamt', 'Total')}</span></li>`; }
 function tuBest(rows, g, P) { const b = {}; P.t.forEach(t => { const v = rows.map(r => (r.t || {})[t]).filter(x => x != null); if (v.length) b[t] = g.d < 0 ? Math.min(...v) : Math.max(...v); }); return b; }
