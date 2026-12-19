@@ -5473,7 +5473,7 @@ function lootFinish(g) {
 }
 function lootOver(g) {
   const n = g.coinN | 0;
-  return (n > 0 ? `<div class="lover"><span class="lo-c">+${n}${LT_IC.coin}</span><span class="lo-t"><b>Lightning Coins</b><small>${QL('1 Coin pro 100.000 Punkte', '1 coin per 100,000 points')}</small></span></div>` : '') + lootBar();
+  return (n > 0 ? `<div class="lover"><span class="lo-c">+${n}${LT_IC.coin}</span><span class="lo-t"><b>Lightning Coins</b><small>${QL('1 Coin pro 100.000 Punkte', '1 coin per 100,000 points')}</small></span></div>` : '');   // keine Sammlungs-Leiste im Game-Over
 }
 // Vergleich unter der Punktzahl: nur Gutes oder ein greifbares Ziel
 function goCmp(g, diff) {
@@ -5989,7 +5989,15 @@ async function tuLoad(force) {
   TU.wk = w.wk; TU.at = Date.now();
   try { const d = await rpc('turnier_tab', { p_wk: w.wk, p_me: tuId() }); TU.tab = d && typeof d === 'object' ? d : { n: 0, top: [], me: null }; TU.off = false; }
   catch (e) { if (e && e.code === 'NO_SQL') TU.off = true; }
+  try { tuSync(w.wk); } catch (e) {}
   tuHome(); if (lootOpen() && LD.querySelector('.tu')) tuRender();
+}
+function tuSync(wk) {   // was der Server für diesen Account schon kennt, gilt auf jedem Gerät als gespielt
+  const t = TU.tab, id = tuId(); if (!t || !id) return;
+  const r = (t.me && t.me.id === id ? t.me : null) || (t.top || []).find(x => x.id === id); if (!r || !r.t) return;
+  const mine = tuMine(wk); let ch = false;
+  for (const k of Object.keys(r.t)) if (r.t[k] != null && !(k in mine)) { tuMark(wk, k, r.t[k]); ch = true; }
+  if (ch) tuHome();
 }
 async function tuLoadHist(force) {
   if (!force && TU.hist && Date.now() - TU.histAt < 300000) return;
@@ -6013,8 +6021,11 @@ async function tuFlush() {
   tuLoad(true);
 }
 // ---- Spiel ----
-function tuPlay(tbl) {
+async function tuPlay(tbl) {
   const w = tuWeek(), P = tuPlan(w.idx); if (!P.t.includes(tbl) || tuPlayed(w.wk, tbl)) return;
+  if (tuSt().q && tuSt().q.length) { try { await tuFlush(); } catch (e) {} }
+  try { await tuLoad(true); } catch (e) {}
+  if (tuPlayed(w.wk, tbl)) { if (lootOpen() && LD.querySelector('.tu')) tuRender(); return; }   // auf einem anderen Gerät schon gespielt
   try { sessionStorage.setItem('kb-turn-go', JSON.stringify({ wk: w.wk, tbl, t: Date.now() })); } catch (e) {}
   lootClose(); AG.off = true;
   try { pickTable(tbl, true); } catch (e) {}
