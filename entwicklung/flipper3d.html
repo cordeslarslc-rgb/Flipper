@@ -1573,7 +1573,7 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
 .lcprog { position: relative; height: 22px; margin: 2px 0 12px; border-radius: 999px; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.1); overflow: hidden; }
 .lcprog i { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: linear-gradient(90deg, #f0a41a, #ffd84d 70%, #fff3b0); box-shadow: 0 0 12px rgba(255,200,60,.6); }
 .lcprog span { position: relative; display: block; line-height: 20px; font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.8); }
-.ldc .lctabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+.ldc .lctabs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
 .ldc .lctabs button { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; padding: 6px 4px 7px; border-radius: 12px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.04); color: #b8c4e6; font: inherit; cursor: pointer; transition: background .15s, border-color .15s, transform .15s; }
 .ldc .lctabs button:hover { background: rgba(255,255,255,.08); transform: translateY(-1px); }
 .ldc .lctabs button[aria-pressed="true"] { background: linear-gradient(180deg, rgba(255,216,77,.2), rgba(255,216,77,.05)); border-color: rgba(255,216,77,.75); color: #fff; box-shadow: 0 0 14px rgba(255,200,60,.22); }
@@ -1613,7 +1613,7 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
 .lci-lk svg { width: 12px; height: 12px; }
 .lbtn .lorb-s { width: 16px; height: 16px; margin-right: 7px; vertical-align: -3px; }
 @media (max-width: 560px) {
-  .ldc .lctabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .ldc .lctabs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
   .ldc .lctabs button { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 4px; padding: 6px 6px 7px; text-align: left; }
   .ldc .lctabs .ltic { grid-row: 1 / 3; width: 26px; }
   .ldc .lctabs b { font-size: .6rem; letter-spacing: 0; } .ldc .lctabs small { font-size: .62rem; }
@@ -1657,6 +1657,45 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
 .lmys { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; font: 400 1.5rem/1 "Lilita One", var(--display); font-style: normal; color: color-mix(in srgb, var(--rc) 70%, #fff); background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--rc) 30%, #1c2a55), #0a1030 72%); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--rc) 50%, transparent), 0 0 16px color-mix(in srgb, var(--rc) 28%, transparent); text-shadow: 0 0 8px color-mix(in srgb, var(--rc) 70%, transparent); }
 .lci.lock .lic { filter: none; opacity: 1; }
 .lci-on { z-index: 3; }
+
+/* Schleuder- und Spur-Bilder */
+.li-sl { display: block; width: 36px; height: 44px; font-style: normal; background-size: 100% 100%, 260% 260% !important; clip-path: polygon(18% 2%, 96% 98%, 4% 98%); filter: drop-shadow(0 2px 3px rgba(0,0,0,.5)); }
+.li-sl.rb { animation: lsl 4s linear infinite; }
+@keyframes lsl { to { background-position: 0 0, -150px 0; } }
+.ltic > .li-sl { width: 18px; height: 22px; }
+.lci .lic .li-sl { width: 34px; height: 42px; }
+.li-trail2 { display: block; width: 76px; height: 27px; font-style: normal; background: center / contain no-repeat; }
+.ltic > .li-trail2 { width: 34px; height: 13px; }
+.lcur-ic .li-trail2 { width: 56px; height: 20px; }
+/* Bestenliste mit Profilbild */
+.rank li:has(.rav) { grid-template-columns: auto 34px minmax(0,1fr) auto !important; }
+.rank li:has(.rav) .who { min-width: 0; }
+.rav { display: grid; place-items: center; width: 34px; height: 34px; }
+.rav .av { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 400 .95rem/1 "Lilita One", var(--display); color: #2a1600; }
+.rav .av.emo { font-size: .95rem; }
+@media (max-width: 600px) { .rank li:has(.rav) { grid-template-columns: auto 30px minmax(0,1fr) auto !important; gap: 8px !important; } .rav { width: 30px; height: 30px; } .rav .av { width: 25px; height: 25px; font-size: .85rem; } }
+.pav.lav { overflow: visible; }
+.pav.lav.emo { font-size: 2rem; }
+/* Profilbild-Knopf oben (Handy hochkant, dort fehlt sonst das Profil) */
+.mh-dav { display: none; }
+@media (orientation: portrait) {
+  #mhLoot .mh-dav { display: grid; place-items: center; flex: none; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: rgba(4,8,24,.55); cursor: pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  #mhLoot .mh-dav .av { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 400 .95rem/1 "Lilita One", var(--display); color: #2a1600; }
+}
+/* Countdown bis zum nächsten Spiel: immer sichtbar unten */
+.agbar { position: fixed; z-index: 8500; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); transform: translateX(-50%); display: flex; align-items: stretch; gap: 0; border-radius: 999px; background: linear-gradient(180deg, rgba(20,32,78,.96), rgba(8,14,40,.96)); border: 1px solid rgba(110,240,255,.55); box-shadow: 0 10px 30px rgba(0,0,0,.55), 0 0 22px rgba(80,230,255,.25); animation: agin .35s ease-out; }
+.agbar[hidden] { display: none; }
+@keyframes agin { from { opacity: 0; transform: translate(-50%, 16px); } }
+.agb-go { display: flex; align-items: center; gap: 10px; padding: 7px 14px 7px 7px; border: 0; background: none; color: #fff; font: inherit; cursor: pointer; text-align: left; }
+.agb-ring { position: relative; flex: none; width: 42px; height: 42px; display: grid; place-items: center; }
+.agb-ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.agb-ring circle { fill: none; stroke: rgba(255,255,255,.14); stroke-width: 3.2; }
+.agb-ring .agb-p { stroke: #5ef0ff; stroke-linecap: round; stroke-dasharray: 97.4; transition: stroke-dashoffset .9s linear; filter: drop-shadow(0 0 3px #5ef0ff); }
+.agb-ring b { position: relative; font: 400 1.15rem/1 "Lilita One", var(--display); color: #fff; }
+.agb-t { display: flex; flex-direction: column; font-weight: 800; font-size: .9rem; line-height: 1.2; white-space: nowrap; }
+.agb-t small { font-weight: 600; font-size: .74rem; color: #9fdcf0; }
+.agb-x { flex: none; width: 44px; border: 0; border-left: 1px solid rgba(255,255,255,.12); border-radius: 0 999px 999px 0; background: none; color: #c8d4f0; font-size: 1rem; cursor: pointer; }
+.agb-x:hover { color: #fff; background: rgba(255,255,255,.06); }
 </style>
 <script>
 // Neuer Aufruf der Seite (kein Neuladen durch Tischwechsel/Live/Battle): zufälliger Tisch und sofort spielen, ohne Menü
@@ -1668,7 +1707,7 @@ body:is(.nobox, .lowgfx) .stat:not(:has(#score)):not(:has(#ball)) { display: non
     if (!fresh || ss.getItem('flipper-watch') || ss.getItem('flipper-open-live') || ss.getItem('flipper-autostart') || ss.getItem('flipper-bswitch')) return;
     var all = ['nachtfalter', 'tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang', 'piratenbucht'];
     var neu = !localStorage.getItem('flipper-table') && !localStorage.getItem('kb-seen');   // allererster Besuch: immer Tiefsee
-    localStorage.setItem('flipper-table', neu ? 'tiefsee' : all[Math.floor(Math.random() * all.length)]);
+    localStorage.setItem('flipper-table', all[Math.floor(Math.random() * all.length)]);
     localStorage.setItem('kb-seen', '1');
     ss.setItem('flipper-autostart', '1');
   } catch (e) {}
@@ -4843,7 +4882,7 @@ function ltMerge(arr) {   // Stand von anderen Geräten übernehmen: Sammlung zu
   if (best) { L.c = Math.max(0, best.c | 0); if (best.eq && typeof best.eq === 'object') L.eq = Object.assign({}, best.eq); if (best.day) L.day = best.day; if (best.dv) L.dv = best.dv; L.w = L.w || best.w | 0; L.box = best.box | 0; if (best.nx && typeof best.nx === 'object') L.nx = best.nx; L.opened = Math.max(L.opened | 0, best.opened | 0); L.t = +best.t; ch = true; }
   if (!ch) return;
   const j = JSON.stringify(L); try { localStorage.setItem(LT_KEY, j); } catch (e) {} const d = ltCG(); if (d) { try { d.setItem(LT_KEY, j); } catch (e) {} }
-  lootBarUpd(); try { ballSkin(); flipSkin(); } catch (e) {} try { mhMeRe(); } catch (e) {}
+  lootBarUpd(); try { ballSkin(); flipSkin(); slSkin(); trSkin(); } catch (e) {} try { mhMeRe(); } catch (e) {}
 }
 { let n = 0; const tm = setInterval(() => { const d = ltCG(); if (!d) { if (++n > 60) clearInterval(tm); return; } clearInterval(tm);
   let v = null; try { v = JSON.parse(d.getItem(LT_KEY) || 'null'); } catch (e) {} if (v) ltMerge([v]); else if (lt().t) { try { d.setItem(LT_KEY, JSON.stringify(lt())); } catch (e) {} } }, 500); }
@@ -4861,8 +4900,8 @@ const LT_R = [
   { de: 'Episch', en: 'Epic', c: '#c06bff', w: 10, dup: 10 },
   { de: 'Legendär', en: 'Legendary', c: '#ffc83d', w: 3, dup: 25 },
 ];
-const LT_CAT = { ball: ['Kugel', 'Ball'], flip: ['Flipper-Farbe', 'Flipper color'], trail: ['Kugel-Spur', 'Ball trail'], snd: ['Flipper-Klang', 'Flipper sound'], av: ['Profilbild', 'Avatar'], fr: ['Profil-Rahmen', 'Avatar frame'], bon: ['Bonus', 'Bonus'] };
-const LT_ORDER = ['ball', 'flip', 'trail', 'snd', 'av', 'fr'];
+const LT_CAT = { ball: ['Kugel', 'Ball'], flip: ['Flipper-Farbe', 'Flipper color'], sl: ['Schleudern', 'Slingshots'], trail: ['Kugel-Spur', 'Ball trail'], snd: ['Flipper-Klang', 'Flipper sound'], av: ['Profilbild', 'Avatar'], fr: ['Profil-Rahmen', 'Avatar frame'], bon: ['Bonus', 'Bonus'] };
+const LT_ORDER = ['ball', 'flip', 'sl', 'trail', 'snd', 'av', 'fr'];
 const ltBg = (a, b, c) => `radial-gradient(circle at 35% 30%,${a},${b} 40%,${c})`;
 const LT_ITEMS = [
   // Kugeln
@@ -4889,18 +4928,30 @@ const LT_ITEMS = [
   { id: 'f8', cat: 'flip', de: 'Lava', en: 'Lava', r: 2, col: 0xffffff, ro: .7, tex: 'lavaF', em: 0xffffff, emI: 1, emT: 1, scroll: .05, pulse: 1 },
   { id: 'f9', cat: 'flip', de: 'Schaltkreis', en: 'Circuit', r: 2, col: 0xffffff, met: .3, ro: .3, tex: 'circuit', em: 0xffffff, emI: 1.1, emT: 1, pulse: 1 },
   { id: 'f10', cat: 'flip', de: 'Regenbogen', en: 'Rainbow', r: 3, col: 0xffffff, ro: .2, tex: 'rainbow', em: 0xffffff, emI: .55, emT: 1, scroll: .25, rainbow: 1 },
+  // Schleudern (die Dreiecke über den Flippern)
+  { id: 'g0', cat: 'sl', de: 'Standard', en: 'Standard', r: -1, css: 'linear-gradient(160deg,rgba(255,255,255,.85),rgba(110,220,220,.55))' },
+  { id: 'g1', cat: 'sl', de: 'Carbon', en: 'Carbon', r: 0, col: 0xffffff, met: .4, ro: .3, tex: 'carbon' },
+  { id: 'g2', cat: 'sl', de: 'Tarnmuster', en: 'Camo', r: 0, col: 0xffffff, ro: .6, tex: 'camo' },
+  { id: 'g3', cat: 'sl', de: 'Zebra', en: 'Zebra', r: 0, col: 0xffffff, ro: .4, tex: 'zebraF' },
+  { id: 'g4', cat: 'sl', de: 'Zielflagge', en: 'Checkered Flag', r: 0, col: 0xffffff, ro: .3, tex: 'racing' },
+  { id: 'g5', cat: 'sl', de: 'Eiskristall', en: 'Ice Crystal', r: 1, col: 0xc8f6ff, met: .1, ro: .04, op: .6, em: 0x5ad0ff, emI: .7, css: 'linear-gradient(160deg,#fff,#bff0ff 40%,#4ab8ff 75%,#e8fbff)' },
+  { id: 'g6', cat: 'sl', de: 'Gold', en: 'Gold', r: 1, col: 0xffcf4a, met: 1, ro: .14, css: 'linear-gradient(160deg,#fff6c8,#ffd24a 35%,#a6761a 70%,#ffe68a)' },
+  { id: 'g7', cat: 'sl', de: 'Flammen', en: 'Flames', r: 1, col: 0xffffff, ro: .3, tex: 'flames', em: 0xffffff, emI: .45, emT: 1, scroll: .12 },
+  { id: 'g8', cat: 'sl', de: 'Lava', en: 'Lava', r: 2, col: 0xffffff, ro: .7, tex: 'lavaF', em: 0xffffff, emI: 1, emT: 1, scroll: .05, pulse: 1 },
+  { id: 'g9', cat: 'sl', de: 'Galaxie', en: 'Galaxy', r: 2, col: 0xffffff, met: .3, ro: .3, tex: 'galaxy', em: 0xffffff, emI: .9, emT: 1, scroll: .02 },
+  { id: 'g10', cat: 'sl', de: 'Blitzfeld', en: 'Lightning Field', r: 3, col: 0xffffff, ro: .2, tex: 'bolt', em: 0xffffff, emI: 1.3, emT: 1, scroll: .3, pulse: 2 },
   // Kugel-Spuren
   { id: 't0', cat: 'trail', de: 'Keine', en: 'None', r: -1, css: 'transparent' },
-  { id: 't1', cat: 'trail', de: 'Komet', en: 'Comet', r: 0, css: '#ffffff' },
-  { id: 't2', cat: 'trail', de: 'Blaues Glühen', en: 'Blue Glow', r: 0, css: '#4d9aff' },
-  { id: 't3', cat: 'trail', de: 'Grünes Glühen', en: 'Green Glow', r: 0, css: '#4dff73' },
-  { id: 't4', cat: 'trail', de: 'Rotes Glühen', en: 'Red Glow', r: 0, css: '#ff4040' },
-  { id: 't5', cat: 'trail', de: 'Funkenregen', en: 'Spark Shower', r: 1, css: '#ff9a20' },
-  { id: 't6', cat: 'trail', de: 'Seifenblasen', en: 'Bubbles', r: 1, css: '#9fdcff' },
-  { id: 't7', cat: 'trail', de: 'Sternenstaub', en: 'Stardust', r: 1, css: '#ffe680' },
-  { id: 't8', cat: 'trail', de: 'Feuer', en: 'Fire', r: 2, css: 'linear-gradient(90deg,transparent,#f30,#fa0,#ff6)' },
-  { id: 't9', cat: 'trail', de: 'Gift', en: 'Toxic', r: 2, css: 'linear-gradient(90deg,transparent,#a3f,#5f3)' },
-  { id: 't10', cat: 'trail', de: 'Regenbogen', en: 'Rainbow', r: 3, css: 'linear-gradient(90deg,transparent,#f33,#fa0,#ee0,#3d3,#0cf,#55f)' },
+  { id: 't1', cat: 'trail', de: 'Komet', en: 'Comet', r: 0 },
+  { id: 't2', cat: 'trail', de: 'Seifenblasen', en: 'Bubbles', r: 0 },
+  { id: 't3', cat: 'trail', de: 'Pixel', en: 'Pixels', r: 0 },
+  { id: 't4', cat: 'trail', de: 'Konfetti', en: 'Confetti', r: 0 },
+  { id: 't5', cat: 'trail', de: 'Herzen', en: 'Hearts', r: 1 },
+  { id: 't6', cat: 'trail', de: 'Sternenstaub', en: 'Stardust', r: 1 },
+  { id: 't7', cat: 'trail', de: 'Schneeflocken', en: 'Snowflakes', r: 1 },
+  { id: 't8', cat: 'trail', de: 'Feuerschweif', en: 'Fire Tail', r: 2 },
+  { id: 't9', cat: 'trail', de: 'Blitzschlag', en: 'Lightning Strike', r: 2 },
+  { id: 't10', cat: 'trail', de: 'Regenbogen-Komet', en: 'Rainbow Comet', r: 3 },
   // Flipper-Klänge
   { id: 's0', cat: 'snd', de: 'Standard', en: 'Standard', r: -1 },
   { id: 's1', cat: 'snd', de: 'Holz-Klack', en: 'Wood Clack', r: 0 },
@@ -4982,6 +5033,24 @@ function lootOver(g) {
 // ---------- Profilbild ----------
 const ltFr = () => { const f = ltEq('fr'); return f && f.r >= 0 ? ' fr-' + f.id : ''; };
 function lootAv(n) { const a = ltEq('av') || LT_BY.a0, t = a.e || esc((n || '?').trim()[0] || '?').toUpperCase(); return `<span class="av lav${ltFr()}${a.e ? ' emo' : ''}" aria-hidden="true" style="background:${a.css}">${t}</span>`; }
+// Profilbild eines anderen Spielers (aus seinem Profil: eq = { av, fr })
+function ltAvOf(eq, n, cls = 'av') {
+  const a = eq && LT_BY[eq.av] && LT_BY[eq.av].cat === 'av' ? LT_BY[eq.av] : LT_BY.a0, f = eq && LT_BY[eq.fr], fr = f && f.cat === 'fr' && f.r >= 0 ? ' fr-' + f.id : '';
+  const t = a.e || esc((n || '?').trim()[0] || '?').toUpperCase(); return `<span class="${cls} lav${fr}${a.e ? ' emo' : ''}" aria-hidden="true" style="background:${a.css}">${t}</span>`;
+}
+// Bestenliste: Profilbilder der anderen in einem Rutsch vom Server holen (SQL-Funktion profile_avatars)
+const AVC = {}; let avQ = new Set(), avT = 0, avOff = false;
+function rankAv(h, meId) {
+  if ((meId && h.id === meId) || h.fresh) return `<span class="rav">${ltAvOf(lt().eq, h.n)}</span>`;
+  const id = h.id || '';
+  if (id && !(id in AVC) && !avOff && typeof rpc === 'function') { avQ.add(id); clearTimeout(avT); avT = setTimeout(avFetch, 250); }
+  return `<span class="rav">${ltAvOf(AVC[id] || null, h.n)}</span>`;
+}
+async function avFetch() {
+  const ids = [...avQ].slice(0, 60); avQ = new Set(); if (!ids.length) return; ids.forEach(i => AVC[i] = null);
+  try { const m = await rpc('profile_avatars', { p_ids: ids }); if (m && typeof m === 'object') { let ch = false; for (const i of ids) if (m[i]) { AVC[i] = m[i]; ch = true; } if (ch && menuOpen() && menuTab === 'hs') renderHs(); } }
+  catch (e) { if (e && e.code === 'NO_SQL') avOff = true; }
+}
 function lootAvTxt(n) { const a = ltEq('av'); return a && a.e ? a.e : esc((n || '?').trim()[0] || '?').toUpperCase(); }
 
 // ---------- Leiste im Menü ----------
@@ -4996,7 +5065,7 @@ function lootBar(home) {
   return `<div class="lbar${home ? ' mh-loot' : ''}"><span class="lcoins" title="Lightning Coins">${LT_IC.coin}<b>${L.c | 0}</b></span>`
     + `<button type="button" data-loot="daily" class="lb-gift${dOpen ? ' hot' : ''}" title="${QL('Tagesgeschenk', 'Daily gift')}">${LT_IC.gift}<span>${QL('Geschenk', 'Gift')}</span>${dOpen ? '<em></em>' : ''}</button>`
     + `<button type="button" data-loot="box" class="lb-box${can ? ' hot' : ''}" title="${QL('Blitzkugel öffnen', 'Open a Lightning Ball')}"><i class="lorb-s"></i><span>${QL('Öffnen', 'Open')}</span>${free ? `<em class="n">${free}</em>` : ''}</button>`
-    + `<button type="button" data-loot="coll" class="lb-coll" title="${QL('Sammlung', 'Collection')}">${LT_IC.coll}<span>${QL('Sammlung', 'Collection')}</span><small>${ltHave()}/60</small></button></div>`;
+    + `<button type="button" data-loot="coll" class="lb-coll" title="${QL('Sammlung', 'Collection')}">${LT_IC.coll}<span>${QL('Sammlung', 'Collection')}</span><small>${ltHave()}/${ltColl().length}</small></button></div>`;
 }
 function lootBarUpd() { const L = lt(); document.querySelectorAll('.ldh .lcoins b, .lbar:not(.mh-loot) .lcoins b').forEach(b => b.textContent = String(L.c | 0)); try { lootDock(); } catch (e) {} }
 function lootDock() {   // Startmenü: Coins, Geschenk, Blitzkugel, Sammlung oben rechts in der Kopfzeile
@@ -5004,6 +5073,8 @@ function lootDock() {   // Startmenü: Coins, Geschenk, Blitzkugel, Sammlung obe
   if (!d) { const hd = m.querySelector('.menu-head'); if (!hd) return; d = document.createElement('div'); d.id = 'mhLoot'; d.innerHTML = '<div id="mhLootIn"></div>'; hd.parentNode.insertBefore(d, hd); }
   const o = $('mhOnl'); if (o && o.parentNode !== d) d.insertBefore(o, d.firstChild);   // „Spieler online“ steht mit in der Leiste
   const inn = $('mhLootIn'), h = lootBar(true); if (inn._h !== h) { inn._h = h; inn.innerHTML = h; }
+  let pb = $('mhDav'); if (!pb) { pb = document.createElement('button'); pb.type = 'button'; pb.id = 'mhDav'; pb.className = 'mh-dav'; pb.title = QL('Dein Profil', 'Your profile'); pb.onclick = e => { e.stopPropagation(); AG.off = true; const t = document.querySelector('.tabs [data-tab="profile"]'); if (t) t.click(); }; d.insertBefore(pb, d.firstChild); }
+  const nm = (typeof ACC !== 'undefined' && ACC.name) || (typeof playerTag !== 'undefined' && playerTag) || '', ph = ltAvOf(lt().eq, nm); if (pb._h !== ph) { pb._h = ph; pb.innerHTML = ph; }
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-loot]'); if (!b) return; e.preventDefault(); e.stopPropagation(); AG.off = true; lootShow(b.dataset.loot); }, true);
 
@@ -5071,11 +5142,40 @@ function ltPaint(kind) {
   return (LT_CV[kind] = c);
 }
 const ltURL = kind => LT_URL[kind] || (LT_URL[kind] = ltPaint(kind).toDataURL('image/jpeg', .86));
+// Leuchtpunkte für die Kugel-Spuren (Formen) und ihre Vorschau-Bilder
+const LT_SPR = {};
+function ltSprite(kind) {
+  if (LT_SPR[kind]) return LT_SPR[kind];
+  const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.translate(32, 32);
+  if (kind === 'glow') { const gr = g.createRadialGradient(0, 0, 0, 0, 0, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.35, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(-32, -32, 64, 64); }
+  else if (kind === 'ring') { g.strokeStyle = '#fff'; g.lineWidth = 4; g.beginPath(); g.arc(0, 0, 22, 0, 7); g.stroke(); g.fillStyle = 'rgba(255,255,255,.18)'; g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(-8, -9, 6, 3.5, -.7, 0, 7); g.fill(); }
+  else if (kind === 'square') { g.fillStyle = '#fff'; g.fillRect(-18, -18, 36, 36); }
+  else if (kind === 'heart') { g.fillStyle = '#fff'; g.beginPath(); g.moveTo(0, 22); g.bezierCurveTo(-34, -2, -20, -30, 0, -12); g.bezierCurveTo(20, -30, 34, -2, 0, 22); g.fill(); }
+  else if (kind === 'star') { g.fillStyle = '#fff'; g.shadowColor = '#fff'; g.shadowBlur = 8; g.beginPath(); for (let k = 0; k < 10; k++) { const r = k % 2 ? 9 : 26, a = k * Math.PI / 5 - Math.PI / 2; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.fill(); }
+  else if (kind === 'flake') { g.strokeStyle = '#fff'; g.lineWidth = 4; g.lineCap = 'round'; for (let k = 0; k < 6; k++) { g.save(); g.rotate(k * Math.PI / 3); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -26); g.moveTo(0, -15); g.lineTo(-8, -22); g.moveTo(0, -15); g.lineTo(8, -22); g.stroke(); g.restore(); } }
+  return (LT_SPR[kind] = c);
+}
+const LT_TRV = { t1: ['glow', ['#cfe8ff', '#ffffff']], t2: ['ring', ['#a8dcff', '#ffc8f0', '#c8ffe8']], t3: ['square', ['#ff4a9a', '#4affe0', '#fff04a', '#8a8aff']], t4: ['square', ['#ff4a4a', '#ffd84a', '#4ad8ff', '#7aff4a', '#ff7aff']],
+  t5: ['heart', ['#ff4a8a', '#ff8ab8']], t6: ['star', ['#ffe680', '#ffffff']], t7: ['flake', ['#e8f8ff', '#a8e0ff']], t8: ['glow', ['#ffe070', '#ff8a10', '#ff3a00']], t9: ['glow', ['#bff4ff', '#6ac8ff']], t10: ['glow', ['#ff3a3a', '#ffaa00', '#eeee00', '#33dd33', '#00ccff', '#5555ff', '#cc33ff']] };
+function ltTrailPrev(id) {
+  const k = 'trl_' + id; if (LT_CV[k]) return LT_CV[k];
+  const c = document.createElement('canvas'); c.width = 160; c.height = 56; const g = c.getContext('2d'), [sp, cols] = LT_TRV[id], im = ltSprite(sp);
+  const tc = document.createElement('canvas'); tc.width = tc.height = 64; const tg = tc.getContext('2d');
+  if (id === 't9') { g.strokeStyle = '#bff4ff'; g.lineWidth = 2.5; g.shadowColor = '#6ac8ff'; g.shadowBlur = 8; g.beginPath(); let y = 28; g.moveTo(6, y); for (let x = 16; x < 140; x += 12) { y = 28 + (Math.random() - .5) * 26; g.lineTo(x, y); } g.stroke(); g.shadowBlur = 0; }
+  const n = 9; for (let i = 0; i < n; i++) { const f = i / (n - 1), x = 10 + f * 130, y = 28 + Math.sin(f * 5) * 9, s = (sp === 'glow' ? 26 : 14) * (.45 + f * .7);
+    tg.clearRect(0, 0, 64, 64); tg.globalCompositeOperation = 'source-over'; tg.drawImage(im, 0, 0); tg.globalCompositeOperation = 'source-in'; tg.fillStyle = id === 't10' ? cols[i % cols.length] : cols[i % cols.length]; tg.fillRect(0, 0, 64, 64);
+    g.globalAlpha = .25 + f * .75; g.globalCompositeOperation = sp === 'glow' ? 'lighter' : 'source-over'; g.drawImage(tc, x - s / 2, y - s / 2, s, s); }
+  g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  const bg = g.createRadialGradient(148, 28, 0, 148, 28, 12); bg.addColorStop(0, '#fff'); bg.addColorStop(.6, '#c9c7d0'); bg.addColorStop(1, '#55535c'); g.fillStyle = bg; g.beginPath(); g.arc(148, 28, 9, 0, 7); g.fill();
+  return (LT_CV[k] = c);
+}
+const ltTrailURL = id => LT_URL['trl_' + id] || (LT_URL['trl_' + id] = ltTrailPrev(id).toDataURL('image/png'));
 function ltIcon(it, big) {
   const c = it.cat;
   if (c === 'ball') return it.tex ? `<i class="li-ball tx${it.pulse ? ' pulse' : ''}" style="background-image:radial-gradient(circle at 34% 28%,rgba(255,255,255,.7),rgba(255,255,255,0) 34%),url(${ltURL(it.tex)})"></i>` : `<i class="li-ball" style="background:${it.css}"></i>`;
   if (c === 'flip') return it.tex ? `<i class="li-flip tx${it.scroll ? ' rb' : ''}" style="background-image:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0) 45%,rgba(0,0,0,.25)),url(${ltURL(it.tex)})"></i>` : `<i class="li-flip" style="background:${it.css}"></i>`;
-  if (c === 'trail') return it.r < 0 ? '<i class="li-none">–</i>' : `<i class="li-trail" style="--t:${it.css}"></i>`;
+  if (c === 'trail') return it.r < 0 ? '<i class="li-none">–</i>' : `<i class="li-trail2" style="background-image:url(${ltTrailURL(it.id)})"></i>`;
+  if (c === 'sl') return `<i class="li-sl${it.scroll ? ' rb' : ''}" style="background-image:linear-gradient(160deg,rgba(255,255,255,.45),rgba(255,255,255,0) 50%,rgba(0,0,0,.25)),${it.tex ? `url(${ltURL(it.tex)})` : it.css}"></i>`;
   if (c === 'snd') return `<i class="li-snd">${it.r < 0 ? '🔈' : it.r >= 2 ? '🔊' : '🔉'}</i>`;
   if (c === 'av') return `<i class="lav" style="background:${it.css}">${it.e || esc(((ACC_OK && ACC.name) || playerTag || '?').trim()[0] || '?').toUpperCase()}</i>`;
   if (c === 'fr') return `<i class="lav fr-${it.id}" style="background:linear-gradient(135deg,#2b3a7a,#101a40)">🙂</i>`;
@@ -5160,13 +5260,13 @@ function lootWin(B, res) {
 }
 function lootEquip(it) {
   const L = lt(); L.eq[it.cat] = it.id; ltSave();
-  if (it.cat === 'ball') ballSkin(); else if (it.cat === 'flip') flipSkin(); else if (it.cat === 'snd') SFX.flip(); else if (it.cat === 'av' || it.cat === 'fr') mhMeRe();
+  if (it.cat === 'ball') ballSkin(); else if (it.cat === 'flip') flipSkin(); else if (it.cat === 'sl') slSkin(); else if (it.cat === 'trail') trSkin(); else if (it.cat === 'snd') SFX.flip(); else if (it.cat === 'av' || it.cat === 'fr') mhMeRe();
 }
 // Sammlung
 function lootColl(B) {
   const L = lt(), have = ltHave();
   const lockSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 10V7a5 5 0 0 1 10 0v3h1.2c.9 0 1.6.7 1.6 1.6v8.2c0 .9-.7 1.6-1.6 1.6H5.8c-.9 0-1.6-.7-1.6-1.6v-8.2c0-.9.7-1.6 1.6-1.6zm2.4 0h5.2V7a2.6 2.6 0 0 0-5.2 0z"/></svg>';
-  let h = `<div class="lcprog"><i style="width:${(have / 60 * 100).toFixed(1)}%"></i><span>${have} / 60 ${QL('gesammelt', 'collected')}</span></div>`;
+  let h = `<div class="lcprog"><i style="width:${(have / ltColl().length * 100).toFixed(1)}%"></i><span>${have} / ${ltColl().length} ${QL('gesammelt', 'collected')}</span></div>`;
   h += '<div class="lctabs">' + LT_ORDER.map(c => { const n = ltColl().filter(it => it.cat === c && L.own[it.id]).length, e = ltEq(c) || LT_ITEMS.find(it => it.cat === c); return `<button type="button" data-cat="${c}" aria-pressed="${c === ltColCat}"><span class="ltic">${ltIcon(e)}</span><b>${QL(LT_CAT[c][0], LT_CAT[c][1])}</b><small>${n}/10</small><em style="width:${n * 10}%"></em></button>`; }).join('') + '</div>';
   const list = LT_ITEMS.filter(it => it.cat === ltColCat), curIt = ltEq(ltColCat) || list[0], cur = curIt.id, cR = LT_R[Math.max(0, curIt.r)];
   h += `<div class="lcur" style="--rc:${curIt.r < 0 ? '#8a9ab8' : cR.c}"><span class="lcur-ic">${ltIcon(curIt)}</span><span class="lcur-t"><small>${QL('Ausgerüstet', 'Equipped')}</small><b>${esc(ltName(curIt))}</b><em>${curIt.r < 0 ? QL('Standard', 'Default') : QL(cR.de, cR.en)}</em></span><span class="lcur-h">${ltColCat === 'snd' ? QL('Tippe auf einen Klang zum Anhören und Ausrüsten.', 'Tap a sound to hear and equip it.') : QL('Tippe auf ein Teil zum Ausrüsten. Was sich hinter den ? versteckt, findest du nur in der Blitzkugel.', 'Tap an item to equip it. What hides behind the ? can only be found in Lightning Balls.')}</span></div><div class="lgrid">`;
@@ -5178,12 +5278,20 @@ function lootColl(B) {
   h += `</div><div class="lacts"><button type="button" class="lbtn pri" data-go="box"><span class="lorb-s"></span>${QL('Blitzkugel öffnen', 'Open a Lightning Ball')} · ${(L.box | 0) > 0 ? QL('gratis', 'free') : LT_COST + ' ⚡'}</button><button type="button" class="lbtn" data-go="close">${QL('Fertig', 'Done')}</button></div>`;
   B.innerHTML = h;
   B.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { ltColCat = b.dataset.cat; lootColl(B); });
-  B.querySelectorAll('[data-eq]').forEach(b => { const go = () => { const it = LT_BY[b.dataset.eq]; if (it.cat === 'snd' && LT_SND[it.id]) { try { LT_SND[it.id](); } catch (e) {} } else if (it.cat === 'snd') flip0.call(SFX); L.eq[it.cat] = it.id; ltSave(); if (it.cat === 'ball') ballSkin(); else if (it.cat === 'flip') flipSkin(); else if (it.cat === 'av' || it.cat === 'fr') mhMeRe(); lootColl(B); }; b.onclick = go; b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; });
+  B.querySelectorAll('[data-eq]').forEach(b => { const go = () => { const it = LT_BY[b.dataset.eq]; if (it.cat === 'snd' && LT_SND[it.id]) { try { LT_SND[it.id](); } catch (e) {} } else if (it.cat === 'snd') flip0.call(SFX); L.eq[it.cat] = it.id; ltSave(); if (it.cat === 'ball') ballSkin(); else if (it.cat === 'sl') slSkin(); else if (it.cat === 'trail') trSkin(); else if (it.cat === 'flip') flipSkin(); else if (it.cat === 'av' || it.cat === 'fr') mhMeRe(); lootColl(B); }; b.onclick = go; b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; });
   ltWireGo(B);
 }
 
 // ---------- Nach dem Spiel: Willkommensgeschenk / Tagesgeschenk, „Nochmal“ mit Countdown ----------
-const AG = { tok: -1, n: 0, off: false, t: 0 };
+const AG = { tok: -1, n: 0, off: false, t: 0 }, AG_N = 20;
+function agBar(n) {   // gut sichtbare Leiste unten: „Nächstes Spiel in 17 s“ (auch wenn der Knopf weiter unten liegt)
+  let b = $('agBar');
+  if (n == null) { if (b) b.hidden = true; return; }
+  if (!b) { b = document.createElement('div'); b.id = 'agBar'; b.className = 'agbar'; b.innerHTML = '<button type="button" class="agb-go"><span class="agb-ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5"/><circle class="agb-p" cx="18" cy="18" r="15.5"/></svg><b></b></span><span class="agb-t"></span></button><button type="button" class="agb-x" aria-label="Abbrechen">✕</button>'; document.body.appendChild(b);
+    b.querySelector('.agb-go').onclick = () => { AG.off = true; agBar(null); menuAct('start'); }; b.querySelector('.agb-x').onclick = () => { AG.off = true; agBar(null); const s = document.querySelector('#menuActions [data-act="start"]'); if (s) { s.textContent = QL('Nochmal spielen', 'Play again'); s.classList.remove('agc'); } }; }
+  b.hidden = false; b.querySelector('.agb-ring b').textContent = Math.max(0, n); b.querySelector('.agb-t').innerHTML = QL('Nächstes Spiel startet gleich', 'Next game starts soon') + '<small>' + QL('Tippen = sofort spielen', 'Tap = play now') + '</small>';
+  b.querySelector('.agb-p').style.strokeDashoffset = (97.4 * (1 - Math.max(0, n) / AG_N)).toFixed(1);
+}
 function againTick() {
   const L = lt();
   const calm = menuOpen() && S.over && !S.entry && !VIEW && !(BATTLE && !BATTLE.running) && !lootOpen() && !document.hidden;
@@ -5196,16 +5304,16 @@ function againTick() {
       ltSave(); }
   }
   const btn = document.querySelector('#menuActions [data-act="start"]');
-  if (!(menuOpen() && menuState() === 'over' && menuTab === 'home' && btn)) { if (!menuOpen() || menuState() !== 'over') AG.tok = -1; return; }
-  if (AG.tok !== overTok) { AG.tok = overTok; AG.n = 10; AG.off = false; }
+  if (!(menuOpen() && menuState() === 'over' && menuTab === 'home' && btn)) { agBar(null); if (!menuOpen() || menuState() !== 'over') AG.tok = -1; return; }
+  if (AG.tok !== overTok) { AG.tok = overTok; AG.n = AG_N; AG.off = false; }
   const lbl = QL('Nochmal spielen', 'Play again');
-  if (AG.off || BATTLE || PICK !== TABLE_ID) { if (btn.textContent !== lbl) btn.textContent = lbl; btn.classList.remove('agc'); return; }
-  if (!calm) return;
-  AG.n--; btn.classList.add('agc'); btn.textContent = lbl + ' (' + Math.max(0, AG.n) + ')';
-  if (AG.n <= 0) { AG.off = true; btn.textContent = lbl; menuAct('start'); }
+  if (AG.off || BATTLE || PICK !== TABLE_ID) { if (btn.textContent !== lbl) btn.textContent = lbl; btn.classList.remove('agc'); agBar(null); return; }
+  if (!calm) { agBar(null); return; }
+  AG.n--; btn.classList.add('agc'); btn.textContent = lbl + ' (' + Math.max(0, AG.n) + ')'; agBar(AG.n);
+  if (AG.n <= 0) { AG.off = true; btn.textContent = lbl; agBar(null); menuAct('start'); }
 }
 setInterval(() => { try { againTick(); } catch (e) {} }, 1000);
-const agStop = e => { if (!menuOpen() || menuState() !== 'over') return; if (e.target && e.target.closest && e.target.closest('#menuActions [data-act="start"], .ldlg')) return; AG.off = true; };
+const agStop = e => { if (!menuOpen() || menuState() !== 'over') return; if (e.target && e.target.closest && e.target.closest('#menuActions [data-act="start"], .ldlg, #agBar')) return; AG.off = true; };
 document.addEventListener('pointerdown', agStop, true); document.addEventListener('wheel', agStop, { capture: true, passive: true }); document.addEventListener('keydown', e => { if (e.key !== ' ' && e.key !== 'Enter') agStop(e); }, true);
 
 const QUESTS = [
@@ -6676,7 +6784,7 @@ function chartSVG(hist, Wc = 620) {
 }
 function profHead() {
   const nm = playerTag || (typeof ACC !== 'undefined' && ACC.name) || '', na = ACHS.filter(([k]) => ACH[k]).length;
-  return `<div class="phead"><div class="pav">${esc((nm || '?').charAt(0).toUpperCase())}</div><div class="pinfo"><b>${esc(nm || 'Spieler')}</b><small>${esc(TBL_NAME[TABLE_ID] || TNAME)}</small></div><div class="pnums"><span><b>${fmt(LIFE.games || 0)}</b><small>Spiele</small></span><span><b>${fmt(LIFE.best || 0)}</b><small>Rekord</small></span><span><b>${na}/${ACHS.length}</b><small>Erfolge</small></span></div></div>`;
+  return `<div class="phead">${ltAvOf(lt().eq, nm, 'pav')}<div class="pinfo"><b>${esc(nm || 'Spieler')}</b><small>${esc(TBL_NAME[TABLE_ID] || TNAME)}</small></div><div class="pnums"><span><b>${fmt(LIFE.games || 0)}</b><small>Spiele</small></span><span><b>${fmt(LIFE.best || 0)}</b><small>Rekord</small></span><span><b>${na}/${ACHS.length}</b><small>Erfolge</small></span></div></div>`;
 }
 function renderStats() {
   const P = $('paneStats');
@@ -6834,7 +6942,7 @@ async function webLoadDay(force) {
 function rankList(rows, meId, empty) {
   if (!rows.length) return `<p class="empty">${empty}</p>`;
   const can = CLOUD.web && PROF.ok !== false;
-  return '<ol class="rank">' + rows.map((h, i) => `<li class="${i < 3 ? 'top top' + (i + 1) : ''}${meId && h.id === meId ? ' me' : ''}${h.fresh ? ' me' : ''}${can && /^[0-9a-f-]{36}$/.test(h.id || '') ? ' click" tabindex="0" role="button" data-pid="' + esc(h.id) + '" data-pn="' + esc(h.n) : ''}"><span class="pos">${i + 1}</span><span class="who"><b>${esc(h.n)}</b>${meId && h.id === meId ? '<em>du</em>' : ''}${h.lv || h.at || h.d ? `<small>${[h.lv ? 'Level ' + h.lv : '', whenTxt(h.at || h.d).replace(/ Uhr$/, '')].filter(Boolean).join(' · ')}</small>` : ''}</span><span class="pts">${h.ab ? '<span class="abx" title="Abgebrochen – nicht zu Ende gespielt">✕</span>' : ''}${fmt(h.s)}</span></li>`).join('') + '</ol>' + (rows.some(h => h.ab) ? '<p class="abnote"><span class="abx">✕</span>Spiel abgebrochen, nicht zu Ende gespielt</p>' : '');
+  return '<ol class="rank">' + rows.map((h, i) => `<li class="${i < 3 ? 'top top' + (i + 1) : ''}${meId && h.id === meId ? ' me' : ''}${h.fresh ? ' me' : ''}${can && /^[0-9a-f-]{36}$/.test(h.id || '') ? ' click" tabindex="0" role="button" data-pid="' + esc(h.id) + '" data-pn="' + esc(h.n) : ''}"><span class="pos">${i + 1}</span>${rankAv(h, meId)}<span class="who"><b>${esc(h.n)}</b>${meId && h.id === meId ? '<em>du</em>' : ''}${h.lv || h.at || h.d ? `<small>${[h.lv ? 'Level ' + h.lv : '', whenTxt(h.at || h.d).replace(/ Uhr$/, '')].filter(Boolean).join(' · ')}</small>` : ''}</span><span class="pts">${h.ab ? '<span class="abx" title="Abgebrochen – nicht zu Ende gespielt">✕</span>' : ''}${fmt(h.s)}</span></li>`).join('') + '</ol>' + (rows.some(h => h.ab) ? '<p class="abnote"><span class="abx">✕</span>Spiel abgebrochen, nicht zu Ende gespielt</p>' : '');
 }
 function renderHs() {
   const pane = $('paneHs'); if (!pane) return;
@@ -7848,11 +7956,12 @@ function extrude(shape, depth, mat, bevel = .05) {
 
 // ---------- Schleudern ----------
 const slingBodyMat = T8 ? woodMat : new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .15, metalness: 0, transparent: true, opacity: .55, emissive: COL.teal, emissiveIntensity: .35 });
+const SLING_M = [];
 const slingKick = slings.map(([A, B, Cc]) => {
   const pts = [A, B, Cc].map(p => P(...p)), ctr = pts.reduce((a, p) => [a[0] + p[0] / 3, a[1] + p[1] / 3], [0, 0]);
   const shrink = pts.map(p => [ctr[0] + (p[0] - ctr[0]) * .78, ctr[1] + (p[1] - ctr[1]) * .78]);
   const sh = new THREE.Shape(); sh.moveTo(shrink[0][0], -shrink[0][1]); sh.lineTo(shrink[1][0], -shrink[1][1]); sh.lineTo(shrink[2][0], -shrink[2][1]); sh.closePath();
-  add3(extrude(sh, .75, slingBodyMat, .08)).position.y = .05;
+  { const sm = add3(extrude(sh, .75, slingBodyMat, .08)); sm.position.y = .05; sm.userData.dyn = true; SLING_M.push(sm); }
   add3(tubeAlong([A, B, Cc, A].map(p => V(p[0], p[1], BR)), .09, T8 ? ropeMat : whiteRubber));
   const mat = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: COL.teal, emissiveIntensity: 2 });
   const [x1, z1] = pts[0], [x2, z2] = pts[2];
@@ -11622,6 +11731,22 @@ function flipSkin() {
   }
   flipMat.needsUpdate = true;
 }
+// Schleudern: eigenes Material je Design (das Original bleibt unangetastet, z. B. Holz in der Piratenbucht)
+const LT_SLM = {}, LT_TXS = {};
+function slSkin() {
+  const it = ltEq('sl');
+  if (!it || it.r < 0) { SLING_M.forEach(m => { m.material = slingBodyMat; }); return; }
+  let m = LT_SLM[it.id];
+  if (!m) {
+    m = new THREE.MeshStandardMaterial({ color: it.col, metalness: it.met || 0, roughness: it.ro != null ? it.ro : .4 });
+    if (m.metalness >= .3) { m.envMap = envTex; m.envMapIntensity = m.metalness >= .9 ? 1.1 : .6; }
+    if (it.op) { m.transparent = true; m.opacity = it.op; }
+    if (it.tex) { let t = LT_TXS[it.tex]; if (!t) { t = LT_TXS[it.tex] = new THREE.CanvasTexture(ltPaint(it.tex)); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(.55, .55); } m.map = t; if (it.emT) m.emissiveMap = t; }
+    if (it.em != null) { m.emissive.set(it.em); m.emissiveIntensity = it.emI || .5; }
+    LT_SLM[it.id] = m;
+  }
+  SLING_M.forEach(x => { x.material = m; });
+}
 function ltSweep(f0, f1, d, type, v) { const a = audio(); if (!a) return; const o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.setValueAtTime(f0, a.currentTime); o.frequency.exponentialRampToValueAtTime(f1, a.currentTime + d); env(g, v, d); o.connect(g).connect(master); o.start(); o.stop(a.currentTime + d + .02); }
 const LT_SND = {
   s1: () => { fxS('wood', .4, 1.45); thump(240, 100, .06, .3); },
@@ -11641,32 +11766,42 @@ SFX.flip = function () { const it = ltEq('snd'); if (it && LT_SND[it.id]) { buzz
 const TR_N = 700, trPos = new Float32Array(TR_N * 3), trCol = new Float32Array(TR_N * 3), trBase = new Float32Array(TR_N * 3), trVel = new Float32Array(TR_N * 3), trLife = new Float32Array(TR_N), trMax = new Float32Array(TR_N);
 for (let i = 0; i < TR_N; i++) trPos[i * 3 + 1] = -100;
 const trGeo = new THREE.BufferGeometry(); trGeo.setAttribute('position', new THREE.BufferAttribute(trPos, 3)); trGeo.setAttribute('color', new THREE.BufferAttribute(trCol, 3));
-const trTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.35, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
-const trMat = new THREE.PointsMaterial({ size: BR * 2.4, map: trTex, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
+const LT_SPT = {}; const sprTex = k => LT_SPT[k] || (LT_SPT[k] = new THREE.CanvasTexture(ltSprite(k)));
+const trMat = new THREE.PointsMaterial({ size: BR * 2.4, map: sprTex('glow'), vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
 const trPts = new THREE.Points(trGeo, trMat); trPts.userData.dyn = true; trPts.frustumCulled = false; trPts.visible = false; table.add(trPts);
 let trNext = 0, trHue = 0; const trLast = [];
 const hsl3 = h => { const c = new THREE.Color().setHSL(h % 1, 1, .55); return [c.r, c.g, c.b]; };
+const pick3 = a => a[Math.floor(Math.random() * a.length)];
 const TRS = {
-  t1: { life: .3, size: 1.1, c: () => [1, 1, 1] },
-  t2: { life: .4, size: 1.1, c: () => [.25, .55, 1] },
-  t3: { life: .4, size: 1.1, c: () => [.25, 1, .4] },
-  t4: { life: .4, size: 1.1, c: () => [1, .2, .2] },
-  t5: { life: .6, size: .55, c: () => [1, .5 + Math.random() * .35, .12], sp: 2.4, vy: 2, g: -10 },
-  t6: { life: 1, size: .9, c: () => [.45, .75, 1], sp: .5, vy: 1.3 },
-  t7: { life: .75, size: .5, c: () => Math.random() < .5 ? [1, .9, .45] : [1, 1, 1], sp: 1.3, tw: 1 },
-  t8: { life: .45, size: 1.2, c: () => [1, .3 + .45 * Math.random(), .04], vy: 2.4, sp: .7 },
-  t9: { life: .6, size: 1, c: () => Math.random() < .6 ? [.35, 1, .2] : [.7, .2, 1], vy: .9, sp: .5 },
-  t10: { life: .55, size: 1.1, c: () => hsl3(trHue) },
+  t1: { spr: 'glow', life: .55, size: 1.25, step: .3, c: () => [.75, .9, 1] },
+  t2: { spr: 'ring', life: 1.3, size: 1.1, add: 0, c: () => pick3([[.65, .85, 1], [1, .78, .95], [.78, 1, .9]]), sp: .7, vy: 1.4, step: .9 },
+  t3: { spr: 'square', life: .6, size: .75, add: 0, c: () => pick3([[1, .3, .6], [.3, 1, .88], [1, .95, .3], [.55, .55, 1]]), snap: .22, step: .55 },
+  t4: { spr: 'square', life: 1.1, size: .5, add: 0, c: () => pick3([[1, .3, .3], [1, .85, .3], [.3, .85, 1], [.5, 1, .3], [1, .5, 1]]), sp: 3.2, vy: 3.2, g: -10, step: .6 },
+  t5: { spr: 'heart', life: 1, size: 1.05, add: 0, c: () => pick3([[1, .3, .55], [1, .55, .75], [.95, .15, .35]]), sp: .5, vy: 1.3, step: .9 },
+  t6: { spr: 'star', life: .9, size: .85, c: () => Math.random() < .55 ? [1, .88, .4] : [1, 1, 1], sp: 1.4, tw: 1, step: .5 },
+  t7: { spr: 'flake', life: 1.4, size: .95, add: 0, c: () => Math.random() < .5 ? [.92, .98, 1] : [.66, .88, 1], sp: .9, vy: .5, g: -.6, step: .8 },
+  t8: { spr: 'glow', life: .55, size: 1.7, c: () => [1, .28 + .5 * Math.random(), .03], vy: 2.8, sp: .9, step: .3 },
+  t9: { spr: 'glow', life: .35, size: .7, c: () => Math.random() < .5 ? [.75, .95, 1] : [.4, .7, 1], sp: 2.4, tw: 1, step: .5, bolt: 1 },
+  t10: { spr: 'glow', life: .85, size: 1.5, c: () => hsl3(trHue), step: .25 },
 };
+// Blitzschlag: zuckende Linie hinter der Kugel
+const BL_N = 18, blPos = new Float32Array(BL_N * 2 * 3), blHist = [];
+const blGeo = new THREE.BufferGeometry(); blGeo.setAttribute('position', new THREE.BufferAttribute(blPos, 3));
+const blLine = new THREE.LineSegments(blGeo, new THREE.LineBasicMaterial({ color: 0xbff4ff, transparent: true, opacity: .95, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+blLine.userData.dyn = true; blLine.frustumCulled = false; blLine.visible = false; table.add(blLine);
+let trSprCur = 'glow';
+function trSkin() { const it = ltEq('trail'), st = it && TRS[it.id], k = st ? st.spr : 'glow'; if (k !== trSprCur) { trSprCur = k; trMat.map = sprTex(k); trMat.needsUpdate = true; } trMat.blending = st && st.add === 0 ? THREE.NormalBlending : THREE.AdditiveBlending; }
 function trEmit(st, x, y, z) {
   const i = trNext = (trNext + 1) % TR_N, c = st.c(), s = st.sp || 0;
   trPos[i * 3] = x + (Math.random() - .5) * BR * .5; trPos[i * 3 + 1] = y; trPos[i * 3 + 2] = z + (Math.random() - .5) * BR * .5;
+  if (st.snap) { trPos[i * 3] = Math.round(trPos[i * 3] / st.snap) * st.snap; trPos[i * 3 + 2] = Math.round(trPos[i * 3 + 2] / st.snap) * st.snap; }
   trVel[i * 3] = (Math.random() - .5) * s; trVel[i * 3 + 1] = (st.vy || 0) * (.5 + Math.random() * .5); trVel[i * 3 + 2] = (Math.random() - .5) * s;
   trBase[i * 3] = c[0]; trBase[i * 3 + 1] = c[1]; trBase[i * 3 + 2] = c[2]; trLife[i] = trMax[i] = st.life * (.75 + Math.random() * .5);
 }
 function trailFrame(dt) {
   const it = ltEq('trail'), st = it && TRS[it.id];
-  if (!st && !trPts.visible) return;
+  if (!st && !trPts.visible && !blLine.visible) return;
+  if (st && trSprCur !== st.spr) trSkin();
   trHue = (trHue + dt * .9) % 1;
   if (st) { trPts.visible = true; trMat.size = BR * 2.4 * st.size;
     ballPool.forEach((bp, k) => {
@@ -11674,7 +11809,7 @@ function trailFrame(dt) {
       if (!m.visible || S.paused) { trLast[k] = null; return; }
       const p = m.position; if (!L) { trLast[k] = p.clone(); return; }
       const d = L.distanceTo(p); if (d > BR * 40) { L.copy(p); return; }
-      const n = Math.min(8, Math.floor(d / (BR * .45)));
+      const n = Math.min(10, Math.floor(d / (BR * (st.step || .45))));
       for (let j = 1; j <= n; j++) { const f = j / n; trEmit(st, L.x + (p.x - L.x) * f, L.y + (p.y - L.y) * f, L.z + (p.z - L.z) * f); }
       if (n) L.copy(p);
     });
@@ -11690,6 +11825,16 @@ function trailFrame(dt) {
   }
   trGeo.attributes.position.needsUpdate = trGeo.attributes.color.needsUpdate = true;
   if (!st && !any) trPts.visible = false;
+  const bp0 = ballPool.find(bp => bp.m.visible);
+  if (st && st.bolt && bp0 && !S.paused) {
+    blHist.unshift(bp0.m.position.clone()); if (blHist.length > BL_N + 1) blHist.length = BL_N + 1;
+    if (blHist.length > 2 && blHist[0].distanceTo(blHist[blHist.length - 1]) > BR * 2) {
+      let k = 0; const J = BR * .9;
+      for (let j = 0; j < blHist.length - 1 && k < BL_N; j++, k++) { const a = blHist[j], b2 = blHist[j + 1], ja = j ? J : 0;
+        blPos.set([a.x + (Math.random() - .5) * ja, a.y + Math.random() * ja * .5, a.z + (Math.random() - .5) * ja, b2.x + (Math.random() - .5) * J, b2.y + Math.random() * J * .5, b2.z + (Math.random() - .5) * J], k * 6); }
+      blGeo.setDrawRange(0, k * 2); blGeo.attributes.position.needsUpdate = true; blLine.visible = true; blLine.material.opacity = .6 + Math.random() * .4;
+    } else blLine.visible = false;
+  } else { blLine.visible = false; blHist.length = 0; }
 }
 // Kugel rollt sichtbar (Muster drehen sich mit)
 const LT_AX = new THREE.Vector3();
@@ -11709,6 +11854,10 @@ function lootFrame(dt) {
   const f = ltEq('flip');
   if (f && f.scroll && flipMat.map) flipMat.map.offset.x = (now / 1000 * f.scroll) % 1;
   if (f && f.em != null) { flipMat.emissive.set(f.em); flipMat.emissiveIntensity = Math.max(flipMat.emissiveIntensity, (f.emI || .3) * (f.pulse ? .65 + .35 * Math.sin(now / 260) : 1)); }
+  const g = ltEq('sl'), gm = g && g.r >= 0 && LT_SLM[g.id];
+  if (gm) { if (g.scroll && gm.map) gm.map.offset.x = (now / 1000 * g.scroll) % 1;
+    const fl = slingKick.reduce((a, k) => Math.max(a, k.flash || 0), 0), pu = g.pulse === 2 ? .55 + .45 * Math.abs(Math.sin(now / 90) * Math.sin(now / 230)) : g.pulse ? .7 + .3 * Math.sin(now / 260) : 1;
+    gm.emissiveIntensity = ((g.emI || 0) * pu) + fl * 1.5; if (g.em == null && fl > 0) gm.emissive.set(0xffffff); }
   trailFrame(dt);
   if (T8) try { pirWater(dt); } catch (e) {}
 }
@@ -11766,7 +11915,7 @@ function pirWater(dt) {
     const dx = -Math.sin(a) * f.rx * f.w, dy = Math.cos(a) * f.ry * f.w; f.gp.position.copy(V(x, y, .018)); f.gp.rotation.y = -Math.atan2(dy, dx); f.m.rotation.z = .18 * Math.sin(t * 7 + f.wig); }
 }
 
-try { ballSkin(); flipSkin(); } catch (e) {}
+try { ballSkin(); flipSkin(); slSkin(); trSkin(); } catch (e) {}
 
 requestAnimationFrame(frame);
 </script>
