@@ -2083,6 +2083,12 @@ ol.rank.tu-tb > li .who b { display: block; min-width: 0; max-width: 100%; overf
   ol.rank.tu-tb > li .tv { font-size: .62rem !important; }
 }
 ol.rank.tu-tb > li .who b.nmf { letter-spacing: -.01em !important; }
+/* Profil-Reiter unten: echtes Profilbild mit Rahmen */
+.menu.m-home .tab-av:not(:empty) { background: none !important; width: 24px; height: 24px; }
+.menu.m-home .tab-av > .lav { width: 24px; height: 24px; font: 400 .85rem/1 "Lilita One", var(--display); box-shadow: 0 0 0 1.5px rgba(255,255,255,.55); }
+.menu.m-home .tab-av > .lav.emo { font-size: 0 !important; }
+.menu.m-home .tab-av > .lav[class*=" fr-"] { box-shadow: none; }
+.menu.m-home .tabs [data-tab="profile"] .tab-av svg.avs { display: block !important; width: 80%; height: 80%; }
 </style>
 <script>
 // Konto-Wechsel: vor allem anderen die lokalen Stände des alten Kontos beiseitelegen und die des neuen holen
@@ -5309,6 +5315,16 @@ async function ltFromProfile() {   // Website mit Konto: Stand von den anderen G
   let p = null; try { p = await rpc('profile_get', { p_player: CLOUD.dev || CLOUD.uid }); } catch (e) { return; }
   const list = p && Array.isArray(p.all) && p.all.length ? p.all : p ? [{ d: p.d }] : [];
   ltMerge(list.map(x => x && x.d && x.d.lt).filter(Boolean));
+  try { dyMerge(list.map(x => x && x.d && x.d.daily).filter(Boolean)); } catch (e) {}
+}
+function dyMerge(arr) {   // neuester Stand der Tagesserie von allen Geräten des Kontos
+  let b = null; for (const d of arr) if (d && typeof d.streak === 'number' && typeof d.lastDone === 'string' && /^\d{4}-\d\d-\d\d$/.test(d.lastDone) && d.lastDone <= dayKey()) { if (!b || d.lastDone > b.lastDone || (d.lastDone === b.lastDone && d.streak > b.streak)) b = d; }
+  if (!b) return; const L = DAILY.lastDone || '';
+  if (b.lastDone < L || (b.lastDone === L && (b.streak | 0) <= (DAILY.streak | 0))) return;
+  DAILY.streak = Math.max(0, Math.min(9999, b.streak | 0)); DAILY.lastDone = b.lastDone;
+  if (b.lastDone === dayKey()) { DAILY.date = dayKey(); DAILY.done = true; }
+  try { localStorage.setItem('nachtfalter-daily', JSON.stringify(DAILY)); } catch (e) {}
+  try { mhDayApply(); } catch (e) {} try { mhMeRe(); } catch (e) {}
 }
 function lootAdd(n) { const L = lt(); L.c = Math.max(0, (L.c | 0) + (n | 0)); ltSave(); lootBarUpd(); }
 const ltDay = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
@@ -5488,10 +5504,10 @@ const ltEq = cat => { const id = lt().eq[cat]; return id && ltOwn(id) && LT_BY[i
 const ltColl = () => LT_ITEMS.filter(it => it.r >= 0 && it.cat !== 'bon');
 const ltHave = () => ltColl().filter(it => lt().own[it.id]).length;
 
-// ---------- Coins im Spiel: 1 pro 100.000 Punkte ----------
+// ---------- Coins im Spiel: 1 pro 500.000 Punkte ----------
 function coinTick() {
   if (VIEW || !G) return;
-  const n = Math.floor(Math.max(0, S.score) / 1e5), have = G.coinN | 0;
+  const n = Math.floor(Math.max(0, S.score) / 5e5), have = G.coinN | 0;
   if (n <= have) return;
   const d = n - have; G.coinN = n; lootAdd(d);
   if (!S.over && !menuOpen()) { say('⚡ +' + d + ' LIGHTNING COIN' + (d > 1 ? 'S' : ''), 1.3, true); tone(1568, .06, 'square', .025); setTimeout(() => tone(2093, .09, 'square', .02), 70); }
@@ -5509,7 +5525,7 @@ function lootFinish(g) {
 }
 function lootOver(g) {
   const n = g.coinN | 0;
-  return (n > 0 ? `<div class="lover"><span class="lo-c">+${n}${LT_IC.coin}</span><span class="lo-t"><b>Lightning Coins</b><small>${QL('1 Coin pro 100.000 Punkte', '1 coin per 100,000 points')}</small></span></div>` : '');   // keine Sammlungs-Leiste im Game-Over
+  return (n > 0 ? `<div class="lover"><span class="lo-c">+${n}${LT_IC.coin}</span><span class="lo-t"><b>Lightning Coins</b><small>${QL('1 Coin pro 500.000 Punkte', '1 coin per 500,000 points')}</small></span></div>` : '');   // keine Sammlungs-Leiste im Game-Over
 }
 // Vergleich unter der Punktzahl: nur Gutes oder ein greifbares Ziel
 function goCmp(g, diff) {
@@ -5767,7 +5783,7 @@ function lootBox(B, welcome) {
     + `<p class="lhint">${welcome ? QL('Danke fürs Spielen! Hier ist eine <b>Blitzkugel gratis</b>. Darin steckt eine Kugel, eine Flipper-Farbe, eine Spur, ein Flipper-Klang, ein Profilbild, ein Rahmen oder ein Bonus.', 'Thanks for playing! Here is a <b>free Lightning Ball</b>. Inside: a ball, flipper color, trail, flipper sound, avatar, frame or a bonus.') : QL('Jede Blitzkugel enthält einen zufälligen Gewinn: Kugeln, Flipper-Farben, Spuren, Flipper-Klänge, Profilbilder, Rahmen, Coins oder Boni fürs nächste Spiel. Schon vorhanden? Dann gibt es Coins zurück.', 'Each Lightning Ball holds a random prize: balls, flipper colors, trails, flipper sounds, avatars, frames, coins or bonuses for your next game. Already owned? You get coins back.')}</p>`
     + `<div class="lodds">${LT_R.filter(r => r.w > 0).map(r => `<span style="--rc:${r.c}"><i></i>${QL(r.de, r.en)} ${r.w} %</span>`).join('')}</div>`
     + `<div class="lacts"><button type="button" class="lbtn pri" id="ltOpen" ${can ? '' : 'disabled'}>${(L.box | 0) > 0 ? QL('Gratis öffnen', 'Open for free') + ((L.box | 0) > 1 ? ' (' + L.box + ')' : '') : QL('Öffnen für ' + LT_COST + ' ⚡', 'Open for ' + LT_COST + ' ⚡')}</button><button type="button" class="lbtn" data-go="coll">${QL('Sammlung', 'Collection')}</button></div>`
-    + (can ? '' : `<p class="lhint small">${QL('Dir fehlen noch ' + (LT_COST - (L.c | 0)) + ' Coins. Du bekommst 1 Coin pro 100.000 Punkte, Coins aus dem Tagesgeschenk und 5 Coins für die Tagesaufgabe.', 'You need ' + (LT_COST - (L.c | 0)) + ' more coins. You get 1 coin per 100,000 points, coins from the daily gift and 5 coins for the daily task.')}</p>`) + '</div>';
+    + (can ? '' : `<p class="lhint small">${QL('Dir fehlen noch ' + (LT_COST - (L.c | 0)) + ' Coins. Du bekommst 1 Coin pro 500.000 Punkte, Coins aus dem Tagesgeschenk und 5 Coins für die Tagesaufgabe.', 'You need ' + (LT_COST - (L.c | 0)) + ' more coins. You get 1 coin per 500,000 points, coins from the daily gift and 5 coins for the daily task.')}</p>`) + '</div>';
   const ob = $('ltOpen'); if (ob) ob.onclick = () => { const r = ltOpenOne(); if (!r) return; lootBarUpd(); lootReel(B, r); };
   ltWireGo(B);
 }
@@ -7087,7 +7103,7 @@ function mhMeApply() {
   try { lootDock(); } catch (er) {}
   const pt = document.querySelector('.menu .tabs [data-tab="profile"]');
   if (pt) { let a = pt.querySelector('.tab-av'); if (!a) { a = document.createElement('i'); a.className = 'tab-av'; a.setAttribute('aria-hidden', 'true'); pt.insertBefore(a, pt.firstChild); }
-    const ah = lootAvTxt(n) + (st.streak ? `<em>🔥${st.streak}</em>` : ''); if (a._h !== ah) { a._h = ah; a.innerHTML = ah; } }
+    const ah = lootAv(n) + (st.streak ? `<em>🔥${st.streak}</em>` : ''); if (a._h !== ah) { a._h = ah; a.innerHTML = ah; } }
 }
 // Tischauswahl: Krönchen mit Rekord auf gespielten Tischen, „Neu“ auf noch nie gespielten
 function mhTiles() {
@@ -7959,7 +7975,7 @@ function profileData() {
     t[tb] = { g: L.games | 0, time: Math.round(L.time || 0), total: Math.round(L.total || 0), hs: best, lv: L.levelMax | 0, combo: L.comboMax | 0, last: L.last && L.last.d || 0, sums, bg };
   }
   let lx = null; try { lx = ltPub(); } catch (e) {}
-  return { v: 1, t, ach: ACH, acc: ACC.name || '', streak: DAILY.streak | 0, lt: lx };
+  return { v: 1, t, ach: ACH, acc: ACC.name || '', streak: DAILY.streak | 0, daily: { streak: DAILY.streak | 0, lastDone: DAILY.lastDone || '' }, lt: lx };
 }
 function profileSave(soon) {
   if (!CLOUD.web || !CLOUD.uid || !PROF.key || PROF.ok === false) return;
