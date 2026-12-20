@@ -5616,10 +5616,10 @@ const ltEq = cat => { const id = lt().eq[cat]; return id && ltOwn(id) && LT_BY[i
 const ltColl = () => LT_ITEMS.filter(it => it.r >= 0 && it.cat !== 'bon');
 const ltHave = () => ltColl().filter(it => lt().own[it.id]).length;
 
-// ---------- Coins im Spiel: 1 pro 500.000 Punkte ----------
+// ---------- Coins im Spiel: 1 pro 200.000 Punkte ----------
 function coinTick() {
   if (VIEW || !G) return;
-  const n = Math.floor(Math.max(0, S.score) / 5e5), have = G.coinN | 0;
+  const n = Math.floor(Math.max(0, S.score) / 2e5), have = G.coinN | 0;
   if (n <= have) return;
   const d = n - have; G.coinN = n; lootAdd(d);
   if (!S.over && !menuOpen()) { say('⚡ +' + d + ' LIGHTNING COIN' + (d > 1 ? 'S' : ''), 1.3, true); tone(1568, .06, 'square', .025); setTimeout(() => tone(2093, .09, 'square', .02), 70); }
@@ -5637,7 +5637,7 @@ function lootFinish(g) {
 }
 function lootOver(g) {
   const n = g.coinN | 0;
-  return (n > 0 ? `<div class="lover"><span class="lo-c">+${n}${LT_IC.coin}</span><span class="lo-t"><b>Lightning Coins</b><small>${QL('1 Coin pro 500.000 Punkte', '1 coin per 500,000 points')}</small></span></div>` : '');   // keine Sammlungs-Leiste im Game-Over
+  return (n > 0 ? `<div class="lover"><span class="lo-c">+${n}${LT_IC.coin}</span><span class="lo-t"><b>Lightning Coins</b><small>${QL('1 Coin pro 200.000 Punkte', '1 coin per 200,000 points')}</small></span></div>` : '');   // keine Sammlungs-Leiste im Game-Over
 }
 // Vergleich unter der Punktzahl: nur Gutes oder ein greifbares Ziel
 function goCmp(g, diff) {
@@ -5895,7 +5895,7 @@ function lootBox(B, welcome) {
     + `<p class="lhint">${welcome ? QL('Danke fürs Spielen! Hier ist eine <b>Blitzkugel gratis</b>. Darin steckt eine Kugel, eine Flipper-Farbe, eine Spur, ein Flipper-Klang, ein Profilbild, ein Rahmen oder ein Bonus.', 'Thanks for playing! Here is a <b>free Lightning Ball</b>. Inside: a ball, flipper color, trail, flipper sound, avatar, frame or a bonus.') : QL('Jede Blitzkugel enthält einen zufälligen Gewinn: Kugeln, Flipper-Farben, Spuren, Flipper-Klänge, Profilbilder, Rahmen, Coins oder Boni fürs nächste Spiel. Schon vorhanden? Dann gibt es Coins zurück.', 'Each Lightning Ball holds a random prize: balls, flipper colors, trails, flipper sounds, avatars, frames, coins or bonuses for your next game. Already owned? You get coins back.')}</p>`
     + `<div class="lodds">${LT_R.filter(r => r.w > 0).map(r => `<span style="--rc:${r.c}"><i></i>${QL(r.de, r.en)} ${r.w} %</span>`).join('')}</div>`
     + `<div class="lacts"><button type="button" class="lbtn pri" id="ltOpen" ${can ? '' : 'disabled'}>${(L.box | 0) > 0 ? QL('Gratis öffnen', 'Open for free') + ((L.box | 0) > 1 ? ' (' + L.box + ')' : '') : QL('Öffnen für ' + LT_COST + ' ⚡', 'Open for ' + LT_COST + ' ⚡')}</button><button type="button" class="lbtn" data-go="coll">${QL('Sammlung', 'Collection')}</button></div>`
-    + (can ? '' : `<p class="lhint small">${QL('Dir fehlen noch ' + (LT_COST - (L.c | 0)) + ' Coins. Du bekommst 1 Coin pro 500.000 Punkte, Coins aus dem Tagesgeschenk und 5 Coins für die Tagesaufgabe.', 'You need ' + (LT_COST - (L.c | 0)) + ' more coins. You get 1 coin per 500,000 points, coins from the daily gift and 5 coins for the daily task.')}</p>`) + '</div>';
+    + (can ? '' : `<p class="lhint small">${QL('Dir fehlen noch ' + (LT_COST - (L.c | 0)) + ' Coins. Du bekommst 1 Coin pro 200.000 Punkte, Coins aus dem Tagesgeschenk und 5 Coins für die Tagesaufgabe.', 'You need ' + (LT_COST - (L.c | 0)) + ' more coins. You get 1 coin per 200,000 points, coins from the daily gift and 5 coins for the daily task.')}</p>`) + '</div>';
   const ob = $('ltOpen'); if (ob) ob.onclick = () => { const r = ltOpenOne(); if (!r) return; lootBarUpd(); lootReel(B, r); };
   ltWireGo(B);
 }
@@ -6489,7 +6489,7 @@ function gameOver() {
 function launch() {
   if (!S.over && !S.entry) {
     const b = balls.find(q => inLane(q) && Math.abs(q.vy) < 80 && !q.hold);
-    if (b) { b.vy = -(650 + 850 * S.charge); b.vx = 0; SFX.launch(S.charge); FX.shake(0.1 + S.charge * 0.2); if (/^(KUGEL \d|NOCHMAL SCHIESSEN)/.test(msgEl.textContent)) msgEl.textContent = ''; }
+    if (b) { S.charge = Math.max(S.charge, .35); lnManual(); b.vy = -(650 + 850 * S.charge); b.vx = 0; SFX.launch(S.charge); FX.shake(0.1 + S.charge * 0.2); if (/^(KUGEL \d|NOCHMAL SCHIESSEN)/.test(msgEl.textContent)) msgEl.textContent = ''; }
   }
   S.charging = false; S.charge = 0;
 }
@@ -12165,7 +12165,8 @@ let camMode = 0;
 try {
   const s = localStorage.getItem('nachtfalter-cam'), c = +s;
   if (s !== null && s !== '' && c >= 0 && c < CAMS.length) camMode = c;
-  else if (!touchDevice && !(localStorage.getItem('kb-intro') || localStorage.getItem(KEY + '-hs'))) { camMode = 6; localStorage.setItem('nachtfalter-cam', '6'); }   // neue Spieler: am PC „Flach“, am Handy „Tisch“
+  else if (!touchDevice && !(localStorage.getItem('kb-intro') || localStorage.getItem(KEY + '-hs'))) { camMode = 6; localStorage.setItem('nachtfalter-cam', '6'); }
+  else if (touchDevice && innerHeight > innerWidth && !(localStorage.getItem('kb-intro') || localStorage.getItem(KEY + '-hs'))) { camMode = 2; localStorage.setItem('nachtfalter-cam', '2'); }   // neue Spieler: am PC „Flach“, am Handy „Tisch“
 } catch (e) {}
 function camBox() { document.body.classList.toggle('nobox', [1, 2, 3, 5, 9].includes(camMode)); }   // Anzeigetafel nicht im Bild
 camBox();
@@ -12443,6 +12444,7 @@ function press(side, down) {
   const fl = flips.filter(f => f.side === side);
   if (T5 && down && !S.tilted && (S.aim || S.qd) && wwPress()) return;
   if (T5 && down && !S.tilted && EXP && balls.some(b => b.ramp >= 0 && b.ramp < EXP.dB && b.rv > 0)) weicheSet(1 - S.weiche);
+  if (down && !LN.pro && lnWait()) lnGo();
   if (down && !fl[0].held && !S.tilted) {
     SFX.flip();
     const l = rollovers.map(r => r.lit);
@@ -12684,11 +12686,52 @@ if (T5) $('hurryPill').children[2].textContent = 'Goldmine!';
 if (T2) $('hurryPill').children[2].textContent = 'Wal!';
 if (T3) $('hurryPill').children[2].textContent = 'Maul!';
 applyLevel(); serve(false); resize(); applyQuality(gq);
+
+// ---------- Abschuss-Hilfe: wartende Kugel erklären und für neue Spieler automatisch abschießen ----------
+const LN = { pro: false, ws: 0, el: null };
+try { LN.pro = (+localStorage.getItem('kb-launch') || 0) >= 2; } catch (e) {}
+function lnManual() { if (LN.pro) return; try { const n = (+localStorage.getItem('kb-launch') || 0) + 1; localStorage.setItem('kb-launch', String(n)); if (n >= 2) LN.pro = true; } catch (e) {} }
+function lnBall() { return balls.find(b => inLane(b) && !b.hold && Math.abs(b.vy) < 80); }
+function lnWait() { return !VIEW && !S.over && !S.entry && !S.paused && !S.launched && !menuOpen() && !!lnBall(); }
+function lnGo() {
+  const b = lnBall(); if (!b) return; LN.ws = 0; lnHint(false);
+  S.charging = false; S.charge = 0;
+  b.vx = 0; b.vy = -(1250 + Math.random() * 150); SFX.launch(.85); FX.shake(.15);
+  if (/^(KUGEL \d|NOCHMAL SCHIESSEN)/.test(msgEl.textContent)) msgEl.textContent = '';
+}
+function lnHint(on) {
+  if (!LN.el) {
+    if (!on) return;
+    const st = document.createElement('style');
+    st.textContent = '#lnHint{position:fixed;left:50%;bottom:16%;transform:translateX(-50%);z-index:9;pointer-events:none;padding:12px 22px;border-radius:999px;background:rgba(14,10,30,.86);border:2px solid #ffd23f;color:#fff;font:600 clamp(15px,2.2vw,20px)/1.2 var(--display,system-ui,sans-serif);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;box-shadow:0 0 0 0 rgba(255,210,63,.6);animation:lnP 1.1s ease-in-out infinite}'
+      + '#lnHint b{color:#ffd23f}#lnHint[hidden]{display:none}'
+      + '@keyframes lnP{0%,100%{transform:translateX(-50%) scale(1);box-shadow:0 0 0 0 rgba(255,210,63,.55)}50%{transform:translateX(-50%) scale(1.06);box-shadow:0 0 0 12px rgba(255,210,63,0)}}'
+      + '@media (max-aspect-ratio:3/4){#lnHint{bottom:30%;padding:10px 16px;font-size:14px}}'
+      + '#toast.gpuw small{display:none}@media (min-width:700px){#toast.gpuw small{display:block}}';
+    document.head.appendChild(st);
+    LN.el = document.createElement('div'); LN.el.id = 'lnHint'; LN.el.hidden = true; document.body.appendChild(LN.el);
+  }
+  if (on) {
+    const tch = touchUsed || matchMedia('(pointer: coarse)').matches;
+    LN.el.innerHTML = LN.pro
+      ? (tch ? QL('<b>Rechts</b> gedrückt halten = Abschuss', 'Hold the <b>right side</b> to launch') : QL('<b>Leertaste</b> halten = Abschuss', 'Hold <b>Space</b> to launch'))
+      : (tch ? QL('<b>Tippen</b> = Abschuss', '<b>Tap</b> to launch') : QL('<b>Taste drücken</b> = Abschuss', '<b>Press any key</b> to launch'));
+  }
+  LN.el.hidden = !on;
+}
+addEventListener('keydown', e => { if (e.repeat || LN.pro || e.ctrlKey || e.metaKey || e.altKey || !$('acct').hidden) return; if (['Space', 'Enter', 'ArrowDown', 'Escape', 'KeyP', 'KeyC', 'KeyF', 'Tab'].includes(e.code)) return; if (lnWait()) lnGo(); });
+setInterval(() => {
+  if (!lnWait() || S.charging) { LN.ws = 0; if (LN.el && !LN.el.hidden) lnHint(false); return; }
+  const now = performance.now(); if (!LN.ws) LN.ws = now;
+  const dt = now - LN.ws;
+  if (dt > (LN.pro ? 15000 : 2200)) { lnGo(); return; }
+  if (dt > 1300 && LN.el?.hidden !== false) lnHint(true);
+}, 150);
 (function swCheck() { // Grafikbeschleunigung aus -> Hinweis, sonst wundert man sich über träge Flipper
   let name = ''; try { const gl = renderer.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info'); name = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || ''); } catch (e) {}
   if (!/swiftshader|llvmpipe|softpipe|basic render|software/i.test(name)) return;
   qMode = 'auto'; applyQuality(0); pixScale = .5; resize();
-  const show = () => { if (!$('acct').hidden) { setTimeout(show, 1000); return; } const t = $('toast'); t.style.zIndex = 31; t.innerHTML = '<span>⚠️</span><span><b>Grafikbeschleunigung ist aus</b><small>Darum reagieren die Flipper träge. Im Browser unter Einstellungen → System → „Grafikbeschleunigung verwenden“ einschalten und neu starten.</small></span>'; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; t.style.zIndex = ''; }, 12000); }; setTimeout(show, 1500);
+  const show = () => { if (!$('acct').hidden) { setTimeout(show, 1000); return; } const t = $('toast'); t.style.zIndex = 31; t.innerHTML = '<span>⚠️</span><span><b>Grafikbeschleunigung ist aus</b><small>Darum reagieren die Flipper träge. Im Browser unter Einstellungen → System → „Grafikbeschleunigung verwenden“ einschalten und neu starten.</small></span>'; t.hidden = false; clearTimeout(toastTimer); t.classList.add('gpuw'); toastTimer = setTimeout(() => { t.hidden = true; t.style.zIndex = ''; t.classList.remove('gpuw'); }, 5000); }; setTimeout(show, 1500);
 })();
 // WEBBAR: Knopfleiste wie in der CrazyGames-Version (Hilfe, Kamera, Ton, Menü oben rechts; Schubsen als runder Knopf auf Touch-Geräten)
 {
