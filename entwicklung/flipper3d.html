@@ -12675,29 +12675,55 @@ function lnGo() {
   b.vx = 0; b.vy = -(1250 + Math.random() * 150); SFX.launch(.85); FX.shake(.15);
   if (/^(KUGEL \d|NOCHMAL SCHIESSEN)/.test(msgEl.textContent)) msgEl.textContent = '';
 }
+const lnV = new THREE.Vector3();
+function lnPos() {
+  if (!LN.el || LN.el.hidden) { LN.raf = 0; return; }
+  const [px, pz] = P(368, 655); lnV.set(px, 1.2, pz); table.localToWorld(lnV); lnV.project(camera);
+  const r = canvas.getBoundingClientRect(), w = LN.el.offsetWidth;
+  const x = r.left + (lnV.x + 1) / 2 * r.width, y = r.top + (1 - lnV.y) / 2 * r.height;
+  const cx = Math.min(innerWidth - w / 2 - 10, Math.max(w / 2 + 10, x));
+  LN.el.style.left = cx + 'px'; LN.el.style.top = Math.max(90, y) + 'px';
+  LN.el.style.setProperty('--ax', Math.max(-w / 2 + 16, Math.min(w / 2 - 16, x - cx)) + 'px');
+  LN.bar.style.transform = 'scaleX(' + (S.charging ? Math.max(.06, S.charge) : 0) + ')';
+  LN.el.classList.toggle('chg', !!S.charging);
+  LN.raf = requestAnimationFrame(lnPos);
+}
 function lnHint(on) {
   if (!LN.el) {
     if (!on) return;
     const st = document.createElement('style');
-    st.textContent = '#lnHint{position:fixed;left:50%;bottom:16%;transform:translateX(-50%);z-index:9;pointer-events:none;padding:7px 16px;border-radius:999px;background:rgba(14,10,30,.72);border:1px solid rgba(255,210,63,.5);color:#fff;font:500 clamp(13px,1.6vw,16px)/1.2 system-ui,sans-serif;white-space:nowrap;animation:lnF .4s ease-out}'
-      + '#lnHint b{color:#ffd23f}#lnHint[hidden]{display:none}'
-      + '@keyframes lnF{from{opacity:0}to{opacity:1}}'
-      + '@media (max-aspect-ratio:3/4){#lnHint{bottom:30%;padding:7px 14px;font-size:13px}}'
+    st.textContent = '#lnHint{position:fixed;left:0;top:0;z-index:9;pointer-events:none;transform:translate(-50%,calc(-100% - 14px));display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 14px 9px;border-radius:14px;background:linear-gradient(rgba(28,20,58,.92),rgba(12,8,30,.94));border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);color:#fff;white-space:nowrap;animation:lnIn .35s cubic-bezier(.2,1.4,.4,1)}'
+      + '#lnHint[hidden]{display:none}'
+      + '#lnHint .r{display:flex;align-items:center;gap:9px}'
+      + '#lnHint kbd{min-width:0;height:30px;padding:0 14px;display:inline-grid;place-items:center;border-radius:7px;font:700 13px var(--ui,system-ui,sans-serif);letter-spacing:.03em;color:#1b1430;background:linear-gradient(#fff,#d9d4ea);border:1px solid #fff;border-bottom:3px solid #9a93b8;box-shadow:0 2px 6px rgba(0,0,0,.35);animation:lnKey 1.6s ease-in-out infinite}'
+      + '#lnHint .t{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid #fff;position:relative}#lnHint .t::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #ffd23f;animation:lnRing 1.6s ease-out infinite}#lnHint .t::before{content:"";width:10px;height:10px;border-radius:50%;background:#fff}'
+      + '#lnHint .l{font:400 17px/1 "Lilita One",var(--display,sans-serif);letter-spacing:.05em;text-transform:uppercase;color:#ffd23f;text-shadow:0 2px 0 rgba(0,0,0,.45)}'
+      + '#lnHint .s{font:600 11px var(--ui,system-ui,sans-serif);color:rgba(255,255,255,.7);letter-spacing:.02em}'
+      + '#lnHint .b{width:100%;height:5px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;display:none}#lnHint.chg .b{display:block}#lnHint.chg .s{display:none}'
+      + '#lnHint .b i{display:block;height:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#3fe0ff,#ffd23f,#ff5a3c)}'
+      + '#lnHint::after{content:"";position:absolute;left:calc(50% + var(--ax,0px));bottom:-9px;width:16px;height:16px;margin-left:-8px;transform:rotate(45deg);background:rgba(12,8,30,.94);border-right:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18)}'
+      + '@keyframes lnIn{from{opacity:0;margin-top:8px}to{opacity:1;margin-top:0}}'
+      + '@keyframes lnKey{0%,62%,100%{transform:translateY(0);border-bottom-width:3px}70%,86%{transform:translateY(2px);border-bottom-width:1px}}'
+      + '@keyframes lnRing{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.6);opacity:0}}'
       + '#toast.gpuw small{display:none}@media (min-width:700px){#toast.gpuw small{display:block}}';
     document.head.appendChild(st);
     LN.el = document.createElement('div'); LN.el.id = 'lnHint'; LN.el.hidden = true; document.body.appendChild(LN.el);
   }
   if (on) {
     const tch = touchUsed || matchMedia('(pointer: coarse)').matches;
-    LN.el.innerHTML = LN.pro
-      ? (tch ? QL('<b>Rechts</b> halten = Kugel abschießen', 'Hold the <b>right side</b> to launch the ball') : QL('<b>Leertaste</b> halten = Kugel abschießen', 'Hold <b>Space</b> to launch the ball'))
-      : (tch ? QL('<b>Tippen</b> = Kugel abschießen', '<b>Tap</b> to launch the ball') : QL('<b>Leertaste</b> = Kugel abschießen', 'Press <b>Space</b> to launch the ball'));
+    const key = tch ? '<span class="t"></span>' : '<kbd>' + QL('Leertaste', 'Space') + '</kbd>';
+    const sub = tch ? (LN.pro ? QL('rechts halten', 'hold right side') : QL('irgendwo tippen', 'tap anywhere'))
+                    : (LN.pro ? QL('halten und loslassen', 'hold and release') : QL('kurz drücken', 'quick press'));
+    LN.el.innerHTML = '<div class="r">' + key + '<span class="l">' + QL('Abschuss', 'Launch') + '</span></div><span class="s">' + sub + '</span><div class="b"><i></i></div>';
+    LN.bar = LN.el.querySelector('.b i');
   }
   LN.el.hidden = !on;
+  if (on && !LN.raf) lnPos();
 }
 addEventListener('keydown', e => { if (e.repeat || LN.pro || e.ctrlKey || e.metaKey || e.altKey || !$('acct').hidden) return; if (['Space', 'Enter', 'ArrowDown', 'Escape', 'KeyP', 'KeyC', 'KeyF', 'Tab'].includes(e.code)) return; if (lnWait()) lnGo(); });
 setInterval(() => {
-  if (!lnWait() || S.charging) { LN.ws = 0; if (LN.el && !LN.el.hidden) lnHint(false); return; }
+  if (!lnWait()) { LN.ws = 0; if (LN.el && !LN.el.hidden) lnHint(false); return; }
+  if (S.charging) { LN.ws = 0; return; }
   const now = performance.now(); if (!LN.ws) LN.ws = now;
   const dt = now - LN.ws;
   if (S.ballNo === 1 && S.score === 0 && !BATTLE && dt > (LN.pro ? 15000 : 2200)) { lnGo(); return; }   // nur die erste Kugel eines Spiels startet von selbst
