@@ -5304,7 +5304,7 @@ function step(h) {
     // auch wenn ständig geflippert wird: nach 10 s ohne Bewegung hilft die Ballsuche
     if (!b.still || Math.hypot(b.x - b.still.x, b.y - b.still.y) > 4 || inLane(b) || b.hold || b.ramp >= 0) b.still = { x: b.x, y: b.y, t: S.time };
     else if (S.time - b.still.t > (flips.some(f => f.held) ? 10 : 5)) { b.vy = -520; b.vx = (b.x < 185 ? 1 : -1) * 160; b.still = null; say('Ballsuche', 1.2, true); FX.shake(.3); thump(120, 50, .2, .4); }
-    if (!S.launched && b.y < 300 && b.x > 300) { S.launched = true; if (!S.saveGiven) { S.saveGiven = true; S.saveUntil = Math.max(S.saveUntil, S.time + (FIRST_EVER && !BATTLE ? 30 : G.lootSave ? 20 : 7)); try { starterGifts(); } catch (e) {} if (FIRST_EVER && !firstUsed) { firstUsed = true; try { localStorage.setItem('kb-g1', '1'); } catch (e) {} } } S.skillUntil = S.time + 4; }
+    if (!S.launched && b.y < 300 && b.x > 300) { S.launched = true; if (!S.saveGiven) { S.saveGiven = true; S.saveUntil = Math.max(S.saveUntil, S.time + (FIRST_EVER && !BATTLE ? 30 : G.lootSave ? 20 : (!BATTLE && (LIFE.games | 0) < 3 && !(typeof TU !== 'undefined' && TU && TU.run) ? 15 : 7))); try { starterGifts(); } catch (e) {} if (FIRST_EVER && !firstUsed) { firstUsed = true; try { localStorage.setItem('kb-g1', '1'); } catch (e) {} } } S.skillUntil = S.time + 4; }
   }
   balls = balls.filter(b => !b.locked);
   for (let i = 0; i < balls.length; i++) for (let j = i + 1; j < balls.length; j++)
@@ -6372,8 +6372,8 @@ function tuResView(B) {
 }
 
 const QUESTS = [
-  { txt: () => QL('Triff 10 Bumper', 'Hit 10 bumpers'), have: () => G.bumpers | 0, need: 10, prize: 5000 },
-  { txt: () => QL('Erreiche 50.000 Punkte', 'Reach 50,000 points'), have: () => Math.floor(S.score), need: 50000, prize: 10000 },
+  { txt: () => QL('Erreiche 10.000 Punkte', 'Reach 10,000 points'), have: () => Math.floor(S.score), need: 10000, prize: 5000 },
+  { txt: () => QL('Triff 10 Bumper', 'Hit 10 bumpers'), have: () => G.bumpers | 0, need: 10, prize: 10000 },
   { txt: () => QL('Starte einen Multiball', 'Start a multiball'), have: () => G.multiballs | 0, need: 1, prize: 15000 },
   { txt: () => QL('Spiele einen 2. Tisch (Menü → Tisch wechseln)', 'Play a 2nd table (Menu → Change table)'), have: () => Math.min(2, tblCount()), need: 2, prize: 20000 },
 ];
@@ -12484,9 +12484,9 @@ canvas.addEventListener('pointerdown', e => {
   if (S.over) { openMenu('home'); return; }
   const rect = canvas.getBoundingClientRect(), side = (e.clientX - rect.left) / rect.width < 0.5 ? 0 : 1;
   if (side === 1 && balls.some(b => inLane(b) && !b.hold)) { ptr.set(e.pointerId, 'plunger'); plunger(true); }
-  else { ptr.set(e.pointerId, side); press(side, true); }
+  else { ptr.set(e.pointerId, side); press(side, true); PT0.set(e.pointerId, performance.now()); }
 });
-const up = e => { const v = ptr.get(e.pointerId); ptr.delete(e.pointerId); if (v === 'plunger') plunger(false); else if (v !== undefined) press(v, false); };
+const up = e => { const v = ptr.get(e.pointerId); ptr.delete(e.pointerId); if (v === 'plunger') plunger(false); else if (v !== undefined) { const d = performance.now() - (PT0.get(e.pointerId) || 0); PT0.delete(e.pointerId); if (d < 90) setTimeout(() => { if (![...ptr.values()].includes(v)) press(v, false); }, 90 - d); else press(v, false); } };
 canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
 const btn = (id, fn) => $(id).addEventListener('click', e => { e.currentTarget.blur(); fn(); });
 let newAskT = 0;
@@ -12664,7 +12664,7 @@ if (T3) $('hurryPill').children[2].textContent = 'Maul!';
 applyLevel(); serve(false); resize(); applyQuality(gq);
 
 // ---------- Abschuss-Hilfe: wartende Kugel erklären und für neue Spieler automatisch abschießen ----------
-const LN = { pro: false, ws: 0, el: null };
+const LN = { pro: false, ws: 0, el: null }, PT0 = new Map();
 try { LN.pro = (+localStorage.getItem('kb-launch') || 0) >= 2; } catch (e) {}
 function lnManual() { if (LN.pro) return; try { const n = (+localStorage.getItem('kb-launch') || 0) + 1; localStorage.setItem('kb-launch', String(n)); if (n >= 2) LN.pro = true; } catch (e) {} }
 function lnBall() { return balls.find(b => inLane(b) && !b.hold && Math.abs(b.vy) < 80); }
