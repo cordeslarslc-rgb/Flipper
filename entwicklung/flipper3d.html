@@ -5551,7 +5551,7 @@ const LT_ITEMS = [
   { id: 'b23', cat: 'ball', de: 'Eisplanet', en: 'Ice Planet', r: 2, col: 0xffffff, met: .2, ro: .2, tex: 'iceplanet', em: 0x0a3a6a, emI: .4 },
   { id: 'w1', cat: 'ball', de: 'Pokalgold', en: 'Trophy Gold', r: 4, col: 0xffffff, met: .85, ro: .16, tex: 'trophy', em: 0xffffff, emI: .3 },
   { id: 'b10', cat: 'ball', de: 'Kugelblitz', en: 'Ball Lightning', r: 3, col: 0xffffff, met: .4, ro: .15, tex: 'bolt', em: 0xffffff, emI: 1.4, pulse: 1 },
-  { id: 'b24', cat: 'ball', de: 'Plasma-Kern', en: 'Plasma Core', r: 3, col: 0xffffff, met: .3, ro: .2, tex: 'plasma', em: 0xffffff, emI: 1.5, pulse: 1 },
+  { id: 'b24', cat: 'ball', de: 'Plasma-Kern', en: 'Plasma Core', r: 3, col: 0xffffff, met: .15, ro: .3, tex: 'plasma', em: 0xffffff, emI: .9 },
   // Flipper-Farben
   { id: 'f0', cat: 'flip', de: 'Standard', en: 'Standard', r: -1, css: '#e4e0ea' },
   { id: 'f1', cat: 'flip', de: 'Carbon', en: 'Carbon', r: 0, col: 0xffffff, met: .4, ro: .3, tex: 'carbon' },
@@ -5929,7 +5929,7 @@ const LT_PX = {
     for (let i = 0; i < 8; i++) { const y = 20 + R() * 88; g.fillStyle = 'rgba(255,255,255,' + (.2 + R() * .3) + ')'; g.fillRect(0, y, W, 2 + R() * 6); }
     g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 1; for (let i = 0; i < 12; i++) { let x = R() * W, y = R() * H; g.beginPath(); g.moveTo(x, y); for (let j = 0; j < 5; j++) { x += (R() - .5) * 30; y += (R() - .5) * 20; g.lineTo(x, y); } g.stroke(); } },
   plasma(g, W, H, R, wrap) { g.fillStyle = '#12021f'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
-    for (let k = 0; k < 18; k++) { const col = ['#ff3ad8', '#3ae8ff', '#b06aff'][k % 3], y0 = R() * H, a = 8 + R() * 18, f = 14 + R() * 20, ph = R() * 6; g.strokeStyle = col; g.lineWidth = 1 + R() * 2.5; g.shadowColor = col; g.shadowBlur = 10; g.beginPath(); for (let x = 0; x <= W; x += 3) g.lineTo(x, y0 + Math.sin(x / f + ph) * a); g.stroke(); }
+    for (let k = 0; k < 9; k++) { const col = ['#ff2ad0', '#22d8ff', '#a04cff'][k % 3], y0 = R() * H, a = 8 + R() * 18, f = 14 + R() * 20, ph = R() * 6; g.strokeStyle = col; g.lineWidth = 3 + R() * 3; g.shadowColor = col; g.shadowBlur = 4; g.beginPath(); for (let x = 0; x <= W; x += 3) g.lineTo(x, y0 + Math.sin(x / f + ph) * a); g.stroke(); }
     g.shadowBlur = 0; g.globalCompositeOperation = 'source-over'; },
   // Flipper und Schleudern (flach, 256 x 64)
   woodF(g, W, H, R) { LT_PX.wood(g, W, H, R); g.fillStyle = 'rgba(60,30,8,.6)'; for (const y of [21, 43]) g.fillRect(0, y, W, 1.5); },
@@ -13234,7 +13234,7 @@ Object.assign(TRS, {
   t21: { spr: 'glow', life: .7, size: 1.6, c: () => Math.random() < .5 ? [1, .25, .85] : [.25, .9, 1], sp: .3, step: .25 },
   t22: { spr: 'star', life: 1.2, size: .65, c: () => pick3([[.7, .45, 1], [.4, .6, 1], [1, .45, .85], [1, 1, 1]]), sp: 1, tw: 1, step: .35 },
   t23: { spr: 'glow', life: 1.4, size: 1.8, c: () => Math.random() < .5 ? [.6, .9, 1] : [.85, .97, 1], sp: .5, vy: .3, step: .35 },
-  t24: { spr: 'glow', life: .9, size: 1.9, c: () => pick3([[1, .85, .3], [1, .45, .08], [1, .2, .1], [1, .95, .7]]), sp: 1.1, vy: 3, tw: 1, step: .22 },
+  t24: { spr: 'glow', life: .9, size: 1.5, c: () => pick3([[1, .85, .3], [1, .45, .08], [1, .2, .1], [1, .95, .7]]), sp: 1.1, vy: 3, tw: 1, step: .22 },
 });
 // Blitzschlag: zuckende Linie hinter der Kugel
 const BL_N = 18, blPos = new Float32Array(BL_N * 2 * 3), blHist = [];
@@ -13272,7 +13272,7 @@ function trailFrame(dt) {
     if (trLife[i] <= 0) { trPos[i * 3 + 1] = -100; trCol[i * 3] = trCol[i * 3 + 1] = trCol[i * 3 + 2] = 0; continue; }
     any = true; trVel[i * 3 + 1] += g * dt;
     trPos[i * 3] += trVel[i * 3] * dt; trPos[i * 3 + 1] += trVel[i * 3 + 1] * dt; trPos[i * 3 + 2] += trVel[i * 3 + 2] * dt;
-    let f = trLife[i] / trMax[i]; if (st && st.tw) f *= .5 + .5 * Math.sin(trLife[i] * 40 + i);
+    let f = trLife[i] / trMax[i] * Math.min(1, (trMax[i] - trLife[i]) / .14); if (st && st.tw) f *= .5 + .5 * Math.sin(trLife[i] * 40 + i);
     trCol[i * 3] = trBase[i * 3] * f; trCol[i * 3 + 1] = trBase[i * 3 + 1] * f; trCol[i * 3 + 2] = trBase[i * 3 + 2] * f;
   }
   trGeo.attributes.position.needsUpdate = trGeo.attributes.color.needsUpdate = true;
