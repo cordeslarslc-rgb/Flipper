@@ -2294,6 +2294,26 @@ b.nc-c24, .li-nm b.nc-c24 { background: linear-gradient(90deg, #ff9ad8, #9affe0 
 .fr-r23::after { inset: -18%; border-radius: 50%; border: 2px dashed #ff6ad8; animation: lspin 7s linear infinite reverse; filter: drop-shadow(0 0 3px #ff6ad8); }
 .fr-r24::before { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2236%22 fill=%22none%22 stroke=%22%23a66a0a%22 stroke-width=%227%22/%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2236%22 fill=%22none%22 stroke=%22%23ffd24a%22 stroke-width=%224.6%22/%3E%3Cpolygon points=%2247.3,11.1 50.0,2.0 52.7,11.1%22 fill=%22%23ffe680%22 stroke=%22%23c88a10%22 stroke-width=%22.6%22/%3E%3Cpolygon points=%2260.7,12.5 65.0,8.7 65.9,14.4%22 fill=%22%23ffb020%22 stroke=%22%23c88a10%22 stroke-width=%22.6%22/%3E%3Cpolygon points=%2272.9,18.4 80.9,13.2 77.1,21.9%22 fill=%22%23ffe680%22 stroke=%22%23c88a10%22 stroke-width=%22.6%22/%3E%3Cpolygon points=%2282.3,28.2 88.1,28.0 85.1,32.9%22 fill=%22%23ffb020%22 stroke=%22%23c88a10%22 stroke-width=%22.6%22/%3E%3Cpolygon points=%2287.8,40.6 97.3,41.7 88.8,45.9%22 fill=%22%23ffe680%22 stroke=%22%23c88a10%22 stroke-width=%22.6%22/%3E%3Cpolygon points=%2288.8,54.1 93.3,57.6 87.8,59.4%22 fill=%22%23ffb020%22 stroke=%22%23c88a10%22 stroke-width=%22.6%22/%3E%3Cpolygon points=%2285.1,67.1 91.6,74.0 82.3,71.8%22 fill=%22%23ffe680%22 stroke=%22%23c88a10%22 stroke-width=%22.6%22/%3E%3Cpolygon points=%2277.1,78.1 78.3,83.7 72.9,81.6%22 fill=%22%23ffb020%22 stroke=%22%23c88a10%22 stroke-width=%22.6%22/%3E%3Cpolygon points=%2265.9,85.6 66.4,95.1 60.7,87.5%22 fill=%22%23ffe680%22 stroke=%22%23c88a10%22 stroke-width=%22.6%22/%3E%3Cpolygon points=%2252.7,88.9 50.0,94.0 47.3,88.9%22 fill=%22%23ffb020%22 stroke=%22%23c88a10%22 stroke-width=%22.6%22/%3E%3Cpolygon points=%2239.3,87.5 33.6,95.1 34.1,85.6%22 fill=%22%23ffe680%22 stroke=%22%23c88a10%22 stroke-width=%22.6%22/%3E%3Cpolygon points=%2227.1,81.6 21.7,83.7 22.9,78.1%22 fill=%22%23ffb020%22 stroke=%22%23c88a10%22 stroke-width=%22.6%22/%3E%3Cpolygon points=%2217.7,71.8 8.4,74.0 14.9,67.1%22 fill=%22%23ffe680%22 stroke=%22%23c88a10%22 stroke-width=%22.6%22/%3E%3Cpolygon points=%2212.2,59.4 6.7,57.6 11.2,54.1%22 fill=%22%23ffb020%22 stroke=%22%23c88a10%22 stroke-width=%22.6%22/%3E%3Cpolygon points=%2211.2,45.9 2.7,41.7 12.2,40.6%22 fill=%22%23ffe680%22 stroke=%22%23c88a10%22 stroke-width=%22.6%22/%3E%3Cpolygon points=%2214.9,32.9 11.9,28.0 17.7,28.2%22 fill=%22%23ffb020%22 stroke=%22%23c88a10%22 stroke-width=%22.6%22/%3E%3Cpolygon points=%2222.9,21.9 19.1,13.2 27.1,18.4%22 fill=%22%23ffe680%22 stroke=%22%23c88a10%22 stroke-width=%22.6%22/%3E%3Cpolygon points=%2234.1,14.4 35.0,8.7 39.3,12.5%22 fill=%22%23ffb020%22 stroke=%22%23c88a10%22 stroke-width=%22.6%22/%3E%3C/svg%3E"); animation: lspin 20s linear infinite; filter: drop-shadow(0 0 4px #ffb020); }
 .fr-r24::after { inset: -9%; border-radius: 50%; animation: lglo 1.6s ease-in-out infinite alternate; box-shadow: 0 0 14px rgba(255,190,40,.65); }
+
+/* ux68: Kamera-Auswahl, Full-HD-Anzeige, Coin-Leiste in allen Reitern, leeres Profil */
+.seg[aria-label="Kamera"] { display: flex; flex-wrap: wrap; }
+.seg[aria-label="Kamera"] .cam-more { opacity: .8; font-style: normal; border-style: dashed !important; }
+.seg[aria-label="Kamera"] [data-cam].crec[aria-pressed="false"]::before { content: "★ "; color: var(--amber, #ffb347); }
+@media (min-width: 1600px) and (min-height: 900px) {
+  .hud .stats { transform: scale(1.2) !important; transform-origin: top left !important; }
+  .pills { transform: translateY(12px) scale(1.2) !important; transform-origin: top left !important; }
+}
+@media (min-width: 700px) and (orientation: landscape) {
+  .menu.m-home:not(.mh-tab-home) #mhLoot { display: flex; align-items: center; gap: 10px; position: absolute; z-index: 4; right: max(18px, env(safe-area-inset-right, 0px)); top: calc(var(--mhbar) / 2 + env(safe-area-inset-top, 0px) + var(--mhx, 0px)); transform: translateY(-50%); }
+  .menu.m-home:not(.mh-tab-home) #mhLoot .mh-dav { display: none !important; }
+}
+.pempty { display: grid; gap: 14px; justify-items: center; }
+.pempty p { margin: 0; }
+.pempty .pgoals { display: grid; gap: 6px; width: min(420px, 100%); text-align: left; font-size: .9rem; }
+.pempty .pgoals > b { font-family: var(--display); letter-spacing: .05em; text-transform: uppercase; font-size: .8rem; color: var(--amber, #ffb347); }
+.pempty .pgoals span { display: flex; gap: 8px; align-items: baseline; padding: 7px 10px; border-radius: 10px; background: rgba(255,255,255,.05); }
+.pempty .pgoals span i { font-style: normal; color: var(--teal, #4fd6e0); }
+.pempty .pplay { min-width: 200px; }
 </style>
 </head>
 <body>
@@ -2525,7 +2545,7 @@ addEventListener('resize', function () { window.__fixH(); }); document.addEventL
         <div class="seg" role="group" aria-label="Tisch"><button data-tbl="nachtfalter">Nachtfalter</button><button data-tbl="tiefsee">Tiefsee</button><button data-tbl="jaguar">Jaguar</button><button data-tbl="buehnenbrand">Bühnenbrand</button><button data-tbl="goldrausch">Goldrausch</button><button data-tbl="behemoth">Monsterstadt</button><button data-tbl="wildfang">Wildfang</button><button data-tbl="piratenbucht">Piratenbucht</button></div>
         <span>Kamera</span>
         <div class="seg" role="group" aria-label="Kamera">
-          <button data-cam="0">Tisch</button><button data-cam="1">Kugel</button><button data-cam="2">Oben</button><button data-cam="3">Draufsicht</button><button data-cam="4">Vogel</button><button data-cam="5">Oben folgen</button><button data-cam="6">Flach</button><button data-cam="7">Tiefflug</button><button data-cam="8">Seite</button><button data-cam="9">Kino</button>
+          <button data-cam="0">Tisch</button><button data-cam="1">Kugel</button><button data-cam="2">Oben</button><button data-cam="3">Draufsicht</button><button data-cam="4">Vogel</button><button data-cam="5">Oben folgen</button><button data-cam="6">Flach</button><button data-cam="7">Tiefflug</button><button data-cam="8">Seite</button><button data-cam="9" hidden>Kino</button><button data-cam="10">Nah dran</button>
         </div>
       </div></div>
       <div class="setcard"><h3 class="sec">Grafik</h3><div class="settings">
@@ -6774,6 +6794,7 @@ function gameOver() {
 }
 
 function launch() {
+  try { if (window.kbHelpOff) window.kbHelpOff(); } catch (e) {}
   if (!S.over && !S.entry) {
     const b = balls.find(q => inLane(q) && Math.abs(q.vy) < 80 && !q.hold);
     if (b) { S.charge = Math.max(S.charge, .35); lnManual(); b.vy = -(650 + 850 * S.charge); b.vx = 0; SFX.launch(S.charge); FX.shake(0.1 + S.charge * 0.2); if (/^(KUGEL \d|NOCHMAL SCHIESSEN)/.test(msgEl.textContent)) msgEl.textContent = ''; }
@@ -8159,7 +8180,7 @@ function profHead() {
 function renderStats() {
   const P = $('paneStats');
   if (!LIFE.games) {
-    P.innerHTML = '<h2 class="pane-title">Statistik</h2>' + profHead() + '<div class="empty">Noch keine Spiele gezählt. Nach deinem ersten kompletten Spiel erscheinen hier Punkte, Treffer und dein Verlauf.</div>';
+    P.innerHTML = '<h2 class="pane-title">Statistik</h2>' + profHead() + '<div class="empty pempty"><p>Noch keine Spiele gezählt. Nach deinem ersten kompletten Spiel erscheinen hier Punkte, Treffer und dein Verlauf.</p>' + '<div class="pgoals"><b>Deine ersten Ziele</b>' + ACHS.filter(a => ['mb1', 'lv3', 'combo4', 'p500'].includes(a[0])).map(a => '<span><i>' + (ACH[a[0]] ? '✓' : '○') + '</i><b>' + esc(a[1]) + '</b> ' + esc(a[2]) + '</span>').join('') + '</div>' + '<button type="button" class="btn-primary pplay">Jetzt spielen</button></div>';
     return;
   }
   const avg = LIFE.total / LIFE.games, last = LIFE.last || {}, hist = LIFE.hist.slice(-20);
@@ -8286,7 +8307,7 @@ async function loadOther(t, what, force) {
   if (menuOpen() && menuTab === 'hs' && hsTbl === t) renderHs();
 }
 function otherDevice(t) { try { const st = JSON.parse(localStorage.getItem(t + '-hs') || 'null'); if (Array.isArray(st)) return st.filter(x => x && typeof x.s === 'number' && !DEFAULT_HS.some(([n, v]) => n === x.n && v === x.s)).slice(0, 5); } catch (e) {} return []; }
-let hsView = 'today', dayRows = [], dayBusy = false, dayLast = 0, dayErr = false;
+let hsAuto = true, hsView = 'today', dayRows = [], dayBusy = false, dayLast = 0, dayErr = false;
 let weekRows = [], weekBusy = false, weekLast = 0, weekErr = false;
 async function webLoadWeek(force) {
   if (!CLOUD.web || weekBusy || (!force && Date.now() - weekLast < 15000)) return;
@@ -8336,6 +8357,11 @@ function renderHs() {
   const dRows = here ? dayRows : o.day, dErr = here ? dayErr : o.dayErr, dDone = here ? dayLast && !dayBusy : o.dayOk || o.dayErr;
   const aRows = here ? CLOUD.hall : o.all, aDone = here ? true : o.allOk;
   const meId = CLOUD.uid;
+  if (hsAuto) {
+    const wR = here ? weekRows : o.week, wD = here ? weekLast && !weekBusy : o.weekOk || o.weekErr;
+    if (hsCur === 'today' && dDone && !dRows.length && views.some(v => v[0] === 'week')) { hsView = 'week'; return renderHs(); }
+    if (hsCur === 'week' && wD && !wR.length && views.some(v => v[0] === 'all')) { hsView = 'all'; return renderHs(); }
+  }
   if (hsCur === 'today') body = dErr && !dRows.length ? '<p class="empty">Die Liste konnte gerade nicht geladen werden.</p>' : rankList(dRows, meId, dDone ? 'Heute hat auf ' + esc(tName) + ' noch niemand gespielt.' : 'Lädt …');
   else if (hsCur === 'week') { const wRows = here ? weekRows : o.week, wErr = here ? weekErr : o.weekErr, wDone = here ? weekLast && !weekBusy : o.weekOk || o.weekErr;
     body = wErr && !wRows.length ? '<p class="empty">Die Liste konnte gerade nicht geladen werden.</p>' : rankList(wRows, meId, wDone ? 'Diese Woche hat auf ' + esc(tName) + ' noch niemand gespielt.' : 'Lädt …'); }
@@ -8350,7 +8376,7 @@ function renderHs() {
     pane.innerHTML = `<div class="hs-head hsban"><h2 class="pane-title"></h2>${views.length > 1 ? `<div class="subtabs inline" role="group" aria-label="Bestenliste wählen">${views.map(([k, l]) => `<button data-hsv="${k}" aria-pressed="false">${l}</button>`).join('')}</div>` : ''}</div>
     ${pick}<p class="pane-lead"></p><div id="hsBody"></div><p class="note"></p>`;
     pane.dataset.sk = sk; pane.dataset.img = ''; pane.dataset.lead = ''; pane.dataset.note = '';
-    pane.querySelectorAll('[data-hsv]').forEach(b => b.onclick = () => { if (hsView === b.dataset.hsv) return; hsView = b.dataset.hsv; if (hsView === 'today') { if (hsTbl === TABLE_ID) webLoadDay(true); else loadOther(hsTbl, 'day', true); } if (hsView === 'week') { if (hsTbl === TABLE_ID) webLoadWeek(true); else loadOther(hsTbl, 'week', true); } renderHs(); });
+    pane.querySelectorAll('[data-hsv]').forEach(b => b.onclick = () => { if (hsView === b.dataset.hsv) return; hsAuto = false; hsView = b.dataset.hsv; if (hsView === 'today') { if (hsTbl === TABLE_ID) webLoadDay(true); else loadOther(hsTbl, 'day', true); } if (hsView === 'week') { if (hsTbl === TABLE_ID) webLoadWeek(true); else loadOther(hsTbl, 'week', true); } renderHs(); });
     pane.querySelectorAll('[data-hst]').forEach(b => b.onclick = () => { if (hsTbl === b.dataset.hst) return; hsTbl = b.dataset.hst; renderHs(); });
   }
   const ttl = pane.querySelector('.hs-head .pane-title'); if (!ttl.textContent) ttl.textContent = 'Bestenliste';   // feste Überschrift: Banner bleibt gleich hoch, die Knöpfe zeigen die Ansicht
@@ -12472,13 +12498,18 @@ function popup(x, y, text, big = false, h = 1.4) {
 }
 
 // ---------- Kameras ----------
-const CAMS = ['Tisch', 'Kugel', 'Oben', 'Draufsicht', 'Vogel', 'Oben folgen', 'Flach', 'Tiefflug', 'Seite', 'Kino'];
+const CAMS = ['Tisch', 'Kugel', 'Oben', 'Draufsicht', 'Vogel', 'Oben folgen', 'Flach', 'Tiefflug', 'Seite', 'Kino', 'Nah dran'];
+const camPortrait = () => touchDevice && innerHeight > innerWidth;
+const CAM_REC = () => camPortrait() ? [10, 0, 2, 1] : [6, 0, 10, 1];   // empfohlene Ansichten zuerst
+const CAM_OK = m => m >= 0 && m < CAMS.length && m !== 9 && (!camPortrait() || [10, 0, 1, 2, 3, 5].includes(m));   // Kino nur noch intern, Handy hochkant nur Ansichten mit großem Tisch
+let C10 = [53, 24];
 let camMode = 0;
+try { if (!localStorage.getItem('kb-cam2')) { localStorage.setItem('kb-cam2', '1'); if (touchDevice && innerHeight > innerWidth && ['2', '9'].includes(localStorage.getItem('nachtfalter-cam'))) localStorage.setItem('nachtfalter-cam', '10'); } } catch (e) {}
 try {
   const s = localStorage.getItem('nachtfalter-cam'), c = +s;
   if (s !== null && s !== '' && c >= 0 && c < CAMS.length) camMode = c;
   else if (!touchDevice && !(localStorage.getItem('kb-intro') || localStorage.getItem(KEY + '-hs'))) { camMode = 6; localStorage.setItem('nachtfalter-cam', '6'); }
-  else if (touchDevice && innerHeight > innerWidth && !(localStorage.getItem('kb-intro') || localStorage.getItem(KEY + '-hs'))) { camMode = 2; localStorage.setItem('nachtfalter-cam', '2'); }   // neue Spieler: am PC „Flach“, am Handy „Tisch“
+  else if (touchDevice && innerHeight > innerWidth && !(localStorage.getItem('kb-intro') || localStorage.getItem(KEY + '-hs'))) { camMode = 10; localStorage.setItem('nachtfalter-cam', '10'); }   // neue Spieler: am PC „Flach“, am Handy „Tisch“
 } catch (e) {}
 function camBox() { document.body.classList.toggle('nobox', [1, 2, 3, 5, 9].includes(camMode)); }   // Anzeigetafel nicht im Bild
 camBox();
@@ -12494,23 +12525,24 @@ function hudBand(H) {
   const pl = document.querySelector('.pills .pill'); if (pl) { const r = pl.getBoundingClientRect(); if (r.height && r.top > H * .5) bot = H - r.top; }
   return [top + 6, bot + 6];
 }
-function camFit(pos, look, flat) {   // flat: nur Spielfeld einpassen (Ansichten ohne Anzeigetafel)
+const CAM_NEAR = [[-10.2, 14.9, -19], [10.2, 14.9, -19], [-10.2, 1.9, 17.2], [10.2, 1.9, 17.2]];   // Tafel oben (ohne Krone) bis knapp unter die Flipper
+function camFit(pos, look, flat, cpts) {   // flat: nur Spielfeld einpassen (Ansichten ohne Anzeigetafel)
   const W = canvas.clientWidth, H = canvas.clientHeight;
   if (!W || !H) return { pos, off: 0, ox: 0 };
   let [ht, hb] = hudBand(H);
   if (W > H * 1.05) ht = 8;   // Querformat (PC): Anzeigen stehen links/rechts, oben reicht ein schmaler Rand
-  const key = [camMode, flat ? 1 : 0, W, H, Math.round(ht), Math.round(hb), pos.x.toFixed(2), pos.y.toFixed(2), pos.z.toFixed(2)].join('|');
+  const key = [camMode, flat ? 1 : 0, cpts ? 1 : 0, W, H, Math.round(ht), Math.round(hb), pos.x.toFixed(2), pos.y.toFixed(2), pos.z.toFixed(2)].join('|');
   if (key === fitKey) return fitRes;
   const lo = -1 + 2 * hb / H, hi = 1 - 2 * ht / H;
   // Eckpunkte: Aufsatz oben (vorne und hinten), Glas vorne, Unterkasten unten (Handy nur Aufsatz vorne bis Glas: der Tisch bleibt so groß wie möglich)
-  const big = Math.min(W, H) >= 520, pts = (flat ? [[-11.3, 1.9, -19.3], [11.3, 1.9, -19.3], [-11.3, 1.9, 20.3], [11.3, 1.9, 20.3]] : [[-11.3, 15.6, -19.1], [11.3, 15.6, -19.1], [-11.3, 1.9, 20.3], [11.3, 1.9, 20.3]].concat(big ? [[-11.4, 15.5, -22.5], [11.4, 15.5, -22.5], [-11.3, -3.05, 19.3], [11.3, -3.05, 19.3]] : [])).map(q => table.localToWorld(new THREE.Vector3(...q)));
+  const big = Math.min(W, H) >= 520, pts = (cpts ? cpts : flat ? [[-11.3, 1.9, -19.3], [11.3, 1.9, -19.3], [-11.3, 1.9, 20.3], [11.3, 1.9, 20.3]] : [[-11.3, 15.6, -19.1], [11.3, 15.6, -19.1], [-11.3, 1.9, 20.3], [11.3, 1.9, 20.3]].concat(big ? [[-11.4, 15.5, -22.5], [11.4, 15.5, -22.5], [-11.3, -3.05, 19.3], [11.3, -3.05, 19.3]] : [])).map(q => table.localToWorld(new THREE.Vector3(...q)));
   fitCam.fov = camera.fov; fitCam.aspect = W / H; fitCam.updateProjectionMatrix();
   const p = pos.clone(); let off = 0, ox = 0;
   for (let it = 0; it < 6; it++) {
     fitCam.position.copy(p); fitCam.lookAt(look); fitCam.updateMatrixWorld();
     let y0 = 9, y1 = -9, x0 = 9, x1 = -9;
     for (const q of pts) { fitV.copy(q).project(fitCam); y0 = Math.min(y0, fitV.y); y1 = Math.max(y1, fitV.y); x0 = Math.min(x0, fitV.x); x1 = Math.max(x1, fitV.x); }
-    const sc = Math.max((y1 - y0) / (hi - lo) * 1.02, (x1 - x0) / 2 / .97);   // waagerecht wird mittig geschoben, daher zählt die Breite
+    const sc = Math.max((y1 - y0) / (hi - lo) * 1.02, (x1 - x0) / 2 / (cpts ? 1.03 : .97));   // waagerecht wird mittig geschoben, daher zählt die Breite
     if (it === 5 || Math.abs(sc - 1) < .005) { off = -((y1 + y0) / 2 - (hi + lo) / 2) * H / 2; ox = (x1 + x0) / 2 * W / 2; break; }
     p.sub(look).multiplyScalar(clamp(sc, .8, 1.6)).add(look);
   }
@@ -12532,6 +12564,7 @@ function updateCamera(dt) {
   let pos, look;
   const topDown = camMode === 3 || camMode === 5;
   if (camMode === 0) { pos = new THREE.Vector3(0, 41 * fit, 37 * fit + 3); look = new THREE.Vector3(0, 1.5, -2.8); }
+  else if (camMode === 10) { pos = new THREE.Vector3(0, C10[0] * fit, C10[1] * fit + 3); look = new THREE.Vector3(0, 1.5, -1.5); }   // Nah dran: Tafel und Flipper im Bild, Gehäuse-Ränder dürfen raus
   else if (camMode === 2) { pos = new THREE.Vector3(0, 52 * fit, 8); look = new THREE.Vector3(0, 0, 0); }
   else if (camMode === 3) {   // Draufsicht: senkrecht über der Tischmitte, ganzer Tisch im Bild
     const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), d = Math.max(20.5 / t, 12 / (t * camera.aspect)) + 2;
@@ -12561,7 +12594,7 @@ function updateCamera(dt) {
   const k = 1 - Math.exp(-dt * (camMode === 1 ? 4 : 6));
   let offT = 0;
   let offX = 0;
-  if ([0, 2, 4, 6, 7, 8, 9].includes(camMode)) { const r = camFit(pos, look, camMode === 2 || (camMode === 7 && camera.aspect < 1)); pos = r.pos; offT = r.off; offX = r.ox; }   // alle festen Ansichten: ganzer Tisch im Bild, mittig
+  if ([0, 2, 4, 6, 7, 8, 9, 10].includes(camMode)) { const r = camFit(pos, look, camMode === 2 || (camMode === 7 && camera.aspect < 1), camMode === 10 || (camMode === 0 && camera.aspect > 1.05) ? CAM_NEAR : null); pos = r.pos; offT = r.off; offX = r.ox; }   // alle festen Ansichten: ganzer Tisch im Bild, mittig
   else if (camMode === 1 && lead) offT = frontFit(pos, look) * clamp((lead.y - 380) / 180, 0, 1);   // Kugel unten: Bild hochschieben, damit die Vorderkante nicht abgeschnitten ist
   camOff += (offT - camOff) * k; camOffX += (offX - camOffX) * k;
   if (Math.abs(camOff) > .5 || Math.abs(camOffX) > .5) { const W = canvas.clientWidth, H = canvas.clientHeight; camera.setViewOffset(W, H, camOffX, camOff, W, H); camOffOn = true; }
@@ -12775,14 +12808,24 @@ function plunger(down) {
   else if (S.charging) launch();
 }
 function setCam(m) {
+  if (!CAM_OK(m)) m = CAM_REC()[0];
   camMode = m; try { localStorage.setItem('nachtfalter-cam', m); } catch (e) {}
   camBox();
   $('cam').textContent = 'Kamera: ' + CAMS[m];
-  document.body.classList.toggle('bbview', [0, 2, 3, 4, 6, 7].includes(m));
+  document.body.classList.toggle('bbview', [0, 6, 7, 10].includes(m) || (m === 4 && innerHeight > innerWidth));
   document.querySelectorAll('[data-cam]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.cam === m)));
-  resize();
+  camUI(); resize();
 }
-function cycleCam() { setCam((camMode + 1) % CAMS.length); }
+function camUI() {   // Einstellungen: empfohlene Ansichten zuerst, der Rest hinter "Mehr Ansichten"
+  const seg = document.querySelector('.seg[aria-label="Kamera"]'); if (!seg) return;
+  const rec = CAM_REC(), more = seg.classList.contains('cmore');
+  seg.querySelectorAll('[data-cam]').forEach(b => { const k = +b.dataset.cam; b.hidden = !CAM_OK(k) || (!more && !rec.includes(k) && k !== camMode); b.style.order = rec.includes(k) ? rec.indexOf(k) : 10 + k; b.classList.toggle('crec', rec.includes(k)); });
+  let t = seg.querySelector('.cam-more'); if (!t) { t = document.createElement('button'); t.type = 'button'; t.className = 'cam-more'; t.onclick = () => { seg.classList.toggle('cmore'); camUI(); }; seg.appendChild(t); }
+  t.style.order = 99; t.textContent = more ? 'Weniger Ansichten' : 'Mehr Ansichten'; t.hidden = !CAMS.some((_, k) => CAM_OK(k) && !rec.includes(k) && k !== camMode);
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.pplay'); if (b) { e.preventDefault(); menuAct('start'); } });
+addEventListener('resize', () => { if (!CAM_OK(camMode)) setCam(CAM_REC()[0]); else camUI(); });
+function cycleCam() { let n = camMode; for (let i = 0; i < CAMS.length; i++) { n = (n + 1) % CAMS.length; if (CAM_OK(n)) break; } setCam(n); }
 const keyMap = { ArrowLeft: 0, KeyA: 0, ShiftLeft: 0, ArrowRight: 1, KeyD: 1, ShiftRight: 1 };
 const plungeKeys = ['Space', 'ArrowDown', 'Enter'];
 addEventListener('keydown', e => {
@@ -13008,7 +13051,7 @@ function lnManual() { if (LN.pro) return; try { const n = (+localStorage.getItem
 function lnBall() { return balls.find(b => inLane(b) && !b.hold && Math.abs(b.vy) < 80); }
 function lnWait() { return !VIEW && !S.over && !S.entry && !S.paused && !S.launched && !menuOpen() && !!lnBall(); }
 function lnGo() {
-  const b = lnBall(); if (!b) return; LN.ws = 0; lnHint(false);
+  const b = lnBall(); if (!b) return; LN.ws = 0; lnHint(false); try { if (window.kbHelpOff) window.kbHelpOff(); } catch (e) {}
   S.charging = false; S.charge = 0;
   b.vx = 0; b.vy = -(1250 + Math.random() * 150); SFX.launch(.85); FX.shake(.15);
   if (/^(KUGEL \d|NOCHMAL SCHIESSEN)/.test(msgEl.textContent)) msgEl.textContent = '';
@@ -13064,7 +13107,7 @@ setInterval(() => {
   if (S.charging) { LN.ws = 0; return; }
   const now = performance.now(); if (!LN.ws) LN.ws = now;
   const dt = now - LN.ws;
-  if (S.ballNo === 1 && S.score === 0 && !BATTLE && dt > 2500) { lnGo(); return; }   // nur die erste Kugel eines Spiels startet von selbst
+  if (S.ballNo === 1 && S.score === 0 && !BATTLE && dt > (document.querySelector('#whelp.first:not(.out)') ? 6000 : 2500)) { lnGo(); return; }   // nur die erste Kugel eines Spiels startet von selbst
   if (document.getElementById('whelp')) { if (LN.el && !LN.el.hidden) lnHint(false); return; }
   if (dt > (LN.pro ? 6000 : 3000) && LN.el?.hidden !== false) lnHint(true);
 }, 150);
@@ -13126,6 +13169,7 @@ setInterval(() => {
   // Steuerungs-Übersicht (auf Knopfdruck)
   let hEl = null;
   const hide = () => { if (!hEl) return; const el = hEl; hEl = null; el.classList.add('out'); setTimeout(() => el.remove(), 320); };
+  window.kbHelpOff = () => { if (hEl && hEl.classList.contains('first')) hide(); };
   window.kbHelp = first => {
     if (hEl) { hide(); if (!first) return; }
     const touch = matchMedia('(hover: none)').matches || touchDevice;
