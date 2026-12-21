@@ -8140,15 +8140,16 @@ async function profileOpen(pid, name) {
   const close = () => { v.hidden = true; v.innerHTML = ''; };
   v.onclick = e => { if (e.target === v) close(); };
   const shell = inner => { v.innerHTML = `<div class="pv-card" role="dialog" aria-modal="true" aria-label="Profil"><button class="pv-x" id="pvX" aria-label="Schließen">✕</button>${inner}</div>`; $('pvX').onclick = close; };
-  let pvA = null;
-  const head = (n, seenHtml) => `<div class="pv-head">${pvA || `<div class="pv-av" aria-hidden="true">${esc((n || '?').slice(0, 1).toUpperCase())}</div>`}<div><h2>${esc(n || '???')}</h2>${seenHtml}</div></div>`;
+  let pvA = null, pvEq = null;
+  const pvNm = n => { let a = ''; try { a = ltNmAttr(pid === CLOUD.uid ? lt().eq : pvEq, n || '???'); } catch (e) {} return a ? `<b style="font-weight:inherit"${a}>${esc(n || '???')}</b>` : esc(n || '???'); };
+  const head = (n, seenHtml) => `<div class="pv-head">${pvA || `<div class="pv-av" aria-hidden="true">${esc((n || '?').slice(0, 1).toUpperCase())}</div>`}<div><h2>${pvNm(n)}</h2>${seenHtml}</div></div>`;
   shell(head(name, '<p class="pv-seen">Lädt …</p>'));
   let p = null;
   try { p = await rpc('profile_get', { p_player: pid }); } catch (e) { if (e.code === 'NO_SQL') PROF.ok = false; }
   if (v.hidden) return;
   const noProf = !p; if (!p) p = { d: {}, all: [{ seen: null, d: {} }] };   // ohne Profil: Highscores trotzdem aus der Bestenliste
   const list = Array.isArray(p.all) && p.all.length ? p.all : [{ seen: p.seen, d: p.d }];
-  try { const lx = list.map(x => x && x.d && x.d.lt).filter(Boolean).sort((a, b) => (b.t || 0) - (a.t || 0))[0]; if (lx && lx.eq) { const a = LT_BY[lx.eq.av], f = LT_BY[lx.eq.fr], fr = f && f.cat === 'fr' && f.r >= 0 ? ' fr-' + f.id : ''; if ((a && a.e) || fr) pvA = `<div class="pv-av lav${fr}" aria-hidden="true"${a && a.e ? ` style="background:${a.css}"` : ''}>${a && a.e ? a.e : esc((name || '?').slice(0, 1).toUpperCase())}</div>`; } } catch (e) {}   // Profilbild und Rahmen aus der Sammlung
+  try { const lx = list.map(x => x && x.d && x.d.lt).filter(Boolean).sort((a, b) => (b.t || 0) - (a.t || 0))[0]; pvEq = lx && lx.eq || null; if (lx && lx.eq) { const a = LT_BY[lx.eq.av], f = LT_BY[lx.eq.fr], fr = f && f.cat === 'fr' && f.r >= 0 ? ' fr-' + f.id : ''; if ((a && a.e) || fr) pvA = `<div class="pv-av lav${fr}" aria-hidden="true"${a && a.e ? ` style="background:${a.css}"` : ''}>${a && a.e ? a.e : esc((name || '?').slice(0, 1).toUpperCase())}</div>`; } } catch (e) {}   // Profilbild und Rahmen aus der Sammlung
   const T = {}, d = { ach: {}, streak: 0, acc: p.acc || (p.d && p.d.acc) || '' }; let seenMax = 0;
   for (const it of list) {
     const x = it.d || {}, ts = new Date(it.seen).getTime() || 0; if (ts > seenMax) seenMax = ts;
