@@ -6499,7 +6499,7 @@ const CLOUD = { db: null, uid: null, ready: false, hall: [], canWrite: true, hal
 function webHeaders(extra) { return Object.assign({ apikey: ONLINE.key, 'Content-Type': 'application/json' }, ONLINE.key.startsWith('sb_') ? {} : { Authorization: 'Bearer ' + ONLINE.key }, extra || {}); }
 
 // ---------- Absturz-Meldung: echte Fehler anonym in Supabase (Tabelle client_errors), höchstens 8 verschiedene pro Besuch ----------
-const ERR_VER = '2026-12-17';
+const ERR_VER = '2026-12-21';
 const errSeen = new Set(); let errN = 0, errI = 0;
 function errFlush() {
   const q = window.__ERR || [];
@@ -8181,7 +8181,31 @@ renderHs();
 // 3D-SZENE
 // =====================================================================
 const canvas = $('c');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+function glFail(lost) {
+  const en = window.__LANG === 'en', id = 'glFail';
+  if (document.getElementById(id)) return;
+  if (!lost) { try { if (!sessionStorage.getItem('kb-glretry')) { sessionStorage.setItem('kb-glretry', '1'); setTimeout(() => location.reload(), 1200); } } catch (e) {} }
+  const d = document.createElement('div'); d.id = id;
+  d.style.cssText = 'position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 40%,#2a1d55,#0b0718 70%);color:#fff;font:15px/1.45 system-ui,sans-serif;text-align:center';
+  d.innerHTML = '<div style="max-width:420px"><div style="font:400 26px/1.1 \'Lilita One\',system-ui,sans-serif;letter-spacing:.03em;color:#ffd23f;margin-bottom:12px">'
+    + (lost ? (en ? 'Graphics were reset' : 'Grafik wurde zurückgesetzt') : (en ? '3D graphics could not start' : '3D-Grafik konnte nicht starten')) + '</div><p style="margin:0 0 10px;color:rgba(255,255,255,.85)">'
+    + (lost ? (en ? 'Your browser stopped the 3D graphics. Reload to keep playing.' : 'Dein Browser hat die 3D-Grafik angehalten. Lade neu, um weiterzuspielen.')
+            : (en ? 'Your browser blocked WebGL right now. Reloading usually fixes it.' : 'Dein Browser hat WebGL gerade blockiert. Neu laden hilft meistens.'))
+    + '</p><p style="margin:0 0 18px;font-size:13px;color:rgba(255,255,255,.6)">'
+    + (en ? 'If not: turn on hardware acceleration in your browser settings and restart the browser.' : 'Falls nicht: Hardwarebeschleunigung in den Browser-Einstellungen einschalten und den Browser neu starten.')
+    + '</p><button style="padding:12px 30px;border:0;border-radius:12px;background:linear-gradient(#7af7f3,#25c6d6);color:#0c2735;font:800 16px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer">'
+    + (en ? 'Reload' : 'Neu laden') + '</button></div>';
+  d.querySelector('button').onclick = () => location.reload();
+  (document.body || document.documentElement).appendChild(d);
+}
+const renderer = (() => {
+  let last;
+  for (const o of [{ antialias: true, powerPreference: 'high-performance' }, { antialias: false, powerPreference: 'default' }, { antialias: false, powerPreference: 'low-power', precision: 'mediump' }]) {
+    try { const r = new THREE.WebGLRenderer(Object.assign({ canvas, failIfMajorPerformanceCaveat: false }, o)); try { sessionStorage.removeItem('kb-glretry'); } catch (e) {} return r; } catch (e) { last = e; }
+  }
+  glFail(false);
+  throw new Error('Kein WebGL nach 3 Versuchen: ' + (last && last.message));
+})();
 renderer.setPixelRatio(1);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.92;   // etwas gedämpfter, damit Tisch und Kugel nicht überstrahlen
@@ -12477,7 +12501,9 @@ addEventListener('keyup', e => {
   else if (plungeKeys.includes(e.code)) plunger(false);
 });
 const ptr = new Map();
-canvas.addEventListener('webglcontextlost', () => { try { window.__errPush && __errPush('WebGL-Kontext verloren', '', 0, 'gl'); } catch (e) {} });
+let glLostT = 0;
+canvas.addEventListener('webglcontextrestored', () => { clearTimeout(glLostT); });
+canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); clearTimeout(glLostT); glLostT = setTimeout(() => glFail(true), 4000); try { window.__errPush && __errPush('WebGL-Kontext verloren', '', 0, 'gl'); } catch (e) {} });
 canvas.addEventListener('pointerdown', e => {
   e.preventDefault(); canvas.setPointerCapture(e.pointerId);
   if (S.entry || S.paused || menuOpen()) return;
