@@ -2299,6 +2299,7 @@ b.nc-c24, .li-nm b.nc-c24 { background: linear-gradient(90deg, #ff9ad8, #9affe0 
 .pempty .pgoals span i { font-style: normal; color: var(--teal, #4fd6e0); }
 .pempty .pplay { min-width: 200px; }
 
+.menu .tile.tgoal b, .menu.m-game .tile.tgoal b { white-space: normal; overflow: visible; text-overflow: clip; font-size: .95em; line-height: 1.15; }
 .pnext { margin: 10px 0 0; padding: 8px 12px; border-radius: 12px; background: rgba(79,214,224,.1); border: 1px solid rgba(79,214,224,.3); font-size: .9rem; }
 .pnext b { color: var(--amber, #ffb347); font-family: var(--display); letter-spacing: .04em; text-transform: uppercase; font-size: .8rem; margin-right: 6px; }
 .lchint { margin: -2px 0 6px; text-align: center; font-size: .75rem; opacity: .75; }
@@ -7289,8 +7290,8 @@ const ACHS = [
 let ACH = {};
 try { const a = JSON.parse(localStorage.getItem('nachtfalter-ach') || 'null'); if (a && typeof a === 'object') ACH = a; } catch (e) {}
 let achQueue = [], toastTimer = 0;
-const ACH_P = { jack3: [() => G.jackpots, 3], fun5: [() => G.funnels, 5], ramp10: [() => G.ramps, 10], combo4: [() => G.comboMax, 4], lv3: [() => G.levelMax, 3], lv6: [() => G.levelMax, 6], p500: [() => S.score, 500000], p1m: [() => S.score, 1000000], p3m: [() => S.score, 3000000], spin: [() => G.spins, 500], falter: [() => S.falterDone, 2], streak3: [() => DAILY.streak, 3], games10: [() => LIFE.games, 10], train: [() => G.trains, 6], tank5: [() => G.tanks, 5], kapsel: [() => G.locks7, 3] };
-let ACHB = {}; try { ACHB = JSON.parse(localStorage.getItem('kb-achb') || '{}') || {}; } catch (e) {}
+const ACH_P = { jack3: [() => G.jackpots, 3], fun5: [() => G.funnels, 5], ramp10: [() => G.ramps, 10], combo4: [() => G.comboMax, 4], lv3: [() => G.levelMax >= 2 ? G.levelMax : 0, 3], lv6: [() => G.levelMax >= 3 ? G.levelMax : 0, 6], p500: [() => S.score, 500000], p1m: [() => S.score, 1000000], p3m: [() => S.score, 3000000], spin: [() => G.spins, 500], falter: [() => S.falterDone, 2], streak3: [() => DAILY.streak, 3], games10: [() => LIFE.games, 10], train: [() => G.trains, 6], tank5: [() => G.tanks, 5], kapsel: [() => G.locks7, 3] };
+let ACHB = {}; try { ACHB = JSON.parse(localStorage.getItem('kb-achb') || '{}') || {}; if (ACHB.lv3 < 2) delete ACHB.lv3; if (ACHB.lv6 < 3) delete ACHB.lv6; } catch (e) {}
 let achbT = 0, achbDirty = false;
 function achbSave() { achbDirty = false; achbT = Date.now(); try { localStorage.setItem('kb-achb', JSON.stringify(ACHB)); } catch (e) {} }
 function achTrack() { for (const k in ACH_P) { if (ACH[k]) continue; let v = 0; try { v = +ACH_P[k][0]() || 0; } catch (e) {} v = Math.min(v, ACH_P[k][1]); if (v > (ACHB[k] || 0)) { ACHB[k] = v; achbDirty = true; } } if (achbDirty && (S.over || Date.now() - achbT > 4000)) achbSave(); }
@@ -7448,7 +7449,7 @@ function renderHome() {
   } else if (st === 'pause') {
     const mode = S.mode ? MODES[S.mode.i].name + ' · ' + Math.ceil(S.mode.t) + ' s' : S.wizard ? WIZ : S.multiball ? 'Multiball' : 'kein Modus';
     h = `<div class="hero"><p class="eyebrow">Spiel pausiert</p><h2>Pause</h2></div>
-      <div class="tiles">${tile('Punkte', fmt(S.score))}${tile('Kugel', S.ballNo + ' / ' + S.balls)}${tile('Level', lvNum() + ' · ' + LV().name)}${mode === 'kein Modus' ? tile('Level-Ziel', ($('goalText') || {}).textContent || '–') : tile('Läuft gerade', mode)}</div>${(() => { const q = $('questPill'); if (!q || !q._h || G.qHide || BATTLE || (LIFE.games | 0) >= 5) return ''; const sp = [...q.querySelectorAll('span:not(.meter)')].map(x => x.textContent).filter(Boolean); return sp.length > 1 ? `<p class="pnext"><b>${esc(sp[0])}</b> ${esc(sp.slice(1).join(' · '))}</p>` : ''; })()}
+      <div class="tiles">${tile('Punkte', fmt(S.score))}${tile('Kugel', S.ballNo + ' / ' + S.balls)}${tile('Level', lvNum() + ' · ' + LV().name)}${mode === 'kein Modus' ? tile('Level-Ziel', ($('goalText') || {}).textContent || '–').replace('class="tile"', 'class="tile tgoal"') : tile('Läuft gerade', mode)}</div>${(() => { const q = $('questPill'); if (!q || !q._h || G.qHide || BATTLE || (LIFE.games | 0) >= 5) return ''; const sp = [...q.querySelectorAll('span:not(.meter)')].map(x => x.textContent).filter(Boolean); return sp.length > 1 ? `<p class="pnext"><b>${esc(sp[0])}</b> ${esc(sp.slice(1).join(' · '))}</p>` : ''; })()}
       <div class="chips">${STAT_KEYS.filter(([k]) => G[k]).slice(0, 8).map(([k, l]) => `<span class="chip">${l} <b>${fmt(G[k])}</b></span>`).join('') || '<span class="chip">Noch keine Treffer in diesem Spiel</span>'}</div>`;
   } else if (st === 'entry') {
     h = `<div class="hero"><p class="eyebrow">${S.atRank ? 'Alltime-Platz ' + S.atRank : 'Highscore auf diesem Gerät'}</p><h2>Neuer Highscore!</h2></div>
