@@ -639,7 +639,7 @@ html.booted .menu:not([hidden]) .menu-card, html.booted .acct:not([hidden]) .acc
 @media (max-height: 520px) and (orientation: landscape) and (pointer: coarse) {   /* Handy quer: wie hochkant, Events oben links */
   body:not(.nobox) .hud .stats { display: none !important; }
   #wbar #wFull, #wbar #wSnd { display: none !important; }
-  body:not(.nobox) .pills .pill:first-child, body:not(.nobox) #statusPill { display: none !important; }
+  body:not(.nobox):not(.showgoal) .pills .pill:first-child, body:not(.nobox) #statusPill { display: none !important; }
   .pills { bottom: auto !important; top: calc(env(safe-area-inset-top, 0px) + 10px); left: max(8px, env(safe-area-inset-left, 0px)); transform: none; flex-direction: column; align-items: flex-start; gap: 3px; max-width: 30vw; }
   body.nobox .pills { top: calc(env(safe-area-inset-top, 0px) + 62px); }
   .pill { font-size: .66rem; padding: 2px 9px; } .pill .meter { width: 30px; }
@@ -649,7 +649,7 @@ html.booted .menu:not([hidden]) .menu-card, html.booted .acct:not([hidden]) .acc
   .pill { font-size: .66rem; padding: 2px 9px; } .pill .meter { width: 30px; }
   body:not(.nobox) .hud .stats { display: none !important; }   /* Punkte und Kugel stehen schon im Display */
   #wbar #wFull, #wbar #wSnd { display: none !important; }   /* Ton im Menü, Vollbild über den Browser */
-  body:not(.nobox) .pills .pill:first-child, body:not(.nobox) #statusPill { display: none !important; }   /* Level und Ziel zeigt das Display */
+  body:not(.nobox):not(.showgoal) .pills .pill:first-child, body:not(.nobox) #statusPill { display: none !important; }   /* Level und Ziel zeigt das Display */
   body:not(.nobox) .pills { top: calc(env(safe-area-inset-top, 0px) + 10px); max-width: calc(100% - 100px); }
   .toast { top: calc(env(safe-area-inset-top, 0px) + 112px); }   /* Erfolgs-Meldung unter den Anzeigen */
   body:not(.nobox) .toast { top: calc(env(safe-area-inset-top, 0px) + 44px); }   /* nicht über dem Display */
@@ -2337,6 +2337,12 @@ b.nc-c24, .li-nm b.nc-c24 { background: linear-gradient(90deg, #ff9ad8, #9affe0 
 .ach .achp i { display: block; height: 100%; background: linear-gradient(90deg, #36c9e0, #8ff5ff); }
 .ach .achn { display: block; margin-top: 3px; opacity: .75; font-size: .72rem; }
 @media (orientation: landscape) and (max-height: 500px) { .lchint { display: none; } }
+
+/* ux71 */
+@media (max-width: 899px) and (orientation: portrait) {
+  body:not(.nobox) .pills { max-width: calc(100% - 118px) !important; }
+  body:not(.nobox) .pills .pill { max-width: 100%; box-sizing: border-box; white-space: normal; flex-wrap: wrap; row-gap: 1px; }
+}
 </style>
 </head>
 <body>
@@ -6730,7 +6736,7 @@ const QUESTS = [
   { txt: () => QL('Erreiche 10.000 Punkte', 'Reach 10,000 points'), have: () => Math.floor(S.score), need: 10000, prize: 5000 },
   { txt: () => QL('Triff 10 Bumper', 'Hit 10 bumpers'), have: () => G.bumpers | 0, need: 10, prize: 10000 },
   { txt: () => QL('Starte einen Multiball', 'Start a multiball'), have: () => G.multiballs | 0, need: 1, prize: 15000 },
-  { txt: () => QL('Spiele einen 2. Tisch (Menü → Tisch wechseln)', 'Play a 2nd table (Menu → Change table)'), have: () => Math.min(2, tblCount()), need: 2, prize: 20000 },
+  { txt: () => QL('Spiele danach einen 2. Tisch', 'Then try a 2nd table'), have: () => Math.min(2, tblCount()), need: 2, prize: 20000 },
 ];
 function goalTip() {
   if (BATTLE || S.over || S.tilted || menuOpen() || !S.launched || S.level !== 0 || S.round !== 1 || G.tipDone) return;
@@ -6743,15 +6749,17 @@ function goalTip() {
 function questTick() {
   try { goalTip(); } catch (e) {}
   const el = $('questPill'); if (!el) return;
+  const q4 = (G.qDone | 0) === 3 && G.q4At != null && S.time > G.q4At + 8;   // „2. Tisch“ geht im laufenden Spiel nicht: nur kurz zeigen, dann das Level-Ziel
+  document.body.classList.toggle('showgoal', !BATTLE && !S.over && ((LIFE.games | 0) >= 5 || !!G.qHide || q4));
   if (BATTLE || (LIFE.games | 0) >= 5 || S.over || S.tilted || menuOpen() || G.qHide) { el.hidden = true; return; }
   let i = G.qDone | 0;
   while (i < QUESTS.length && QUESTS[i].have() >= QUESTS[i].need) { const q = QUESTS[i]; add(q.prize); say(QL('AUFGABE GESCHAFFT! +', 'TASK COMPLETE! +') + fmt(q.prize), 2.2); jingle([659, 784, 1047], 90); i++; }
-  G.qDone = i;
+  G.qDone = i; if (i === 3 && G.q4At == null) G.q4At = S.time;
   let html;
   if (i >= QUESTS.length) { html = '<span>' + QL('Alle Startaufgaben geschafft!', 'All starter tasks done!') + '</span>'; if (!G.qEnd) G.qEnd = S.time + 5; else if (S.time > G.qEnd) { G.qHide = 1; el.hidden = true; return; } }
   else { const q = QUESTS[i], h = Math.min(q.need, q.have());
     html = '<span class="qn">' + QL('Aufgabe', 'Task') + ' ' + (i + 1) + '/' + QUESTS.length + '</span><span>' + q.txt() + ' · ' + (q.need >= 1000 ? fmt(h) + '/' + fmt(q.need) : h + '/' + q.need) + '</span><span class="meter"><i style="width:' + Math.round(100 * h / q.need) + '%"></i></span>'; }
-  if (el._h !== html) { el._h = html; el.innerHTML = html; } el.hidden = false;
+  if (el._h !== html) { el._h = html; el.innerHTML = html; } el.hidden = i === 3 && S.time > G.q4At + 8;
 }
 setInterval(questTick, 250);
 function streakGet() { try { return JSON.parse(localStorage.getItem('kb-streak') || '{}') || {}; } catch (e) { return {}; } }
@@ -13155,6 +13163,7 @@ setInterval(() => {
   let name = ''; try { const gl = renderer.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info'); name = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || ''); } catch (e) {}
   if (!/swiftshader|llvmpipe|softpipe|basic render|software/i.test(name)) return;
   qMode = 'auto'; applyQuality(0); pixScale = .5; resize();
+  if (touchDevice) return;
   const show = () => { if (!$('acct').hidden) { setTimeout(show, 1000); return; } const t = $('toast'); t.style.zIndex = 31; t.innerHTML = '<span>⚠️</span><span><b>Grafikbeschleunigung ist aus</b><small>Darum reagieren die Flipper träge. Im Browser unter Einstellungen → System → „Grafikbeschleunigung verwenden“ einschalten und neu starten.</small></span>'; t.hidden = false; clearTimeout(toastTimer); t.classList.add('gpuw'); toastTimer = setTimeout(() => { t.hidden = true; t.style.zIndex = ''; t.classList.remove('gpuw'); }, 5000); }; setTimeout(show, 1500);
 })();
 // WEBBAR: Knopfleiste wie in der CrazyGames-Version (Hilfe, Kamera, Ton, Menü oben rechts; Schubsen als runder Knopf auf Touch-Geräten)
