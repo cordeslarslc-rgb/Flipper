@@ -2279,6 +2279,18 @@ b.nc-c24, .li-nm b.nc-c24 { background: linear-gradient(90deg, #ff9ad8, #9affe0 
   .menu.m-home:not(.mh-tab-home) #mhLoot { display: flex; align-items: center; gap: 10px; position: absolute; z-index: 4; right: max(18px, env(safe-area-inset-right, 0px)); top: calc(var(--mhbar) / 2 + env(safe-area-inset-top, 0px) + var(--mhx, 0px)); transform: translateY(-50%); }
   .menu.m-home:not(.mh-tab-home) #mhLoot .mh-dav { display: none !important; }
 }
+.lcur:has(.fr-r19) .lcur-ic { margin: 0 14px; }
+.lcur-ic .fr-r19::before { inset: -20% -42%; }
+.phead .pav.fr-r19 { margin-inline: 14px 12px; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .ldc .lgrid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+  .ldc .lgrid .lcard { padding-top: 4px; padding-bottom: 4px; }
+  .ldc .lcur { display: none; }
+  .ldc .lcur .lcur-h { display: none; }
+  .ldc .lcprog { margin-bottom: 4px; }
+  .ldc .lctabs { gap: 4px; margin-bottom: 6px; }
+  .ldc .lctabs > * { padding-top: 3px; padding-bottom: 3px; }
+}
 .pempty { display: grid; gap: 14px; justify-items: center; }
 .pempty p { margin: 0; }
 .pempty .pgoals { display: grid; gap: 6px; width: min(420px, 100%); text-align: left; font-size: .9rem; }
