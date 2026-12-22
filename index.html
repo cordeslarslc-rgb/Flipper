@@ -2326,6 +2326,16 @@ b.nc-c24, .li-nm b.nc-c24 { background: linear-gradient(90deg, #ff9ad8, #9affe0 
 .pempty .pgoals span { display: flex; gap: 8px; align-items: baseline; padding: 7px 10px; border-radius: 10px; background: rgba(255,255,255,.05); }
 .pempty .pgoals span i { font-style: normal; color: var(--teal, #4fd6e0); }
 .pempty .pplay { min-width: 200px; }
+
+.pnext { margin: 10px 0 0; padding: 8px 12px; border-radius: 12px; background: rgba(79,214,224,.1); border: 1px solid rgba(79,214,224,.3); font-size: .9rem; }
+.pnext b { color: var(--amber, #ffb347); font-family: var(--display); letter-spacing: .04em; text-transform: uppercase; font-size: .8rem; margin-right: 6px; }
+.lchint { margin: -2px 0 6px; text-align: center; font-size: .75rem; opacity: .75; }
+.lwin .lcdone { display: inline-block; margin-top: 6px; color: #ffd84d; font-family: var(--display); letter-spacing: .04em; text-shadow: 0 0 10px rgba(255,216,77,.6); }
+.lwin .lcleft { display: inline-block; margin-top: 4px; opacity: .8; }
+.ach .achp { height: 5px; margin-top: 7px; border-radius: 4px; background: rgba(255,255,255,.1); overflow: hidden; }
+.ach .achp i { display: block; height: 100%; background: linear-gradient(90deg, #36c9e0, #8ff5ff); }
+.ach .achn { display: block; margin-top: 3px; opacity: .75; font-size: .72rem; }
+@media (orientation: landscape) and (max-height: 500px) { .lchint { display: none; } }
 </style>
 </head>
 <body>
@@ -6205,7 +6215,7 @@ function ltOpenOne() {
   const it = ltRoll(), res = { it, dup: 0, isNew: false };
   if (it.cat === 'bon') { if (it.coins) L.c += it.coins; if (it.eb) L.nx.eb = (L.nx.eb | 0) + 1; if (it.save) L.nx.save = (L.nx.save | 0) + 1; }
   else if (L.own[it.id]) { res.dup = LT_R[it.r].dup; L.c += res.dup; }
-  else { L.own[it.id] = 1; res.isNew = true; }
+  else { L.own[it.id] = 1; res.isNew = true; const all = ltColl().filter(x => x.cat === it.cat), left = all.filter(x => !L.own[x.id]).length; res.left = left; if (!left) { L.cdone = L.cdone || {}; if (!L.cdone[it.cat]) { L.cdone[it.cat] = 1; L.c = (L.c | 0) + 100; res.catDone = it.cat; } } }
   L.opened = (L.opened | 0) + 1; ltSave(); return res;
 }
 function lootBox(B, welcome) {
@@ -6237,7 +6247,7 @@ function lootWin(B, res) {
   const can = (L.box | 0) > 0 || (L.c | 0) >= LT_COST, cos = it.cat !== 'bon';
   jingle(it.r >= 3 ? [523, 659, 784, 1047, 1319, 1568] : it.r >= 2 ? [523, 784, 1047, 1319] : [659, 880, 1175], 90);
   if (it.r >= 2) FX.shake(.3);
-  const msg = res.dup ? QL('Hast du schon – dafür <b>+' + res.dup + ' ⚡</b>', 'Already owned – you get <b>+' + res.dup + ' ⚡</b>') : it.cat === 'bon' ? (it.coins ? QL('Sofort gutgeschrieben!', 'Added right away!') : QL('Gilt automatisch in deinem nächsten Spiel.', 'Applies automatically in your next game.')) : QL('Neu in deiner Sammlung!', 'New in your collection!');
+  const msg = res.dup ? QL('Hast du schon – dafür <b>+' + res.dup + ' ⚡</b>', 'Already owned – you get <b>+' + res.dup + ' ⚡</b>') : it.cat === 'bon' ? (it.coins ? QL('Sofort gutgeschrieben!', 'Added right away!') : QL('Gilt automatisch in deinem nächsten Spiel.', 'Applies automatically in your next game.')) : QL('Neu in deiner Sammlung!', 'New in your collection!') + (res.catDone ? '<br><b class="lcdone">' + QL('Kategorie komplett! +100 ⚡', 'Category complete! +100 ⚡') + '</b>' : res.left && res.left <= 5 ? '<br><small class="lcleft">' + QL('Noch ' + res.left + ' bis die Kategorie komplett ist (+100 ⚡)', res.left + ' more to complete this category (+100 ⚡)') + '</small>' : '');
   const el = $('ltRes'); if (!el) return;
   el.innerHTML = `<div class="lwin" style="--rc:${R.c}"><span class="lrar">${QL(R.de, R.en)}</span>${ltCard(it, '', 'big')}<p>${msg}</p></div><div class="lacts">`
     + (cos && !res.dup ? `<button type="button" class="lbtn pri" id="ltEquip">${QL('Gleich benutzen', 'Use it now')}</button>` : '')
@@ -6255,7 +6265,8 @@ function lootColl(B) {
   const L = lt(), have = ltHave();
   const lockSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 10V7a5 5 0 0 1 10 0v3h1.2c.9 0 1.6.7 1.6 1.6v8.2c0 .9-.7 1.6-1.6 1.6H5.8c-.9 0-1.6-.7-1.6-1.6v-8.2c0-.9.7-1.6 1.6-1.6zm2.4 0h5.2V7a2.6 2.6 0 0 0-5.2 0z"/></svg>';
   let h = `<div class="lcprog"><i style="width:${(have / ltColl().length * 100).toFixed(1)}%"></i><span>${have} / ${ltColl().length} ${QL('gesammelt', 'collected')}</span></div>`;
-  h += '<div class="lctabs">' + LT_ORDER.map(c => { const all = ltColl().filter(it => it.cat === c), n = all.filter(it => L.own[it.id]).length, e = ltEq(c) || LT_ITEMS.find(it => it.cat === c), ic = c === 'nc' && e.r < 0 ? '<i class="li-nm"><b class="nc-c10 ncf" data-t="Aa">Aa</b></i>' : ltIcon(e); return `<button type="button" data-cat="${c}" aria-pressed="${c === ltColCat}" title="${esc(QL(LT_CAT[c][0], LT_CAT[c][1]))}"><span class="ltic">${ic}</span><b>${QL(LT_TAB[c][0], LT_TAB[c][1])}</b><small>${n}/${all.length}</small><em style="width:${(n / Math.max(1, all.length) * 100).toFixed(1)}%"></em></button>`; }).join('') + '</div>';
+  h += '<p class="lchint">' + QL('Jede komplette Kategorie bringt einmalig +100 ⚡', 'Each complete category gives +100 ⚡ once') + '</p>';
+  h += '<div class="lctabs">' + LT_ORDER.map(c => { const all = ltColl().filter(it => it.cat === c), n = all.filter(it => L.own[it.id]).length, e = ltEq(c) || LT_ITEMS.find(it => it.cat === c), ic = c === 'nc' && e.r < 0 ? '<i class="li-nm"><b class="nc-c10 ncf" data-t="Aa">Aa</b></i>' : ltIcon(e); return `<button type="button" data-cat="${c}" aria-pressed="${c === ltColCat}" title="${esc(QL(LT_CAT[c][0], LT_CAT[c][1]))}"><span class="ltic">${ic}</span><b>${QL(LT_TAB[c][0], LT_TAB[c][1])}</b><small>${n >= all.length ? '✓ ' : ''}${n}/${all.length}</small><em style="width:${(n / Math.max(1, all.length) * 100).toFixed(1)}%"></em></button>`; }).join('') + '</div>';
   const list = LT_ITEMS.filter(it => it.cat === ltColCat), curIt = ltEq(ltColCat) || list[0], cur = curIt.id, cR = LT_R[Math.max(0, curIt.r)];
   h += `<div class="lcur" style="--rc:${curIt.r < 0 ? '#8a9ab8' : cR.c}"><span class="lcur-ic">${ltIcon(curIt)}</span><span class="lcur-t"><small>${QL('Ausgerüstet', 'Equipped')}</small><b>${esc(ltName(curIt))}</b><em>${curIt.r < 0 ? QL('Standard', 'Default') : QL(cR.de, cR.en)}</em></span><span class="lcur-h">${ltColCat === 'snd' ? QL('Tippe auf einen Klang zum Anhören und Ausrüsten.', 'Tap a sound to hear and equip it.') : QL('Tippe auf ein Teil zum Ausrüsten. Was sich hinter den ? versteckt, findest du nur in der Blitzkugel.', 'Tap an item to equip it. What hides behind the ? can only be found in Lightning Balls.')}</span></div><div class="lgrid">`;
   list.forEach(it => {
@@ -6792,17 +6803,18 @@ function gameOver() {
   if (T3 && S.go.rec) { JAGC.win = performance.now(); setTimeout(() => { JAGP.go = 1; jagRoar(); }, 900); }
   S.atRank = 0; if (S.score > 0 && !TU_END) { const goRef = S.go; allTimeRank(S.score).then(r => { if (!r) return; S.atRank = r; if (lastGame) lastGame.atRank = r; if (S.go === goRef) S.go.rank = r; if (menuOpen() && menuTab === 'home' && !S.entry) renderHome(); }).catch(() => {}); }   // Platz in der Alltime-Bestenliste
   const hit = m === mine;
-  at(4800, () => { if (S.go) S.go.match = 'MATCH ' + String(m).padStart(2, '0'); });
-  if (hit) { S.credits++; at(6000, () => { if (S.go) S.go.match = 'MATCH! FREISPIEL'; }); }
+  at(2400, () => { if (S.go) S.go.match = 'MATCH ' + String(m).padStart(2, '0'); });
+  if (hit) { S.credits++; at(3300, () => { if (S.go) S.go.match = 'MATCH! FREISPIEL'; }); }
+  let finDone = false;
   const fin = () => {
-    if (tok !== overTok || !S.over) return;
+    if (tok !== overTok || !S.over || finDone) return; finDone = true; window.__goSkip = null;
     msgEl.textContent = ''; S.go = null;
     if (TU_END) tuAfterGame();
     else if (S.score > (hiscores[4]?.s || 0)) openEntry();
     else { if (BRES.again) overView = false; openMenu('home'); BATTLE_END = null; if (BRES.again) { BRES.again = false; battleQueueStart(); } }
   };
   if (BATTLE_END) { const B = BATTLE_END; setTimeout(() => { BRES.after = fin; bresShow(B); }, 4600); }
-  else setTimeout(fin, hit ? 8400 : 7200);
+  else { setTimeout(fin, hit ? 5000 : 4000); window.__goSkip = () => { if (S.go && performance.now() - S.go.t0 > 1300) fin(); }; }
 }
 
 function launch() {
@@ -7301,8 +7313,16 @@ const ACHS = [
 let ACH = {};
 try { const a = JSON.parse(localStorage.getItem('nachtfalter-ach') || 'null'); if (a && typeof a === 'object') ACH = a; } catch (e) {}
 let achQueue = [], toastTimer = 0;
+const ACH_P = { jack3: [() => G.jackpots, 3], fun5: [() => G.funnels, 5], ramp10: [() => G.ramps, 10], combo4: [() => G.comboMax, 4], lv3: [() => G.levelMax, 3], lv6: [() => G.levelMax, 6], p500: [() => S.score, 500000], p1m: [() => S.score, 1000000], p3m: [() => S.score, 3000000], spin: [() => G.spins, 500], falter: [() => S.falterDone, 2], streak3: [() => DAILY.streak, 3], games10: [() => LIFE.games, 10], train: [() => G.trains, 6], tank5: [() => G.tanks, 5], kapsel: [() => G.locks7, 3] };
+let ACHB = {}; try { ACHB = JSON.parse(localStorage.getItem('kb-achb') || '{}') || {}; } catch (e) {}
+let achbT = 0, achbDirty = false;
+function achbSave() { achbDirty = false; achbT = Date.now(); try { localStorage.setItem('kb-achb', JSON.stringify(ACHB)); } catch (e) {} }
+function achTrack() { for (const k in ACH_P) { if (ACH[k]) continue; let v = 0; try { v = +ACH_P[k][0]() || 0; } catch (e) {} v = Math.min(v, ACH_P[k][1]); if (v > (ACHB[k] || 0)) { ACHB[k] = v; achbDirty = true; } } if (achbDirty && (S.over || Date.now() - achbT > 4000)) achbSave(); }
+const achRank = k => ACH[k] ? 1 : ACH_P[k] && ACHB[k] ? 2 + ACHB[k] / ACH_P[k][1] : 0;
+const achProg = k => ACH_P[k] && ACHB[k] ? `<div class="achp"><i style="width:${Math.round(100 * ACHB[k] / ACH_P[k][1])}%"></i></div><small class="achn">${QL('Bestwert', 'Best')} ${fmt(ACHB[k])} / ${fmt(ACH_P[k][1])}</small>` : '';
 function checkAch() {
   if (S.tilted) return;
+  try { achTrack(); } catch (e) {}
   for (const [k, title, desc, test] of ACHS) {
     if (ACH[k]) continue;
     let ok = false; try { ok = (!S.over || k === 'games10') && test(); } catch (e) {}
@@ -7316,9 +7336,10 @@ function checkAch() {
   }
 }
 function renderAch() {
+  if (achbDirty) achbSave();
   const n = ACHS.filter(([k]) => ACH[k]).length;
-  $('paneAch').innerHTML = `<h2 class="pane-title">Erfolge · ${n} von ${ACHS.length}</h2><div class="achtop"><b>${n} / ${ACHS.length}</b><div class="achbar"><i style="width:${Math.round(n / ACHS.length * 100)}%"></i></div></div><div class="ach-grid">${[...ACHS].sort((a, b) => (ACH[b[0]] ? 1 : 0) - (ACH[a[0]] ? 1 : 0)).map(([k, t, d]) =>
-    `<div class="ach${ACH[k] ? ' on' : ''}"><b>${ACH[k] ? '🏆 ' : ''}${esc(t)}</b><span>${esc(d)}</span>${ACH[k] ? `<small>${new Date(ACH[k]).toLocaleDateString('de-DE')}</small>` : ''}</div>`).join('')}</div>` + (T7 ? dexHtml() : '');
+  $('paneAch').innerHTML = `<h2 class="pane-title">Erfolge · ${n} von ${ACHS.length}</h2><div class="achtop"><b>${n} / ${ACHS.length}</b><div class="achbar"><i style="width:${Math.round(n / ACHS.length * 100)}%"></i></div></div><div class="ach-grid">${[...ACHS].sort((a, b) => achRank(b[0]) - achRank(a[0])).map(([k, t, d]) =>
+    `<div class="ach${ACH[k] ? ' on' : ''}"><b>${ACH[k] ? '🏆 ' : ''}${esc(t)}</b><span>${esc(d)}</span>${ACH[k] ? `<small>${new Date(ACH[k]).toLocaleDateString('de-DE')}</small>` : achProg(k)}</div>`).join('')}</div>` + (T7 ? dexHtml() : '');
 }
 // ---------- Tagesaufgabe ----------
 const DAILY_LIST = [
@@ -7451,7 +7472,7 @@ function renderHome() {
   } else if (st === 'pause') {
     const mode = S.mode ? MODES[S.mode.i].name + ' · ' + Math.ceil(S.mode.t) + ' s' : S.wizard ? WIZ : S.multiball ? 'Multiball' : 'kein Modus';
     h = `<div class="hero"><p class="eyebrow">Spiel pausiert</p><h2>Pause</h2></div>
-      <div class="tiles">${tile('Punkte', fmt(S.score))}${tile('Kugel', S.ballNo + ' / ' + S.balls)}${tile('Level', lvNum() + ' · ' + LV().name)}${tile('Läuft gerade', mode)}</div>
+      <div class="tiles">${tile('Punkte', fmt(S.score))}${tile('Kugel', S.ballNo + ' / ' + S.balls)}${tile('Level', lvNum() + ' · ' + LV().name)}${mode === 'kein Modus' ? tile('Level-Ziel', ($('goalText') || {}).textContent || '–') : tile('Läuft gerade', mode)}</div>${(() => { const q = $('questPill'); if (!q || !q._h || G.qHide || BATTLE || (LIFE.games | 0) >= 5) return ''; const sp = [...q.querySelectorAll('span:not(.meter)')].map(x => x.textContent).filter(Boolean); return sp.length > 1 ? `<p class="pnext"><b>${esc(sp[0])}</b> ${esc(sp.slice(1).join(' · '))}</p>` : ''; })()}
       <div class="chips">${STAT_KEYS.filter(([k]) => G[k]).slice(0, 8).map(([k, l]) => `<span class="chip">${l} <b>${fmt(G[k])}</b></span>`).join('') || '<span class="chip">Noch keine Treffer in diesem Spiel</span>'}</div>`;
   } else if (st === 'entry') {
     h = `<div class="hero"><p class="eyebrow">${S.atRank ? 'Alltime-Platz ' + S.atRank : 'Highscore auf diesem Gerät'}</p><h2>Neuer Highscore!</h2></div>
@@ -7553,11 +7574,12 @@ function mhMeApply() {
 // Tischauswahl: Krönchen mit Rekord auf gespielten Tischen, „Neu“ auf noch nie gespielten
 function mhTiles() {
   if (!mhStw) return;
+  let newLeft = 0; try { newLeft = Object.keys(localStorage).some(k => /-hs$/.test(k) && (localStorage.getItem(k) || '').length > 4) ? 2 : 0; } catch (e) {}
   mhStw.querySelectorAll('.mh-tile[data-pick]').forEach(b => {
     const pre = b.dataset.pick + '|' + CLOUD.uid + '|', best = Math.max(0, ...otherDevice(b.dataset.pick).map(x => x.s), ...Object.keys(MH_RANK).filter(k => k.startsWith(pre)).map(k => MH_RANK[k].best || 0));
     let i = b.querySelector('.mh-tr'); if (!i) { i = document.createElement('i'); i.className = 'mh-tr'; b.appendChild(i); }
-    const rkE = Object.keys(MH_RANK).filter(k => k.startsWith(pre)).map(k => MH_RANK[k]).find(x => x && x.r), h = best ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg>' + fmtShort(best) + (rkE ? '<span class="mh-trk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="2"/></svg>#' + rkE.r + '</span>' : '') : 'Neu';
-    if (i._h !== h) { i._h = h; i.innerHTML = h; i.classList.toggle('new', !best); }
+    const rkE = Object.keys(MH_RANK).filter(k => k.startsWith(pre)).map(k => MH_RANK[k]).find(x => x && x.r), h = best ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg>' + fmtShort(best) + (rkE ? '<span class="mh-trk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="2"/></svg>#' + rkE.r + '</span>' : '') : newLeft > 0 && newLeft-- ? 'Neu' : '';
+    if (i._h !== h) { i._h = h; i.innerHTML = h; i.classList.toggle('new', h === 'Neu'); } i.hidden = !h;
   });
 }
 // Beim Öffnen des Menüs alles für die anderen Tische im Hintergrund vorladen (Tischbilder, Alltime-Platz, Bestenlisten),
@@ -12521,7 +12543,7 @@ try {
   const s = localStorage.getItem('nachtfalter-cam'), c = +s;
   if (s !== null && s !== '' && c >= 0 && c < CAMS.length) camMode = c;
   else if (!touchDevice && !(localStorage.getItem('kb-intro') || localStorage.getItem(KEY + '-hs'))) { camMode = 6; localStorage.setItem('nachtfalter-cam', '6'); }
-  else if (touchDevice && innerHeight > innerWidth && !(localStorage.getItem('kb-intro') || localStorage.getItem(KEY + '-hs'))) { camMode = 10; localStorage.setItem('nachtfalter-cam', '10'); }   // neue Spieler: am PC „Flach“, am Handy „Tisch“
+  else if (touchDevice && !(localStorage.getItem('kb-intro') || localStorage.getItem(KEY + '-hs'))) { camMode = innerHeight > innerWidth ? 10 : 6; localStorage.setItem('nachtfalter-cam', String(camMode)); }   // neue Spieler: am PC „Flach“, am Handy „Tisch“
 } catch (e) {}
 function camBox() { document.body.classList.toggle('nobox', [1, 2, 3, 5, 9].includes(camMode)); }   // Anzeigetafel nicht im Bild
 camBox();
@@ -12606,7 +12628,7 @@ function updateCamera(dt) {
   const k = 1 - Math.exp(-dt * (camMode === 1 ? 4 : 6));
   let offT = 0;
   let offX = 0;
-  if ([0, 2, 4, 6, 7, 8, 9, 10].includes(camMode)) { const r = camFit(pos, look, camMode === 2 || (camMode === 7 && camera.aspect < 1), camMode === 10 || (camMode === 0 && camera.aspect > 1.05) ? CAM_NEAR : null); pos = r.pos; offT = r.off; offX = r.ox; }   // alle festen Ansichten: ganzer Tisch im Bild, mittig
+  if ([0, 2, 4, 6, 7, 8, 9, 10].includes(camMode)) { const r = camFit(pos, look, camMode === 2 || (camMode === 7 && camera.aspect < 1), camMode === 10 || (camMode === 0 && camera.aspect > 1.05) || (camMode === 6 && touchDevice && camera.aspect > 1.05) ? CAM_NEAR : null); pos = r.pos; offT = r.off; offX = r.ox; }   // alle festen Ansichten: ganzer Tisch im Bild, mittig
   else if (camMode === 1 && lead) offT = frontFit(pos, look) * clamp((lead.y - 380) / 180, 0, 1);   // Kugel unten: Bild hochschieben, damit die Vorderkante nicht abgeschnitten ist
   camOff += (offT - camOff) * k; camOffX += (offX - camOffX) * k;
   if (Math.abs(camOff) > .5 || Math.abs(camOffX) > .5) { const W = canvas.clientWidth, H = canvas.clientHeight; camera.setViewOffset(W, H, camOffX, camOff, W, H); camOffOn = true; }
@@ -12836,8 +12858,13 @@ function camUI() {   // Einstellungen: empfohlene Ansichten zuerst, der Rest hin
   t.style.order = 99; t.textContent = more ? 'Weniger Ansichten' : 'Mehr Ansichten'; t.hidden = !CAMS.some((_, k) => CAM_OK(k) && !rec.includes(k) && k !== camMode);
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.pplay'); if (b) { e.preventDefault(); menuAct('start'); } });
-addEventListener('resize', () => { if (!CAM_OK(camMode)) setCam(CAM_REC()[0]); else camUI(); });
-function cycleCam() { let n = camMode; for (let i = 0; i < CAMS.length; i++) { n = (n + 1) % CAMS.length; if (CAM_OK(n)) break; } setCam(n); }
+const camAuto = () => { try { return touchDevice && !localStorage.getItem('kb-camuser'); } catch (e) { return false; } };
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-cam], .cam-more')) try { localStorage.setItem('kb-camuser', '1'); } catch (x) {} }, true);
+addEventListener('resize', () => { if (camAuto()) { const w = innerHeight > innerWidth ? 10 : 6; if (camMode !== w) { setCam(w); return; } } if (!CAM_OK(camMode)) setCam(CAM_REC()[0]); else camUI(); });
+
+addEventListener('pointerdown', () => { if (window.__goSkip) window.__goSkip(); });
+addEventListener('keydown', e => { if (window.__goSkip && !e.repeat) window.__goSkip(); });
+function cycleCam() { try { localStorage.setItem('kb-camuser', '1'); } catch (e) {} let n = camMode; for (let i = 0; i < CAMS.length; i++) { n = (n + 1) % CAMS.length; if (CAM_OK(n)) break; } setCam(n); }
 const keyMap = { ArrowLeft: 0, KeyA: 0, ShiftLeft: 0, ArrowRight: 1, KeyD: 1, ShiftRight: 1 };
 const plungeKeys = ['Space', 'ArrowDown', 'Enter'];
 addEventListener('keydown', e => {
