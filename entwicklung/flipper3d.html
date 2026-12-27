@@ -6019,7 +6019,7 @@ function mhMeRe() { try { const e = $('mhMe'); if (e) e._h = ''; const a = docum
 addEventListener('keydown', e => { if (!lootOpen()) return; if (e.key === 'Escape' && !ltBusy) lootClose(); e.stopImmediatePropagation(); e.stopPropagation(); if (e.key === ' ' || e.key === 'Enter') e.preventDefault(); }, true);
 addEventListener('keyup', e => { if (lootOpen()) { e.stopImmediatePropagation(); e.stopPropagation(); } }, true);
 function lootShow(view) {
-  if (view === 'turn' || view === 'tclaim') return tuShow(view === 'tclaim' ? 'claim' : tuOpenView());
+  if (view === 'turn' || view === 'tclaim') return tuShow(view === 'tclaim' || tuWinPending() ? 'claim' : tuOpenView());
   const d = lootDlg(); d.hidden = false; ltBusy = false; lootBarUpd();
   d.querySelector('.ldc').classList.remove('dly', 'tuw'); clearInterval(dgTim);
   const T = $('ldTitle'), B = $('ldBody');
