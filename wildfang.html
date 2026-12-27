@@ -82,7 +82,7 @@ dt{font-weight:700;color:#0f6a4a}dd{margin:0}
 #sub.e{display:block!important;font-weight:700;font-size:23px}
 @media(min-aspect-ratio:115/100){#start{align-items:center;justify-content:flex-start;padding:16px 16px 16px max(16px,5vw)}#card{width:min(480px,44vw);margin:auto 0}#ttl{margin-top:-64px}#ttl img{width:min(400px,94%)}}
 @media(max-height:560px){#card{padding:0 16px 14px}#ttl{margin-top:-26px}#ttl img{width:230px}#sub{display:none}dl{font-size:15px;gap:2px 10px;margin:0 0 10px}#go{font-size:22px;padding:6px 30px}}
-#bar,#start{display:none!important}
+#bar,#start,#score,#kh,#cams,#plunge{display:none!important}
 html,body{background:#0a1a10}
 #kh{top:var(--kht,52px)}
 #score{top:var(--sct,12px);left:var(--scl,16px)}body.hsc #score{display:none}
@@ -98,7 +98,7 @@ body.pre #score,body.pre #msg,body.pre #kh,body.pre #camn,body.pre #plunge,body.
 var HOST = null; try { HOST = parent !== window && parent.__WF || null; } catch (e) {}
 var WFL = HOST ? HOST.lang : (/[?&]en\b/.test(location.search) ? 'en' : 'de');
 document.documentElement.lang = WFL; document.body.className = 'pre';
-window.WFD = {"KUGELN": "BALLS", "KUGEL": "BALL", "Kugel": "Ball", "ROTER KNOPF": "RED BUTTON", "LEERTASTE HALTEN": "HOLD SPACE", "GERETTET": "SAVED", "WEITER GEHTS": "KEEP GOING", "MULTIBALL ENDE": "MULTIBALL OVER", "KUGEL VERLOREN": "BALL LOST", "LETZTE KUGEL": "LAST BALL", "NOCHMAL": "AGAIN", "GLEICH NOCHMAL": "SHOOT AGAIN", "PUNKTE": "POINTS", "EXTRABALL": "EXTRA BALL", "REKORD": "RECORD", "SPIELENDE": "GAME OVER", "KRAFT": "POWER", "BEREIT?": "READY?", "WILDFANG": "WILD CATCH", "Wildfang": "Wild Catch", "WILDFANG-FEST": "WILD CATCH PARTY", "KOLIBRI-BAHN": "HUMMINGBIRD LANE", "KOLIBRI": "HUMMINGBIRD", "GLASRAMPE": "JAR RAMP", "KUHRZ-RAMPE": "COWZAP RAMP", "CHILI-BAHN": "CHILI LANE", "ENTENTEICH": "DUCK POND", "LUPE": "MAGNIFIER", "DORF": "VILLAGE", "SCHLUPFLOCH": "HIDEOUT", "WERKBANK": "WORKBENCH", "BROKKOLIBRI": "BROCCOLIBRI", "Brokkolibri": "Broccolibri", "PLANSCHBÄR": "SPLASHBEAR", "Planschbär": "Splashbear", "KUHRZ": "COWZAP", "Kuhrz": "Cowzap", "CHILI-DACKEL": "CHILI DACHSHUND", "Chili-Dackel": "Chili Dachshund", "FLINK: GEGNER LANGSAMER": "NIMBLE: SLOWER RIVALS", "Flink: gegner langsamer": "Nimble: slower rivals", "ZÄH: DOPPELT SO LANGE RETTUNG": "TOUGH: BALL SAVE LASTS TWICE AS LONG", "Zäh: doppelt so lange rettung": "Tough: ball save lasts twice as long", "STARK: TREFFER ZÄHLEN MEHR": "STRONG: HITS COUNT MORE", "Stark: treffer zählen mehr": "Strong: hits count more", "FEURIG: PUNKTE DOPPELT": "FIERY: DOUBLE POINTS", "Feurig: punkte doppelt": "Fiery: double points", "NEKTAR-STAFETTE": "NECTAR RELAY", "NESTBAU": "NEST BUILDING", "RUTSCHPARTIE": "SLIPPERY SLIDE", "TAUCHGANG": "DEEP DIVE", "STROM FÜRS DORF": "POWER THE VILLAGE", "GEWITTER": "THUNDERSTORM", "SCHARF, SCHÄRFER": "HOT, HOTTER", "GRILLMEISTER": "GRILL MASTER", "FILZWALD": "FELT FOREST", "Filzwald": "Felt Forest", "BLUBBERSEE": "BUBBLE LAKE", "KRÜMELWÜSTE": "CRUMB DESERT", "KNACKBERGE": "CRUNCHY PEAKS", "WURZEL-WALLI": "ROOTY WALLY", "KAPITÄN PLITSCH": "CAPTAIN SPLISH", "DÜNEN-DIETER": "DUNE DEXTER", "GIPFEL-GITTE": "SUMMIT SUE", "TAUZIEHEN": "TUG OF WAR", "WETTSCHWIMMEN": "SWIM RACE", "WETTESSEN": "EATING CONTEST", "SCHNEEBALLSCHLACHT": "SNOWBALL FIGHT", "BLINKENDE SCHÜSSE ZIEHEN": "FLASHING SHOTS PULL", "BLINKENDE SCHÜSSE SCHIEBEN AN": "FLASHING SHOTS PUSH", "NIE ZWEIMAL VOM SELBEN TELLER": "NEVER THE SAME PLATE TWICE", "TRIFF SIE, WO SIE STEHT": "HIT HER WHERE SHE STANDS", "PILZTEUFEL": "SHROOM IMP", "AHORNISSE": "MAPLE HORNET", "UHUHU": "HOOTYHOO", "MISTKÄFERLE": "DUNG BUGGLE", "FARNKUCHEN": "FERN CAKE", "TINTENKLEX": "INKBLOT", "HECHTSUPPE": "PIKE SOUP", "FROSCHKÖNIX": "FROG KINGLET", "QUALLMUT": "JELLY MOOD", "KRABBARETT": "CRABARET", "KAKTIGER": "CACTIGER", "KAMELLE": "CARAMEL CAMEL", "SKORPIONIER": "SCORPIONEER", "GEIERABEND": "VULTURE NIGHT", "DÜNENDUSE": "DUNE DIVA", "STEINBOCKWURST": "IBEX SAUSAGE", "GERÖLLMOPS": "RUBBLE PUG", "LAWINCHEN": "LITTLE LAVINE", "MURMELSTIER": "MARBLE BULL", "ADLERAUGE": "EAGLE EYE", "NEKTAR": "NECTAR", "EISWÜRFEL": "ICE CUBES", "MILCH": "MILK", "ENTENGRÜTZE": "DUCKWEED", "MÖHREN": "CARROTS", "EINTOPF": "STEW", "AUFLAUF": "CASSEROLE", "PÜREE": "MASH", "TORTE": "CAKE", "SPIESS": "SKEWER", "FEUERWEHRMAUS": "FIREFIGHTER MOUSE", "KUGELRETTUNG 20 SEKUNDEN": "BALL SAVE 20 SECONDS", "ASTROMAUS": "ASTRO MOUSE", "WENIGER SCHWERKRAFT": "LESS GRAVITY", "KOCHMAUS": "CHEF MOUSE", "EINE ZUTAT GESCHENKT": "ONE FREE INGREDIENT", "DETEKTIVMAUS": "DETECTIVE MOUSE", "LUPEN-HILFE BEREIT": "MAGNIFIER HELP READY", "BAUMAUS": "BUILDER MOUSE", "RETTUNGSGLAS AUSSEN": "RESCUE JAR OUTSIDE", "PIRATENMAUS": "PIRATE MOUSE", "GLÄSER ZÄHLEN DREIFACH": "JARS COUNT TRIPLE", "DISCOMAUS": "DISCO MOUSE", "ALLES DOPPELT": "EVERYTHING DOUBLE", "Alles doppelt": "Everything double", "KÖNIGSMAUS": "ROYAL MOUSE", "Feuerwehrmaus": "Firefighter Mouse", "Astromaus": "Astro Mouse", "Kochmaus": "Chef Mouse", "Detektivmaus": "Detective Mouse", "Baumaus": "Builder Mouse", "Piratenmaus": "Pirate Mouse", "Discomaus": "Disco Mouse", "Königsmaus": "Royal Mouse", "QUIETSCH-ALARM": "SQUEAK ALERT", "ENTENRENNEN": "DUCK RACE", "GISBERT DREHT DURCH": "GISBERT GOES WILD", "DAS GRILLFEST": "THE BARBECUE", "GRILLFEST": "BARBECUE", "KUHRZ-ENDSPURT": "COWZAP SPRINT", "PLANSCH-LOSTOPF": "SPLASH LUCKY DIP", "CHILI-WIRBEL": "CHILI WHIRL", "BUMPER-PARTY": "BUMPER PARTY", "EXTRABALL LEUCHTET": "EXTRA BALL IS LIT", "AB INS DORF": "OFF TO THE VILLAGE", "VIECHER-TURNIER": "CRITTER CUP", "START IM DORF": "STARTS IN THE VILLAGE", "DREI STEMPEL, REISEFERTIG": "THREE STAMPS, READY TO TRAVEL", "DECKEL DRAUF!": "LID ON!", "FUTTERT": "IS MUNCHING", "GLÄSER": "JARS", "Gläser": "Jars", "LOSTOPF": "LUCKY DIP", "DOPPELT": "DOUBLE", "ENDSPURT GESCHAFFT": "SPRINT DONE", "KNOPF HÄMMERN!": "MASH THE BUTTON!", "KUHRZ IST VOLL GELADEN": "COWZAP IS FULLY CHARGED", "KUHRZ-RAMPE: KUHRZSCHLUSS": "COWZAP RAMP: SHORT CIRCOWT", "KUHRZSCHLUSS": "SHORT CIRCOWT", "15 SEKUNDEN ALLES DREIFACH": "15 SECONDS TRIPLE POINTS", "er-KETTE BEENDET": "x CHAIN OVER", "er-KETTE": "x CHAIN", "KETTE": "CHAIN", "LUPE KASSIERT": "MAGNIFIER CASHES", "VON": "OF", "VERPEILCHEN HAT SICH VERLAUFEN": "DAZY VIOLET GOT LOST", "VERPEILCHEN": "DAZY VIOLET", "DRUNTER DURCH GEHUSCHT": "SCURRIED UNDERNEATH", "NOCHMAL IN DEN TEICH: MULTIBALL": "INTO THE POND AGAIN: MULTIBALL", "WOHIN GEHT DIE REISE?": "WHERE TO NEXT?", "FLIPPER WÄHLT, KNOPF NIMMT": "FLIPPER PICKS, BUTTON TAKES", "WILLKOMMEN": "WELCOME", "FREILAUF!": "FREE RUN!", "VIECHER TOBEN": "CRITTERS RUN WILD", "ÜBERRASCHUNG": "SURPRISE", "EIN VIECH RASCHELT NÄHER": "A CRITTER RUSTLES CLOSER", "RETTUNG AUSSEN": "RESCUE OUTSIDE", "KUHRZ LÄDT 30 %": "COWZAP CHARGES 30 %", "SCHLEICHT HERUM": "SNEAKS AROUND", "LUPE: WAS ISST ES GERN?": "MAGNIFIER: WHAT DOES IT LIKE?", "LIEBLINGSESSEN": "FAVOURITE FOOD", "ZUTATEN, REIHENFOLGE EGAL": "INGREDIENTS, ANY ORDER", "IST IM TOPF": "IS IN THE POT", "FEHLT": "MISSING", "GERICHT IST FERTIG!": "DISH IS READY!", "GLASRAMPE: AB INS GLAS": "JAR RAMP: INTO THE JAR", "AB INS GLAS: GLASRAMPE": "INTO THE JAR: JAR RAMP", "SATT UND ZUFRIEDEN": "FULL AND HAPPY", "ZIEHT INS BUCH": "JOINS THE BOOK", "FREILAUF BEREIT": "FREE RUN READY", "ALLE VIECHER WARTEN IM DORF": "ALL CRITTERS WAIT IN THE VILLAGE", "HAT KEINEN HUNGER MEHR": "IS NOT HUNGRY ANYMORE", "DARF GEHEN": "MAY LEAVE", "BUMPER LOCKEN DAS NÄCHSTE VIECH": "BUMPERS LURE THE NEXT CRITTER", "DAS LICHT WANDERT, VIERMAL TREFFEN": "THE LIGHT MOVES, HIT IT FOUR TIMES", "SECHS ZWEIGE: BAHNEN UND BUMPER": "SIX TWIGS: LANES AND BUMPERS", "BEIDE RAMPEN ABWECHSELND, FÜNFMAL": "ALTERNATE BOTH RAMPS, FIVE TIMES", "JEDER TREFFER BRINGT LUFT": "EVERY HIT GIVES AIR", "JEDE BAHN VERSORGT EIN HAUS": "EVERY LANE POWERS A HOUSE", "DER BLITZ SPRINGT, JE SCHNELLER DESTO MEHR": "THE BOLT JUMPS, FASTER PAYS MORE", "SCHEIBE HEIZT EIN, RAMPEN KASSIEREN": "DISC HEATS UP, RAMPS CASH IN", "FÜNF WÜRSTE, NICHT ANBRENNEN LASSEN": "FIVE SAUSAGES, DO NOT BURN THEM", "KAPITEL GESCHAFFT": "CHAPTER DONE", "KAPITEL VORBEI": "CHAPTER OVER", "Kapitel": "Chapters", "DAS GRILLFEST IST BEREIT": "THE BARBECUE IS READY", "KUHRZ-RAMPE STARTET ES": "COWZAP RAMP STARTS IT", "NEST BEZOGEN": "NEST MOVED IN", "ANDERE RAMPE": "OTHER RAMP", "ABWECHSELN BRINGT DIE PUNKTE": "ALTERNATING BRINGS THE POINTS", "TIEFE": "DEPTH", "METER": "METRES", "LUFT GEHOLT": "CAUGHT SOME AIR", "DORFFEST": "VILLAGE FAIR", "HAUS": "HOUSE", "HAT STROM": "HAS POWER", "ALLE FEIERN": "EVERYONE CELEBRATES", "DORF: GROSSER JACKPOT": "VILLAGE: BIG JACKPOT", "BLITZABLEITER": "LIGHTNING ROD", "NOCH ZU MILD": "STILL TOO MILD", "CHILI-BAHN HEIZT EIN": "CHILI LANE HEATS UP", "SCHÄRFE": "HEAT", "KASSIERT": "CASHED IN", "PERFEKT GEBRÄUNT": "PERFECTLY BROWNED", "NOCH HALB ROH": "STILL HALF RAW", "ZWEIG": "TWIG", "NEST IST FERTIG": "NEST IS READY", "KOLIBRI-BAHN: EINZUG": "HUMMINGBIRD LANE: MOVE IN", "RAMPEN KASSIEREN": "RAMPS CASH IN", "W-I-L-D KOMPLETT": "W-I-L-D COMPLETE", "ÜBERRASCHUNG IM DORF": "SURPRISE IN THE VILLAGE", "STARTET, 15 SEKUNDEN": "STARTS, 15 SECONDS", "15 SEKUNDEN": "15 SECONDS", "JEDER TREFFER ZÄHLT MEHR": "EVERY HIT COUNTS MORE", "SCHEIBE GLÜHT": "DISC IS GLOWING", "JE UMDREHUNG": "PER SPIN", "VORBEI": "OVER", "WER TRITT AN? KNOPF NIMMT": "WHO COMPETES? BUTTON TAKES", "WER TRITT AN?": "WHO COMPETES?", "TRITT AN": "COMPETES", "HAU RUCK!": "HEAVE HO!", "SCHON LEER GEGESSEN": "ALREADY EATEN UP", "ANDERER TELLER": "ANOTHER PLATE", "TELLER": "PLATE", "VOLLTREFFER!": "BULLSEYE!", "GOLD! WEITER GEHTS": "GOLD! KEEP GOING", "VIERMAL GOLD!": "FOUR GOLDS!", "GIBT AUF": "GIVES UP", "SIEGERRUNDE: KUHRZ-RAMPE": "VICTORY LAP: COWZAP RAMP", "SIEGERRUNDE": "VICTORY LAP", "VIECHER-TURNIER GEWONNEN": "CRITTER CUP WON", "KNAPP VERLOREN": "CLOSE LOSS", "DAS TURNIER WARTET IM DORF": "THE CUP WAITS IN THE VILLAGE", "MEDAILLE GEWONNEN": "MEDAL WON", "Medaillen": "Medals", "WAR BESSER": "WAS BETTER", "REVANCHE IM DORF": "REMATCH IN THE VILLAGE", "DIE GÄNSTER-BANDE": "THE GOOSTER GANG", "GÄNSTER-BANDE": "GOOSTER GANG", "GÄNSTER-": "GOOSTER", "BANDE": "GANG", "QUIETSCHEENTE": "SQUEAKY DUCK", "x TREFFEN": "x HITS", "TREFFEN": "HITS", "ENTE GEKAPERT": "DUCK CAPTURED", "ENTENTEICH: MULTIBALL": "DUCK POND: MULTIBALL", "QUIETSCH!": "SQUEAK!", "QUAAAK!": "QUAAACK!", "HE, UNSERE ENTE!": "HEY, OUR DUCK!", "FRECHHEIT!": "HOW RUDE!", "NOCH": "LEFT:", "ENTE TREFFEN MACHT JACKPOTS GRÖSSER": "HITTING THE DUCK GROWS JACKPOTS", "ACHT TREFFER VOR DER BANDE INS ZIEL": "EIGHT HITS TO BEAT THE GANG", "DER ZWERG FLITZT, FANG IHN": "THE GNOME IS DASHING, CATCH HIM", "DREI RUNDEN KURBELN": "CRANK THREE ROUNDS", "ALLE VIECHER FEIERN MIT": "ALL CRITTERS JOIN THE PARTY", "JUHU!": "YAY!", "SUPER-QUIETSCHER": "SUPER SQUEAKER", "ENTE TREFFEN": "HIT THE DUCK", "LÄDT JACKPOTS NACH": "RELOADS JACKPOTS", "ENTE GEBREMST": "DUCK SLOWED", "DIE BANDE FÄLLT ZURÜCK": "THE GANG FALLS BEHIND", "SIEGEREHRUNG": "AWARD CEREMONY", "VORSPRUNG": "LEAD", "RENNEN GEWONNEN": "RACE WON", "ENTENTEICH: SIEGEREHRUNG": "DUCK POND: AWARD CEREMONY", "GISBERT IST GERÜHRT": "GISBERT IS TOUCHED", "ZWERG ERWISCHT": "GNOME CAUGHT", "BRING IHN HEIM": "TAKE HIM HOME", "DORF: SUPER-JACKPOT": "VILLAGE: SUPER JACKPOT", "KURBELN": "CRANK", "KURBEL": "CRANK", "JETZT DREHEN": "TURN NOW", "CHILI-BAHN: SPIESS HEIZEN": "CHILI LANE: HEAT THE SKEWER", "SPIESS GRILLT": "SKEWER IS GRILLING", "RUNDE": "ROUND", "IST DURCH": "IS DONE", "ESSEN IST FERTIG": "FOOD IS READY", "DORF: GROSSES BUFFET": "VILLAGE: BIG BUFFET", "GROSSES BUFFET": "BIG BUFFET", "ALLE SIND SATT": "EVERYONE IS FULL", "WAS FÜR EIN FEST": "WHAT A PARTY", "GISBERT GRUMMELT": "GISBERT GRUMBLES", "GISBERT SCHIMPFT": "GISBERT SCOLDS", "GISBERT KOCHT": "GISBERT IS FUMING", "x BIS ER DURCHDREHT": "x UNTIL HE GOES WILD", "+4 SEKUNDEN": "+4 SECONDS", "BEEREN-RAUSCH": "BERRY RUSH", "ALLES ZÄHLT DOPPELT": "EVERYTHING COUNTS DOUBLE", "BEERE GEPFLÜCKT": "BERRY PICKED", "BEEREN ALLE": "BERRIES GONE", "WOLLMAUS WIRD": "WOOL MOUSE BECOMES", "WOLLMAUS HAT EINEN NEUEN JOB": "WOOL MOUSE HAS A NEW JOB", "WOLLMAUS": "WOOL MOUSE", "FLIPPER WECHSELN DIE SEITE": "FLIPPERS SWITCH SIDES", "RETTUNGSZIELE": "RESCUE TARGETS", "ZIELSCHUSS": "SKILL SHOT", "K-U-H KOMPLETT": "K-U-H COMPLETE", "ZURÜCK AUF DIE FLIPPER": "BACK TO THE FLIPPERS", "ZIEL": "TARGET", "KEIN BONUS": "NO BONUS", "VIECHER": "CRITTERS", "Viecher": "Critters", "KNOPF: DOPPELTER PREIS": "BUTTON: DOUBLE PRIZE", "STROM IST WIEDER WEG": "POWER IS GONE AGAIN", "KUHRZ LÄDT NACH": "COWZAP RECHARGES", "WURST VERBRANNT": "SAUSAGE BURNT", "NEUE LIEGT AUF": "NEW ONE IS ON", "DAS FEST IST VORBEI": "THE PARTY IS OVER", "ALLES BEGINNT VON VORN": "IT ALL STARTS OVER", "DIE BANDE GEWINNT": "THE GANG WINS", "NEUES RENNEN": "NEW RACE", "SCHNEE IM GESICHT": "SNOW IN THE FACE", "LEBEN ÜBRIG": "LIVES LEFT", "KUGELSUCHE": "BALL SEARCH", "KUGELRETTUNG": "BALL SAVE", "GLAS": "JAR", "LINDWURST": "SAUSAGE WYRM", "GERICHT FERTIG": "DISH READY", "MAHLZEIT": "ENJOY", "STRUDEL": "WHIRLPOOL", "SCHARF": "SPICY", "WETTKAMPF": "CONTEST", "REISE": "TRAVEL", "WO BIN ICH?": "WHERE AM I?", "VIECHER BEKOCHEN": "COOK FOR CRITTERS", "DIE LUPE VERRÄT DAS LEIBGERICHT,": "THE MAGNIFIER REVEALS THE DISH,", "ZUTATEN TREFFEN, AB INS GLAS": "HIT INGREDIENTS, INTO THE JAR", "Q-U-A-K TREFFEN, ENTE KAPERN,": "HIT Q-U-A-K, CAPTURE THE DUCK,", "DANN MIT KARACHO IN DEN TEICH": "THEN SPLASH INTO THE POND", "BITTE KEINE ECHTEN GÄNSE ÄRGERN": "PLEASE DO NOT TEASE REAL GEESE", "PLATSCH!": "SPLASH!", "MAMPF": "MUNCH", "ZACK!": "ZAP!", "VIECHER-BUCH": "CRITTER BOOK", "DIE QUIETSCHEENTE": "THE SQUEAKY DUCK", "GARTENZWERG GISBERT": "GISBERT THE GNOME", "SCHMATZ": "SMACK", "SCHLÜRF": "SLURP", "BÖRPS!": "BURP!", "GEWONNEN!": "YOU WIN!", "ACHTUNG": "WATCH OUT", "LIEGT VORN": "IS AHEAD", "LEIBGERICHT": "FAVOURITE DISH", "FERTIG! AB INS GLAS: GLASRAMPE": "DONE! INTO THE JAR: JAR RAMP", "KNOPF: HILFE": "BUTTON: HELP", "ALLES DREIFACH": "EVERYTHING TRIPLE", "ROH": "RAW", "JETZT!": "NOW!", "BRENNT": "BURNS", "LUFT": "AIR", "TURNIER IM DORF": "CUP IN THE VILLAGE", "VIECH BEKOCHEN": "COOK FOR A CRITTER", "WERKBANK-JOB": "WORKBENCH JOB", "RASCHELT IM GEBÜSCH": "RUSTLES IN THE BUSHES", "GUTEN APPETIT": "BON APPETIT", "ALLES IST JACKPOT": "EVERYTHING IS JACKPOT", "ENTENTEICH: SUPER-QUIETSCHER": "DUCK POND: SUPER SQUEAKER", "ENTE TREFFEN LÄDT JACKPOTS": "HIT THE DUCK TO LOAD JACKPOTS", "NIE DIESELBE BAHN ZWEIMAL, ENTE BREMST": "NEVER THE SAME LANE TWICE, DUCK SLOWS", "DORF: BRING IHN HEIM": "VILLAGE: TAKE HIM HOME", "ZWERG BEI": "GNOME AT", "ZUTATEN": "INGREDIENTS", "ALLE BAHNEN UND BUMPER": "ALL LANES AND BUMPERS", "BEIDE RAMPEN": "BOTH RAMPS", "STROM FÜR": "POWER FOR", "BLITZ": "BOLT", "RAMPE KASSIERT": "RAMP CASHES IN", "WÜRSTE": "SAUSAGES", "DORF: EXTRABALL": "VILLAGE: EXTRA BALL", "KUHRZ-RAMPE: GRILLFEST": "COWZAP RAMP: BARBECUE", "DORF: WEITERREISEN": "VILLAGE: TRAVEL ON", "ENTE KAPERN, NOCH": "CAPTURE THE DUCK, LEFT:", "LUPE: LEIBGERICHT ERFRAGEN": "MAGNIFIER: FIND THE FAVOURITE DISH", "DORF: ÜBERRASCHUNG": "VILLAGE: SURPRISE", "BUMPER LOCKEN VIECHER AN": "BUMPERS LURE CRITTERS", "Tippen wählt sofort": "Tap to choose", "Nehmen": "Take", "Hämmern": "Mash", "Doppelt": "Double", "Hilfe": "Help", "Hilfen": "Helps", "Bonus": "Bonus", "Berufe": "Jobs", "Länder": "Lands", "HAT HUNGER": "IS HUNGRY", "Rettungsglas": "Rescue jar", "rechts": "right", "links": "left", "Mitlaufend": "Follow", "folgt der Kugel": "follows the ball", "Ganzer Tisch": "Whole table", "mit Kopfteil": "with backbox", "Spielersicht": "Player view", "wie am echten Tisch": "like a real table", "Von oben": "From above", "wie ein Plan": "like a map", "Flipper nah": "Flippers close-up", "unterer Bereich groß": "lower area zoomed", "Kugel nah": "Ball close-up", "dicht an der Kugel": "close to the ball", "Mitfahrt": "Ride along", "hinter der Kugel her": "chases the ball", "Schräg links": "Angled left", "Schräg rechts": "Angled right", "von der Seite": "from the side", "Kino": "Cinema", "wechselt von selbst": "switches by itself", "Kamera": "Camera", "Ansicht wählen": "Choose view", "In der Pause: ziehen dreht, zwei Finger zoomen.": "While paused: drag to rotate, two fingers to zoom.", "Taste C: nächste Ansicht, 1 bis 0: direkt.": "Key C: next view, 1 to 0: direct.", "Mausrad zoomt.": "Mouse wheel zooms.", "In der Pause ziehen zum Drehen.": "Drag to rotate while paused.", "Abschuss": "Launch", "UND": "AND", "FREILAUF": "FREE RUN", "KOMBO": "COMBO", "TREFFER": "HITS", "ENTE": "DUCK", "ZWERG": "GNOME", "TURNIER": "CUP", "FERTIG": "READY", "SEKUNDEN": "SECONDS", "EXTRA-KUGEL GESCHENKT": "FREE EXTRA BALL"};
+window.WFD = {"KUGELN": "BALLS", "KUGEL": "BALL", "Kugel": "Ball", "RECHTS HALTEN": "HOLD RIGHT SIDE", "ROTER KNOPF": "RED BUTTON", "LEERTASTE HALTEN": "HOLD SPACE", "GERETTET": "SAVED", "WEITER GEHTS": "KEEP GOING", "MULTIBALL ENDE": "MULTIBALL OVER", "KUGEL VERLOREN": "BALL LOST", "LETZTE KUGEL": "LAST BALL", "NOCHMAL": "AGAIN", "GLEICH NOCHMAL": "SHOOT AGAIN", "PUNKTE": "POINTS", "EXTRABALL": "EXTRA BALL", "REKORD": "RECORD", "SPIELENDE": "GAME OVER", "KRAFT": "POWER", "BEREIT?": "READY?", "WILDFANG": "WILD CATCH", "Wildfang": "Wild Catch", "WILDFANG-FEST": "WILD CATCH PARTY", "KOLIBRI-BAHN": "HUMMINGBIRD LANE", "KOLIBRI": "HUMMINGBIRD", "GLASRAMPE": "JAR RAMP", "KUHRZ-RAMPE": "COWZAP RAMP", "CHILI-BAHN": "CHILI LANE", "ENTENTEICH": "DUCK POND", "LUPE": "MAGNIFIER", "DORF": "VILLAGE", "SCHLUPFLOCH": "HIDEOUT", "WERKBANK": "WORKBENCH", "BROKKOLIBRI": "BROCCOLIBRI", "Brokkolibri": "Broccolibri", "PLANSCHBÄR": "SPLASHBEAR", "Planschbär": "Splashbear", "KUHRZ": "COWZAP", "Kuhrz": "Cowzap", "CHILI-DACKEL": "CHILI DACHSHUND", "Chili-Dackel": "Chili Dachshund", "FLINK: GEGNER LANGSAMER": "NIMBLE: SLOWER RIVALS", "Flink: gegner langsamer": "Nimble: slower rivals", "ZÄH: DOPPELT SO LANGE RETTUNG": "TOUGH: BALL SAVE LASTS TWICE AS LONG", "Zäh: doppelt so lange rettung": "Tough: ball save lasts twice as long", "STARK: TREFFER ZÄHLEN MEHR": "STRONG: HITS COUNT MORE", "Stark: treffer zählen mehr": "Strong: hits count more", "FEURIG: PUNKTE DOPPELT": "FIERY: DOUBLE POINTS", "Feurig: punkte doppelt": "Fiery: double points", "NEKTAR-STAFETTE": "NECTAR RELAY", "NESTBAU": "NEST BUILDING", "RUTSCHPARTIE": "SLIPPERY SLIDE", "TAUCHGANG": "DEEP DIVE", "STROM FÜRS DORF": "POWER THE VILLAGE", "GEWITTER": "THUNDERSTORM", "SCHARF, SCHÄRFER": "HOT, HOTTER", "GRILLMEISTER": "GRILL MASTER", "FILZWALD": "FELT FOREST", "Filzwald": "Felt Forest", "BLUBBERSEE": "BUBBLE LAKE", "KRÜMELWÜSTE": "CRUMB DESERT", "KNACKBERGE": "CRUNCHY PEAKS", "WURZEL-WALLI": "ROOTY WALLY", "KAPITÄN PLITSCH": "CAPTAIN SPLISH", "DÜNEN-DIETER": "DUNE DEXTER", "GIPFEL-GITTE": "SUMMIT SUE", "TAUZIEHEN": "TUG OF WAR", "WETTSCHWIMMEN": "SWIM RACE", "WETTESSEN": "EATING CONTEST", "SCHNEEBALLSCHLACHT": "SNOWBALL FIGHT", "BLINKENDE SCHÜSSE ZIEHEN": "FLASHING SHOTS PULL", "BLINKENDE SCHÜSSE SCHIEBEN AN": "FLASHING SHOTS PUSH", "NIE ZWEIMAL VOM SELBEN TELLER": "NEVER THE SAME PLATE TWICE", "TRIFF SIE, WO SIE STEHT": "HIT HER WHERE SHE STANDS", "PILZTEUFEL": "SHROOM IMP", "AHORNISSE": "MAPLE HORNET", "UHUHU": "HOOTYHOO", "MISTKÄFERLE": "DUNG BUGGLE", "FARNKUCHEN": "FERN CAKE", "TINTENKLEX": "INKBLOT", "HECHTSUPPE": "PIKE SOUP", "FROSCHKÖNIX": "FROG KINGLET", "QUALLMUT": "JELLY MOOD", "KRABBARETT": "CRABARET", "KAKTIGER": "CACTIGER", "KAMELLE": "CARAMEL CAMEL", "SKORPIONIER": "SCORPIONEER", "GEIERABEND": "VULTURE NIGHT", "DÜNENDUSE": "DUNE DIVA", "STEINBOCKWURST": "IBEX SAUSAGE", "GERÖLLMOPS": "RUBBLE PUG", "LAWINCHEN": "LITTLE LAVINE", "MURMELSTIER": "MARBLE BULL", "ADLERAUGE": "EAGLE EYE", "NEKTAR": "NECTAR", "EISWÜRFEL": "ICE CUBES", "MILCH": "MILK", "ENTENGRÜTZE": "DUCKWEED", "MÖHREN": "CARROTS", "EINTOPF": "STEW", "AUFLAUF": "CASSEROLE", "PÜREE": "MASH", "TORTE": "CAKE", "SPIESS": "SKEWER", "FEUERWEHRMAUS": "FIREFIGHTER MOUSE", "KUGELRETTUNG 20 SEKUNDEN": "BALL SAVE 20 SECONDS", "ASTROMAUS": "ASTRO MOUSE", "WENIGER SCHWERKRAFT": "LESS GRAVITY", "KOCHMAUS": "CHEF MOUSE", "EINE ZUTAT GESCHENKT": "ONE FREE INGREDIENT", "DETEKTIVMAUS": "DETECTIVE MOUSE", "LUPEN-HILFE BEREIT": "MAGNIFIER HELP READY", "BAUMAUS": "BUILDER MOUSE", "RETTUNGSGLAS AUSSEN": "RESCUE JAR OUTSIDE", "PIRATENMAUS": "PIRATE MOUSE", "GLÄSER ZÄHLEN DREIFACH": "JARS COUNT TRIPLE", "DISCOMAUS": "DISCO MOUSE", "ALLES DOPPELT": "EVERYTHING DOUBLE", "Alles doppelt": "Everything double", "KÖNIGSMAUS": "ROYAL MOUSE", "Feuerwehrmaus": "Firefighter Mouse", "Astromaus": "Astro Mouse", "Kochmaus": "Chef Mouse", "Detektivmaus": "Detective Mouse", "Baumaus": "Builder Mouse", "Piratenmaus": "Pirate Mouse", "Discomaus": "Disco Mouse", "Königsmaus": "Royal Mouse", "QUIETSCH-ALARM": "SQUEAK ALERT", "ENTENRENNEN": "DUCK RACE", "GISBERT DREHT DURCH": "GISBERT GOES WILD", "DAS GRILLFEST": "THE BARBECUE", "GRILLFEST": "BARBECUE", "KUHRZ-ENDSPURT": "COWZAP SPRINT", "PLANSCH-LOSTOPF": "SPLASH LUCKY DIP", "CHILI-WIRBEL": "CHILI WHIRL", "BUMPER-PARTY": "BUMPER PARTY", "EXTRABALL LEUCHTET": "EXTRA BALL IS LIT", "AB INS DORF": "OFF TO THE VILLAGE", "VIECHER-TURNIER": "CRITTER CUP", "START IM DORF": "STARTS IN THE VILLAGE", "DREI STEMPEL, REISEFERTIG": "THREE STAMPS, READY TO TRAVEL", "DECKEL DRAUF!": "LID ON!", "FUTTERT": "IS MUNCHING", "GLÄSER": "JARS", "Gläser": "Jars", "LOSTOPF": "LUCKY DIP", "DOPPELT": "DOUBLE", "ENDSPURT GESCHAFFT": "SPRINT DONE", "KNOPF HÄMMERN!": "MASH THE BUTTON!", "KUHRZ IST VOLL GELADEN": "COWZAP IS FULLY CHARGED", "KUHRZ-RAMPE: KUHRZSCHLUSS": "COWZAP RAMP: SHORT CIRCOWT", "KUHRZSCHLUSS": "SHORT CIRCOWT", "15 SEKUNDEN ALLES DREIFACH": "15 SECONDS TRIPLE POINTS", "er-KETTE BEENDET": "x CHAIN OVER", "er-KETTE": "x CHAIN", "KETTE": "CHAIN", "LUPE KASSIERT": "MAGNIFIER CASHES", "VON": "OF", "VERPEILCHEN HAT SICH VERLAUFEN": "DAZY VIOLET GOT LOST", "VERPEILCHEN": "DAZY VIOLET", "DRUNTER DURCH GEHUSCHT": "SCURRIED UNDERNEATH", "NOCHMAL IN DEN TEICH: MULTIBALL": "INTO THE POND AGAIN: MULTIBALL", "WOHIN GEHT DIE REISE?": "WHERE TO NEXT?", "FLIPPER WÄHLT, KNOPF NIMMT": "FLIPPER PICKS, BUTTON TAKES", "WILLKOMMEN": "WELCOME", "FREILAUF!": "FREE RUN!", "VIECHER TOBEN": "CRITTERS RUN WILD", "ÜBERRASCHUNG": "SURPRISE", "EIN VIECH RASCHELT NÄHER": "A CRITTER RUSTLES CLOSER", "RETTUNG AUSSEN": "RESCUE OUTSIDE", "KUHRZ LÄDT 30 %": "COWZAP CHARGES 30 %", "SCHLEICHT HERUM": "SNEAKS AROUND", "LUPE: WAS ISST ES GERN?": "MAGNIFIER: WHAT DOES IT LIKE?", "LIEBLINGSESSEN": "FAVOURITE FOOD", "ZUTATEN, REIHENFOLGE EGAL": "INGREDIENTS, ANY ORDER", "IST IM TOPF": "IS IN THE POT", "FEHLT": "MISSING", "GERICHT IST FERTIG!": "DISH IS READY!", "GLASRAMPE: AB INS GLAS": "JAR RAMP: INTO THE JAR", "AB INS GLAS: GLASRAMPE": "INTO THE JAR: JAR RAMP", "SATT UND ZUFRIEDEN": "FULL AND HAPPY", "ZIEHT INS BUCH": "JOINS THE BOOK", "FREILAUF BEREIT": "FREE RUN READY", "ALLE VIECHER WARTEN IM DORF": "ALL CRITTERS WAIT IN THE VILLAGE", "HAT KEINEN HUNGER MEHR": "IS NOT HUNGRY ANYMORE", "DARF GEHEN": "MAY LEAVE", "BUMPER LOCKEN DAS NÄCHSTE VIECH": "BUMPERS LURE THE NEXT CRITTER", "DAS LICHT WANDERT, VIERMAL TREFFEN": "THE LIGHT MOVES, HIT IT FOUR TIMES", "SECHS ZWEIGE: BAHNEN UND BUMPER": "SIX TWIGS: LANES AND BUMPERS", "BEIDE RAMPEN ABWECHSELND, FÜNFMAL": "ALTERNATE BOTH RAMPS, FIVE TIMES", "JEDER TREFFER BRINGT LUFT": "EVERY HIT GIVES AIR", "JEDE BAHN VERSORGT EIN HAUS": "EVERY LANE POWERS A HOUSE", "DER BLITZ SPRINGT, JE SCHNELLER DESTO MEHR": "THE BOLT JUMPS, FASTER PAYS MORE", "SCHEIBE HEIZT EIN, RAMPEN KASSIEREN": "DISC HEATS UP, RAMPS CASH IN", "FÜNF WÜRSTE, NICHT ANBRENNEN LASSEN": "FIVE SAUSAGES, DO NOT BURN THEM", "KAPITEL GESCHAFFT": "CHAPTER DONE", "KAPITEL VORBEI": "CHAPTER OVER", "Kapitel": "Chapters", "DAS GRILLFEST IST BEREIT": "THE BARBECUE IS READY", "KUHRZ-RAMPE STARTET ES": "COWZAP RAMP STARTS IT", "NEST BEZOGEN": "NEST MOVED IN", "ANDERE RAMPE": "OTHER RAMP", "ABWECHSELN BRINGT DIE PUNKTE": "ALTERNATING BRINGS THE POINTS", "TIEFE": "DEPTH", "METER": "METRES", "LUFT GEHOLT": "CAUGHT SOME AIR", "DORFFEST": "VILLAGE FAIR", "HAUS": "HOUSE", "HAT STROM": "HAS POWER", "ALLE FEIERN": "EVERYONE CELEBRATES", "DORF: GROSSER JACKPOT": "VILLAGE: BIG JACKPOT", "BLITZABLEITER": "LIGHTNING ROD", "NOCH ZU MILD": "STILL TOO MILD", "CHILI-BAHN HEIZT EIN": "CHILI LANE HEATS UP", "SCHÄRFE": "HEAT", "KASSIERT": "CASHED IN", "PERFEKT GEBRÄUNT": "PERFECTLY BROWNED", "NOCH HALB ROH": "STILL HALF RAW", "ZWEIG": "TWIG", "NEST IST FERTIG": "NEST IS READY", "KOLIBRI-BAHN: EINZUG": "HUMMINGBIRD LANE: MOVE IN", "RAMPEN KASSIEREN": "RAMPS CASH IN", "W-I-L-D KOMPLETT": "W-I-L-D COMPLETE", "ÜBERRASCHUNG IM DORF": "SURPRISE IN THE VILLAGE", "STARTET, 15 SEKUNDEN": "STARTS, 15 SECONDS", "15 SEKUNDEN": "15 SECONDS", "JEDER TREFFER ZÄHLT MEHR": "EVERY HIT COUNTS MORE", "SCHEIBE GLÜHT": "DISC IS GLOWING", "JE UMDREHUNG": "PER SPIN", "VORBEI": "OVER", "WER TRITT AN? KNOPF NIMMT": "WHO COMPETES? BUTTON TAKES", "WER TRITT AN?": "WHO COMPETES?", "TRITT AN": "COMPETES", "HAU RUCK!": "HEAVE HO!", "SCHON LEER GEGESSEN": "ALREADY EATEN UP", "ANDERER TELLER": "ANOTHER PLATE", "TELLER": "PLATE", "VOLLTREFFER!": "BULLSEYE!", "GOLD! WEITER GEHTS": "GOLD! KEEP GOING", "VIERMAL GOLD!": "FOUR GOLDS!", "GIBT AUF": "GIVES UP", "SIEGERRUNDE: KUHRZ-RAMPE": "VICTORY LAP: COWZAP RAMP", "SIEGERRUNDE": "VICTORY LAP", "VIECHER-TURNIER GEWONNEN": "CRITTER CUP WON", "KNAPP VERLOREN": "CLOSE LOSS", "DAS TURNIER WARTET IM DORF": "THE CUP WAITS IN THE VILLAGE", "MEDAILLE GEWONNEN": "MEDAL WON", "Medaillen": "Medals", "WAR BESSER": "WAS BETTER", "REVANCHE IM DORF": "REMATCH IN THE VILLAGE", "DIE GÄNSTER-BANDE": "THE GOOSTER GANG", "GÄNSTER-BANDE": "GOOSTER GANG", "GÄNSTER-": "GOOSTER", "BANDE": "GANG", "QUIETSCHEENTE": "SQUEAKY DUCK", "x TREFFEN": "x HITS", "TREFFEN": "HITS", "ENTE GEKAPERT": "DUCK CAPTURED", "ENTENTEICH: MULTIBALL": "DUCK POND: MULTIBALL", "QUIETSCH!": "SQUEAK!", "QUAAAK!": "QUAAACK!", "HE, UNSERE ENTE!": "HEY, OUR DUCK!", "FRECHHEIT!": "HOW RUDE!", "NOCH": "LEFT:", "ENTE TREFFEN MACHT JACKPOTS GRÖSSER": "HITTING THE DUCK GROWS JACKPOTS", "ACHT TREFFER VOR DER BANDE INS ZIEL": "EIGHT HITS TO BEAT THE GANG", "DER ZWERG FLITZT, FANG IHN": "THE GNOME IS DASHING, CATCH HIM", "DREI RUNDEN KURBELN": "CRANK THREE ROUNDS", "ALLE VIECHER FEIERN MIT": "ALL CRITTERS JOIN THE PARTY", "JUHU!": "YAY!", "SUPER-QUIETSCHER": "SUPER SQUEAKER", "ENTE TREFFEN": "HIT THE DUCK", "LÄDT JACKPOTS NACH": "RELOADS JACKPOTS", "ENTE GEBREMST": "DUCK SLOWED", "DIE BANDE FÄLLT ZURÜCK": "THE GANG FALLS BEHIND", "SIEGEREHRUNG": "AWARD CEREMONY", "VORSPRUNG": "LEAD", "RENNEN GEWONNEN": "RACE WON", "ENTENTEICH: SIEGEREHRUNG": "DUCK POND: AWARD CEREMONY", "GISBERT IST GERÜHRT": "GISBERT IS TOUCHED", "ZWERG ERWISCHT": "GNOME CAUGHT", "BRING IHN HEIM": "TAKE HIM HOME", "DORF: SUPER-JACKPOT": "VILLAGE: SUPER JACKPOT", "KURBELN": "CRANK", "KURBEL": "CRANK", "JETZT DREHEN": "TURN NOW", "CHILI-BAHN: SPIESS HEIZEN": "CHILI LANE: HEAT THE SKEWER", "SPIESS GRILLT": "SKEWER IS GRILLING", "RUNDE": "ROUND", "IST DURCH": "IS DONE", "ESSEN IST FERTIG": "FOOD IS READY", "DORF: GROSSES BUFFET": "VILLAGE: BIG BUFFET", "GROSSES BUFFET": "BIG BUFFET", "ALLE SIND SATT": "EVERYONE IS FULL", "WAS FÜR EIN FEST": "WHAT A PARTY", "GISBERT GRUMMELT": "GISBERT GRUMBLES", "GISBERT SCHIMPFT": "GISBERT SCOLDS", "GISBERT KOCHT": "GISBERT IS FUMING", "x BIS ER DURCHDREHT": "x UNTIL HE GOES WILD", "+4 SEKUNDEN": "+4 SECONDS", "BEEREN-RAUSCH": "BERRY RUSH", "ALLES ZÄHLT DOPPELT": "EVERYTHING COUNTS DOUBLE", "BEERE GEPFLÜCKT": "BERRY PICKED", "BEEREN ALLE": "BERRIES GONE", "WOLLMAUS WIRD": "WOOL MOUSE BECOMES", "WOLLMAUS HAT EINEN NEUEN JOB": "WOOL MOUSE HAS A NEW JOB", "WOLLMAUS": "WOOL MOUSE", "FLIPPER WECHSELN DIE SEITE": "FLIPPERS SWITCH SIDES", "RETTUNGSZIELE": "RESCUE TARGETS", "ZIELSCHUSS": "SKILL SHOT", "K-U-H KOMPLETT": "K-U-H COMPLETE", "ZURÜCK AUF DIE FLIPPER": "BACK TO THE FLIPPERS", "ZIEL": "TARGET", "KEIN BONUS": "NO BONUS", "VIECHER": "CRITTERS", "Viecher": "Critters", "KNOPF: DOPPELTER PREIS": "BUTTON: DOUBLE PRIZE", "STROM IST WIEDER WEG": "POWER IS GONE AGAIN", "KUHRZ LÄDT NACH": "COWZAP RECHARGES", "WURST VERBRANNT": "SAUSAGE BURNT", "NEUE LIEGT AUF": "NEW ONE IS ON", "DAS FEST IST VORBEI": "THE PARTY IS OVER", "ALLES BEGINNT VON VORN": "IT ALL STARTS OVER", "DIE BANDE GEWINNT": "THE GANG WINS", "NEUES RENNEN": "NEW RACE", "SCHNEE IM GESICHT": "SNOW IN THE FACE", "LEBEN ÜBRIG": "LIVES LEFT", "KUGELSUCHE": "BALL SEARCH", "KUGELRETTUNG": "BALL SAVE", "GLAS": "JAR", "LINDWURST": "SAUSAGE WYRM", "GERICHT FERTIG": "DISH READY", "MAHLZEIT": "ENJOY", "STRUDEL": "WHIRLPOOL", "SCHARF": "SPICY", "WETTKAMPF": "CONTEST", "REISE": "TRAVEL", "WO BIN ICH?": "WHERE AM I?", "VIECHER BEKOCHEN": "COOK FOR CRITTERS", "DIE LUPE VERRÄT DAS LEIBGERICHT,": "THE MAGNIFIER REVEALS THE DISH,", "ZUTATEN TREFFEN, AB INS GLAS": "HIT INGREDIENTS, INTO THE JAR", "Q-U-A-K TREFFEN, ENTE KAPERN,": "HIT Q-U-A-K, CAPTURE THE DUCK,", "DANN MIT KARACHO IN DEN TEICH": "THEN SPLASH INTO THE POND", "BITTE KEINE ECHTEN GÄNSE ÄRGERN": "PLEASE DO NOT TEASE REAL GEESE", "PLATSCH!": "SPLASH!", "MAMPF": "MUNCH", "ZACK!": "ZAP!", "VIECHER-BUCH": "CRITTER BOOK", "DIE QUIETSCHEENTE": "THE SQUEAKY DUCK", "GARTENZWERG GISBERT": "GISBERT THE GNOME", "SCHMATZ": "SMACK", "SCHLÜRF": "SLURP", "BÖRPS!": "BURP!", "GEWONNEN!": "YOU WIN!", "ACHTUNG": "WATCH OUT", "LIEGT VORN": "IS AHEAD", "LEIBGERICHT": "FAVOURITE DISH", "FERTIG! AB INS GLAS: GLASRAMPE": "DONE! INTO THE JAR: JAR RAMP", "KNOPF: HILFE": "BUTTON: HELP", "ALLES DREIFACH": "EVERYTHING TRIPLE", "ROH": "RAW", "JETZT!": "NOW!", "BRENNT": "BURNS", "LUFT": "AIR", "TURNIER IM DORF": "CUP IN THE VILLAGE", "VIECH BEKOCHEN": "COOK FOR A CRITTER", "WERKBANK-JOB": "WORKBENCH JOB", "RASCHELT IM GEBÜSCH": "RUSTLES IN THE BUSHES", "GUTEN APPETIT": "BON APPETIT", "ALLES IST JACKPOT": "EVERYTHING IS JACKPOT", "ENTENTEICH: SUPER-QUIETSCHER": "DUCK POND: SUPER SQUEAKER", "ENTE TREFFEN LÄDT JACKPOTS": "HIT THE DUCK TO LOAD JACKPOTS", "NIE DIESELBE BAHN ZWEIMAL, ENTE BREMST": "NEVER THE SAME LANE TWICE, DUCK SLOWS", "DORF: BRING IHN HEIM": "VILLAGE: TAKE HIM HOME", "ZWERG BEI": "GNOME AT", "ZUTATEN": "INGREDIENTS", "ALLE BAHNEN UND BUMPER": "ALL LANES AND BUMPERS", "BEIDE RAMPEN": "BOTH RAMPS", "STROM FÜR": "POWER FOR", "BLITZ": "BOLT", "RAMPE KASSIERT": "RAMP CASHES IN", "WÜRSTE": "SAUSAGES", "DORF: EXTRABALL": "VILLAGE: EXTRA BALL", "KUHRZ-RAMPE: GRILLFEST": "COWZAP RAMP: BARBECUE", "DORF: WEITERREISEN": "VILLAGE: TRAVEL ON", "ENTE KAPERN, NOCH": "CAPTURE THE DUCK, LEFT:", "LUPE: LEIBGERICHT ERFRAGEN": "MAGNIFIER: FIND THE FAVOURITE DISH", "DORF: ÜBERRASCHUNG": "VILLAGE: SURPRISE", "BUMPER LOCKEN VIECHER AN": "BUMPERS LURE CRITTERS", "Tippen wählt sofort": "Tap to choose", "Nehmen": "Take", "Hämmern": "Mash", "Doppelt": "Double", "Hilfe": "Help", "Hilfen": "Helps", "Bonus": "Bonus", "Berufe": "Jobs", "Länder": "Lands", "HAT HUNGER": "IS HUNGRY", "Rettungsglas": "Rescue jar", "rechts": "right", "links": "left", "Mitlaufend": "Follow", "folgt der Kugel": "follows the ball", "Ganzer Tisch": "Whole table", "mit Kopfteil": "with backbox", "Spielersicht": "Player view", "wie am echten Tisch": "like a real table", "Von oben": "From above", "wie ein Plan": "like a map", "Flipper nah": "Flippers close-up", "unterer Bereich groß": "lower area zoomed", "Kugel nah": "Ball close-up", "dicht an der Kugel": "close to the ball", "Mitfahrt": "Ride along", "hinter der Kugel her": "chases the ball", "Schräg links": "Angled left", "Schräg rechts": "Angled right", "von der Seite": "from the side", "Kino": "Cinema", "wechselt von selbst": "switches by itself", "Kamera": "Camera", "Ansicht wählen": "Choose view", "In der Pause: ziehen dreht, zwei Finger zoomen.": "While paused: drag to rotate, two fingers to zoom.", "Taste C: nächste Ansicht, 1 bis 0: direkt.": "Key C: next view, 1 to 0: direct.", "Mausrad zoomt.": "Mouse wheel zooms.", "In der Pause ziehen zum Drehen.": "Drag to rotate while paused.", "Abschuss": "Launch", "UND": "AND", "FREILAUF": "FREE RUN", "KOMBO": "COMBO", "TREFFER": "HITS", "ENTE": "DUCK", "ZWERG": "GNOME", "TURNIER": "CUP", "FERTIG": "READY", "SEKUNDEN": "SECONDS", "EXTRA-KUGEL GESCHENKT": "FREE EXTRA BALL"};
 </script>
 <div id="score" hidden>0</div><div id="msg" role="status"></div>
 <div id="bar">
@@ -4332,7 +4332,7 @@ G0.hit=[...TB.word].map(()=>0)
 targets.forEach(t=>t.on=!0)}function startGame(demo){Object.assign(G0,{demo:demo,playing:!0,paused:!1,score:0,ball:1,extra:0,ramps:0,jackpot:25e3,overT:0,hard:hard,kick:0,warn:0,warnT:0})
 TB.init?.()
 beginBall()
-demo||say(TB.ev?(TB.lives||6)+" KUGELN":"KUGEL 1",touch?"ROTER KNOPF":"LEERTASTE HALTEN",2.5)}function beginBall(){balls.length=0
+demo||say(TB.ev?(TB.lives||6)+" KUGELN":"KUGEL 1",touch?"RECHTS HALTEN":"LEERTASTE HALTEN",2.5)}function beginBall(){balls.length=0
 resetTargets()
 Object.assign(G0,{mult:1,lanes:[...TB.lanes].map(()=>0),mouth:!1,multi:!1,combo:0,save:0,saved:!1,gotExtra:!1,tilt:0,tilted:!1,bonus:0,held:null,scoop:null,queue:0,charging:!1,power:0})
 newBall()
@@ -4465,7 +4465,7 @@ flippers.forEach(f=>f.up=!1)}}function setFlip(i,on){if(TB.flip?.(i,on))return
 if(on&&(G0.tilted||!G0.playing))return
 let ch=!1
 for(const f of flippers)if(f.side===i){on&&!f.up&&(ch=!0)
-f.up=on}if(ch){sfx.flip()
+f.up=on}if(ch){HOST?.flipSnd()||sfx.flip()
 const l=G0.lanes
 i?l.unshift(l.pop()):l.push(l.shift())}}function release(p){G0.charging=!1
 G0.power=0
@@ -9423,6 +9423,9 @@ s.c.set(c).multiplyScalar(3)}}let composer
 let bloom
 let quality=touch?1:2
 const VIEWS=[{id:"mit",n:"Mitlaufend",d:"folgt der Kugel"},{id:"ganz",n:"Ganzer Tisch",d:"mit Kopfteil",p:[.83,1.02],f:[28,34]},{id:"spieler",n:"Spielersicht",d:"wie am echten Tisch",p:[.55,.74],f:[44,50],h:3},{id:"oben",n:"Von oben",d:"wie ein Plan",p:[1.32,1.32],f:[28,34],h:.5},{id:"flipper",n:"Flipper nah",d:"unterer Bereich groß"},{id:"kugel",n:"Kugel nah",d:"dicht an der Kugel"},{id:"fahrt",n:"Mitfahrt",d:"hinter der Kugel her"},{id:"links",n:"Schräg links",d:"von der Seite",p:[.68,.86],f:[30,40],az:[-.62,-.36],h:4},{id:"rechts",n:"Schräg rechts",d:"von der Seite",p:[.68,.86],f:[30,40],az:[.62,.36],h:4},{id:"kino",n:"Kino",d:"wechselt von selbst"}]
+VIEWS.push({id:"drauf",n:"",d:"",p:[1.5,1.5],f:[26,30],h:.5},{id:"vogel",n:"",d:"",p:[1.12,1.18],f:[28,34]},{id:"tief",n:"",d:"",p:[.36,.5],f:[46,52],h:3},{id:"nah",n:"",d:"",p:[.76,.98],f:[30,34],h:3,w:7.4},{id:"menu",n:"",d:"",p:[.68,.74],f:[30,30],m:1},{id:"obenf",n:"",d:""},{id:"eigen",n:"",d:""})
+const WF0={a:0,e:.62,z:1,x:0,y:0,f:0}
+const WFK=["ganz","kugel","oben","drauf","vogel","obenf","spieler","tief","rechts","ganz","nah","eigen","mit","flipper","fahrt","kino"]
 const FIT={}
 const adj={a:0,e:0,z:1}
 let view=max(0,VIEWS.findIndex(v=>v.id===store.get("wf-view")))
@@ -9452,7 +9455,7 @@ for(const q of VIEWS){if(!q.p)continue
 const el=q.p[hi],az=q.az?q.az[hi]:0,f=q.f[hi],dx=sin(az)*cos(el),dy=sin(el),dz=cos(az)*cos(el)
 cam.fov=f
 cam.updateProjectionMatrix()
-const top=q.h?[[-8.4,q.h,-TOP-1],[8.4,q.h,-TOP-1]]:TB?.full?[[-8.6,14,-TOP-2.6],[8.6,14,-TOP-2.6]]:TB?.walls?[[-9.2,10.4,-TOP-1],[9.2,10.4,-TOP-1]]:[[-8.5,11.6,-36],[8.5,11.6,-36]],pts=[[-8.6,1.9,1.6],[8.6,1.9,1.6],...top].map(p=>V3(...p))
+const top=q.h?[[-8.4,q.h,-TOP-1],[8.4,q.h,-TOP-1]]:TB?.full?[[-8.6,14,-TOP-2.6],[8.6,14,-TOP-2.6]]:TB?.walls?[[-9.2,10.4,-TOP-1],[9.2,10.4,-TOP-1]]:[[-8.5,11.6,-36],[8.5,11.6,-36]],pts=[[-(q.w||8.6),1.9,1.6],[q.w||8.6,1.9,1.6],...q.m?[[-8.8,-4.6,2.2],[8.8,-4.6,2.2]]:[],...q.w?[[-q.w,q.h,-TOP-1],[q.w,q.h,-TOP-1]]:top].map(p=>V3(...p))
 let D=60,x=0,z=-17
 for(let i=0;i<60;i++){cam.position.set(x+dx*D,dy*D,z+dz*D)
 cam.lookAt(x,0,z)
@@ -9469,11 +9472,18 @@ z-=sin(az)*cx+cos(az)*cy}FIT[q.id]={x:x,z:z,D:D,el:el,az:az,f:f}}({D:fitD,z:fitZ
 wantF=cam.fov=FIT.ganz.f
 cam.updateProjectionMatrix()}function aim(id,dt){const a=cam.aspect,hi=a<.75?1:0,low=balls.length?balls.reduce((p,c)=>c.y<p.y?c:p):{x:0,y:G0.held?boss.y:G0.scoop?scoop.y:4,z:0},put=(x,y,z,D,el,az=0)=>{wantT.set(x,y,z)
 wantP.set(x+sin(az)*cos(el)*D,y+sin(el)*D,z+cos(az)*cos(el)*D)}
-{const c=TB.cam?.(dt,put,low,a,hi)
+{const c=!WFS.rect&&!WFS.ed&&TB.cam?.(dt,put,low,a,hi)
 if(c)return c}if(FIT[id]){const q=FIT[id]
 wantF=q.f
 put(q.x,0,q.z,q.D,q.el,q.az)
-return 5}if("mit"===id){wantF=hi?34:28
+return 5}if("eigen"===id){const o=WFS.own||WF0,q=FIT.ganz
+wantF=q.f
+const z0=o.f?lerp(-TOP/2,-clamp(low.y,3,TOP-3),.75):q.z
+put(8*o.x,0,z0-14*o.y,q.D*o.z,o.e,o.a)
+return WFS.ed?9:5}if("obenf"===id){wantF=30
+const D=max(24,9.6/(Math.tan(wantF*PI/360)*a))
+put(0,0,-clamp(low.y,8,TOP-7),D,1.47)
+return 4}if("mit"===id){wantF=hi?34:28
 const z=TB.foll?-clamp(low.y-2,...TB.foll):-clamp(low.y-2,TB.full?11:TB.walls?11.5:hi?12:9,TB.z2?1===low.lv?28.5:23:TB.full?21:TB.walls?15.5:27),D=max(TB.full?33:TB.walls?39:29,7.3/(Math.tan(wantF*PI/360)*a)),wide=clamp(a-.6,0,1)
 wantT.set(.12*low.x*wide,0,z)
 wantP.set(.1*low.x*wide,sin(TB.pitch)*D,z+cos(TB.pitch)*D)
@@ -9495,10 +9505,9 @@ wantT.copy(p).addScaledVector(camH,lerp(3.4,-.8,camW))
 wantP.copy(p).addScaledVector(camH,-lerp(5,8.5,camW)).setY(p.y+lerp(3,7,camW))
 wantP.x=clamp(wantP.x,-7.1,7.1)
 wantP.z=clamp(wantP.z,.6-TOP,lerp(4.2,7,camW))
-return 8}function camMove(dt,game){if(WFS.rect&&!calm)adj.a=.2*sin(.22*G0.t)
-if(floor)floor.scale.setScalar(WFS.rect?2.4:1)
+return 8}function camMove(dt,game){if(floor)floor.scale.setScalar(2.4)
 const act=!G0.demo&&G0.playing
-let id=act||VIEWS[view].p?VIEWS[view].id:"ganz"
+let id=WFS.ed?"eigen":WFS.rect?"menu":VIEWS[view].id
 if("kino"===id){const b=1===balls.length&&balls[0],ride=b&&b.rail&&b.rail.L>9&&b.s>1.5&&b.y>4
 kinoT-=game
 if(ride&&"fahrt"!==kinoV){kinoV="fahrt"
@@ -9510,7 +9519,7 @@ camA=Math.atan2(k.x,k.y)
 camW=0}else if(kinoT<=0&&!ride){const L=["links","kugel","spieler","rechts","flipper","mit"]
 kinoV=L[kinoI++%L.length]
 kinoT=7
-cut=1}id=kinoV}let k=1-exp(-aim(id,game)*dt)
+cut=1}id=kinoV}let k=1-exp(-aim(id,game)*(WFS.ed?2.5:1)*dt)
 if(adj.a||adj.e||1!==adj.z){const o=wantP.clone().sub(wantT),D=o.length()*adj.z,el=clamp(Math.asin(clamp(o.y/o.length(),-1,1))+adj.e,.1,1.52),az=Math.atan2(o.x,o.z)+adj.a
 wantP.set(wantT.x+sin(az)*cos(el)*D,wantT.y+sin(el)*D,wantT.z+cos(az)*cos(el)*D)
 G0.paused&&(k=max(k,1-exp(-14*dt)))}if(cut){k=1
@@ -9540,6 +9549,7 @@ ballMesh[i].position.copy(W(b.x,b.y,b.z+R))})
 for(let i=balls.length;i<6;i++)ballMesh[i].visible=!1
 flippers.forEach((f,i)=>{const a=f.a*(f.inv||1)
 dyn.flip[i].rotation.y=f.s>0?a:PI-a})
+wfSkF(dt)
 fx.bump=fx.bump.map(v=>v*e(9))
 fx.sling=fx.sling.map(v=>v*e(10))
 fx.sc*=e(3)
@@ -9552,7 +9562,7 @@ b.capM.emissiveIntensity=.22+1.6*v
 b.body.material.emissiveIntensity=.7+4*v
 bLights[i].intensity=4+70*v+22*fx.flash})
 dyn.scoopL>0&&(bLights[3].intensity=5+60*fx.sc)
-dyn.sling.forEach((m,i)=>{m.emissiveIntensity=.12+2*fx.sling[i]
+dyn.sling.forEach((m,i)=>{m.emissiveIntensity=(m.userData.b??.12)+2*fx.sling[i]
 sLights[i].intensity=(TB.walls?.8:2.5)+30*fx.sling[i]})
 dyn.targ.forEach((m,i)=>{const y=targets[i].on?.5:-.62
 m.position.y=lerp(m.position.y,y,1-e(18))})
@@ -9587,7 +9597,7 @@ cam.position.copy(camP)
 cam.lookAt(camT)
 wfSchieb()
 if(!calm&&fx.shake>.01){cam.position.x+=.18*sin(70*t)*fx.shake
-cam.position.y+=.12*sin(83*t)*fx.shake}if(balls.length&&(frame%(quality>1?2:4)==0||frame<3)){const b=balls[0]
+cam.position.y+=.12*sin(83*t)*fx.shake}if(balls.length&&(!WSK.ball||WSK.ball.mir)&&(frame%(quality>1?2:4)==0||frame<3)){const b=balls[0]
 cube.position.copy(W(b.x,b.y,b.z+R))
 const vis=ballMesh.map(m=>m.visible)
 ballMesh[0].visible=!1
@@ -9637,7 +9647,7 @@ $("bcam").setAttribute("aria-expanded",on)
 if(on){camPause=!G0.paused
 pause(!0)}else if(camPause){camPause=!1
 pause(!1)}}}
-VIEWS.forEach((v,i)=>{const b=document.createElement("button")
+0&&VIEWS.forEach((v,i)=>{const b=document.createElement("button")
 b.type="button"
 b.innerHTML="<b></b><small></small>"
 b.firstChild.textContent=tr(v.n)
@@ -9647,7 +9657,7 @@ b.onclick=()=>{setView(i)
 camBox(!1)
 b.blur()}
 $("camg").append(b)})
-const doCam=()=>setView((view+1)%VIEWS.length)
+const doCam=()=>{}
 const doSnd=()=>{snd=(snd+2)%3
 0
 audio()
@@ -9697,7 +9707,7 @@ const cv=renderer.domElement
 const drag=new Map
 const span=()=>{const[a,b]=[...drag.values()]
 return hypot(a.x-b.x,a.y-b.y)||1}
-cv.addEventListener("pointerdown",e=>{!G0.demo&&G0.paused&&($("cams").hidden?drag.set(e.pointerId,{x:e.clientX,y:e.clientY}):camBox(!1))})
+cv.addEventListener("pointerdown",e=>{0&&($("cams").hidden?drag.set(e.pointerId,{x:e.clientX,y:e.clientY}):camBox(!1))})
 addEventListener("pointermove",e=>{const p=drag.get(e.pointerId)
 if(!p)return
 const s0=2===drag.size?span():0,dx=e.clientX-p.x,dy=e.clientY-p.y
@@ -9708,18 +9718,20 @@ else if(1===drag.size){adj.a-=.006*dx
 adj.e=clamp(adj.e+.005*dy,-1.2,1.2)}})
 for(const n of["pointerup","pointercancel"])addEventListener(n,e=>drag.delete(e.pointerId))
 cv.addEventListener("wheel",e=>{e.preventDefault()
-!G0.demo&&G0.playing&&(adj.z=clamp(adj.z*exp(.0012*clamp(e.deltaY,-120,120)),.3,1.8))},{passive:!1})
+0},{passive:!1})
 cv.addEventListener("mousedown",e=>e.preventDefault())
 cv.addEventListener("pointerdown",e=>{HOST?.tap()
 if(G0.demo||G0.paused||!G0.playing)return
 const i=e.clientX<innerWidth/2?0:1
-pts.set(e.pointerId,{i:i,y:e.clientY,n:!1})
-setFlip(i,!0)})
+const ln=1===i&&balls.some(b=>b.x>LX&&b.y<2.7&&!(b.auto>0))
+pts.set(e.pointerId,{i:i,y:e.clientY,n:ln,c:ln})
+ln?charge():setFlip(i,!0)})
 cv.addEventListener("pointermove",e=>{const p=pts.get(e.pointerId)
 if(p&&!p.n&&p.y-e.clientY>90){p.n=!0
 nudge()}})
 const up=e=>{const p=pts.get(e.pointerId)
-if(p){pts.delete(e.pointerId);[...pts.values()].some(q=>q.i===p.i)||setFlip(p.i,!1)}}
+if(p){pts.delete(e.pointerId)
+if(p.c)return fire();[...pts.values()].some(q=>q.i===p.i)||setFlip(p.i,!1)}}
 addEventListener("pointerup",up)
 addEventListener("pointercancel",up)
 $("plunge").addEventListener("pointerdown",e=>{e.preventDefault()
@@ -9734,6 +9746,120 @@ G0.charging=!1
 G0.power=0})
 
 new ResizeObserver(()=>{composer&&sizeUp()}).observe(document.documentElement)
+const WSK={ball:null,trail:null,lp:[],rp:[]}
+const WTX={}
+const wfTx=(o,r,t)=>{if(!o.cv)return null
+const k=o.tex+r
+if(WTX[k])return WTX[k]
+const[c,g]=canvas(o.cv.width,o.cv.height)
+g.drawImage(o.cv,0,0)
+const x=new THREE.CanvasTexture(c)
+x.colorSpace=THREE.SRGBColorSpace
+x.wrapS=x.wrapT=THREE.RepeatWrapping
+x.anisotropy=4
+if(t){x.repeat.set(t[0],t[1])
+x.offset.y=t[2]||0}return WTX[k]=x}
+const wfMat=(m,o,r,t)=>{m.color.set(o.col)
+m.metalness=o.met||0
+m.roughness=o.ro??.4
+const x=wfTx(o,r,t)
+m.map=x
+m.emissiveMap=x&&(o.emT||r==="b"&&o.emI)?x:null
+m.emissive.set(o.em??0)
+m.emissiveIntensity=o.em!=null?o.emI||(r==="b"?1:.35):0
+m.envMapIntensity=2
+m.needsUpdate=!0}
+let wfBM=null,wfFM=null
+function wfSkin(o){const b=o.ball
+WSK.ball=b
+if(!b){ballM.color.set("#e9eef2")
+ballMesh.forEach(m=>m.material=ballM)}else if(b.mir){ballM.color.set(b.col)
+ballMesh.forEach(m=>m.material=ballM)}else{wfBM||=PM({clearcoat:.6,clearcoatRoughness:.12})
+wfMat(wfBM,b,"b")
+if(b.tex)wfBM.color.multiplyScalar(1)
+ballMesh.forEach(m=>m.material=wfBM)}const f=o.flip
+WSK.flip=f
+if(f){wfFM||=PM({clearcoat:.5,clearcoatRoughness:.15})
+wfMat(wfFM,f,"f",[1/1.9,1/.9,.5])}dyn.flip.forEach(g=>g.children[0].material=f?wfFM:M.flip)
+const s=o.sl
+WSK.sl=s
+if(!WSK.ov){WSK.ov=[]
+const bx=m=>{m.updateWorldMatrix(!0,!1)
+m.geometry.boundingBox||m.geometry.computeBoundingBox()
+return m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld)},P=[],Q=[]
+scene.traverse(m=>{m.isMesh&&"ExtrudeGeometry"===m.geometry.type&&(dyn.sling.includes(m.material)?P:Q).push(m)})
+P.forEach(p=>{const b=bx(p)
+Q.forEach(q=>{const c=bx(q)
+abs(c.min.x-b.min.x)<.25&&abs(c.max.x-b.max.x)<.25&&abs(c.min.z-b.min.z)<.25&&abs(c.max.z-b.max.z)<.25&&WSK.ov.push(q)})})}WSK.ov.forEach(m=>m.visible=!s)
+dyn.sling.forEach((m,i)=>{const u=m.userData
+u.o||=[m.color.getHex(),m.metalness,m.roughness,m.map,m.emissive.getHex(),m.emissiveMap,m.envMapIntensity,m.transparent,m.opacity]
+if(s){wfMat(m,s,"s",[.55,.55])
+s.em==null&&m.emissive.set("#fff")
+u.b=s.em!=null?s.emI||.5:0
+m.transparent=!!s.op
+m.opacity=s.op||1}else{m.color.set(u.o[0])
+m.metalness=u.o[1]
+m.roughness=u.o[2]
+m.map=u.o[3]
+m.emissive.set(u.o[4])
+m.emissiveMap=u.o[5]
+m.envMapIntensity=u.o[6]
+m.transparent=u.o[7]
+m.opacity=u.o[8]
+u.b=.12}m.needsUpdate=!0})
+const t=o.trail
+WSK.trail=t
+if(t){if(!WTP.p){WTP.g.setAttribute("position",new THREE.BufferAttribute(WTP.pos,3))
+WTP.g.setAttribute("color",new THREE.BufferAttribute(WTP.col,3))
+WTP.p=new THREE.Points(WTP.g,new THREE.PointsMaterial({vertexColors:!0,transparent:!0,depthWrite:!1}))
+WTP.p.frustumCulled=!1
+WTP.p.layers.set(0)
+scene.add(WTP.p)}const m=WTP.p.material
+m.map=wfTx({cv:t.cv,tex:t.spr},"t")
+m.size=2.4*R*t.size
+m.blending=0===t.add?THREE.NormalBlending:THREE.AdditiveBlending
+m.needsUpdate=!0}WTP.n.fill(0)
+WTP.pos.fill(-99)
+WTP.p&&(WTP.p.visible=!!t)}
+const WTN=600
+const WTP={p:null,g:new THREE.BufferGeometry,pos:new Float32Array(3*WTN).fill(-99),col:new Float32Array(3*WTN),b:new Float32Array(3*WTN),v:new Float32Array(3*WTN),n:new Float32Array(WTN),m:new Float32Array(WTN),i:0}
+const wfAx=V3(0,0,0)
+function wfSkF(dt){const b=WSK.ball,f=WSK.flip,sl=WSK.sl,t=WSK.trail,T=performance.now()
+if(b&&!b.mir){if(b.tex)ballMesh.forEach((m,i)=>{const p=m.position,q=WSK.rp[i]
+if(!m.visible)return void(WSK.rp[i]=null)
+if(!q)return void(WSK.rp[i]=p.clone())
+const dx=p.x-q.x,dz=p.z-q.z,d=hypot(dx,dz)
+d>1e-5&&d<30*R&&m.rotateOnWorldAxis(wfAx.set(dz/d,0,-dx/d),d/R)
+q.copy(p)})
+b.pulse?wfBM.emissiveIntensity=b.emI*(.7+.5*abs(sin(T/140)*sin(T/370))):b.pulseL&&(wfBM.emissiveIntensity=b.emI*(.8+.25*sin(T/420)))}if(f){f.scroll&&wfFM.map&&(wfFM.map.offset.x=T/1e3*f.scroll%1)
+f.pulse&&f.em!=null&&(wfFM.emissiveIntensity=(f.emI||.3)*(.65+.35*sin(T/260)))}if(sl&&sl.em!=null&&sl.pulse)dyn.sling.forEach(m=>m.userData.b=(sl.emI||.5)*(2===sl.pulse?.55+.45*abs(sin(T/90)*sin(T/230)):.7+.3*sin(T/260)))
+if(sl&&sl.scroll&&dyn.sling[0].map)dyn.sling[0].map.offset.x=T/1e3*sl.scroll%1
+if(!t||!(dt>0))return
+const{pos,col,b:B,v:V,n:N,m:X}=WTP
+ballMesh.forEach((m,i)=>{const p=m.position,L=WSK.lp[i]
+if(!m.visible)return void(WSK.lp[i]=null)
+if(!L)return void(WSK.lp[i]=p.clone())
+const d=L.distanceTo(p)
+if(d>40*R)return void L.copy(p)
+const n=min(10,floorN(d/(R*(t.step||.45))))
+for(let j=1;j<=n;j++){const q=WTP.i=(WTP.i+1)%WTN,o=3*q,c=t.c(),s=t.sp||0,k=j/n
+for(let z=0;z<3;z++){const A=z?1===z?"y":"z":"x"
+let w=L[A]+(p[A]-L[A])*k
+if(1!==z){w+=(random()-.5)*R*.5
+t.snap&&(w=Math.round(w/t.snap)*t.snap)
+V[o+z]=(random()-.5)*s}else V[o+1]=(t.vy||0)*(.5+.5*random())
+pos[o+z]=w
+B[o+z]=c[z]}N[q]=X[q]=t.life*(.75+.5*random())}n&&L.copy(p)})
+for(let i=0;i<WTN;i++){const o=3*i
+if(N[i]<=0)continue
+N[i]-=dt
+if(N[i]<=0){pos[o+1]=-99
+continue}V[o+1]+=(t.g||0)*dt
+let k=N[i]/X[i]*min(1,(X[i]-N[i])/.14)
+t.tw&&(k*=.5+.5*sin(40*N[i]+i))
+for(let z=0;z<3;z++){pos[o+z]+=V[o+z]*dt
+col[o+z]=B[o+z]*k}}WTP.g.attributes.position.needsUpdate=WTP.g.attributes.color.needsUpdate=!0}
+const floorN=Math.floor
 const WFS={show:1,paused:!1,rect:null,ready:!1}
 const wfNoB=()=>!1
 let last=0
@@ -9758,7 +9884,7 @@ if(rollG){const v=G0.demo||G0.paused?0:balls.reduce((s,b)=>max(s,b.rail?1.4*abs(
 rollG.gain.setTargetAtTime(min(.9,.03*v),AC.currentTime,.05)}render(G0.paused?0:dt,dt)
 HOST?.frame(G0.paused||!G0.playing?0:dt)
 if(frame>60&&!document.hidden&&raw<.5){slow=raw>1/42?slow+1:max(0,slow-.5)
-if(slow>50&&quality>0){quality--
+if(slow>50&&quality>0&&!(WFS.gfx>=0)){quality--
 slow=0
 sizeUp()}}}(async function(){await Promise.race([Promise.all([document.fonts.load('500 40px "Barlow Condensed"'),document.fonts.load('400 40px "Lilita One"'),document.fonts.load('700 40px "Barlow Condensed"')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{})
 await wfBild()
@@ -9816,7 +9942,7 @@ audio()
 fit()
 cut=1
 startGame(!1)
-TB.lives<3&&say("LETZTE KUGEL",touch?"ROTER KNOPF":"LEERTASTE HALTEN",2.5)
+TB.lives<3&&say("LETZTE KUGEL",touch?"RECHTS HALTEN":"LEERTASTE HALTEN",2.5)
 ui()},
 stop(){G0.playing=!1
 G0.paused=!1
@@ -9836,22 +9962,37 @@ pause(v||!$("cams").hidden)},
 flip(i,on){G0.demo||!G0.playing||G0.paused&&on||setFlip(i,on)},
 charge(on){on?charge():fire()},
 nudge(){nudge()},
-cam(){camBox($("cams").hidden)},
-nextCam(){doCam()},
+cam(n,o){WFS.own=o||null
+const i=max(0,VIEWS.findIndex(v=>v.id===(WFK[n]||"ganz")))
+if(i!==view){view=i
+kinoT=0
+kinoI=0
+camB=null}},
+edit(v,o){v&&!WFS.ed&&(cut=1)
+!v&&WFS.ed&&(cut=1)
+WFS.ed=!!v
+if(o)WFS.own=o},
+skin(o){wfSkin(o)},
+ppu(){return 2*FIT.ganz.D*Math.tan(FIT.ganz.f*PI/360)/innerHeight},
+gfx(q){const w=WFS.gfx
+WFS.gfx=q
+if(q<0&&!(w>=0))return
+const n=q<0?touch?1:2:q
+if(n!==quality){quality=n
+slow=0
+sizeUp()}},
 key(c,on){if(c in FL)wfApi.flip(FL[c],on)
 else if("Space"===c||"ArrowDown"===c)on?charge():fire()
 else if("Enter"===c)on?(balls.some(b=>b.x>LX&&b.y<2.7)?charge():TB.act?.(!0)):fire()
 else if(on&&"ArrowUp"===c)nudge()
-else if(on&&"KeyC"===c)doCam()
-else if(on&&/^Digit\d$/.test(c))setView((+c[5]+9)%10)
 else return!1
 return!0},
 vol(m,mu){snd=m?2:0
 master&&(master.gain.value=m?.5:0)
 wfMv=mu
 aMu.gain&&(aMu.gain.gain.value=.34*mu)},
-info(){const v=G0.wf
-return{kap:wfSu(v.ps),dex:Object.keys(v.dex).length,gl:v.gl,med:v.wN,combo:G0.combo,land:tr(v.mb?wfMN[v.mb.k]:v.bt?(v.bt.ar?"VIECHER-TURNIER":wfRV[v.bt.k]):v.m?wfMO[v.m.i][v.m.l-1]:wfBI[v.bi]),ziel:tr(wxZiel().replace(/<[^>]+>/g," "))}}}
+info(){const v=G0.wf,kh=$("kh").querySelector("small")
+return{kap:wfSu(v.ps),dex:Object.keys(v.dex).length,gl:v.gl,med:v.wN,combo:G0.combo,mul:G0.mult,rest:kh?kh.innerHTML.split("<br>")[0]+" · "+(kh.innerHTML.split("<br>")[1]||""):"",land:tr(v.mb?wfMN[v.mb.k]:v.bt?(v.bt.ar?"VIECHER-TURNIER":wfRV[v.bt.k]):v.m?wfMO[v.m.i][v.m.l-1]:wfBI[v.bi]),ziel:tr(wxZiel().replace(/<[^>]+>/g," "))}}}
 async function wfBild(){let L
 try{L=await(await fetch(wfU("wildfang-bilder.webp"))).blob()
 const im=await createImageBitmap(L),M=WFB
