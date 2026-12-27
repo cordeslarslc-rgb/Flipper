@@ -145,7 +145,7 @@ html:has(#loading:not(.out)), html:has(#loading:not(.out)) body { background: li
 @keyframes ldMove { from { transform: translateX(-20%); } to { transform: translateX(170%); } }
 .ld-logo:empty::before { content: 'Nachtfalter'; }
 html[data-table="tiefsee"] .ld-logo:empty::before { content: 'Tiefsee'; } html[data-table="jaguar"] .ld-logo:empty::before { content: 'Jaguar'; }
-html[data-table="buehnenbrand"] .ld-logo:empty::before { content: 'Bühnenbrand'; } html[data-table="goldrausch"] .ld-logo:empty::before { content: 'Goldrausch'; } html[data-table="behemoth"] .ld-logo:empty::before { content: 'Monsterstadt'; } html[data-table="wildfang"] .ld-logo:empty::before { content: 'Wildfang'; } html[data-table="piratenbucht"] .ld-logo:empty::before { content: 'Piratenbucht'; }
+html[data-table="buehnenbrand"] .ld-logo:empty::before { content: 'Bühnenbrand'; } html[data-table="goldrausch"] .ld-logo:empty::before { content: 'Goldrausch'; } html[data-table="behemoth"] .ld-logo:empty::before { content: 'Monsterstadt'; } html[data-table="wildfang"] .ld-logo:empty::before { content: 'Kuhle Bande'; } html[data-table="piratenbucht"] .ld-logo:empty::before { content: 'Piratenbucht'; }
 .ld-msg { color: var(--muted); font-size: .95rem; max-width: 30em; }
 .settings { display: grid; grid-template-columns: max-content 1fr; gap: 8px 14px; align-items: center; font-size: 1.02rem; }
 .settings small { color: var(--muted); font-size: .9rem; align-self: center; }
@@ -2315,7 +2315,7 @@ b.nc-c24, .li-nm b.nc-c24 { background: linear-gradient(90deg, #ff9ad8, #9affe0 
   body:not(.nobox) .pills { max-width: calc(100% - 118px) !important; }
   body:not(.nobox) .pills .pill { max-width: 100%; box-sizing: border-box; white-space: normal; flex-wrap: wrap; row-gap: 1px; }
 }
-/* Wildfang: eigener Tisch im Rahmen */
+/* Kuhle Bande: eigener Tisch im Rahmen */
 #wfF { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; z-index: 0; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .6s ease; background: #0a1a10; }
 #wfF.on { opacity: 1; visibility: visible; }
 body.wfplay #wfF { pointer-events: auto; transition: none; }
@@ -2576,10 +2576,10 @@ addEventListener('resize', function () { window.__fixH(); }); document.addEventL
         <section class="pane" data-pane="settings" hidden><h2 class="pane-title">Einstellungen</h2>
       <div class="setgrp"><div class="setcard"><h3 class="sec">Spiel</h3><div class="settings">
         <span>Tisch</span>
-        <div class="seg" role="group" aria-label="Tisch"><button data-tbl="nachtfalter">Nachtfalter</button><button data-tbl="tiefsee">Tiefsee</button><button data-tbl="jaguar">Jaguar</button><button data-tbl="buehnenbrand">Bühnenbrand</button><button data-tbl="goldrausch">Goldrausch</button><button data-tbl="behemoth">Monsterstadt</button><button data-tbl="wildfang">Wildfang</button><button data-tbl="piratenbucht">Piratenbucht</button></div>
+        <div class="seg" role="group" aria-label="Tisch"><button data-tbl="nachtfalter">Nachtfalter</button><button data-tbl="tiefsee">Tiefsee</button><button data-tbl="jaguar">Jaguar</button><button data-tbl="buehnenbrand">Bühnenbrand</button><button data-tbl="goldrausch">Goldrausch</button><button data-tbl="behemoth">Monsterstadt</button><button data-tbl="wildfang">Kuhle Bande</button><button data-tbl="piratenbucht">Piratenbucht</button></div>
         <span>Kamera</span>
         <div class="seg" role="group" aria-label="Kamera">
-          <button data-cam="0">Tisch</button><button data-cam="1">Kugel</button><button data-cam="2">Oben</button><button data-cam="3">Draufsicht</button><button data-cam="4">Vogel</button><button data-cam="5">Oben folgen</button><button data-cam="6">Flach</button><button data-cam="7">Tiefflug</button><button data-cam="8">Seite</button><button data-cam="9" hidden>Kino</button><button data-cam="10">Nah dran</button><button data-cam="11">Eigene</button><button data-cam="12" hidden>Mitlaufend</button><button data-cam="13" hidden>Flipper nah</button><button data-cam="14" hidden>Mitfahrt</button><button data-cam="15" hidden>Kino-Fahrt</button><button type="button" id="camEdBtn">✎ Kamera selbst einstellen</button>
+          <button data-cam="0">Tisch</button><button data-cam="1">Kugel</button><button data-cam="2">Oben</button><button data-cam="3">Draufsicht</button><button data-cam="4">Vogel</button><button data-cam="5">Oben folgen</button><button data-cam="6">Flach</button><button data-cam="7">Tiefflug</button><button data-cam="8">Seite</button><button data-cam="9" hidden>Kino</button><button data-cam="10">Nah dran</button><button data-cam="11">Eigene</button><button data-cam="12" hidden>Mitlaufend</button><button data-cam="13" hidden>Flipper nah</button><button data-cam="14" hidden>Mitfahrt</button><button data-cam="15" hidden>Kino-Fahrt</button><button data-cam="16" hidden>Ganzer Flipper</button><button type="button" id="camEdBtn">✎ Kamera selbst einstellen</button>
         </div>
       </div></div>
       <div class="setcard"><h3 class="sec">Grafik</h3><div class="settings">
@@ -2658,7 +2658,7 @@ addEventListener('resize', function () { window.__fixH(); }); document.addEventL
   } catch (e) {}
 })();
 (function () {
-  var N = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', jaguar: 'Jaguar', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch', behemoth: 'Monsterstadt', wildfang: 'Wildfang', piratenbucht: 'Piratenbucht' }, t = 'piratenbucht';
+  var N = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', jaguar: 'Jaguar', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch', behemoth: 'Monsterstadt', wildfang: 'Kuhle Bande', piratenbucht: 'Piratenbucht' }, t = 'piratenbucht';
   try { if (N[localStorage.getItem('flipper-table')]) t = localStorage.getItem('flipper-table'); } catch (e) {}
   document.documentElement.dataset.table = t; document.getElementById('ldName').textContent = N[t];
 })();
@@ -2708,7 +2708,7 @@ const $ = id => document.getElementById(id);
 const TABLE_ID = (() => { try { return ['nachtfalter', 'tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang', 'piratenbucht'].includes(localStorage.getItem('flipper-table')) ? localStorage.getItem('flipper-table') : 'piratenbucht'; } catch (e) { return 'piratenbucht'; } })();
 document.documentElement.dataset.table = TABLE_ID;
 const T2 = TABLE_ID === 'tiefsee', T3 = TABLE_ID === 'jaguar', T4 = TABLE_ID === 'buehnenbrand', T5 = TABLE_ID === 'goldrausch', T6 = TABLE_ID === 'behemoth', T7 = TABLE_ID === 'wildfang', T8 = TABLE_ID === 'piratenbucht', TN = T6 || T7, TK = T4 || T5, T1 = !T2 && !T3 && !TK, TNF = T1 && !TN && !T8;
-const TNAME = T8 ? 'Piratenbucht' : T7 ? 'Wildfang' : T6 ? 'Monsterstadt' : T5 ? 'Goldrausch' : T2 ? 'Tiefsee' : T3 ? 'Jaguar' : T4 ? 'Bühnenbrand' : 'Nachtfalter';
+const TNAME = T8 ? 'Piratenbucht' : T7 ? 'Kuhle Bande' : T6 ? 'Monsterstadt' : T5 ? 'Goldrausch' : T2 ? 'Tiefsee' : T3 ? 'Jaguar' : T4 ? 'Bühnenbrand' : 'Nachtfalter';
 const WIZ = T8 ? 'Schatzinsel' : T7 ? 'Meister-Arena' : T6 ? 'Endkampf' : T5 ? 'High Noon' : T2 ? 'Leviathan' : T3 ? 'Goldener Tempel' : T4 ? 'Stadion-Finale' : 'Mondnacht';
 const FUNNEL = T8 ? 'Inselbahn' : T7 ? 'Fangkapsel' : T6 ? 'Wolkenkratzer' : T5 ? 'Goldmine' : T2 ? 'Wal' : T3 ? 'Jaguar-Maul' : T4 ? 'Kiste' : 'Trichter', FUNNEL_ACC = T8 ? 'die Inselbahn' : T7 ? 'die Fangkapsel' : T6 ? 'den Wolkenkratzer' : T5 ? 'die Goldmine' : T2 ? 'den Wal' : T3 ? 'das Jaguar-Maul' : T4 ? 'die Kiste' : 'den Trichter';
 const RAMPNAME = T8 ? 'Achterbahn' : T7 ? 'Schlangenbahn' : T6 ? 'Hochbahn' : T5 ? 'Minenbahn' : T2 ? 'Korkenzieher' : T3 ? 'Hängebrücke' : T4 ? 'Drahtrampe' : 'Rampe';
@@ -2731,7 +2731,7 @@ function switchTable(id) {
   try { if (!$('menu').hidden) sessionStorage.setItem('flipper-swmenu', JSON.stringify({ tab: menuTab, y: $('menuBody').scrollTop })); } catch (e) {}
   if (typeof liveTableSwitch === 'function') liveTableSwitch(id);
   // gleiche Optik wie nach dem Neuladen: Name des neuen Tischs auf dem Hintergrund des neuen Tischs
-  const N = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', jaguar: 'Jaguar', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch', behemoth: 'Monsterstadt', wildfang: 'Wildfang', piratenbucht: 'Piratenbucht' };
+  const N = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', jaguar: 'Jaguar', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch', behemoth: 'Monsterstadt', wildfang: 'Kuhle Bande', piratenbucht: 'Piratenbucht' };
   const l = document.createElement('div'); l.id = 'loading'; l.className = 'in ok now';
   l.innerHTML = '<div class="ld-in"><span class="ld-logo">' + (N[id] || '') + '</span><span class="ld-tag">⚡ Kugelblitz</span><span class="ld-bar"><i></i></span><span class="ld-msg"></span></div>';
   document.documentElement.dataset.table = id; $('app').appendChild(l);
@@ -2799,7 +2799,7 @@ if (!T8 && !TNF && !T3) { seg(162, 70, 162, 114, { e: 0.3, kind: 'post' }); seg(
 if (T2 || T5) seg(20, 332, 47, 359, { e: 0.3, h: 0.7 }); else if (T8) seg(20, 326, 34, 378, { e: 0.3, h: 0.7 }); else seg(20, 330, 60, 380, { e: 0.3, h: 0.7 });   // Piratenbucht: steil, die Kugel aus der Inselbahn rollt in die Inlane
 if (TN || T8 || T3) seg(356, 330, 316, 380, { e: 0.3, h: 0.7 }); else { seg(356, 316, 338, 343, { e: 0.3, h: 0.7 }); seg(346, 331, 322, 341, { e: 0.2, h: 0.4 });   // Kugel rollt vom Flipper-Gelenk ab, statt darauf liegen zu bleiben
 seg(356, 345, 340, 358, { e: 0.3, h: 0.7 }); }   // schließt die Lücke hinter dem oberen Flipper
-const TGT_Y = T7 ? 148 : 365;   // Wildfang: Fallziele oben in der Mitte
+const TGT_Y = T7 ? 148 : 365;   // Kuhle Bande: Fallziele oben in der Mitte
 const targets = (T7 ? [154, 178, 202] : TN ? [232, 256, 280] : [150, 185, 220]).map((x, i) => { const y = T3 && i === 1 ? 351 : TGT_Y; return seg(x - 12, y, x + 12, y, { kind: 'target', e: 0.4 }); });   // Jaguar: Pfeilform
 const LETTERS = T8 ? 'KAPERN' : T7 ? 'FANGEN' : T6 ? 'BESTIE' : T5 ? 'WANTED' : T2 ? 'KRAKEN' : T3 ? 'JAGUAR' : T4 ? 'ZUGABE' : 'FALTER';
 const STX = T3 ? [150, 220] : [20, 356], STY = T3 ? [155, 172, 189] : [362, 382, 402];   // Jaguar: Buchstaben an den Tempelwänden
@@ -2849,9 +2849,9 @@ if (T6) { const g = { kind: 'post', e: .35, h: .8 }, roof = { e: .3, h: .8, onew
   seg(110, 258, 164, 234, roof); seg(164, 234, 226, 262, roof); }   // Dach über beiden Einfahrten: Kugeln von oben rollen seitlich ab
 // Behemoth: Wolkenkratzer-Loch oben in der Häuserschlucht, Monsterklaue links, zweite Rampe (Brücke)
 const SCOOP = { x: 252, y: 142 }, CLAW = { x: 90, y: 282 };
-// Wildfang: Fangkapsel links (3 Treffer öffnen sie, dann fährt davor eine Schanze hoch), Schlangenbahn, Looping, Jäger-Wesen, Magnet
+// Kuhle Bande: Fangkapsel links (3 Treffer öffnen sie, dann fährt davor eine Schanze hoch), Schlangenbahn, Looping, Jäger-Wesen, Magnet
 const WILD = { orb: { x: 124, y: 200, r: 24 }, lock: { x1: 105, x2: 143, y1: 228, y2: 268 }, mag: { x: 254, y: 406 } };   // Schanze = orb.y + 28 … + 68
-let RR7 = null;   // Wildfang: Looping rechts der Mitte, danach Hochbahn rechts in Schlangenlinien hinunter
+let RR7 = null;   // Kuhle Bande: Looping rechts der Mitte, danach Hochbahn rechts in Schlangenlinien hinunter
 const LOOP7 = { x: 240, y: 250, r: 26, dx: 26, out: [321, 408, 1.05] };   // Einfahrt x, Kreis-Unterkante y, Radius, Seitversatz, Loch am Bahnende (x, y, Höhe) über der rechten Inlane
 let R2 = null;
 let EXP = null;   // Goldrausch: Abzweig der Minenbahn (Stadt-Express)
@@ -3237,7 +3237,7 @@ function musicStep(t, step, style) {
   // kleine Melodie im Wizard-Modus
   if (style === 'wizard' && s16 % 4 === 0) mVoice('sawtooth', mtof(chord[(bar + s16 / 4) % 3] + 24), t, dur16 * 3.5, .03, 3000, .02);
 }
-// Wildfang: eigene Chiptune-Abenteuermusik – Pulswellen-Melodie, schnelle Arpeggios, hüpfender Dreieck-Bass, Rausch-Schlagzeug
+// Kuhle Bande: eigene Chiptune-Abenteuermusik – Pulswellen-Melodie, schnelle Arpeggios, hüpfender Dreieck-Bass, Rausch-Schlagzeug
 const PULSE = {};
 function pulseWave(d) {
   if (PULSE[d]) return PULSE[d];
@@ -3727,7 +3727,7 @@ const KIT_PIRATENBUCHT = {"off":{"sub26":[0.0,1.3],"sub32":[1.55,1.3],"sub38":[3
 // Tiefsee: Lo-Fi-Hip-Hop unter Wasser (swingender Boom-Bap, Plattenknistern, E-Piano mit Septimen, weicher Flötenton, gedämpft, Sonar und Blubbern)
 // Goldrausch: Western-Galopp (Holzblock-Hufe, Zupfgitarre, Mundharmonika) mit Duell-Teil aus Stopp-Schlägen
 // Monsterstadt: stampfender Monster-Marsch (chromatisches Bass-Riff, Pauken, Amboss), letzter Refrain einen Halbton höher
-// Wildfang: moderner Elektro-Track (808-Sub, Reese-Bass, Supersaw-Pluck, Sidechain-Pumpen), Intro, Strophe, Build-up, Drop, Break, zweiter Drop
+// Kuhle Bande: moderner Elektro-Track (808-Sub, Reese-Bass, Supersaw-Pluck, Sidechain-Pumpen), Intro, Strophe, Build-up, Drop, Break, zweiter Drop
 // Piratenbucht: Shanty trifft Elektro (Akkordeon-Synth und Lead im Wechsel, Stampf-Bass, 808, Kanonenschläge im Build-up), Schluss einen Ganzton höher
 // Bühnenbrand behält die Rock-Gitarre und bekommt ein echtes Schlagzeug (in rockStep)
 SM.def = T8 ? { file: 'piratenbucht2', gain: 1.1, kit: KIT_PIRATENBUCHT, run: 'acc', runO: 12,
@@ -4957,7 +4957,7 @@ function clawEject(b) { b.claw = 0; b.hold = 0; MON.claw = 0; b.noClaw = S.time 
 function clawThrow(b) {
   b.claw = 0; b.hold = 0; MON.claw = 0; b.r2 = { d: 0, v: 10 }; fxq('throw', CLAW.x, CLAW.y); SFX.launch(1); say('…UND WIRFT!', 1.2, true);
 }
-// ---------- Wildfang: Wesen, Fangspirale, Weichenbahn, Vulkan, Magnet, Sprungschanze ----------
+// ---------- Kuhle Bande: Wesen, Fangspirale, Weichenbahn, Vulkan, Magnet, Sprungschanze ----------
 const WESEN = [   // drei Stufen, Lebensraum (0 Wald, 1 See, 2 Vulkan), Farbe, Körperform
   ['Moosotter', 'Moosmarder', 'Moosbaron', 0, 0x5ad15a, 0], ['Zweigling', 'Astwichtel', 'Kronenhüter', 0, 0x9a6a3a, 1], ['Pilzbold', 'Schirmling', 'Sporenkönig', 0, 0xe04a4a, 2], ['Rindenigel', 'Borkenstachler', 'Eichenpanzer', 0, 0x7a5a2a, 3],
   ['Nebelqualle', 'Dunstqualle', 'Sturmqualle', 1, 0x9ad8ff, 2], ['Perlkrebs', 'Muschelritter', 'Korallenfürst', 1, 0xff8a7a, 3], ['Schilfente', 'Röhrichtschwan', 'Wellenkranich', 1, 0xf0f0e0, 1], ['Strudelfisch', 'Wirbelhecht', 'Mahlstromwal', 1, 0x3a7aff, 0],
@@ -5204,7 +5204,7 @@ function startWizard() {
   S.wizard = true; S.modesDone = [0, 0, 0, 0];
   say(WIZ.toUpperCase() + '!', 3); voice(WIZ + '! Alle Punkte mal drei!'); sayLater('Alle Punkte ×3', 3000, 2);
   jingle([392, 523, 659, 784, 1047, 1319, 1568], 110); FX.shake(1);
-  if (!T7) startMultiball(4);   // Wildfang: einziger Multiball ist die Fangkapsel
+  if (!T7) startMultiball(4);   // Kuhle Bande: einziger Multiball ist die Fangkapsel
 }
 function startMultiball(total = 3) {
   if (WF.x) return;
@@ -5247,7 +5247,7 @@ function collideSeg(b, s) {
   if (!s.up) return;
   if (s.lvl !== undefined && s.lvl !== (b.lvl || 0)) return;
   if (s.oneway && b.vy < 0) return;
-  if ((T4 || T7) && s.kind === 'target' && b.y < s.y1) return;   // Bühnenbrand, Wildfang: von hinten rollt die Kugel unter den Zielen durch
+  if ((T4 || T7) && s.kind === 'target' && b.y < s.y1) return;   // Bühnenbrand, Kuhle Bande: von hinten rollt die Kugel unter den Zielen durch
   const dx = s.x2 - s.x1, dy = s.y2 - s.y1, l2 = dx * dx + dy * dy;
   const t = clamp(((b.x - s.x1) * dx + (b.y - s.y1) * dy) / l2, 0, 1);
   const cx = s.x1 + t * dx, cy = s.y1 + t * dy;
@@ -5394,7 +5394,7 @@ function step(h) {
       if (T8 && b.ramp > CHAIN8.a && b.rv < 18) b.rv = Math.min(18, b.rv + 50 * h);
       if (T8 && (b.rp8 || 0) < CHAIN8.top && b.ramp >= CHAIN8.top) { add(2000); popup(360, 196, 'LOOPING!', true, 1.2); pir8('loopTop'); tone(1320, .12, 'triangle', .04); }
       if (T8) b.rp8 = b.ramp;
-      if (T7 && b.ramp > rampLen * .8 && b.rv > 7) { b.rv = Math.max(7, b.rv - 150 * h); if (!b.brk7) { b.brk7 = 1; tone(900, .25, 'sawtooth', .015); } }   // Wildfang: Bremse vor dem Auslauf
+      if (T7 && b.ramp > rampLen * .8 && b.rv > 7) { b.rv = Math.max(7, b.rv - 150 * h); if (!b.brk7) { b.brk7 = 1; tone(900, .25, 'sawtooth', .015); } }   // Kuhle Bande: Bremse vor dem Auslauf
       if (T3 && b.ramp > rampLen * .62 && b.rv > 10) b.rv = b.ramp > rampLen * .8 ? 10 : Math.max(10, b.rv - 180 * h);   // Jaguar: Bremse am Brückenende, die Kugel rollt sanft auf den Flipper
       if (T5 && EXP && S.weiche && b.rv > 0 && b.ramp >= EXP.dB && b.ramp - b.rv * h < EXP.dB) { b.br = { d: 0, v: b.rv }; b.ramp = -1; continue; }
       if (T8 && b.ramp >= rampLen) { const e = rampCurve.getPointAt(1), tg = rampCurve.getTangentAt(1); b.ramp = -1; b.x = e.x * 20 + 200; b.y = e.z * 20 + 360; b.z = e.y - BR; b.vz = 0; b.vx = tg.x * 30; b.vy = Math.max(20, tg.z * 30); thump(160, 60, .12, .3); pir8('holeDrop', b.x, b.y, b.z); rampDone(b); doppel8('ramp'); continue; }   // fällt durchs Loch auf die rechte Inlane
@@ -5448,7 +5448,7 @@ function step(h) {
         if (b.disc - (b.discPaid || 0) > .25) { b.discPaid = b.disc; const p = modeIs('spinner') ? 500 : 100; add(p); bonus(100); modeScore(p); stat('spins'); SFX.spin(); }
       } else if (b.disc) { if (b.disc > .22) discDone(b); b.disc = 0; b.discPaid = 0; }
     }
-    if (Math.hypot(b.x - SAUCER.x, b.y - SAUCER.y) < 15 && Math.hypot(b.vx, b.vy) < (T3 ? 850 : 1150) && S.time > (b.noSaucer || 0) && !(T7 && b.vy > 0)) { saucerCapture(b); continue; }   // Wildfang: nur von vorne ins Nest
+    if (Math.hypot(b.x - SAUCER.x, b.y - SAUCER.y) < 15 && Math.hypot(b.vx, b.vy) < (T3 ? 850 : 1150) && S.time > (b.noSaucer || 0) && !(T7 && b.vy > 0)) { saucerCapture(b); continue; }   // Kuhle Bande: nur von vorne ins Nest
     if (b.x > SPIN.x1 && b.x < SPIN.x2 && (b.py - SPIN.y) * (b.y - SPIN.y) <= 0 && b.py !== b.y) {
       SPIN.w += -b.vy / 22; SFX.spin();
     }
@@ -6789,7 +6789,7 @@ function starterGifts() {   // beim ersten Abschuss eines Spiels
   if (n < 3) { let tries = 0; const mb = () => { if (S.over || S.multiball || G.multiballs) return; if (!S.launched || S.tilted) { if (++tries < 8) later(5, mb); return; } say(QL('BONUS-MULTIBALL!', 'BONUS MULTIBALL!'), 2.5); startMultiball(2); }; later(n === 0 ? 25 : 35, mb); }
 }
 // Nach dem Spiel: Ansporn für die nächste Runde und Grund, morgen wiederzukommen
-const TRY_EN = { tiefsee: 'Deep Sea', piratenbucht: 'Pirate Cove', nachtfalter: 'Night Moth', jaguar: 'Jaguar', buehnenbrand: 'Stage Fire', goldrausch: 'Gold Rush', behemoth: 'Monster City', wildfang: 'Wild Catch' };
+const TRY_EN = { tiefsee: 'Deep Sea', piratenbucht: 'Pirate Cove', nachtfalter: 'Night Moth', jaguar: 'Jaguar', buehnenbrand: 'Stage Fire', goldrausch: 'Gold Rush', behemoth: 'Monster City', wildfang: 'Meadow Mayhem' };
 const tblPlayed = t => { try { const st = JSON.parse(localStorage.getItem(t + '-stats') || 'null'); return !!(st && st.games > 0); } catch (e) { return false; } };
 const tblCount = () => MH_ORDER.filter(t => t === TABLE_ID || tblPlayed(t)).length;
 function tryTable() {   // nach dem Spiel einen anderen Tisch anbieten – zuerst einen, den man noch nie gespielt hat
@@ -7085,7 +7085,7 @@ function liveBadge() {
   });
 }
 const ST_TXT = { play: 'spielt gerade', pause: 'Pause', over: 'zwischen zwei Spielen', entry: 'trägt sich in die Bestenliste ein' };
-const TBL_NAME = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', jaguar: 'Jaguar', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch', behemoth: 'Monsterstadt', wildfang: 'Wildfang', piratenbucht: 'Piratenbucht' };
+const TBL_NAME = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', jaguar: 'Jaguar', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch', behemoth: 'Monsterstadt', wildfang: 'Kuhle Bande', piratenbucht: 'Piratenbucht' };
 function renderLive() {
   const box = $('liveList'); if (!box) return;
   const now = performance.now();
@@ -7331,9 +7331,9 @@ const ACHS = [
   ['beam', 'Feueratem', 'Lade den Atemstrahl auf 100 %', () => G.beams >= 1],
   ['sky', 'Himmelsstürmer', 'Bring den Wolkenkratzer in Monsterstadt zu Fall', () => G.skyfalls >= 1],
   ['cross', 'Über Kreuz', 'Schaffe eine Kreuz-Combo aus Hochbahn und Brücke', () => G.crosses >= 1],
-  ['fang1', 'Erster Fang', 'Fang auf Wildfang dein erstes Wesen', () => G.catches >= 1],
-  ['evo3', 'Volles Glas', 'Fang drei Viecher in einem Spiel auf Wildfang', () => T7 && G.catches >= 3],
-  ['dex12', 'Sammelbuch komplett', 'Fang alle zwanzig Viecher auf Wildfang', () => T7 && VIE.every(v => VI[v[0]])],
+  ['fang1', 'Erster Fang', 'Fang auf Kuhle Bande dein erstes Wesen', () => G.catches >= 1],
+  ['evo3', 'Volles Glas', 'Fang drei Viecher in einem Spiel auf Kuhle Bande', () => T7 && G.catches >= 3],
+  ['dex12', 'Sammelbuch komplett', 'Fang alle zwanzig Viecher auf Kuhle Bande', () => T7 && VIE.every(v => VI[v[0]])],
   ['kapsel', 'Volle Kapsel', 'Fang drei Kugeln in der Fangkapsel und starte den Multiball', () => T7 && G.locks7 >= 3],
   ['endk', 'König der Monster', 'Besiege alle vier Gegner und erreiche den Endkampf', () => T6 && G.wizards >= 1],
 ];
@@ -7466,7 +7466,7 @@ function showTab(tab) {
 }
 function tile(label, value, sub = '') { return `<div class="tile"><span>${label}</span><b>${value}</b>${sub ? `<small>${sub}</small>` : ''}</div>`; }
 function tablesHTML() {
-  return `<h3 class="sec">Tisch wählen</h3><div class="tables" role="group" aria-label="Tisch wählen">${[['piratenbucht', 'Piratenbucht', 'Hafen mit Kanonenschiff, Achterbahn mit Looping, Inselbahn, Schatzinseln · Neu'], ['nachtfalter', 'Nachtfalter', 'Neon-Nacht, Trichter, Acryl-Rampe, Falter'], ['tiefsee', 'Tiefsee', 'Messing-U-Boot, Drehscheibe, Wal, Korkenzieher'], ['jaguar', 'Jaguar', 'Tempel in der Mitte, Hängebrücke, Wasserfall, Jaguar-Jagd'], ['buehnenbrand', 'Bühnenbrand', 'Rock-Konzert, Drahtrampen, Holzkiste, Bühne' + (premiumLocked() ? ' · Premium ' + PREMIUM.price : '')], ['goldrausch', 'Goldrausch', 'Wilder Westen, Dampflok, Duell, Dynamit, Lore'], ['behemoth', 'Monsterstadt', 'Zwei Rampen, Wolkenkratzer, Monsterklaue, Orbits'], ['wildfang', 'Wildfang', 'Freche Viecher bekochen und einfangen, Quietscheente, Gartenzwerg, Wettkämpfe']].map(([id, n, d]) =>
+  return `<h3 class="sec">Tisch wählen</h3><div class="tables" role="group" aria-label="Tisch wählen">${[['piratenbucht', 'Piratenbucht', 'Hafen mit Kanonenschiff, Achterbahn mit Looping, Inselbahn, Schatzinseln · Neu'], ['nachtfalter', 'Nachtfalter', 'Neon-Nacht, Trichter, Acryl-Rampe, Falter'], ['tiefsee', 'Tiefsee', 'Messing-U-Boot, Drehscheibe, Wal, Korkenzieher'], ['jaguar', 'Jaguar', 'Tempel in der Mitte, Hängebrücke, Wasserfall, Jaguar-Jagd'], ['buehnenbrand', 'Bühnenbrand', 'Rock-Konzert, Drahtrampen, Holzkiste, Bühne' + (premiumLocked() ? ' · Premium ' + PREMIUM.price : '')], ['goldrausch', 'Goldrausch', 'Wilder Westen, Dampflok, Duell, Dynamit, Lore'], ['behemoth', 'Monsterstadt', 'Zwei Rampen, Wolkenkratzer, Monsterklaue, Orbits'], ['wildfang', 'Kuhle Bande', 'Freche Viecher bekochen und einfangen, Quietscheente, Gartenzwerg, Wettkämpfe']].map(([id, n, d]) =>
       `<button class="tablecard tc-${id}${id === TABLE_ID ? ' on' : ''}" data-table="${id}" aria-pressed="${id === TABLE_ID}"><i></i><b>${n}</b><span>${d}</span></button>`).join('')}</div>`;
 }
 const VIE = [['PILZTEUFEL', 'Shroom Imp', 0], ['AHORNISSE', 'Maple Hornet', 0], ['UHUHU', 'Hootyhoo', 0], ['MISTKÄFERLE', 'Dung Buggle', 0], ['FARNKUCHEN', 'Fern Cake', 0], ['TINTENKLEX', 'Inkblot', 1], ['HECHTSUPPE', 'Pike Soup', 1], ['FROSCHKÖNIX', 'Frog Kinglet', 1], ['QUALLMUT', 'Jelly Mood', 1], ['KRABBARETT', 'Crabaret', 1], ['KAKTIGER', 'Cactiger', 2], ['KAMELLE', 'Caramel Camel', 2], ['SKORPIONIER', 'Scorpioneer', 2], ['GEIERABEND', 'Vulture Night', 2], ['DÜNENDUSE', 'Dune Diva', 2], ['STEINBOCKWURST', 'Ibex Sausage', 3], ['GERÖLLMOPS', 'Rubble Pug', 3], ['LAWINCHEN', 'Little Lavine', 3], ['MURMELSTIER', 'Marble Bull', 3], ['ADLERAUGE', 'Eagle Eye', 3]];
@@ -7482,7 +7482,7 @@ function renderHome() {
   if (st === 'start') {
     h = T8 ? `<div class="hero"><p class="eyebrow">Tisch Piratenbucht · 5 Level · Achterbahn · Inselbahn · Kanonenschiff</p><h2>Leinen los!</h2>
       <p>Ein Piratenhafen mit Türmen, Palmen und Kanonen. Schick die Kugel auf die Achterbahn mit Looping, über die Inselbahn, ins Kanonenschiff und kapere die Buchstaben K-A-P-E-R-N. Schaffe alle vier Modi, dann segelst du zur Schatzinsel.</p></div>`
-      : T7 ? `<div class="hero"><p class="eyebrow">Tisch Wildfang · Vier Länder · Zwanzig Viecher · Gänster-Bande · 10 Ansichten</p><h2>Ab ins Einmachglas!</h2>
+      : T7 ? `<div class="hero"><p class="eyebrow">Tisch Kuhle Bande · Vier Länder · Zwanzig Viecher · Gänster-Bande · 11 Ansichten</p><h2>Ab ins Einmachglas!</h2>
       <p>Lock mit den Bumpern freche Viecher an und schieß in die Lupe, dann verraten sie ihr Leibgericht. Triff die leuchtenden Zutaten, bring das Viech über die Glasrampe ins Einmachglas und kleb es ins Viecher-Buch. Triff die Buchstaben Q-U-A-K und kapere die Quietscheente der Gänster-Bande für den Multiball. Im Dorf warten Wettkämpfe, Überraschungen und die Reise ins nächste Land.</p></div>`
       : T6 ? `<div class="hero"><p class="eyebrow">Tisch Monsterstadt · Hochhäuser · Panzer · Atemstrahl · Monsterkämpfe</p><h2>Die Stadt bebt!</h2>
       <p>Du bist das Riesenmonster. Zertrümmere die fünf Hochhäuser in der Mitte für den Trümmer-Multiball, schieß den Panzer ab, der quer über den Tisch rollt, und lade deinen Atemstrahl auf: Bei 100 % zählen alle Punkte 20 Sekunden doppelt. Zwei Rampen kreuzen sich über der Stadt, Orbits laufen auf beiden Seiten um den Tisch, der Wolkenkratzer in der Häuserschlucht stürzt Stockwerk für Stockwerk ein und die Monsterklaue packt die Kugel und wirft sie auf die Brücke. Im Bunker startest du Kämpfe gegen vier Gegner-Monster, danach wartet der Endkampf.</p></div>`
@@ -7616,7 +7616,7 @@ function mhTiles() {
 let mpT = 0, mpU = ''; const MP_IMG = [];
 function menuPrefetch() {
   const ids = Object.keys(HALL_OF);
-  if (!MP_IMG.length && typeof mhU !== 'function') ids.forEach(id => { const im = new Image(); im.decoding = 'async'; im.src = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 4 : 2); MP_IMG.push(im); });
+  if (!MP_IMG.length && typeof mhU !== 'function') ids.forEach(id => { const im = new Image(); im.decoding = 'async'; im.src = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 5 : 2); MP_IMG.push(im); });
   if (!(CLOUD.web || CLOUD.ready) || (mpU === String(CLOUD.uid) && Date.now() - mpT < 30000)) return; mpT = Date.now(); mpU = String(CLOUD.uid);
   ids.forEach((t, i) => setTimeout(() => {
     try {
@@ -7657,7 +7657,7 @@ addEventListener('resize', () => setTimeout(mhFit, 60));
 if (document.fonts) document.fonts.ready.then(() => setTimeout(mhFit, 50));
 function mhMode(tab) {
   const m = $('menu'), on = !VIEW && menuState() === 'start';
-  m.classList.toggle('m-game', !VIEW && menuState() !== 'start'); if (!VIEW && menuState() !== 'start') m.style.setProperty('--pzimg', 'url(' + mhImg() + 'tisch-' + MH_LANG + '-' + TABLE_ID + '.webp?v=' + (T7 ? 4 : 2) + ')');
+  m.classList.toggle('m-game', !VIEW && menuState() !== 'start'); if (!VIEW && menuState() !== 'start') m.style.setProperty('--pzimg', 'url(' + mhImg() + 'tisch-' + MH_LANG + '-' + TABLE_ID + '.webp?v=' + (T7 ? 5 : 2) + ')');
   m.classList.toggle('m-home', on); m.classList.toggle('mh-tab-home', on && tab === 'home');
   if (on && tab === 'home') requestAnimationFrame(mhFit);
   m.classList.toggle('mg-home', !VIEW && menuState() !== 'start' && tab === 'home');   // Pause/Spielende: Karte so hoch wie ihr Inhalt
@@ -7668,7 +7668,7 @@ function mhMode(tab) {
   const sp = mhStrip();
   if (!sp.firstChild) {
     sp.innerHTML = MH_ORDER.map(id => id === 'dino' ? `<button class="mh-tile soon" disabled style="background-image:url(${mhImg()}mini-dino.webp)" aria-label="Neuer Tisch, bald verfügbar"><em>Bald</em><b>Neuer Tisch</b></button>`
-      : `<button class="mh-tile" data-pick="${id}" aria-pressed="false" style="background-image:url(${mhImg()}mini-${id}.webp${id === "wildfang" ? "?v=4" : ""})"><b>${esc(TBL_NAME[id])}</b></button>`).join('');
+      : `<button class="mh-tile" data-pick="${id}" aria-pressed="false" style="background-image:url(${mhImg()}mini-${id}.webp${id === "wildfang" ? "?v=5" : ""})"><b>${esc(TBL_NAME[id])}</b></button>`).join('');
     sp.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => { if (PICK !== b.dataset.pick) pickTable(b.dataset.pick); }));
     sp.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && sp.scrollWidth > sp.clientWidth + 2) { sp.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
   }
@@ -7680,14 +7680,14 @@ let mhPreDone = false; const mhPreKeep = [];
 function mhPre(first) {
   if (mhPreDone) return; mhPreDone = true;
   const ids = MH_ORDER.filter(t => t !== 'dino' && t !== first);
-  const next = () => { const id = ids.shift(); if (!id) return; const im = new Image(); mhPreKeep.push(im); im.decoding = 'async'; im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => setTimeout(next, 60)); }; im.onerror = () => setTimeout(next, 200); im.src = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 4 : 2); };
+  const next = () => { const id = ids.shift(); if (!id) return; const im = new Image(); mhPreKeep.push(im); im.decoding = 'async'; im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => setTimeout(next, 60)); }; im.onerror = () => setTimeout(next, 200); im.src = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 5 : 2); };
   setTimeout(next, 1200);
 }
 function mhApply(id) {
   try { mhPre(id); } catch (e) {}
   const sp = mhStrip(), slot = document.querySelector('#paneHome .mh'); if (slot && mhStw.parentNode !== slot) slot.appendChild(mhStw);
   sp.querySelectorAll('[data-pick]').forEach(b => { const on = b.dataset.pick === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); if (on && sp.scrollWidth > sp.clientWidth + 2) { const x = b.offsetLeft - (sp.clientWidth - b.offsetWidth) / 2; if (Math.abs(sp.scrollLeft - x) > 4) sp.scrollTo({ left: x, behavior: 'smooth' }); } }); mhDots();
-  const url = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 4 : 2);
+  const url = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 5 : 2);
   if (url !== mhBgUrl) {
     mhBgUrl = url;
     const L = $('mhBg').querySelectorAll('i'), cur = L[0].classList.contains('on') ? L[0] : L[1], nxt = cur === L[0] ? L[1] : L[0];
@@ -8445,7 +8445,7 @@ function renderHs() {
   const ttl = pane.querySelector('.hs-head .pane-title'); if (!ttl.textContent) ttl.textContent = 'Bestenliste';   // feste Überschrift: Banner bleibt gleich hoch, die Knöpfe zeigen die Ansicht
   pane.querySelectorAll('[data-hsv]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hsv === hsCur));
   pane.querySelectorAll('[data-hst]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hst === hsTbl));
-  const img = `${hsI}tisch-${hsL}-${hsTbl}.webp?v=4`, hd = pane.querySelector('.hs-head');
+  const img = `${hsI}tisch-${hsL}-${hsTbl}.webp?v=5`, hd = pane.querySelector('.hs-head');
   if (pane.dataset.img !== img) { pane.dataset.img = img; const im = new Image(); const set = () => { if (pane.dataset.img === img) hd.style.setProperty('--hsimg', `url(${img})`); }; im.onload = set; im.src = img; if (im.complete) set(); }
   if (pane.dataset.lead !== lead) { pane.dataset.lead = lead; pane.querySelector('.pane-lead').innerHTML = lead; }
   if (pane.dataset.note !== notes[hsCur]) { pane.dataset.note = notes[hsCur]; pane.querySelector('.note').textContent = notes[hsCur]; }
@@ -11468,7 +11468,7 @@ if (T5) buildWild();
 
 // ---------- Behemoth: Stadt, Panzer, Hubschrauber, Monster ----------
 let city6 = null;
-// ---------- Wildfang: Seebahn, Fangkapsel mit Schanze, Wesen, Magnet, Glühwürmchen, Effekte ----------
+// ---------- Kuhle Bande: Seebahn, Fangkapsel mit Schanze, Wesen, Magnet, Glühwürmchen, Effekte ----------
 let wild7 = null;
 function mkWesen(i, st) {
   const [, , , hab, col, form] = WESEN[i], g = new THREE.Group(), sc = .62 + st * .16;
@@ -12562,10 +12562,10 @@ function popup(x, y, text, big = false, h = 1.4) {
 }
 
 // ---------- Kameras ----------
-const CAMS = ['Tisch', 'Kugel', 'Oben', 'Draufsicht', 'Vogel', 'Oben folgen', 'Flach', 'Tiefflug', 'Seite', 'Kino', 'Nah dran', 'Eigene', 'Mitlaufend', 'Flipper nah', 'Mitfahrt', 'Kino-Fahrt'];
+const CAMS = ['Tisch', 'Kugel', 'Oben', 'Draufsicht', 'Vogel', 'Oben folgen', 'Flach', 'Tiefflug', 'Seite', 'Kino', 'Nah dran', 'Eigene', 'Mitlaufend', 'Flipper nah', 'Mitfahrt', 'Kino-Fahrt', 'Ganzer Flipper'];
 const camPortrait = () => touchDevice && innerHeight > innerWidth;
-const CAM_REC = () => camPortrait() ? [10, 0, 2, 1, 11] : [6, 0, 10, 1, 11];   // empfohlene Ansichten zuerst
-const camWF = () => { try { return !WF.dead && (S.over ? PICK === 'wildfang' : WF.x); } catch (e) { return T7; } };   // Zusatz-Ansichten nur auf Wildfang
+const CAM_REC = () => camPortrait() ? [10, 0, 2, 1, 11] : camWF() ? [16, 6, 0, 10, 1, 11] : [6, 0, 10, 1, 11];   // empfohlene Ansichten zuerst
+const camWF = () => { try { return !WF.dead && (S.over ? PICK === 'wildfang' : WF.x); } catch (e) { return T7; } };   // Zusatz-Ansichten nur auf Kuhle Bande
 const CAM_OK = m => m === 11 || m > 11 && m < CAMS.length && camWF() || m >= 0 && m < 11 && m !== 9 && (!camPortrait() || [10, 0, 1, 2, 3, 5].includes(m));   // Kino nur noch intern, Handy hochkant nur Ansichten mit großem Tisch
 let C10 = [53, 24];
 let camMode = 0;
@@ -12879,10 +12879,10 @@ function plunger(down) {
   if (down) { if (S.over) { newGame(); return; } S.charging = true; }
   else if (S.charging) launch();
 }
-function setCam(m) {
+function setCam(m, still) {
   if (!CAM_OK(m)) m = CAM_REC()[0];
   if (m === 11 && !camOwnGet()) { if (window.__flipperReady) { camEdOpen(); return; } m = CAM_REC()[0]; }
-  camMode = m; try { localStorage.setItem('nachtfalter-cam', m); } catch (e) {}
+  camMode = m; if (!still) camPut('m', m);
   camBox();
   $('cam').textContent = 'Kamera: ' + CAMS[m];
   document.body.classList.toggle('bbview', [0, 6, 7, 10].includes(m) || (m === 4 && innerHeight > innerWidth));
@@ -12899,7 +12899,7 @@ function camUI() {   // Einstellungen: empfohlene Ansichten zuerst, der Rest hin
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.pplay'); if (b) { e.preventDefault(); menuAct('start'); } });
 const camAuto = () => { try { return touchDevice && !localStorage.getItem('kb-camuser'); } catch (e) { return false; } };
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-cam], .cam-more')) try { localStorage.setItem('kb-camuser', '1'); } catch (x) {} }, true);
-addEventListener('resize', () => { if (camAuto()) { const w = innerHeight > innerWidth ? 10 : 6; if (camMode !== w) { setCam(w); return; } } if (!CAM_OK(camMode)) setCam(CAM_REC()[0]); else camUI(); });
+addEventListener('resize', () => { if (camAuto()) { const w = camStd(); if (camMode !== w) { setCam(w); return; } } { const r = camFor(camId()); if (r !== camMode) setCam(r, true); else camUI(); } });
 
 addEventListener('pointerdown', () => { if (window.__goSkip) window.__goSkip(); });
 addEventListener('keydown', e => { if (window.__goSkip && !e.repeat) window.__goSkip(); });
@@ -13024,7 +13024,7 @@ document.querySelectorAll('[data-vib]').forEach(b => b.setAttribute('aria-presse
 $('tagInput').addEventListener('input', e => { const raw = e.target.value.replace(/[^A-Za-zÄÖÜäöüß0-9 ._-]/g, '').slice(0, 12); if (raw !== e.target.value) e.target.value = raw; const v = cleanName(raw); playerTag = v; try { localStorage.setItem('nachtfalter-tag', v); } catch (er) {} });
 $('tagInput').addEventListener('keydown', e => e.stopPropagation());
 document.querySelectorAll('[data-cam]').forEach(b => b.addEventListener('click', () => setCam(+b.dataset.cam)));
-setCam(camMode);
+setCam(camMode, true);
 
 // ---------- Schleife ----------
 let last = performance.now(), acc = 0, frameNo = 0;
@@ -13273,12 +13273,12 @@ setInterval(() => {
 // WEBBAR-ENDE
 cloudInit();
 liveInit();
-// ---------- Wildfang: eigener Tisch in wildfang.html ----------
+// ---------- Kuhle Bande: eigener Tisch in wildfang.html ----------
 if (VIEW) WF.x = false;
 const wfLite = () => { try { return !!(navigator.connection && navigator.connection.saveData) || (navigator.deviceMemory || 8) < 3; } catch (e) { return false; } };
 function wfLoad() {
   if (WF.f || WF.dead) return;
-  const f = document.createElement('iframe'); f.id = 'wfF'; f.title = 'Wildfang'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.setAttribute('allow', 'autoplay; gamepad');
+  const f = document.createElement('iframe'); f.id = 'wfF'; f.title = 'Kuhle Bande'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.setAttribute('allow', 'autoplay; gamepad');
   WF.p = new Promise(ok => { WF.done = ok; });
   window.__WF = {
     lang: window.__LANG === 'en' ? 'en' : 'de',
@@ -13343,12 +13343,22 @@ function wfRect() {   // wo der Tisch im Menü sitzt
   let x1 = W * .98; for (const e of document.querySelectorAll('.mh-right,.mh-turn,.mh-b2,.mh-inbox')) { const q = e.getBoundingClientRect(); if (q.width && q.left > W * .5) x1 = Math.min(x1, q.left - 4); }
   return [Math.round(x0), Math.round(y0), Math.round(x1 - x0), Math.round(Math.max(200, yh))];
 }
-// ---------- Eigene Kamera: selbst drehen, neigen, verschieben, zoomen und speichern (gilt auf allen Tischen) ----------
+// ---------- Eigene Kamera: selbst drehen, neigen, verschieben, zoomen und speichern (gilt für den gewählten Flipper) ----------
 var CE = null, CAM0 = { a: 0, e: .75, z: 1, x: 0, y: 0, f: 0 };
 function camOwnKey() { return innerHeight > innerWidth ? 'p' : 'l'; }
+// Jeder Flipper merkt sich seine eigene Ansicht: kb-cams = { Tisch: { m: Ansicht, o: { p, l } } }; ohne Eintrag gilt die alte gemeinsame Wahl
+var CAMT = {}; try { const q = JSON.parse(localStorage.getItem('kb-cams') || '{}'); if (q && typeof q === 'object' && !Array.isArray(q)) CAMT = q; } catch (e) {}
+function camId() { try { return S.over !== false ? PICK : TABLE_ID; } catch (e) { return TABLE_ID; } }
+let CAM_OLD = null; try { const q = localStorage.getItem('nachtfalter-cam'); if (q !== null && q !== '' && CAMS[+q]) CAM_OLD = +q; } catch (e) {}
+function camPut(k, v) { const id = camId(); if (!CAMT[id] || typeof CAMT[id] !== 'object') CAMT[id] = {}; CAMT[id][k] = v; try { localStorage.setItem('kb-cams', JSON.stringify(CAMT)); } catch (e) {} }
+function camStd() { return camPortrait() ? 10 : camWF() ? 16 : 6; }   // Standard für neue Spieler
+function camFor(id) { const c = CAMT[id], m = c && c.m; let r = Number.isInteger(m) && CAMS[m] ? m : id === 'wildfang' ? camStd() : CAM_OLD === null ? camMode : CAM_OLD; if (!CAM_OK(r) || (r === 11 && !camOwnGet())) r = CAM_REC()[0]; return r; }
+let camLastId = '';
+function camSync() { const id = camId(); if (id === camLastId || CE) return; camLastId = id; setCam(camFor(id), true); }
+camSync();
 function camOwnGet() {
   if (camOwnGet.v === undefined) { camOwnGet.v = null; try { camOwnGet.v = JSON.parse(localStorage.getItem('kb-camown') || 'null'); } catch (e) {} }
-  const v = camOwnGet.v, o = v && (v[camOwnKey()] || v.l || v.p); return o && ['a', 'e', 'z', 'x', 'y'].every(k => typeof o[k] === 'number' && isFinite(o[k])) ? o : null;
+  const c = CAMT && CAMT[camId()], v = c && c.o || camOwnGet.v, o = v && (v[camOwnKey()] || v.l || v.p); return o && ['a', 'e', 'z', 'x', 'y'].every(k => typeof o[k] === 'number' && isFinite(o[k])) ? o : null;
 }
 const CE_R = { a: [-3.1416, 3.1416], e: [.14, 1.54], z: [.3, 1.7], x: [-1.6, 1.6], y: [-1.4, 1.4] };
 function ceClamp() { const o = CE.o; if (o.a > Math.PI) o.a -= 2 * Math.PI; if (o.a < -Math.PI) o.a += 2 * Math.PI; for (const k in CE_R) o[k] = clamp(o[k], CE_R[k][0], CE_R[k][1]); }
@@ -13357,7 +13367,7 @@ function camEdOpen() {
   const close = !menuOpen(); if (close) openMenu('settings');
   const el = document.createElement('div'); el.id = 'camEd'; CE = { o: Object.assign({}, CAM0, camOwnGet() || {}), el, close, pt: new Map() };
   const T = touchDevice; let turn = false;
-  el.innerHTML = `<div class="ceh"><b>${QL('Stell dir deine Kamera ein', 'Set up your camera')}</b>${T ? QL('Ein Finger verschiebt · zwei Finger zoomen und drehen', 'One finger moves · two fingers zoom and rotate') : QL('Ziehen verschiebt · rechte Maustaste dreht · Mausrad zoomt', 'Drag to move · right mouse button rotates · wheel zooms')}</div>`
+  el.innerHTML = `<div class="ceh"><b>${QL('Deine Kamera für ', 'Your camera for ') + (window.__tr ? window.__tr(TBL_NAME[camId()] || '') : TBL_NAME[camId()] || '')}</b>${T ? QL('Ein Finger verschiebt · zwei Finger zoomen und drehen', 'One finger moves · two fingers zoom and rotate') : QL('Ziehen verschiebt · rechte Maustaste dreht · Mausrad zoomt', 'Drag to move · right mouse button rotates · wheel zooms')}</div>`
     + `<div class="cep"><div class="cei"><button type="button" class="mv" aria-pressed="true">✋ ${QL('Schieben', 'Move')}</button><button type="button" class="tn" aria-pressed="false">↻ ${QL('Drehen', 'Rotate')}</button><button type="button" class="zi" aria-label="${QL('Näher', 'Closer')}">+</button><button type="button" class="zo" aria-label="${QL('Weiter weg', 'Further away')}">−</button></div>`
     + `<div class="cei"><button type="button" class="rs">${QL('Zurücksetzen', 'Reset')}</button><button type="button" class="ab">${QL('Abbrechen', 'Cancel')}</button><button type="button" class="go">${QL('Speichern', 'Save')}</button></div></div>`;
   $('app').appendChild(el); document.body.classList.add('caming'); wfTick();
@@ -13377,7 +13387,7 @@ function camEdOpen() {
 }
 function camEdEnd(save) {
   if (!CE) return; const c = CE; CE = null; c.el.remove(); document.body.classList.remove('caming');
-  if (save) { const v = camOwnGet.v || {}, r = x => Math.round(x * 1e4) / 1e4; v[camOwnKey()] = { a: r(c.o.a), e: r(c.o.e), z: r(c.o.z), x: r(c.o.x), y: r(c.o.y), f: c.o.f ? 1 : 0 }; camOwnGet.v = v; try { localStorage.setItem('kb-camown', JSON.stringify(v)); localStorage.setItem('kb-camuser', '1'); } catch (e) {} setCam(11); }
+  if (save) { const v = Object.assign({}, (CAMT[camId()] || {}).o), r = x => Math.round(x * 1e4) / 1e4; v[camOwnKey()] = { a: r(c.o.a), e: r(c.o.e), z: r(c.o.z), x: r(c.o.x), y: r(c.o.y), f: c.o.f ? 1 : 0 }; camPut('o', v); try { localStorage.setItem('kb-camuser', '1'); } catch (e) {} setCam(11); }
   if (WF.ok) { WF.w.edit(false); WF.rk = ''; WF.lk = ''; } wfTick();
   if (c.close) closeMenu(); if (save) camToast(QL('Kamera gespeichert', 'Camera saved'));
 }
@@ -13404,14 +13414,14 @@ function wfHud() {   // dieselben Anzeigen wie auf den anderen Tischen
   const t = performance.now(); if (t - wfHt < 100) return; wfHt = t;
   const c = x => x.toLowerCase().replace(/(^|[\s,:·-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()), set = (id, v) => { const e = $(id); if (e._w !== v || e.textContent === '') { e._w = v; e.innerHTML = v; } };
   $('score').textContent = fmt(S.score); $('ball').textContent = S.ballNo + '/' + S.balls;
-  if (!WF.ok || WF.mode !== 'play') { $('statusPill').hidden = true; set('lvName', 'Wildfang'); set('goalText', ''); return; }
+  if (!WF.ok || WF.mode !== 'play') { $('statusPill').hidden = true; set('lvName', 'Kuhle Bande'); set('goalText', ''); return; }
   const I = WF.w.info(); set('lvName', esc(c(I.land))); set('goalText', esc(c(I.ziel)));
   set('statusPill', I.rest.split('·').map(x => x.trim()).filter(Boolean).map(x => '<span style="white-space:nowrap">' + x.replace(/([\d.,/%x]+(?: %)?)$/, '<b>$1</b>') + '</span>').join('')); $('statusPill').hidden = S.over;
   $('hurryPill').hidden = $('modePill').hidden = true;
 }
 let wfCw = null, wfGoEl = null, wfBauEl = null, wfAway = 0;
 function wfTick() {
-  const want = wfWant(); { const w = camWF(); if (w !== wfCw) { wfCw = w; camUI(); } } camBox();
+  camSync(); const want = wfWant(); { const w = camWF(); if (w !== wfCw) { wfCw = w; camUI(); } } camBox();
   if (want || WF.x) { if (!WF.f && !WF.dead && (WF.x || window.__flipperReady)) wfLoad(); }
   if (WF.ok) {
     wfVol(); wfLook();
