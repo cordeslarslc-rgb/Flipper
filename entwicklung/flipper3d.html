@@ -7616,7 +7616,7 @@ function mhTiles() {
 let mpT = 0, mpU = ''; const MP_IMG = [];
 function menuPrefetch() {
   const ids = Object.keys(HALL_OF);
-  if (!MP_IMG.length && typeof mhU !== 'function') ids.forEach(id => { const im = new Image(); im.decoding = 'async'; im.src = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 3 : 2); MP_IMG.push(im); });
+  if (!MP_IMG.length && typeof mhU !== 'function') ids.forEach(id => { const im = new Image(); im.decoding = 'async'; im.src = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 4 : 2); MP_IMG.push(im); });
   if (!(CLOUD.web || CLOUD.ready) || (mpU === String(CLOUD.uid) && Date.now() - mpT < 30000)) return; mpT = Date.now(); mpU = String(CLOUD.uid);
   ids.forEach((t, i) => setTimeout(() => {
     try {
@@ -7657,7 +7657,7 @@ addEventListener('resize', () => setTimeout(mhFit, 60));
 if (document.fonts) document.fonts.ready.then(() => setTimeout(mhFit, 50));
 function mhMode(tab) {
   const m = $('menu'), on = !VIEW && menuState() === 'start';
-  m.classList.toggle('m-game', !VIEW && menuState() !== 'start'); if (!VIEW && menuState() !== 'start') m.style.setProperty('--pzimg', 'url(' + mhImg() + 'tisch-' + MH_LANG + '-' + TABLE_ID + '.webp?v=' + (T7 ? 3 : 2) + ')');
+  m.classList.toggle('m-game', !VIEW && menuState() !== 'start'); if (!VIEW && menuState() !== 'start') m.style.setProperty('--pzimg', 'url(' + mhImg() + 'tisch-' + MH_LANG + '-' + TABLE_ID + '.webp?v=' + (T7 ? 4 : 2) + ')');
   m.classList.toggle('m-home', on); m.classList.toggle('mh-tab-home', on && tab === 'home');
   if (on && tab === 'home') requestAnimationFrame(mhFit);
   m.classList.toggle('mg-home', !VIEW && menuState() !== 'start' && tab === 'home');   // Pause/Spielende: Karte so hoch wie ihr Inhalt
@@ -7668,7 +7668,7 @@ function mhMode(tab) {
   const sp = mhStrip();
   if (!sp.firstChild) {
     sp.innerHTML = MH_ORDER.map(id => id === 'dino' ? `<button class="mh-tile soon" disabled style="background-image:url(${mhImg()}mini-dino.webp)" aria-label="Neuer Tisch, bald verfügbar"><em>Bald</em><b>Neuer Tisch</b></button>`
-      : `<button class="mh-tile" data-pick="${id}" aria-pressed="false" style="background-image:url(${mhImg()}mini-${id}.webp${id === "wildfang" ? "?v=3" : ""})"><b>${esc(TBL_NAME[id])}</b></button>`).join('');
+      : `<button class="mh-tile" data-pick="${id}" aria-pressed="false" style="background-image:url(${mhImg()}mini-${id}.webp${id === "wildfang" ? "?v=4" : ""})"><b>${esc(TBL_NAME[id])}</b></button>`).join('');
     sp.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => { if (PICK !== b.dataset.pick) pickTable(b.dataset.pick); }));
     sp.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && sp.scrollWidth > sp.clientWidth + 2) { sp.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
   }
@@ -7680,14 +7680,14 @@ let mhPreDone = false; const mhPreKeep = [];
 function mhPre(first) {
   if (mhPreDone) return; mhPreDone = true;
   const ids = MH_ORDER.filter(t => t !== 'dino' && t !== first);
-  const next = () => { const id = ids.shift(); if (!id) return; const im = new Image(); mhPreKeep.push(im); im.decoding = 'async'; im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => setTimeout(next, 60)); }; im.onerror = () => setTimeout(next, 200); im.src = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 3 : 2); };
+  const next = () => { const id = ids.shift(); if (!id) return; const im = new Image(); mhPreKeep.push(im); im.decoding = 'async'; im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => setTimeout(next, 60)); }; im.onerror = () => setTimeout(next, 200); im.src = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 4 : 2); };
   setTimeout(next, 1200);
 }
 function mhApply(id) {
   try { mhPre(id); } catch (e) {}
   const sp = mhStrip(), slot = document.querySelector('#paneHome .mh'); if (slot && mhStw.parentNode !== slot) slot.appendChild(mhStw);
   sp.querySelectorAll('[data-pick]').forEach(b => { const on = b.dataset.pick === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); if (on && sp.scrollWidth > sp.clientWidth + 2) { const x = b.offsetLeft - (sp.clientWidth - b.offsetWidth) / 2; if (Math.abs(sp.scrollLeft - x) > 4) sp.scrollTo({ left: x, behavior: 'smooth' }); } }); mhDots();
-  const url = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 3 : 2);
+  const url = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 4 : 2);
   if (url !== mhBgUrl) {
     mhBgUrl = url;
     const L = $('mhBg').querySelectorAll('i'), cur = L[0].classList.contains('on') ? L[0] : L[1], nxt = cur === L[0] ? L[1] : L[0];
@@ -8445,7 +8445,7 @@ function renderHs() {
   const ttl = pane.querySelector('.hs-head .pane-title'); if (!ttl.textContent) ttl.textContent = 'Bestenliste';   // feste Überschrift: Banner bleibt gleich hoch, die Knöpfe zeigen die Ansicht
   pane.querySelectorAll('[data-hsv]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hsv === hsCur));
   pane.querySelectorAll('[data-hst]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hst === hsTbl));
-  const img = `${hsI}tisch-${hsL}-${hsTbl}.webp?v=3`, hd = pane.querySelector('.hs-head');
+  const img = `${hsI}tisch-${hsL}-${hsTbl}.webp?v=4`, hd = pane.querySelector('.hs-head');
   if (pane.dataset.img !== img) { pane.dataset.img = img; const im = new Image(); const set = () => { if (pane.dataset.img === img) hd.style.setProperty('--hsimg', `url(${img})`); }; im.onload = set; im.src = img; if (im.complete) set(); }
   if (pane.dataset.lead !== lead) { pane.dataset.lead = lead; pane.querySelector('.pane-lead').innerHTML = lead; }
   if (pane.dataset.note !== notes[hsCur]) { pane.dataset.note = notes[hsCur]; pane.querySelector('.note').textContent = notes[hsCur]; }

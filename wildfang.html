@@ -4929,7 +4929,7 @@ for(let i=0;i<n;i++)k.toArray(a,3*i)
 g.setAttribute("color",new THREE.BufferAttribute(a,3))
 return g.applyMatrix4(at(x,y,.016))}
 glowMat=new THREE.MeshBasicMaterial({map:rt,vertexColors:!0,transparent:!0,blending:THREE.AdditiveBlending,depthWrite:!1,opacity:.5})
-root.add(Object.assign(new THREE.Mesh(mergeGeometries([...TB.div.map(x=>glow(x,28.4,2.4,"#ffb45a")),...bumpers.filter(b=>!b.lv).map(b=>glow(b.x,b.y,4.2,"#58c8ff")),...wfGLOW.map(q=>glow(...q)),glow(scoop.x,scoop.y-.8,3,"#4dff6a")]),glowMat),{renderOrder:1}))
+root.add(Object.assign(new THREE.Mesh(mergeGeometries([...TB.div.map(x=>glow(x,28.4,2.4,"#ffb45a")),...bumpers.filter(b=>!b.lv).map(b=>glow(b.x,b.y,4.2,"#58c8ff")),...wfGLOW.map(q=>glow(...q)),...TB.full?[]:[glow(scoop.x,scoop.y-.8,3,"#4dff6a")]]),glowMat),{renderOrder:1}))
 buildRoom()
 for(const[m,l]of bag){const o=new THREE.Mesh(mergeGeometries(l),m)
 o.castShadow=m!==M.bulb
@@ -8809,7 +8809,8 @@ g.fillRect(0,0,1024,1024)
 floor=floors.wildfang=new THREE.Mesh(new THREE.PlaneGeometry(96,96),new THREE.MeshBasicMaterial({map:tex(c),color:new THREE.Color(.75,.75,.75)}))
 floor.rotation.x=-PI/2
 floor.position.set(0,-12,-17)
-scene.add(floor)}const wxHu=["HAU RUCK!","PLATSCH!","MAMPF!","ZACK!"]
+scene.add(floor)
+wfWiese()}const wxHu=["HAU RUCK!","PLATSCH!","MAMPF!","ZACK!"]
 function wxAlb(){const A=dyn.xAl,v=G0.wf,g=A.g,k=wfCR.flat().map(n=>v.dex[n]||0).join()+v.bi+(v.caT>0)
 if(A.v!==k){A.v=k
 g.fillStyle="#fff8e6"
@@ -9505,7 +9506,36 @@ wantT.copy(p).addScaledVector(camH,lerp(3.4,-.8,camW))
 wantP.copy(p).addScaledVector(camH,-lerp(5,8.5,camW)).setY(p.y+lerp(3,7,camW))
 wantP.x=clamp(wantP.x,-7.1,7.1)
 wantP.z=clamp(wantP.z,.6-TOP,lerp(4.2,7,camW))
-return 8}function camMove(dt,game){if(floor)floor.scale.setScalar(2.4)
+return 8}let wfWB=null
+async function wfWiese(){try{const im=await createImageBitmap(await(await fetch(wfU("wildfang-wiese.webp"))).blob()),[c,g]=canvas(im.width,im.height)
+g.drawImage(im,0,0)
+im.close()
+const t=tex(c)
+t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping
+const[s,q]=canvas(1024,1024)
+q.translate(512,512)
+q.scale(1,1.75)
+const d=q.createRadialGradient(0,0,0,0,0,92)
+d.addColorStop(0,"rgba(8,26,4,.85)")
+d.addColorStop(.42,"rgba(8,26,4,.72)")
+d.addColorStop(1,"rgba(8,26,4,0)")
+q.fillStyle=d
+q.fillRect(-100,-100,200,200)
+const F=floors.wildfang
+F.material.dispose()
+F.material=new THREE.MeshBasicMaterial({map:tex(s),transparent:!0,depthWrite:!1})
+const O=new THREE.Mesh(F.geometry,new THREE.MeshBasicMaterial({colorWrite:!1}))
+O.position.z=-.05
+F.add(O)
+scene.background=t
+scene.backgroundIntensity=1
+wfWB=t}catch(e){console.warn("Wiese",e)}}
+function wfWZ(){if(!wfWB)return
+const I=wfWB.image.width/wfWB.image.height,A=innerWidth/innerHeight,dx=camP.x-camT.x,dy=camP.y-camT.y,dz=camP.z-camT.z,p=Math.atan2(dy,hypot(dx,dz)),u=clamp((p-.85)/.4,0,1),s=u*u*(3-2*u),k=lerp(1.05,1.62,s),rx=min(1,A/I)/k,ry=min(1,I/A)/k
+wfWB.repeat.set(rx,ry)
+wfWB.offset.set((1-rx)*clamp(.5+.35*Math.atan2(dx,dz)+.012*camT.x,0,1),(1-ry)*lerp(.5,0,s))}
+function camMove(dt,game){if(floor)floor.scale.setScalar(2.4)
+wfWZ()
 const act=!G0.demo&&G0.playing
 let id=WFS.ed?"eigen":WFS.rect?"menu":VIEWS[view].id
 if("kino"===id){const b=1===balls.length&&balls[0],ride=b&&b.rail&&b.rail.L>9&&b.s>1.5&&b.y>4
