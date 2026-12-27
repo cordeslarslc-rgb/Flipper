@@ -4674,7 +4674,7 @@ scene.add(panels)}const key=new THREE.SpotLight("#fff0d6",4700,110,.52,.6,2)
 key.position.set(-9,40,-7)
 key.target.position.set(0,0,-17)
 key.castShadow=!0
-key.shadow.mapSize.set(2048,2048)
+key.shadow.mapSize.set(touch?1536:2048,touch?1536:2048)
 key.shadow.bias=-4e-4
 key.shadow.normalBias=.03
 key.shadow.radius=4
@@ -4939,7 +4939,7 @@ const b=bumpers[i]||scoop
 l.position.copy(W(b.x,b.y,1.6+(b.lv?TB.z2:0)))})
 kLight.position.copy(W(boss.x,boss.y-1.8,1.7))
 dyn.scoopL=bumpers.length<4?3:-1
-sLights.forEach((l,i)=>l.position.copy(W(i?2.6:-3.9,7,1.3)))}const SKIN={wildfang:{brass:["#e8b84a",1,.24],wire:["#d4d8e0",1,.16],steel:["#bcc4cc",1,.24],wood:["#8a5a30",0,.42],dark:["#1c2430",0,.5],rubber:["#ff7a1a",0,.5],ivory:["#fff4e0",0,.36],ramp:["#d8f0f0",0,.25],flip:["#fff6e4",0,.22],fr:["#0f6a6a",0,.35]}}
+sLights.forEach((l,i)=>l.position.copy(W(i?2.6:-3.9,7,1.3)))}const SKIN={wildfang:{brass:["#e8b84a",1,.24],wire:["#d4d8e0",1,.16],steel:["#a4acb4",1,.3],wood:["#8a5a30",0,.42],dark:["#1c2430",0,.5],rubber:["#ff7a1a",0,.5],ivory:["#fff4e0",0,.36],ramp:["#d8f0f0",0,.25],flip:["#fff6e4",0,.22],fr:["#0f6a6a",0,.35]}}
 function loadTable(id){const keep=new Set(Object.values(M))
 root.traverse(o=>{o.geometry?.dispose()
 for(const m of[o.material].flat())if(m&&!keep.has(m)){m.map?.dispose()
@@ -4968,16 +4968,19 @@ $("kh").hidden=$("km").hidden=!0
 $("act").style.display="none"
 fill.color.set("#d8ecff")
 fill.intensity=.8
-key.intensity=3700
+key.intensity=3150
 key.color.set("#fff2dc")
 renderer.toneMapping=THREE.NeutralToneMapping
 renderer.toneMappingExposure=1
 scene.environmentIntensity=.62
 key.target.position.z=-13
 key.target.updateMatrixWorld()
+if(touch){for(const l of[...bLights,kLight,...sLights])l.visible=!1
+renderer.shadowMap.type=THREE.PCFShadowMap}
 frame0()
 TB.define()
 buildTable()
+touch&&(wfMatt(),refl.visible=!1)
 loadHi()
 $("go").textContent="Spielen"
 msg.t=0
@@ -5715,7 +5718,6 @@ if(m.n+m.W.length<5){const U=m.W.map(w=>w.k)
 m.W.push({k:aR(wfZ5.filter(q=>!U.includes(q))),t:0})}m.J=m.W.map(w=>w.k)}
 function wfSpi(b){const v=G0.wf,m=v.m,n=Math.round(3+.5*hypot(b.vx,b.vy))
 v.spA=(v.spA||0)+2*n
-for(let i=0;i<min(n,8);i++)sfx.spin()
 if(3!==m?.i||1!==m.l)if("w"!==v.mb?.k||2!==v.mb.ph){if(2===v.ft?.k&&v.ft.st){const f=v.ft,p=wfP(1e5*n)
 f.n+=p
 say("CHILI-WIRBEL",aM(f.n),1)
@@ -6104,7 +6106,7 @@ const w=G0.wf
 if("lr"===n&&w.ft?.go){w.ft.go=0
 b.pz=1}}}
 const wfX={wfPR:wfPR,wfShot:wfShot,wfMbGo:wfMbGo,wfMbX:wfMbX,wfQGo:wfQGo,wfQE:wfQE,wfLit:wfLit,wfScn:wfScn,wfCa:wfCa,wfFs:wfFs,wfBtS:wfBtS,wfBs:wfBs,wfBtE:wfBtE,wfFe:wfFe,wfBal:wfBal,wfBe:wfBe,wfTr:wfTr,wfJb:wfJb,wfDz:wfDz,wfLa4:wfLa4,wfCp:wfCp,wfGa:wfGa,wfHo:wfHo,wfDo:wfDo,wfMi:wfMi,wfSpi:wfSpi,wfSeD:wfSeD,wfP:wfP,wfB:wfB,wfMbG:wfMbG,wfFr:wfFr,wfBaD:wfBaD,wfLd:wfLd,wfKs:wfKs,ZS:wfZS,Z5:wfZ5,wfMO:wfMO,wfMN:wfMN,wfCR:wfCR}
-TABLES.wildfang={name:"Kuhle Bande",pitch:.9,full:!0,lives:3,save:15,word:"",lanes:"",YA:23.5,TOP:31,auto:35,flipV:25,flipA:600,pw:[34,42],laneX:[],laneY:-9,div:[],ev:WFE,font:'"Lilita One","Barlow Condensed",sans-serif',insF:BODY,ttl:"clamp(36px,12vw,64px)",sen:[[-7,8,.45,0],[-5.6,8,.8,1],[4.55,8,.75,2],[5.95,8,.55,3],[-5.65,18,.6,10],[1.9,28.4,.6,11],[3.18,28.4,.6,12],[4.42,28.3,.6,13]],lane:[[LX,0],[LX,24.1]],guides:[[[-6.42,9.9],[-6.42,7.1],[-3.2,4.52]],[[5.35,9.9],[5.35,7.1],[2.25,4.52]]],slings:[[[-4.7,9.8],[-4.7,7.65],[-3.4,6.6]],[[3.8,9.8],[3.8,7.65],[2.45,6.6]]],walls:wfWA,say:{open:["",""],scoop:""},gs:()=>2===G0.wf?.jb&&G0.wf.jbT>0?.62:1,sub:"Vier schräge Freunde, vier Länder und ein riesiges Einmachglas. Koch den Viechern ihr Leibgericht, gewinn die Wettkämpfe und kapere die Quietscheente der Gänster-Bande.",init(){G0.wf=wfNew()},start(){const v=G0.wf
+TABLES.wildfang={name:"Kuhle Bande",pitch:.9,full:!0,lives:3,save:15,word:"",lanes:"",YA:23.5,TOP:31,auto:35,flipV:25,flipA:600,pw:[34,42],laneX:[],laneY:-9,div:[],ev:WFE,font:'"Lilita One","Barlow Condensed",sans-serif',insF:BODY,ttl:"clamp(36px,12vw,64px)",sen:[[-7,8,.45,0],[-5.6,8,.8,1],[4.55,8,.75,2],[5.95,8,.55,3],[-5.55,17.02,.75,10],[1.9,28.4,.6,11],[3.18,28.4,.6,12],[4.42,28.3,.6,13]],lane:[[LX,0],[LX,24.1]],guides:[[[-6.42,9.9],[-6.42,7.1],[-3.2,4.52]],[[5.35,9.9],[5.35,7.1],[2.25,4.52]]],slings:[[[-4.7,9.8],[-4.7,7.65],[-3.4,6.6]],[[3.8,9.8],[3.8,7.65],[2.45,6.6]]],walls:wfWA,say:{open:["",""],scoop:""},gs:()=>2===G0.wf?.jb&&G0.wf.jbT>0?.62:1,sub:"Vier schräge Freunde, vier Länder und ein riesiges Einmachglas. Koch den Viechern ihr Leibgericht, gewinn die Wettkämpfe und kapere die Quietscheente der Gänster-Bande.",init(){G0.wf=wfNew()},start(){const v=G0.wf
 if(v){Object.assign(v,{ho:[],wh:[],sel:null,mb:null,m:null,ft:null,co:{t:0,l:"",n:0},first:1,lch:0,jar:null,pf:0,ks:0,jbT:0,be:[0,0,0],bx:1,la:[0,0,0,0],fe:v.ba||v.gL?[1,1,1,1]:[0,0,0,0],jo:0,cpS:0})
 if(v.bt){v.bt.ar?v.ar=1:v.bl=1
 v.bt=null}v.fa=null
@@ -8678,7 +8680,8 @@ const ni=k=>PM({color:k,emissive:k,emissiveIntensity:.3,roughness:.3})
 dyn.xSl_=[]
 for(const s of[-1,1]){put(S.dk,new THREE.BoxGeometry(.72,3.4,D),at(7.9*s,Y,.1))
 put(S.or,new THREE.BoxGeometry(.1,.1,D),at(7.58*s,Y,1.83))
-put(S.chr2,new THREE.CylinderGeometry(.3,.3,D,18).rotateX(PI/2).scale(1,.35,1),at(7.92*s,Y,1.84))
+S.lei2||=PM({color:"#7c858f",metalness:.9,roughness:.4})
+put(S.lei2,new THREE.CylinderGeometry(.3,.3,D,18).rotateX(PI/2).scale(1,.35,1),at(7.92*s,Y,1.84))
 const m=mesh(new THREE.PlaneGeometry(D,4.4),side,8.32*s,-2.2,-Y)
 m.rotation.y=s*PI/2
 put(S.or,new THREE.CylinderGeometry(.36,.36,.3,28).rotateZ(PI/2),at(8.4*s,5,.35))
@@ -8691,7 +8694,8 @@ k.i=i
 dyn.xSl_.push(k)}const w=[]
 for(let i=0;i<=60;i++)w.push(V3(7.5*s,1.66-.1*abs(sin(i*PI/4)),-(2+.5*i)))
 put(S.blk,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(w),160,.014,5))}put(S.dk,new THREE.BoxGeometry(16.6,3.2,.75),at(0,-1.3,-.05))
-put(S.chr2,new THREE.CapsuleGeometry(.5,15.6,8,24).rotateZ(PI/2).scale(1,.5,1),at(0,-1.4,1.7))
+S.lei=PM({color:"#4a525c",metalness:.8,roughness:.55})
+put(S.lei,new THREE.CapsuleGeometry(.5,15.6,8,24).rotateZ(PI/2).scale(1,.5,1),at(0,-1.4,1.7))
 {const[c,g]=wxScn(1400,510,8,{z:.55,s:[.5,.2]})
 kSt(g,wxIm("bro"),160,300,360,o)
 kSt(g,wxIm("pla"),360,360,280,o)
@@ -9288,7 +9292,9 @@ G.s.scale.setScalar(.95+(n&&!v.fa?.09*sin(8*t):0))
 G.gm.emissiveIntensity=n?.7+.4*sin(7*t):.25+.8*h
 G.rotation.z=.05*sin(1.3*t)+.2*h*sin(30*t)
 G.scale.setScalar(1+(v.scT>0?.15*abs(sin(9*t)):0))}{const G=dyn.xSc
-G.q=(G.q||0)+((v.spA||0)-(G.q||0))*e(2.2)
+const q0=G.q||0
+G.q=q0+((v.spA||0)-q0)*e(2.2)
+G0.demo||Math.floor(G.q)!==Math.floor(q0)&&sfx.spin()
 G.rotation.x=-G.q%2*PI+((v.spA||0)-G.q<.05?.1*sin(2*t):0)}dyn.xDs.forEach((o,i)=>{const k=[v.bl||v.ar,v.tk.every(x=>x)&&!v.ar,v.my||v.fr,v.xb][i]
 o.emissiveIntensity=k?.85+.7*sin(t*(3===i?11:7)+i):.1+(v.doT>0?.6:0)})
 {const F=dyn.xSn,k=balls.some(b=>b.rail===wfR.rr&&b.y<15)?1:0
@@ -9510,6 +9516,165 @@ m.onBeforeShadow=()=>G.setDrawRange(0,Infinity)
 m.onAfterShadow=m.onBeforeRender=()=>G.setDrawRange(0,0)
 scene.add(m)
 wfSP={mesh:m,E:E,I:G.index}}
+// Farbe, Rauheit, Metall, Lack und Eigenleuchten stehen je Ecke im Netz. Bewegt oder ändert sich ein Teil, fällt es heraus und wird wieder einzeln gezeichnet.
+let wfNz=[],wfBV=null
+const wfBKey=m=>m.color.getHex()+"|"+m.emissive.getHex()+"|"+m.emissiveIntensity+"|"+m.roughness+"|"+m.metalness+"|"+m.opacity+"|"+m.visible+"|"+(m.clearcoat||0)+"|"+m.transparent
+function wfBOk(o){const m=o.material,g=o.geometry
+if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||Array.isArray(m)||!m.isMeshStandardMaterial||o.renderOrder||ballMesh.includes(o)||o===refl||g.groups.length>1)return!1
+if(m.map||m.emissiveMap||m.normalMap||m.bumpMap||m.roughnessMap||m.metalnessMap||m.alphaMap||m.aoMap||m.lightMap||m.envMap||m.transparent||m.alphaTest||m.side||m.flatShading||m.wireframe||m.vertexColors||m.transmission||m.sheen||m.iridescence||m.polygonOffset||!m.visible||!m.depthTest||!m.depthWrite)return!1
+if(Object.prototype.hasOwnProperty.call(m,"onBeforeCompile")||Object.prototype.hasOwnProperty.call(o,"onBeforeRender")||!g.attributes.normal||!g.attributes.position||g.morphAttributes.position||Object.keys(g.morphAttributes).length)return!1
+return 1===o.layers.mask||4===o.layers.mask}
+function wfBMerk(){wfBV=new Map
+scene.traverseVisible(o=>{wfBOk(o)&&wfBV.set(o,[o.matrixWorld.elements.slice(),wfBKey(o.material),o.material,o.matrix.elements.slice()])})}
+function wfBGleich(o,a,lo){const M=lo?o.matrix.elements:o.matrixWorld.elements,A=a[lo?3:0]
+if(o.material!==a[2]||wfBKey(o.material)!==a[1])return!1
+for(let j=0;j<16;j++)if(Math.abs(M[j]-A[j])>1e-4)return!1
+return!0}
+// Teile L zu einem Netz verbinden; mit Elternteil pa bleibt es in dessen Bewegung
+function wfBNetz(L,pa,lm,rs){const V=new THREE.Vector3,N=scene.normalMatrix.clone()
+let nv=0,ni=0,cs=!1
+for(const o of L){const g=o.geometry
+nv+=g.attributes.position.count
+ni+=g.index?g.index.count:g.attributes.position.count
+o.castShadow&&(cs=!0)}
+const P=new Float32Array(3*nv),Q=new Float32Array(3*nv),C=new Float32Array(3*nv),B=new Float32Array(4*nv),E=new Float32Array(3*nv),I=new Uint32Array(ni),W_=[]
+let v0=0,i0=0
+for(const o of L){const g=o.geometry,m=o.material,p=g.attributes.position,q=g.attributes.normal,n=g.index?g.index.count:p.count,X=pa?o.matrix:o.matrixWorld,neg=X.determinant()<0
+N.getNormalMatrix(X)
+const em=m.emissiveIntensity
+for(let i=0;i<p.count;i++){const k=v0+i
+V.fromBufferAttribute(p,i).applyMatrix4(X).toArray(P,3*k)
+V.fromBufferAttribute(q,i).applyMatrix3(N).normalize().toArray(Q,3*k)
+C[3*k]=m.color.r
+C[3*k+1]=m.color.g
+C[3*k+2]=m.color.b
+B[4*k]=m.roughness
+B[4*k+1]=m.metalness
+B[4*k+2]=m.clearcoat||0
+B[4*k+3]=m.clearcoatRoughness||0
+E[3*k]=m.emissive.r*em
+E[3*k+1]=m.emissive.g*em
+E[3*k+2]=m.emissive.b*em}
+for(let i=0;i<n;i++){const j=neg?i-i%3+(2-i%3):i
+I[i0+i]=v0+(g.index?g.index.getX(j):j)}
+const e={o:o,g:g,a:[o.matrixWorld.elements.slice(),wfBKey(m),m,o.matrix.elements.slice()],i:i0,n:n,p:[]}
+if(pa)e.p.push(o)
+else for(let x=o;x;x=x.parent)e.p.push(x)
+W_.push(e)
+v0+=p.count
+i0+=n
+o.layers.mask=0
+g.dispose()}
+const G=new THREE.BufferGeometry
+G.setAttribute("position",new THREE.BufferAttribute(P,3))
+G.setAttribute("normal",new THREE.BufferAttribute(Q,3))
+G.setAttribute("color",new THREE.BufferAttribute(C,3))
+G.setAttribute("wfB",new THREE.BufferAttribute(B,4))
+G.setAttribute("wfE",new THREE.BufferAttribute(E,3))
+G.setIndex(new THREE.BufferAttribute(I,1))
+const M=new THREE.Mesh(G,wfBMat())
+M.layers.mask=lm
+M.receiveShadow=rs
+M.castShadow=!!pa&&cs
+M.frustumCulled=!!pa
+M.matrixAutoUpdate=!1
+;(pa||scene).add(M)
+M.matrixWorldNeedsUpdate=!0
+wfNz.push({E:W_,I:G.index,lm:lm,mesh:M,pa:pa})}
+let wfBMt=null
+function wfBMat(){if(wfBMt)return wfBMt
+const m=wfBMt=touch?new THREE.MeshStandardMaterial({vertexColors:!0}):PM({color:"#fff",vertexColors:!0,clearcoat:1,clearcoatRoughness:0})
+m.onBeforeCompile=h=>{h.vertexShader="attribute vec4 wfB;attribute vec3 wfE;varying vec4 vWfB;varying vec3 vWfE;\n"+h.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nvWfB=wfB;vWfE=wfE;")
+h.fragmentShader="varying vec4 vWfB;varying vec3 vWfE;\n"+h.fragmentShader.replace("#include <roughnessmap_fragment>","float roughnessFactor=vWfB.x;").replace("#include <metalnessmap_fragment>","float metalnessFactor=vWfB.y;").replace("vec3 totalEmissiveRadiance = emissive;","vec3 totalEmissiveRadiance = vWfE;").replace("#include <lights_physical_fragment>","#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\nmaterial.clearcoat=saturate(vWfB.z);material.clearcoatRoughness=min(max(vWfB.w,.0525)+geometryRoughness,1.);\n#endif")}
+return m}
+function wfBGrup(l,pa){const T=new Map
+for(const o of l){const k=(pa?o.parent.id:0)+"|"+o.layers.mask+"|"+o.receiveShadow
+T.has(k)||T.set(k,[])
+T.get(k).push(o)}
+for(const L of T.values())L.length>1&&wfBNetz(L,pa?L[0].parent:null,L[0].layers.mask,L[0].receiveShadow)}
+function wfBund(k){if(!wfBV)return
+const A=[],B=[]
+scene.traverseVisible(o=>{const a=wfBV.get(o)
+a&&wfBOk(o)&&(wfBGleich(o,a)?A.push(o):wfBGleich(o,a,1)&&B.push(o))})
+if(1===k)return wfBGrup(A,!1)
+wfBV=null
+wfBGrup(B,!0)}
+const wfBQ=[]
+function wfBPruef(){for(const Q of wfNz){for(let i=Q.E.length;i--;){const e=Q.E[i],o=e.o
+let ok=e.g===o.geometry&&o.receiveShadow===Q.mesh.receiveShadow&&0===o.layers.mask&&(!Q.pa||o.parent===Q.pa)&&wfBGleich(o,e.a,Q.pa)
+for(let j=0;ok&&j<e.p.length;j++)e.p[j].visible||(ok=!1)
+if(ok&&(Q.pa||e.p[e.p.length-1]===scene))continue
+Q.I.array.fill(0,e.i,e.i+e.n)
+Q.I.addUpdateRange(e.i,e.n)
+Q.I.needsUpdate=!0
+o.layers.mask=Q.lm
+Q.pa||wfBQ.push([o,[0,wfBKey(o.material),o.material,o.matrix.elements.slice()]])
+Q.E.splice(i,1)}}
+// Herausgefallene Teile, die nur mit ihrem Elternteil wandern, nach einer Weile wieder bündeln
+if(wfBQ.length&&frame%480===0){const L=wfBQ.filter(([o,a])=>wfBOk(o)&&o.parent&&o.parent!==scene&&o.parent!==root&&wfBGleich(o,a,1)).map(q=>q[0])
+wfBQ.length=0
+wfBGrup(L,!0)}}
+// ---------- Leuchtfelder: alle Bilder in eine Textur, alle Felder in ein Netz ----------
+let wfIn=[]
+function wfIBund(){const D=new Map(inserts.filter(i=>i.rgb).map(i=>[i.m,i])),T=new Map
+scene.traverseVisible(o=>{if(!o.isMesh||!D.has(o.material)||!o.layers.mask)return
+const k=o.layers.mask
+T.has(k)||T.set(k,[])
+T.get(k).push(o)})
+for(const[lm,L]of T){if(L.length<4)continue
+const S=2048,O=L.map(o=>[o,o.material.map.image]).sort((a,b)=>b[1].height-a[1].height)
+let k=1,H,Y
+for(;;k*=.9){let x=0,y=0,h=0
+Y=new Map
+for(const[o,c]of O){const w_=Math.ceil(c.width*k)+8,h_=Math.ceil(c.height*k)+8
+if(x+w_>S){x=0
+y+=h
+h=0}Y.set(o,[x+4,y+4,w_-8,h_-8])
+x+=w_
+h=max(h,h_)}H=y+h
+if(H<=S)break}
+const hh=H<=1024?1024:2048,[c,g]=canvas(S,hh)
+for(const[o,im]of O)g.drawImage(im,...Y.get(o))
+const t=tex(c)
+t.anisotropy=touch?2:4
+const P=[],N=[],U=[],I=[],E=[],n4=4*L.length,V=new THREE.Vector3,nm=scene.normalMatrix.clone()
+L.forEach((o,q)=>{const G=o.geometry,p=G.attributes.position,u=G.attributes.uv,R_=Y.get(o)
+nm.getNormalMatrix(o.matrixWorld)
+for(let i=0;i<4;i++){V.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld)
+P.push(V.x,V.y,V.z)
+V.fromBufferAttribute(G.attributes.normal,i).applyMatrix3(nm).normalize()
+N.push(V.x,V.y,V.z)
+U.push((R_[0]+u.getX(i)*R_[2])/S,1-(R_[1]+(1-u.getY(i))*R_[3])/hh)}
+for(let i=0;i<6;i++)I.push(4*q+G.index.getX(i))
+E.push({o:o,m:o.material})
+o.layers.mask=0
+o.material.map.dispose()
+G.dispose()})
+const G=new THREE.BufferGeometry,A=(k,a,n)=>{const b=new THREE.BufferAttribute(a instanceof Float32Array?a:new Float32Array(a),n)
+G.setAttribute(k,b)
+return b}
+A("position",P,3)
+A("normal",N,3)
+A("uv",U,2)
+const C=A("color",new Float32Array(3*n4),3),F=A("wfE",new Float32Array(3*n4),3)
+G.setIndex(I)
+const m=new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:"#fff",vertexColors:!0,transparent:!0,depthWrite:!1,roughness:.2,polygonOffset:!0,polygonOffsetFactor:-1})
+m.onBeforeCompile=h=>{h.vertexShader="attribute vec3 wfE;varying vec3 vWfE;\n"+h.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nvWfE=wfE;")
+h.fragmentShader="varying vec3 vWfE;\n"+h.fragmentShader.replace("vec3 totalEmissiveRadiance = emissive;","vec3 totalEmissiveRadiance = vWfE;")}
+const M=new THREE.Mesh(G,m)
+M.layers.mask=lm
+M.receiveShadow=!0
+M.frustumCulled=!1
+scene.add(M)
+wfIn.push({E:E,C:C,F:F})}wfIAkt()}
+function wfIAkt(){for(const Q of wfIn){let k=0
+Q.E.forEach((e,q)=>{const m=e.m,c=m.color,s=m.emissive,i=m.emissiveIntensity,v=e.o.visible?1:0,h=[c.r*v,c.g*v,c.b*v,s.r*i*v,s.g*i*v,s.b*i*v]
+if(e.h&&h.every((x,j)=>Math.abs(x-e.h[j])<.002))return
+e.h=h
+k=1
+for(let j=0;j<4;j++){Q.C.setXYZ(4*q+j,h[0],h[1],h[2])
+Q.F.setXYZ(4*q+j,h[3],h[4],h[5])}})
+k&&(Q.C.needsUpdate=Q.F.needsUpdate=!0)}}
 function wfSPruef(){const Q=wfSP
 if(!Q)return
 let k=0
@@ -9519,6 +9684,7 @@ for(let j=0;ok&&j<16;j++)Math.abs(M[j]-e.m[j])>1e-4&&(ok=!1)
 for(let j=0;ok&&j<e.p.length;j++)e.p[j].visible||(ok=!1)
 if(ok&&e.p[e.p.length-1]===scene)continue
 Q.I.array.fill(0,e.i,e.i+e.n)
+Q.I.addUpdateRange(e.i,e.n)
 e.o.castShadow=!0
 Q.E.splice(i,1)
 k=1}k&&(Q.I.needsUpdate=!0)}
@@ -9551,6 +9717,33 @@ const WFPL=[[2.6e6,4,1],[2.6e6,4,2],[1.9e6,4,2],[1.35e6,2,2],[1e6,2,2],[.7e6,0,3
 if(HOST)try{const v=+localStorage.getItem("kb-wfstufe")
 v>0&&v<7&&(WFP.lv=max(WFP.base,v-1))}catch(e){}
 quality=WFP.lv<4?2:WFP.lv<5?1:0
+// Handy: Lack weglassen (rechnet jedes Licht doppelt), dafür etwas glatter
+function wfMatt(){const D=new Set
+scene.traverse(o=>{o.isMesh&&(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(!m.isMeshPhysicalMaterial||D.has(m)||!m.clearcoat)return
+D.add(m)
+m.roughness*=1-.25*m.clearcoat
+m.clearcoat=0
+m.needsUpdate=!0})})}
+let wfFl=null
+function wfFleck(){if(!touch)return
+if(!wfFl){const[c,g]=canvas(64,64),q=g.createRadialGradient(32,32,2,32,32,31)
+q.addColorStop(0,"rgba(0,0,0,.62)")
+q.addColorStop(.45,"rgba(0,0,0,.4)")
+q.addColorStop(1,"rgba(0,0,0,0)")
+g.fillStyle=q
+g.fillRect(0,0,64,64)
+const t=tex(c),M_=new THREE.MeshBasicMaterial({map:t,transparent:!0,depthWrite:!1,polygonOffset:!0,polygonOffsetFactor:-2}),G=new THREE.PlaneGeometry(1,1).rotateX(-PI/2)
+wfFl=ballMesh.map(b=>{b.castShadow=!1
+const m=new THREE.Mesh(G,M_)
+m.renderOrder=2
+scene.add(m)
+return m})}
+wfFl.forEach((m,i)=>{const b=balls[i]
+m.visible=!!b&&ballMesh[i].visible
+if(!m.visible)return
+const s=2.9*R*(1+.25*b.z)
+m.scale.set(s,1,s)
+m.position.copy(W(b.x+.1+.12*b.z,b.y-.06,b.z+.035))})}
 const wfStufe=n=>{WFP.lv=n
 quality=n<4?2:n<5?1:0
 WFP.wait=.7
@@ -9560,16 +9753,23 @@ if(WFP.auto&&HOST)try{localStorage.setItem("kb-wfstufe",n)}catch(e){}}
 function wfTempo(raw){const P=WFP
 if(raw>.25||WFS.hold||WFS.ed)return
 if(P.lock>0){P.lock-=raw
-return}if(P.wait>0){P.wait-=raw
+P.lt=(P.lt||0)+raw
+P.ln=(P.ln||0)+1
+if(P.lt>=2){const f=P.ln/P.lt
+P.fps=f
+P.lt=P.ln=0
+P.lock<9e8&&f<.8*(P.lf||60)&&f<50&&(P.lock=0,P.hist.length=0)}return}if(P.wait>0){P.wait-=raw
 return}P.t+=raw
 P.n++
 if(P.t<1.5)return
 const f=P.n/P.t,h=P.hist
 P.t=P.n=0
 P.fps=f
-if(h.length>1&&f<1.06*h[h.length-2][1]){const b=h[h.length-2][0]
+if(h.length>1&&f<1.06*h[h.length-2][1]&&(f>=45||abs(f-30)<1.6&&abs(h[h.length-2][1]-30)<1.6)){const b=h[h.length-2][0]
 h.length=0
 P.lock=90
+P.lf=f
+P.lt=P.ln=0
 return wfStufe(b)}if(f<54&&P.lv<P.max){h.push([P.lv,f])
 wfStufe(P.lv+1)}else f>=54&&(h.length=0)}
 const VIEWS=[{id:"mit",n:"Mitlaufend",d:"folgt der Kugel"},{id:"ganz",n:"Ganzer Tisch",d:"mit Kopfteil",p:[.83,1.02],f:[28,34]},{id:"spieler",n:"Spielersicht",d:"wie am echten Tisch",p:[.55,.74],f:[44,50],h:3},{id:"oben",n:"Von oben",d:"wie ein Plan",p:[1.32,1.32],f:[28,34],h:.5},{id:"flipper",n:"Flipper nah",d:"unterer Bereich groß"},{id:"kugel",n:"Kugel nah",d:"dicht an der Kugel"},{id:"fahrt",n:"Mitfahrt",d:"hinter der Kugel her"},{id:"links",n:"Schräg links",d:"von der Seite",p:[.68,.86],f:[30,40],az:[-.62,-.36],h:4},{id:"rechts",n:"Schräg rechts",d:"von der Seite",p:[.68,.86],f:[30,40],az:[.62,.36],h:4},{id:"kino",n:"Kino",d:"wechselt von selbst"}]
@@ -9751,7 +9951,7 @@ composer.setSize(W2,H2)
 composer.addPass(new RenderPass(scene,cam))
 bloom=new UnrealBloomPass(new THREE.Vector2(W2/2,H2/2),.32,.55,1)
 composer.addPass(bloom)
-composer.addPass(new OutputPass)}refl&&(refl.visible=quality>0)
+composer.addPass(new OutputPass)}refl&&(refl.visible=quality>0&&!touch)
 fit()}let shown=""
 function render(dt,real=dt){const t=G0.t,e=r=>exp(-r*dt)
 balls.slice(0,6).forEach((b,i)=>{ballMesh[i].visible=!0
@@ -9826,10 +10026,16 @@ renderer.shadowMap.autoUpdate=s
 refl.visible=r
 ballMesh.forEach((m,i)=>m.visible=vis[i])}wfTafel()
 bloom.strength=TB.bloom||.32
-3===frame&&wfKlein()
+3===frame&&(wfKlein(),wfBMerk())
+40===frame&&wfBund(1)
+44===frame&&wfBund(2)
+48===frame&&wfIBund()
 wfSPruef()
+wfNz.length&&wfBPruef()
+wfIAkt()
 renderer.shadowMap.autoUpdate=!1
-;(frame<4||frame%WFPL[WFP.lv][2]===0)&&(renderer.shadowMap.needsUpdate=!0)
+wfFleck()
+;(frame<4||42===frame||(touch?frame%24===0:frame%WFPL[WFP.lv][2]===0))&&(renderer.shadowMap.needsUpdate=!0)
 composer.render()}function ui(){$("bsnd").textContent=["Ton aus","Ton mittel","Ton laut"][snd]
 $("bpause").textContent=G0.paused?"Weiter":"Pause"
 $("bpause").hidden=G0.demo||!G0.playing
