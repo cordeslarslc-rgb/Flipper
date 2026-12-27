@@ -9486,6 +9486,9 @@ wantP.set(x+sin(az)*cos(el)*D,y+sin(el)*D,z+cos(az)*cos(el)*D)}
 {const c=!WFS.rect&&!WFS.ed&&TB.cam?.(dt,put,low,a,hi)
 if(c)return c}if(FIT[id]){const q=FIT[id]
 wantF=q.f
+if("menu"===id&&WFS.rect){const u=WFLA.z,D=clamp(9.6/(Math.tan(q.f*PI/360)*a),.54*q.D,.78*q.D),z=-clamp(low.y+1.5,8.5,18.5)
+put(lerp(q.x,.16*low.x,u),0,lerp(q.z,z,u),lerp(q.D,D,u),lerp(q.el,.8,u))
+return u<1?14:2.2}
 put(q.x,0,q.z,q.D,q.el,q.az)
 return 5}if("eigen"===id){const o=WFS.own||WF0,q=FIT.ganz
 wantF=q.f
@@ -9543,8 +9546,37 @@ wfWB=t}catch(e){console.warn("Wiese",e)}}
 function wfWZ(){if(!wfWB)return
 const I=wfWB.image.width/wfWB.image.height,A=innerWidth/innerHeight,dx=camP.x-camT.x,dy=camP.y-camT.y,dz=camP.z-camT.z,p=Math.atan2(dy,hypot(dx,dz)),u=clamp((p-.85)/.4,0,1),s=u*u*(3-2*u),k=lerp(1.05,1.62,s),rx=min(1,A/I)/k,ry=min(1,I/A)/k
 wfWB.repeat.set(rx,ry)
-wfWB.offset.set((1-rx)*clamp(.5+.35*Math.atan2(dx,dz)+.012*camT.x,0,1),(1-ry)*lerp(.5,0,s))}
+wfWB.offset.set((1-rx)*(WFS.rect?.5:clamp(.5+.35*Math.atan2(dx,dz)+.012*camT.x,0,1)),(1-ry)*lerp(.5,0,s))}
+const WFLA={t:9,drop:0,z:1,hit:1,fl:0}
+function wfEin(dt){const E=WFLA
+if(!WFS.rect||WFS.ed){E.drop=0
+E.t=9
+E.z=1
+floor&&(floor.material.opacity=1)
+return}WFS.warm=(WFS.warm||0)+1
+if(E.t>=9)return
+if(WFS.hold){E.drop=0
+return}const t=E.t+=min(dt,.04),j=(a,b,h)=>{const u=(t-a)/(b-a)
+return u>0&&u<1?4*h*u*(1-u):0}
+E.drop=t<.55?1.5*(1-(t/.55)**2):j(.55,.85,.055)+j(.85,1.03,.014)
+floor.material.opacity=clamp(1-2.4*E.drop,0,1)
+if(!E.hit&&t>=.55){E.hit=1
+fx.flash=1
+fx.shake=max(fx.shake,.45)
+for(let i=0;i<90;i++){const a=6.283*i/90,r=1+.35*random()
+gFire(9.5*r*sin(a),-11.4,-16+19*r*cos(a),(5+6*random())*sin(a),4+7*random(),(5+6*random())*cos(a),["#d8ff6a","#7dff8a","#ffe99a","#ffffff"][i&3],.7+.6*random())}}
+const f=t<1?0:t<1.25?1:t<1.5?2:3
+if(f>E.fl){E.fl=f
+fx.flash=max(fx.flash,.8)
+fx.bump=fx.bump.map(()=>1)
+fx.sling=fx.sling.map(()=>1)}
+const u=clamp((t-1.35)/1.7,0,1)
+E.z=u*u*(3-2*u)
+if(t>3.2){E.t=9
+E.z=1
+E.drop=0}}
 function camMove(dt,game){if(floor)floor.scale.setScalar(2.4)
+wfEin(dt)
 wfWZ()
 const act=!G0.demo&&G0.playing
 let id=WFS.ed?"eigen":WFS.rect?"menu":VIEWS[view].id
@@ -10013,6 +10045,11 @@ edit(v,o){v&&!WFS.ed&&(cut=1)
 WFS.ed=!!v
 if(o)WFS.own=o},
 skin(o){wfSkin(o)},
+enter(){WFS.hold=!1
+if(calm){WFLA.t=9
+WFLA.z=1
+return}Object.assign(WFLA,{t:0,drop:1.5,z:0,hit:0,fl:0})
+cut=1},
 ppu(){return 2*FIT.ganz.D*Math.tan(FIT.ganz.f*PI/360)/innerHeight},
 gfx(q){const w=WFS.gfx
 WFS.gfx=q
@@ -10042,7 +10079,7 @@ g.drawImage(im,x,y,w,h,X,Y,w,h)
 wfPre[n]=c}im.close()}catch(e){console.warn("Bilder",e)}}
 const wfU=n=>n+(location.search||"?")+"&b=2"
 const WFB={"zwe":[0,0,339,542,416,588,38,27],"ggz":[343,0,359,503,416,564,33,30],"ver":[706,0,345,481,392,514,25,21],"kuh":[1055,0,355,458,490,514,60,21],"pla":[1414,0,391,421,465,490,31,37],"bro":[1809,0,327,413,490,490,92,29],"ent":[2140,0,355,409,490,490,76,36],"r0":[2499,0,348,402,392,441,25,20],"r1":[2851,0,266,400,392,441,65,16],"kub":[3121,0,331,388,490,441,81,22],"r3":[3456,0,260,383,392,441,68,33],"gan":[0,546,315,373,416,441,52,36],"r2":[319,546,332,365,392,441,30,38],"w3":[655,546,288,364,416,416,60,24],"chi":[947,546,506,363,612,441,63,38],"w8":[1457,546,293,362,416,416,57,25],"sof":[1754,546,417,358,539,392,61,19],"w2":[2175,546,268,358,416,416,71,26],"w5":[2447,546,326,356,416,416,40,27],"w7":[2777,546,291,356,416,416,61,31],"w6":[3072,546,316,354,416,416,45,27],"w4":[3392,546,313,350,416,416,47,31],"w1":[0,923,320,348,416,416,49,32],"TINTENKLEX":[324,923,239,287,298,298,33,8],"LINDWURST":[567,923,253,281,332,332,45,27],"DÜNENDUSE":[824,923,222,281,298,298,38,15],"FROSCHKÖNIX":[1050,923,223,274,298,298,36,20],"UHUHU":[1277,923,197,271,298,298,53,15],"GEIERABEND":[1478,923,165,268,298,298,69,15],"AHORNISSE":[1647,923,254,264,298,298,29,5],"GERÖLLMOPS":[1905,923,207,264,298,298,43,19],"LAWINCHEN":[2116,923,247,262,298,298,31,17],"KAMELLE":[2367,923,170,260,298,298,62,15],"PILZTEUFEL":[2541,923,228,258,298,298,32,23],"QUALLMUT":[2773,923,232,257,298,298,33,24],"HECHTSUPPE":[3009,923,233,250,298,298,36,29],"KAKTIGER":[3246,923,263,242,298,298,24,29],"FARNKUCHEN":[3513,923,252,241,298,298,24,34],"MURMELSTIER":[0,1275,258,235,298,298,22,36],"ADLERAUGE":[262,1275,260,218,298,298,26,41],"SKORPIONIER":[526,1275,255,211,298,298,19,47],"STEINBOCKWURST":[785,1275,257,210,298,298,24,45],"KRABBARETT":[1046,1275,274,192,298,298,19,54],"MISTKÄFERLE":[1324,1275,264,171,298,298,15,63]}
-function wfSchieb(){const w=innerWidth,h=innerHeight,q=WFS.rect,v=cam.view?.enabled?cam.view:null
+function wfSchieb(){const w=innerWidth,h=innerHeight,p=WFS.rect,q=p&&(WFLA.drop?[p[0],Math.round(p[1]-WFLA.drop*h),p[2],p[3]]:p),v=cam.view?.enabled?cam.view:null
 if(!q){v&&cam.clearViewOffset()
 return}if(!v||v.fullWidth!==q[2]||v.fullHeight!==q[3]||v.offsetX!==-q[0]||v.offsetY!==-q[1]||v.width!==w||v.height!==h)cam.setViewOffset(q[2],q[3],-q[0],-q[1],w,h)}function wfTitel(){const o=$("ttl"),[c,g]=canvas(1400,380)
 wxLogo(g,700,200,270,1340)
