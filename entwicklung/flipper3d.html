@@ -13331,7 +13331,7 @@ function wfPlay() {
 }
 function wfGo() {
   const B = BATTLE && BATTLE.running;
-  WF.wait = false; WF.mode = 'play'; WF.paused = null; WF.w.S.show = 1;
+  WF.wait = false; WF.mode = 'play'; WF.paused = null; WF.w.S.show = 1; WF.w.S.hold = false;
   wfVol(true);
   WF.w.play({ lives: S.balls, nosave: TURN_RUN && TURN_RUN.g === 'hard' ? 1 : 0, noextra: TURN_RUN || B ? 1 : 0 });
   if (TURN_RUN && TURN_RUN.g === 'blitz') TURN_RUN.t0 = S.time;
@@ -13357,7 +13357,7 @@ function wfStep(dt) {   // ersetzt die eigene Kugel-Rechnung, solange der neue T
 }
 let wfV = '';
 function wfVol(force) { if (!WF.ok) return; const k = soundMode + '|' + musicLevel; if (k === wfV && !force) return; wfV = k; WF.w.vol(soundMode > 0, musicLevel === 0 ? 0 : musicLevel === 1 ? .5 : 1); }
-function wfWant() { const m = $('menu'); return !VIEW && !WF.dead && !m.hidden && S.over !== false && PICK === 'wildfang' && !S.go && !S.entry && m.classList.contains('m-home') && m.classList.contains('mh-tab-home') && menuState() !== 'pause' && $('acct').hidden && !wfLite(); }
+function wfWant() { const m = $('menu'); return !VIEW && !WF.dead && !m.hidden && S.over !== false && PICK === 'wildfang' && !S.go && !S.entry && m.classList.contains('m-home') && m.classList.contains('mh-tab-home') && menuState() !== 'pause' && $('acct').hidden; }
 function wfRect() {   // wo der Tisch im Menü sitzt
   const r = $('mhBg').getBoundingClientRect(), W = innerWidth, H = innerHeight, st = document.querySelector('.mh-stw'), nm = document.querySelector('.mh-name');
   if (H > W) { const sb = document.querySelector('.mh-start'), b = sb && sb.getBoundingClientRect().height ? sb.getBoundingClientRect().top - 6 : nm ? nm.getBoundingClientRect().bottom : H * .32, ld = document.querySelector('.mh-loot, #lootDock'), t = Math.min(64, ld ? ld.getBoundingClientRect().bottom + 4 : 50); return [Math.round(W * .36), Math.round(t), Math.round(W * .62), Math.round(Math.max(150, b - t))]; }
@@ -13445,19 +13445,26 @@ let wfCw = null, wfGoEl = null, wfBauEl = null, wfAway = 0;
 function wfTick() {
   if (window.__WFlos && window.__flipperReady) { const q = window.__WFlos; window.__WFlos = null; setTimeout(q, 60); }
   camSync(); const want = wfWant(); { const w = camWF(); if (w !== wfCw) { wfCw = w; camUI(); } } camBox();
-  if (want || WF.x) { if (!WF.f && !WF.dead && (WF.x || window.__flipperReady)) wfLoad(); }
-  const pre = want && !WF.wait && !WF.on; if (PICK !== 'wildfang' || WF.mode === 'play') WF.on = false;
+  const ced = !!CE && camWF(); if (ced || WF.x) { if (!WF.f && !WF.dead && (WF.x || window.__flipperReady)) wfLoad(); }
+  const pre = ced && S.over && !WF.wait && !WF.ok; if (PICK !== 'wildfang' || WF.mode === 'play') WF.on = false;
   if (pre || document.body.classList.contains('wfpre')) { const w = wfWies(); if (pre) { const q = wfRect(), e = w.firstChild; w.style.setProperty('--wx', q[0] + q[2] / 2 + 'px'); w.style.setProperty('--wy', q[1] + q[3] * .52 + 'px'); e.style.cssText = `left:${q[0] + q[2] / 2}px;top:${q[1] + q[3] * .74}px;width:${Math.min(q[2] * .8, q[3] * .75)}px;height:${q[3] * .3}px`; } document.body.classList.toggle('wfpre', pre); }
   if (WF.ok) {
     wfVol(); wfLook();
     if (WF.wait && !S.over) wfGo();
-    const ced = !!CE && camWF(), live = (want || (ced && S.over)) && !WF.wait;
+    const live = ced && S.over && !WF.wait;
+    // einmal unsichtbar zeichnen, solange der Ladebildschirm steht: dann ruckelt der Spielstart nicht
+    if (!live && !WF.wait && S.over && !WF.warm && WF.mode !== 'play') {
+      if (WF.mode !== 'demo') { WF.mode = 'demo'; WF.rk = ''; WF.w.S.warm = 0; WF.w.S.hold = true; WF.w.demo([0, 0, innerWidth, innerHeight]); }
+      if (WF.w.S.warm > 2) { WF.warm = true; WF.w.S.hold = false; WF.pw && WF.pw(); }
+      WF.w.S.show = WF.warm ? 0 : 1;
+    } else
     if (live) {
       const q = ced ? [0, 0, innerWidth, innerHeight] : wfRect(), k = q.join();
       if (WF.mode !== 'demo') { WF.mode = 'demo'; WF.rk = k; document.body.classList.remove('wfplay'); WF.w.S.warm = 0; WF.w.S.hold = true; WF.w.demo(q); }
       else if (k !== WF.rk) { WF.rk = k; WF.w.rect(q); }
       WF.w.S.show = 1;
     } else if (WF.mode === 'demo') { WF.w.S.show = 0; }
+    else if (want && !WF.wait) { WF.mode = 'demo'; WF.rk = ''; document.body.classList.remove('wfplay'); WF.w.demo([0, 0, innerWidth, innerHeight]); WF.w.S.show = 0; }
     else if (WF.mode === 'play') WF.w.S.show = S.paused && WF.w.G0.paused && menuOpen() && !ced ? 0 : 1;
     if (ced) WF.w.edit(true, CE.o);
     // erst ein paar Bilder unsichtbar aufwärmen, dann landet der Tisch
@@ -13480,7 +13487,7 @@ function wfTick() {
 }
 WF.say = (m, t, small) => { if (WF.ok && WF.mode === 'play' && m) WF.w.say(window.__tr ? window.__tr(m) : m, '', Math.min(2.4, t)); };
 setInterval(() => { try { wfTick(); } catch (e) { if (!WF.err) { WF.err = 1; console.warn('wf', e); } } }, 120);
-if (WF.x) { wfLoad(); try { if (sessionStorage.getItem('flipper-autostart')) { if (window.__WFlos) { window.__WFlos(); window.__WFlos = null; } const q = WF.p.then(() => {}); PIR_ALL.push(q); } } catch (e) {} }
+if (WF.x) { wfLoad(); if (window.__WFlos) { window.__WFlos(); window.__WFlos = null; } PIR_ALL.push(Promise.race([new Promise(ok => { WF.pw = ok; }), WF.p.then(() => WF.dead ? 0 : new Promise(r => setTimeout(r, 6000)))])); }
 let swMenu = null; try { swMenu = JSON.parse(sessionStorage.getItem('flipper-swmenu') || 'null'); sessionStorage.removeItem('flipper-swmenu'); } catch (e) {}
 if (!VIEW) { if (ss.get('flipper-open-live')) { ss.del('flipper-open-live'); openMenu('live'); } else openMenu(swMenu && MENU_GROUPS[groupOf(swMenu.tab)] ? swMenu.tab : 'home'); }
 if (swMenu && swMenu.y > 0) { const mb = $('menuBody'); let touched = false; const stop = () => { touched = true; }; mb.addEventListener('pointerdown', stop, { once: true }); mb.addEventListener('wheel', stop, { once: true });
