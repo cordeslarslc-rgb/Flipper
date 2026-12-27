@@ -2343,6 +2343,21 @@ b.nc-c24, .li-nm b.nc-c24 { background: linear-gradient(90deg, #ff9ad8, #9affe0 
   body:not(.nobox) .pills { max-width: calc(100% - 118px) !important; }
   body:not(.nobox) .pills .pill { max-width: 100%; box-sizing: border-box; white-space: normal; flex-wrap: wrap; row-gap: 1px; }
 }
+/* Wildfang: eigener Tisch im Rahmen */
+#wfF { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; z-index: 0; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .6s ease; background: #0a1a10; }
+#wfF.on { opacity: 1; visibility: visible; }
+body.wfplay #wfF { pointer-events: auto; transition: none; }
+body.wfplay #c, body.wfplay #msg, body.wfplay #pops, body.wfplay .hud, body.wfplay .pills > :not(.quest):not(.battle), body.wfplay .hint-touch { visibility: hidden !important; }
+body.wfplay .pills > :not(.quest):not(.battle) { display: none !important; }
+body.wflive .menu.m-home, body.wflive .menu.m-home .mh-bg { background: transparent; }
+body.wflive .hud, body.wflive .pills, body.wflive #msg, body.wflive .bar { visibility: hidden; }
+body.wflive .menu.m-home .mh-bg::before { display: none; }
+body.wflive .menu.m-home .mh-st i { opacity: 0 !important; }
+body.wflive .menu.m-home .mh-bg::after { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, rgba(4,14,12,.72) 0%, rgba(4,14,12,.35) 34%, transparent 52%); }
+@media (orientation: portrait) { body.wflive .menu.m-home .mh-bg::after { background: linear-gradient(transparent 22%, rgba(6,14,26,.62) 36%, rgba(7,10,32,.9) 54%, #070a20 74%); } }
+#wfGo, #wfBau { position: fixed; inset: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; pointer-events: none; font: 400 22px/1.15 "Lilita One", var(--display, sans-serif); color: #fff; background: radial-gradient(60% 45% at 50% 50%, rgba(6,20,14,.86), rgba(6,20,14,.35) 70%, transparent); text-shadow: 0 3px 0 rgba(0,0,0,.5); }
+#wfGo[hidden], #wfBau[hidden] { display: none; }
+#wfGo b { font-weight: 400; font-size: clamp(38px, 9vw, 74px); color: #ffd23a; } #wfGo i { font-style: normal; font-size: clamp(34px, 7.5vw, 62px); } #wfGo em { font-style: normal; color: #8dff9a; }
 </style>
 </head>
 <body>
@@ -2370,7 +2385,7 @@ b.nc-c24, .li-nm b.nc-c24 { background: linear-gradient(90deg, #ff9ad8, #9affe0 
     var fresh = nav ? nav.type !== 'reload' : !(performance.navigation && performance.navigation.type === 1);
     var ss = sessionStorage;
     if (!fresh || ss.getItem('flipper-watch') || ss.getItem('flipper-open-live') || ss.getItem('flipper-autostart') || ss.getItem('flipper-bswitch')) return;
-    var all = ['nachtfalter', 'tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang', 'piratenbucht'];
+    var all = ['nachtfalter', 'tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'piratenbucht'];
     var neu = !localStorage.getItem('flipper-table') && !localStorage.getItem('kb-seen');   // allererster Besuch: immer Tiefsee
     localStorage.setItem('kb-seen', '1');
     if (!neu) return;   // wiederkehrend: Hauptmenü, zuletzt gespielter Tisch bleibt gewählt
@@ -2704,6 +2719,7 @@ const RAMPNAME = T8 ? 'Achterbahn' : T7 ? 'Schlangenbahn' : T6 ? 'Hochbahn' : T5
 const KEY = T8 ? 'piratenbucht' : T7 ? 'wildfang' : T6 ? 'behemoth' : T5 ? 'goldrausch' : T2 ? 'tiefsee' : T3 ? 'jaguar' : T4 ? 'buehnenbrand' : 'nachtfalter';   // Speicher-Präfix für Bestenliste und Statistik
 // Tisch im Menü nur vormerken; geladen wird erst beim Spielstart
 let PICK = TABLE_ID;
+const WF = { x: T7, w: null, f: null, ok: false, dead: false, mode: "", wait: false, paused: null, t: 0 };   // neuer Wildfang-Tisch
 function pickTable(id, quiet) {
   PICK = id;
   document.querySelectorAll('#paneHome [data-table]').forEach(b => { const on = b.dataset.table === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
@@ -3891,7 +3907,7 @@ if (SM.def.form) smSong(SM.def);
 FXS.off = {"wood":[0,0.3],"tom":[0.55,0.5],"kick":[1.3,0.6],"clave":[2.15,0.25],"snare":[2.65,0.35],"bell":[3.25,0.4]};
 function musicTick() {
   if (!ac || !MUS.gain) return;
-  const target = soundMode === 0 || musicLevel === 0 || (typeof kbmOn === 'function' && kbmOn()) ? 0 : (musicLevel === 1 ? .18 : .38) * (S.paused ? .5 : 1);
+  const target = soundMode === 0 || musicLevel === 0 || WF.x || (typeof kbmOn === 'function' && kbmOn()) ? 0 : (musicLevel === 1 ? .18 : .38) * (S.paused ? .5 : 1);
   const cut = MUS.cut && ac.currentTime < MUS.cut;   // Kugel verloren: kurz Stille, danach beginnt der Song wieder beim Intro
   MUS.gain.gain.setTargetAtTime(cut ? 0 : target, ac.currentTime, cut ? .05 : .3);
   if (cut) { MUS.next = ac.currentTime; MUS.step = 0; MUS.run = null; return; }
@@ -3951,6 +3967,7 @@ function sayQueued() {
   while (msgQ.length) { const [m, t, exp] = msgQ.shift(); if (now < exp) { say(m, t, true); if (msgQ.length) { clearTimeout(msgQT); msgQT = setTimeout(sayQueued, Math.min(t, 1.6) * 1000); } return; } }
 }
 function say(m, t = 2, small = false) {
+  if (WF.x) { if (!S.over && WF.say) WF.say(m, t, small); return; }
   const now = performance.now();
   if (small && now < msgBig) { msgQ.push([m, t, now + 4000]); if (msgQ.length > 2) msgQ.shift(); clearTimeout(msgQT); msgQT = setTimeout(sayQueued, msgBig - now + 60); return; }
   if (!small) msgBig = now + Math.min(t < 900 ? t : 2.4, 3) * 800;
@@ -4026,7 +4043,8 @@ function newGame() {
   else if (BATTLE) battleStartRun();
   else if (BQ.on) battleQueueStop();
   try { turnBegin(); } catch (e) { console.warn(e); }   // normales Spiel gestartet: raus aus der Battle-Warteschleife
-  say(TNAME.toUpperCase(), 2.2, false); jingle([440, 660, 880]);
+  if (WF.x) wfPlay(); else say(TNAME.toUpperCase(), 2.2, false);
+  jingle([440, 660, 880]);
 }
 const inLane = b => b.x > 356 && b.y > 600;
 const onField = b => b.ramp < 0 && !b.hold && !b.fun && !b.wire && !b.br;
@@ -5193,6 +5211,7 @@ function startWizard() {
   if (!T7) startMultiball(4);   // Wildfang: einziger Multiball ist die Fangkapsel
 }
 function startMultiball(total = 3) {
+  if (WF.x) return;
   stat('multiballs');
   if (T5) { S.duel = null; S.qd = null; qdRelease(); WW.revSpin = 2; if (S.storm) { S.storm = null; S.wind = 0; S.stormNext = S.time + 40; } }
   if (T3) { JAG.roar = 1; jungleDrums(); S.tmplMB = true; }
@@ -5517,6 +5536,7 @@ function ballCall(txt) { setTimeout(() => { if (!S.over && !S.launched && balls.
 let overTok = 0;
 // Pausemenü → Beenden: Spiel sofort aus, Punkte zählen (Bestenliste, Statistik), zurück ins Hauptmenü. Ein laufendes Battle gilt als aufgegeben.
 function quitGame() {
+  if (WF.x) wfEnd();
   if (S.over) { openMenu('home'); return; }
   overTok++;
   try { turnOver(true); } catch (e) { console.warn(e); }
@@ -6798,6 +6818,7 @@ function overNudge() {
   return '<b>' + esc(a) + '</b><small>' + esc(b) + '</small>' + tt;
 }
 function gameOver() {
+  if (WF.x) wfEnd();
   try { turnOver(false); } catch (e) { console.warn(e); }
   firstDone(); musDrain();   // erst bei Game Over: kurze Stille, nächstes Spiel beginnt beim Intro
   const prevBest = Math.max(LIFE.best || 0, hiscores[0]?.s || 0);
@@ -6957,6 +6978,7 @@ function liveCode() { let c = ''; try { c = localStorage.getItem('nachtfalter-li
 function liveState() { return S.entry ? 'entry' : S.over ? 'over' : S.paused ? 'pause' : 'play'; }
 function liveAnn() { return { c: LIVE.code, n: playerTag || 'Spieler', t: TABLE_ID, s: S.score, b: S.ballNo, bs: S.balls, lv: lvNum(), st: liveState(), v: LIVE.viewers.size }; }
 function liveSendStart() {
+  if (T7) return;   // dieser Tisch läuft im eigenen Rahmen und lässt sich nicht übertragen
   if (!LIVE_OK || VIEW || !liveShare || LIVE.mode) return;
   LIVE.code = liveCode(); LIVE.mode = 'send';
   rtJoin(LOBBY, liveLobbyMsg, () => { rtSend(LOBBY, 'ann', liveAnn()); if (LIVE.lobby) rtSend(LOBBY, 'who', {}); });
@@ -7314,8 +7336,8 @@ const ACHS = [
   ['sky', 'Himmelsstürmer', 'Bring den Wolkenkratzer in Monsterstadt zu Fall', () => G.skyfalls >= 1],
   ['cross', 'Über Kreuz', 'Schaffe eine Kreuz-Combo aus Hochbahn und Brücke', () => G.crosses >= 1],
   ['fang1', 'Erster Fang', 'Fang auf Wildfang dein erstes Wesen', () => G.catches >= 1],
-  ['evo3', 'Volle Kraft', 'Entwickle ein Wesen bis zur dritten Stufe', () => T7 && Object.values(DEX).some(v => v >= 3)],
-  ['dex12', 'Sammelbuch komplett', 'Fang alle zwölf Wesen auf Wildfang', () => T7 && WESEN.every((w, i) => DEX[i] >= 1)],
+  ['evo3', 'Volles Glas', 'Fang drei Viecher in einem Spiel auf Wildfang', () => T7 && G.catches >= 3],
+  ['dex12', 'Sammelbuch komplett', 'Fang alle zwanzig Viecher auf Wildfang', () => T7 && VIE.every(v => VI[v[0]])],
   ['kapsel', 'Volle Kapsel', 'Fang drei Kugeln in der Fangkapsel und starte den Multiball', () => T7 && G.locks7 >= 3],
   ['endk', 'König der Monster', 'Besiege alle vier Gegner und erreiche den Endkampf', () => T6 && G.wizards >= 1],
 ];
@@ -7448,13 +7470,15 @@ function showTab(tab) {
 }
 function tile(label, value, sub = '') { return `<div class="tile"><span>${label}</span><b>${value}</b>${sub ? `<small>${sub}</small>` : ''}</div>`; }
 function tablesHTML() {
-  return `<h3 class="sec">Tisch wählen</h3><div class="tables" role="group" aria-label="Tisch wählen">${[['piratenbucht', 'Piratenbucht', 'Hafen mit Kanonenschiff, Achterbahn mit Looping, Inselbahn, Schatzinseln · Neu'], ['nachtfalter', 'Nachtfalter', 'Neon-Nacht, Trichter, Acryl-Rampe, Falter'], ['tiefsee', 'Tiefsee', 'Messing-U-Boot, Drehscheibe, Wal, Korkenzieher'], ['jaguar', 'Jaguar', 'Tempel in der Mitte, Hängebrücke, Wasserfall, Jaguar-Jagd'], ['buehnenbrand', 'Bühnenbrand', 'Rock-Konzert, Drahtrampen, Holzkiste, Bühne' + (premiumLocked() ? ' · Premium ' + PREMIUM.price : '')], ['goldrausch', 'Goldrausch', 'Wilder Westen, Dampflok, Duell, Dynamit, Lore'], ['behemoth', 'Monsterstadt', 'Zwei Rampen, Wolkenkratzer, Monsterklaue, Orbits'], ['wildfang', 'Wildfang', 'Wesen fangen, Fangkapsel-Multiball, Schlangenbahn, Looping, Arena-Jäger']].map(([id, n, d]) =>
+  return `<h3 class="sec">Tisch wählen</h3><div class="tables" role="group" aria-label="Tisch wählen">${[['piratenbucht', 'Piratenbucht', 'Hafen mit Kanonenschiff, Achterbahn mit Looping, Inselbahn, Schatzinseln · Neu'], ['nachtfalter', 'Nachtfalter', 'Neon-Nacht, Trichter, Acryl-Rampe, Falter'], ['tiefsee', 'Tiefsee', 'Messing-U-Boot, Drehscheibe, Wal, Korkenzieher'], ['jaguar', 'Jaguar', 'Tempel in der Mitte, Hängebrücke, Wasserfall, Jaguar-Jagd'], ['buehnenbrand', 'Bühnenbrand', 'Rock-Konzert, Drahtrampen, Holzkiste, Bühne' + (premiumLocked() ? ' · Premium ' + PREMIUM.price : '')], ['goldrausch', 'Goldrausch', 'Wilder Westen, Dampflok, Duell, Dynamit, Lore'], ['behemoth', 'Monsterstadt', 'Zwei Rampen, Wolkenkratzer, Monsterklaue, Orbits'], ['wildfang', 'Wildfang', 'Freche Viecher bekochen und einfangen, Quietscheente, Gartenzwerg, Wettkämpfe']].map(([id, n, d]) =>
       `<button class="tablecard tc-${id}${id === TABLE_ID ? ' on' : ''}" data-table="${id}" aria-pressed="${id === TABLE_ID}"><i></i><b>${n}</b><span>${d}</span></button>`).join('')}</div>`;
 }
-function dexHtml() {   // Sammelbuch: alle zwölf Wesen, unbekannte als ???
-  const n = WESEN.filter((w, i) => DEX[i] >= 1).length;
-  return `<h3 class="sec">Sammelbuch · ${n} von 12</h3><div class="dex">${WESEN.map((w, i) => { const st = DEX[i] || 0, c = '#' + w[4].toString(16).padStart(6, '0');
-    return `<div class="dx${st ? ' on' : ''}" style="--c:${c}"><i></i><b>${st ? esc(wesenName(i, st)) : '???'}</b><small>${HAB[w[3]]}${st ? ' · Stufe ' + st : ''}</small></div>`; }).join('')}</div>`;
+const VIE = [['PILZTEUFEL', 'Shroom Imp', 0], ['AHORNISSE', 'Maple Hornet', 0], ['UHUHU', 'Hootyhoo', 0], ['MISTKÄFERLE', 'Dung Buggle', 0], ['FARNKUCHEN', 'Fern Cake', 0], ['TINTENKLEX', 'Inkblot', 1], ['HECHTSUPPE', 'Pike Soup', 1], ['FROSCHKÖNIX', 'Frog Kinglet', 1], ['QUALLMUT', 'Jelly Mood', 1], ['KRABBARETT', 'Crabaret', 1], ['KAKTIGER', 'Cactiger', 2], ['KAMELLE', 'Caramel Camel', 2], ['SKORPIONIER', 'Scorpioneer', 2], ['GEIERABEND', 'Vulture Night', 2], ['DÜNENDUSE', 'Dune Diva', 2], ['STEINBOCKWURST', 'Ibex Sausage', 3], ['GERÖLLMOPS', 'Rubble Pug', 3], ['LAWINCHEN', 'Little Lavine', 3], ['MURMELSTIER', 'Marble Bull', 3], ['ADLERAUGE', 'Eagle Eye', 3]];
+let VI = {}; try { VI = JSON.parse(localStorage.getItem('wildfang-viecher') || '{}') || {}; } catch (e) { VI = {}; }
+function dexHtml() {   // Viecher-Buch: alle zwanzig, unbekannte als ???
+  const en = window.__LANG === 'en', L = en ? ['Felt Forest', 'Bubble Lake', 'Crumb Desert', 'Crunchy Peaks'] : ['Filzwald', 'Blubbersee', 'Krümelwüste', 'Knackberge'], C = ['#4ade4a', '#3aa8ff', '#ffd23a', '#ff8a5a'];
+  return `<h3 class="sec">${en ? 'Critter book' : 'Viecher-Buch'} · ${VIE.filter(v => VI[v[0]]).length} ${en ? 'of' : 'von'} 20</h3><div class="dex">${VIE.map(v => { const n = VI[v[0]] | 0;
+    return `<div class="dx${n ? ' on' : ''}" style="--c:${C[v[2]]}"><i></i><b>${n ? (en ? v[1] : v[0][0] + v[0].slice(1).toLowerCase()) : '???'}</b><small>${L[v[2]]}${n > 1 ? ' · ' + n + '×' : ''}</small></div>`; }).join('')}</div>`;
 }
 function renderHome() {
   const st = menuState(), avg = LIFE.games ? LIFE.total / LIFE.games : 0;
@@ -7462,8 +7486,8 @@ function renderHome() {
   if (st === 'start') {
     h = T8 ? `<div class="hero"><p class="eyebrow">Tisch Piratenbucht · 5 Level · Achterbahn · Inselbahn · Kanonenschiff</p><h2>Leinen los!</h2>
       <p>Ein Piratenhafen mit Türmen, Palmen und Kanonen. Schick die Kugel auf die Achterbahn mit Looping, über die Inselbahn, ins Kanonenschiff und kapere die Buchstaben K-A-P-E-R-N. Schaffe alle vier Modi, dann segelst du zur Schatzinsel.</p></div>`
-      : T7 ? `<div class="hero"><p class="eyebrow">Tisch Wildfang · Fangkapsel · Schlangenbahn · Looping · Arena-Jäger · Magnet · Sammelbuch</p><h2>Fang sie dir!</h2>
-      <p>Raus in die Wildnis: In den Wackelbüschen oben rechts raschelt es, und über der Fangkapsel links erscheint ein wildes Wesen. Fang es mit drei Schüssen: Die grüne Einfahrt links neben der Kapsel führt in einen Busch, aus dem die Schlangenbahn oben quer über den Tisch und an der rechten Seite in Schlangenlinien hinunter auf den rechten Flipper führt. Rechts der Mitte geht es durch einen Looping, danach fährt die Kugel in der Luft nach rechts oben und in Schlangenlinien an der rechten Seite hinunter auf den rechten Flipper. Triff dreimal die Fangkapsel, dann springt der Deckel auf und davor fährt eine Schanze hoch: Schieß die Kugel hinein. Drei Kugeln in der Kapsel, und der Boden hebt sich – Multiball, und du hast ein Wesen gefangen. Es springt in die Arena und jagt die Kugel durch die ganze obere Hälfte des Tisches. Zwölf Wesen, jedes kann sich zweimal entwickeln, alles landet in deinem Sammelbuch.</p></div>`
+      : T7 ? `<div class="hero"><p class="eyebrow">Tisch Wildfang · Vier Länder · Zwanzig Viecher · Gänster-Bande · 10 Ansichten</p><h2>Ab ins Einmachglas!</h2>
+      <p>Lock mit den Bumpern freche Viecher an und schieß in die Lupe, dann verraten sie ihr Leibgericht. Triff die leuchtenden Zutaten, bring das Viech über die Glasrampe ins Einmachglas und kleb es ins Viecher-Buch. Triff die Buchstaben Q-U-A-K und kapere die Quietscheente der Gänster-Bande für den Multiball. Im Dorf warten Wettkämpfe, Überraschungen und die Reise ins nächste Land.</p></div>`
       : T6 ? `<div class="hero"><p class="eyebrow">Tisch Monsterstadt · Hochhäuser · Panzer · Atemstrahl · Monsterkämpfe</p><h2>Die Stadt bebt!</h2>
       <p>Du bist das Riesenmonster. Zertrümmere die fünf Hochhäuser in der Mitte für den Trümmer-Multiball, schieß den Panzer ab, der quer über den Tisch rollt, und lade deinen Atemstrahl auf: Bei 100 % zählen alle Punkte 20 Sekunden doppelt. Zwei Rampen kreuzen sich über der Stadt, Orbits laufen auf beiden Seiten um den Tisch, der Wolkenkratzer in der Häuserschlucht stürzt Stockwerk für Stockwerk ein und die Monsterklaue packt die Kugel und wirft sie auf die Brücke. Im Bunker startest du Kämpfe gegen vier Gegner-Monster, danach wartet der Endkampf.</p></div>`
       : T5 ? `<div class="hero"><p class="eyebrow">Tisch Goldrausch · Weiche · Revolver-Schuss · Schnellziehen · Staubsturm</p><h2>Zieh, Cowboy!</h2>
@@ -7481,7 +7505,7 @@ function renderHome() {
   } else if (st === 'pause') {
     const mode = S.mode ? MODES[S.mode.i].name + ' · ' + Math.ceil(S.mode.t) + ' s' : S.wizard ? WIZ : S.multiball ? 'Multiball' : 'kein Modus';
     h = `<div class="hero"><p class="eyebrow">Spiel pausiert</p><h2>Pause</h2></div>
-      <div class="tiles">${tile('Punkte', fmt(S.score))}${tile('Kugel', S.ballNo + ' / ' + S.balls)}${tile('Level', lvNum() + ' · ' + LV().name)}${mode === 'kein Modus' ? tile('Level-Ziel', ($('goalText') || {}).textContent || '–').replace('class="tile"', 'class="tile tgoal"') : tile('Läuft gerade', mode)}</div>${(() => { const q = $('questPill'); if (!q || !q._h || G.qHide || BATTLE || (LIFE.games | 0) >= 5) return ''; const sp = [...q.querySelectorAll('span:not(.meter)')].map(x => x.textContent).filter(Boolean); return sp.length > 1 ? `<p class="pnext"><b>${esc(sp[0])}</b> ${esc(sp.slice(1).join(' · '))}</p>` : ''; })()}
+      <div class="tiles">${tile('Punkte', fmt(S.score))}${tile('Kugel', S.ballNo + ' / ' + S.balls)}${WF.x && WF.ok ? (() => { const I = WF.w.info(), c = x => x.toLowerCase().replace(/(^|[\s,:·-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()); return tile(QL('Läuft gerade', 'Now playing'), esc(c(I.land))) + tile(QL('Ziel', 'Goal'), esc(c(I.ziel))).replace('class="tile"', 'class="tile tgoal"'); })() : tile('Level', lvNum() + ' · ' + LV().name) + (mode === 'kein Modus' ? tile('Level-Ziel', ($('goalText') || {}).textContent || '–').replace('class="tile"', 'class="tile tgoal"') : tile('Läuft gerade', mode))}</div>${(() => { const q = $('questPill'); if (!q || !q._h || G.qHide || BATTLE || (LIFE.games | 0) >= 5) return ''; const sp = [...q.querySelectorAll('span:not(.meter)')].map(x => x.textContent).filter(Boolean); return sp.length > 1 ? `<p class="pnext"><b>${esc(sp[0])}</b> ${esc(sp.slice(1).join(' · '))}</p>` : ''; })()}
       <div class="chips">${STAT_KEYS.filter(([k]) => G[k]).slice(0, 8).map(([k, l]) => `<span class="chip">${l} <b>${fmt(G[k])}</b></span>`).join('') || '<span class="chip">Noch keine Treffer in diesem Spiel</span>'}</div>`;
   } else if (st === 'entry') {
     h = `<div class="hero"><p class="eyebrow">${S.atRank ? 'Alltime-Platz ' + S.atRank : 'Highscore auf diesem Gerät'}</p><h2>Neuer Highscore!</h2></div>
@@ -7523,7 +7547,7 @@ const MH_LANG = window.__LANG === 'en' ? 'en' : 'de', mhImg = () => window.__IMG
 const MH_ORDER = ['tiefsee', 'jaguar', 'wildfang', 'behemoth', 'goldrausch', 'buehnenbrand', 'piratenbucht', 'nachtfalter', 'dino'];
 const MH_INFO = {
   jaguar: 'Tempel, Hängebrücke und ein goldenes Idol.',
-  wildfang: 'Wilde Wesen fangen und entwickeln.',
+  wildfang: 'Freche Viecher bekochen und ab ins Einmachglas.',
   behemoth: 'Sei das Monster und leg die Stadt in Schutt.',
   goldrausch: 'Revolver, Duelle und Goldnuggets.',
   buehnenbrand: 'Live-Band, Drahtrampen und tobendes Publikum.',
@@ -7596,7 +7620,7 @@ function mhTiles() {
 let mpT = 0, mpU = ''; const MP_IMG = [];
 function menuPrefetch() {
   const ids = Object.keys(HALL_OF);
-  if (!MP_IMG.length && typeof mhU !== 'function') ids.forEach(id => { const im = new Image(); im.decoding = 'async'; im.src = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=2'; MP_IMG.push(im); });
+  if (!MP_IMG.length && typeof mhU !== 'function') ids.forEach(id => { const im = new Image(); im.decoding = 'async'; im.src = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 3 : 2); MP_IMG.push(im); });
   if (!(CLOUD.web || CLOUD.ready) || (mpU === String(CLOUD.uid) && Date.now() - mpT < 30000)) return; mpT = Date.now(); mpU = String(CLOUD.uid);
   ids.forEach((t, i) => setTimeout(() => {
     try {
@@ -7637,7 +7661,7 @@ addEventListener('resize', () => setTimeout(mhFit, 60));
 if (document.fonts) document.fonts.ready.then(() => setTimeout(mhFit, 50));
 function mhMode(tab) {
   const m = $('menu'), on = !VIEW && menuState() === 'start';
-  m.classList.toggle('m-game', !VIEW && menuState() !== 'start'); if (!VIEW && menuState() !== 'start') m.style.setProperty('--pzimg', 'url(' + mhImg() + 'tisch-' + MH_LANG + '-' + TABLE_ID + '.webp?v=2)');
+  m.classList.toggle('m-game', !VIEW && menuState() !== 'start'); if (!VIEW && menuState() !== 'start') m.style.setProperty('--pzimg', 'url(' + mhImg() + 'tisch-' + MH_LANG + '-' + TABLE_ID + '.webp?v=' + (T7 ? 3 : 2) + ')');
   m.classList.toggle('m-home', on); m.classList.toggle('mh-tab-home', on && tab === 'home');
   if (on && tab === 'home') requestAnimationFrame(mhFit);
   m.classList.toggle('mg-home', !VIEW && menuState() !== 'start' && tab === 'home');   // Pause/Spielende: Karte so hoch wie ihr Inhalt
@@ -7660,14 +7684,14 @@ let mhPreDone = false; const mhPreKeep = [];
 function mhPre(first) {
   if (mhPreDone) return; mhPreDone = true;
   const ids = MH_ORDER.filter(t => t !== 'dino' && t !== first);
-  const next = () => { const id = ids.shift(); if (!id) return; const im = new Image(); mhPreKeep.push(im); im.decoding = 'async'; im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => setTimeout(next, 60)); }; im.onerror = () => setTimeout(next, 200); im.src = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=2'; };
+  const next = () => { const id = ids.shift(); if (!id) return; const im = new Image(); mhPreKeep.push(im); im.decoding = 'async'; im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => setTimeout(next, 60)); }; im.onerror = () => setTimeout(next, 200); im.src = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 3 : 2); };
   setTimeout(next, 1200);
 }
 function mhApply(id) {
   try { mhPre(id); } catch (e) {}
   const sp = mhStrip(), slot = document.querySelector('#paneHome .mh'); if (slot && mhStw.parentNode !== slot) slot.appendChild(mhStw);
   sp.querySelectorAll('[data-pick]').forEach(b => { const on = b.dataset.pick === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); if (on && sp.scrollWidth > sp.clientWidth + 2) { const x = b.offsetLeft - (sp.clientWidth - b.offsetWidth) / 2; if (Math.abs(sp.scrollLeft - x) > 4) sp.scrollTo({ left: x, behavior: 'smooth' }); } }); mhDots();
-  const url = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=2';
+  const url = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 3 : 2);
   if (url !== mhBgUrl) {
     mhBgUrl = url;
     const L = $('mhBg').querySelectorAll('i'), cur = L[0].classList.contains('on') ? L[0] : L[1], nxt = cur === L[0] ? L[1] : L[0];
@@ -8425,7 +8449,7 @@ function renderHs() {
   const ttl = pane.querySelector('.hs-head .pane-title'); if (!ttl.textContent) ttl.textContent = 'Bestenliste';   // feste Überschrift: Banner bleibt gleich hoch, die Knöpfe zeigen die Ansicht
   pane.querySelectorAll('[data-hsv]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hsv === hsCur));
   pane.querySelectorAll('[data-hst]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hst === hsTbl));
-  const img = `${hsI}tisch-${hsL}-${hsTbl}.webp?v=2`, hd = pane.querySelector('.hs-head');
+  const img = `${hsI}tisch-${hsL}-${hsTbl}.webp?v=3`, hd = pane.querySelector('.hs-head');
   if (pane.dataset.img !== img) { pane.dataset.img = img; const im = new Image(); const set = () => { if (pane.dataset.img === img) hd.style.setProperty('--hsimg', `url(${img})`); }; im.onload = set; im.src = img; if (im.complete) set(); }
   if (pane.dataset.lead !== lead) { pane.dataset.lead = lead; pane.querySelector('.pane-lead').innerHTML = lead; }
   if (pane.dataset.note !== notes[hsCur]) { pane.dataset.note = notes[hsCur]; pane.querySelector('.note').textContent = notes[hsCur]; }
@@ -12491,6 +12515,7 @@ function gfxPop() {
 }
 let slowN = 0, slowHinted = false, playT = 0, upN = 0, autoCap = 4, capT = 0, capLen = 45, fpsTop = 0, lastUp = -1, goodN = 0;
 function watchPerf(dt) {
+  if (WF.x || WF.mode) return;
   if (gfxPend && !gfxLive()) applyQuality(gq);   // aufgeschobene Grafik-Umstellung jetzt nachholen
   if (document.hidden || S.paused) return;
   if (perfWait > 0) { perfWait -= dt; return; }
@@ -12826,6 +12851,7 @@ function hud() {
 
 // ---------- Eingabe ----------
 function press(side, down) {
+  if (WF.x) { if (WF.ok && !S.entry && !S.over && !(S.paused && down)) WF.w.flip(side, down); return; }
   if (VIEW) return;
   if (S.entry) return;
   if (S.paused) return;
@@ -12844,6 +12870,7 @@ function press(side, down) {
   fl.forEach(f => f.held = down);
 }
 function plunger(down) {
+  if (WF.x) { if (WF.ok && !S.entry && !S.paused && !S.over) WF.w.key("Enter", down); else if (down && S.entry) entryOk(); return; }
   if (VIEW) return;
   if (S.entry) { if (down) entryOk(); return; }
   if (S.paused) return;
@@ -12873,7 +12900,7 @@ addEventListener('resize', () => { if (camAuto()) { const w = innerHeight > inne
 
 addEventListener('pointerdown', () => { if (window.__goSkip) window.__goSkip(); });
 addEventListener('keydown', e => { if (window.__goSkip && !e.repeat) window.__goSkip(); });
-function cycleCam() { try { localStorage.setItem('kb-camuser', '1'); } catch (e) {} let n = camMode; for (let i = 0; i < CAMS.length; i++) { n = (n + 1) % CAMS.length; if (CAM_OK(n)) break; } setCam(n); }
+function cycleCam() { if (WF.x) { if (WF.ok && !S.over && !S.paused) WF.w.cam(); return; } try { localStorage.setItem('kb-camuser', '1'); } catch (e) {} let n = camMode; for (let i = 0; i < CAMS.length; i++) { n = (n + 1) % CAMS.length; if (CAM_OK(n)) break; } setCam(n); }
 const keyMap = { ArrowLeft: 0, KeyA: 0, ShiftLeft: 0, ArrowRight: 1, KeyD: 1, ShiftRight: 1 };
 const plungeKeys = ['Space', 'ArrowDown', 'Enter'];
 addEventListener('keydown', e => {
@@ -12889,6 +12916,7 @@ addEventListener('keydown', e => {
     if (e.code === 'KeyC' && !e.repeat) cycleCam();
     return;
   }
+  if (WF.x && WF.ok && !S.entry && !S.over && !e.ctrlKey && !e.metaKey && !e.altKey) { if (e.repeat) { if (/^(Arrow|Space)/.test(e.code)) e.preventDefault(); return; } if (WF.w.key(e.code, true)) { e.preventDefault(); return; } }
   if (S.entry && /^(Key[A-Z]|Digit[0-9])$/.test(e.code)) { const i = $('entName'); if (i) i.focus(); return; }
   if (S.entry && e.code === 'Backspace') { S.entry.pos = Math.max(0, S.entry.pos - 1); renderEntry(); return; }
 
@@ -12900,6 +12928,7 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => {
   if (!$('acct').hidden) return;
   if (menuOpen() && !S.entry) return;
+  if (WF.x) { if (WF.ok) WF.w.key(e.code, false); return; }
   if (e.code in keyMap) press(keyMap[e.code], false);
   else if (plungeKeys.includes(e.code)) plunger(false);
 });
@@ -13019,14 +13048,14 @@ function frame(now) {
   if (now < nextDraw - 1.5) { requestAnimationFrame(frame); return; }
   nextDraw = now - nextDraw > 1000 / 120 ? now + 1000 / 120 : nextDraw + 1000 / 120;
   const raw = (now - last) / 1000, dt = Math.min(0.066, raw); last = now; acc += dt;
-  if (VIEW) { acc = 0; liveView(now); } else { while (acc >= H_STEP) { step(H_STEP); acc -= H_STEP; } pollPad(); }
+  if (VIEW) { acc = 0; liveView(now); } else if (WF.x) { acc = 0; wfStep(dt); pollPad(); } else { while (acc >= H_STEP) { step(H_STEP); acc -= H_STEP; } pollPad(); }
   liveTick(now);
-  sync(dt); try { lootFrame(dt); } catch (e) {} updateCamera(dt); hud(); watchPerf(raw); musicTick();
+  if (!WF.x) { sync(dt); try { lootFrame(dt); } catch (e) {} updateCamera(dt); } hud(); watchPerf(raw); musicTick();
   let sp = 0; for (const b of balls) if (onField(b) && !S.over) sp += Math.hypot(b.vx, b.vy);
   rolling(sp);
   frameNo++; if ((qLevel === 2 && (!touchDevice || frameNo % 2 === 0)) || (qLevel === 1 && frameNo % 3 === 0)) renderer.shadowMap.needsUpdate = true;   // Handy: Schatten jedes zweite Bild, spart einen ganzen Szenen-Durchgang
   fpsTick(raw);
-  if (window.__flipperReady || VIEW) { if (qLevel < 2) renderer.render(scene, camera); else composer.render(); }   // unter dem Ladebildschirm nichts zeichnen: Laden geht schneller
+  if ((window.__flipperReady || VIEW) && !WF.x && WF.mode !== "demo") { if (qLevel < 2) renderer.render(scene, camera); else composer.render(); }   // unter dem Ladebildschirm nichts zeichnen: Laden geht schneller
   requestAnimationFrame(frame);
 }
 // Alles, was sich nie bewegt, pro Material zu einem Objekt zusammenfassen
@@ -13097,7 +13126,7 @@ const LN = { pro: false, ws: 0, el: null }, PT0 = new Map();
 try { LN.pro = (+localStorage.getItem('kb-launch') || 0) >= 2; } catch (e) {}
 function lnManual() { if (LN.pro) return; try { const n = (+localStorage.getItem('kb-launch') || 0) + 1; localStorage.setItem('kb-launch', String(n)); if (n >= 2) LN.pro = true; } catch (e) {} }
 function lnBall() { return balls.find(b => inLane(b) && !b.hold && Math.abs(b.vy) < 80); }
-function lnWait() { return !VIEW && !S.over && !S.entry && !S.paused && !S.launched && !menuOpen() && !!lnBall(); }
+function lnWait() { return !WF.x && !VIEW && !S.over && !S.entry && !S.paused && !S.launched && !menuOpen() && !!lnBall(); }
 function lnGo() {
   const b = lnBall(); if (!b) return; LN.ws = 0; lnHint(false); try { if (window.kbHelpOff) window.kbHelpOff(); } catch (e) {}
   S.charging = false; S.charge = 0;
@@ -13224,8 +13253,8 @@ setInterval(() => {
     const touch = matchMedia('(hover: none)').matches || touchDevice;
     const el = document.createElement('div'); el.id = 'whelp'; if (first) el.className = 'first';
     el.innerHTML = '<div class="hc"><button class="hx" aria-label="Schließen">✕</button>' + (first ? '<h3>So spielst du</h3>' : '') + (touch
-      ? '<div class="ph"><div class="zl">' + IC.tap + '<span class="l">Linker Flipper</span><small>Linke Hälfte tippen</small></div><div class="zr">' + IC.tap + '<span class="l">Rechter Flipper</span><small>Halten + loslassen = Abschuss</small></div></div>'
-        + (first ? '<ul class="tips"><li><b>Kugel abschießen:</b> Finger auf die rechte Seite legen, halten und loslassen – je länger, desto fester.</li></ul>' : '')
+      ? '<div class="ph"><div class="zl">' + IC.tap + '<span class="l">Linker Flipper</span><small>Linke Hälfte tippen</small></div><div class="zr">' + IC.tap + '<span class="l">Rechter Flipper</span><small>' + (WF.x ? QL('Roter Knopf = Abschuss', 'Red button = launch') : 'Halten + loslassen = Abschuss') + '</small></div></div>'
+        + (first ? '<ul class="tips"><li><b>Kugel abschießen:</b> ' + (WF.x ? QL('Roten Knopf halten und loslassen – je länger, desto fester.', 'Hold the red button and let go – the longer, the harder.') : 'Finger auf die rechte Seite legen, halten und loslassen – je länger, desto fester.') + '</li></ul>' : '')
       : '<div class="hrows"><div class="k"><kbd>←</kbd><kbd>→</kbd></div><span class="l">Flipper</span><div class="k"><kbd class="w">Leertaste</kbd></div><span class="l">Halten · Abschuss</span>'
         + '<div class="k"><kbd>C</kbd></div><span class="l">Kamera</span><div class="k"><kbd>F</kbd></div><span class="l">Vollbild</span><div class="k"><kbd>P</kbd></div><span class="l">Menü · Pause</span></div>'
         + (first ? '<ul class="tips"><li><b>Kugel abschießen:</b> Leertaste gedrückt halten und loslassen – je länger, desto fester.</li></ul>' : ''))
@@ -13241,6 +13270,112 @@ setInterval(() => {
 // WEBBAR-ENDE
 cloudInit();
 liveInit();
+// ---------- Wildfang: eigener Tisch in wildfang.html ----------
+if (VIEW) WF.x = false;
+const wfLite = () => { try { return !!(navigator.connection && navigator.connection.saveData) || (navigator.deviceMemory || 8) < 3; } catch (e) { return false; } };
+function wfLoad() {
+  if (WF.f || WF.dead) return;
+  const f = document.createElement('iframe'); f.id = 'wfF'; f.title = 'Wildfang'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.setAttribute('allow', 'autoplay; gamepad');
+  WF.p = new Promise(ok => { WF.done = ok; });
+  window.__WF = {
+    lang: window.__LANG === 'en' ? 'en' : 'de',
+    ac() { try { audio(); } catch (e) {} return typeof ac === 'undefined' ? null : ac; },
+    ready() { if (WF.f !== f) return; WF.w = f.contentWindow.wf; WF.ok = true; WF.done(); wfTick(); },
+    fail() { if (WF.f === f) wfDead(); },
+    frame() {},
+    tap() { try { window.dispatchEvent(new Event('pointerdown')); } catch (e) {} if (WF.mode === 'play' && S.over && !S.go && !menuOpen()) openMenu('home'); },
+    key(e, on) {   // Tasten laufen immer durch das Hauptspiel
+      try { window.focus(); document.body.dispatchEvent(new KeyboardEvent(on ? 'keydown' : 'keyup', { code: e.code, key: e.key, repeat: e.repeat, ctrlKey: e.ctrlKey, metaKey: e.metaKey, altKey: e.altKey, bubbles: true, cancelable: true })); } catch (x) {}
+      return true;
+    },
+    ballEnd(n, extra) { wfSync(); if (!extra && BATTLE && BATTLE.running) battleBallDone(n, S.score); },
+    over() { wfSync(); if (!S.over) { S.goBonus = ''; gameOver(); } },
+    caught(c) { G.catches = (G.catches | 0) + 1; S.catches = G.catches; VI[c] = (VI[c] | 0) + 1; try { localStorage.setItem('wildfang-viecher', JSON.stringify(VI)); } catch (e) {} },
+  };
+  f.src = (location.pathname.includes('/entwicklung/') ? '../' : '') + 'wildfang.html' + location.search;
+  WF.f = f; canvas.after(f);
+  WF.to = setTimeout(() => { if (WF.f === f && !WF.ok) wfDead(); }, 45000);
+}
+function wfDrop() { clearTimeout(WF.to); const f = WF.f; WF.f = WF.w = null; WF.ok = false; WF.mode = ''; document.body.classList.remove('wflive', 'wfplay'); if (f) { try { f.contentWindow.__off && f.contentWindow.__off(); } catch (e) {} f.remove(); } }
+function wfDead() {   // neuer Tisch startet hier nicht (z. B. kein WebGL 2): alter Tisch übernimmt
+  const w = WF.wait; WF.dead = true; WF.wait = false; WF.done && WF.done(); wfDrop(); if (WF.x) { WF.x = false; if (w && !S.over) serve(); }
+}
+function wfPlay() {
+  wfLoad(); WF.wait = true; WF.first = false; WF.multi = false; WF.ex = 0; if (WF.ok) wfGo();
+}
+function wfGo() {
+  const B = BATTLE && BATTLE.running;
+  WF.wait = false; WF.mode = 'play'; WF.paused = null; WF.w.S.show = 1;
+  wfVol(true);
+  WF.w.play({ lives: S.balls, nosave: TURN_RUN && TURN_RUN.g === 'hard' ? 1 : 0, noextra: TURN_RUN || B ? 1 : 0 });
+  if (TURN_RUN && TURN_RUN.g === 'blitz') TURN_RUN.t0 = S.time;
+  G.t0 = S.time; document.body.classList.remove('wflive'); document.body.classList.add('wfplay'); WF.f.classList.add('on');
+}
+function wfEnd() { WF.wait = false; if (WF.ok) { wfSync(); WF.w.stop(); } }
+function wfSync() {
+  if (!WF.ok || WF.mode !== 'play' || S.over || WF.wait) return;
+  const g = WF.w.G0, C = WF.w.C;
+  S.score = Math.max(S.score, Math.round(g.score / 200) * 10); S.ballNo = Math.min(S.balls, g.ball); S.tilted = !!g.tilted;
+  G.bumpers = C.bumpers; G.ramps = C.ramps; G.jackpots = C.jackpots; G.skills = C.skills; G.saucers = C.saucers;
+  if (g.multi && !WF.multi) G.multiballs++; WF.multi = !!g.multi;
+}
+function wfStep(dt) {   // ersetzt die eigene Kugel-Rechnung, solange der neue Tisch läuft
+  if (WF.wait || !WF.ok || WF.mode !== 'play') return;
+  const P = !!S.paused; if (P !== WF.paused) { WF.paused = P; WF.w.pause(P); }
+  if (P) return;
+  if (WF.w.G0.paused) return;   // Ansicht wählen
+  S.time += dt; runTimers(); if (S.over) return;
+  wfSync();
+  const g = WF.w.G0;
+  if (!WF.first && WF.w.balls.some(b => b.x < 6.4)) { WF.first = true; S.launched = true; try { starterGifts(); } catch (e) {} g.save = Math.max(g.save, FIRST_EVER || G.lootSave ? 25 : 0); firstUsed = firstUsed || FIRST_EVER; }
+  if (S.extraBalls > 0) { if (!TURN_RUN && !(BATTLE && BATTLE.running)) g.extra += S.extraBalls; S.extraBalls = 0; }
+}
+let wfV = '';
+function wfVol(force) { if (!WF.ok) return; const k = soundMode + '|' + musicLevel; if (k === wfV && !force) return; wfV = k; WF.w.vol(soundMode > 0, musicLevel === 0 ? 0 : musicLevel === 1 ? .5 : 1); }
+function wfWant() { const m = $('menu'); return !VIEW && !WF.dead && !m.hidden && S.over !== false && PICK === 'wildfang' && !S.go && !S.entry && m.classList.contains('m-home') && m.classList.contains('mh-tab-home') && menuState() !== 'pause' && $('acct').hidden && !wfLite(); }
+function wfRect() {   // wo der Tisch im Menü sitzt
+  const r = $('mhBg').getBoundingClientRect(), W = innerWidth, H = innerHeight, st = document.querySelector('.mh-stw'), nm = document.querySelector('.mh-name');
+  if (H > W) { const b = nm ? nm.getBoundingClientRect().top + 14 : H * .32; const h = Math.max(170, b - 4) * 1.18; return [Math.round(W * .34), 4, Math.round(W * .66), Math.round(h)]; }
+  const l = document.querySelector('.mh-left'), x0 = l ? Math.min(W * .5, l.getBoundingClientRect().right) : W * .36, y0 = Math.max(0, r.top) + 6, y1 = st ? Math.min(H, st.getBoundingClientRect().top + 26) : H, yh = (y1 - y0) * 1.16;
+  let x1 = W * .98; for (const e of document.querySelectorAll('.mh-right,.mh-turn,.mh-b2,.mh-inbox')) { const q = e.getBoundingClientRect(); if (q.width && q.left > W * .5) x1 = Math.min(x1, q.left - 4); }
+  return [Math.round(x0), Math.round(y0), Math.round(x1 - x0), Math.round(Math.max(200, yh))];
+}
+let wfGoEl = null, wfBauEl = null, wfAway = 0;
+function wfTick() {
+  const want = wfWant();
+  if (want || WF.x) { if (!WF.f && !WF.dead && (WF.x || window.__flipperReady)) wfLoad(); }
+  if (WF.ok) {
+    wfVol();
+    if (WF.wait && !S.over) wfGo();
+    const live = want && !WF.wait;
+    if (live) {
+      const q = wfRect(), k = q.join();
+      if (WF.mode !== 'demo') { WF.mode = 'demo'; WF.rk = k; document.body.classList.remove('wfplay'); WF.w.demo(q); }
+      else if (k !== WF.rk) { WF.rk = k; WF.w.rect(q); }
+      WF.w.S.show = 1;
+    } else if (WF.mode === 'demo') { WF.w.S.show = 0; }
+    else if (WF.mode === 'play') WF.w.S.show = S.paused && WF.w.G0.paused && menuOpen() ? 0 : 1;
+    document.body.classList.toggle('wflive', live); WF.f.classList.toggle('on', live || (WF.mode === 'play' && WF.x));
+    if (WF.mode === 'play' && !S.over) {
+      const I = WF.w.info(); G.levelMax = Math.max(G.levelMax, I.kap + 1); G.comboMax = Math.max(G.comboMax, I.combo | 0); G.modes = I.kap;
+      // Anzeigen links untereinander
+      let y = 0; document.querySelectorAll('.pills > .quest, .pills > .battle, .tu-pill').forEach(e => { if (e.hidden) return; const r = e.getBoundingClientRect(); if (r.width && r.left < innerWidth * .3 && r.top < innerHeight * .4) y = Math.max(y, r.bottom); });
+      const wb = $('wbar') ? $('wbar').getBoundingClientRect().bottom : 0, nar = innerWidth <= 600, top = Math.round(Math.max(y ? y + 8 : 12, nar ? wb + 6 : 0));
+      if (WF.top !== top) { WF.top = top; const d = WF.f.contentDocument.documentElement.style; d.setProperty('--sct', top + 'px'); d.setProperty('--kht', top + 38 + 'px'); }
+    }
+  }
+  if (WF.f && !WF.x && PICK !== 'wildfang') { if (!wfAway) wfAway = performance.now(); if (performance.now() - wfAway > (matchMedia('(pointer: coarse)').matches ? 2500 : 60000)) wfDrop(); } else wfAway = 0;
+  // Aufbau-Hinweis und Spielende-Tafel
+  const bau = WF.x && WF.wait && !S.over && !!window.__flipperReady;
+  if (bau && !wfBauEl) { wfBauEl = document.createElement('div'); wfBauEl.id = 'wfBau'; wfBauEl.textContent = QL('Tisch wird aufgebaut …', 'Setting up the table …'); $('app').appendChild(wfBauEl); }
+  if (wfBauEl) wfBauEl.hidden = !bau;
+  const g = WF.x && WF.mode === 'play' && S.over ? S.go : null;
+  if (g && !wfGoEl) { wfGoEl = document.createElement('div'); wfGoEl.id = 'wfGo'; $('app').appendChild(wfGoEl); }
+  if (wfGoEl) { wfGoEl.hidden = !g; if (g) { const h = `<b>${QL('SPIEL VORBEI', 'GAME OVER')}</b><i>${fmt(g.score)}</i>${g.rec ? `<em>${QL('NEUER REKORD!', 'NEW RECORD!')}</em>` : ''}${g.rank ? `<span>${QL('Platz', 'Rank')} ${g.rank}</span>` : ''}${g.match ? `<span>${g.match}</span>` : ''}`; if (wfGoEl._h !== h) { wfGoEl._h = h; wfGoEl.innerHTML = h; } } }
+}
+WF.say = (m, t, small) => { if (WF.ok && WF.mode === 'play' && m) WF.w.say(window.__tr ? window.__tr(m) : m, '', Math.min(2.4, t)); };
+setInterval(() => { try { wfTick(); } catch (e) { if (!WF.err) { WF.err = 1; console.warn('wf', e); } } }, 120);
+if (WF.x) { wfLoad(); try { if (sessionStorage.getItem('flipper-autostart')) { const q = WF.p.then(() => {}); PIR_ALL.push(q); } } catch (e) {} }
 let swMenu = null; try { swMenu = JSON.parse(sessionStorage.getItem('flipper-swmenu') || 'null'); sessionStorage.removeItem('flipper-swmenu'); } catch (e) {}
 if (!VIEW) { if (ss.get('flipper-open-live')) { ss.del('flipper-open-live'); openMenu('live'); } else openMenu(swMenu && MENU_GROUPS[groupOf(swMenu.tab)] ? swMenu.tab : 'home'); }
 if (swMenu && swMenu.y > 0) { const mb = $('menuBody'); let touched = false; const stop = () => { touched = true; }; mb.addEventListener('pointerdown', stop, { once: true }); mb.addEventListener('wheel', stop, { once: true });
@@ -13250,7 +13385,7 @@ let autoStart = false; try { if (sessionStorage.getItem('flipper-autostart')) { 
 // Ladebildschirm erst ausblenden, wenn alle 3D-Modelle da sind (höchstens 15 s warten), Shader vorher übersetzen
 const bootDone = () => {
   if (window.__flipperReady) return;
-  try { renderer.compile(scene, camera); if (qLevel < 2) renderer.render(scene, camera); else composer.render(); } catch (e) {}   // fertiges Bild steht schon, bevor der Ladebildschirm ausblendet
+  if (!WF.x) try { renderer.compile(scene, camera); if (qLevel < 2) renderer.render(scene, camera); else composer.render(); } catch (e) {}   // fertiges Bild steht schon, bevor der Ladebildschirm ausblendet
   if (autoStart && !VIEW && menuState() === 'start' && premiumOk && !BATTLE && $('acct').hidden) newGame();   // gewählter Tisch: gleich spielen, ohne dass das Menü noch einmal aufblitzt
   const l = $('loading'); l.classList.add('out'); setTimeout(() => l.remove(), 400); window.__flipperReady = true;
   try { if ('serviceWorker' in navigator && /\.github\.io$/.test(location.hostname)) setTimeout(() => navigator.serviceWorker.register('sw.js').catch(() => {}), 2000); } catch (e) {}   // Zwischenspeicher: nächster Start ohne Warten aufs Netz
