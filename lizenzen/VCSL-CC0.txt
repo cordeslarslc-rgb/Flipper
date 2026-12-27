@@ -4,7 +4,8 @@ Musik und Effekt-Geräusche aus echten Instrumenten-Aufnahmen (Ordner musik/):
   goldrausch.mp3    (Goldrausch)   Strumstick, Mundharmonika, Cajon, Holzblock, Shaker, Kuhglocke
   monsterstadt.mp3  (Monsterstadt) FM-Klavier und Clavisynth (Yamaha TX81Z), Schlagzeug, Pauke, Amboss
   effekte.mp3       (alle Tische)  Holzblock, Tom, Bass-Trommel, Klanghölzer, Snare, Agogo
-Die Aufnahmen stammen aus der Versilian Community Sample Library (VCSL), https://github.com/sgossner/VCSL,
+  ../wildfang-musik.mp3, ../wildfang-klang.mp3 (Kuhle Bande) Klarinette, Trompete, Posaune, Tuba, Geige, Kontrabass (VSCO 2 Community Edition), Saxofon, Klavier, Schlagzeug, Harfe, Glockenspiel (VCSL)
+Die Aufnahmen stammen aus der Versilian Community Sample Library (VCSL), https://github.com/sgossner/VCSL (und VSCO 2 CE, https://github.com/sgossner/VSCO-2-CE),
 und für Gitarre und Bass aus FreePats (Electric Guitar FSBS, Electric Bass YR), https://freepats.zenvoid.org/
 Lizenz: Creative Commons CC0 1.0 Universal (gemeinfrei, keine Bedingungen).
 Die Aufnahmen wurden gekürzt, in der Lautstärke angeglichen und je Tisch zu einer Datei zusammengefügt.

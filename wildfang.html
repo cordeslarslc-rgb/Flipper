@@ -5062,10 +5062,93 @@ thud(.2,420,.05)}
 sfx.crash=()=>{thud(.9,260,.32)
 tone(78,.5,"sawtooth",.18,34)
 for(let i=0;i<4;i++)thud(.25,900+900*random(),.04)}
+{const S0={...sfx},N=(n,f,x)=>{sfx[n]=(...a)=>{(f?f(...a):wfTon(n,x))||S0[n]?.(...a)}}
+N("flip",()=>wfTon("flip",.62,.96+.08*random()))
+N("bump",()=>wfTon("bump",.8))
+N("sling",()=>wfTon("sling",.72,.98+.04*random()))
+N("spin",()=>wfTon("spin",.42,.94+.12*random(),.02))
+N("knock",(v=.4)=>wfTon("knock",min(.75,1.1*v),.85+.3*random(),.05))
+N("lane",()=>wfTon("lane",.5))
+for(const[k,x]of[["drop",.65],["ding",.5],["ramp",.62],["jackpot",.85],["roar",.8],["hit",.72],["lock",.68],["crash",.75],["motor",.4]])N(k,null,x)
+N("launch",(p=.6)=>wfTon("launch",.35+.45*p,.92+.16*p))
+N("drain",()=>(wfDumpf(),wfTon("drain",.7)))}
 const aR=l=>l[Math.floor(random()*l.length)]
 const aM=v=>fmt(v)
 const AG={6:[104,65.4,"0.....0.3...5.7.","x..x....x..x....","....s.......s...","f...c...a...7..."],61:[124,65.4,"0..4..7.0..9..7.","x...x...x...x...","....s.......s...","4.7.9.7.4.2.0.2."],62:[138,73.4,"0.0.7.0.5.0.7.9.","x..x..x.x..x..x.","....s.......s..s","7.9.c.9.7.4.2.4."],63:[152,61.7,"0.0.3.0.5.0.3.2.","x.x...x.x.x...x.","....s.......s.s.","7.5.3.5.7.a.7.5."],64:[164,55,"0.05.0.70.05.7.9","x...x...x...x.x.","....s.......s.ss","c.9.7.9.c.e.c.9."],65:[176,65.4,"0000550077004422","x.x.x.x.x.x.x.x.","..s...s...s...ss","c.e.g.e.c.9.7.9."],66:[118,82.4,"0..5..0.7..5..4.","x...x.x.x...x.x.","....s..s....s...","4.5.7.9.7.5.4.0."]}
 let wfMv=1
+const wfTO={"flip0":[0.2,0.16],"flip1":[0.44,0.16],"bump0":[0.68,0.42],"bump1":[1.18,0.42],"bump2":[1.68,0.42],"bump3":[2.18,0.42],"sling0":[2.68,0.32],"sling1":[3.08,0.32],"drop":[3.48,0.38],"ding":[3.94,0.95],"lane0":[4.97,0.6],"lane1":[5.65,0.6],"spin0":[6.33,0.05],"spin1":[6.46,0.05],"ramp":[6.59,1.15],"launch":[7.82,0.75],"jackpot":[8.65,2.1],"roar":[10.83,1.5],"drain":[12.41,2.1],"knock":[14.59,0.1],"hit":[14.77,0.45],"lock":[15.3,0.95],"crash":[16.33,0.85],"motor":[17.26,0.95]},wfTM=[0.45, 61.93548752834467, 63.185488, 15.483877551020408]
+const wfKl={k:null,m:null,ld:0,o:0,at:{},src:null,g:null,s:-1,t0:0,off:0,pos:0,tick:0,lp:null}
+const wfTHol=(n,A)=>fetch(n+"?v=1").then(r=>{if(!r.ok)throw r.status
+return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>A.decodeAudioData(b,ok,no)))
+// Geräusche schon im Menü laden, Musik erst beim Spielen
+function wfTLad(){if(!(wfKl.ld&1)){wfKl.ld|=1
+const O_=window.OfflineAudioContext||window.webkitOfflineAudioContext
+wfTHol("wildfang-klang.mp3",AC||new O_(1,44100,44100)).then(b=>{const d=b.getChannelData(0)
+let i=0
+while(i<d.length&&abs(d[i])<.3)i++
+wfKl.o=i<.4*b.sampleRate?i/b.sampleRate:.1
+wfKl.k=b}).catch(e=>console.warn("Klang",e))}
+if(AC&&!G0.demo&&!(wfKl.ld&2)){wfKl.ld|=2
+wfTHol("wildfang-musik.mp3",AC).then(b=>{wfKl.m=b}).catch(e=>console.warn("Musik",e))}}
+// Geräusch n spielen (Nummer am Ende: zufällige Variante); false, solange die Aufnahmen fehlen
+function wfTon(n,v=1,ra=1,gap=.03){if(!AC||G0.demo)return!0
+if(!wfKl.k)return wfTLad(),!1
+const t=AC.currentTime
+if(t-(wfKl.at[n]??-9)<gap)return!0
+wfKl.at[n]=t
+let k=n
+if(!wfTO[k]){let c=0
+while(wfTO[n+c])c++
+k=n+Math.floor(random()*c)}
+const q=wfTO[k],s=AC.createBufferSource(),g=AC.createGain()
+s.buffer=wfKl.k
+s.playbackRate.value=ra
+g.gain.value=v
+s.connect(g).connect(master)
+s.start(t,wfKl.o+q[0],q[1])
+return!0}
+// Musik: Teil 0 läuft normal, Teil 1 bei Multiball und Kampf. Gewechselt wird genau auf dem Schlag.
+const wfTB=60/124
+function wfMus(){const T=wfKl
+if(!T.m)return wfTLad()
+T.tick=AC.currentTime
+const now=AC.currentTime,k=aMu.want>=63&&aMu.want<=65?1:0
+if(!T.lp){T.lp=AC.createBiquadFilter()
+T.lp.type="lowpass"
+T.lp.frequency.value=18e3
+T.lp.connect(aMu.gain)}
+aMu.gain.gain.setTargetAtTime(.62*wfMv,now,.06)
+if(T.s===k&&T.src)return
+let t=now+.04
+if(T.src){const el=now-T.t0
+t=T.t0+Math.ceil((el+.05)/wfTB)*wfTB
+if(!T.s)T.pos=Math.floor((el+T.off)%wfTM[1]/(32*wfTB))*32*wfTB
+T.g.gain.setTargetAtTime(0,t-.01,.02)
+T.src.stop(t+.25)}
+const s=AC.createBufferSource(),g=AC.createGain(),a=wfTM[2*k],l=wfTM[2*k+1]
+T.off=k?0:T.pos<l-1?T.pos:0
+s.buffer=T.m
+s.loop=!0
+s.loopStart=a
+s.loopEnd=a+l
+s.connect(g).connect(T.lp)
+s.start(t,a+T.off)
+T.src=s
+T.g=g
+T.s=k
+T.t0=t}
+// Pause, Menü, Spielende: ausblenden. Kugel verloren: Musik klingt kurz wie aus dem Nebenraum.
+setInterval(()=>{const T=wfKl
+if(!T.src||AC.currentTime-T.tick<.3)return
+if(AC.currentTime-T.tick>1.6){try{T.src.stop()}catch{}T.src=null
+T.s=-1
+return}aMu.gain.gain.setTargetAtTime(0,AC.currentTime,.12)},200)
+function wfDumpf(){const f=wfKl.lp?.frequency
+if(!f)return
+const t=AC.currentTime
+f.cancelScheduledValues(t)
+f.setTargetAtTime(420,t,.09)
+f.setTargetAtTime(18e3,t+2.1,.5)}
 const aMu={i:-1,n:0,t:0,gain:null,want:-1}
 let aDist=null
 const aRiff=i=>{aMu.want=i}
@@ -5097,30 +5180,8 @@ o.connect(h).connect(aMu.gain)
 o.start(t)
 o.stop(t+.18)}}function aMusic(){if(!AC||"running"!==AC.state||G0.demo||0===snd||0===wfMv)return
 if(!aMu.gain){aMu.gain=AC.createGain()
-aMu.gain.gain.value=.34*wfMv
-aMu.gain.connect(master)
-aDist=AC.createGain()
-const w=AC.createWaveShaper(),c=new Float32Array(512)
-for(let i=0;i<512;i++){const x=i/255.5-1
-c[i]=Math.tanh(5*x)}w.curve=c
-const f=AC.createBiquadFilter(),g=AC.createGain()
-f.type="lowpass"
-f.frequency.value=2600
-g.gain.value=.34
-aDist.connect(w).connect(f).connect(g).connect(aMu.gain)}if(aMu.want!==aMu.i){aMu.i=aMu.want
-aMu.n=0
-aMu.t=AC.currentTime+.05}const G_=AG[aMu.i<0?6:aMu.i],q=60/G_[0]/4,soft=aMu.i<0
-aMu.t<AC.currentTime-.2&&(aMu.t=AC.currentTime+.03)
-for(;aMu.t<AC.currentTime+.14;){const n=aMu.n%16,bar=Math.floor(aMu.n/16)%4,t=aMu.t,H_=c=>"."===c?null:parseInt(c,18),up=[0,0,5,3===bar&&n>7?7:3][bar],f=G_[1],r=H_(G_[2][n])
-"x"===G_[3][n]&&aDrum(t,"k")
-"s"===G_[4][n]&&aDrum(t,"s")
-1&n&&soft||aDrum(t,"h")
-if(null!=r){const F=f*2**((r+up)/12)
-aNote(F,t,1.5*q,.5,"triangle",aMu.gain)
-if(!soft)for(const m of[2,2.997,4.01])aNote(F*m,t,1.35*q,.2)}const l=H_(G_[5][n])
-null!=l&&!soft&&bar%2&&aNote(4*f*2**((l+up)/12),t,2.2*q,.13,"square",aMu.gain)
-aMu.t+=q
-aMu.n++}}const aTxt=(g,s,x,y,z,col,edge="#120616",rot=0,wd=0,f='"Metal Mania","Pirata One",serif')=>{g.save()
+aMu.gain.gain.value=0
+aMu.gain.connect(master)}wfMus()}const aTxt=(g,s,x,y,z,col,edge="#120616",rot=0,wd=0,f='"Metal Mania","Pirata One",serif')=>{g.save()
 g.translate(x,y)
 g.rotate(rot)
 g.scale(z/100,z/100)
@@ -10030,6 +10091,7 @@ bloom.strength=TB.bloom||.32
 40===frame&&wfBund(1)
 44===frame&&wfBund(2)
 48===frame&&wfIBund()
+200===frame&&wfTLad()
 wfSPruef()
 wfNz.length&&wfBPruef()
 wfIAkt()
@@ -10305,7 +10367,7 @@ const dt=min(raw,.05)
 frame++
 G0.paused||!G0.playing&&!balls.length&&!wfNoB(dt)||advance(dt)
 if(rollG){const v=G0.demo||G0.paused?0:balls.reduce((s,b)=>max(s,b.rail?1.4*abs(b.v):hypot(b.vx,b.vy)),0)
-rollG.gain.setTargetAtTime(min(.9,.03*v),AC.currentTime,.05)}render(G0.paused?0:dt,dt)
+rollG.gain.setTargetAtTime(min(.4,.013*v),AC.currentTime,.05)}render(G0.paused?0:dt,dt)
 HOST?.frame(G0.paused||!G0.playing?0:dt)
 frame>60&&wfTempo(raw)}(async function(){const wfBi=wfBild()
 await Promise.race([Promise.all([document.fonts.load('500 40px "Barlow Condensed"'),document.fonts.load('400 40px "Lilita One"'),document.fonts.load('700 40px "Barlow Condensed"')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{})
@@ -10422,7 +10484,7 @@ return!0},
 vol(m,mu){snd=m?2:0
 master&&(master.gain.value=m?.5:0)
 wfMv=mu
-aMu.gain&&(aMu.gain.gain.value=.34*mu)},
+aMu.gain&&wfKl.src&&aMu.gain.gain.setTargetAtTime(.62*mu,AC.currentTime,.05)},
 info(){const v=G0.wf,kh=$("kh").querySelector("small")
 return{kap:wfSu(v.ps),dex:Object.keys(v.dex).length,gl:v.gl,med:v.wN,combo:G0.combo,mul:G0.mult,rest:kh?kh.innerHTML.split("<br>")[0]+" · "+(kh.innerHTML.split("<br>")[1]||""):"",land:tr(v.mb?wfMN[v.mb.k]:v.bt?(v.bt.ar?"VIECHER-TURNIER":wfRV[v.bt.k]):v.m?wfMO[v.m.i][v.m.l-1]:wfBI[v.bi]),ziel:tr(wxZiel().replace(/<[^>]+>/g," "))}}}
 async function wfHol(n){let b=null
