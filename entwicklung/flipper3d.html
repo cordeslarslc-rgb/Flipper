@@ -10,7 +10,7 @@
   addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
   window.__errPush = p;
 })();</script>
-<script>try { if (localStorage.getItem('flipper-table') === 'wildfang' && window.fetch) { const v = window.__WFvor = {}, o = (location.pathname.includes('/entwicklung/') ? '../' : ''), q = location.search || '?', hol = f => fetch(o + f).then(r => r.ok ? r.blob() : null).catch(() => null); v['wildfang-bilder.webp'] = hol('wildfang-bilder.webp' + q + '&b=3'); v['wildfang-wiese.webp'] = hol('wildfang-wiese.webp' + q + '&b=3'); } } catch (e) {}</script>
+<script>try { if (localStorage.getItem('flipper-table') === 'wildfang' && window.fetch) { const v = window.__WFvor = {}, o = (location.pathname.includes('/entwicklung/') ? '../' : ''), q = location.search || '?', hol = f => fetch(o + f).then(r => r.ok ? r.blob() : null).catch(() => null); v['wildfang-bilder.webp'] = hol('wildfang-bilder.webp' + q + '&b=4'); v['wildfang-wiese.webp'] = hol('wildfang-wiese.webp' + q + '&b=4'); v['wildfang-tafel.webp'] = hol('wildfang-tafel.webp' + q + '&b=4'); } } catch (e) {}</script>
 <style>
 /* Layout: Vollbild-3D-Tisch, Anzeigetafel oben als Overlay, Steuerleiste unten, Tafeln für Regeln und Bestenliste */
 :root {
@@ -7630,7 +7630,7 @@ function mhTiles() {
 let mpT = 0, mpU = ''; const MP_IMG = [];
 function menuPrefetch() {
   const ids = Object.keys(HALL_OF);
-  if (!MP_IMG.length && typeof mhU !== 'function') ids.forEach(id => { const im = new Image(); im.decoding = 'async'; im.src = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 6 : 2); MP_IMG.push(im); });
+  if (!MP_IMG.length && typeof mhU !== 'function') ids.forEach(id => { const im = new Image(); im.decoding = 'async'; im.src = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 7 : 2); MP_IMG.push(im); });
   if (!(CLOUD.web || CLOUD.ready) || (mpU === String(CLOUD.uid) && Date.now() - mpT < 30000)) return; mpT = Date.now(); mpU = String(CLOUD.uid);
   ids.forEach((t, i) => setTimeout(() => {
     try {
@@ -7671,7 +7671,7 @@ addEventListener('resize', () => setTimeout(mhFit, 60));
 if (document.fonts) document.fonts.ready.then(() => setTimeout(mhFit, 50));
 function mhMode(tab) {
   const m = $('menu'), on = !VIEW && menuState() === 'start';
-  m.classList.toggle('m-game', !VIEW && menuState() !== 'start'); if (!VIEW && menuState() !== 'start') m.style.setProperty('--pzimg', 'url(' + mhImg() + 'tisch-' + MH_LANG + '-' + TABLE_ID + '.webp?v=' + (T7 ? 6 : 2) + ')');
+  m.classList.toggle('m-game', !VIEW && menuState() !== 'start'); if (!VIEW && menuState() !== 'start') m.style.setProperty('--pzimg', 'url(' + mhImg() + 'tisch-' + MH_LANG + '-' + TABLE_ID + '.webp?v=' + (T7 ? 7 : 2) + ')');
   m.classList.toggle('m-home', on); m.classList.toggle('mh-tab-home', on && tab === 'home');
   if (on && tab === 'home') requestAnimationFrame(mhFit);
   m.classList.toggle('mg-home', !VIEW && menuState() !== 'start' && tab === 'home');   // Pause/Spielende: Karte so hoch wie ihr Inhalt
@@ -7682,7 +7682,7 @@ function mhMode(tab) {
   const sp = mhStrip();
   if (!sp.firstChild) {
     sp.innerHTML = MH_ORDER.map(id => id === 'dino' ? `<button class="mh-tile soon" disabled style="background-image:url(${mhImg()}mini-dino.webp)" aria-label="Neuer Tisch, bald verfügbar"><em>Bald</em><b>Neuer Tisch</b></button>`
-      : `<button class="mh-tile" data-pick="${id}" aria-pressed="false" style="background-image:url(${mhImg()}mini-${id}.webp${id === "wildfang" ? "?v=6" : ""})"><b>${esc(TBL_NAME[id])}</b></button>`).join('');
+      : `<button class="mh-tile" data-pick="${id}" aria-pressed="false" style="background-image:url(${mhImg()}mini-${id}.webp${id === "wildfang" ? "?v=7" : ""})"><b>${esc(TBL_NAME[id])}</b></button>`).join('');
     sp.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => { if (PICK !== b.dataset.pick) pickTable(b.dataset.pick); }));
     sp.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && sp.scrollWidth > sp.clientWidth + 2) { sp.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
   }
@@ -7694,14 +7694,14 @@ let mhPreDone = false; const mhPreKeep = [];
 function mhPre(first) {
   if (mhPreDone) return; mhPreDone = true;
   const ids = MH_ORDER.filter(t => t !== 'dino' && t !== first);
-  const next = () => { const id = ids.shift(); if (!id) return; const im = new Image(); mhPreKeep.push(im); im.decoding = 'async'; im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => setTimeout(next, 60)); }; im.onerror = () => setTimeout(next, 200); im.src = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 6 : 2); };
+  const next = () => { const id = ids.shift(); if (!id) return; const im = new Image(); mhPreKeep.push(im); im.decoding = 'async'; im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => setTimeout(next, 60)); }; im.onerror = () => setTimeout(next, 200); im.src = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 7 : 2); };
   setTimeout(next, 1200);
 }
 function mhApply(id) {
   try { mhPre(id); } catch (e) {}
   const sp = mhStrip(), slot = document.querySelector('#paneHome .mh'); if (slot && mhStw.parentNode !== slot) slot.appendChild(mhStw);
   sp.querySelectorAll('[data-pick]').forEach(b => { const on = b.dataset.pick === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); if (on && sp.scrollWidth > sp.clientWidth + 2) { const x = b.offsetLeft - (sp.clientWidth - b.offsetWidth) / 2; if (Math.abs(sp.scrollLeft - x) > 4) sp.scrollTo({ left: x, behavior: 'smooth' }); } }); mhDots();
-  const url = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 6 : 2);
+  const url = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 7 : 2);
   if (url !== mhBgUrl) {
     mhBgUrl = url;
     const L = $('mhBg').querySelectorAll('i'), cur = L[0].classList.contains('on') ? L[0] : L[1], nxt = cur === L[0] ? L[1] : L[0];
@@ -8459,7 +8459,7 @@ function renderHs() {
   const ttl = pane.querySelector('.hs-head .pane-title'); if (!ttl.textContent) ttl.textContent = 'Bestenliste';   // feste Überschrift: Banner bleibt gleich hoch, die Knöpfe zeigen die Ansicht
   pane.querySelectorAll('[data-hsv]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hsv === hsCur));
   pane.querySelectorAll('[data-hst]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hst === hsTbl));
-  const img = `${hsI}tisch-${hsL}-${hsTbl}.webp?v=6`, hd = pane.querySelector('.hs-head');
+  const img = `${hsI}tisch-${hsL}-${hsTbl}.webp?v=7`, hd = pane.querySelector('.hs-head');
   if (pane.dataset.img !== img) { pane.dataset.img = img; const im = new Image(); const set = () => { if (pane.dataset.img === img) hd.style.setProperty('--hsimg', `url(${img})`); }; im.onload = set; im.src = img; if (im.complete) set(); }
   if (pane.dataset.lead !== lead) { pane.dataset.lead = lead; pane.querySelector('.pane-lead').innerHTML = lead; }
   if (pane.dataset.note !== notes[hsCur]) { pane.dataset.note = notes[hsCur]; pane.querySelector('.note').textContent = notes[hsCur]; }
@@ -12590,7 +12590,7 @@ try {
   else if (!touchDevice && !(localStorage.getItem('kb-intro') || localStorage.getItem(KEY + '-hs'))) { camMode = 6; localStorage.setItem('nachtfalter-cam', '6'); }
   else if (touchDevice && !(localStorage.getItem('kb-intro') || localStorage.getItem(KEY + '-hs'))) { camMode = innerHeight > innerWidth ? 10 : 6; localStorage.setItem('nachtfalter-cam', String(camMode)); }   // neue Spieler: am PC „Flach“, am Handy „Tisch“
 } catch (e) {}
-function camBox() { document.body.classList.toggle('nobox', (WF.x && WF.mode === 'play') || [1, 2, 3, 5, 9, 11].includes(camMode)); }   // Anzeigetafel nicht im Bild
+function camBox() { document.body.classList.toggle('nobox', WF.x && WF.mode === 'play' ? !(WF.w && WF.w.S.box) : [1, 2, 3, 5, 9, 11].includes(camMode)); }   // Anzeigetafel nicht im Bild
 camBox();
 const UP_WORLD = new THREE.Vector3(0, 1, 0), UP_TABLE = new THREE.Vector3(0, Math.sin(.12), -Math.cos(.12));
 const camPos = new THREE.Vector3(0, 40, 45), camLook = new THREE.Vector3(0, 0, 0);
@@ -13301,6 +13301,7 @@ function wfLoad() {
     ready() { if (WF.f !== f) return; WF.w = f.contentWindow.wf; WF.ok = true; WF.done(); wfTick(); },
     fail() { if (WF.f === f) wfDead(); },
     frame() {},
+    best() { return Math.max(hiscores[0]?.s || 0, LIFE.best || 0); },
     flipSnd() { try { const it = ltEq('snd'); if (it && LT_SND[it.id]) { buzz(8); LT_SND[it.id](); return true; } } catch (e) {} return false; },
     tap() { try { window.dispatchEvent(new Event('pointerdown')); } catch (e) {} if (WF.mode === 'play' && S.over && !S.go && !menuOpen()) openMenu('home'); },
     key(e, on) {   // Tasten laufen immer durch das Hauptspiel
@@ -13318,7 +13319,7 @@ function wfLoad() {
   WF.to = setTimeout(() => { if (WF.f === f && !WF.ok) wfDead(); }, 45000);
 }
 function wfWies() {   // leere Wiese, bis der Flipper darauf landet (gleiches Bild wie im Tisch, darum ohne Sprung)
-  let w = $('wfW'); if (!w) { w = document.createElement('div'); w.id = 'wfW'; w.innerHTML = '<i></i><b><u></u>' + (window.__LANG === 'en' ? 'Table on its way' : 'Tisch wird geliefert') + '</b>'; w.style.setProperty('--wiese', 'url("' + new URL((location.pathname.includes('/entwicklung/') ? '../' : '') + 'wildfang-wiese.webp' + (location.search || '?') + '&b=3', location.href).href + '")'); canvas.after(w); }
+  let w = $('wfW'); if (!w) { w = document.createElement('div'); w.id = 'wfW'; w.innerHTML = '<i></i><b><u></u>' + (window.__LANG === 'en' ? 'Table on its way' : 'Tisch wird geliefert') + '</b>'; w.style.setProperty('--wiese', 'url("' + new URL((location.pathname.includes('/entwicklung/') ? '../' : '') + 'wildfang-wiese.webp' + (location.search || '?') + '&b=4', location.href).href + '")'); canvas.after(w); }
   return w;
 }
 function wfDrop() { clearTimeout(WF.to); const f = WF.f; WF.f = WF.w = null; WF.ok = false; WF.mode = ''; document.body.classList.remove('wflive', 'wfplay', 'wfpre'); WF.on = false; if (f) { try { f.contentWindow.__off && f.contentWindow.__off(); } catch (e) {} f.remove(); } }
