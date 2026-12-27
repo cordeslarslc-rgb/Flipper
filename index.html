@@ -25,12 +25,18 @@
 <link rel="preload" href="fonts/bungee-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="vendor/three/three.module.js">
+<script>try { if (localStorage.getItem('flipper-table') === 'wildfang' && window.fetch) for (const f of ['wildfang.html' + location.search, 'wildfang-bilder.webp' + (location.search || '?') + '&b=3', 'wildfang-wiese.webp' + (location.search || '?') + '&b=3']) fetch((location.pathname.includes('/entwicklung/') ? '../' : '') + f).then(r => r.blob()).catch(() => {}); } catch (e) {}</script>
+<script>try { if (localStorage.getItem('flipper-table') === 'wildfang' && window.fetch) { const v = window.__WFvor = {}, o = (location.pathname.includes('/entwicklung/') ? '../' : ''), q = location.search || '?', hol = f => fetch(o + f).then(r => r.ok ? r.blob() : null).catch(() => null); v['wildfang-bilder.webp'] = hol('wildfang-bilder.webp' + q + '&b=3'); v['wildfang-wiese.webp'] = hol('wildfang-wiese.webp' + q + '&b=3'); } } catch (e) {}</script>
+<script>try { if (localStorage.getItem('flipper-table') === 'wildfang' && window.fetch) { const v = window.__WFvor = {}, o = (location.pathname.includes('/entwicklung/') ? '../' : ''), q = location.search || '?', hol = f => fetch(o + f).then(r => r.ok ? r.blob() : null).catch(() => null); v['wildfang-bilder.webp'] = hol('wildfang-bilder.webp' + q + '&b=3'); v['wildfang-wiese.webp'] = hol('wildfang-wiese.webp' + q + '&b=3'); } } catch (e) {}</script>
+<script>try { if (localStorage.getItem('flipper-table') === 'wildfang' && window.fetch) { const v = window.__WFvor = {}, o = (location.pathname.includes('/entwicklung/') ? '../' : ''), q = location.search || '?', hol = f => fetch(o + f).then(r => r.ok ? r.blob() : null).catch(() => null); v['wildfang-bilder.webp'] = hol('wildfang-bilder.webp' + q + '&b=3'); v['wildfang-wiese.webp'] = hol('wildfang-wiese.webp' + q + '&b=3'); } } catch (e) {}</script>
+<script>try { if (localStorage.getItem('flipper-table') === 'wildfang' && window.fetch) { const v = window.__WFvor = {}, o = (location.pathname.includes('/entwicklung/') ? '../' : ''), q = location.search || '?', hol = f => fetch(o + f).then(r => r.ok ? r.blob() : null).catch(() => null); v['wildfang-bilder.webp'] = hol('wildfang-bilder.webp' + q + '&b=3'); v['wildfang-wiese.webp'] = hol('wildfang-wiese.webp' + q + '&b=3'); } } catch (e) {}</script>
 <script>window.__ERR = [];(function () {   // Fehler so früh wie möglich mitschreiben; gesendet wird später (Absturz-Meldung)
   function p(m, s, l, k) { if (__ERR.length < 30) __ERR.push({ m: String(m == null ? '' : m).slice(0, 400), s: String(s || '').slice(0, 300), l: l | 0, k: k, t: Math.round(performance.now()) }); }
   addEventListener('error', function (e) { var t = e.target; if (t && t !== window && (t.src || t.href)) p('Ladefehler ' + (t.tagName || ''), t.src || t.href, 0, 'res'); else p(e.message, (e.error && e.error.stack) || e.filename, e.lineno, 'err'); }, true);
   addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
   window.__errPush = p;
 })();</script>
+<script>try { if (localStorage.getItem('flipper-table') === 'wildfang' && window.fetch) { const v = window.__WFvor = {}, o = (location.pathname.includes('/entwicklung/') ? '../' : ''), q = location.search || '?', hol = f => fetch(o + f).then(r => r.ok ? r.blob() : null).catch(() => null); v['wildfang-bilder.webp'] = hol('wildfang-bilder.webp' + q + '&b=3'); v['wildfang-wiese.webp'] = hol('wildfang-wiese.webp' + q + '&b=3'); } } catch (e) {}</script>
 <style>
 @font-face { font-family: "Bungee"; font-weight: 400; font-display: block; src: url("fonts/bungee-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: swap; src: url("fonts/barlow-condensed-latin-500-normal.woff2") format("woff2"); }
@@ -2372,6 +2378,10 @@ body.caming.wfcam #wfF { z-index: 0; }
 #wfW { position: absolute; inset: 0; z-index: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity .4s ease; pointer-events: none; }
 #wfW::before { content: ''; position: absolute; inset: 0; background: var(--wiese) center / cover no-repeat; transform: scale(1.05); }
 #wfW i { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(255,250,190,.75), rgba(190,255,120,.28) 55%, transparent); animation: wfPuls 1.1s ease-in-out infinite alternate; }
+#wfW b { position: absolute; left: var(--wx, 70%); top: var(--wy, 60%); transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; padding: 9px 16px 9px 11px; border-radius: 99px; background: rgba(12,16,48,.78); color: #fff; font: 400 1rem/1.1 "Lilita One", var(--display, sans-serif); letter-spacing: .02em; white-space: nowrap; animation: wfDa .35s .7s ease-out both; }
+#wfW u { width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 3px solid rgba(255,255,255,.25); border-top-color: #ffd84d; animation: wfRund .8s linear infinite; }
+body.wflive #wfW b { display: none; }
+@keyframes wfDa { from { opacity: 0; } } @keyframes wfRund { to { transform: rotate(1turn); } }
 @keyframes wfPuls { from { opacity: .25; scale: .8; } to { opacity: .8; scale: 1.08; } }
 @media (prefers-reduced-motion: reduce) { #wfW i { animation: none; opacity: .5; } }
 body:is(.wflive, .wfpre) #wfW { opacity: 1; visibility: visible; }
@@ -2452,6 +2462,9 @@ addEventListener('resize', function () { window.__fixH(); }); document.addEventL
 <div id="app">
 <script>window.__fixH();</script>
   <canvas id="c" aria-label="3D-Flipper-Spielfeld"></canvas>
+<script>try { if (localStorage.getItem('flipper-table') === 'wildfang') { const f = window.__WFfr = document.createElement('iframe'); f.id = 'wfF'; f.title = 'Kuhle Bande'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.setAttribute('allow', 'autoplay; gamepad'); f.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;border:0;opacity:0;visibility:hidden;pointer-events:none';
+  window.__WF = { lang: window.__LANG === 'en' ? 'en' : 'de', ac() { return null; }, los: new Promise(ok => { window.__WFlos = ok; setTimeout(ok, 20000); }), ready() { this.r = 1; f.contentWindow.wf.S.show = 0; }, fail() { this.x = 1; }, frame() {}, flipSnd() { return false; }, tap() {}, key() { return false; }, ballEnd() {}, over() {}, caught() {} };
+  f.src = (location.pathname.includes('/entwicklung/') ? '../' : '') + 'wildfang.html' + location.search; document.getElementById('c').after(f); } } catch (e) {}</script>
   <div class="hud">
     <h1 id="brandTitle">Nachtfalter</h1>
     <div class="stats">
@@ -7646,7 +7659,7 @@ function mhTiles() {
 let mpT = 0, mpU = ''; const MP_IMG = [];
 function menuPrefetch() {
   const ids = Object.keys(HALL_OF);
-  if (!MP_IMG.length && typeof mhU !== 'function') ids.forEach(id => { const im = new Image(); im.decoding = 'async'; im.src = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 5 : 2); MP_IMG.push(im); });
+  if (!MP_IMG.length && typeof mhU !== 'function') ids.forEach(id => { const im = new Image(); im.decoding = 'async'; im.src = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 6 : 2); MP_IMG.push(im); });
   if (!(CLOUD.web || CLOUD.ready) || (mpU === String(CLOUD.uid) && Date.now() - mpT < 30000)) return; mpT = Date.now(); mpU = String(CLOUD.uid);
   ids.forEach((t, i) => setTimeout(() => {
     try {
@@ -7687,7 +7700,7 @@ addEventListener('resize', () => setTimeout(mhFit, 60));
 if (document.fonts) document.fonts.ready.then(() => setTimeout(mhFit, 50));
 function mhMode(tab) {
   const m = $('menu'), on = !VIEW && menuState() === 'start';
-  m.classList.toggle('m-game', !VIEW && menuState() !== 'start'); if (!VIEW && menuState() !== 'start') m.style.setProperty('--pzimg', 'url(' + mhImg() + 'tisch-' + MH_LANG + '-' + TABLE_ID + '.webp?v=' + (T7 ? 5 : 2) + ')');
+  m.classList.toggle('m-game', !VIEW && menuState() !== 'start'); if (!VIEW && menuState() !== 'start') m.style.setProperty('--pzimg', 'url(' + mhImg() + 'tisch-' + MH_LANG + '-' + TABLE_ID + '.webp?v=' + (T7 ? 6 : 2) + ')');
   m.classList.toggle('m-home', on); m.classList.toggle('mh-tab-home', on && tab === 'home');
   if (on && tab === 'home') requestAnimationFrame(mhFit);
   m.classList.toggle('mg-home', !VIEW && menuState() !== 'start' && tab === 'home');   // Pause/Spielende: Karte so hoch wie ihr Inhalt
@@ -7698,7 +7711,7 @@ function mhMode(tab) {
   const sp = mhStrip();
   if (!sp.firstChild) {
     sp.innerHTML = MH_ORDER.map(id => id === 'dino' ? `<button class="mh-tile soon" disabled style="background-image:url(${mhImg()}mini-dino.webp)" aria-label="Neuer Tisch, bald verfügbar"><em>Bald</em><b>Neuer Tisch</b></button>`
-      : `<button class="mh-tile" data-pick="${id}" aria-pressed="false" style="background-image:url(${mhImg()}mini-${id}.webp${id === "wildfang" ? "?v=5" : ""})"><b>${esc(TBL_NAME[id])}</b></button>`).join('');
+      : `<button class="mh-tile" data-pick="${id}" aria-pressed="false" style="background-image:url(${mhImg()}mini-${id}.webp${id === "wildfang" ? "?v=6" : ""})"><b>${esc(TBL_NAME[id])}</b></button>`).join('');
     sp.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => { if (PICK !== b.dataset.pick) pickTable(b.dataset.pick); }));
     sp.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && sp.scrollWidth > sp.clientWidth + 2) { sp.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
   }
@@ -7710,14 +7723,14 @@ let mhPreDone = false; const mhPreKeep = [];
 function mhPre(first) {
   if (mhPreDone) return; mhPreDone = true;
   const ids = MH_ORDER.filter(t => t !== 'dino' && t !== first);
-  const next = () => { const id = ids.shift(); if (!id) return; const im = new Image(); mhPreKeep.push(im); im.decoding = 'async'; im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => setTimeout(next, 60)); }; im.onerror = () => setTimeout(next, 200); im.src = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 5 : 2); };
+  const next = () => { const id = ids.shift(); if (!id) return; const im = new Image(); mhPreKeep.push(im); im.decoding = 'async'; im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => setTimeout(next, 60)); }; im.onerror = () => setTimeout(next, 200); im.src = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 6 : 2); };
   setTimeout(next, 1200);
 }
 function mhApply(id) {
   try { mhPre(id); } catch (e) {}
   const sp = mhStrip(), slot = document.querySelector('#paneHome .mh'); if (slot && mhStw.parentNode !== slot) slot.appendChild(mhStw);
   sp.querySelectorAll('[data-pick]').forEach(b => { const on = b.dataset.pick === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); if (on && sp.scrollWidth > sp.clientWidth + 2) { const x = b.offsetLeft - (sp.clientWidth - b.offsetWidth) / 2; if (Math.abs(sp.scrollLeft - x) > 4) sp.scrollTo({ left: x, behavior: 'smooth' }); } }); mhDots();
-  const url = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 5 : 2);
+  const url = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 6 : 2);
   if (url !== mhBgUrl) {
     mhBgUrl = url;
     const L = $('mhBg').querySelectorAll('i'), cur = L[0].classList.contains('on') ? L[0] : L[1], nxt = cur === L[0] ? L[1] : L[0];
@@ -8475,7 +8488,7 @@ function renderHs() {
   const ttl = pane.querySelector('.hs-head .pane-title'); if (!ttl.textContent) ttl.textContent = 'Bestenliste';   // feste Überschrift: Banner bleibt gleich hoch, die Knöpfe zeigen die Ansicht
   pane.querySelectorAll('[data-hsv]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hsv === hsCur));
   pane.querySelectorAll('[data-hst]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hst === hsTbl));
-  const img = `${hsI}tisch-${hsL}-${hsTbl}.webp?v=5`, hd = pane.querySelector('.hs-head');
+  const img = `${hsI}tisch-${hsL}-${hsTbl}.webp?v=6`, hd = pane.querySelector('.hs-head');
   if (pane.dataset.img !== img) { pane.dataset.img = img; const im = new Image(); const set = () => { if (pane.dataset.img === img) hd.style.setProperty('--hsimg', `url(${img})`); }; im.onload = set; im.src = img; if (im.complete) set(); }
   if (pane.dataset.lead !== lead) { pane.dataset.lead = lead; pane.querySelector('.pane-lead').innerHTML = lead; }
   if (pane.dataset.note !== notes[hsCur]) { pane.dataset.note = notes[hsCur]; pane.querySelector('.note').textContent = notes[hsCur]; }
@@ -13304,13 +13317,14 @@ setInterval(() => {
 cloudInit();
 liveInit();
 // ---------- Kuhle Bande: eigener Tisch in wildfang.html ----------
-if (VIEW) WF.x = false;
+if (VIEW) { WF.x = false; if (window.__WFfr) { window.__WFfr.remove(); window.__WFfr = null; } }
 const wfLite = () => { try { return !!(navigator.connection && navigator.connection.saveData) || (navigator.deviceMemory || 8) < 3; } catch (e) { return false; } };
 function wfLoad() {
   if (WF.f || WF.dead) return;
-  const f = document.createElement('iframe'); f.id = 'wfF'; f.title = 'Kuhle Bande'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.setAttribute('allow', 'autoplay; gamepad');
+  const vor = window.__WFfr && window.__WFfr.isConnected ? window.__WFfr : null, st = vor && window.__WF; window.__WFfr = null;
+  const f = vor || document.createElement('iframe'); if (vor) f.style.cssText = ''; f.id = 'wfF'; f.title = 'Kuhle Bande'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.setAttribute('allow', 'autoplay; gamepad');
   WF.p = new Promise(ok => { WF.done = ok; });
-  window.__WF = {
+  window.__WF = Object.assign(st || {}, {
     lang: window.__LANG === 'en' ? 'en' : 'de',
     ac() { try { audio(); } catch (e) {} return typeof ac === 'undefined' ? null : ac; },
     ready() { if (WF.f !== f) return; WF.w = f.contentWindow.wf; WF.ok = true; WF.done(); wfTick(); },
@@ -13325,13 +13339,15 @@ function wfLoad() {
     ballEnd(n, extra) { wfSync(); if (!extra && BATTLE && BATTLE.running) battleBallDone(n, S.score); },
     over() { wfSync(); if (!S.over) { S.goBonus = ''; gameOver(); } },
     caught(c) { G.catches = (G.catches | 0) + 1; S.catches = G.catches; VI[c] = (VI[c] | 0) + 1; try { localStorage.setItem('wildfang-viecher', JSON.stringify(VI)); } catch (e) {} },
-  };
-  f.src = (location.pathname.includes('/entwicklung/') ? '../' : '') + 'wildfang.html' + location.search;
-  WF.f = f; canvas.after(f); wfWies();
+  });
+  WF.f = f;
+  if (!vor) { f.src = (location.pathname.includes('/entwicklung/') ? '../' : '') + 'wildfang.html' + location.search; canvas.after(f); }
+  else if (st.r || st.x) setTimeout(() => { if (WF.f !== f) return; st.r ? window.__WF.ready() : window.__WF.fail(); }, 0);
+  wfWies();
   WF.to = setTimeout(() => { if (WF.f === f && !WF.ok) wfDead(); }, 45000);
 }
 function wfWies() {   // leere Wiese, bis der Flipper darauf landet (gleiches Bild wie im Tisch, darum ohne Sprung)
-  let w = $('wfW'); if (!w) { w = document.createElement('div'); w.id = 'wfW'; w.innerHTML = '<i></i>'; w.style.setProperty('--wiese', 'url("' + new URL((location.pathname.includes('/entwicklung/') ? '../' : '') + 'wildfang-wiese.webp' + (location.search || '?') + '&b=2', location.href).href + '")'); canvas.after(w); }
+  let w = $('wfW'); if (!w) { w = document.createElement('div'); w.id = 'wfW'; w.innerHTML = '<i></i><b><u></u>' + (window.__LANG === 'en' ? 'Table on its way' : 'Tisch wird geliefert') + '</b>'; w.style.setProperty('--wiese', 'url("' + new URL((location.pathname.includes('/entwicklung/') ? '../' : '') + 'wildfang-wiese.webp' + (location.search || '?') + '&b=3', location.href).href + '")'); canvas.after(w); }
   return w;
 }
 function wfDrop() { clearTimeout(WF.to); const f = WF.f; WF.f = WF.w = null; WF.ok = false; WF.mode = ''; document.body.classList.remove('wflive', 'wfplay', 'wfpre'); WF.on = false; if (f) { try { f.contentWindow.__off && f.contentWindow.__off(); } catch (e) {} f.remove(); } }
@@ -13455,10 +13471,11 @@ function wfHud() {   // dieselben Anzeigen wie auf den anderen Tischen
 }
 let wfCw = null, wfGoEl = null, wfBauEl = null, wfAway = 0;
 function wfTick() {
+  if (window.__WFlos && window.__flipperReady) { const q = window.__WFlos; window.__WFlos = null; setTimeout(q, 60); }
   camSync(); const want = wfWant(); { const w = camWF(); if (w !== wfCw) { wfCw = w; camUI(); } } camBox();
   if (want || WF.x) { if (!WF.f && !WF.dead && (WF.x || window.__flipperReady)) wfLoad(); }
   const pre = want && !WF.wait && !WF.on; if (PICK !== 'wildfang' || WF.mode === 'play') WF.on = false;
-  if (pre || document.body.classList.contains('wfpre')) { const w = wfWies(); if (pre) { const q = wfRect(), e = w.firstChild; e.style.cssText = `left:${q[0] + q[2] / 2}px;top:${q[1] + q[3] * .74}px;width:${Math.min(q[2] * .8, q[3] * .75)}px;height:${q[3] * .3}px`; } document.body.classList.toggle('wfpre', pre); }
+  if (pre || document.body.classList.contains('wfpre')) { const w = wfWies(); if (pre) { const q = wfRect(), e = w.firstChild; w.style.setProperty('--wx', q[0] + q[2] / 2 + 'px'); w.style.setProperty('--wy', q[1] + q[3] * .52 + 'px'); e.style.cssText = `left:${q[0] + q[2] / 2}px;top:${q[1] + q[3] * .74}px;width:${Math.min(q[2] * .8, q[3] * .75)}px;height:${q[3] * .3}px`; } document.body.classList.toggle('wfpre', pre); }
   if (WF.ok) {
     wfVol(); wfLook();
     if (WF.wait && !S.over) wfGo();
@@ -13472,7 +13489,7 @@ function wfTick() {
     else if (WF.mode === 'play') WF.w.S.show = S.paused && WF.w.G0.paused && menuOpen() && !ced ? 0 : 1;
     if (ced) WF.w.edit(true, CE.o);
     // erst ein paar Bilder unsichtbar aufwärmen, dann landet der Tisch
-    if (live && !ced && !WF.on && WF.w.S.warm > 5) { WF.on = true; WF.f.classList.add('sofort'); WF.w.enter(); }
+    if (live && !ced && !WF.on && WF.w.S.warm > 2) { WF.on = true; WF.f.classList.add('sofort'); WF.w.enter(); }
     if (ced) WF.w.S.hold = false;
     const da = live && (ced || WF.on);
     document.body.classList.toggle('wflive', da); WF.f.classList.toggle('on', da || (WF.mode === 'play' && WF.x)); if (da) document.body.classList.remove('wfpre');
@@ -13491,7 +13508,7 @@ function wfTick() {
 }
 WF.say = (m, t, small) => { if (WF.ok && WF.mode === 'play' && m) WF.w.say(window.__tr ? window.__tr(m) : m, '', Math.min(2.4, t)); };
 setInterval(() => { try { wfTick(); } catch (e) { if (!WF.err) { WF.err = 1; console.warn('wf', e); } } }, 120);
-if (WF.x) { wfLoad(); try { if (sessionStorage.getItem('flipper-autostart')) { const q = WF.p.then(() => {}); PIR_ALL.push(q); } } catch (e) {} }
+if (WF.x) { wfLoad(); try { if (sessionStorage.getItem('flipper-autostart')) { if (window.__WFlos) { window.__WFlos(); window.__WFlos = null; } const q = WF.p.then(() => {}); PIR_ALL.push(q); } } catch (e) {} }
 let swMenu = null; try { swMenu = JSON.parse(sessionStorage.getItem('flipper-swmenu') || 'null'); sessionStorage.removeItem('flipper-swmenu'); } catch (e) {}
 if (!VIEW) { if (ss.get('flipper-open-live')) { ss.del('flipper-open-live'); openMenu('live'); } else openMenu(swMenu && MENU_GROUPS[groupOf(swMenu.tab)] ? swMenu.tab : 'home'); }
 if (swMenu && swMenu.y > 0) { const mb = $('menuBody'); let touched = false; const stop = () => { touched = true; }; mb.addEventListener('pointerdown', stop, { once: true }); mb.addEventListener('wheel', stop, { once: true });

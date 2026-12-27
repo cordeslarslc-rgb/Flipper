@@ -1391,17 +1391,11 @@ IncidentLight directLight;
 	#if defined( USE_SHADOWMAP ) && NUM_POINT_LIGHT_SHADOWS > 0
 	PointLightShadow pointLightShadow;
 	#endif
-	#pragma unroll_loop_start
 	for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) {
 		pointLight = pointLights[ i ];
 		getPointLightInfo( pointLight, geometryPosition, directLight );
-		#if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_POINT_LIGHT_SHADOWS )
-		pointLightShadow = pointLightShadows[ i ];
-		directLight.color *= ( directLight.visible && receiveShadow ) ? getPointShadow( pointShadowMap[ i ], pointLightShadow.shadowMapSize, pointLightShadow.shadowIntensity, pointLightShadow.shadowBias, pointLightShadow.shadowRadius, vPointShadowCoord[ i ], pointLightShadow.shadowCameraNear, pointLightShadow.shadowCameraFar ) : 1.0;
-		#endif
 		if ( directLight.visible ) RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );
 	}
-	#pragma unroll_loop_end
 #endif
 #if ( NUM_SPOT_LIGHTS > 0 ) && defined( RE_Direct )
 	SpotLight spotLight;
@@ -6397,56 +6391,20 @@ r2.dispose()
 return cv}const wxPcs={}
 const wfPre={}
 const wxPic=(n,f,o)=>{const k=n+"";return wxPcs[k]??=wfPre[k]||wxInk(f,o)}
-function wxKuh(b=0,q={}){const F="#ffcf88",F1="#ffe4b4",F2="#f0ab5a",Br="#b4521e",Dk="#3a1c10",Ro="#ffa49e",Ho="#ffeccb",G=new THREE.Group,H=G.h=new THREE.Group
-G.li=kMat("#ffe23a",{e:1.6,r:.1})
-const ha=(X,Y,Z)=>Y<-.45?F2:sin(7*X+2*Y)+sin(6*Z-3*X)>1.25?F2:Y>.55?F1:F
-wxMk(o=>{const{e:e,y:y,t:t,s:s,f:f,k:k}=o,St=(c,p,r)=>t(c,p,r,12,7)
-if(b){e(F2,.94,.56,.76,0,.34,-.05)
-f(ha,.96,.6,.79,0,.36,-.05,.19,{d:15,g:.6})
-for(let i=0;i<30;i++){const a=2.7*(i/29-.5),w=.05*sin(5*i),x=1.02*sin(a),z=.8*cos(a)-.05
-St([F,F1,F2][i%3],[[.86*x,.72,.84*z],[1.08*x,.42,1.06*z],[1.14*x+w,.1+.06*sin(3*i),1.1*z]],[.05,.06,.012])}}else{e(F2,.68,.58,.9,0,1.06,-.45)
-f(ha,.7,.6,.92,0,1.08,-.45,.2,{d:25,g:.9})
-for(const x of[-.38,.38])for(const z of[.16,-1]){e(F2,.23,.36,.24,x,.5,z)
-f(ha,.24,.36,.25,x,.5,z,.13,{d:25,g:.9})
-y(Dk,.2,.25,.2,x,.1,z)
-e(Dk,.2,.07,.21,x,.19,z)}t(F,[[0,1.35,-1.28],[.2,1.5,-1.52],[.42,1.2,-1.62],[.5,.8,-1.6]],[.07,.06,.055,.05],18,8)
-for(let i=0;i<5;i++)St([F,F1,F2][i%3],[[.5,.86,-1.6],[.5+.09*(i-2),.66,-1.6+.05*sin(i)],[.5+.05*(i-2),.4,-1.6]],[.05,.085,.006])}},G)
-wxMk(o=>{const{e:e,t:t,s:s,f:f,g:g}=o
-e(F2,.66,.62,.58,0,.66,.05)
-b&&(e(F2,.56,.36,.5,0,.02,-.04),f(F,.6,.3,.52,0,.02,-.04,.08,{d:20}))
-f(ha,.68,.64,.6,0,.66,.05,(X,Y,Z)=>Z>.45?.045:.17,{d:26,g:.8})
-e(F,.36,.36,.4,0,.62,.42)
-f(F1,.33,.34,.38,0,.68,.4,.04,{d:26,g:.4})
-e(Ro,.43,.28,.3,0,.36,.66)
-e(Ro,.34,.16,.26,0,.2,.6)
-s(q=>{e(Ro,.17,.13,.12,.2*q,.43,.83)
-e("#6e2a24",.055,.08,.035,.2*q,.43,.94,-.1,.25*q,.35*q)
-e("#ff9184",.11,.07,.04,.49*q,.52,.5,0,.8*q,0)})
-t("#8a3a34",[[-.27,.29,.86],[-.14,.225,.935],[0,.21,.955],[.14,.225,.935],[.27,.29,.86]],[.012,.02,.022,.02,.012],16,7)
-g(.33,.83,.52,.185,"#8a4a1c",{ry:.36,d:"#24100a"})
-s(q=>{for(let i=0;i<3;i++)t("#24100a",[[q*(.44+.03*i),.98-.07*i,.55-.03*i],[q*(.52+.035*i),1.05-.075*i,.565-.03*i],[q*(.58+.04*i),1.12-.085*i,.55-.03*i]],[.022,.016,.003],7,6)
-e(F2,.44,.2,.1,.98*q,.7,-.04,0,-.25*q,.42*-q)
-f((X,Y,Z)=>Y>.3?F1:F,.45,.21,.11,.98*q,.7,-.08,.15,{d:21,g:1.2,rz:.42*-q})
-e(Br,.33,.135,.05,1*q,.68,.16,0,-.1*q,.42*-q)
-e("#e8925a",.2,.065,.03,.97*q,.68,.2,0,-.1*q,.42*-q)
-for(let i=0;i<7;i++){const x=.84+.09*i,h=.62-.045*i
-t([F,F1,F2][i%3],[[q*x,h,.02],[q*(x+.04),h-.15,.06],[q*(x+.02),h-.32-.05*(i&1),.05]],[.05,.055,.012],9,7)}})
-const R=mulberry(11)
-for(let r=0;r<4;r++)for(let i=0;i<19-r;i++){const n=18-r,u=2*i/n-1,sw=.07*(R()-.5),c=abs(u),ln=[.21,.17,.12,.08][r]+.24*c*c+.06*R(),w=1+.05*r,k_=.8+.35*R()
-t([F,F1,F2,F1,F,F1][(i*5+r*2)%6],[[.08*u,1.28+.04*r,-.2],[.38*u*w,1.38+.035*r-.06*u*u,.1],[.6*u*w+.3*sw,1.27+.03*r-.11*u*u,.42-.17*u*u+.03*r],[.7*u*w+sw,1.25-.55*ln-.1*u*u,.57-.23*u*u+.03*r],[.71*u*w+1.7*sw,1.25-ln-.1*u*u,.6-.24*u*u+.03*r]],[.05,.075*k_,.07*k_,.05*k_,.012],16,8)}f(ha,.4,.2,.36,0,1.2,-.12,.18,{d:25,g:.5})
-s(q=>{t(Ho,[[.4*q,1.1,-.08],[.78*q,1.13,-.08],[1.08*q,1.3,-.03],[1.2*q,1.62,.03],[1.12*q,1.93,.06]],[.15,.145,.12,.085,.045],26,14)
-t("#b08a64",[[1.135*q,1.88,.056],[1.1*q,1.98,.065],[1.05*q,2.09,.07]],[.053,.04,.006],10,12)
-f(F1,.17,.14,.15,.47*q,1.12,-.08,.09,{d:26,g:.4})})
-if(b){o.o("#7a3e1c",.55,.07,0,.02,.06,PI/2)
-o.o("!d8a020",.09,.024,0,-.08,.65)
-o.l("!ffc52a",[[0,.36],[.09,.34],[.17,.22],[.2,.06],[.28,-.06],[.27,-.1],[0,-.08]],0,-.38,.7)
-e("#7a4a10",.065,.065,.065,0,-.5,.7)}else{o.o("#7a3e1c",.5,.065,0,.02,.02,PI/2-.25)
-o.o("!d8a020",.075,.02,0,-.12,.55)
-o.l("!ffc52a",[[0,.3],[.08,.28],[.15,.18],[.17,.05],[.24,-.05],[.23,-.09],[0,-.07]],0,-.38,.58)
-e("#7a4a10",.055,.055,.055,0,-.48,.58)}},H)
-H.position.set(0,b?.95:1.42,b?.12:.52)
-b||H.scale.setScalar(.95)
-G.add(H)
+const wxKT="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"
+// Die Kuh aus dem Bild: räumlich geformtes Relief, dreht sich immer zum Spieler
+function wxKuh(b=0){const G=new THREE.Group,P=G.p=new THREE.Group,H=G.h=new THREE.Group,w=3.3,h=w*9/8,g=new THREE.PlaneGeometry(w,h,40,45),q=atob(wxKT),a=g.attributes.position
+for(let i=0;i<a.count;i++)a.setZ(i,.72*q.charCodeAt(i)/255-.4)
+g.translate(.06*w,.5*h-.09*h,0)
+g.computeVertexNormals()
+const c=wfPre.kut
+if(c){const t=tex(c),m=new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:"#fff",emissiveIntensity:.5,color:"#9a9a9a",roughness:1,alphaTest:.5,alphaToCoverage:!0})
+const o=new THREE.Mesh(g,m)
+o.castShadow=!0
+o.frustumCulled=!1
+G.m=m
+H.add(o)}P.add(H)
+G.add(P)
 return G}const wxBro=()=>wxMk(o=>{const{e:e,y:y,t:t,s:s,f:f,g:g}=o,B="#2fbe5a",B2="#d8f8a0",D="#0f7a3a"
 e(B,.5,.6,.46,0,1,0)
 f((X,Y,Z)=>Z>.42&&Y<.5&&abs(X)<.62?B2:Y>.3?"#3ace66":B,.5,.6,.46,0,1,0,.08,{d:13})
@@ -8365,7 +8323,8 @@ g2.fill()
 g2.stroke()
 aTxt(g2,"STRUDEL",180,54,70,"#fff",wxD,0,310,wxFn)
 const q=mesh(new THREE.BoxGeometry(1.5,.42,.06),[S.blk,S.blk,S.blk,S.blk,S.pic(c2,.4),S.blk],0,2.36,1.84,G)
-q.rotation.x=-.75}}function wxKuT(S,cm){const G=new THREE.Group
+q.rotation.x=-.75}}const wxKH=[[-.92,2.7,.1],[.78,3.32,0]]
+function wxKuT(S,cm){const G=new THREE.Group
 G.position.copy(W(-4.45,24.75,.45))
 root.add(G)
 const L=[[S.hay,mv(new THREE.CylinderGeometry(.98,1.02,1.5,40),0,.75,0)],[S.red,mv(new THREE.TorusGeometry(1.03,.045,8,44).rotateX(PI/2),0,.45,0)],[S.red,mv(new THREE.TorusGeometry(1.02,.045,8,44).rotateX(PI/2),0,1.1,0)]],R=mulberry(5)
@@ -8373,12 +8332,11 @@ for(let i=0;i<60;i++){const a=6.28*R(),h=.1+1.4*R()
 L.push([1&i?S.hay2:S.hay,tap([[1*sin(a),h,1*cos(a)],[1.07*sin(a+.12),h+.1*(R()-.5),1.07*cos(a+.12)],[1.03*sin(a+.25),h+.2*(R()-.5),1.03*cos(a+.25)]],[.02,.025,.006],5,4)])}for(let i=1;i<6;i++)L.push([S.hay2,mv(new THREE.TorusGeometry(.17*i,.02,5,34).rotateX(PI/2),0,1.51,0)])
 pack(G,L)
 const K=dyn.xKu=wxKuh(1)
-K.scale.setScalar(1.22)
-K.position.y=1.42
+K.position.y=1.46
 G.add(K)
 K.fl=[-1,1].map(s=>{const o=new THREE.Sprite(new THREE.SpriteMaterial({map:radialTex(),color:"#ffe45a",transparent:!0,opacity:.3,blending:THREE.AdditiveBlending,depthWrite:!1}))
 o.scale.setScalar(1.7)
-o.position.set(1.07*s,2.03,.06)
+o.position.set(...wxKH[s>0?1:0])
 K.h.add(o)
 return o})
 K.bz=[0,1].map(()=>{const g=new THREE.BufferGeometry
@@ -9269,12 +9227,17 @@ if(n&&random()<26*dt){const w=v.wh[0]
 gFire(wfWH[0]+Math.cos(w.a)*w.r,w.b.z+.4,-(wfWH[1]+Math.sin(w.a)*w.r),2*rn(),1.5+2*random(),2*rn(),"#8ae4ff",.4)}}{const K=dyn.xKu,z=v.kz>0,ks=v.ks>0,on=z||ks||v.ld>=1||v.lit.rr>.1||2===q?.i||"w"===mk||v.wzL,B=balls.find(b=>b.y>9&&b.x<LX)||{x:0,y:12}
 let a=Math.atan2(B.x+4.45,24.75-B.y)
 a=clamp(a,-.75,.75)
-K.h.rotation.y=lerp(K.h.rotation.y,on?.45*sin(3*t):a,e(3))
-K.h.rotation.x=lerp(K.h.rotation.x,clamp(.02*(B.y-18),-.15,.2)+(z||ks?.2*sin(22*t):.03*sin(1.7*t)),e(6))
+{const Q=K.getWorldPosition(new THREE.Vector3),x=cam.position.x-Q.x,y=cam.position.y-Q.y,z=cam.position.z-Q.z
+K.p.rotation.set(-clamp(.85*Math.atan2(y,Math.hypot(x,z)),0,.8),0,0)
+K.rotation.y=Math.atan2(x,z)
+K.m&&(K.m.emissiveIntensity=.5+.35*(on?abs(sin(9*t)):0))}
+K.h.rotation.y=lerp(K.h.rotation.y,on?.22*sin(3*t):.3*a,e(3))
+K.h.rotation.x=lerp(K.h.rotation.x,z||ks?.1*sin(22*t):.02*sin(1.7*t),e(6))
 K.h.rotation.z=.05*sin(1.1*t)+(z?.12*sin(31*t)*(v.kzT||0):ks?.08*sin(29*t):0)
 const p=on?1:.35+.65*v.ld*max(0,sin(2.3*t))
-K.position.y=1.42+(on?.09*abs(sin(8*t)):0)
-K.scale.setScalar(1.22*(1+.12*(v.kzT||0)+(ks?.05*sin(17*t):0)))
+K.position.y=1.46+(on?.12*abs(sin(8*t)):0)
+K.h.scale.set(1+.008*sin(2.1*t),1-.014*sin(2.1*t),1)
+K.scale.setScalar(1*(1+.12*(v.kzT||0)+(ks?.05*sin(17*t):0)))
 const f=on?.6+.5*sin(24*t)*sin(7*t):.3*v.ld*p
 K.fl.forEach(o=>{o.material.opacity=(calm?.3:.65)*f
 o.scale.setScalar(1.5+(ks?2:.9)*f)})
@@ -9282,7 +9245,7 @@ K.bz.forEach((l,i)=>{l.visible=on&&!calm&&sin(t*(17+6*i)+i)>.1
 if(!l.visible)return
 const P=l.geometry.attributes.position
 for(let k=0;k<14;k++){const u=k/13
-P.setXYZ(k,lerp(-1.06,1.06,u),2.05+.3*sin(u*PI)+(k%13?.22*rn():0),.06+(k%13?.2*rn():0))}P.needsUpdate=!0})}{const A=dyn.xBa,D=(A.h,A.b),E=A.e,z=clamp(v.bz||0,0,1),k=z*z*(3-2*z),h=v.baH||0,x=z>.02?v.bX??.5:.5+.9*sin(.35*t),an=Math.atan2(x+.6,5.5)
+P.setXYZ(k,lerp(wxKH[0][0],wxKH[1][0],u),lerp(wxKH[0][1],wxKH[1][1],u)+.3*sin(u*PI)+(k%13?.22*rn():0),.1+(k%13?.2*rn():0))}P.needsUpdate=!0})}{const A=dyn.xBa,D=(A.h,A.b),E=A.e,z=clamp(v.bz||0,0,1),k=z*z*(3-2*z),h=v.baH||0,x=z>.02?v.bX??.5:.5+.9*sin(.35*t),an=Math.atan2(x+.6,5.5)
 A.rotation.y=lerp(A.rotation.y,an,e(z>.5?14:3))
 const l=lerp(.42,2.68,k)-.25*h*abs(sin(14*t))
 A.se.scale.y=l
@@ -9414,7 +9377,8 @@ dg.textAlign="right"
 dg.fillText(G0.multi?"JACKPOT "+fmt(G0.jackpot):"BONUS "+G0.mult+"x",188,42)}dmdT&&(dmdT.needsUpdate=!0)}const cubeRT=new THREE.WebGLCubeRenderTarget(touch?128:256,{type:THREE.HalfFloatType,generateMipmaps:!0,minFilter:THREE.LinearMipmapLinearFilter})
 let cubeN=-1
 function wfCube(){if(cubeN<0){cubeN=0
-return cube.update(renderer,scene)}const t=renderer.getRenderTarget(),k=[3,0,4,3,1,5,2][cubeN]
+cube.coordinateSystem=renderer.coordinateSystem
+cube.updateCoordinateSystem()}const t=renderer.getRenderTarget(),k=[3,0,4,3,1,5,2][cubeN]
 renderer.setRenderTarget(cubeRT,k)
 renderer.render(scene,cube.children[k])
 renderer.setRenderTarget(t)
@@ -9607,7 +9571,7 @@ wantP.copy(p).addScaledVector(camH,-lerp(5,8.5,camW)).setY(p.y+lerp(3,7,camW))
 wantP.x=clamp(wantP.x,-7.1,7.1)
 wantP.z=clamp(wantP.z,.6-TOP,lerp(4.2,7,camW))
 return 8}let wfWB=null
-async function wfWiese(){try{const im=await createImageBitmap(await(await fetch(wfU("wildfang-wiese.webp"))).blob()),[c,g]=canvas(im.width,im.height)
+async function wfWiese(){try{const im=await createImageBitmap(await wfHol("wildfang-wiese.webp")),[c,g]=canvas(im.width,im.height)
 g.drawImage(im,0,0)
 im.close()
 const t=tex(c)
@@ -9758,7 +9722,7 @@ if(!calm&&fx.shake>.01){cam.position.x+=.18*sin(70*t)*fx.shake
 cam.position.y+=.12*sin(83*t)*fx.shake}scene.matrixWorldAutoUpdate=!1
 if(balls.length){const b=balls[0]
 cube.position.copy(W(b.x,b.y,b.z+R))}scene.updateMatrixWorld()
-if(balls.length&&(!WSK.ball||WSK.ball.mir)&&(1===frame%(WFP.lv<1?2:4)||frame<3)){const b=balls[0]
+if(balls.length&&(!WSK.ball||WSK.ball.mir)&&(1===frame%(WFP.lv<1?2:4)||frame<16&&frame>1)){const b=balls[0]
 cube.position.copy(W(b.x,b.y,b.z+R))
 const vis=ballMesh.map(m=>m.visible)
 ballMesh[0].visible=!1
@@ -10048,8 +10012,9 @@ G0.paused||!G0.playing&&!balls.length&&!wfNoB(dt)||advance(dt)
 if(rollG){const v=G0.demo||G0.paused?0:balls.reduce((s,b)=>max(s,b.rail?1.4*abs(b.v):hypot(b.vx,b.vy)),0)
 rollG.gain.setTargetAtTime(min(.9,.03*v),AC.currentTime,.05)}render(G0.paused?0:dt,dt)
 HOST?.frame(G0.paused||!G0.playing?0:dt)
-frame>60&&wfTempo(raw)}(async function(){await Promise.race([Promise.all([document.fonts.load('500 40px "Barlow Condensed"'),document.fonts.load('400 40px "Lilita One"'),document.fonts.load('700 40px "Barlow Condensed"')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{})
-await wfBild()
+frame>60&&wfTempo(raw)}(async function(){const wfBi=wfBild()
+await Promise.race([Promise.all([document.fonts.load('500 40px "Barlow Condensed"'),document.fonts.load('400 40px "Lilita One"'),document.fonts.load('700 40px "Barlow Condensed"')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{})
+await wfBi
 await new Promise(q=>setTimeout(q,0))
 sizeUp()
 loadTable("wildfang")
@@ -10060,6 +10025,7 @@ const nf=()=>new Promise(q=>setTimeout(q,0))
 fit()
 Object.assign(camT,{x:0,y:0,z:fitZ})
 await nf()
+if(HOST?.los)await HOST.los
 try{const o=renderer.getRenderTarget()
 renderer.setRenderTarget(composer.renderTarget1)
 const cp=renderer.compileAsync(scene,cam)
@@ -10164,15 +10130,20 @@ wfMv=mu
 aMu.gain&&(aMu.gain.gain.value=.34*mu)},
 info(){const v=G0.wf,kh=$("kh").querySelector("small")
 return{kap:wfSu(v.ps),dex:Object.keys(v.dex).length,gl:v.gl,med:v.wN,combo:G0.combo,mul:G0.mult,rest:kh?kh.innerHTML.split("<br>")[0]+" · "+(kh.innerHTML.split("<br>")[1]||""):"",land:tr(v.mb?wfMN[v.mb.k]:v.bt?(v.bt.ar?"VIECHER-TURNIER":wfRV[v.bt.k]):v.m?wfMO[v.m.i][v.m.l-1]:wfBI[v.bi]),ziel:tr(wxZiel().replace(/<[^>]+>/g," "))}}}
+async function wfHol(n){let b=null
+try{b=await parent.__WFvor?.[n]}catch(e){}
+if(!b){const q=await fetch(wfU(n))
+if(!q.ok)throw Error(n+" "+q.status)
+b=await q.blob()}return b}
 async function wfBild(){let L
-try{L=await(await fetch(wfU("wildfang-bilder.webp"))).blob()
+try{L=await wfHol("wildfang-bilder.webp")
 const im=await createImageBitmap(L),M=WFB
 for(const n in M){const[x,y,w,h,W,H,X,Y]=M[n],[c,g]=canvas(W,H)
 g.imageSmoothingQuality="high"
 g.drawImage(im,x,y,w,h,X,Y,w,h)
 wfPre[n]=c}im.close()}catch(e){console.warn("Bilder",e)}}
-const wfU=n=>n+(location.search||"?")+"&b=2"
-const WFB={"zwe":[0,0,339,542,416,588,38,27],"ggz":[343,0,359,503,416,564,33,30],"ver":[706,0,345,481,392,514,25,21],"kuh":[1055,0,355,458,490,514,60,21],"pla":[1414,0,391,421,465,490,31,37],"bro":[1809,0,327,413,490,490,92,29],"ent":[2140,0,355,409,490,490,76,36],"r0":[2499,0,348,402,392,441,25,20],"r1":[2851,0,266,400,392,441,65,16],"kub":[3121,0,331,388,490,441,81,22],"r3":[3456,0,260,383,392,441,68,33],"gan":[0,546,315,373,416,441,52,36],"r2":[319,546,332,365,392,441,30,38],"w3":[655,546,288,364,416,416,60,24],"chi":[947,546,506,363,612,441,63,38],"w8":[1457,546,293,362,416,416,57,25],"sof":[1754,546,417,358,539,392,61,19],"w2":[2175,546,268,358,416,416,71,26],"w5":[2447,546,326,356,416,416,40,27],"w7":[2777,546,291,356,416,416,61,31],"w6":[3072,546,316,354,416,416,45,27],"w4":[3392,546,313,350,416,416,47,31],"w1":[0,923,320,348,416,416,49,32],"TINTENKLEX":[324,923,239,287,298,298,33,8],"LINDWURST":[567,923,253,281,332,332,45,27],"DÜNENDUSE":[824,923,222,281,298,298,38,15],"FROSCHKÖNIX":[1050,923,223,274,298,298,36,20],"UHUHU":[1277,923,197,271,298,298,53,15],"GEIERABEND":[1478,923,165,268,298,298,69,15],"AHORNISSE":[1647,923,254,264,298,298,29,5],"GERÖLLMOPS":[1905,923,207,264,298,298,43,19],"LAWINCHEN":[2116,923,247,262,298,298,31,17],"KAMELLE":[2367,923,170,260,298,298,62,15],"PILZTEUFEL":[2541,923,228,258,298,298,32,23],"QUALLMUT":[2773,923,232,257,298,298,33,24],"HECHTSUPPE":[3009,923,233,250,298,298,36,29],"KAKTIGER":[3246,923,263,242,298,298,24,29],"FARNKUCHEN":[3513,923,252,241,298,298,24,34],"MURMELSTIER":[0,1275,258,235,298,298,22,36],"ADLERAUGE":[262,1275,260,218,298,298,26,41],"SKORPIONIER":[526,1275,255,211,298,298,19,47],"STEINBOCKWURST":[785,1275,257,210,298,298,24,45],"KRABBARETT":[1046,1275,274,192,298,298,19,54],"MISTKÄFERLE":[1324,1275,264,171,298,298,15,63]}
+const wfU=n=>n+(location.search||"?")+"&b=3"
+const WFB={"kut":[0,0,603,706,640,720,15,11],"zwe":[607,0,339,542,416,588,38,27],"ggz":[950,0,359,503,416,564,33,30],"kuh":[1313,0,424,498,490,514,33,8],"ver":[1741,0,345,481,392,514,25,21],"kub":[2090,0,435,427,490,441,27,7],"pla":[2529,0,391,421,465,490,31,37],"bro":[2924,0,327,413,490,490,92,29],"ent":[3255,0,355,409,490,490,76,36],"r0":[3614,0,348,402,392,441,25,20],"r1":[0,710,266,400,392,441,65,16],"r3":[270,710,260,383,392,441,68,33],"gan":[534,710,315,373,416,441,52,36],"r2":[853,710,332,365,392,441,30,38],"w3":[1189,710,288,364,416,416,60,24],"chi":[1481,710,506,363,612,441,63,38],"w8":[1991,710,293,362,416,416,57,25],"sof":[2288,710,417,358,539,392,61,19],"w2":[2709,710,268,358,416,416,71,26],"w5":[2981,710,326,356,416,416,40,27],"w7":[3311,710,291,356,416,416,61,31],"w6":[3606,710,316,354,416,416,45,27],"w4":[0,1114,313,350,416,416,47,31],"w1":[317,1114,320,348,416,416,49,32],"TINTENKLEX":[641,1114,239,287,298,298,33,8],"LINDWURST":[884,1114,253,281,332,332,45,27],"DÜNENDUSE":[1141,1114,222,281,298,298,38,15],"FROSCHKÖNIX":[1367,1114,223,274,298,298,36,20],"UHUHU":[1594,1114,197,271,298,298,53,15],"GEIERABEND":[1795,1114,165,268,298,298,69,15],"AHORNISSE":[1964,1114,254,264,298,298,29,5],"GERÖLLMOPS":[2222,1114,207,264,298,298,43,19],"LAWINCHEN":[2433,1114,247,262,298,298,31,17],"KAMELLE":[2684,1114,170,260,298,298,62,15],"PILZTEUFEL":[2858,1114,228,258,298,298,32,23],"QUALLMUT":[3090,1114,232,257,298,298,33,24],"HECHTSUPPE":[3326,1114,233,250,298,298,36,29],"KAKTIGER":[3563,1114,263,242,298,298,24,29],"FARNKUCHEN":[0,1468,252,241,298,298,24,34],"MURMELSTIER":[256,1468,258,235,298,298,22,36],"ADLERAUGE":[518,1468,260,218,298,298,26,41],"SKORPIONIER":[782,1468,255,211,298,298,19,47],"STEINBOCKWURST":[1041,1468,257,210,298,298,24,45],"KRABBARETT":[1302,1468,274,192,298,298,19,54],"MISTKÄFERLE":[1580,1468,264,171,298,298,15,63]}
 function wfSchieb(){const w=innerWidth,h=innerHeight,p=WFS.rect,q=p&&(WFLA.drop?[p[0],Math.round(p[1]-WFLA.drop*h),p[2],p[3]]:p),v=cam.view?.enabled?cam.view:null
 if(!q){v&&cam.clearViewOffset()
 return}if(!v||v.fullWidth!==q[2]||v.fullHeight!==q[3]||v.offsetX!==-q[0]||v.offsetY!==-q[1]||v.width!==w||v.height!==h)cam.setViewOffset(q[2],q[3],-q[0],-q[1],w,h)}function wfTitel(){const o=$("ttl"),[c,g]=canvas(1400,380)
