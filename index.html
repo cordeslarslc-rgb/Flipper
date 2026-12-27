@@ -13435,7 +13435,7 @@ function camToast(txt) {   // kurz zeigen, welche Ansicht an ist; von dort geht 
 }
 // Aussehen aus der Sammlung, Kamera und Grafikstufe an den neuen Tisch geben
 function wfLook() {
-  const own = camOwnGet(), ck = camMode + JSON.stringify(own), gk = qMode === 'auto' ? -1 : [0, 0, 1, 2, 2][gq], sk = ['ball', 'flip', 'sl', 'trail'].map(c => { const it = ltEq(c); return it ? it.id : '-'; }).join();
+  const own = camOwnGet(), ck = camMode + JSON.stringify(own), gk = qMode === 'auto' ? -1 : gq, sk = ['ball', 'flip', 'sl', 'trail'].map(c => { const it = ltEq(c); return it ? it.id : '-'; }).join();
   const n = ck + gk + sk; if (n === WF.lk) return; WF.lk = n;
   WF.w.cam(camMode, own); WF.w.gfx(gk);
   if (sk !== WF.sk || WF.skw !== WF.w) { WF.sk = sk; WF.skw = WF.w;

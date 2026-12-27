@@ -1399,7 +1399,7 @@ IncidentLight directLight;
 		pointLightShadow = pointLightShadows[ i ];
 		directLight.color *= ( directLight.visible && receiveShadow ) ? getPointShadow( pointShadowMap[ i ], pointLightShadow.shadowMapSize, pointLightShadow.shadowIntensity, pointLightShadow.shadowBias, pointLightShadow.shadowRadius, vPointShadowCoord[ i ], pointLightShadow.shadowCameraNear, pointLightShadow.shadowCameraFar ) : 1.0;
 		#endif
-		RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );
+		if ( directLight.visible ) RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );
 	}
 	#pragma unroll_loop_end
 #endif
@@ -4679,7 +4679,7 @@ scene.add(panels)}const key=new THREE.SpotLight("#fff0d6",4700,110,.52,.6,2)
 key.position.set(-9,40,-7)
 key.target.position.set(0,0,-17)
 key.castShadow=!0
-key.shadow.mapSize.set(touch?2048:3072,touch?2048:3072)
+key.shadow.mapSize.set(2048,2048)
 key.shadow.bias=-4e-4
 key.shadow.normalBias=.03
 key.shadow.radius=4
@@ -4844,8 +4844,11 @@ pf.rotation.x=-PI/2
 pf.position.set(0,0,-TOP/2)
 pf.receiveShadow=!0
 root.add(pf)
-refl=new Reflector(new THREE.PlaneGeometry(15,TOP),{textureWidth:1024,textureHeight:1024,multisample:4,shader:{name:"pf",uniforms:{color:{value:null},tDiffuse:{value:null},textureMatrix:{value:null}},vertexShader:"uniform mat4 textureMatrix;varying vec4 u;varying vec3 w;void main(){u=textureMatrix*vec4(position,1.);vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}",fragmentShader:"uniform vec3 color;uniform sampler2D tDiffuse;varying vec4 u;varying vec3 w;void main(){float c=abs(normalize(cameraPosition-w).y);float f=.09+.75*pow(1.-c,3.);vec2 p=u.xy/u.w;vec3 a=texture2D(tDiffuse,p).rgb*.4+(texture2D(tDiffuse,p+vec2(.0015,.001)).rgb+texture2D(tDiffuse,p-vec2(.0015,.001)).rgb)*.3;gl_FragColor=vec4(min(a,vec3(4.))*f*color,1.);}"}})
+refl=new Reflector(new THREE.PlaneGeometry(15,TOP),{textureWidth:768,textureHeight:768,multisample:touch?0:4,shader:{name:"pf",uniforms:{color:{value:null},tDiffuse:{value:null},textureMatrix:{value:null}},vertexShader:"uniform mat4 textureMatrix;varying vec4 u;varying vec3 w;void main(){u=textureMatrix*vec4(position,1.);vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}",fragmentShader:"uniform vec3 color;uniform sampler2D tDiffuse;varying vec4 u;varying vec3 w;void main(){float c=abs(normalize(cameraPosition-w).y);float f=.09+.75*pow(1.-c,3.);vec2 p=u.xy/u.w;vec3 a=texture2D(tDiffuse,p).rgb*.4+(texture2D(tDiffuse,p+vec2(.0015,.001)).rgb+texture2D(tDiffuse,p-vec2(.0015,.001)).rgb)*.3;gl_FragColor=vec4(min(a,vec3(4.))*f*color,1.);}"}})
 refl.material.transparent=!0
+{const f=refl.onBeforeRender
+let n=0
+refl.onBeforeRender=function(...a){(n++<4||!(frame%(WFP.lv<4?2:4)))&&f.apply(this,a)}}
 refl.material.blending=THREE.AdditiveBlending
 refl.material.depthWrite=!1
 refl.material.uniforms.color.value=new THREE.Color(1,1,1).multiplyScalar(.5)
@@ -9409,6 +9412,64 @@ dg.textAlign="left"
 dg.fillText("KUGEL "+G0.ball,4,42)
 dg.textAlign="right"
 dg.fillText(G0.multi?"JACKPOT "+fmt(G0.jackpot):"BONUS "+G0.mult+"x",188,42)}dmdT&&(dmdT.needsUpdate=!0)}const cubeRT=new THREE.WebGLCubeRenderTarget(touch?128:256,{type:THREE.HalfFloatType,generateMipmaps:!0,minFilter:THREE.LinearMipmapLinearFilter})
+let cubeN=-1
+function wfCube(){if(cubeN<0){cubeN=0
+return cube.update(renderer,scene)}const t=renderer.getRenderTarget(),k=[3,0,4,3,1,5,2][cubeN]
+renderer.setRenderTarget(cubeRT,k)
+renderer.render(scene,cube.children[k])
+renderer.setRenderTarget(t)
+cubeN=(cubeN+1)%7}
+// Unbewegte Teile werfen ihren Schatten als ein einziges Netz. Bewegt sich doch eines, fällt es sofort heraus und wirft wieder selbst.
+let wfSP=null
+function wfKlein(){const S=new THREE.Vector3,L=[]
+scene.updateMatrixWorld(!0)
+scene.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||1!==o.layers.mask||o===refl||ballMesh.includes(o))return
+const g=o.geometry
+g.boundingSphere||g.computeBoundingSphere()
+if(g.boundingSphere.radius*o.matrixWorld.getMaxScaleOnAxis()<.45)o.layers.set(2)})
+cam.layers.enable(2)
+scene.traverseVisible(o=>{if(o.isMesh&&o.castShadow&&!o.isInstancedMesh&&!Array.isArray(o.material)&&o.material.visible&&!o.material.alphaTest&&!o.material.transparent&&!o.customDepthMaterial&&!ballMesh.includes(o)&&o.layers.mask&5)L.push(o)})
+if(wfSP){scene.remove(wfSP.mesh)
+wfSP.mesh.geometry.dispose()}let nv=0,ni=0
+for(const o of L){const g=o.geometry
+nv+=g.attributes.position.count
+ni+=g.index?g.index.count:g.attributes.position.count}
+const P=new Float32Array(3*nv),I=new Uint32Array(ni),E=[]
+let v0=0,i0=0
+for(const o of L){const g=o.geometry,p=g.attributes.position,n=g.index?g.index.count:p.count,neg=o.matrixWorld.determinant()<0
+for(let i=0;i<p.count;i++)S.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld).toArray(P,3*(v0+i))
+for(let i=0;i<n;i++){const j=neg?i-i%3+(2-i%3):i
+I[i0+i]=v0+(g.index?g.index.getX(j):j)}
+const e={o:o,m:o.matrixWorld.elements.slice(),i:i0,n:n,g:g,s:o.material.side,p:[]}
+for(let q=o;q;q=q.parent)e.p.push(q)
+E.push(e)
+v0+=p.count
+i0+=n
+o.castShadow=!1}
+const G=new THREE.BufferGeometry
+G.setAttribute("position",new THREE.BufferAttribute(P,3))
+G.setIndex(new THREE.BufferAttribute(I,1))
+const m=new THREE.Mesh(G,new THREE.MeshBasicMaterial({colorWrite:!1,depthWrite:!1,side:2}))
+m.castShadow=!0
+m.frustumCulled=!1
+m.matrixAutoUpdate=!1
+m.material.shadowSide=2
+m.onBeforeShadow=()=>G.setDrawRange(0,Infinity)
+m.onAfterShadow=m.onBeforeRender=()=>G.setDrawRange(0,0)
+scene.add(m)
+wfSP={mesh:m,E:E,I:G.index}}
+function wfSPruef(){const Q=wfSP
+if(!Q)return
+let k=0
+for(let i=Q.E.length;i--;){const e=Q.E[i],M=e.o.matrixWorld.elements
+let ok=e.g===e.o.geometry
+for(let j=0;ok&&j<16;j++)Math.abs(M[j]-e.m[j])>1e-4&&(ok=!1)
+for(let j=0;ok&&j<e.p.length;j++)e.p[j].visible||(ok=!1)
+if(ok&&e.p[e.p.length-1]===scene)continue
+Q.I.array.fill(0,e.i,e.i+e.n)
+e.o.castShadow=!0
+Q.E.splice(i,1)
+k=1}k&&(Q.I.needsUpdate=!0)}
 const cube=new THREE.CubeCamera(.2,90,cubeRT)
 cube.layers.enable(1)
 scene.add(cube)
@@ -9432,7 +9493,33 @@ const a=7*random()
 s.v.set(4*cos(a)*random(),2+4*random(),4*sin(a)*random())
 s.c.set(c).multiplyScalar(3)}}let composer
 let bloom
-let quality=touch?1:2
+let quality=2
+const WFP={lv:touch?2:0,base:touch?2:0,max:6,big:0,t:0,n:0,wait:2,fps:0,hist:[],lock:0,auto:1}
+const WFPL=[[2.6e6,4,1],[2.6e6,4,2],[1.9e6,4,2],[1.35e6,2,2],[1e6,2,2],[.7e6,0,3],[.45e6,0,3]]
+if(HOST)try{const v=+localStorage.getItem("kb-wfstufe")
+v>0&&v<7&&(WFP.lv=max(WFP.base,v-1))}catch(e){}
+quality=WFP.lv<4?2:WFP.lv<5?1:0
+const wfStufe=n=>{WFP.lv=n
+quality=n<4?2:n<5?1:0
+WFP.wait=.7
+WFP.t=WFP.n=0
+sizeUp()
+if(WFP.auto&&HOST)try{localStorage.setItem("kb-wfstufe",n)}catch(e){}}
+function wfTempo(raw){const P=WFP
+if(raw>.25||WFS.hold||WFS.ed)return
+if(P.lock>0){P.lock-=raw
+return}if(P.wait>0){P.wait-=raw
+return}P.t+=raw
+P.n++
+if(P.t<1.5)return
+const f=P.n/P.t,h=P.hist
+P.t=P.n=0
+P.fps=f
+if(h.length>1&&f<1.06*h[h.length-2][1]){const b=h[h.length-2][0]
+h.length=0
+P.lock=90
+return wfStufe(b)}if(f<54&&P.lv<P.max){h.push([P.lv,f])
+wfStufe(P.lv+1)}else f>=54&&(h.length=0)}
 const VIEWS=[{id:"mit",n:"Mitlaufend",d:"folgt der Kugel"},{id:"ganz",n:"Ganzer Tisch",d:"mit Kopfteil",p:[.83,1.02],f:[28,34]},{id:"spieler",n:"Spielersicht",d:"wie am echten Tisch",p:[.55,.74],f:[44,50],h:3},{id:"oben",n:"Von oben",d:"wie ein Plan",p:[1.32,1.32],f:[28,34],h:.5},{id:"flipper",n:"Flipper nah",d:"unterer Bereich groß"},{id:"kugel",n:"Kugel nah",d:"dicht an der Kugel"},{id:"fahrt",n:"Mitfahrt",d:"hinter der Kugel her"},{id:"links",n:"Schräg links",d:"von der Seite",p:[.68,.86],f:[30,40],az:[-.62,-.36],h:4},{id:"rechts",n:"Schräg rechts",d:"von der Seite",p:[.68,.86],f:[30,40],az:[.62,.36],h:4},{id:"kino",n:"Kino",d:"wechselt von selbst"}]
 VIEWS.push({id:"drauf",n:"",d:"",p:[1.5,1.5],f:[26,30],h:.5},{id:"vogel",n:"",d:"",p:[1.12,1.18],f:[28,34]},{id:"tief",n:"",d:"",p:[.36,.5],f:[46,52],h:3},{id:"nah",n:"",d:"",p:[.76,.98],f:[30,34],h:3,w:7.4},{id:"menu",n:"",d:"",p:[.68,.74],f:[30,30],m:1},{id:"obenf",n:"",d:""},{id:"eigen",n:"",d:""})
 const WF0={a:0,e:.62,z:1,x:0,y:0,f:0}
@@ -9601,19 +9688,18 @@ camP.lerp(wantP,k)
 const f=lerp(cam.fov,wantF,k),n="fahrt"===id?.7:2
 if(abs(f-cam.fov)>.001||n!==cam.near){cam.fov=f
 cam.near=n
-cam.updateProjectionMatrix()}}function sizeUp(){const w=innerWidth,h=innerHeight,dpr=min(devicePixelRatio||1,[1,1.5,2][quality])
+cam.updateProjectionMatrix()}}function sizeUp(){const w=innerWidth,h=innerHeight,L=WFPL[WFP.lv],px=(WFP.big?5.5e6:L[0])*(touch?.5:1),dpr=max(.6,min(devicePixelRatio||1,WFP.big?2.75:2,Math.sqrt(px/max(1,w*h)))),sm=L[1]
 renderer.setPixelRatio(dpr)
 renderer.setSize(w,h,!1)
-composer?.dispose()
-const rt=new THREE.WebGLRenderTarget(w*dpr,h*dpr,{type:THREE.HalfFloatType,samples:quality?4:0})
-composer=new EffectComposer(renderer,rt)
+const W2=max(1,Math.floor(w*dpr)),H2=max(1,Math.floor(h*dpr))
+if(composer){for(const t of[composer.renderTarget1,composer.renderTarget2])t.samples!==sm&&(t.samples=sm,t.dispose())
+composer.setSize(W2,H2)}else{composer=new EffectComposer(renderer,new THREE.WebGLRenderTarget(W2,H2,{type:THREE.HalfFloatType,samples:sm}))
 composer.setPixelRatio(1)
-composer.setSize(w*dpr,h*dpr)
+composer.setSize(W2,H2)
 composer.addPass(new RenderPass(scene,cam))
-bloom=new UnrealBloomPass(new THREE.Vector2(w*dpr/2,h*dpr/2),.32,.55,1)
+bloom=new UnrealBloomPass(new THREE.Vector2(W2/2,H2/2),.32,.55,1)
 composer.addPass(bloom)
-composer.addPass(new OutputPass)
-refl&&(refl.visible=quality>0)
+composer.addPass(new OutputPass)}refl&&(refl.visible=quality>0)
 fit()}let shown=""
 function render(dt,real=dt){const t=G0.t,e=r=>exp(-r*dt)
 balls.slice(0,6).forEach((b,i)=>{ballMesh[i].visible=!0
@@ -9669,7 +9755,10 @@ cam.position.copy(camP)
 cam.lookAt(camT)
 wfSchieb()
 if(!calm&&fx.shake>.01){cam.position.x+=.18*sin(70*t)*fx.shake
-cam.position.y+=.12*sin(83*t)*fx.shake}if(balls.length&&(!WSK.ball||WSK.ball.mir)&&(frame%(quality>1?2:4)==0||frame<3)){const b=balls[0]
+cam.position.y+=.12*sin(83*t)*fx.shake}scene.matrixWorldAutoUpdate=!1
+if(balls.length){const b=balls[0]
+cube.position.copy(W(b.x,b.y,b.z+R))}scene.updateMatrixWorld()
+if(balls.length&&(!WSK.ball||WSK.ball.mir)&&(1===frame%(WFP.lv<1?2:4)||frame<3)){const b=balls[0]
 cube.position.copy(W(b.x,b.y,b.z+R))
 const vis=ballMesh.map(m=>m.visible)
 ballMesh[0].visible=!1
@@ -9679,11 +9768,15 @@ const s=renderer.shadowMap.autoUpdate
 renderer.shadowMap.autoUpdate=!1
 panels.room.color.set("#8b7a6c")
 floor.visible=!1
-cube.update(renderer,scene)
+wfCube()
 floor.visible=!0
 renderer.shadowMap.autoUpdate=s
 refl.visible=r
 ballMesh.forEach((m,i)=>m.visible=vis[i])}bloom.strength=TB.bloom||.32
+3===frame&&wfKlein()
+wfSPruef()
+renderer.shadowMap.autoUpdate=!1
+;(frame<4||frame%WFPL[WFP.lv][2]===0)&&(renderer.shadowMap.needsUpdate=!0)
 composer.render()}function ui(){$("bsnd").textContent=["Ton aus","Ton mittel","Ton laut"][snd]
 $("bpause").textContent=G0.paused?"Weiter":"Pause"
 $("bpause").hidden=G0.demo||!G0.playing
@@ -9955,10 +10048,7 @@ G0.paused||!G0.playing&&!balls.length&&!wfNoB(dt)||advance(dt)
 if(rollG){const v=G0.demo||G0.paused?0:balls.reduce((s,b)=>max(s,b.rail?1.4*abs(b.v):hypot(b.vx,b.vy)),0)
 rollG.gain.setTargetAtTime(min(.9,.03*v),AC.currentTime,.05)}render(G0.paused?0:dt,dt)
 HOST?.frame(G0.paused||!G0.playing?0:dt)
-if(frame>60&&!document.hidden&&raw<.5){slow=raw>1/42?slow+1:max(0,slow-.5)
-if(slow>50&&quality>0&&!(WFS.gfx>=0)){quality--
-slow=0
-sizeUp()}}}(async function(){await Promise.race([Promise.all([document.fonts.load('500 40px "Barlow Condensed"'),document.fonts.load('400 40px "Lilita One"'),document.fonts.load('700 40px "Barlow Condensed"')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{})
+frame>60&&wfTempo(raw)}(async function(){await Promise.race([Promise.all([document.fonts.load('500 40px "Barlow Condensed"'),document.fonts.load('400 40px "Lilita One"'),document.fonts.load('700 40px "Barlow Condensed"')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{})
 await wfBild()
 await new Promise(q=>setTimeout(q,0))
 sizeUp()
@@ -10051,13 +10141,17 @@ WFLA.z=1
 return}Object.assign(WFLA,{t:0,drop:1.5,z:0,hit:0,fl:0})
 cut=1},
 ppu(){return 2*FIT.ganz.D*Math.tan(FIT.ganz.f*PI/360)/innerHeight},
-gfx(q){const w=WFS.gfx
+gfx(q){if(q===WFS.gfx)return
+const w=WFS.gfx
 WFS.gfx=q
-if(q<0&&!(w>=0))return
-const n=q<0?touch?1:2:q
-if(n!==quality){quality=n
-slow=0
-sizeUp()}},
+const P=WFP
+if(q<0&&w===undefined)return
+P.auto=q<0?1:0
+P.big=4===q?1:0
+P.hist.length=P.lock=0
+const n=q<0?P.base:[6,5,3,0,0][q]
+P.max=q<0?6:min(6,n+3)
+wfStufe(n)},
 key(c,on){if(c in FL)wfApi.flip(FL[c],on)
 else if("Space"===c||"ArrowDown"===c)on?charge():fire()
 else if("Enter"===c)on?(balls.some(b=>b.x>LX&&b.y<2.7)?charge():TB.act?.(!0)):fire()
