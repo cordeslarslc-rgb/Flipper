@@ -5076,8 +5076,8 @@ const aR=l=>l[Math.floor(random()*l.length)]
 const aM=v=>fmt(v)
 const AG={6:[104,65.4,"0.....0.3...5.7.","x..x....x..x....","....s.......s...","f...c...a...7..."],61:[124,65.4,"0..4..7.0..9..7.","x...x...x...x...","....s.......s...","4.7.9.7.4.2.0.2."],62:[138,73.4,"0.0.7.0.5.0.7.9.","x..x..x.x..x..x.","....s.......s..s","7.9.c.9.7.4.2.4."],63:[152,61.7,"0.0.3.0.5.0.3.2.","x.x...x.x.x...x.","....s.......s.s.","7.5.3.5.7.a.7.5."],64:[164,55,"0.05.0.70.05.7.9","x...x...x...x.x.","....s.......s.ss","c.9.7.9.c.e.c.9."],65:[176,65.4,"0000550077004422","x.x.x.x.x.x.x.x.","..s...s...s...ss","c.e.g.e.c.9.7.9."],66:[118,82.4,"0..5..0.7..5..4.","x...x.x.x...x.x.","....s..s....s...","4.5.7.9.7.5.4.0."]}
 let wfMv=1
-const wfTO={"flip0":[0.2,0.16],"flip1":[0.44,0.16],"bump0":[0.68,0.42],"bump1":[1.18,0.42],"bump2":[1.68,0.42],"bump3":[2.18,0.42],"sling0":[2.68,0.32],"sling1":[3.08,0.32],"drop":[3.48,0.38],"ding":[3.94,0.95],"lane0":[4.97,0.6],"lane1":[5.65,0.6],"spin0":[6.33,0.05],"spin1":[6.46,0.05],"ramp":[6.59,1.15],"launch":[7.82,0.75],"jackpot":[8.65,2.1],"roar":[10.83,1.5],"drain":[12.41,2.1],"knock":[14.59,0.1],"hit":[14.77,0.45],"lock":[15.3,0.95],"crash":[16.33,0.85],"motor":[17.26,0.95]},wfTM=[0.45, 61.93548752834467, 63.185488, 15.483877551020408]
-const wfKl={k:null,m:null,ld:0,o:0,at:{},src:null,g:null,s:-1,t0:0,off:0,pos:0,tick:0,lp:null}
+const wfTO={"flip0":[0.2,0.16],"flip1":[0.44,0.16],"bump0":[0.68,0.42],"bump1":[1.18,0.42],"bump2":[1.68,0.42],"bump3":[2.18,0.42],"sling0":[2.68,0.32],"sling1":[3.08,0.32],"drop":[3.48,0.38],"ding":[3.94,0.95],"lane0":[4.97,0.6],"lane1":[5.65,0.6],"spin0":[6.33,0.05],"spin1":[6.46,0.05],"ramp":[6.59,1.15],"launch":[7.82,0.75],"jackpot":[8.65,2.1],"roar":[10.83,1.5],"drain":[12.41,2.1],"knock":[14.59,0.1],"hit":[14.77,0.45],"lock":[15.3,0.95],"crash":[16.33,0.85],"motor":[17.26,0.95]},wfTM={"L": [27.747574, 29.379773, 27.747574, 27.747574, 27.747574, 29.379773, 27.850159], "v": 0}
+const wfKl={k:null,m:{},ld:0,o:0,at:{},src:null,g:null,s:-1,n:0,t0:0,t1:0,off:0,tick:0,lp:null}
 const wfTHol=(n,A)=>fetch(n+"?v=1").then(r=>{if(!r.ok)throw r.status
 return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>A.decodeAudioData(b,ok,no)))
 // Geräusche schon im Menü laden, Musik erst beim Spielen
@@ -5088,8 +5088,18 @@ let i=0
 while(i<d.length&&abs(d[i])<.3)i++
 wfKl.o=i<.4*b.sampleRate?i/b.sampleRate:.1
 wfKl.k=b}).catch(e=>console.warn("Klang",e))}
-if(AC&&!G0.demo&&!(wfKl.ld&2)){wfKl.ld|=2
-wfTHol("wildfang-musik.mp3",AC).then(b=>{wfKl.m=b}).catch(e=>console.warn("Musik",e))}}
+AC&&!G0.demo&&wfMHol(wfKl.n)}
+// Der Song liegt in Stücken von etwa 30 s: nur das laufende und das nächste sind im Speicher
+function wfMHol(n){const T=wfKl
+if(T.m[n]!==void 0)return
+T.m[n]=null
+for(const k in T.m)+k!==n&&+k!==T.n&&T.m[k]&&delete T.m[k]
+wfTHol("wildfang-musik-"+n+".mp3",AC).then(b=>{const d=b.getChannelData(0)
+let j=0
+for(let i=min(d.length,.25*b.sampleRate|0);i--;)abs(d[i])>abs(d[j])&&(j=i)
+b.v=j/b.sampleRate+.1
+T.m[n]=b}).catch(e=>{console.warn("Musik",e)
+setTimeout(()=>{T.m[n]===null&&delete T.m[n]},4e3)})}
 // Geräusch n spielen (Nummer am Ende: zufällige Variante); false, solange die Aufnahmen fehlen
 function wfTon(n,v=1,ra=1,gap=.03){if(!AC||G0.demo)return!0
 if(!wfKl.k)return wfTLad(),!1
@@ -5107,40 +5117,50 @@ g.gain.value=v
 s.connect(g).connect(master)
 s.start(t,wfKl.o+q[0],q[1])
 return!0}
-// Musik: Teil 0 läuft normal, Teil 1 bei Multiball und Kampf. Gewechselt wird genau auf dem Schlag.
-const wfTB=60/124
-function wfMus(){const T=wfKl
-if(!T.m)return wfTLad()
-T.tick=AC.currentTime
-const now=AC.currentTime,k=aMu.want>=63&&aMu.want<=65?1:0
+// Musik: Stücke nahtlos aneinander, nach dem letzten zurück zum Anfang der Schleife. Multiball und Kampf: etwas schneller.
+const wfMNa=n=>n+1<wfTM.L.length?n+1:wfTM.v,wfMOrt=t=>clamp(wfKl.off+(t-wfKl.t0)*(wfKl.s?1.06:1),0,wfTM.L[wfKl.n]-.05)
+function wfMStart(n,off,t,k){const T=wfKl,b=T.m[n],s=AC.createBufferSource(),g=AC.createGain(),r=k?1.06:1,e=t+(wfTM.L[n]-off)/r
+s.buffer=b
+s.playbackRate.value=r
+g.gain.setValueAtTime(0,t)
+g.gain.linearRampToValueAtTime(1,t+.03)
+g.gain.setValueAtTime(1,e)
+g.gain.linearRampToValueAtTime(0,e+.03)
+s.connect(g).connect(T.lp)
+s.start(t,b.v+off)
+s.stop(e+.05)
+T.src=s
+T.g=g
+T.s=k
+T.n=n
+T.off=off
+T.t0=t
+T.t1=e
+wfMHol(wfMNa(n))}
+function wfMStop(t){const T=wfKl
+if(T.src)try{T.g.gain.cancelScheduledValues(t)
+T.g.gain.setTargetAtTime(0,t,.012)
+T.src.stop(t+.1)}catch{}
+T.src=null}
+function wfMus(){const T=wfKl,now=AC.currentTime,k=aMu.want>=63&&aMu.want<=65?1:0
 if(!T.lp){T.lp=AC.createBiquadFilter()
 T.lp.type="lowpass"
 T.lp.frequency.value=18e3
 T.lp.connect(aMu.gain)}
-aMu.gain.gain.setTargetAtTime(.62*wfMv,now,.06)
-if(T.s===k&&T.src)return
-let t=now+.04
-if(T.src){const el=now-T.t0
-t=T.t0+Math.ceil((el+.05)/wfTB)*wfTB
-if(!T.s)T.pos=Math.floor((el+T.off)%wfTM[1]/(32*wfTB))*32*wfTB
-T.g.gain.setTargetAtTime(0,t-.01,.02)
-T.src.stop(t+.25)}
-const s=AC.createBufferSource(),g=AC.createGain(),a=wfTM[2*k],l=wfTM[2*k+1]
-T.off=k?0:T.pos<l-1?T.pos:0
-s.buffer=T.m
-s.loop=!0
-s.loopStart=a
-s.loopEnd=a+l
-s.connect(g).connect(T.lp)
-s.start(t,a+T.off)
-T.src=s
-T.g=g
-T.s=k
-T.t0=t}
+T.tick=now
+aMu.gain.gain.setTargetAtTime(.46*wfMv,now,.06)
+if(!T.src){if(!T.m[T.n])return wfTLad()
+return wfMStart(T.n,T.off,now+.04,k)}
+if(T.s!==k&&now>T.t0&&now<T.t1-1.5){const o=wfMOrt(now+.04)
+wfMStop(now+.04)
+return wfMStart(T.n,o,now+.04,k)}
+if(now>T.t1-1){const n=wfMNa(T.n)
+T.m[n]?wfMStart(n,0,max(T.t1,now+.02),k):wfMHol(n)}}
 // Pause, Menü, Spielende: ausblenden. Kugel verloren: Musik klingt kurz wie aus dem Nebenraum.
 setInterval(()=>{const T=wfKl
 if(!T.src||AC.currentTime-T.tick<.3)return
-if(AC.currentTime-T.tick>1.6){try{T.src.stop()}catch{}T.src=null
+if(AC.currentTime-T.tick>1.6){T.off=wfMOrt(T.tick)
+wfMStop(AC.currentTime)
 T.s=-1
 return}aMu.gain.gain.setTargetAtTime(0,AC.currentTime,.12)},200)
 function wfDumpf(){const f=wfKl.lp?.frequency
@@ -10484,7 +10504,7 @@ return!0},
 vol(m,mu){snd=m?2:0
 master&&(master.gain.value=m?.5:0)
 wfMv=mu
-aMu.gain&&wfKl.src&&aMu.gain.gain.setTargetAtTime(.62*mu,AC.currentTime,.05)},
+aMu.gain&&wfKl.src&&aMu.gain.gain.setTargetAtTime(.46*mu,AC.currentTime,.05)},
 info(){const v=G0.wf,kh=$("kh").querySelector("small")
 return{kap:wfSu(v.ps),dex:Object.keys(v.dex).length,gl:v.gl,med:v.wN,combo:G0.combo,mul:G0.mult,rest:kh?kh.innerHTML.split("<br>")[0]+" · "+(kh.innerHTML.split("<br>")[1]||""):"",land:tr(v.mb?wfMN[v.mb.k]:v.bt?(v.bt.ar?"VIECHER-TURNIER":wfRV[v.bt.k]):v.m?wfMO[v.m.i][v.m.l-1]:wfBI[v.bi]),ziel:tr(wxZiel().replace(/<[^>]+>/g," "))}}}
 async function wfHol(n){let b=null

@@ -4,7 +4,7 @@ Musik und Effekt-Geräusche aus echten Instrumenten-Aufnahmen (Ordner musik/):
   goldrausch.mp3    (Goldrausch)   Strumstick, Mundharmonika, Cajon, Holzblock, Shaker, Kuhglocke
   monsterstadt.mp3  (Monsterstadt) FM-Klavier und Clavisynth (Yamaha TX81Z), Schlagzeug, Pauke, Amboss
   effekte.mp3       (alle Tische)  Holzblock, Tom, Bass-Trommel, Klanghölzer, Snare, Agogo
-  ../wildfang-musik.mp3, ../wildfang-klang.mp3 (Kuhle Bande) Klarinette, Trompete, Posaune, Tuba, Geige, Kontrabass (VSCO 2 Community Edition), Saxofon, Klavier, Schlagzeug, Harfe, Glockenspiel (VCSL)
+  ../wildfang-klang.mp3 (Kuhle Bande) Klarinette, Trompete, Posaune, Tuba, Geige, Kontrabass (VSCO 2 Community Edition), Saxofon, Klavier, Schlagzeug, Harfe, Glockenspiel (VCSL)
 Die Aufnahmen stammen aus der Versilian Community Sample Library (VCSL), https://github.com/sgossner/VCSL (und VSCO 2 CE, https://github.com/sgossner/VSCO-2-CE),
 und für Gitarre und Bass aus FreePats (Electric Guitar FSBS, Electric Bass YR), https://freepats.zenvoid.org/
 Lizenz: Creative Commons CC0 1.0 Universal (gemeinfrei, keine Bedingungen).
@@ -12,3 +12,5 @@ Die Aufnahmen wurden gekürzt, in der Lautstärke angeglichen und je Tisch zu ei
 Die Stücke selbst (Melodien, Akkorde, Rhythmen) sind eigens für das Spiel geschrieben und werden im Spiel aus den Aufnahmen zusammengesetzt.
 
 nachtfalter3.mp3 (Nachtfalter), tiefsee4.mp3 (Tiefsee), wildfang2.mp3 (Wildfang) und piratenbucht2.mp3 (Piratenbucht) enthalten keine fremden Aufnahmen: Bässe, Brass, Square-Lead, Arpeggio, Streicher, E-Piano, Flötenton, Plattenknistern, Akkordeon-Synth, Pluck, Fläche, Lead, Schlagzeug und Effekte sind eigens für das Spiel per Synthese erzeugt.
+
+Musik von Kuhle Bande (../wildfang-musik-0.mp3 und folgende): eigenes Stück ohne Gesang, nach eigener Vorgabe mit dem KI-Modell ACE-Step 1.5 (MIT-Lizenz, https://github.com/ace-step/ACE-Step-1.5) erzeugt und selbst bearbeitet.
