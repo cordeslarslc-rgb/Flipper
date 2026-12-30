@@ -10,7 +10,7 @@
   addEventListener('unhandledrejection', function (e) { var r = e.reason; p(r && r.message || r, r && r.stack, 0, 'rej'); });
   window.__errPush = p;
 })();</script>
-<script>try { if (localStorage.getItem('flipper-table') === 'wildfang' && window.fetch) { const v = window.__WFvor = {}, o = (location.pathname.includes('/entwicklung/') ? '../' : ''), q = location.search || '?', hol = f => fetch(o + f).then(r => r.ok ? r.blob() : null).catch(() => null); v['wildfang-bilder.webp'] = hol('wildfang-bilder.webp' + q + '&b=4'); v['wildfang-wiese.webp'] = hol('wildfang-wiese.webp' + q + '&b=4'); v['wildfang-tafel.webp'] = hol('wildfang-tafel.webp' + q + '&b=4'); } } catch (e) {}</script>
+<script>try { const wt = { wildfang: 'wildfang', behemoth: 'rummel' }[localStorage.getItem('flipper-table')]; if (wt && window.fetch) { const v = window.__WFvor = {}, o = (location.pathname.includes('/entwicklung/') ? '../' : ''), q = location.search || '?', hol = f => fetch(o + f).then(r => r.ok ? r.blob() : null).catch(() => null); v[wt + '-bilder.webp'] = hol(wt + '-bilder.webp' + q + '&b=4'); v[wt + '-wiese.webp'] = hol(wt + '-wiese.webp' + q + '&b=4'); v[wt + '-tafel.webp'] = hol(wt + '-tafel.webp' + q + '&b=4'); } } catch (e) {}</script>
 <style>
 /* Layout: Vollbild-3D-Tisch, Anzeigetafel oben als Overlay, Steuerleiste unten, Tafeln für Regeln und Bestenliste */
 :root {
@@ -34,7 +34,7 @@ html[data-table="tiefsee"] { --ground: #03121a; --panel: rgba(10,44,58,.86); --s
 html[data-table="jaguar"] { --ground: #03140b; --panel: rgba(12,40,24,.88); --solid: #0a2414; --card1: #113a22; --card2: #04120a; --line: #2c5c3a; --muted: #a9d6b2; --ink: #f6fff0; --teal: #ffd23f; --coral: #3dff8a; --glow: #ffd23f; }
 html[data-table="wildfang"] { --ground: #0a1a10; --panel: rgba(18,46,30,.86); --solid: #10261a; --card1: #1c4a2c; --card2: #0a1c12; --line: #3a7a4c; --muted: #bfe8b0; --ink: #f6fff0; --amber: #ffcf3a; --coral: #ff6a4a; --teal: #7dff6a; --glow: #b6ff5a; }
 html[data-table="piratenbucht"] { --ground: #04161c; --panel: rgba(10,40,52,.88); --solid: #0a2430; --card1: #10384a; --card2: #04141c; --line: #2a6478; --muted: #a8d8e0; --ink: #fff8ec; --amber: #ffc45a; --coral: #ff5a4a; --teal: #3fe0d0; --glow: #ffb347; }
-html[data-table="behemoth"] { --ground: #050c0d; --panel: rgba(14,34,32,.86); --solid: #0b1a19; --card1: #12302c; --card2: #061210; --line: #24524a; --muted: #9fd8c4; --ink: #effff8; --amber: #ffb02e; --coral: #ff4a3d; --teal: #6dff9e; --glow: #3dffb0; }
+html[data-table="behemoth"] { --ground: #0d0830; --panel: rgba(34,18,78,.86); --solid: #1a0f48; --card1: #3a1a72; --card2: #150a3a; --line: #5a32a8; --muted: #d8bcf4; --ink: #fff6ff; --amber: #ffd23a; --coral: #ff4a8a; --teal: #6affd0; --glow: #ff7ae0; }
 html[data-table="goldrausch"] { --ground: #160a05; --panel: rgba(60,32,16,.86); --solid: #2c170b; --card1: #3a1f0f; --card2: #170b05; --line: #64391d; --muted: #d6b48f; --ink: #fff3e2; --amber: #ffc24a; --coral: #ff6a3d; --teal: #6fd8c8; --glow: #ff9a3d; }
 html[data-table="buehnenbrand"] { --ground: #120507; --panel: rgba(52,16,22,.86); --solid: #2a0c12; --card1: #35111a; --card2: #13060a; --line: #5a2430; --muted: #d4a3a8; --ink: #fff0ec; --amber: #ffcc33; --coral: #ff3b4a; --teal: #ffb347; --glow: #ff3b4a; }
 [hidden] { display: none !important; }
@@ -146,7 +146,7 @@ html:has(#loading:not(.out)), html:has(#loading:not(.out)) body { background: li
 @keyframes ldMove { from { transform: translateX(-20%); } to { transform: translateX(170%); } }
 .ld-logo:empty::before { content: 'Nachtfalter'; }
 html[data-table="tiefsee"] .ld-logo:empty::before { content: 'Tiefsee'; } html[data-table="jaguar"] .ld-logo:empty::before { content: 'Jaguar'; }
-html[data-table="buehnenbrand"] .ld-logo:empty::before { content: 'Bühnenbrand'; } html[data-table="goldrausch"] .ld-logo:empty::before { content: 'Goldrausch'; } html[data-table="behemoth"] .ld-logo:empty::before { content: 'Monsterstadt'; } html[data-table="wildfang"] .ld-logo:empty::before { content: 'Kuhle Bande'; } html[data-table="piratenbucht"] .ld-logo:empty::before { content: 'Piratenbucht'; }
+html[data-table="buehnenbrand"] .ld-logo:empty::before { content: 'Bühnenbrand'; } html[data-table="goldrausch"] .ld-logo:empty::before { content: 'Goldrausch'; } html[data-table="behemoth"] .ld-logo:empty::before { content: 'Geisterrummel'; } html[data-table="wildfang"] .ld-logo:empty::before { content: 'Kuhle Bande'; } html[data-table="piratenbucht"] .ld-logo:empty::before { content: 'Piratenbucht'; }
 .ld-msg { color: var(--muted); font-size: .95rem; max-width: 30em; }
 .settings { display: grid; grid-template-columns: max-content 1fr; gap: 8px 14px; align-items: center; font-size: 1.02rem; }
 .settings small { color: var(--muted); font-size: .9rem; align-self: center; }
@@ -267,7 +267,7 @@ h3.sec { margin: 22px 0 10px; font-size: .78rem; letter-spacing: .16em; text-tra
 .tablecard { position: relative; overflow: hidden; padding: 14px 14px 12px 18px; min-height: 92px; justify-content: flex-start; }
 .tablecard i { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--tc); }
 .tablecard em { position: absolute; top: 10px; right: 10px; font-style: normal; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: #1a0e2b; background: var(--amber); padding: 2px 7px; border-radius: 999px; }
-.tc-goldrausch { --tc: linear-gradient(#ffd23f, #c4562e); } .tc-behemoth { --tc: linear-gradient(#6dff9e, #ff4a3d); } .tc-wildfang { --tc: linear-gradient(#ffcf3a, #3ac25a); } .tc-piratenbucht { --tc: linear-gradient(#ffc45a, #1f9ab0); }
+.tc-goldrausch { --tc: linear-gradient(#ffd23f, #c4562e); } .tc-behemoth { --tc: linear-gradient(#ff7ad8, #6a3ae0); } .tc-wildfang { --tc: linear-gradient(#ffcf3a, #3ac25a); } .tc-piratenbucht { --tc: linear-gradient(#ffc45a, #1f9ab0); }
 .dex { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
 .dex .dx { position: relative; padding: 8px 8px 8px 30px; border-radius: 10px; border: 1px solid var(--line); background: var(--card2); min-width: 0; }
 .dex .dx i { position: absolute; left: 9px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: #333; }
@@ -2391,7 +2391,7 @@ body:is(.wflive, .wfpre) .menu.m-home .mh-bg::after { content: ''; position: abs
     var fresh = nav ? nav.type !== 'reload' : !(performance.navigation && performance.navigation.type === 1);
     var ss = sessionStorage;
     if (!fresh || ss.getItem('flipper-watch') || ss.getItem('flipper-open-live') || ss.getItem('flipper-autostart') || ss.getItem('flipper-bswitch')) return;
-    var all = ['nachtfalter', 'tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'piratenbucht'];
+    var all = ['nachtfalter', 'tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'piratenbucht'];
     var neu = !localStorage.getItem('flipper-table') && !localStorage.getItem('kb-seen');   // allererster Besuch: immer Tiefsee
     localStorage.setItem('kb-seen', '1');
     if (!neu) return;   // wiederkehrend: Hauptmenü, zuletzt gespielter Tisch bleibt gewählt
@@ -2432,9 +2432,9 @@ addEventListener('resize', function () { window.__fixH(); }); document.addEventL
 <div id="app">
 <script>window.__fixH();</script>
   <canvas id="c" aria-label="3D-Flipper-Spielfeld"></canvas>
-<script>try { if (localStorage.getItem('flipper-table') === 'wildfang') { const f = window.__WFfr = document.createElement('iframe'); f.id = 'wfF'; f.title = 'Kuhle Bande'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.setAttribute('allow', 'autoplay; gamepad'); f.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;border:0;opacity:0;visibility:hidden;pointer-events:none';
+<script>try { const wt = { wildfang: 'wildfang', behemoth: 'rummel' }[localStorage.getItem('flipper-table')]; if (wt) { const f = window.__WFfr = document.createElement('iframe'); f.id = 'wfF'; f.title = wt === 'rummel' ? 'Geisterrummel' : 'Kuhle Bande'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.setAttribute('allow', 'autoplay; gamepad'); f.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;border:0;opacity:0;visibility:hidden;pointer-events:none';
   window.__WF = { lang: window.__LANG === 'en' ? 'en' : 'de', ac() { return null; }, los: new Promise(ok => { window.__WFlos = ok; setTimeout(ok, 20000); }), ready() { this.r = 1; f.contentWindow.wf.S.show = 0; }, fail() { this.x = 1; }, frame() {}, flipSnd() { return false; }, tap() {}, key() { return false; }, ballEnd() {}, over() {}, caught() {} };
-  f.src = (location.pathname.includes('/entwicklung/') ? '../' : '') + 'wildfang.html' + location.search; document.getElementById('c').after(f); } } catch (e) {}</script>
+  f.src = (location.pathname.includes('/entwicklung/') ? '../' : '') + wt + '.html' + location.search; document.getElementById('c').after(f); } } catch (e) {}</script>
   <div class="hud">
     <h1 id="brandTitle">Nachtfalter</h1>
     <div class="stats">
@@ -2595,7 +2595,7 @@ addEventListener('resize', function () { window.__fixH(); }); document.addEventL
         <section class="pane" data-pane="settings" hidden><h2 class="pane-title">Einstellungen</h2>
       <div class="setgrp"><div class="setcard"><h3 class="sec">Spiel</h3><div class="settings">
         <span>Tisch</span>
-        <div class="seg" role="group" aria-label="Tisch"><button data-tbl="nachtfalter">Nachtfalter</button><button data-tbl="tiefsee">Tiefsee</button><button data-tbl="jaguar">Jaguar</button><button data-tbl="buehnenbrand">Bühnenbrand</button><button data-tbl="goldrausch">Goldrausch</button><button data-tbl="behemoth">Monsterstadt</button><button data-tbl="wildfang">Kuhle Bande</button><button data-tbl="piratenbucht">Piratenbucht</button></div>
+        <div class="seg" role="group" aria-label="Tisch"><button data-tbl="nachtfalter">Nachtfalter</button><button data-tbl="tiefsee">Tiefsee</button><button data-tbl="jaguar">Jaguar</button><button data-tbl="buehnenbrand">Bühnenbrand</button><button data-tbl="goldrausch">Goldrausch</button><button data-tbl="behemoth">Geisterrummel</button><button data-tbl="wildfang">Kuhle Bande</button><button data-tbl="piratenbucht">Piratenbucht</button></div>
         <span>Kamera</span>
         <div class="seg" role="group" aria-label="Kamera">
           <button data-cam="0">Tisch</button><button data-cam="1">Kugel</button><button data-cam="2">Oben</button><button data-cam="3">Draufsicht</button><button data-cam="4">Vogel</button><button data-cam="5">Oben folgen</button><button data-cam="6">Flach</button><button data-cam="7">Tiefflug</button><button data-cam="8">Seite</button><button data-cam="9" hidden>Kino</button><button data-cam="10">Nah dran</button><button data-cam="11">Eigene</button><button data-cam="12" hidden>Mitlaufend</button><button data-cam="13" hidden>Flipper nah</button><button data-cam="14" hidden>Mitfahrt</button><button data-cam="15" hidden>Kino-Fahrt</button><button data-cam="16" hidden>Ganzer Flipper</button><button type="button" id="camEdBtn">✎ Kamera selbst einstellen</button>
@@ -2677,7 +2677,7 @@ addEventListener('resize', function () { window.__fixH(); }); document.addEventL
   } catch (e) {}
 })();
 (function () {
-  var N = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', jaguar: 'Jaguar', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch', behemoth: 'Monsterstadt', wildfang: 'Kuhle Bande', piratenbucht: 'Piratenbucht' }, t = 'piratenbucht';
+  var N = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', jaguar: 'Jaguar', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch', behemoth: 'Geisterrummel', wildfang: 'Kuhle Bande', piratenbucht: 'Piratenbucht' }, t = 'piratenbucht';
   try { if (N[localStorage.getItem('flipper-table')]) t = localStorage.getItem('flipper-table'); } catch (e) {}
   document.documentElement.dataset.table = t; document.getElementById('ldName').textContent = N[t];
 })();
@@ -2727,14 +2727,15 @@ const $ = id => document.getElementById(id);
 const TABLE_ID = (() => { try { return ['nachtfalter', 'tiefsee', 'jaguar', 'buehnenbrand', 'goldrausch', 'behemoth', 'wildfang', 'piratenbucht'].includes(localStorage.getItem('flipper-table')) ? localStorage.getItem('flipper-table') : 'piratenbucht'; } catch (e) { return 'piratenbucht'; } })();
 document.documentElement.dataset.table = TABLE_ID;
 const T2 = TABLE_ID === 'tiefsee', T3 = TABLE_ID === 'jaguar', T4 = TABLE_ID === 'buehnenbrand', T5 = TABLE_ID === 'goldrausch', T6 = TABLE_ID === 'behemoth', T7 = TABLE_ID === 'wildfang', T8 = TABLE_ID === 'piratenbucht', TN = T6 || T7, TK = T4 || T5, T1 = !T2 && !T3 && !TK, TNF = T1 && !TN && !T8;
-const TNAME = T8 ? 'Piratenbucht' : T7 ? 'Kuhle Bande' : T6 ? 'Monsterstadt' : T5 ? 'Goldrausch' : T2 ? 'Tiefsee' : T3 ? 'Jaguar' : T4 ? 'Bühnenbrand' : 'Nachtfalter';
+const TNAME = T8 ? 'Piratenbucht' : T7 ? 'Kuhle Bande' : T6 ? 'Geisterrummel' : T5 ? 'Goldrausch' : T2 ? 'Tiefsee' : T3 ? 'Jaguar' : T4 ? 'Bühnenbrand' : 'Nachtfalter';
 const WIZ = T8 ? 'Schatzinsel' : T7 ? 'Meister-Arena' : T6 ? 'Endkampf' : T5 ? 'High Noon' : T2 ? 'Leviathan' : T3 ? 'Goldener Tempel' : T4 ? 'Stadion-Finale' : 'Mondnacht';
 const FUNNEL = T8 ? 'Inselbahn' : T7 ? 'Fangkapsel' : T6 ? 'Wolkenkratzer' : T5 ? 'Goldmine' : T2 ? 'Wal' : T3 ? 'Jaguar-Maul' : T4 ? 'Kiste' : 'Trichter', FUNNEL_ACC = T8 ? 'die Inselbahn' : T7 ? 'die Fangkapsel' : T6 ? 'den Wolkenkratzer' : T5 ? 'die Goldmine' : T2 ? 'den Wal' : T3 ? 'das Jaguar-Maul' : T4 ? 'die Kiste' : 'den Trichter';
 const RAMPNAME = T8 ? 'Achterbahn' : T7 ? 'Schlangenbahn' : T6 ? 'Hochbahn' : T5 ? 'Minenbahn' : T2 ? 'Korkenzieher' : T3 ? 'Hängebrücke' : T4 ? 'Drahtrampe' : 'Rampe';
 const KEY = T8 ? 'piratenbucht' : T7 ? 'wildfang' : T6 ? 'behemoth' : T5 ? 'goldrausch' : T2 ? 'tiefsee' : T3 ? 'jaguar' : T4 ? 'buehnenbrand' : 'nachtfalter';   // Speicher-Präfix für Bestenliste und Statistik
 // Tisch im Menü nur vormerken; geladen wird erst beim Spielstart
 let PICK = TABLE_ID;
-const WF = { x: T7, w: null, f: null, ok: false, dead: false, mode: "", wait: false, paused: null, t: 0 };   // neuer Wildfang-Tisch
+const WFD = { wildfang: 'wildfang', behemoth: 'rummel' };   // Tische im eigenen Rahmen: Kennung -> Datei
+const WF = { x: T6 || T7, id: '', w: null, f: null, ok: false, dead: false, mode: "", wait: false, paused: null, t: 0 };   // neuer Wildfang-Tisch
 function pickTable(id, quiet) {
   PICK = id;
   document.querySelectorAll('#paneHome [data-table]').forEach(b => { const on = b.dataset.table === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
@@ -2750,7 +2751,7 @@ function switchTable(id) {
   try { if (!$('menu').hidden) sessionStorage.setItem('flipper-swmenu', JSON.stringify({ tab: menuTab, y: $('menuBody').scrollTop })); } catch (e) {}
   if (typeof liveTableSwitch === 'function') liveTableSwitch(id);
   // gleiche Optik wie nach dem Neuladen: Name des neuen Tischs auf dem Hintergrund des neuen Tischs
-  const N = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', jaguar: 'Jaguar', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch', behemoth: 'Monsterstadt', wildfang: 'Kuhle Bande', piratenbucht: 'Piratenbucht' };
+  const N = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', jaguar: 'Jaguar', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch', behemoth: 'Geisterrummel', wildfang: 'Kuhle Bande', piratenbucht: 'Piratenbucht' };
   const l = document.createElement('div'); l.id = 'loading'; l.className = 'in ok now';
   l.innerHTML = '<div class="ld-in"><span class="ld-logo">' + (N[id] || '') + '</span><span class="ld-tag">⚡ Kugelblitz</span><span class="ld-bar"><i></i></span><span class="ld-msg"></span></div>';
   document.documentElement.dataset.table = id; $('app').appendChild(l);
@@ -3745,7 +3746,7 @@ const KIT_PIRATENBUCHT = {"off":{"sub26":[0.0,1.3],"sub32":[1.55,1.3],"sub38":[3
 // Nachtfalter: 80er-Synthwave (Rock-Beat mit Gated Snare, 16tel-Arpeggio, Achtel-Oktav-Bass, Square-Lead, Streicher, Brass), letzter Refrain einen Ganzton höher
 // Tiefsee: Lo-Fi-Hip-Hop unter Wasser (swingender Boom-Bap, Plattenknistern, E-Piano mit Septimen, weicher Flötenton, gedämpft, Sonar und Blubbern)
 // Goldrausch: Western-Galopp (Holzblock-Hufe, Zupfgitarre, Mundharmonika) mit Duell-Teil aus Stopp-Schlägen
-// Monsterstadt: stampfender Monster-Marsch (chromatisches Bass-Riff, Pauken, Amboss), letzter Refrain einen Halbton höher
+// Geisterrummel: stampfender Monster-Marsch (chromatisches Bass-Riff, Pauken, Amboss), letzter Refrain einen Halbton höher
 // Kuhle Bande: moderner Elektro-Track (808-Sub, Reese-Bass, Supersaw-Pluck, Sidechain-Pumpen), Intro, Strophe, Build-up, Drop, Break, zweiter Drop
 // Piratenbucht: Shanty trifft Elektro (Akkordeon-Synth und Lead im Wechsel, Stampf-Bass, 808, Kanonenschläge im Build-up), Schluss einen Ganzton höher
 // Bühnenbrand behält die Rock-Gitarre und bekommt ein echtes Schlagzeug (in rockStep)
@@ -6808,7 +6809,7 @@ function starterGifts() {   // beim ersten Abschuss eines Spiels
   if (n < 3) { let tries = 0; const mb = () => { if (S.over || S.multiball || G.multiballs) return; if (!S.launched || S.tilted) { if (++tries < 8) later(5, mb); return; } say(QL('BONUS-MULTIBALL!', 'BONUS MULTIBALL!'), 2.5); startMultiball(2); }; later(n === 0 ? 25 : 35, mb); }
 }
 // Nach dem Spiel: Ansporn für die nächste Runde und Grund, morgen wiederzukommen
-const TRY_EN = { tiefsee: 'Deep Sea', piratenbucht: 'Pirate Cove', nachtfalter: 'Night Moth', jaguar: 'Jaguar', buehnenbrand: 'Stage Fire', goldrausch: 'Gold Rush', behemoth: 'Monster City', wildfang: 'Meadow Mayhem' };
+const TRY_EN = { tiefsee: 'Deep Sea', piratenbucht: 'Pirate Cove', nachtfalter: 'Night Moth', jaguar: 'Jaguar', buehnenbrand: 'Stage Fire', goldrausch: 'Gold Rush', behemoth: 'Spooky Fair', wildfang: 'Meadow Mayhem' };
 const tblPlayed = t => { try { const st = JSON.parse(localStorage.getItem(t + '-stats') || 'null'); return !!(st && st.games > 0); } catch (e) { return false; } };
 const tblCount = () => MH_ORDER.filter(t => t === TABLE_ID || tblPlayed(t)).length;
 function tryTable() {   // nach dem Spiel einen anderen Tisch anbieten – zuerst einen, den man noch nie gespielt hat
@@ -6885,7 +6886,7 @@ function nudge(d = 0) {
 // ---------- Statistik (nur in diesem Browser gespeichert) ----------
 const STAT_KEYS = [['catches', 'Wesen gefangen'], ['evos', 'Entwicklungen'], ['locks7', 'Kugeln in der Fangkapsel'], ['orbits7', 'Vulkan-Orbits'], ['magnets', 'Magnet-Würfe'], ['ramps', 'Rampen'], ['funnels', 'Trichter'], ['saucers', 'Loch-Treffer'], ['bumpers', 'Bumper-Treffer'], ['spins', 'Spinner-Drehungen'],
   ['jackpots', 'Jackpots'], ['supers', 'Super-Jackpots'], ['multiballs', 'Multibälle'], ['modes', 'Modi geschafft'], ['wizards', 'Mondnächte'],
-  ['extraBalls', 'Extra-Kugeln'], ['skills', 'Skill Shots'], ['kickbacks', 'Kickbacks'], ['hurries', 'Hurry-Ups'], ['sharks', 'Hai-Treffer'], ['lifts', 'Wasserfälle'], ['shields', 'Schlangen-Treffer'], ['kerns', 'Idol-Treffer'], ['planets', 'Relikte'], ['novas', 'Tempelschätze'], ['kisten', 'Kisten-Treffer'], ['drums', 'Trommel-Treffer'], ['dives', 'Stagedivings'], ['trains', 'Zug-Treffer'], ['duels', 'Duelle gewonnen'], ['blasts', 'Explosionen'], ['rushes', 'Goldräusche'], ['towerHits', 'Hochhaus-Treffer'], ['towers', 'Hochhäuser zerstört'], ['ruins', 'Trümmerstädte'], ['tanks', 'Panzer-Treffer'], ['beams', 'Atemstrahlen'], ['orbits', 'Monster-Orbits'], ['floors', 'Stockwerke'], ['skyfalls', 'Wolkenkratzer gefällt'], ['claws', 'Monsterklauen'], ['crosses', 'Kreuz-Combos'], ['tilts', 'Tilts']];
+  ['extraBalls', 'Extra-Kugeln'], ['skills', 'Skill Shots'], ['kickbacks', 'Kickbacks'], ['hurries', 'Hurry-Ups'], ['sharks', 'Hai-Treffer'], ['lifts', 'Wasserfälle'], ['shields', 'Schlangen-Treffer'], ['kerns', 'Idol-Treffer'], ['planets', 'Relikte'], ['novas', 'Tempelschätze'], ['kisten', 'Kisten-Treffer'], ['drums', 'Trommel-Treffer'], ['dives', 'Stagedivings'], ['trains', 'Zug-Treffer'], ['duels', 'Duelle gewonnen'], ['blasts', 'Explosionen'], ['rushes', 'Goldräusche'], ['towerHits', 'Hochhaus-Treffer'], ['towers', 'Hochhäuser zerstört'], ['ruins', 'Trümmerstädte'], ['tanks', 'Panzer-Treffer'], ['beams', 'Atemstrahlen'], ['orbits', 'Monster-Orbits'], ['floors', 'Stockwerke'], ['skyfalls', 'Wolkenkratzer gefällt'], ['claws', 'Monsterklauen'], ['crosses', 'Kreuz-Combos'], ['tickets6', 'Eintrittskarten'], ['loops6', 'Looping-Fahrten'], ['ghosts6', 'Geisterjagden'], ['bells6', 'Lukas-Glocken'], ['cans6', 'Dosenstände abgeräumt'], ['bosses6', 'Siege gegen Baron Buh'], ['tilts', 'Tilts']];
 const newG = () => { const g = { t0: S.time, levelMax: 1, comboMax: 0 }; STAT_KEYS.forEach(([k]) => g[k] = 0); return g; };
 let G = newG(), lastGame = null, overView = false;
 const emptyLife = () => ({ games: 0, time: 0, total: 0, best: 0, levelMax: 0, comboMax: 0, sums: {}, hist: [], last: null, bestGame: null });
@@ -6993,7 +6994,7 @@ function liveCode() { let c = ''; try { c = localStorage.getItem('nachtfalter-li
 function liveState() { return S.entry ? 'entry' : S.over ? 'over' : S.paused ? 'pause' : 'play'; }
 function liveAnn() { return { c: LIVE.code, n: playerTag || 'Spieler', t: TABLE_ID, s: S.score, b: S.ballNo, bs: S.balls, lv: lvNum(), st: liveState(), v: LIVE.viewers.size }; }
 function liveSendStart() {
-  if (T7) return;   // dieser Tisch läuft im eigenen Rahmen und lässt sich nicht übertragen
+  if (T6 || T7) return;   // dieser Tisch läuft im eigenen Rahmen und lässt sich nicht übertragen
   if (!LIVE_OK || VIEW || !liveShare || LIVE.mode) return;
   LIVE.code = liveCode(); LIVE.mode = 'send';
   rtJoin(LOBBY, liveLobbyMsg, () => { rtSend(LOBBY, 'ann', liveAnn()); if (LIVE.lobby) rtSend(LOBBY, 'who', {}); });
@@ -7104,7 +7105,7 @@ function liveBadge() {
   });
 }
 const ST_TXT = { play: 'spielt gerade', pause: 'Pause', over: 'zwischen zwei Spielen', entry: 'trägt sich in die Bestenliste ein' };
-const TBL_NAME = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', jaguar: 'Jaguar', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch', behemoth: 'Monsterstadt', wildfang: 'Kuhle Bande', piratenbucht: 'Piratenbucht' };
+const TBL_NAME = { nachtfalter: 'Nachtfalter', tiefsee: 'Tiefsee', jaguar: 'Jaguar', supernova: 'Supernova', buehnenbrand: 'Bühnenbrand', goldrausch: 'Goldrausch', behemoth: 'Geisterrummel', wildfang: 'Kuhle Bande', piratenbucht: 'Piratenbucht' };
 function renderLive() {
   const box = $('liveList'); if (!box) return;
   const now = performance.now();
@@ -7344,17 +7345,17 @@ const ACHS = [
   ['train', 'Zugräuber', 'Überfall auf die Dampflok (6 Treffer)', () => G.trains >= 6],
   ['blast', 'Sprengmeister', 'Zünde das Dynamit auf Goldrausch', () => G.blasts >= 1],
   ['rush', 'Goldrausch', 'Fülle die Goldader bis 100 %', () => G.rushes >= 1],
-  ['tower', 'Abrissbirne', 'Bring in Monsterstadt ein Hochhaus zum Einsturz', () => G.towers >= 1],
-  ['ruin', 'Stadt in Trümmern', 'Zerstöre alle fünf Hochhäuser', () => G.ruins >= 1],
-  ['tank5', 'Panzerknacker', '5 Panzer in einem Spiel', () => G.tanks >= 5],
-  ['beam', 'Feueratem', 'Lade den Atemstrahl auf 100 %', () => G.beams >= 1],
-  ['sky', 'Himmelsstürmer', 'Bring den Wolkenkratzer in Monsterstadt zu Fall', () => G.skyfalls >= 1],
-  ['cross', 'Über Kreuz', 'Schaffe eine Kreuz-Combo aus Hochbahn und Brücke', () => G.crosses >= 1],
+  ['tower', 'Dosenprofi', 'Räum im Geisterrummel alle vier Dosen ab', () => G.cans6 >= 1],
+  ['ruin', 'Höhenrausch', 'Starte im Geisterrummel den Riesenrad-Multiball', () => T6 && G.multiballs >= 1],
+  ['tank5', 'Magenkribbeln', 'Fahr fünfmal durch den Looping der Achterbahn', () => G.loops6 >= 5],
+  ['beam', 'Geisterjäger', 'Fang bei einer Geisterjagd alle Geister', () => G.ghosts6 >= 1],
+  ['sky', 'Hau den Lukas', 'Schlag so fest zu, dass die Glocke klingelt', () => G.bells6 >= 1],
+  ['cross', 'Dauerkarte', 'Sammle alle sechs Eintrittskarten in einem Spiel', () => G.tickets6 >= 6],
   ['fang1', 'Erster Fang', 'Fang auf Kuhle Bande dein erstes Wesen', () => G.catches >= 1],
   ['evo3', 'Volles Glas', 'Fang drei Viecher in einem Spiel auf Kuhle Bande', () => T7 && G.catches >= 3],
   ['dex12', 'Sammelbuch komplett', 'Fang alle zwanzig Viecher auf Kuhle Bande', () => T7 && VIE.every(v => VI[v[0]])],
   ['kapsel', 'Volle Kapsel', 'Fang drei Kugeln in der Fangkapsel und starte den Multiball', () => T7 && G.locks7 >= 3],
-  ['endk', 'König der Monster', 'Besiege alle vier Gegner und erreiche den Endkampf', () => T6 && G.wizards >= 1],
+  ['endk', 'Der Spuk ist vorbei', 'Besiege Baron Buh im Geisterrummel', () => T6 && G.bosses6 >= 1],
 ];
 let ACH = {};
 try { const a = JSON.parse(localStorage.getItem('nachtfalter-ach') || 'null'); if (a && typeof a === 'object') ACH = a; } catch (e) {}
@@ -7485,7 +7486,7 @@ function showTab(tab) {
 }
 function tile(label, value, sub = '') { return `<div class="tile"><span>${label}</span><b>${value}</b>${sub ? `<small>${sub}</small>` : ''}</div>`; }
 function tablesHTML() {
-  return `<h3 class="sec">Tisch wählen</h3><div class="tables" role="group" aria-label="Tisch wählen">${[['piratenbucht', 'Piratenbucht', 'Hafen mit Kanonenschiff, Achterbahn mit Looping, Inselbahn, Schatzinseln · Neu'], ['nachtfalter', 'Nachtfalter', 'Neon-Nacht, Trichter, Acryl-Rampe, Falter'], ['tiefsee', 'Tiefsee', 'Messing-U-Boot, Drehscheibe, Wal, Korkenzieher'], ['jaguar', 'Jaguar', 'Tempel in der Mitte, Hängebrücke, Wasserfall, Jaguar-Jagd'], ['buehnenbrand', 'Bühnenbrand', 'Rock-Konzert, Drahtrampen, Holzkiste, Bühne' + (premiumLocked() ? ' · Premium ' + PREMIUM.price : '')], ['goldrausch', 'Goldrausch', 'Wilder Westen, Dampflok, Duell, Dynamit, Lore'], ['behemoth', 'Monsterstadt', 'Zwei Rampen, Wolkenkratzer, Monsterklaue, Orbits'], ['wildfang', 'Kuhle Bande', 'Freche Viecher bekochen und einfangen, Quietscheente, Gartenzwerg, Wettkämpfe']].map(([id, n, d]) =>
+  return `<h3 class="sec">Tisch wählen</h3><div class="tables" role="group" aria-label="Tisch wählen">${[['piratenbucht', 'Piratenbucht', 'Hafen mit Kanonenschiff, Achterbahn mit Looping, Inselbahn, Schatzinseln · Neu'], ['nachtfalter', 'Nachtfalter', 'Neon-Nacht, Trichter, Acryl-Rampe, Falter'], ['tiefsee', 'Tiefsee', 'Messing-U-Boot, Drehscheibe, Wal, Korkenzieher'], ['jaguar', 'Jaguar', 'Tempel in der Mitte, Hängebrücke, Wasserfall, Jaguar-Jagd'], ['buehnenbrand', 'Bühnenbrand', 'Rock-Konzert, Drahtrampen, Holzkiste, Bühne' + (premiumLocked() ? ' · Premium ' + PREMIUM.price : '')], ['goldrausch', 'Goldrausch', 'Wilder Westen, Dampflok, Duell, Dynamit, Lore'], ['behemoth', 'Geisterrummel', 'Achterbahn mit Looping, Riesenrad, Geisterbahn, Hau den Lukas, Baron Buh'], ['wildfang', 'Kuhle Bande', 'Freche Viecher bekochen und einfangen, Quietscheente, Gartenzwerg, Wettkämpfe']].map(([id, n, d]) =>
       `<button class="tablecard tc-${id}${id === TABLE_ID ? ' on' : ''}" data-table="${id}" aria-pressed="${id === TABLE_ID}"><i></i><b>${n}</b><span>${d}</span></button>`).join('')}</div>`;
 }
 const VIE = [['PILZTEUFEL', 'Shroom Imp', 0], ['AHORNISSE', 'Maple Hornet', 0], ['UHUHU', 'Hootyhoo', 0], ['MISTKÄFERLE', 'Dung Buggle', 0], ['FARNKUCHEN', 'Fern Cake', 0], ['TINTENKLEX', 'Inkblot', 1], ['HECHTSUPPE', 'Pike Soup', 1], ['FROSCHKÖNIX', 'Frog Kinglet', 1], ['QUALLMUT', 'Jelly Mood', 1], ['KRABBARETT', 'Crabaret', 1], ['KAKTIGER', 'Cactiger', 2], ['KAMELLE', 'Caramel Camel', 2], ['SKORPIONIER', 'Scorpioneer', 2], ['GEIERABEND', 'Vulture Night', 2], ['DÜNENDUSE', 'Dune Diva', 2], ['STEINBOCKWURST', 'Ibex Sausage', 3], ['GERÖLLMOPS', 'Rubble Pug', 3], ['LAWINCHEN', 'Little Lavine', 3], ['MURMELSTIER', 'Marble Bull', 3], ['ADLERAUGE', 'Eagle Eye', 3]];
@@ -7503,8 +7504,8 @@ function renderHome() {
       <p>Ein Piratenhafen mit Türmen, Palmen und Kanonen. Schick die Kugel auf die Achterbahn mit Looping, über die Inselbahn, ins Kanonenschiff und kapere die Buchstaben K-A-P-E-R-N. Schaffe alle vier Modi, dann segelst du zur Schatzinsel.</p></div>`
       : T7 ? `<div class="hero"><p class="eyebrow">Tisch Kuhle Bande · Vier Länder · Zwanzig Viecher · Gänster-Bande · 11 Ansichten</p><h2>Ab ins Einmachglas!</h2>
       <p>Lock mit den Bumpern freche Viecher an und schieß in die Lupe, dann verraten sie ihr Leibgericht. Triff die leuchtenden Zutaten, bring das Viech über die Glasrampe ins Einmachglas und kleb es ins Viecher-Buch. Triff die Buchstaben Q-U-A-K und kapere die Quietscheente der Gänster-Bande für den Multiball. Im Dorf warten Wettkämpfe, Überraschungen und die Reise ins nächste Land.</p></div>`
-      : T6 ? `<div class="hero"><p class="eyebrow">Tisch Monsterstadt · Hochhäuser · Panzer · Atemstrahl · Monsterkämpfe</p><h2>Die Stadt bebt!</h2>
-      <p>Du bist das Riesenmonster. Zertrümmere die fünf Hochhäuser in der Mitte für den Trümmer-Multiball, schieß den Panzer ab, der quer über den Tisch rollt, und lade deinen Atemstrahl auf: Bei 100 % zählen alle Punkte 20 Sekunden doppelt. Zwei Rampen kreuzen sich über der Stadt, Orbits laufen auf beiden Seiten um den Tisch, der Wolkenkratzer in der Häuserschlucht stürzt Stockwerk für Stockwerk ein und die Monsterklaue packt die Kugel und wirft sie auf die Brücke. Im Bunker startest du Kämpfe gegen vier Gegner-Monster, danach wartet der Endkampf.</p></div>`
+      : T6 ? `<div class="hero"><p class="eyebrow">Tisch Geisterrummel · Sechs Attraktionen · Achterbahn mit Looping · Riesenrad · Baron Buh</p><h2>Hereinspaziert!</h2>
+      <p>Jede Attraktion gibt dir eine Eintrittskarte: dreimal durch den Looping, Dosen abräumen und Gondeln im Riesenrad füllen, die Geisterbahn aufklopfen und Geister fangen, beim Hau den Lukas die Glocke treffen und viermal Karussell fahren. Hast du alle sechs Karten, wartet Baron Buh in der Geisterbahn. Triff ihn, bis Hut, Monokel und Umhang weg sind. Geht es eng zu, drück den BUH-Knopf: Dann erschrecken sich die Kugeln und hüpfen wieder nach oben.</p></div>`
       : T5 ? `<div class="hero"><p class="eyebrow">Tisch Goldrausch · Weiche · Revolver-Schuss · Schnellziehen · Staubsturm</p><h2>Zieh, Cowboy!</h2>
       <p>Hier spielst du anders: Du zielst die Kugel selbst mit dem Revolver, gewinnst Duelle mit deiner Reaktionszeit, jagst Goldnuggets, die überall auftauchen, und kämpfst gegen den Staubsturm, der die Kugel zur Seite drückt. Eine Weiche schickt die Lore entweder außen herum oder über eine Fachwerkbrücke mitten durch die Stadt, dazu ein Kaktusfeld und ein dritter Flipper. Außerdem eine Minenbahn mit echter Lore, eine Goldmine mit Wasch-Rinne, eine Dampflok, die quer über den Tisch fährt, ein Bandit, der zum Duell aus dem Boden steigt, und eine Kiste Dynamit, die alles wegsprengt. Schürf genug Gold für den Goldrausch und überleb den High Noon.</p></div>`
       : T4 ? `<div class="hero"><p class="eyebrow">Tisch Bühnenbrand · Zwei Drahtrampen · Holzkiste · Bühne</p><h2>Bühne frei!</h2>
@@ -7563,7 +7564,7 @@ const MH_ORDER = ['tiefsee', 'jaguar', 'wildfang', 'behemoth', 'goldrausch', 'bu
 const MH_INFO = {
   jaguar: 'Tempel, Hängebrücke und ein goldenes Idol.',
   wildfang: 'Freche Viecher bekochen und ab ins Einmachglas.',
-  behemoth: 'Sei das Monster und leg die Stadt in Schutt.',
+  behemoth: 'Rummel bei Nacht: Achterbahn, Riesenrad und ein beleidigter Baron.',
   goldrausch: 'Revolver, Duelle und Goldnuggets.',
   buehnenbrand: 'Live-Band, Drahtrampen und tobendes Publikum.',
   piratenbucht: 'Kanonen, Loopings und Schatzinseln.',
@@ -7635,7 +7636,7 @@ function mhTiles() {
 let mpT = 0, mpU = ''; const MP_IMG = [];
 function menuPrefetch() {
   const ids = Object.keys(HALL_OF);
-  if (!MP_IMG.length && typeof mhU !== 'function') ids.forEach(id => { const im = new Image(); im.decoding = 'async'; im.src = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 7 : 2); MP_IMG.push(im); });
+  if (!MP_IMG.length && typeof mhU !== 'function') ids.forEach(id => { const im = new Image(); im.decoding = 'async'; im.src = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 7 : id === 'behemoth' ? 8 : 2); MP_IMG.push(im); });
   if (!(CLOUD.web || CLOUD.ready) || (mpU === String(CLOUD.uid) && Date.now() - mpT < 30000)) return; mpT = Date.now(); mpU = String(CLOUD.uid);
   ids.forEach((t, i) => setTimeout(() => {
     try {
@@ -7676,7 +7677,7 @@ addEventListener('resize', () => setTimeout(mhFit, 60));
 if (document.fonts) document.fonts.ready.then(() => setTimeout(mhFit, 50));
 function mhMode(tab) {
   const m = $('menu'), on = !VIEW && menuState() === 'start';
-  m.classList.toggle('m-game', !VIEW && menuState() !== 'start'); if (!VIEW && menuState() !== 'start') m.style.setProperty('--pzimg', 'url(' + mhImg() + 'tisch-' + MH_LANG + '-' + TABLE_ID + '.webp?v=' + (T7 ? 7 : 2) + ')');
+  m.classList.toggle('m-game', !VIEW && menuState() !== 'start'); if (!VIEW && menuState() !== 'start') m.style.setProperty('--pzimg', 'url(' + mhImg() + 'tisch-' + MH_LANG + '-' + TABLE_ID + '.webp?v=' + (T7 ? 7 : T6 ? 8 : 2) + ')');
   m.classList.toggle('m-home', on); m.classList.toggle('mh-tab-home', on && tab === 'home');
   if (on && tab === 'home') requestAnimationFrame(mhFit);
   m.classList.toggle('mg-home', !VIEW && menuState() !== 'start' && tab === 'home');   // Pause/Spielende: Karte so hoch wie ihr Inhalt
@@ -7687,7 +7688,7 @@ function mhMode(tab) {
   const sp = mhStrip();
   if (!sp.firstChild) {
     sp.innerHTML = MH_ORDER.map(id => id === 'dino' ? `<button class="mh-tile soon" disabled style="background-image:url(${mhImg()}mini-dino.webp)" aria-label="Neuer Tisch, bald verfügbar"><em>Bald</em><b>Neuer Tisch</b></button>`
-      : `<button class="mh-tile" data-pick="${id}" aria-pressed="false" style="background-image:url(${mhImg()}mini-${id}.webp${id === "wildfang" ? "?v=7" : ""})"><b>${esc(TBL_NAME[id])}</b></button>`).join('');
+      : `<button class="mh-tile" data-pick="${id}" aria-pressed="false" style="background-image:url(${mhImg()}mini-${id}.webp${id === "wildfang" ? "?v=7" : id === "behemoth" ? "?v=8" : ""})"><b>${esc(TBL_NAME[id])}</b></button>`).join('');
     sp.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => { if (PICK !== b.dataset.pick) pickTable(b.dataset.pick); }));
     sp.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && sp.scrollWidth > sp.clientWidth + 2) { sp.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
   }
@@ -7697,14 +7698,15 @@ let mhBgUrl = '';
 // Tischbilder fürs Menü nach dem Start im Hintergrund vorladen (nacheinander, fertig entpackt): beim Antippen eines Tisches ist der Hintergrund dann sofort da
 let mhPreDone = false; const mhPreKeep = [];
 // Kuhle Bande im Menü: leere Wiese, darauf landet der freigestellte Tisch; Kugelfahrt aus dem echten Spiel aufgenommen
-var WFN = { ok: false, bad: false, p: null, el: null, on: false, t: 0, vis: false }, WFN_P = [8138,7361,410,8138,7361,410,8138,7361,410,8138,7361,410,8138,7361,410,8138,7361,410,8138,7361,410,8138,7361,410,8138,7361,410,8138,7361,410,8138,7361,410,8123,7132,404,8110,6914,398,8096,6707,393,8084,6509,387,8072,6320,382,8060,6140,377,8049,5966,373,8038,5792,368,8028,5627,363,8018,5470,359,8008,5319,355,7999,5176,351,7990,5039,347,7982,4909,344,7974,4785,341,7967,4666,337,7960,4552,334,7953,4444,331,7947,4340,329,7939,4241,326,7927,4147,323,7913,4057,321,7893,3972,319,7870,3892,316,7842,3817,314,7807,3749,312,7765,3689,311,7717,3637,309,7685,3619,309,7660,3613,309,7639,3626,309,7632,3652,310,7634,3681,311,7636,3710,311,7636,3729,312,7636,3749,313,7637,3772,313,7637,3797,314,7638,3824,315,7628,3799,314,7613,3752,313,7622,3712,311,7636,3675,311,7645,3646,310,7634,3647,310,7623,3650,310,7611,3654,310,7611,3661,310,7616,3669,310,7621,3679,311,7626,3690,311,7631,3704,311,7636,3720,312,7641,3738,312,7647,3758,313,7652,3779,313,7658,3803,314,7663,3829,315,7678,3799,314,7669,3798,314,7653,3810,314,7637,3823,315,7620,3834,315,7593,3813,314,7567,3794,314,7540,3777,313,7514,3763,313,7488,3750,313,7488,3747,312,7499,3748,312,7511,3751,313,7522,3757,313,7533,3764,313,7545,3773,313,7556,3785,313,7568,3798,314,7579,3813,314,7591,3831,315,7602,3849,315,7575,3826,315,7549,3804,314,7523,3785,313,7497,3767,313,7480,3757,313,7491,3763,313,7502,3770,313,7513,3780,313,7525,3792,314,7536,3805,314,7547,3821,314,7558,3839,315,7570,3858,315,7581,3880,316,7548,3885,316,7516,3892,316,7484,3901,317,7453,3904,317,7428,3877,316,7403,3852,315,7378,3830,315,7353,3809,314,7353,3792,314,7363,3777,313,7372,3765,313,7381,3754,313,7391,3746,312,7400,3739,312,7402,3735,312,7398,3733,312,7394,3733,312,7391,3735,312,7387,3739,312,7383,3746,312,7380,3754,313,7376,3764,313,7373,3776,313,7370,3790,314,7366,3806,314,7363,3824,315,7360,3844,315,7356,3866,316,7353,3890,316,7350,3916,317,7347,3944,318,7344,3975,319,7341,4007,319,7337,4042,320,7343,4074,321,7364,4101,322,7384,4130,323,7409,4143,323,7437,4144,323,7464,4148,323,7492,4154,323,7520,4162,324,7548,4172,324,7575,4184,324,7603,4198,325,7631,4215,325,7658,4234,326,7686,4254,326,7714,4277,327,7742,4302,327,7770,4330,328,7799,4359,329,7807,4387,330,7793,4414,330,7779,4442,331,7765,4473,332,7752,4506,333,7738,4541,334,7727,4579,335,7727,4621,336,7727,4665,337,7727,4712,339,7728,4761,340,7728,4813,341,7728,4867,343,7729,4925,344,7730,4984,346,7730,5047,348,7731,5113,349,7724,5179,351,7711,5246,353,7698,5316,355,7685,5390,357,7672,5466,359,7658,5546,361,7645,5630,363,7632,5716,366,7619,5807,368,7606,5900,371,7593,5998,373,7579,6100,376,7531,6187,379,7440,6255,380,7349,6326,382,7257,6401,384,7164,6479,386,7071,6561,389,6977,6647,391,6882,6736,393,6786,6830,396,6764,6822,396,6775,6769,394,6786,6720,393,6797,6675,392,6808,6633,391,6819,6595,390,6829,6560,389,6840,6528,388,6850,6500,387,6860,6475,386,6870,6453,386,6879,6435,385,6889,6420,385,6899,6407,384,6908,6398,384,6917,6392,384,6927,6389,384,6936,6389,384,6945,6392,384,6954,6398,384,6962,6407,384,6971,6419,385,6980,6434,385,6989,6452,386,6997,6474,386,7006,6498,387,7014,6525,388,7023,6555,388,7031,6589,389,7040,6625,390,7048,6665,391,7057,6708,393,7065,6754,394,7074,6803,395,7082,6856,397,7090,6912,398,7099,6972,400,7107,7035,401,7116,7102,403,7124,7173,405,7133,7247,407,7141,7325,409,7150,7408,412,7159,7494,414,7167,7584,416];
-function wfnU(n) { return new URL((location.pathname.includes('/entwicklung/') ? '../' : '') + 'wildfang-' + n + '.webp' + (location.search || '?') + '&c=1', location.href).href; }
-function wfnLoad() {
-  if (WFN.p) return WFN.p;
-  const one = n => new Promise((ok, no) => { const im = new Image(); im.decoding = 'async'; im.alt = ''; im.draggable = false; im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => ok(im)); }; im.onerror = no; im.src = wfnU(n); });
-  WFN.p = Promise.race([Promise.all([one('buehne'), one('schatten'), one('tisch-' + MH_LANG), one('licht')]), new Promise((ok, no) => setTimeout(no, 6000))]).then(a => { WFN.im = a; WFN.ok = true; }, () => { WFN.bad = true; });
-  WFN.p.then(() => { try { if (PICK === 'wildfang') mhApply(PICK); } catch (e) {} });
-  return WFN.p;
+var wfnNeu = (d, P, co) => ({ d, P, co, ok: false, bad: false, p: null, el: null, on: false, t: 0, vis: false }), WFNS = { wildfang: wfnNeu('wildfang', [8138,7361,410,8138,7361,410,8138,7361,410,8138,7361,410,8138,7361,410,8138,7361,410,8138,7361,410,8138,7361,410,8138,7361,410,8138,7361,410,8138,7361,410,8123,7132,404,8110,6914,398,8096,6707,393,8084,6509,387,8072,6320,382,8060,6140,377,8049,5966,373,8038,5792,368,8028,5627,363,8018,5470,359,8008,5319,355,7999,5176,351,7990,5039,347,7982,4909,344,7974,4785,341,7967,4666,337,7960,4552,334,7953,4444,331,7947,4340,329,7939,4241,326,7927,4147,323,7913,4057,321,7893,3972,319,7870,3892,316,7842,3817,314,7807,3749,312,7765,3689,311,7717,3637,309,7685,3619,309,7660,3613,309,7639,3626,309,7632,3652,310,7634,3681,311,7636,3710,311,7636,3729,312,7636,3749,313,7637,3772,313,7637,3797,314,7638,3824,315,7628,3799,314,7613,3752,313,7622,3712,311,7636,3675,311,7645,3646,310,7634,3647,310,7623,3650,310,7611,3654,310,7611,3661,310,7616,3669,310,7621,3679,311,7626,3690,311,7631,3704,311,7636,3720,312,7641,3738,312,7647,3758,313,7652,3779,313,7658,3803,314,7663,3829,315,7678,3799,314,7669,3798,314,7653,3810,314,7637,3823,315,7620,3834,315,7593,3813,314,7567,3794,314,7540,3777,313,7514,3763,313,7488,3750,313,7488,3747,312,7499,3748,312,7511,3751,313,7522,3757,313,7533,3764,313,7545,3773,313,7556,3785,313,7568,3798,314,7579,3813,314,7591,3831,315,7602,3849,315,7575,3826,315,7549,3804,314,7523,3785,313,7497,3767,313,7480,3757,313,7491,3763,313,7502,3770,313,7513,3780,313,7525,3792,314,7536,3805,314,7547,3821,314,7558,3839,315,7570,3858,315,7581,3880,316,7548,3885,316,7516,3892,316,7484,3901,317,7453,3904,317,7428,3877,316,7403,3852,315,7378,3830,315,7353,3809,314,7353,3792,314,7363,3777,313,7372,3765,313,7381,3754,313,7391,3746,312,7400,3739,312,7402,3735,312,7398,3733,312,7394,3733,312,7391,3735,312,7387,3739,312,7383,3746,312,7380,3754,313,7376,3764,313,7373,3776,313,7370,3790,314,7366,3806,314,7363,3824,315,7360,3844,315,7356,3866,316,7353,3890,316,7350,3916,317,7347,3944,318,7344,3975,319,7341,4007,319,7337,4042,320,7343,4074,321,7364,4101,322,7384,4130,323,7409,4143,323,7437,4144,323,7464,4148,323,7492,4154,323,7520,4162,324,7548,4172,324,7575,4184,324,7603,4198,325,7631,4215,325,7658,4234,326,7686,4254,326,7714,4277,327,7742,4302,327,7770,4330,328,7799,4359,329,7807,4387,330,7793,4414,330,7779,4442,331,7765,4473,332,7752,4506,333,7738,4541,334,7727,4579,335,7727,4621,336,7727,4665,337,7727,4712,339,7728,4761,340,7728,4813,341,7728,4867,343,7729,4925,344,7730,4984,346,7730,5047,348,7731,5113,349,7724,5179,351,7711,5246,353,7698,5316,355,7685,5390,357,7672,5466,359,7658,5546,361,7645,5630,363,7632,5716,366,7619,5807,368,7606,5900,371,7593,5998,373,7579,6100,376,7531,6187,379,7440,6255,380,7349,6326,382,7257,6401,384,7164,6479,386,7071,6561,389,6977,6647,391,6882,6736,393,6786,6830,396,6764,6822,396,6775,6769,394,6786,6720,393,6797,6675,392,6808,6633,391,6819,6595,390,6829,6560,389,6840,6528,388,6850,6500,387,6860,6475,386,6870,6453,386,6879,6435,385,6889,6420,385,6899,6407,384,6908,6398,384,6917,6392,384,6927,6389,384,6936,6389,384,6945,6392,384,6954,6398,384,6962,6407,384,6971,6419,385,6980,6434,385,6989,6452,386,6997,6474,386,7006,6498,387,7014,6525,388,7023,6555,388,7031,6589,389,7040,6625,390,7048,6665,391,7057,6708,393,7065,6754,394,7074,6803,395,7082,6856,397,7090,6912,398,7099,6972,400,7107,7035,401,7116,7102,403,7124,7173,405,7133,7247,407,7141,7325,409,7150,7408,412,7159,7494,414,7167,7584,416], ['#7ed321', '#4c9a1a', '#b8e84a', '#ffe27a', '#fff']), behemoth: wfnNeu('rummel', [8114,7400,400,8114,7400,400,8114,7400,400,8114,7400,400,8114,7400,400,8114,7400,400,8114,7400,400,8114,7400,400,8114,7400,400,8114,7400,400,8114,7400,400,8098,7131,393,8082,6875,386,8067,6631,380,8052,6400,374,8039,6179,368,8026,5969,362,8013,5769,357,8002,5577,352,7990,5395,347,7980,5220,343,7969,5053,338,7960,4898,334,7950,4745,330,7939,4600,326,7927,4461,323,7914,4328,319,7903,4201,316,7887,4080,313,7864,3965,310,7837,3856,307,7797,3756,304,7739,3670,302,7670,3596,300,7595,3535,298,7511,3491,297,7421,3477,297,7338,3511,298,7276,3577,299,7259,3595,300,7245,3612,300,7234,3630,301,7240,3650,301,7245,3672,302,7251,3696,303,7257,3721,303,7263,3749,304,7239,3706,303,7234,3682,302,7258,3685,302,7281,3691,302,7304,3698,303,7327,3707,303,7343,3718,303,7334,3731,304,7326,3745,304,7333,3710,303,7342,3671,302,7339,3635,301,7334,3602,300,7329,3580,300,7326,3593,300,7323,3607,300,7320,3623,301,7316,3640,301,7313,3660,302,7310,3682,302,7307,3705,303,7304,3731,304,7302,3718,303,7299,3675,302,7297,3635,301,7295,3597,300,7294,3584,300,7293,3598,300,7292,3615,300,7291,3633,301,7290,3653,301,7289,3675,302,7288,3698,303,7287,3724,303,7284,3731,304,7276,3693,303,7268,3657,302,7260,3623,301,7253,3591,300,7246,3584,300,7241,3596,300,7235,3610,300,7234,3626,301,7234,3644,301,7235,3664,302,7236,3685,302,7236,3709,303,7237,3734,304,7238,3761,304,7221,3762,304,7240,3748,304,7235,3712,303,7231,3679,302,7243,3655,302,7258,3635,301,7274,3618,301,7290,3602,300,7306,3589,300,7321,3578,299,7336,3583,300,7337,3590,300,7331,3598,300,7325,3608,300,7320,3620,301,7314,3634,301,7308,3649,301,7303,3667,302,7297,3686,302,7292,3708,303,7286,3731,304,7279,3732,304,7268,3708,303,7258,3686,302,7248,3666,302,7238,3648,301,7235,3632,301,7239,3619,301,7243,3608,300,7247,3599,300,7251,3591,300,7255,3586,300,7259,3582,300,7262,3581,300,7266,3581,300,7270,3583,300,7274,3587,300,7278,3593,300,7282,3601,300,7285,3611,300,7289,3622,301,7293,3636,301,7297,3651,301,7301,3668,302,7305,3688,302,7309,3709,303,7313,3732,304,7321,3732,304,7333,3708,303,7343,3686,302,7338,3667,302,7332,3650,301,7326,3635,301,7321,3623,301,7315,3612,300,7310,3603,300,7304,3596,300,7299,3591,300,7294,3588,300,7288,3587,300,7283,3588,300,7278,3590,300,7273,3595,300,7268,3601,300,7263,3609,300,7258,3619,301,7253,3631,301,7248,3645,301,7243,3661,302,7238,3679,302,7233,3699,303,7228,3720,303,7223,3744,304,7218,3769,305,7213,3796,305,7208,3826,306,7203,3857,307,7198,3891,308,7193,3926,309,7188,3964,310,7179,3976,310,7658,5291,345,7630,5311,345,7601,5332,346,7573,5357,346,7544,5383,347,7516,5413,348,7488,5444,349,7459,5479,350,7431,5516,351,7403,5556,352,7375,5598,353,7346,5643,354,7318,5691,355,7289,5742,356,7261,5796,358,7232,5852,359,7204,5912,361,7175,5974,363,7146,6040,364,7117,6109,366,7087,6181,368,7058,6256,370,7028,6335,372,6998,6418,374,6967,6504,377,6937,6594,379,6906,6687,381,6875,6785,384,6843,6886,387,6826,6955,388,6852,6922,388,6877,6891,387,6902,6865,386,6927,6841,385,6952,6821,385,6976,6805,384,7000,6791,384,7025,6781,384,7048,6773,384,7072,6769,384,7096,6768,384,7119,6770,384,7143,6776,384,7166,6784,384,7190,6795,384,7213,6810,385,7236,6827,385,7259,6848,386,7283,6871,386,7306,6898,387,7329,6928,388,7352,6961,389,7362,6956,388,7357,6830,385,7357,6683,381,7357,6543,378,7357,6408,374,7357,6280,371,7358,6157,367,7358,6039,364,7358,5927,361,7358,5820,359,7358,5717,356,7359,5619,353,7359,5526,351,7359,5436,348,7360,5351,346,7360,5269,344,7360,5192,342,7361,5118,340,7361,5047,338,7362,4980,336,7362,4917,335,7363,4856,333,7364,4799,332,7364,4744,330,7365,4693,329,7365,4644,328,7366,4599,326,7367,4556,325,7368,4515,324,7368,4478,323,7369,4443,322,7370,4410,321,7371,4380,321,7372,4352,320,7373,4327,319,7374,4304,319,7375,4283,318,7376,4265,318,7377,4249,317,7378,4235,317,7379,4223,316,7378,4214,316,7378,4206,316,7377,4201,316,7377,4198,316,7376,4197,316,7376,4198,316,7375,4202,316,7375,4207,316,7375,4214,316,7374,4224,317,7374,4236,317,7374,4249,317,7374,4265,318,7373,4283,318,7373,4303,319,7373,4325,319,7373,4350,320,7373,4376,321,7373,4405,321,7373,4436,322,7373,4469,323,7373,4504,324,7373,4542,325,7374,4582,326,7374,4624,327,7374,4669,328,7374,4716,329,7375,4765,331,7375,4817,332,7375,4872,334,7376,4929,335,7376,4989,337,7377,5052,338,7377,5117,340,7378,5186,342,7379,5257,344,7379,5331,346,7380,5409,348,7381,5489,350,7382,5573,352,7383,5660,354,7384,5751,357,7385,5845,359,7386,5943,362,7387,6044,364,7388,6150,367,7389,6260,370,7390,6374,373,7392,6492,376,7393,6615,379,7394,6742,383,7396,6875,386,7384,6971,389,7333,6950,388,7283,6933,388,7233,6919,388,7183,6909,387,7133,6901,387,7084,6897,387,7035,6896,387,6986,6898,387,6937,6903,387,6889,6912,387,6840,6923,388,6792,6938,388,6779,6903,387,6767,6872,386,6755,6844,386,6743,6819,385,6731,6798,384,6719,6780,384,6706,6765,383,6694,6753,383,6682,6744,383,6670,6739,383,6658,6736,383,6645,6737,383,6633,6741,383,6620,6748,383,6615,6747,383,6615,6742,383,6615,6741,383,6614,6743,383,6614,6747,383,6615,6751,383,6619,6755,383,6623,6760,383,6629,6766,383,6636,6773,384,6644,6781,384,6652,6791,384,6662,6801,384,6673,6813,385,6685,6825,385,6698,6839,385,6712,6854,386,6727,6870,386,6743,6887,387,6761,6905,387,6779,6925,388,6798,6946,388,6820,6963,389,6842,6981,389,6865,6999,390,6900,6973,389,6932,6782,384,6950,6552,378,6967,6334,372,6984,6125,367,7000,5927,361,7016,5737,356,7031,5556,352,7045,5383,347,7060,5217,343,7073,5058,338,7087,4907,334,7100,4762,331,7112,4622,327,7115,4552,325,7100,4612,327,7084,4675,328,7069,4740,330,7053,4808,332,7037,4879,334,7021,4953,336,7005,5029,338,6989,5109,340,6972,5192,342,6955,5278,344,6939,5367,347,6921,5460,349,6904,5556,352,6887,5656,354,6869,5760,357,6851,5868,360,6832,5979,363,6814,6095,366,6795,6216,369,6775,6341,372,6755,6470,376,6849,6536,377,6962,6595,379,7075,6656,381,7189,6721,382,7303,6789,384,7418,6861,386,7482,6861,386,7492,6786,384,7502,6715,382,7527,6728,382,7553,6750,383,7579,6775,384,7585,6773,384,7581,6762,383,7578,6753,383,7575,6748,383,7571,6746,383,7568,6746,383,7565,6750,383,7562,6757,383,7559,6767,384,7557,6780,384,7554,6797,384,7551,6816,385,7542,6827,385,7530,6836,385,7519,6849,386,7507,6865,386,7494,6881,387,7479,6897,387,7463,6914,387,7446,6932,388,7427,6951,388,7407,6966,389,7386,6984,389,7363,6993,389,7326,6900,387,7311,6685,381,7300,6475,376,7288,6275,371,7277,6084,366,7266,5902,361,7256,5727,356,7246,5560,352,7236,5401,348,7227,5248,343,7218,5102,340,7209,4962,336,7200,4828,332,7192,4700,329,7183,4577,326,7175,4458,323,7167,4345,320,7160,4265,318,7154,4310,319,7149,4357,320,7143,4406,321,7137,4457,323,7131,4511,324,7125,4568,326,7119,4627,327,7114,4688,329,7108,4752,330,7102,4819,332,7095,4889,334,7089,4962,336,7083,5037,338,7077,5116,340,7070,5197,342,7064,5282,344,7057,5371,347,7051,5462,349,7044,5557,352,7037,5656,354,7030,5758,357,7023,5865,360,7016,5975,363,7009,6090,366,7002,6208,369,6994,6332,372,6987,6460,375,6979,6593,379,6971,6730,383,6963,6873,386,6954,7022,390,7004,7000,390,7069,6705,382,7127,6398,374,7181,6107,366,7234,5831,359,7284,5570,352,7332,5323,345,7378,5087,339,7423,4863,333,7492,4788,331,7587,4848,333,7682,4910,335,7778,4976,336,7775,4975,336,7737,4951,336,7699,4930,335,7661,4912,335,7624,4896,334,7587,4883,334,7551,4872,334,7514,4864,333,7478,4857,333,7442,4854,333,7407,4852,333,7371,4853,333,7336,4856,333,7301,4862,333,7266,4870,334,7231,4880,334,7196,4892,334,7162,4907,335,7127,4925,335,7092,4944,335,7058,4966,336,7023,4990,337,6988,5017,337,6954,5046,338,6919,5077,339,6884,5111,340,6849,5148,341,6814,5187,342,6778,5228,343,6743,5272,344,6707,5319,345,6672,5368,347,6636,5421,348,6599,5476,349,6563,5533,351,6526,5594,353,6489,5657,354,6451,5724,356,6413,5794,358,6421,5844,359,6453,5885,360,6485,5929,361,6517,5976,363,6549,6026,364,6581,6078,365,6614,6086,366,6648,6068,365,6681,6054,365,6714,6042,364,6747,6033,364,6779,6027,364,6811,6024,364,6843,6023,364,6875,6026,364,6907,6031,364,6938,6039,364,6970,6049,365,7001,6063,365,7032,6079,365,7063,6098,366,7094,6120,366,7125,6145,367,7156,6172,368,7187,6202,369,7218,6236,370,7249,6272,370,7280,6311,371,7312,6353,373,7343,6398,374,7374,6446,375,7406,6497,376,7437,6552,378,7408,6572,378,7324,6563,378,7241,6557,378,7158,6555,378,7076,6555,378,6994,6558,378,6912,6564,378,6830,6573,378,6816,6550,378,6898,6480,376,6978,6414,374,7058,6352,373,7136,6293,371,7214,6238,370,7291,6187,368,7367,6139,367,7442,6094,366,7516,6053,365,7590,6014,364,7663,5979,363,7735,5947,362,7808,5918,361,7835,5907,361,7807,5919,361,7778,5933,362,7749,5950,362,7721,5970,363,7693,5992,363,7665,6018,364,7637,6046,365,7609,6077,365,7581,6110,366,7554,6147,367,7526,6186,368,7498,6229,369,7470,6274,371,7443,6323,372,7415,6374,373,7387,6429,375,7359,6487,376,7331,6548,378,7303,6612,379,7275,6680,381,7247,6751,383,7219,6825,385,7190,6904,387,7161,6986,389,7132,7072,392,7103,7161,394,7100,7243,396,7128,7315,398,7157,7391,400,7186,7470,402,7216,7553,404], ['#ff5ab4', '#ffd23a', '#6ae0ff', '#b07aff', '#fff']) }, WFN = WFNS.wildfang;
+function wfnSel(id) { if (WFNS[id] && WFN !== WFNS[id]) { wfnAus(); WFN.vis = false; WFN = WFNS[id]; } return WFN; }
+function wfnU(n, N = WFN) { return new URL((location.pathname.includes('/entwicklung/') ? '../' : '') + N.d + '-' + n + '.webp' + (location.search || '?') + '&c=1', location.href).href; }
+function wfnLoad(id = PICK) {
+  const N = WFNS[id] || WFN; if (N.p) return N.p;
+  const one = n => new Promise((ok, no) => { const im = new Image(); im.decoding = 'async'; im.alt = ''; im.draggable = false; im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => ok(im)); }; im.onerror = no; im.src = wfnU(n, N); });
+  N.p = Promise.race([Promise.all([one('buehne'), one('schatten'), one('tisch-' + MH_LANG), one('licht')]), new Promise((ok, no) => setTimeout(no, 6000))]).then(a => { N.im = a; N.ok = true; }, () => { N.bad = true; });
+  N.p.then(() => { try { if (WFNS[PICK] === N) mhApply(PICK); } catch (e) {} });
+  return N.p;
 }
 function wfnRect() {   // wo das Hintergrundbild gerade wirklich sitzt (je nach Format verschieden)
   const i = $('mhBg').querySelector('i'), c = getComputedStyle(i), W = i.clientWidth, H = i.clientHeight, A = 1672 / 941, sz = c.backgroundSize.split(' '), po = c.backgroundPosition.split(' ');
@@ -7723,8 +7725,8 @@ function wfnMass() { const q = wfnRect(), r = WFN.el.querySelector('.wfr'); if (
 const wfnSicht = () => { try { return !!window.__flipperReady && menuOpen() && $('menu').classList.contains('mh-tab-home') && $('acct').hidden && !document.hidden; } catch (e) { return false; } };
 function wfnKugel() {
   const b = WFN.el.querySelector('b'); if (WFN.ka) { WFN.ka.onfinish = null; WFN.ka.cancel(); WFN.ka = null; }
-  if (!b.animate || !WFN.q) return; const [, , W, H] = WFN.q, n = WFN_P.length / 3, k = []; const r0 = Math.max(3, W * .0052); b.style.width = b.style.height = 2 * r0 + 'px';
-  for (let i = 0; i < n; i++) k.push({ transform: `translate(${(WFN_P[3 * i] / 1e4 * W - r0).toFixed(1)}px,${(WFN_P[3 * i + 1] / 1e4 * H - r0).toFixed(1)}px) scale(${(WFN_P[3 * i + 2] / 410).toFixed(2)})`, opacity: i < n - 4 ? 1 : 0 });
+  if (!b.animate || !WFN.q) return; const [, , W, H] = WFN.q, n = WFN.P.length / 3, k = []; const r0 = Math.max(3, W * .0052); b.style.width = b.style.height = 2 * r0 + 'px';
+  for (let i = 0; i < n; i++) k.push({ transform: `translate(${(WFN.P[3 * i] / 1e4 * W - r0).toFixed(1)}px,${(WFN.P[3 * i + 1] / 1e4 * H - r0).toFixed(1)}px) scale(${(WFN.P[3 * i + 2] / 410).toFixed(2)})`, opacity: i < n - 4 ? 1 : 0 });
   WFN.ka = b.animate(k, { duration: n / 30 * 1000, delay: 900, easing: 'linear' }); WFN.ka.onfinish = () => { WFN.ka = null; if (WFN.on && WFN.vis) wfnKugel(); };
 }
 function wfnLand() {   // fällt von oben, prallt auf, Gras fliegt, Lichter gehen an
@@ -7739,7 +7741,7 @@ function wfnLand() {   // fällt von oben, prallt auf, Gras fliegt, Lichter gehe
     e.parentNode.animate([{ transform: 'translate(0,0)' }, { transform: 'translate(-3px,7px)' }, { transform: 'translate(3px,-5px)' }, { transform: 'translate(-2px,3px)' }, { transform: 'translate(0,0)' }], { duration: 340 });
     const r = e.querySelector('.wfr'), m = matchMedia('(pointer: coarse)').matches ? 18 : 34;
     for (let i = 0; i < m; i++) { const g = document.createElement('u'), a = i % 2 ? 1 : -1, x0 = (.715 + a * (.06 + Math.random() * .06)) * W, y0 = (.9 + Math.random() * .04) * H, dx = a * (.03 + Math.random() * .13) * W, up = (.1 + Math.random() * .28) * H, rt = Math.random() * 720 - 360, z = 4 + Math.random() * 7;
-      g.style.cssText = `width:${z}px;height:${z * (i % 3 ? .45 : 1)}px;background:${['#7ed321', '#4c9a1a', '#b8e84a', '#ffe27a', '#fff'][i % 5]}`; r.appendChild(g);
+      g.style.cssText = `width:${z}px;height:${z * (i % 3 ? .45 : 1)}px;background:${WFN.co[i % 5]}`; r.appendChild(g);
       g.animate([{ transform: `translate(${x0}px,${y0}px)`, opacity: 1, easing: 'cubic-bezier(.1,.6,.4,1)' }, { transform: `translate(${x0 + dx * .6}px,${y0 - up}px) rotate(${rt / 2}deg)`, opacity: 1, offset: .42, easing: 'cubic-bezier(.6,0,.9,.6)' }, { transform: `translate(${x0 + dx}px,${y0 + .05 * H}px) rotate(${rt}deg)`, opacity: 0 }], { duration: 750 + Math.random() * 500 }).onfinish = () => g.remove(); }
   }, 480);
   setTimeout(() => { if (id === WFN.t && WFN.on) { e.classList.add('an'); wfnKugel(); } }, 1900);
@@ -7754,15 +7756,15 @@ setInterval(() => { try {   // landet, sobald das Menü wirklich zu sehen ist (n
 function mhPre(first) {
   if (mhPreDone) return; mhPreDone = true;
   const ids = MH_ORDER.filter(t => t !== 'dino' && t !== first);
-  const next = () => { const id = ids.shift(); if (!id) return; const im = new Image(); mhPreKeep.push(im); im.decoding = 'async'; im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => setTimeout(next, 60)); }; im.onerror = () => setTimeout(next, 200); im.src = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 7 : 2); };
-  setTimeout(next, 1200); setTimeout(() => { try { wfnLoad(); } catch (e) {} }, 700);
+  const next = () => { const id = ids.shift(); if (!id) return; const im = new Image(); mhPreKeep.push(im); im.decoding = 'async'; im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => setTimeout(next, 60)); }; im.onerror = () => setTimeout(next, 200); im.src = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 7 : id === 'behemoth' ? 8 : 2); };
+  setTimeout(next, 1200); setTimeout(() => { try { const a = WFNS[PICK] ? PICK : 'wildfang'; wfnLoad(a).then(() => wfnLoad(a === 'wildfang' ? 'behemoth' : 'wildfang')); } catch (e) {} }, 700);
 }
 function mhApply(id) {
   try { mhPre(id); } catch (e) {}
   const sp = mhStrip(), slot = document.querySelector('#paneHome .mh'); if (slot && mhStw.parentNode !== slot) slot.appendChild(mhStw);
   sp.querySelectorAll('[data-pick]').forEach(b => { const on = b.dataset.pick === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); if (on && sp.scrollWidth > sp.clientWidth + 2) { const x = b.offsetLeft - (sp.clientWidth - b.offsetWidth) / 2; if (Math.abs(sp.scrollLeft - x) > 4) sp.scrollTo({ left: x, behavior: 'smooth' }); } }); mhDots();
-  let url = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 7 : 2);
-  let wfnWarte = false; if (id === 'wildfang' && !WFN.bad) { if (WFN.ok) url = wfnU('buehne'); else { wfnLoad(); wfnWarte = true; } }
+  let url = mhImg() + 'tisch-' + MH_LANG + '-' + id + '.webp?v=' + (id === 'wildfang' ? 7 : id === 'behemoth' ? 8 : 2);
+  let wfnWarte = false; if (WFNS[id] && !wfnSel(id).bad) { if (WFN.ok) url = wfnU('buehne'); else { wfnLoad(id); wfnWarte = true; } }
   if (url !== mhBgUrl && !wfnWarte) {
     mhBgUrl = url;
     const L = $('mhBg').querySelectorAll('i'), cur = L[0].classList.contains('on') ? L[0] : L[1], nxt = cur === L[0] ? L[1] : L[0];
@@ -8520,7 +8522,7 @@ function renderHs() {
   const ttl = pane.querySelector('.hs-head .pane-title'); if (!ttl.textContent) ttl.textContent = 'Bestenliste';   // feste Überschrift: Banner bleibt gleich hoch, die Knöpfe zeigen die Ansicht
   pane.querySelectorAll('[data-hsv]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hsv === hsCur));
   pane.querySelectorAll('[data-hst]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hst === hsTbl));
-  const img = `${hsI}tisch-${hsL}-${hsTbl}.webp?v=7`, hd = pane.querySelector('.hs-head');
+  const img = `${hsI}tisch-${hsL}-${hsTbl}.webp?v=8`, hd = pane.querySelector('.hs-head');
   if (pane.dataset.img !== img) { pane.dataset.img = img; const im = new Image(); const set = () => { if (pane.dataset.img === img) hd.style.setProperty('--hsimg', `url(${img})`); }; im.onload = set; im.src = img; if (im.complete) set(); }
   if (pane.dataset.lead !== lead) { pane.dataset.lead = lead; pane.querySelector('.pane-lead').innerHTML = lead; }
   if (pane.dataset.note !== notes[hsCur]) { pane.dataset.note = notes[hsCur]; pane.querySelector('.note').textContent = notes[hsCur]; }
@@ -12640,7 +12642,7 @@ function popup(x, y, text, big = false, h = 1.4) {
 const CAMS = ['Tisch', 'Kugel', 'Oben', 'Draufsicht', 'Vogel', 'Oben folgen', 'Flach', 'Tiefflug', 'Seite', 'Kino', 'Nah dran', 'Eigene', 'Mitlaufend', 'Flipper nah', 'Mitfahrt', 'Kino-Fahrt', 'Ganzer Flipper'];
 const camPortrait = () => touchDevice && innerHeight > innerWidth;
 const CAM_REC = () => camPortrait() ? [10, 0, 2, 1, 11] : camWF() ? [16, 6, 0, 10, 1, 11] : [6, 0, 10, 1, 11];   // empfohlene Ansichten zuerst
-const camWF = () => { try { return !WF.dead && (S.over ? PICK === 'wildfang' : WF.x); } catch (e) { return T7; } };   // Zusatz-Ansichten nur auf Kuhle Bande
+const camWF = () => { try { return !WF.dead && (S.over ? !!WFD[PICK] : WF.x); } catch (e) { return T6 || T7; } };   // Zusatz-Ansichten nur auf Kuhle Bande
 const CAM_OK = m => m === 11 || m > 11 && m < CAMS.length && camWF() || m >= 0 && m < 11 && m !== 9 && (!camPortrait() || [10, 0, 1, 2, 3, 5].includes(m));   // Kino nur noch intern, Handy hochkant nur Ansichten mit großem Tisch
 let C10 = [53, 24];
 let camMode = 0;
@@ -13350,11 +13352,14 @@ cloudInit();
 liveInit();
 // ---------- Kuhle Bande: eigener Tisch in wildfang.html ----------
 if (VIEW) { WF.x = false; if (window.__WFfr) { window.__WFfr.remove(); window.__WFfr = null; } }
+// welcher Tisch in den Rahmen gehört: beim Spielen der geladene, beim Kamera-Einstellen der ausgewählte
+const wfIst = () => S.over && CE && WFD[PICK] ? PICK : WF.x ? TABLE_ID : PICK;
 const wfLite = () => { try { return !!(navigator.connection && navigator.connection.saveData) || (navigator.deviceMemory || 8) < 3; } catch (e) { return false; } };
 function wfLoad() {
   if (WF.f || WF.dead) return;
+  WF.id = wfIst();
   const vor = window.__WFfr && window.__WFfr.isConnected ? window.__WFfr : null, st = vor && window.__WF; window.__WFfr = null;
-  const f = vor || document.createElement('iframe'); if (vor) f.style.cssText = ''; f.id = 'wfF'; f.title = 'Kuhle Bande'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.setAttribute('allow', 'autoplay; gamepad');
+  const f = vor || document.createElement('iframe'); if (vor) f.style.cssText = ''; f.id = 'wfF'; f.title = TBL_NAME[WF.id]; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.setAttribute('allow', 'autoplay; gamepad');
   WF.p = new Promise(ok => { WF.done = ok; });
   window.__WF = Object.assign(st || {}, {
     lang: window.__LANG === 'en' ? 'en' : 'de',
@@ -13374,16 +13379,17 @@ function wfLoad() {
     caught(c) { G.catches = (G.catches | 0) + 1; S.catches = G.catches; VI[c] = (VI[c] | 0) + 1; try { localStorage.setItem('wildfang-viecher', JSON.stringify(VI)); } catch (e) {} },
   });
   WF.f = f;
-  if (!vor) { f.src = (location.pathname.includes('/entwicklung/') ? '../' : '') + 'wildfang.html' + location.search; canvas.after(f); }
+  if (!vor) { f.src = (location.pathname.includes('/entwicklung/') ? '../' : '') + WFD[WF.id] + '.html' + location.search; canvas.after(f); }
   else if (st.r || st.x) setTimeout(() => { if (WF.f !== f) return; st.r ? window.__WF.ready() : window.__WF.fail(); }, 0);
   wfWies();
   WF.to = setTimeout(() => { if (WF.f === f && !WF.ok) wfDead(); }, 45000);
 }
-function wfWies() {   // leere Wiese, bis der Flipper darauf landet (gleiches Bild wie im Tisch, darum ohne Sprung)
-  let w = $('wfW'); if (!w) { w = document.createElement('div'); w.id = 'wfW'; w.innerHTML = '<i></i><b><u></u>' + (window.__LANG === 'en' ? 'Table on its way' : 'Tisch wird geliefert') + '</b>'; w.style.setProperty('--wiese', 'url("' + new URL((location.pathname.includes('/entwicklung/') ? '../' : '') + 'wildfang-wiese.webp' + (location.search || '?') + '&b=4', location.href).href + '")'); canvas.after(w); }
+function wfWies() {   // leerer Platz, bis der Flipper darauf landet (gleiches Bild wie im Tisch, darum ohne Sprung)
+  let w = $('wfW'); if (!w) { w = document.createElement('div'); w.id = 'wfW'; w.innerHTML = '<i></i><b><u></u>' + (window.__LANG === 'en' ? 'Table on its way' : 'Tisch wird geliefert') + '</b>'; canvas.after(w); }
+  const d = WFD[wfIst()]; if (d && w._d !== d) { w._d = d; w.style.setProperty('--wiese', 'url("' + new URL((location.pathname.includes('/entwicklung/') ? '../' : '') + d + '-wiese.webp' + (location.search || '?') + '&b=4', location.href).href + '")'); }
   return w;
 }
-function wfDrop() { clearTimeout(WF.to); const f = WF.f; WF.f = WF.w = null; WF.ok = false; WF.mode = ''; document.body.classList.remove('wflive', 'wfplay', 'wfpre'); WF.on = false; if (f) { try { f.contentWindow.__off && f.contentWindow.__off(); } catch (e) {} f.remove(); } }
+function wfDrop() { clearTimeout(WF.to); const f = WF.f; WF.f = WF.w = null; WF.ok = false; WF.warm = false; WF.lk = ''; WF.mode = ''; document.body.classList.remove('wflive', 'wfplay', 'wfpre'); WF.on = false; if (f) { try { f.contentWindow.__off && f.contentWindow.__off(); } catch (e) {} f.remove(); } }
 function wfDead() {   // neuer Tisch startet hier nicht (z. B. kein WebGL 2): alter Tisch übernimmt
   const w = WF.wait; WF.dead = true; WF.wait = false; WF.done && WF.done(); wfDrop(); if (WF.x) { WF.x = false; if (w && !S.over) serve(); }
 }
@@ -13404,6 +13410,7 @@ function wfSync() {
   const g = WF.w.G0, C = WF.w.C;
   S.score = Math.max(S.score, Math.round(g.score / 200) * 10); S.ballNo = Math.min(S.balls, g.ball); S.tilted = !!g.tilted;
   G.bumpers = C.bumpers; G.ramps = C.ramps; G.jackpots = C.jackpots; G.skills = C.skills; G.saucers = C.saucers;
+  if (T6) { G.loops6 = C.loops; G.cans6 = C.cans; G.ghosts6 = C.hunts; G.bells6 = C.bells; G.tickets6 = C.tickets; G.bosses6 = C.bosses; }
   if (g.multi && !WF.multi) G.multiballs++; WF.multi = !!g.multi;
 }
 function wfStep(dt) {   // ersetzt die eigene Kugel-Rechnung, solange der neue Tisch läuft
@@ -13418,7 +13425,7 @@ function wfStep(dt) {   // ersetzt die eigene Kugel-Rechnung, solange der neue T
 }
 let wfV = '';
 function wfVol(force) { if (!WF.ok) return; const k = soundMode + '|' + musicLevel; if (k === wfV && !force) return; wfV = k; WF.w.vol(soundMode > 0, musicLevel === 0 ? 0 : musicLevel === 1 ? .5 : 1); }
-function wfWant() { const m = $('menu'); return !VIEW && !WF.dead && !m.hidden && S.over !== false && PICK === 'wildfang' && !S.go && !S.entry && m.classList.contains('m-home') && m.classList.contains('mh-tab-home') && menuState() !== 'pause' && $('acct').hidden; }
+function wfWant() { const m = $('menu'); return !VIEW && !WF.dead && !m.hidden && S.over !== false && !!WFD[PICK] && !S.go && !S.entry && m.classList.contains('m-home') && m.classList.contains('mh-tab-home') && menuState() !== 'pause' && $('acct').hidden; }
 function wfRect() {   // wo der Tisch im Menü sitzt
   const r = $('mhBg').getBoundingClientRect(), W = innerWidth, H = innerHeight, st = document.querySelector('.mh-stw'), nm = document.querySelector('.mh-name');
   if (H > W) { const sb = document.querySelector('.mh-start'), b = sb && sb.getBoundingClientRect().height ? sb.getBoundingClientRect().top - 6 : nm ? nm.getBoundingClientRect().bottom : H * .32, ld = document.querySelector('.mh-loot, #lootDock'), t = Math.min(64, ld ? ld.getBoundingClientRect().bottom + 4 : 50); return [Math.round(W * .36), Math.round(t), Math.round(W * .62), Math.round(Math.max(150, b - t))]; }
@@ -13433,9 +13440,10 @@ function camOwnKey() { return innerHeight > innerWidth ? 'p' : 'l'; }
 var CAMT = {}; try { const q = JSON.parse(localStorage.getItem('kb-cams') || '{}'); if (q && typeof q === 'object' && !Array.isArray(q)) CAMT = q; } catch (e) {}
 function camId() { try { return S.over !== false ? PICK : TABLE_ID; } catch (e) { return TABLE_ID; } }
 let CAM_OLD = null; try { const q = localStorage.getItem('nachtfalter-cam'); if (q !== null && q !== '' && CAMS[+q]) CAM_OLD = +q; } catch (e) {}
+try { if (!localStorage.getItem('kb-rm')) { localStorage.setItem('kb-rm', '1'); if (CAMT.behemoth) { delete CAMT.behemoth; localStorage.setItem('kb-cams', JSON.stringify(CAMT)); } } } catch (e) {}   // neue Bauform: alte Ansicht passt nicht mehr
 function camPut(k, v) { const id = camId(); if (!CAMT[id] || typeof CAMT[id] !== 'object') CAMT[id] = {}; CAMT[id][k] = v; try { localStorage.setItem('kb-cams', JSON.stringify(CAMT)); } catch (e) {} }
 function camStd() { return camPortrait() ? 10 : camWF() ? 16 : 6; }   // Standard für neue Spieler
-function camFor(id) { const c = CAMT[id], m = c && c.m; let r = Number.isInteger(m) && CAMS[m] ? m : id === 'wildfang' ? camStd() : CAM_OLD === null ? camMode : CAM_OLD; if (!CAM_OK(r) || (r === 11 && !camOwnGet())) r = CAM_REC()[0]; return r; }
+function camFor(id) { const c = CAMT[id], m = c && c.m; let r = Number.isInteger(m) && CAMS[m] ? m : WFD[id] ? camStd() : CAM_OLD === null ? camMode : CAM_OLD; if (!CAM_OK(r) || (r === 11 && !camOwnGet())) r = CAM_REC()[0]; return r; }
 let camLastId = '';
 function camSync() { const id = camId(); if (id === camLastId || CE) return; camLastId = id; setCam(camFor(id), true); }
 camSync();
@@ -13497,7 +13505,7 @@ function wfHud() {   // dieselben Anzeigen wie auf den anderen Tischen
   const t = performance.now(); if (t - wfHt < 100) return; wfHt = t;
   const c = x => x.toLowerCase().replace(/(^|[\s,:·-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()), set = (id, v) => { const e = $(id); if (e._w !== v || e.textContent === '') { e._w = v; e.innerHTML = v; } };
   $('score').textContent = fmt(S.score); $('ball').textContent = S.ballNo + '/' + S.balls;
-  if (!WF.ok || WF.mode !== 'play') { $('statusPill').hidden = true; set('lvName', 'Kuhle Bande'); set('goalText', ''); return; }
+  if (!WF.ok || WF.mode !== 'play') { $('statusPill').hidden = true; set('lvName', TNAME); set('goalText', ''); return; }
   const I = WF.w.info(); set('lvName', esc(c(I.land))); set('goalText', esc(c(I.ziel)));
   set('statusPill', I.rest.split('·').map(x => x.trim()).filter(Boolean).map(x => '<span style="white-space:nowrap">' + x.replace(/([\d.,/%x]+(?: %)?)$/, '<b>$1</b>') + '</span>').join('')); $('statusPill').hidden = S.over;
   $('hurryPill').hidden = $('modePill').hidden = true;
@@ -13506,8 +13514,9 @@ let wfCw = null, wfGoEl = null, wfBauEl = null, wfAway = 0;
 function wfTick() {
   if (window.__WFlos && window.__flipperReady) { const q = window.__WFlos; window.__WFlos = null; setTimeout(q, 60); }
   camSync(); const want = wfWant(); { const w = camWF(); if (w !== wfCw) { wfCw = w; camUI(); } } camBox();
+  if (WF.f && S.over && !WF.wait && (CE || WF.x) && WFD[wfIst()] && WF.id !== wfIst()) wfDrop();
   const ced = !!CE && camWF(); if (ced || WF.x) { if (!WF.f && !WF.dead && (WF.x || window.__flipperReady)) wfLoad(); }
-  const pre = ced && S.over && !WF.wait && !WF.ok; if (PICK !== 'wildfang' || WF.mode === 'play') WF.on = false;
+  const pre = ced && S.over && !WF.wait && !WF.ok; if (!WFD[PICK] || WF.mode === 'play') WF.on = false;
   if (pre || document.body.classList.contains('wfpre')) { const w = wfWies(); if (pre) { const q = wfRect(), e = w.firstChild; w.style.setProperty('--wx', q[0] + q[2] / 2 + 'px'); w.style.setProperty('--wy', q[1] + q[3] * .52 + 'px'); e.style.cssText = `left:${q[0] + q[2] / 2}px;top:${q[1] + q[3] * .74}px;width:${Math.min(q[2] * .8, q[3] * .75)}px;height:${q[3] * .3}px`; } document.body.classList.toggle('wfpre', pre); }
   if (WF.ok) {
     wfVol(); wfLook();
@@ -13534,10 +13543,10 @@ function wfTick() {
     const da = live && (ced || WF.on);
     document.body.classList.toggle('wflive', da); WF.f.classList.toggle('on', da || (WF.mode === 'play' && WF.x)); if (da) document.body.classList.remove('wfpre');
     if (WF.mode === 'play' && !S.over) {
-      const I = WF.w.info(); G.levelMax = Math.max(G.levelMax, I.kap + 1); G.comboMax = Math.max(G.comboMax, I.combo | 0); G.modes = I.kap;
+      const I = WF.w.info(); G.levelMax = Math.max(G.levelMax, I.kap + 1); G.comboMax = Math.max(G.comboMax, I.combo | 0); G.modes = I.modes === undefined ? I.kap : I.modes;
     }
   }
-  if (WF.f && !WF.x && PICK !== 'wildfang') { if (!wfAway) wfAway = performance.now(); if (performance.now() - wfAway > (matchMedia('(pointer: coarse)').matches ? 2500 : 60000)) wfDrop(); } else wfAway = 0;
+  if (WF.f && !WF.x && PICK !== WF.id) { if (!wfAway) wfAway = performance.now(); if (performance.now() - wfAway > (matchMedia('(pointer: coarse)').matches ? 2500 : 60000)) wfDrop(); } else wfAway = 0;
   // Aufbau-Hinweis und Spielende-Tafel
   const bau = WF.x && WF.wait && !S.over && !!window.__flipperReady;
   if (bau && !wfBauEl) { wfBauEl = document.createElement('div'); wfBauEl.id = 'wfBau'; wfBauEl.textContent = QL('Tisch wird aufgebaut …', 'Setting up the table …'); $('app').appendChild(wfBauEl); }
